@@ -455,6 +455,7 @@ func reload(a: Actor, verbose := false) -> bool:
 	G.remove_item(a.c, w["ammo"], n)
 	inst["ammo"] = int(inst.get("ammo", 0)) + n
 	Audio.sfx("reload")
+	if not a.moving: a.play("reload")
 	if verbose or a.c.get("team", "") == "player": G.say("%s reloads." % a.c["name"], "combat")
 	G.changed.emit()
 	return true
@@ -544,7 +545,7 @@ func attack(att: Actor, tgt: Actor, part := "torso", decisive := false) -> bool:
 		G.say("DECISIVE shot.", "combat")
 	else:
 		decisive = false
-	att.play("melee" if w["melee"] else "shoot")
+	att.strike(w)
 	await get_tree().create_timer(0.22).timeout
 	if _gone(att) or _gone(tgt):
 		# somebody was taken off the map (script effect, map change) while the blow was in the air
@@ -552,7 +553,7 @@ func attack(att: Actor, tgt: Actor, part := "torso", decisive := false) -> bool:
 		changed.emit()
 		return false
 	Audio.sfx(w.get("sfx", "swing"), 0.06)
-	if not w["melee"]:
+	if not w["melee"] and not (w.get("flags", []) as Array).has("thrown"):
 		att.flash()
 	if inst != null:
 		if String(w["ammo"]) != "": inst["ammo"] = int(inst.get("ammo", 0)) - shots
@@ -628,7 +629,7 @@ func _tracer(att: Actor, tgt: Actor, w: Dictionary) -> void:
 	var energy: bool = w["dtype"] == "energy" or w["dtype"] == "electric"
 	l.default_color = Color(0.5, 1.0, 0.6, 0.95) if energy else Color(1.0, 0.9, 0.6, 0.8)
 	if energy: l.width = 3.0
-	l.add_point(att.position + Vector2(0, -62))
+	l.add_point(att.position + (att.muzzle() * att.scale if att.hand_model() != "" else Vector2(0, -62)))
 	l.add_point(tgt.position + Vector2(randf_range(-8, 8), -55 + randf_range(-12, 12)))
 	map.fx.add_child(l)
 	var tw := l.create_tween()

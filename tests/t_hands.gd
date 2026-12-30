@@ -1,0 +1,313 @@
+extends Node
+## Weapons in the hand (headless):  godot --headless --path . -- --test=t_hands
+##  * Data: every weapon of the game has a hand model or is worn on the fist; every hand model has its pictures in all
+##    168 directions; the hand tracks of every figure are complete and lie inside the figure's frame; figures with
+##    extra poses have the sheet for them.
+##  * In the game (scripts/world/actor.gd, scripts/systems/hands.gd): the player's weapon appears with the drawing
+##    movement when it is equipped, follows the hand through facings and frames, goes behind the body where the body
+##    covers it, is put away when unequipped; reloading and using an item play their own poses, a thrown weapon leaves
+##    the hand, a shot starts at the muzzle; guards and enemies carry openly, civilians only in a fight; the dead and
+##    figures without hands (animals, old sheets) show nothing and still finish every animation.
+var main
+var fails := 0
+
+func ok(cond: bool, what: String) -> void:
+	if cond:
+		print("  ok   ", what)
+	else:
+		fails += 1
+		print("  FAIL ", what)
+
+func _enter(map_id: String) -> MapView:
+	var gs := GameScreen.new()
+	gs.main = main
+	main._swap(gs)
+	main.game = gs
+	await gs.enter_map(map_id, "default")
+	gs.close_window()
+	return gs.map
+
+func _wait(sec: float) -> void:
+	await get_tree().create_timer(sec).timeout
+
+func _actor(m: MapView, id: String) -> Actor:
+	for a in m.actors:
+		if a.id == id: return a
+	return null
+
+func _test_data() -> void:
+	print("data")
+	var none: Array = []
+	var n := 0
+	for id in DB.items:
+		var d: Dictionary = DB.items[id]
+		if not (d.get("weapon") is Dictionary): continue
+		n += 1
+		if Hands.model(id) == "" and String(d["weapon"].get("skill", "")) != "unarmed": none.append(id)
+	ok(n > 100, "%d weapons looked at" % n)
+	ok(none.is_empty(), "every weapon that is not a fist weapon has a hand model %s" % str(none))
+	ok(Hands.model("knuckles") == "" and Hands.model("power_fist") == "power_fist", "knuckles show nothing, the piston fist is worn")
+	var man: Dictionary = DB.manifests["hands"]
+	ok(man.size() >= 34, "%d hand models" % man.size())
+	var bad: Array = []
+	for hid in man:
+		var e: Dictionary = man[hid]
+		var t := DB.tex("hands/%s.png" % hid)
+		var side := int(e["tile"]) * int(e.get("s", 1))
+		if t == null or t.get_width() != side * 24 or t.get_height() != side * 7 or not ["gun1", "gun2", "melee", "fist"].has(String(e.get("hold", ""))): bad.append(hid)
+	ok(bad.is_empty(), "every hand model has 24 x 7 pictures and a way of holding it %s" % str(bad))
+	var used := {}
+	var doc: Dictionary = DB.read_json("res://data/hands.json", {})
+	for k in ["items", "class", "use", "use_items"]:
+		for id in doc.get(k, {}): used[String(doc[k][id])] = true
+	var unknown: Array = []
+	for hid in used:
+		if not man.has(hid): unknown.append(hid)
+	ok(unknown.is_empty(), "data/hands.json names only models that exist %s" % str(unknown))
+	var stale: Array = []
+	for id in doc.get("items", {}):
+		if not DB.items.has(id): stale.append(id)
+	ok(stale.is_empty(), "and only items that exist %s" % str(stale))
+	# tracks
+	var tracks: Dictionary = DB.read_json("res://assets/chars/hands.json", {})
+	ok(tracks.size() >= 17, "%d figures can hold something" % tracks.size())
+	var wrong: Array = []
+	var nox: Array = []
+	for sid in tracks:
+		var tr: Dictionary = tracks[sid]
+		var cm: Dictionary = DB.manifests["chars"].get(sid, {})
+		var cols := int(tr.get("cols", 0))
+		var fr := float(cm.get("frame", 0))
+		var good := not cm.is_empty() and cols >= 26
+		var ay := float(cm.get("anchor", [0, 0])[1])
+		for g in ["gun1", "gun2", "melee", "fist", "left", "head", "chest"]:
+			var arr: Array = tr.get(g, [])
+			if arr.size() != 8 * cols * 4:
+				good = false
+				break
+			for i in range(0, arr.size(), 4):
+				# a hand may reach a little past the edge of the frame (a blow overhead, a body lying towards the camera)
+				if absf(float(arr[i])) > fr * 5.0 + 80.0 or float(arr[i + 1]) > (fr - ay) * 10.0 + 80.0 or float(arr[i + 1]) < -ay * 10.0 - 200.0 or int(arr[i + 2]) < 0 or int(arr[i + 2]) >= 168:
+					good = false
+					break
+			if not good: break
+		if not good: wrong.append(sid)
+		if cols > 26:
+			var xt := DB.tex("chars/%s_x.png" % sid)
+			var k := int(cm.get("s", 1))
+			if not DB.manifests["chars"].has(sid + "_x") or xt == null or xt.get_width() != int(fr) * k * (cols - 26) or xt.get_height() != int(fr) * k * 8: nox.append(sid)
+	ok(wrong.is_empty(), "every track is complete and stays at its figure's frame %s" % str(wrong))
+	ok(nox.is_empty(), "every figure with extra poses has the sheet for them %s" % str(nox))
+
+func _equip(m: MapView, id: String, slot := "weapon") -> void:
+	var it := G.make_item(id, 1)
+	G.add_item(G.player, it)
+	if G.player["eq"].get(slot) is Dictionary: G.unequip(G.player, slot)
+	G.equip(G.player, it, slot)
+	m.player.rebuild()
+
+func _test_player() -> void:
+	print("the player")
+	var m: MapView = await _enter("roadhouse")
+	var p: Actor = m.player
+	for slot in ["weapon", "weapon2"]:
+		while G.player["eq"].get(slot) is Dictionary: G.unequip(G.player, slot)
+	p.rebuild()
+	await _wait(0.5)
+	ok(p._hand != null and p.hand_model() == "", "empty hands: nothing is shown")
+	ok(p._xname != "" and p._xtex == null, "the player's sheet of extra poses is known and not loaded before it is needed")
+	_equip(m, "pistol_9mm")
+	await _wait(0.12)
+	ok(p._anim == "draw" and p._lock, "equipping a pistol plays the drawing movement (%s)" % p._anim)
+	ok(p._body.texture == p._xtex, "  in the extra poses of the figure")
+	await _wait(0.9)
+	ok(p._anim == "idle" and p.hand_model() == "pistol", "then the pistol is in the hand (%s)" % p.hand_model())
+	ok(p._body.texture == p._btex, "  and the figure is back on its own sheet")
+	ok(p._hand.texture != null and p._hand.region_rect.size.x > 0, "  its picture is set")
+	var tr: Dictionary = Hands.track("tp_player" if String(G.player.get("sprite", "")) == "" else String(G.player["sprite"]))
+	ok(not tr.is_empty(), "the player's figure has tracks (%s)" % String(G.player.get("sprite", "")))
+	# facing: a different picture for each direction, in front of or behind the body as the track says
+	var tiles := {}
+	var order_ok := true
+	var on_track := true
+	for f in 8:
+		p.facing = f
+		p._set_frame(0)
+		tiles[p._hand_tile] = true
+		var i := (f * int(tr["cols"]) + 0) * 4
+		var g: Array = tr["gun1"]
+		if p._hand.position.distance_to(Vector2(float(g[i]), float(g[i + 1])) * 0.1) > 0.01: on_track = false
+		if (int(g[i + 3]) == 1) != (p._hand.get_index() > p._body.get_index()): order_ok = false
+	ok(tiles.size() >= 6, "eight facings use %d different pictures" % tiles.size())
+	ok(on_track, "the pistol sits on the hand in every facing")
+	ok(order_ok, "and is drawn behind the body exactly where the body covers the hand")
+	var behind := 0
+	for i in range(0, (tr["gun1"] as Array).size(), 4):
+		if int(tr["gun1"][i + 3]) == 0: behind += 1
+	ok(behind > 20 and behind < (tr["gun1"] as Array).size() / 4 - 20, "the hand is covered in some frames and free in others (%d covered)" % behind)
+	# the walk: the weapon moves with the hand
+	p.facing = 1
+	var spots := {}
+	for col in range(4, 12):
+		p._set_frame(col)
+		spots[p._hand.position.round()] = true
+	ok(spots.size() >= 5, "while walking the pistol swings with the hand (%d places in 8 frames)" % spots.size())
+	# aiming: the muzzle lies ahead of the hand, in the direction of the shot
+	p.facing = 0
+	p._set_frame(17)
+	var ahead: Vector2 = MapView.w2s(1.0, 0.0).normalized()
+	ok((p.muzzle() - p._hand.position).dot(ahead) > 4.0, "when aiming, the muzzle is ahead of the hand (%.1f px)" % (p.muzzle() - p._hand.position).dot(ahead))
+	ok(p._hand.position.y < -40.0 and p._hand.position.y > -110.0, "  and the hand is at chest height (%.0f px above the feet)" % -p._hand.position.y)
+	p._set_frame(0)
+	# a long gun lies towards the other hand
+	_equip(m, "rifle_hunting")
+	await _wait(1.0)
+	ok(p.hand_model() == "hunting", "a hunting rifle replaces the pistol (%s)" % p.hand_model())
+	ok(p._grip == tr["gun2"], "  and follows the two-handed track")
+	p.facing = 0
+	p._set_frame(17)
+	var mz := (p.muzzle() - p._hand.position).length()
+	ok(mz > 30.0, "  its muzzle is %.0f px from the grip" % mz)
+	p._set_frame(0)
+	# reload
+	var inst: Dictionary = G.player["eq"]["weapon"]
+	inst["ammo"] = 0
+	var w := Rules.weapon_of(inst)
+	G.add_item(G.player, G.make_item(String(w["ammo"]), 10))
+	ok(m.combat.reload(p, true), "reloading works")
+	await _wait(0.15)
+	ok(p._anim == "reload" and p._body.texture == p._xtex, "  and plays the reloading pose (%s)" % p._anim)
+	ok(p.hand_model() == "hunting", "  with the rifle still in the hand")
+	await _wait(1.0)
+	ok(p._anim == "idle", "  then the figure stands again")
+	# using something
+	var drink := ""
+	for id in DB.items:
+		var d: Dictionary = DB.items[id]
+		if String(d.get("type", "")) == "drink" and not d.get("use", {}).is_empty():
+			drink = id
+			break
+	ok(drink != "" and Hands.use_model(drink) == "bottle", "a drink is shown as a bottle (%s)" % drink)
+	var it := G.make_item(drink, 1)
+	G.add_item(G.player, it)
+	ok(G.use_item(G.player, it), "drinking works")
+	await _wait(0.2)
+	ok(p._anim == "use" and p.hand_model() == "bottle", "  the figure raises a bottle (%s, %s)" % [p._anim, p.hand_model()])
+	await _wait(1.1)
+	ok(p._anim == "idle" and p.hand_model() == "hunting", "  and has the rifle back afterwards (%s)" % p.hand_model())
+	# thrown weapons leave the hand
+	_equip(m, "grenade_frag")
+	await _wait(1.0)
+	ok(p.hand_model() == "grenade", "a grenade is held in the hand (%s)" % p.hand_model())
+	p.strike(Rules.weapon(G.player))
+	await _wait(0.1)
+	ok(p._anim == "throw" and p.hand_model() == "grenade", "throwing starts with the grenade in the hand")
+	await _wait(0.2)
+	ok(p.hand_model() == "", "  halfway it has left the hand")
+	await _wait(0.5)
+	ok(p._anim == "idle" and p.hand_model() == "grenade", "  the next one is taken up afterwards")
+	# a movement that is cut short still ends right
+	_equip(m, "machete")
+	await _wait(0.12)
+	p.play("hit")
+	ok(p.hand_model() == "machete", "a drawing movement cut short by a hit still leaves the weapon in the hand (%s)" % p.hand_model())
+	ok(p._grip == tr["melee"], "  a blade stands up out of the fist")
+	await _wait(0.6)
+	# putting away
+	G.unequip(G.player, "weapon")
+	while G.player["eq"].get("weapon") is Dictionary: G.unequip(G.player, "weapon")
+	p.rebuild()
+	await _wait(0.15)
+	ok(p._anim == "holster" and p.hand_model() == "machete", "unequipping plays the putting-away movement (%s)" % p._anim)
+	await _wait(0.8)
+	ok(p._anim == "idle" and p.hand_model() == "", "then the hand is empty")
+	# knuckles
+	_equip(m, "knuckles")
+	await _wait(0.5)
+	ok(p.hand_model() == "" and p._anim == "idle", "brass knuckles show nothing and play nothing")
+	G.unequip(G.player, "weapon")
+	# walking is never interrupted by taking a weapon out
+	_equip(m, "pistol_9mm")
+	p.moving = true
+	p._sync_hand()
+	ok(p.hand_model() == "pistol" and not p._lock, "on the move the weapon appears without stopping the walk")
+	p.moving = false
+
+func _test_people() -> void:
+	print("other people")
+	var m: MapView = main.game.map
+	var guard := _actor(m, "rh_tessen")
+	var civ := _actor(m, "rh_henk")
+	var bandit := _actor(m, "rh_collector")
+	ok(guard != null and civ != null and bandit != null, "the roadhouse people are there")
+	if guard == null or civ == null or bandit == null: return
+	await _wait(0.4)
+	ok(guard.hand_model() == "shotgun", "the guard carries his coach gun openly (%s)" % guard.hand_model())
+	ok(civ.hand_model() == "", "the mechanic keeps his wrench put away")
+	ok(civ._hand != null and Hands.of(civ.c) == "wrench", "  although he has one")
+	# he stands in his workshop: from outside he is not seen, so the wrench is simply there, without a movement
+	civ.stop()
+	await _wait(0.6)
+	var unseen := civ.veiled or not civ.visible
+	civ.hostile_now = true
+	civ._hand_t = 0.0
+	await _wait(0.12)
+	ok(civ.hand_model() == "wrench" if unseen else civ._anim == "draw", "turned hostile, he takes it out (%s, %s)" % [civ._anim, "unseen" if unseen else "seen"])
+	await _wait(0.8)
+	ok(civ.hand_model() == "wrench", "  and holds it")
+	civ.hostile_now = false
+	civ._hand_t = 0.0
+	await _wait(1.0)
+	ok(civ.hand_model() == "", "calmed down, he puts it away again")
+	# the same out in the yard, where he is seen: with the movements. (Made a guard here and not an enemy: an enemy
+	# beside the player starts a fight, and a blow in progress would decide what his hand shows.)
+	civ.teleport(m.free_hex_near(m.player.hex + Vector2i(2, -2)))
+	civ.wander_t = 30.0
+	await _wait(0.5)
+	ok(civ.visible and not civ.veiled and not civ.moving and not m.in_combat, "out in the yard he is seen")
+	var was_ai = civ.c.get("ai", "")
+	civ.c["ai"] = "guard"
+	civ._sync_hand()
+	ok(civ._anim == "draw", "on guard, he takes the wrench out with the drawing movement (%s)" % civ._anim)
+	await _wait(0.8)
+	ok(civ.hand_model() == "wrench" and civ._grip == Hands.track("tp_villager_m")["melee"], "  and holds it upright in the fist")
+	civ.c["ai"] = was_ai
+	civ._sync_hand()
+	ok(civ._anim == "holster" and civ.hand_model() == "wrench", "off guard, he puts it away with a movement (%s)" % civ._anim)
+	await _wait(0.9)
+	ok(civ.hand_model() == "" and civ._anim != "holster", "  and his hand is empty")
+	if bandit.hostile_now: ok(bandit.hand_model() == "shotgun", "the tax collector, an enemy, has his gun out")
+	else: ok(bandit.hand_model() == "", "the tax collector, not hostile yet, has his gun put away")
+	# veiled figures are not shown through a wall: the hand must not be drawn either
+	guard.set_veiled(true)
+	ok(not guard._hand.visible, "somebody hidden inside a house shows no weapon")
+	guard.set_veiled(false)
+	ok(guard._hand.visible, "  and shows it again when seen")
+	# the dead drop it
+	guard.die()
+	ok(guard.hand_model() == "", "a dead man holds nothing")
+	await _wait(0.9)
+	ok(guard.hand_model() == "", "  and it stays that way")
+	# figures without hands still finish every animation
+	var sow := _actor(m, "rh_sow")
+	ok(sow != null and sow._hand == null, "the sow has no hand")
+	if sow != null:
+		var done := [0]
+		for an in ["reload", "use", "draw", "holster", "throw"]:
+			sow.play(an, func(): done[0] += 1)
+			await _wait(1.0)
+		ok(done[0] == 5, "  and finishes all five hand movements without one (%d)" % done[0])
+		sow.use_item("bandage")
+		await _wait(1.0)
+		ok(sow._anim == "idle" or sow._anim == "graze" or sow._anim == "walk", "  using an item leaves it standing (%s)" % sow._anim)
+
+func _ready() -> void:
+	await get_tree().process_frame
+	G.reset()
+	G.state["player"] = G.new_player({"name": "Kessler", "background": "watchman", "tags": ["pistols", "medicine", "persuasion"]})
+	_test_data()
+	await _test_player()
+	await _test_people()
+	if fails == 0: print("HANDS OK")
+	else: print("HANDS FAILED: ", fails)
+	get_tree().quit()

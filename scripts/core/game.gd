@@ -566,6 +566,7 @@ func use_item(c: Dictionary, it: Dictionary) -> bool:
 	sv_used(c, it["id"], u)      # A10: dependency per chem family ("addict"), bad water, medicines acting on related conditions
 	if c == player and u.has("do"): run(u["do"])
 	Audio.sfx(u.get("sfx", "pickup"))
+	if mapview != null and mapview.has_method("item_used"): mapview.item_used(c, String(it["id"]))
 	remove_inst(c, it, 1)
 	return true
 

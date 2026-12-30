@@ -7,6 +7,30 @@ func _arg(name: String, default := "") -> String:
 		if a.begins_with("--%s=" % name): return a.substr(name.length() + 3)
 	return default
 
+func _lineup(m: MapView, spec: String) -> void:
+	## --lineup="sprite:item:facing:column;..."  figures standing still in rows of eight around the player, each with an
+	## item in the hand, a facing (0-7) and a column of its sheet: to look at weapons in the hand. "-" as item = nothing.
+	var i := 0
+	m.player.visible = false
+	for e in spec.split(";"):
+		var f := e.split(":")
+		if f.size() < 4: continue
+		var c: Dictionary = G.player.duplicate(true)
+		c["id"] = "lineup%d" % i
+		c["sprite"] = f[0]
+		c["eq"] = {}
+		c.erase("tint")
+		if f[1] != "-": c["eq"]["weapon"] = G.make_item(f[1], 1)
+		var a := Actor.new()
+		var row := i / 8
+		var k := i % 8 - 4
+		a.setup(m, c, m.player.hex + Vector2i(k + row * 3 - 1, -k + row * 3 - 1), {"face": int(f[2])})
+		m._ysort.add_child(a)
+		a._sync_hand(true)
+		a._set_frame(int(f[3]))
+		a.set_process(false)
+		i += 1
+
 func _ready() -> void:
 	await get_tree().process_frame
 	Hints.muted = _arg("hints", "0") != "1"      # --hints=1: let the tutorial hints appear in the picture
@@ -33,6 +57,7 @@ func _ready() -> void:
 	if _arg("zoom") != "": m.cam.zoom = Vector2.ONE * float(_arg("zoom"))
 	if _arg("keep", "0") == "0": gs.close_window()
 	if _arg("do") != "": G.run(_arg("do").split(";"))
+	if _arg("lineup") != "": _lineup(m, _arg("lineup"))
 	if _arg("win") != "": gs.open_window(_arg("win"))
 	if _arg("nohud", "0") == "1":      # a clean picture of the world (intro slides, key art): no console, no quest markers
 		gs.hud.visible = false

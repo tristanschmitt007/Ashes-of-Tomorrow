@@ -1,0 +1,362 @@
+{
+ "axe": {
+  "bore": -0.0,
+  "hold": "melee",
+  "length": 0.8,
+  "pitches": 7,
+  "s": 2,
+  "tile": 112,
+  "tip": 0.688,
+  "yaws": 24
+ },
+ "ball_pistol": {
+  "bore": 0.038,
+  "hold": "gun1",
+  "length": 0.27,
+  "pitches": 7,
+  "s": 2,
+  "tile": 48,
+  "tip": 0.216,
+  "yaws": 24
+ },
+ "bandage": {
+  "bore": -0.0,
+  "hold": "gun1",
+  "length": 0.09,
+  "pitches": 7,
+  "s": 2,
+  "tile": 32,
+  "tip": 0.045,
+  "yaws": 24
+ },
+ "bat": {
+  "bore": -0.0,
+  "hold": "melee",
+  "length": 0.85,
+  "pitches": 7,
+  "s": 2,
+  "tile": 120,
+  "tip": 0.765,
+  "yaws": 24
+ },
+ "bottle": {
+  "bore": -0.0,
+  "hold": "melee",
+  "length": 0.28,
+  "pitches": 7,
+  "s": 2,
+  "tile": 48,
+  "tip": 0.196,
+  "yaws": 24
+ },
+ "can": {
+  "bore": -0.0,
+  "hold": "melee",
+  "length": 0.11,
+  "pitches": 7,
+  "s": 2,
+  "tile": 32,
+  "tip": 0.055,
+  "yaws": 24
+ },
+ "chainblade": {
+  "bore": -0.0,
+  "hold": "melee",
+  "length": 0.85,
+  "pitches": 7,
+  "s": 2,
+  "tile": 120,
+  "tip": 0.782,
+  "yaws": 24
+ },
+ "club": {
+  "bore": -0.0,
+  "hold": "melee",
+  "length": 0.75,
+  "pitches": 7,
+  "s": 2,
+  "tile": 104,
+  "tip": 0.66,
+  "yaws": 24
+ },
+ "coil": {
+  "bore": 0.042,
+  "hold": "gun2",
+  "length": 1.05,
+  "pitches": 7,
+  "s": 2,
+  "tile": 120,
+  "tip": 0.766,
+  "yaws": 24
+ },
+ "crossbow": {
+  "bore": 0.041,
+  "hold": "gun2",
+  "length": 0.82,
+  "pitches": 7,
+  "s": 2,
+  "tile": 96,
+  "tip": 0.574,
+  "yaws": 24
+ },
+ "crowbar": {
+  "bore": -0.0,
+  "hold": "melee",
+  "length": 0.72,
+  "pitches": 7,
+  "s": 2,
+  "tile": 104,
+  "tip": 0.619,
+  "yaws": 24
+ },
+ "flamer": {
+  "bore": 0.095,
+  "hold": "gun2",
+  "length": 0.95,
+  "pitches": 7,
+  "s": 2,
+  "tile": 128,
+  "tip": 0.827,
+  "yaws": 24
+ },
+ "grenade": {
+  "bore": -0.0,
+  "hold": "fist",
+  "length": 0.11,
+  "pitches": 7,
+  "s": 2,
+  "tile": 32,
+  "tip": 0.061,
+  "yaws": 24
+ },
+ "grenade_emp": {
+  "bore": -0.0,
+  "hold": "fist",
+  "length": 0.12,
+  "pitches": 7,
+  "s": 2,
+  "tile": 32,
+  "tip": 0.066,
+  "yaws": 24
+ },
+ "grenade_plasma": {
+  "bore": -0.0,
+  "hold": "fist",
+  "length": 0.12,
+  "pitches": 7,
+  "s": 2,
+  "tile": 32,
+  "tip": 0.066,
+  "yaws": 24
+ },
+ "grenade_smoke": {
+  "bore": -0.0,
+  "hold": "fist",
+  "length": 0.13,
+  "pitches": 7,
+  "s": 2,
+  "tile": 32,
+  "tip": 0.072,
+  "yaws": 24
+ },
+ "hammer": {
+  "bore": -0.0,
+  "hold": "melee",
+  "length": 0.95,
+  "pitches": 7,
+  "s": 2,
+  "tile": 128,
+  "tip": 0.817,
+  "yaws": 24
+ },
+ "hunting": {
+  "bore": 0.022,
+  "hold": "gun2",
+  "length": 1.12,
+  "pitches": 7,
+  "s": 2,
+  "tile": 112,
+  "tip": 0.784,
+  "yaws": 24
+ },
+ "knife": {
+  "bore": -0.0,
+  "hold": "melee",
+  "length": 0.32,
+  "pitches": 7,
+  "s": 2,
+  "tile": 48,
+  "tip": 0.262,
+  "yaws": 24
+ },
+ "lamp": {
+  "bore": -0.0,
+  "hold": "gun1",
+  "length": 0.2,
+  "pitches": 7,
+  "s": 2,
+  "tile": 40,
+  "tip": 0.14,
+  "yaws": 24
+ },
+ "laser": {
+  "bore": 0.095,
+  "hold": "gun2",
+  "length": 0.95,
+  "pitches": 7,
+  "s": 2,
+  "tile": 104,
+  "tip": 0.627,
+  "yaws": 24
+ },
+ "launcher": {
+  "bore": 0.088,
+  "hold": "gun2",
+  "length": 1.1,
+  "pitches": 7,
+  "s": 2,
+  "tile": 104,
+  "tip": 0.638,
+  "yaws": 24
+ },
+ "lmg": {
+  "bore": 0.103,
+  "hold": "gun2",
+  "length": 1.15,
+  "pitches": 7,
+  "s": 2,
+  "tile": 120,
+  "tip": 0.77,
+  "yaws": 24
+ },
+ "mace": {
+  "bore": -0.0,
+  "hold": "melee",
+  "length": 0.8,
+  "pitches": 7,
+  "s": 2,
+  "tile": 112,
+  "tip": 0.704,
+  "yaws": 24
+ },
+ "machete": {
+  "bore": -0.0,
+  "hold": "melee",
+  "length": 0.62,
+  "pitches": 7,
+  "s": 2,
+  "tile": 88,
+  "tip": 0.558,
+  "yaws": 24
+ },
+ "pistol": {
+  "bore": 0.05,
+  "hold": "gun1",
+  "length": 0.25,
+  "pitches": 7,
+  "s": 2,
+  "tile": 48,
+  "tip": 0.2,
+  "yaws": 24
+ },
+ "plasma_pistol": {
+  "bore": 0.048,
+  "hold": "gun1",
+  "length": 0.3,
+  "pitches": 7,
+  "s": 2,
+  "tile": 56,
+  "tip": 0.249,
+  "yaws": 24
+ },
+ "power_fist": {
+  "bore": -0.0,
+  "hold": "fist",
+  "length": 0.42,
+  "pitches": 7,
+  "s": 2,
+  "tile": 64,
+  "tip": 0.126,
+  "yaws": 24
+ },
+ "revolver": {
+  "bore": 0.054,
+  "hold": "gun1",
+  "length": 0.27,
+  "pitches": 7,
+  "s": 2,
+  "tile": 48,
+  "tip": 0.232,
+  "yaws": 24
+ },
+ "rifle": {
+  "bore": 0.046,
+  "hold": "gun2",
+  "length": 0.92,
+  "pitches": 7,
+  "s": 2,
+  "tile": 96,
+  "tip": 0.616,
+  "yaws": 24
+ },
+ "rifle_star": {
+  "bore": 0.046,
+  "hold": "gun2",
+  "length": 0.92,
+  "pitches": 7,
+  "s": 2,
+  "tile": 96,
+  "tip": 0.616,
+  "yaws": 24
+ },
+ "shotgun": {
+  "bore": 0.039,
+  "hold": "gun2",
+  "length": 0.98,
+  "pitches": 7,
+  "s": 2,
+  "tile": 104,
+  "tip": 0.666,
+  "yaws": 24
+ },
+ "smg": {
+  "bore": 0.031,
+  "hold": "gun2",
+  "length": 0.62,
+  "pitches": 7,
+  "s": 2,
+  "tile": 72,
+  "tip": 0.415,
+  "yaws": 24
+ },
+ "sniper": {
+  "bore": 0.035,
+  "hold": "gun2",
+  "length": 1.18,
+  "pitches": 7,
+  "s": 2,
+  "tile": 120,
+  "tip": 0.826,
+  "yaws": 24
+ },
+ "spear": {
+  "bore": -0.0,
+  "hold": "melee",
+  "length": 1.85,
+  "pitches": 7,
+  "s": 2,
+  "tile": 160,
+  "tip": 1.073,
+  "yaws": 24
+ },
+ "wrench": {
+  "bore": -0.0,
+  "hold": "melee",
+  "length": 0.5,
+  "pitches": 7,
+  "s": 2,
+  "tile": 72,
+  "tip": 0.425,
+  "yaws": 24
+ }
+}

@@ -7,7 +7,12 @@ signal step_done
 signal footfall                         # a foot comes down in the walk cycle (frames 0 and 4 of 8): the moment for a step sound
 
 const ANIMS := {"idle": [0, 4, 3.0, true], "walk": [4, 8, 11.0, true], "melee": [12, 4, 10.0, false], "shoot": [16, 3, 9.0, false], "hit": [19, 2, 7.0, false], "death": [21, 5, 8.0, false],
-	"graze": [0, 4, 3.0, true]}      # animals whose sheet has a "graze" block in the manifest play that, the others stand
+	"graze": [0, 4, 3.0, true],      # animals whose sheet has a "graze" block in the manifest play that, the others stand
+	# with the thing in the hand. The first entry may be a list of columns; columns from XCOL on are the extra poses of
+	# the sheet <id>_x (tools/art_tripo_chars.py --extra). A figure without them stands still for that time.
+	"draw": [[26, 27, 28, 27], 4, 9.0, false], "holster": [[27, 28, 27, 26], 4, 9.0, false],
+	"reload": [[29, 30, 31, 30, 29], 5, 7.0, false], "use": [[32, 33, 34, 33, 32], 5, 6.0, false], "throw": [12, 4, 10.0, false]}
+const XCOL := 26                        # first column of the extra poses
 
 var c: Dictionary = {}                 # character data
 var map                                # MapView
@@ -39,6 +44,18 @@ var _lock := false                     # one-shot animation playing
 var _bar: Node2D
 var _on_done: Callable
 var veiled := false                    # not drawn: inside a house that is shown thin from outside (ext/ambient.gd). Logic is untouched.
+# what the right hand holds (scripts/systems/hands.gd): a second sprite laid on the hand of the figure, frame by frame
+var _hand: Sprite2D
+var _hand_id := ""                     # hand model shown now, "" = empty hand
+var _hand_inf: Dictionary = {}
+var _hand_tile := 0
+var _hand_t := 0.0
+var _trk: Dictionary = {}              # hand, head and chest of this figure in every frame
+var _grip: Array = []                  # the part of _trk the model in the hand follows
+var _plan: Array = []                  # during a one-shot animation: [frame, hand model] in order, shown when the frame comes
+var _btex: Texture2D                   # the sheet, and the sheet of its extra poses
+var _xtex: Texture2D
+var _xname := ""                       # that sheet's name; it is loaded when one of its poses is first shown
 
 func setup(m, chr: Dictionary, h: Vector2i, placement: Dictionary = {}) -> void:
 	map = m; c = chr; hex = h; def = placement
@@ -82,11 +99,28 @@ func _build() -> void:
 				if layer != "": _mk(layer, anchor)
 	var sc := float(c.get("scale", 1.0))
 	scale = Vector2(sc, sc)
+	_btex = _body.texture
+	_xtex = null
+	_xname = ""
+	_hand = null
+	_trk = Hands.track(sprite_id)
+	if not _trk.is_empty():
+		_xname = (sprite_id + "_x") if DB.manifests["chars"].has(sprite_id + "_x") else ""
+		_hand = Sprite2D.new()
+		_hand.region_enabled = true
+		_hand.modulate = _body.modulate
+		add_child(_hand)
+		var keep := _hand_id                          # a rebuild keeps what was in the hand; _sync_hand() then draws the new thing
+		_hand_id = "-"
+		show_hand(keep)
 	_bar = _Bar.new()
 	_bar.actor = self
 	_bar.position = Vector2(0, -_frame * 0.78)
 	add_child(_bar)
 	_set_frame(0)
+	if _hand != null and not _hand_known:
+		_hand_known = true
+		_sync_hand.call_deferred(true)                # whoever set this actor up has decided by then whether it is an enemy
 	if veiled:
 		veiled = false
 		set_veiled(true)
@@ -120,6 +154,78 @@ func rebuild() -> void:
 	var f := _cur_frame
 	_build()
 	_set_frame(f)
+	_hand_t = 0.0
+
+# ---------------------------------------------------------------- the thing in the hand
+var _hand_known := false
+
+func carried() -> String:
+	## Hand model of what the figure has in its hand: the player and companions carry their weapon openly, as do
+	## enemies and guards; everybody else takes it out when a fight starts and puts it away afterwards.
+	if dead or _trk.is_empty() or c.get("unconscious", false): return ""
+	var hid := Hands.of(c)
+	if hid == "": return ""
+	if c.get("team", "") == "player" or hostile_now or String(c.get("ai", "")) == "guard": return hid
+	if map != null and map.get("combat") != null and map.combat.active and map.combat.order.has(self): return hid
+	return ""
+
+func hand_model() -> String:
+	return _hand_id
+
+func show_hand(hid: String) -> void:
+	## Puts a hand model into the hand at once ("" empties it).
+	if _hand == null or hid == _hand_id: return
+	_hand_id = hid
+	_hand_inf = Hands.info(hid) if hid != "" else {}
+	_grip = Hands.grip(_trk, hid) if hid != "" else []
+	if _hand_inf.is_empty() or _grip.is_empty():
+		_hand_id = ""
+		_hand.texture = null
+		return
+	_hand.texture = DB.tex("hands/%s.png" % hid)
+	var k := float(_hand_inf.get("s", 1))
+	_hand.scale = Vector2(1.0 / k, 1.0 / k)
+	_place_hand(_cur_frame)
+
+func _place_hand(col: int) -> void:
+	var cols := int(_trk.get("cols", XCOL))
+	var i := (facing * cols + (col if col < cols else 0)) * 4
+	if i + 3 >= _grip.size(): return
+	_hand.position = Vector2(float(_grip[i]), float(_grip[i + 1])) * 0.1
+	_hand_tile = int(_grip[i + 2])
+	var t := float(_hand_inf["tile"]) * float(_hand_inf.get("s", 1))
+	_hand.region_rect = Rect2((_hand_tile % Hands.YAWS) * t, (_hand_tile / Hands.YAWS) * t, t, t)
+	# before or behind the body: by the order of the children, so that the figure stays one thing for the map's sorting
+	var front := int(_grip[i + 3]) == 1
+	if front != (_hand.get_index() > _body.get_index()): move_child(_hand, _body.get_index())
+
+func _sync_hand(at_once := false) -> void:
+	## Brings the hand in line with what the figure carries: taken out or put away with a movement when it changes.
+	if _hand == null: return
+	var want := carried()
+	if want == _hand_id: return
+	if at_once or _lock or moving or veiled or not visible or dead:
+		show_hand(want)
+	elif want == "":
+		play("holster", Callable(), [[2, ""]])
+	else:
+		play("draw", Callable(), [[0, ""], [1, want]])
+
+func strike(w: Dictionary) -> void:
+	## The movement of an attack with weapon "w": a blow, a shot, or a throw whose missile leaves the hand halfway.
+	if (w.get("flags", []) as Array).has("thrown"): play("throw", Callable(), [[2, ""]])
+	else: play("melee" if w.get("melee", false) else "shoot")
+
+func use_item(item_id: String) -> void:
+	## Shows the figure using something: a bottle, a tin or a dressing comes up in its hands, then the weapon is back.
+	if dead or moving or _body == null: return
+	play("use", Callable(), [[0, Hands.use_model(item_id)]] if _hand != null else [])
+
+func muzzle() -> Vector2:
+	## Where a shot leaves, in the actor's own coordinates: the tip of the weapon in the hand, else chest height.
+	if _hand != null and _hand_id != "": return _hand.position + Hands.tip(_hand_id, _hand_tile)
+	var dirv := MapView.w2s(cos(facing * PI / 4.0), sin(facing * PI / 4.0)).normalized()
+	return Vector2(0, -_frame * 0.42) + dirv * 30.0
 
 var _cur_frame := 0
 var _run: Array = []                    # manifest "run": [first column, frames] of a gallop, used when the actor moves fast
@@ -129,15 +235,28 @@ var _walk_fi := -1                      # last frame of the walk cycle that was 
 const WALK_REF := 3.25                  # hexes per second at which the walk cycle plays at its drawn speed
 func _set_frame(col: int) -> void:
 	_cur_frame = col
+	var x := col >= XCOL
+	var bc := 0 if x else col              # layers and figures without extra poses stand still meanwhile
 	for s in _layers:
 		var k: float = s.get_meta("k", 1.0)
-		s.region_rect = Rect2(col * _frame * k, facing * _frame * k, _frame * k, _frame * k)
+		s.region_rect = Rect2(bc * _frame * k, facing * _frame * k, _frame * k, _frame * k)
+	if x and _xtex == null and _xname != "" and _body != null: _xtex = DB.tex("chars/%s.png" % _xname)
+	if _xtex != null and _body != null:
+		var want: Texture2D = _xtex if x else _btex
+		if _body.texture != want: _body.texture = want
+		if x:
+			var k: float = _body.get_meta("k", 1.0)
+			_body.region_rect = Rect2((col - XCOL) * _frame * k, facing * _frame * k, _frame * k, _frame * k)
+	if _hand != null and _hand_id != "": _place_hand(col)
 
-func play(anim: String, on_done := Callable()) -> void:
+func play(anim: String, on_done := Callable(), plan: Array = []) -> void:
 	if dead and anim != "death": return
+	if _plan.size() > 0: show_hand(String(_plan[-1][1]))      # a movement that is cut short still ends with the right thing in the hand
 	_anim = anim; _t = 0.0
 	_lock = not ANIMS[anim][3]
 	_on_done = on_done
+	_plan = plan
+	if anim == "death": show_hand("")
 
 func face_to(target_world: Vector2) -> void:
 	var d := target_world - MapView.hex_center(hex)
@@ -182,10 +301,20 @@ func _process(dt: float) -> void:
 			_lock = false
 			var cb := _on_done
 			_on_done = Callable()
+			_plan = []
 			if _anim != "death":
 				_anim = "walk" if moving else "idle"; _t = 0.0
+				_sync_hand(true)
 			if cb.is_valid(): cb.call()
-	_set_frame(int(a[0]) + fi)
+	while _plan.size() > 0 and fi >= int(_plan[0][0]):
+		show_hand(String(_plan[0][1]))
+		_plan.pop_front()
+	_set_frame(int(a[0][fi]) if a[0] is Array else int(a[0]) + fi)
+	if _hand != null and not _lock and not dead:
+		_hand_t -= dt
+		if _hand_t <= 0.0:
+			_hand_t = 0.2
+			_sync_hand()
 	if moving:
 		_mt += dt * speed * pace * (0.55 if sneaking else 1.0)      # A14: pace
 		if _mt >= 1.0:
@@ -305,7 +434,6 @@ func bark(text: String) -> void:
 	tw.tween_callback(l.queue_free)
 
 func flash() -> void:
-	var dirv := MapView.w2s(cos(facing * PI / 4.0), sin(facing * PI / 4.0)).normalized()
 	var p := Polygon2D.new()
 	var pts := PackedVector2Array()
 	for i in 10:
@@ -313,7 +441,7 @@ func flash() -> void:
 		pts.append(Vector2(cos(ang), sin(ang)) * (14.0 if i % 2 == 0 else 5.0))
 	p.polygon = pts
 	p.color = Color(1.0, 0.86, 0.5, 0.95)
-	p.position = Vector2(0, -_frame * 0.42) + dirv * 30.0
+	p.position = muzzle()
 	var mat := CanvasItemMaterial.new(); mat.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
 	p.material = mat
 	add_child(p)

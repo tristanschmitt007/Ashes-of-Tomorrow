@@ -269,6 +269,214 @@ else:
     for p in (0.25, 0.5, 0.75, 0.95, 1.0): plan.append(('walk', a + (b - a) * (0.1 + 0.2 * p), roll(p)))
 assert len(plan) == NCOL, len(plan)
 
+# ---------------------------------------------------------------- hands, head and chest (--hands) and the extra poses (--extra)
+# A weapon is not painted into a figure's sheet: the game lays a picture of it over the hand (assets/hands/, made by
+# tools/art_hands.py), and so can show every weapon on every figure. For that it has to know, for each frame of the
+# sheet, where the hand is on the picture, which way the weapon points and whether the body hides it. --hands works that
+# out from the skeleton (nothing is rendered) and writes it to assets/chars/hands.json. The same goes for the head and
+# the chest, which helmets and vests are laid on.
+# --extra renders the poses the clips do not have (drawing a weapon, reloading, using something in the hands) into
+# <id>_x.webp: 9 more columns, numbered on from the main sheet (26-28 draw, 29-31 reload, 32-34 use).
+HANDS = bool(opt('--hands', False)); EXTRA = bool(opt('--extra', False))
+XCOLS = 0
+if (HANDS or EXTRA) and not (BEAST or QUAD or STATIC) and has('fire') and has('idle'):
+    LARM = [b.name for b in arm.pose.bones if b.name.startswith('L_') and any(t in b.name for t in ('Clavicle', 'Upperarm', 'Forearm', 'Hand', 'Thumb', 'Index', 'Mid', 'Ring', 'Pinky', 'Elbow'))]
+    def basis(clip, f):
+        set_clip(clip); sc.frame_set(int(f), subframe=f - int(f)); bpy.context.view_layer.update()
+        return {b.name: b.matrix_basis.copy() for b in arm.pose.bones}
+    _ilo = set_clip('idle')[0]; _flo, _fhi = set_clip('fire')
+    P_IDLE = basis('idle', _ilo); P_AIM = basis('fire', _flo)
+    def blend(t, only=None, base=None):
+        """The standing pose turned into the aiming pose by t (0..1); only: just these bones, the rest stays `base`."""
+        def f():
+            ad.action = None
+            for b in arm.pose.bones:
+                if only is not None and b.name not in only: b.matrix_basis = (base or P_IDLE)[b.name]
+                else: b.matrix_basis = P_IDLE[b.name].lerp(P_AIM[b.name], t)
+            bpy.context.view_layer.update()
+        return f
+    for t in (0.34, 0.68, 1.0): plan.append(('@', blend(t), None))                            # draw (holster: backwards)
+    for t in (0.45, 0.0, 0.55): plan.append(('@', blend(t, LARM, P_AIM), None))                # reload: the left hand goes to the belt and comes back
+    for t in (0.55, 0.9, 0.6): plan.append(('@', blend(t), None))                              # use: both hands come up in front of the chest
+    XCOLS = 9
+    _pose0 = pose
+    def pose(clip, f, yaw_k, extra=None):
+        if clip != '@': return _pose0(clip, f, yaw_k, extra)
+        f()                                                                                    # (the blend sits in the frame slot)
+        hp = bone_pos(hipn)
+        arm.location = (-S * hp.x, -S * hp.y, 0); arm.rotation_euler = (0, 0, 0); arm.scale = (S, S, S)
+        pivot.rotation_euler = (0, 0, -math.radians(yaw_k * 45) + math.radians(YAW))
+
+def _world_verts():
+    dg = bpy.context.evaluated_depsgraph_get(); pts = []; tris = []; n0 = 0
+    for m in meshes:
+        ev = m.evaluated_get(dg); me = ev.to_mesh(); me.calc_loop_triangles()
+        co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co)
+        M = np.array(ev.matrix_world); pts.append(co.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3])
+        tr = np.empty(len(me.loop_triangles) * 3, np.int32); me.loop_triangles.foreach_get('vertices', tr); tris.append(tr.reshape(-1, 3) + n0)
+        n0 += len(me.vertices); ev.to_mesh_clear()
+    return np.concatenate(pts), np.concatenate(tris)
+
+if HANDS or EXTRA:
+    # The sheet in the game was rendered at some height and yaw that nobody wrote down: both are read back from it.
+    RV = np.array(right); UV = np.array(up); BV = np.array(back)
+    def project(P): return np.stack([P @ RV * PX, -(P @ UV) * PX], axis=1)           # logical px from the anchor
+    sheet_path = next((os.path.join(OUT, out_id + e) for e in ('.webp', '.png') if os.path.exists(os.path.join(OUT, out_id + e))), None)
+    if sheet_path and not opt('--nofit', False):
+        Image.MAX_IMAGE_PIXELS = None
+        sh = Image.open(sheet_path).convert('RGBA'); kk = sh.width / (FRAME * NCOL if abs(sh.width / (FRAME * NCOL) - round(sh.width / (FRAME * NCOL))) < 0.01 else FRAME * 26)
+        kk = int(round(kk))
+        def alpha(k_):
+            a = np.asarray(sh.crop((0, k_ * FRAME * kk, FRAME * kk, (k_ + 1) * FRAME * kk)).resize((FRAME, FRAME), Image.BOX))[:, :, 3] > 60
+            return a
+        def mask(k_):
+            pose(*plan[0][:2], k_, plan[0][2]); bpy.context.view_layer.update()
+            q = project(_world_verts()[0]) + np.array(ANCH)
+            m = np.zeros((FRAME, FRAME), bool); xi = np.clip(q[:, 0].round().astype(int), 0, FRAME - 1); yi = np.clip(q[:, 1].round().astype(int), 0, FRAME - 1)
+            m[yi, xi] = True
+            m[1:] |= m[:-1].copy(); m[:, 1:] |= m[:, :-1].copy()
+            return m, q
+        best = None
+        for yw in ((YAW,) if opt('--yaw', None) is not None else (0, 90, 180, 270)):
+            YAW = yw
+            for it in range(3):                                                                # height: the top of the figure above its feet
+                r = []
+                for k_ in (0, 2, 5):
+                    a = alpha(k_); m, q = mask(k_)
+                    r.append((ANCH[1] - np.argwhere(a)[:, 0].min()) / max(1e-6, ANCH[1] - q[:, 1].min()))
+                S *= float(np.mean(r))
+            iou = []
+            for k_ in (0, 1, 3, 6):
+                a = alpha(k_); m, q = mask(k_); iou.append((a & m).sum() / max(1, (a | m).sum()))
+            if best is None or np.mean(iou) > best[0]: best = (float(np.mean(iou)), yw, S)
+        _, YAW, S = best
+        print('fit %s: height %.3f m, yaw %d, silhouette overlap %.2f' % (out_id, S * h0, YAW, best[0]), flush=True)
+        if best[0] < 0.55: print('WARNING: the model does not match the sheet (overlap %.2f)' % best[0], flush=True)
+
+if HANDS:
+    from mathutils.bvhtree import BVHTree
+    B = arm.data.bones
+    def bn(*names):
+        for n_ in names:
+            if n_ in arm.pose.bones: return n_
+        return None
+    RH, LH, HEAD, CHEST = bn('R_Hand'), bn('L_Hand'), bn('Head'), bn('Spine02', 'Spine01')
+    if not (RH and LH and HEAD and CHEST): raise SystemExit('no hand, head or chest bone in %s' % glb)
+    def kid(hand, key):
+        return next((b.name for b in arm.pose.bones[hand].children if key in b.name), None)
+    # which way the figure looks in its rest pose: from heel to toe
+    foot = bn('L_Foot'); toe = bn('L_ToeBase')
+    FR = (B[toe].head_local - B[foot].head_local) if foot and toe else Vector((1, 0, 0))
+    FR.z = 0; FR.normalize()
+    def loc_dir(bone, v): return (B[bone].matrix_local.to_3x3().inverted() @ v).normalized()
+    HEAD_F, HEAD_U = loc_dir(HEAD, FR), loc_dir(HEAD, Vector((0, 0, 1)))
+    CH_F, CH_U = loc_dir(CHEST, FR), loc_dir(CHEST, Vector((0, 0, 1)))
+    def tile(f, u):
+        """Which picture of the 24 x 7 set shows something pointing along f (u: its top)."""
+        pi_ = int(round((math.degrees(math.asin(max(-1.0, min(1.0, f.z)))) + 90) / 30))
+        if pi_ in (0, 6): th = math.atan2(u.y, u.x) if f.z < 0 else math.atan2(-u.y, -u.x)
+        else: th = math.atan2(f.y, f.x)
+        return int(round(math.degrees(th) / 15)) % 24 + 24 * pi_
+    TR = {k_: [] for k_ in ('gun1', 'gun2', 'melee', 'fist', 'left', 'head', 'chest')}
+    cols = len(plan)
+    rows = {k_: [[None] * cols for _ in range(8)] for k_ in TR}
+    for ci, (clip, f, extra) in enumerate(plan):
+        pose(clip, f, 0, extra); bpy.context.view_layer.update()
+        MW = arm.matrix_world.copy()
+        def wp(name): return MW @ arm.pose.bones[name].head
+        def wd(name, v): return ((MW @ arm.pose.bones[name].matrix).to_3x3() @ v).normalized()
+        V, T = _world_verts()
+        bvh = BVHTree.FromPolygons([Vector(v) for v in V], [tuple(int(i) for i in t) for t in T])
+        hands = {}
+        for side, hb in (('r', RH), ('l', LH)):
+            wr = wp(hb); mid = kid(hb, 'Mid') or kid(hb, 'Index'); th = kid(hb, 'Thumb')
+            d = (wp(mid) - wr) if mid else wd(hb, Vector((0, 1, 0)))
+            ln = d.length; d = d.normalized()
+            palm = wr + d * ln * 0.75
+            r = (wp(th) - wr) if th else wd(hb, Vector((1, 0, 0)))
+            r = (r - d * r.dot(d)).normalized()
+            hands[side] = (palm, d, r)
+        pr, dr, rr = hands['r']; pl, dl, rl = hands['l']
+        across = pl - pr
+        # a long gun lies towards the other hand while that hand supports it; otherwise it is carried at the side, level
+        # with the ground and a little muzzle down, pointing where the body faces (along the hanging arm it would stand on its muzzle)
+        fwd = wd(CHEST, CH_F); fwd.z = 0
+        fwd = fwd.normalized() if fwd.length > 1e-4 else dr
+        carry = (fwd * math.cos(math.radians(22)) - Vector((0, 0, 1)) * math.sin(math.radians(22))).normalized()
+        aims = 0.12 * S / (1.78 / h0) < across.length < 0.8 and across.normalized().dot(dr) > 0.25
+        two = across.normalized() if aims else carry
+        # a pistol hangs in the right hand; when the figure aims (its clip is a two-handed stance) it is held out in the forward hand
+        one_p, one_d, one_r = (pl, across.normalized(), rl) if aims else (pr, dr, rr)
+        mel = (dr * math.cos(math.radians(68)) + rr * math.sin(math.radians(68))).normalized()
+        head_p = wp(HEAD); chest_p = wp(CHEST)
+        items = {'gun1': (one_p, one_d, one_r, (0.06, 0.13, 0.2)), 'gun2': (pr, two, rr, (-0.2, 0.15, 0.35, 0.55)), 'melee': (pr, mel, dr, (0.2, 0.4, 0.6)),
+                 'fist': (pr, dr, rr, (0.03, 0.08)),
+                 'left': (pl, dl, rl, (0.05, 0.12)), 'head': (head_p, wd(HEAD, HEAD_F), wd(HEAD, HEAD_U), ()), 'chest': (chest_p, wd(CHEST, CH_F), wd(CHEST, CH_U), ())}
+        for k_ in range(8):
+            rz = Matrix.Rotation(-math.radians(k_ * 45), 3, 'Z'); rzi = rz.inverted()
+            for name, (p, f_, u_, samples) in items.items():
+                pk = rz @ p; fk = rz @ f_; uk = rz @ u_
+                uk = (uk - fk * uk.dot(fk)); uk = uk.normalized() if uk.length > 1e-5 else Vector((0, 0, 1))
+                sx = pk.dot(right) * PX; sy = -pk.dot(up) * PX
+                hid = 0
+                for s_ in samples:                                                             # does the body stand between this point and the camera?
+                    q = p + f_ * s_
+                    o = q + (rzi @ back) * 0.03
+                    if bvh.ray_cast(o, rzi @ back, 30.0)[0] is not None: hid += 1
+                front = 1 if (not samples or hid * 2 <= len(samples)) else 0
+                rows[name][k_][ci] = [int(round(sx * 10)), int(round(sy * 10)), tile(fk, uk), front]
+        print('track', ci, flush=True)
+    # sizes the equipment is fitted to
+    sc.frame_set(0); ad.action = None
+    for b in arm.pose.bones: b.matrix_basis = Matrix.Identity(4)
+    bpy.context.view_layer.update()
+    V, _ = _world_verts()
+    top = float(V[:, 2].max()); MW = arm.matrix_world
+    head_z = (MW @ arm.pose.bones[HEAD].head).z
+    lu, ru = bn('L_Upperarm'), bn('R_Upperarm')
+    sw = ((MW @ arm.pose.bones[lu].head) - (MW @ arm.pose.bones[ru].head)).length if lu and ru else 0.36
+    entry = {'cols': cols, 'frame': FRAME, 'head_h': round(top - head_z, 3), 'shoulders': round(sw, 3), 'height': round(S * h0, 3)}
+    if XCOLS: entry['anims'] = {'draw': [NCOL, 3], 'reload': [NCOL + 3, 3], 'use': [NCOL + 6, 3]}; entry['x'] = [NCOL, XCOLS]
+    for name in rows:
+        flat = []
+        for k_ in range(8):
+            for ci in range(cols): flat += rows[name][k_][ci]
+        entry[name] = flat
+    import fcntl
+    hp_ = os.path.join(OUT, 'hands.json')
+    with open(hp_ + '.lock', 'w') as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        allh = json.load(open(hp_)) if os.path.exists(hp_) else {}
+        allh[out_id] = entry
+        with open(hp_, 'w') as fh:
+            fh.write('{\n' + ',\n'.join(' %s: %s' % (json.dumps(k_), json.dumps(allh[k_], separators=(',', ':'))) for k_ in sorted(allh)) + '\n}\n')
+    print('hands', out_id, 'columns', cols, 'head', entry['head_h'], 'shoulders', entry['shoulders'], flush=True)
+    if not EXTRA: sys.exit(0)
+
+if EXTRA:
+    if not XCOLS: raise SystemExit('%s has no idle and fire clip to build the extra poses from' % glb)
+    tmp = '/tmp/tripo_%s_x.png' % out_id
+    xs = Image.new('RGBA', (FRAME * SS * XCOLS, FRAME * SS * 8), (0, 0, 0, 0))
+    for ci in range(XCOLS):
+        clip, f, extra = plan[NCOL + ci]
+        for k_ in range(8):
+            pose(clip, f, k_, extra)
+            sc.render.filepath = tmp; bpy.ops.render.render(write_still=True)
+            xs.paste(Image.open(tmp).convert('RGBA'), (ci * FRAME * SS, k_ * FRAME * SS))
+        print('extra col', ci, flush=True)
+    if TEST:
+        bg = Image.new('RGBA', xs.size, (70, 64, 58, 255)); bg.alpha_composite(xs); bg.convert('RGB').save('/tmp/tripo_test_%s_x.jpg' % out_id, quality=85)
+    else:
+        xs.save(os.path.join(OUT, out_id + '_x.webp'), 'WEBP', quality=92, method=4, alpha_quality=100)
+        import fcntl
+        mp = os.path.join(OUT, 'manifest.json')
+        with open(mp + '.lock', 'w') as lk:
+            fcntl.flock(lk, fcntl.LOCK_EX); man = json.load(open(mp))
+            man[out_id + '_x'] = {'frame': FRAME, 'anchor': list(ANCH), 'layer': 'body', 'bare_head': False, 'flash': False, 'tripo': True, 's': SS, 'first': NCOL}
+            json.dump(man, open(mp, 'w'), indent=1)
+    print('done extra', out_id)
+    sys.exit(0)
+
 tmp = '/tmp/tripo_%s.png' % out_id
 def render():
     sc.render.filepath = tmp; bpy.ops.render.render(write_still=True)

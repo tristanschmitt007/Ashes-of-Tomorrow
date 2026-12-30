@@ -92,6 +92,12 @@ func ti(t: Vector2i) -> int: return t.y * w + t.x
 func is_blocked(t: Vector2i) -> bool: return not inside(t) or blocked[ti(t)] == 1
 func is_opaque(t: Vector2i) -> bool: return not inside(t) or opaque[ti(t)] == 1
 func actor_at(hx: Vector2i): return occ.get(hx)
+func item_used(c: Dictionary, item_id: String) -> void:
+	## Somebody on the map used an item (G.use_item): the figure makes the movement for it.
+	for a in actors:
+		if is_same(a.c, c):
+			a.use_item(item_id)
+			return
 func can_step(a: Actor, hx: Vector2i) -> bool:
 	if is_blocked(hx): return false
 	var o = occ.get(hx)
