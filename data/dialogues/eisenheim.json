@@ -1,0 +1,68 @@
+{
+ "clinic_terminal": {"name": "Clinic computer", "portrait": "computer", "start": [{"if": "quest('main_silence') >= 20", "to": "again"}, {"to": "start"}],
+  "nodes": {
+   "start": {"speaker": "", "text": "The printer hammers out page after page. A paper snake of certificates lies coiled on the tiles. The screen reads:\n\nEISENHEIM CLINIC RECORDS - BATCH JOB 0317 - 211 OF 213", "options": [
+     {"text": "Read the top certificate.", "to": "read"},
+     {"text": "Stop the print job.", "skill": ["computing", 30], "to": "stop"},
+     {"text": "ME PUSH BUTTONS.", "dumb": true, "to": "dumb"},
+     {"text": "Step away.", "any": true, "to": "end"}]},
+   "read": {"speaker": "", "text": "CERTIFICATE OF DEATH. Brandt, Josef. 14 October 2197, 03:17. Cause: SEE FILE E-2. Certified by: AUTOMATIC.\n\nThe next is Dr. Hallas. Then the Weaver children. All the same date. All the same minute.", "options": [
+     {"text": "Wait for the last page.", "to": "last"}]},
+   "stop": {"speaker": "", "text": "You find the job queue. It was not started from this keyboard. Origin: LINE E-2, a cable that runs under the floor toward the pump house. The job cannot be cancelled from here. It has two pages left.", "options": [
+     {"text": "Wait for the last page.", "to": "last"}]},
+   "dumb": {"speaker": "", "text": "You push all of them. The machine beeps, offended, and keeps printing. One button makes the screen show a little picture of a door. You like the door. Then it goes away.", "do": ["set_flag('saw_door_icon')"], "options": [
+     {"text": "WAIT FOR PAPER TO STOP.", "dumb": true, "to": "last"}]},
+   "last": {"speaker": "", "text": "Page 212. Page 213. The printer stops. In the sudden quiet you tear off the last sheet.\n\nIt has your name on it.\n\nTime of death: 03:17.", "do": ["give('death_certificate', 1)", "quest_set('main_silence', 20)", "sfx('radio_voice')", "shake(3)"], "options": [
+     {"text": "[The emergency radio on the table crackles to life.]", "any": true, "to": "end"}]},
+   "again": {"speaker": "", "text": "BATCH JOB 0317 COMPLETE. 213 CERTIFICATES ISSUED. POPULATION ON RECORD: 212.\n\nThe cursor blinks, patient as a clock.", "options": [
+     {"text": "Search the records for file E-2.", "skill": ["computing", 45], "to": "e2"},
+     {"text": "Step away.", "any": true, "to": "end"}]},
+   "e2": {"speaker": "", "text": "FILE E-2: ACCESS RESTRICTED - IRON BASIN CIVIL DEFENCE, 2071.\n\nOne line is readable: 'Facility E-2 maintains the settlement above as its control group. Staff are reminded that the second door is not to be opened until the count is complete.'", "do": ["lore('file_e2')", "set_flag('read_e2')"], "options": [
+     {"text": "Step away.", "any": true, "to": "end"}]}
+  }},
+ "emergency_radio": {"name": "Emergency radio", "portrait": "radio", "start": [{"if": "quest('main_silence') >= 30", "to": "dead"}, {"if": "quest('main_silence') >= 20", "to": "voice"}, {"to": "off"}],
+  "nodes": {
+   "off": {"speaker": "", "text": "The clinic's emergency set. The dial is dark. It has been dead since before you were born.", "options": [{"text": "Leave it.", "to": "end"}]},
+   "voice": {"speaker": "", "text": "Static. Then a voice, close to the microphone, out of breath.\n\nIt is your voice.\n\n\"If you can hear this, I'm still below the town. Don't let them open the second door.\"", "do": ["sfx('radio_voice')"], "options": [
+     {"text": "\"Who is this?\"", "to": "ask"},
+     {"text": "\"Where below? How do I get to you?\"", "to": "where"},
+     {"text": "Say nothing. Listen.", "to": "listen"},
+     {"text": "RADIO HAS ME INSIDE?", "dumb": true, "to": "dumbr"}]},
+   "ask": {"speaker": "YOUR VOICE", "text": "\"...can't hear you. It only goes one way. If it's you, if it's me, you already know where. The pump house. E-2. They count us at 03:17. Don't let them finish the count.\"", "options": [{"text": "[The signal dies.]", "to": "after"}]},
+   "where": {"speaker": "YOUR VOICE", "text": "\"...the hatch under the pump house. The Council has the key. Had the key. Listen. The first door is the one they all went through. The second one is mine. Yours. Don't.\"", "options": [{"text": "[The signal dies.]", "to": "after"}]},
+   "listen": {"speaker": "YOUR VOICE", "text": "Breathing. A distant, regular hammering, like a great clock. Then, quietly: \"You never did talk much. Good. Then listen. Pump house. E-2. Bring a light.\"", "options": [{"text": "[The signal dies.]", "to": "after"}]},
+   "dumbr": {"speaker": "YOUR VOICE", "text": "A pause, as if the voice had heard you after all. \"...yes. Sort of. Go to the pump house, big one. Down the hole. Don't open the second door. Second means two.\"", "options": [{"text": "TWO. OKAY.", "dumb": true, "to": "after"}]},
+   "after": {"speaker": "", "text": "The dial goes dark. The set is cold to the touch, as if it had never been on.", "do": ["quest_set('main_silence', 30)"], "options": [{"text": "Step away.", "any": true, "to": "end"}]},
+   "dead": {"speaker": "", "text": "Nothing. Not even static.", "options": [{"text": "Step away.", "any": true, "to": "end"}]}
+  }},
+ "mara": {"name": "Mara Voss", "portrait": "mara_voss", "start": [{"if": "companion('mara')", "to": "hub_c"}, {"if": "flag('mara_met')", "to": "hub"}, {"to": "first"}],
+  "nodes": {
+   "first": {"text": "Hands where I can see them. Good. You live here? Then tell me where two hundred people go in one night, because I walked nine hours to deliver insulin to a doctor who is not in her clinic.", "do": ["set_flag('mara_met')"], "options": [
+     {"text": "I came back from patrol an hour ago. It was already like this.", "to": "hub"},
+     {"text": "Who are you?", "to": "who"},
+     {"text": "WHERE EVERYBODY?", "dumb": true, "to": "dumb1"}]},
+   "dumb1": {"text": "She studies you for a moment, the way a surgeon studies an X-ray. \"...You're not lying. You wouldn't know how. All right. Stay close to me and don't lick anything.\"", "options": [{"text": "OKAY.", "dumb": true, "to": "hub"}]},
+   "who": {"text": "Mara Voss. Surgeon. Fourteen years with the Iron Directorate's field hospitals, two years without. I trade medicine between the settlements now. It is quieter work. Usually.", "options": [
+     {"text": "Why did you leave the Directorate?", "to": "left"}, {"text": "Let's talk about Eisenheim.", "to": "hub"}]},
+   "left": {"text": "Because I was asked to sign something. That is all you get today.", "options": [{"text": "Fair enough.", "to": "hub"}]},
+   "hub": {"text": [{"if": "quest('main_silence') >= 30", "text": "You look like you have seen your own grave. Talk."}, {"text": "No blood. No drag marks. Food on the tables. I have seen villages emptied by raiders, by plague, by the Directorate. None of them looked like this."}], "options": [
+     {"text": "The clinic computer printed death certificates. For everyone. One of them is mine.", "if": "quest('main_silence') >= 20", "once": true, "to": "cert"},
+     {"text": "A voice on the radio said it is below the town. It was my voice.", "if": "quest('main_silence') >= 30 and not companion('mara')", "to": "join"},
+     {"text": "[Persuade] You came for a patient. There are two hundred of them somewhere. Help me find them.", "skill": ["persuasion", 35], "if": "not companion('mara') and quest('main_silence') < 30", "to": "join"},
+     {"text": "Can you patch me up?", "if": "player['hp'] < 20", "to": "heal"},
+     {"text": "Let me see what you carry.", "to": "barter"},
+     {"text": "Later.", "any": true, "to": "end"}]},
+   "cert": {"text": "Show me. ...Cause of death: 'see file E-2'. Certified by 'automatic'. I have signed four hundred of these in my life and I have never seen one issued before the body. Somebody is keeping books on you.", "options": [{"text": "That is what frightens me.", "to": "hub"}]},
+   "heal": {"text": "Sit. Don't talk. This will hurt less than what did it.", "do": ["heal(40)", "sfx('heal')", "add_time(0.5)"], "options": [{"text": "Thanks.", "to": "hub"}]},
+   "join": {"text": "Below the town. Of course it is below the town; everything bad in this country is below something. Fine. I go where the wounded are. But I give the medical orders, and if I say run, we run.", "options": [
+     {"text": "Agreed. Come with me.", "do": ["add_companion('mara')", "quest_set('comp_mara', 10)"], "to": "end"},
+     {"text": "Not yet. Wait here.", "to": "end"}]},
+   "hub_c": {"text": "Yes?", "options": [
+     {"text": "How are you holding up?", "to": "c_how"},
+     {"text": "Patch me up.", "if": "player['hp'] < 25", "to": "heal_c"},
+     {"text": "Wait here. I'll go on alone.", "do": ["remove_companion('mara')"], "to": "end"},
+     {"text": "Never mind.", "any": true, "to": "end"}]},
+   "c_how": {"text": "I have slept in worse places with worse people. Keep walking.", "options": [{"text": "Right.", "to": "hub_c"}]},
+   "heal_c": {"text": "Hold still.", "do": ["heal(40)", "sfx('heal')", "add_time(0.5)"], "options": [{"text": "Thanks.", "to": "hub_c"}]}
+  }}
+}

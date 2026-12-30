@@ -448,5 +448,137 @@
   ],
   "layer": "body",
   "bare_head": false
+ },
+ "tp_player": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true
+ },
+ "tp_mara": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true
+ },
+ "tp_hound": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true
+ },
+ "tp_raider": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true
+ },
+ "tp_villager_m": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true
+ },
+ "tp_villager_f": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true
+ },
+ "tp_soldier": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true
+ },
+ "tp_merchant": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true
+ },
+ "tp_cultist": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true
+ },
+ "tp_hollow": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true
+ },
+ "tp_scientist": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true
+ },
+ "tp_elias": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true
  }
 }

@@ -2,6 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://c438p4kgxpt3d"
+path="res://.godot/imported/machinery.ogg-7c4f8bbddffcbf496f7186b6dd003d07.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/amb/machinery.ogg"
+dest_files=["res://.godot/imported/machinery.ogg-7c4f8bbddffcbf496f7186b6dd003d07.oggvorbisstr"]
 
 [params]
 

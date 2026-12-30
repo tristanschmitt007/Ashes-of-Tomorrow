@@ -1,0 +1,10 @@
+{
+ "vicious": {"name": "Vicious", "for": "weapon", "desc": "+20% damage.", "weapon": {"dmg_pct": 20}},
+ "quick": {"name": "Quick", "for": "weapon", "desc": "-1 AP per attack.", "weapon": {"ap": -1}},
+ "keen": {"name": "Keen", "for": "weapon", "desc": "+10% critical chance.", "weapon": {"crit": 10}},
+ "piercing": {"name": "Piercing", "for": "weapon", "desc": "Ignores 30% of armor.", "weapon": {"pen": 30}},
+ "steady": {"name": "Steady", "for": "weapon", "only": ["ranged"], "desc": "+12 accuracy.", "weapon": {"acc": 12}},
+ "of_the_stalker": {"name": "of the Stalker", "suffix": true, "for": "weapon", "only": ["ranged"], "desc": "+6 range.", "weapon": {"range": 6}},
+ "of_wounds": {"name": "of Wounds", "suffix": true, "for": "weapon", "desc": "Hits may cause bleeding.", "weapon": {"status": "bleeding"}},
+ "of_venom": {"name": "of Venom", "suffix": true, "for": "weapon", "only": ["melee"], "desc": "Hits may poison.", "weapon": {"status": "poisoned"}}
+}

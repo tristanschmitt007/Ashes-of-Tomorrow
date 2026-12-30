@@ -2,6 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://dpfupf6goqpfy"
+path="res://.godot/imported/bunker_hum.ogg-0a9f55084976b14cb6a0548c00a88c7e.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/amb/bunker_hum.ogg"
+dest_files=["res://.godot/imported/bunker_hum.ogg-0a9f55084976b14cb6a0548c00a88c7e.oggvorbisstr"]
 
 [params]
 

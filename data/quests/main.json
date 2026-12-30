@@ -1,0 +1,8 @@
+{
+ "main_silence": {"name": "03:17", "cat": "main", "desc": "Eisenheim is empty. Every clock has stopped at 03:17.",
+  "stages": {
+   "10": {"log": "I came back from night patrol and Eisenheim was empty. No bodies, no blood, every door open. I should search the town. The clinic lamp is still on."},
+   "20": {"log": "The clinic computer printed a death certificate for everyone in Eisenheim. The last one is mine: time of death 03:17.", "xp": 100},
+   "30": {"log": "The emergency radio spoke in my own voice: 'If you can hear this, I'm still below the town. Don't let them open the second door.' The only way below is the pump house hatch, marked E-2.", "xp": 150}
+  }}
+}

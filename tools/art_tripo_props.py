@@ -1,0 +1,96 @@
+"""Render static Tripo GLB models into prop or building sprites (projection of docs/ART_SPEC.md).
+
+prop:      python art_tripo_props.py <glb> <id> --foot W H --size S [--yaw deg] [--z dz]
+           -> assets/props/<id>.png, manifest entry {anchor (footprint centre), size:[W,H], height}
+building:  python art_tripo_props.py <glb> <id> --foot W H --height M --roof [--yaw deg] [--inset m]
+           -> assets/roofs/<id>_WxH.png, manifest entry {anchor (footprint corner 0,0), size}; the model is stretched to the footprint.
+--size S scales uniformly so the longest horizontal side is S metres.
+"""
+import bpy, sys, os, math, json
+from mathutils import Vector, Matrix
+from PIL import Image
+args = sys.argv[1:]
+glb, pid = args[0], args[1]
+def opt(name, n=1, default=None):
+    if name in args:
+        i = args.index(name)
+        if n == 0: return True
+        v = args[i + 1:i + 1 + n]
+        return v[0] if n == 1 else v
+    return default
+FW, FH = [int(v) for v in opt('--foot', 2, ['1', '1'])]
+YAW = float(opt('--yaw', 1, 0)); ROOF = bool(opt('--roof', 0, False)); SIZE = opt('--size'); HEIGHT = opt('--height'); DZ = float(opt('--z', 1, 0)); INSET = float(opt('--inset', 1, 0.0))
+TEST = bool(opt('--test', 0, False))
+PX = 67.882; SS = 2
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.import_scene.gltf(filepath=glb)
+sc = bpy.context.scene
+objs = [o for o in bpy.data.objects if o.type == 'MESH']
+root = bpy.data.objects.new('root', None); sc.collection.objects.link(root)
+for o in bpy.data.objects:
+    if o.parent is None and o is not root: o.parent = root
+root.rotation_euler = (0, 0, math.radians(YAW))
+bpy.context.view_layer.update()
+def bbox():
+    lo = Vector((1e9,) * 3); hi = Vector((-1e9,) * 3)
+    for o in objs:
+        for c in o.bound_box:
+            p = o.matrix_world @ Vector(c)
+            for i in range(3): lo[i] = min(lo[i], p[i]); hi[i] = max(hi[i], p[i])
+    return lo, hi
+lo, hi = bbox(); d = hi - lo
+if ROOF:
+    sx = (FW - 2 * INSET) / d.x; sy = (FH - 2 * INSET) / d.y; sz = float(HEIGHT) / d.z
+else:
+    s = float(SIZE) / max(d.x, d.y) if SIZE else (float(HEIGHT) / d.z if HEIGHT else 1.0); sx = sy = sz = s
+# scale in world axes (after yaw): wrap in another empty
+outer = bpy.data.objects.new('outer', None); sc.collection.objects.link(outer); root.parent = outer
+outer.scale = (sx, sy, sz); bpy.context.view_layer.update()
+lo, hi = bbox()
+# place: footprint in game coords [0,FW]x[0,FH] -> blender x in [0,FW], y in [-FH,0]; centre the model there, base on the ground
+outer.location = (FW / 2 - (lo.x + hi.x) / 2, -FH / 2 - (lo.y + hi.y) / 2, -lo.z + DZ)
+bpy.context.view_layer.update()
+lo, hi = bbox(); height = hi.z
+for mat in bpy.data.materials:
+    if mat.use_nodes:
+        for n in mat.node_tree.nodes:
+            if n.type == 'BSDF_PRINCIPLED':
+                n.inputs['Roughness'].default_value = 0.9
+                if 'Specular IOR Level' in n.inputs: n.inputs['Specular IOR Level'].default_value = 0.2
+# screen bounds from bbox corners
+cs = [(x, -y, z) for x in (lo.x, hi.x) for y in (lo.y, hi.y) for z in (lo.z, hi.z)]
+sxs = [(x - y) * 48 for x, y, z in cs]; sys_ = [(x + y) * 24 - z * 58.79 for x, y, z in cs]
+L_, R_, T_, B_ = math.floor(min(sxs)) - 4, math.ceil(max(sxs)) + 4, math.floor(min(sys_)) - 4, math.ceil(max(sys_)) + 4
+W, H = R_ - L_, B_ - T_
+sc.render.engine = 'CYCLES'; sc.cycles.samples = 48 if not TEST else 8; sc.cycles.use_denoising = True; sc.cycles.device = 'CPU'
+sc.render.threads_mode = 'FIXED'; sc.render.threads = 2
+sc.render.resolution_x = W * SS; sc.render.resolution_y = H * SS; sc.render.film_transparent = True
+sc.view_settings.view_transform = 'Standard'
+cd = bpy.data.cameras.new('c'); cam = bpy.data.objects.new('c', cd); sc.collection.objects.link(cam); sc.camera = cam
+cd.type = 'ORTHO'; cd.sensor_fit = 'HORIZONTAL'; cd.ortho_scale = W / PX; cd.clip_end = 400
+cam.rotation_euler = (math.radians(60), 0, math.radians(45)); Rm = cam.rotation_euler.to_matrix()
+up, back, right = Rm @ Vector((0, 1, 0)), Rm @ Vector((0, 0, 1)), Rm @ Vector((1, 0, 0))
+cam.location = right * ((L_ + R_) / 2 / PX) + up * (-(T_ + B_) / 2 / PX) + back * 150
+def sun(dv, e, col, ang):
+    ld = bpy.data.lights.new('s', 'SUN'); ld.energy = e; ld.color = col; ld.angle = math.radians(ang)
+    lo_ = bpy.data.objects.new('s', ld); sc.collection.objects.link(lo_); lo_.rotation_euler = Vector(dv).normalized().to_track_quat('Z', 'Y').to_euler()
+sun((-.64, -.27, .72), 3.2, (1, .95, .86), 14); sun((.85, -.45, .35), .8, (.8, .86, 1), 50)
+wd = bpy.data.worlds.new('w'); sc.world = wd; wd.use_nodes = True
+wd.node_tree.nodes['Background'].inputs[0].default_value = (0.32, 0.33, 0.36, 1); wd.node_tree.nodes['Background'].inputs[1].default_value = .55
+tmp = '/tmp/tprop_%s.png' % pid
+sc.render.filepath = tmp; bpy.ops.render.render(write_still=True)
+im = Image.open(tmp).convert('RGBA').resize((W, H), Image.LANCZOS)
+if TEST:
+    bg = Image.new('RGBA', im.size, (70, 64, 58, 255)); bg.alpha_composite(im); bg.save('/tmp/tprop_test_%s.png' % pid); print('test', pid, im.size); sys.exit()
+if ROOF:
+    out = os.path.join(ROOT, 'assets', 'roofs'); name = '%s_%dx%d' % (pid, FW, FH); entry = {'anchor': [-L_, -T_], 'size': [FW, FH]}
+else:
+    out = os.path.join(ROOT, 'assets', 'props'); name = pid
+    cx, cy = (FW / 2 - FH / 2) * 48, (FW / 2 + FH / 2) * 24
+    entry = {'anchor': [int(round(cx - L_)), int(round(cy - T_))], 'size': [FW, FH], 'height': round(height, 2)}
+os.makedirs(out, exist_ok=True)
+im.save(os.path.join(out, name + '.png'))
+mp = os.path.join(out, 'manifest.json'); man = json.load(open(mp)) if os.path.exists(mp) else {}
+man[name] = entry; json.dump(man, open(mp, 'w'), indent=1)
+print('done', name, entry)

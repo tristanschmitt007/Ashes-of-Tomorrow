@@ -1,0 +1,39 @@
+extends Node
+## Screenshot harness:  godot --path . -- --test=shot --map=eisenheim --at=31,27 --hour=5.5 --zoom=1 --out=/tmp/shot.png [--weather=rain] [--win=inventory] [--wait=1.5]
+var main
+
+func _arg(name: String, default := "") -> String:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--%s=" % name): return a.substr(name.length() + 3)
+	return default
+
+func _ready() -> void:
+	await get_tree().process_frame
+	var ch := {"name": "Kessler", "background": "watchman", "tags": ["pistols", "medicine", "persuasion"]}
+	G.reset()
+	G.state["player"] = G.new_player(ch)
+	var hour := float(_arg("hour", "-1"))
+	if hour >= 0: G.state["time"] = int(hour * 60)
+	var gs := GameScreen.new()
+	gs.main = main
+	main._swap(gs)
+	main.game = gs
+	await gs.enter_map(_arg("map", "eisenheim"), _arg("spawn", "default"))
+	var m: MapView = gs.map
+	m.paused = _arg("live", "0") == "0"
+	if _arg("at") != "":
+		var p := _arg("at").split(",")
+		m.player.teleport(m.free_hex_near(Vector2i(int(p[0]), int(p[1]))))
+		m._update_cutaway()
+		m._center_cam(true)
+	if _arg("weather") != "": m.set_weather(_arg("weather"))
+	if _arg("zoom") != "": m.cam.zoom = Vector2.ONE * float(_arg("zoom"))
+	if _arg("keep", "0") == "0": gs.close_window()
+	if _arg("do") != "": G.run(_arg("do").split(";"))
+	if _arg("win") != "": gs.open_window(_arg("win"))
+	await get_tree().create_timer(float(_arg("wait", "1.6"))).timeout
+	if _arg("dbg", "0") == "1": print("AMB ", m._modulate.color, " dl=", m.daylight(), " lights=", m.lights.size(), " vis=", m._modulate.visible, " intree=", m._modulate.is_inside_tree())
+	var img := get_viewport().get_texture().get_image()
+	img.save_png(_arg("out", "/tmp/shot.png"))
+	print("SHOT ", _arg("out", "/tmp/shot.png"), " ", img.get_size())
+	get_tree().quit()

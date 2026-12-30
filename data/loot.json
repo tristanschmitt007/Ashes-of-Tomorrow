@@ -1,0 +1,4 @@
+{
+ "junk": {"rolls": [1, 3], "items": [["scrap_metal", 5, [1, 3]], ["wire", 3], ["gears", 2], ["cloth", 3, [1, 2]], ["duct_tape", 1], ["electronics", 1], ["", 3]]},
+ "hound": {"rolls": 1, "items": [["meat_dried", 2], ["", 3]]}
+}

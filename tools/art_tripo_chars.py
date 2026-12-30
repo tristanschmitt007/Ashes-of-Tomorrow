@@ -1,0 +1,185 @@
+"""Render Tripo animated GLB characters into the game's sprite sheets (see docs/ART_SPEC.md).
+
+usage: python art_tripo_chars.py <glb> <out_id> [height_m] [--frame 144] [--quad] [--yaw deg] [--test]
+Sheet: 8 rows (facing k*45 deg) x 26 columns: idle 0-3, walk 4-11, melee 12-15, shoot 16-18, hit 19-20, death 21-25.
+"""
+import bpy, sys, math, json, os
+import numpy as np
+from mathutils import Vector, Matrix
+from PIL import Image
+
+args = sys.argv[1:]
+glb, out_id = args[0], args[1]
+height = float(args[2]) if len(args) > 2 and not args[2].startswith('--') else 1.78
+def opt(name, default=None):
+    if name in args:
+        i = args.index(name)
+        return args[i + 1] if i + 1 < len(args) and not args[i + 1].startswith('--') else True
+    return default
+FRAME = int(opt('--frame', 144)); QUAD = bool(opt('--quad', False)); YAW = float(opt('--yaw', 0)); TEST = bool(opt('--test', False))
+SS = 2
+PX = 67.882
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
+OUT = os.path.join(ROOT, 'assets', 'chars')
+ANCH = (FRAME // 2, int(round(FRAME * 112 / 144)))
+
+bpy.ops.wm.read_factory_settings(use_empty=True)
+bpy.ops.import_scene.gltf(filepath=glb)
+for o in list(bpy.data.objects):
+    if o.type == 'MESH' and o.parent is None and o.name.startswith('Icosphere'):
+        bpy.data.objects.remove(o)
+arm = [o for o in bpy.data.objects if o.type == 'ARMATURE'][0]
+meshes = [o for o in bpy.data.objects if o.type == 'MESH']
+sc = bpy.context.scene
+# rest height
+bpy.context.view_layer.update()
+zs = []
+for m in meshes:
+    for c in m.bound_box: zs.append((m.matrix_world @ Vector(c)).z)
+h0 = max(zs) - min(zs)
+S = height / h0
+pivot = bpy.data.objects.new('pivot', None); sc.collection.objects.link(pivot)
+arm.parent = pivot; arm.scale = (S, S, S); arm.rotation_mode = 'XYZ'
+
+# materials: make them matte and slightly gritty
+for mat in bpy.data.materials:
+    if mat.use_nodes:
+        for n in mat.node_tree.nodes:
+            if n.type == 'BSDF_PRINCIPLED':
+                n.inputs['Roughness'].default_value = 0.85
+                if 'Specular IOR Level' in n.inputs: n.inputs['Specular IOR Level'].default_value = 0.25
+
+# render setup
+sc.render.engine = 'CYCLES'; sc.cycles.samples = 24; sc.cycles.use_denoising = True
+sc.cycles.device = 'CPU'; sc.render.threads_mode = 'FIXED'; sc.render.threads = 2
+sc.render.resolution_x = sc.render.resolution_y = FRAME * SS; sc.render.film_transparent = True
+sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'
+sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
+sc.render.use_persistent_data = True
+cam_d = bpy.data.cameras.new('cam'); cam = bpy.data.objects.new('cam', cam_d); sc.collection.objects.link(cam); sc.camera = cam
+cam_d.type = 'ORTHO'; cam_d.ortho_scale = FRAME / PX; cam_d.clip_start = 0.1; cam_d.clip_end = 100
+cam.rotation_euler = (math.radians(60), 0, math.radians(45))
+R = cam.rotation_euler.to_matrix()
+up = R @ Vector((0, 1, 0)); back = R @ Vector((0, 0, 1)); right = R @ Vector((1, 0, 0))
+dy = (ANCH[1] - FRAME / 2) / PX; dx = (FRAME / 2 - ANCH[0]) / PX
+cam.location = up * dy + right * dx + back * 20
+def sun(name, rot, energy, col, angle):
+    d = bpy.data.lights.new(name, 'SUN'); d.energy = energy; d.color = col; d.angle = math.radians(angle)
+    o = bpy.data.objects.new(name, d); sc.collection.objects.link(o); o.rotation_euler = [math.radians(a) for a in rot]; return o
+# key from screen upper-left (world -x side), warm; cool fill from the right
+sun('key', (50, 0, 135), 3.4, (1.0, 0.93, 0.82), 25)
+sun('fill', (60, 0, -20), 0.9, (0.75, 0.82, 1.0), 60)
+sun('rim', (-55, 0, 45), 1.2, (1.0, 0.9, 0.8), 30)
+w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
+w.node_tree.nodes['Background'].inputs[0].default_value = (0.32, 0.33, 0.36, 1); w.node_tree.nodes['Background'].inputs[1].default_value = 0.55
+# shadow catcher
+
+
+ad = arm.animation_data
+for t in ad.nla_tracks: t.mute = True
+acts = {a.name: a for a in bpy.data.actions}
+def set_clip(name):
+    a = acts[name]; ad.action = a
+    if hasattr(ad, 'action_slot') and len(a.slots): ad.action_slot = a.slots[0]
+    return a.frame_range
+hipn = 'Hip' if 'Hip' in arm.pose.bones else max(arm.pose.bones, key=lambda b: len(b.children_recursive) - (1000 if b.parent is None else 0)).name
+print('hip bone', hipn)
+def bone_pos(name):
+    return arm.pose.bones[name].head.copy()
+def pose(clip, f, yaw_k, extra=None):
+    set_clip(clip); sc.frame_set(int(f), subframe=f - int(f)); bpy.context.view_layer.update()
+    hp = bone_pos(hipn)
+    arm.location = (-S * hp.x, -S * hp.y, 0)
+    arm.rotation_euler = (0, 0, 0)
+    if extra: extra()
+    pivot.rotation_euler = (0, 0, -math.radians(yaw_k * 45) + math.radians(YAW))
+
+def analyse_walk():
+    lo, hi = set_clip('walk')
+    foot = [b.name for b in arm.pose.bones if 'Foot' in b.name or 'Limb_3' in b.name or 'Limb_2' in b.name]
+    fn = foot[0] if foot else None
+    if not fn: return lo, hi
+    vals = []
+    fr = np.arange(lo, hi, 0.5)
+    for f in fr:
+        sc.frame_set(int(f), subframe=float(f - int(f))); bpy.context.view_layer.update()
+        vals.append((bone_pos(fn) - bone_pos(hipn)).x)
+    v = np.array(vals); v = v - v.mean()
+    cr = [i for i in range(1, len(v)) if v[i - 1] < 0 <= v[i]]
+    if len(cr) >= 2: return fr[cr[0]], fr[cr[1]]
+    return lo, hi
+
+def analyse_peak(clip, bone):
+    lo, hi = set_clip(clip); fr = np.arange(lo, hi, 1.0); ps = []
+    for f in fr:
+        sc.frame_set(int(f)); bpy.context.view_layer.update(); ps.append(np.array(bone_pos(bone) - bone_pos(hipn)))
+    sp = np.linalg.norm(np.diff(np.array(ps), axis=0), axis=1)
+    return fr[int(sp.argmax())], lo, hi
+
+plan = []  # (clip, frame, extra)
+has = lambda c: c in acts
+if not QUAD:
+    lo, hi = set_clip('idle')
+    for t in (0, 14, 28, 14): plan.append(('idle', lo + t, None))
+    a, b = analyse_walk()
+    for i in range(8): plan.append(('walk', a + (b - a) * i / 8, None))
+    mc = 'slash' if has('slash') else 'hit_to_body_01'
+    hand = 'R_Hand' if 'R_Hand' in arm.pose.bones else hipn
+    pk, lo, hi = analyse_peak(mc, hand)
+    for d in (-7, -2, 2, 8): plan.append((mc, min(max(pk + d, lo), hi), None))
+    fc = 'fire' if has('fire') else mc
+    lo, hi = set_clip(fc)
+    for t in (0.35, 0.5, 0.65): plan.append((fc, lo + (hi - lo) * t, None))
+    lo, hi = set_clip('hit_to_body_01')
+    for t in (0.25, 0.5): plan.append(('hit_to_body_01', lo + (hi - lo) * t, None))
+    lo, hi = set_clip('fall')
+    for t in (0.2, 0.4, 0.6, 0.8, 1.0): plan.append(('fall', lo + (hi - lo) * t, None))
+else:
+    a, b = analyse_walk()
+    st = a
+    for t in (0, 0, 0, 0): plan.append(('walk', st, None))
+    for i in range(8): plan.append(('walk', a + (b - a) * i / 8, None))
+    def lunge(p):
+        def f():
+            arm.rotation_euler = (0, math.radians(-14 * p), 0); arm.location.x += 0.25 * p
+        return f
+    for p in (0.3, 1.0, 0.8, 0.2): plan.append(('walk', a + (b - a) * 0.25, lunge(p)))
+    for p in (0.5, 1.0, 0.4): plan.append(('walk', a + (b - a) * 0.25, lunge(p)))
+    def flinch(p):
+        def f(): arm.rotation_euler = (math.radians(10 * p), math.radians(8 * p), 0)
+        return f
+    for p in (1.0, 0.5): plan.append(('walk', st, flinch(p)))
+    def roll(p):
+        def f():
+            arm.rotation_euler = (math.radians(88 * p), 0, 0)
+            arm.location.z = -S * bone_pos(hipn).z * 0.72 * p
+        return f
+    for p in (0.25, 0.5, 0.75, 0.95, 1.0): plan.append(('walk', st, roll(p)))
+assert len(plan) == 26, len(plan)
+
+tmp = '/tmp/tripo_%s.png' % out_id
+def render():
+    sc.render.filepath = tmp; bpy.ops.render.render(write_still=True)
+    im = Image.open(tmp).convert('RGBA')
+    a = np.asarray(im).astype(np.float32) / 255
+    return im.resize((FRAME, FRAME), Image.LANCZOS)
+
+dirs = range(8)
+cols = range(26)
+if TEST:
+    cols = [0, 6, 13, 17, 24]
+sheet = Image.new('RGBA', (FRAME * (len(list(cols))), FRAME * 8), (0, 0, 0, 0))
+for ci, c in enumerate(cols):
+    clip, f, extra = plan[c]
+    for k in dirs:
+        pose(clip, f, k, extra)
+        sheet.paste(render(), (ci * FRAME, k * FRAME))
+    print('col', c, flush=True)
+if TEST:
+    bg = Image.new('RGBA', sheet.size, (70, 64, 58, 255)); bg.alpha_composite(sheet); bg.save('/tmp/tripo_test_%s.png' % out_id)
+else:
+    sheet.save(os.path.join(OUT, out_id + '.png'))
+    mp = os.path.join(OUT, 'manifest.json'); man = json.load(open(mp))
+    man[out_id] = {'frame': FRAME, 'anchor': list(ANCH), 'layer': 'body', 'bare_head': False, 'flash': False, 'tripo': True}
+    json.dump(man, open(mp, 'w'), indent=1)
+print('done', out_id)

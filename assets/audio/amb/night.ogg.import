@@ -2,6 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://1e1k2unkij1o"
+path="res://.godot/imported/night.ogg-517286faee372df49c829c43558c310f.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/amb/night.ogg"
+dest_files=["res://.godot/imported/night.ogg-517286faee372df49c829c43558c310f.oggvorbisstr"]
 
 [params]
 

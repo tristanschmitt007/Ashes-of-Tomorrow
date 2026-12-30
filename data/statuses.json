@@ -1,0 +1,23 @@
+{
+ "poisoned": {"name": "Poisoned", "desc": "Losing health every turn.", "dot": 3, "dur": 5, "mods": {"to_hit": -5}},
+ "bleeding": {"name": "Bleeding", "desc": "Losing health every turn until bandaged.", "dot": 2, "dur": 6},
+ "burning": {"name": "Burning", "desc": "On fire.", "dot": 4, "dur": 3},
+ "stunned": {"name": "Stunned", "desc": "Cannot act.", "dur": 1, "skip": true},
+ "knockdown": {"name": "Knocked down", "desc": "On the ground: loses the turn and is easy to hit.", "dur": 1, "skip": true},
+ "blind": {"name": "Blinded", "desc": "Accuracy and sight severely reduced.", "dur": 4, "mods": {"to_hit": -40, "sight": -10}},
+ "crippled_arm": {"name": "Crippled arm", "icon": "crippled", "desc": "Accuracy reduced until treated.", "dur": 9999, "mods": {"to_hit": -20}},
+ "crippled_leg": {"name": "Crippled leg", "icon": "crippled", "desc": "Movement costs more action points until treated.", "dur": 9999, "mods": {"ap_move": 1}},
+ "irradiated": {"name": "Radiation sickness", "desc": "Weakness from absorbed radiation.", "dur": 99999, "mods": {"attr_STR": -1, "attr_END": -1, "max_hp_pct": -10}},
+ "hungry": {"name": "Hungry", "desc": "You need to eat.", "dur": 99999, "mods": {"attr_STR": -1}},
+ "thirsty": {"name": "Thirsty", "desc": "You need to drink.", "dur": 99999, "mods": {"attr_PER": -1, "attr_END": -1}},
+ "tired": {"name": "Exhausted", "desc": "You need to sleep.", "dur": 99999, "mods": {"attr_AGI": -1, "to_hit": -5}},
+ "encumbered": {"name": "Overloaded", "desc": "Carrying too much.", "dur": 99999, "mods": {"ap": -2}},
+ "sneaking": {"name": "Sneaking", "desc": "Moving quietly. Harder to notice, slower to move.", "dur": 99999},
+ "addicted": {"name": "Addicted", "desc": "Your body demands its poison.", "dur": 2000, "mods": {"attr_WIL": -1, "attr_AGI": -1}},
+ "infected": {"name": "Infected", "desc": "A wound has gone bad. Needs antibiotics.", "dur": 99999, "mods": {"max_hp_pct": -15, "attr_END": -1}},
+ "defending": {"name": "Defending", "desc": "Braced for attack.", "dur": 1, "mods": {"ac": 4}},
+ "stimmed": {"name": "Stimulated", "icon": "defending", "desc": "Chemically sharpened.", "dur": 8, "mods": {"ap": 1, "to_hit": 5}},
+ "drunk": {"name": "Drunk", "icon": "addicted", "desc": "Braver, clumsier.", "dur": 30, "mods": {"attr_CHA": 1, "attr_PER": -1, "attr_AGI": -1}},
+ "exhausted_jump": {"name": "Winded", "icon": "tired", "desc": "Tendon Coil recoil: fewer action points.", "dur": 2, "mods": {"ap": -2}},
+ "disarmed": {"name": "Disarmed", "icon": "crippled", "desc": "Weapon knocked away.", "dur": 1}
+}

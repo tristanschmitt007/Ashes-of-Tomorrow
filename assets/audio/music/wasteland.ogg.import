@@ -2,6 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://c6yfebdpeacc0"
+path="res://.godot/imported/wasteland.ogg-dab5d0bb68e0c4c2dc6d277860e6880d.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/music/wasteland.ogg"
+dest_files=["res://.godot/imported/wasteland.ogg-dab5d0bb68e0c4c2dc6d277860e6880d.oggvorbisstr"]
 
 [params]
 

@@ -2,6 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://sltr20e2emuh"
+path="res://.godot/imported/eisenheim.ogg-ddd8fa702a71d6cad1d4aac930ad6cee.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/music/eisenheim.ogg"
+dest_files=["res://.godot/imported/eisenheim.ogg-ddd8fa702a71d6cad1d4aac930ad6cee.oggvorbisstr"]
 
 [params]
 

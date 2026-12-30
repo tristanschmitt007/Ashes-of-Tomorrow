@@ -1,0 +1,4 @@
+{
+ "watchman": {"name": "Night Watchman", "desc": "You walked Eisenheim's wall for years. You know how to stay awake, shoot straight and notice what is wrong.", "mods": {"skill_pistols": 10, "skill_survival": 5, "sight": 2},
+   "eq": {"weapon": "pistol_9mm", "armor": "jacket"}, "items": [["ammo_9mm", 24], ["bandage", 2], ["water_clean", 2], ["canned_food", 2], ["knife", 1], ["coin", 20]]}
+}

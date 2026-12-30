@@ -2,6 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://cbjrcpjrtgypu"
+path="res://.godot/imported/worldmap.ogg-5def48b4f629e29cecfd991a90ab3d38.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/music/worldmap.ogg"
+dest_files=["res://.godot/imported/worldmap.ogg-5def48b4f629e29cecfd991a90ab3d38.oggvorbisstr"]
 
 [params]
 

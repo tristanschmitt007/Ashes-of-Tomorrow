@@ -1,0 +1,92 @@
+{
+ "gable_rust_7x5": {
+  "anchor": [
+   270,
+   202
+  ],
+  "size": [
+   7,
+   5
+  ]
+ },
+ "gable_tile_5x6": {
+  "anchor": [
+   318,
+   202
+  ],
+  "size": [
+   5,
+   6
+  ]
+ },
+ "flat_concrete_6x6": {
+  "anchor": [
+   307,
+   180
+  ],
+  "size": [
+   6,
+   6
+  ]
+ },
+ "t_clinic_9x7": {
+  "anchor": [
+   340,
+   222
+  ],
+  "size": [
+   9,
+   7
+  ]
+ },
+ "t_house_6x7": {
+  "anchor": [
+   340,
+   375
+  ],
+  "size": [
+   6,
+   7
+  ]
+ },
+ "t_houseb_7x6": {
+  "anchor": [
+   292,
+   375
+  ],
+  "size": [
+   7,
+   6
+  ]
+ },
+ "gable_rust_9x6": {
+  "anchor": [
+   318,
+   208
+  ],
+  "size": [
+   9,
+   6
+  ]
+ },
+ "flat_concrete_7x6": {
+  "anchor": [
+   307,
+   180
+  ],
+  "size": [
+   7,
+   6
+  ]
+ },
+ "flat_concrete_5x5": {
+  "anchor": [
+   259,
+   180
+  ],
+  "size": [
+   5,
+   5
+  ]
+ }
+}

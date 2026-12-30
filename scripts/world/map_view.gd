@@ -1,0 +1,1307 @@
+class_name MapView
+extends Node2D
+## Renders one map (see docs/ARCHITECTURE.md for the JSON format) and runs exploration on it.
+## Logical grid: hexes. Hex (c, r) lives in tile (c, r); odd rows are shifted half a tile.
+
+const FLOOR_ORDER := ["tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "metal_grate", "concrete", "concrete_cracked", "asphalt", "cobble",
+	"gravel", "rock", "sand", "dirt", "mud", "grass_dry", "ash", "rubble", "water", "toxic"]
+const HARD := ["tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "metal_grate"]
+const STEP := {"metal_plate": "metal", "metal_grate": "metal", "concrete": "concrete", "concrete_cracked": "concrete", "asphalt": "concrete", "cobble": "concrete",
+	"tiles_clinic": "concrete", "tiles_dark": "concrete", "rock": "concrete", "wood_planks": "wood", "carpet_red": "wood"}
+const WEATHER_TINT := {"clear": Color(1, 1, 1), "overcast": Color(0.82, 0.83, 0.86), "rain": Color(0.66, 0.7, 0.78), "fog": Color(0.78, 0.8, 0.8), "ash": Color(0.8, 0.76, 0.72), "radstorm": Color(0.66, 0.88, 0.58)}
+
+var def: Dictionary = {}
+var id := ""
+var w := 0
+var h := 0
+var blocked := PackedByteArray()        # per tile: 1 = cannot stand here
+var opaque := PackedByteArray()         # per tile: 1 = blocks line of sight
+var coverg := PackedByteArray()         # per tile: cover value given by a prop
+var floor_type: Array = []
+var actors: Array = []
+var occ := {}                           # hex -> Actor
+var props := {}                         # id -> runtime prop {def, node, tiles, ...}
+var prop_tile := {}                     # tile -> prop
+var walls := {}                         # tile -> {s, full, low, afull, alow, low_on}
+var zones: Array = []
+var lights: Array = []                  # {node, energy, flicker, always}
+var player: Actor
+var combat: Combat
+var in_combat: bool:
+	get: return combat != null and combat.active
+var hover_actor: Actor = null
+var hover_prop = null
+var hover_hex := Vector2i(-1, -1)
+var attack_mode := false
+var paused := false                     # a window or dialogue is open
+var weather := "clear"
+var fx: Node2D
+var cam: Camera2D
+
+var _astar := AStar2D.new()
+var _floor_root: Node2D
+var _decals: Node2D
+var _overlay: Node2D
+var _ysort: Node2D
+var _modulate: CanvasModulate
+var _weather_layer: CanvasLayer
+var _weather_nodes: Array = []
+var _grade: ColorRect
+var _pending := Callable()
+var _pending_target := Vector2i.ZERO
+var _pending_range := 1
+var _clock := 0.0
+var _ai_clock := 0.0
+var _path_preview: Array = []
+var _shake := 0.0
+var _zone_in = null
+var _weather_t := 0.0
+var _light_tex: Texture2D
+var _player_light: PointLight2D
+var _soft_tex: Texture2D
+var _dyn := 0
+var cam_free := false
+
+# ---------------------------------------------------------------- geometry helpers
+static func w2s(x: float, y: float) -> Vector2: return Vector2((x - y) * 48.0, (x + y) * 24.0)
+static func s2w(p: Vector2) -> Vector2:
+	var a := p.x / 48.0
+	var b := p.y / 24.0
+	return Vector2((a + b) * 0.5, (b - a) * 0.5)
+static func hex_center(hx: Vector2i) -> Vector2: return Vector2(hx.x + 0.25 + 0.5 * (hx.y & 1), hx.y + 0.5)
+static func hex_pos(hx: Vector2i) -> Vector2:
+	var c := hex_center(hx)
+	return w2s(c.x, c.y)
+static func hex_at(world: Vector2) -> Vector2i:
+	var r := int(floor(world.y))
+	return Vector2i(int(floor(world.x + 0.25 - 0.5 * (r & 1))), r)
+static func neighbors(hx: Vector2i) -> Array:
+	var o := hx.y & 1
+	return [Vector2i(hx.x + 1, hx.y), Vector2i(hx.x - 1, hx.y), Vector2i(hx.x - 1 + o, hx.y - 1), Vector2i(hx.x + o, hx.y - 1), Vector2i(hx.x - 1 + o, hx.y + 1), Vector2i(hx.x + o, hx.y + 1)]
+static func hex_dist(a: Vector2i, b: Vector2i) -> int:
+	var ax := a.x - (a.y - (a.y & 1)) / 2
+	var bx := b.x - (b.y - (b.y & 1)) / 2
+	var dx := ax - bx
+	var dz := a.y - b.y
+	return maxi(maxi(absi(dx), absi(dz)), absi(dx + dz))
+
+func inside(t: Vector2i) -> bool: return t.x >= 0 and t.y >= 0 and t.x < w and t.y < h
+func ti(t: Vector2i) -> int: return t.y * w + t.x
+func is_blocked(t: Vector2i) -> bool: return not inside(t) or blocked[ti(t)] == 1
+func is_opaque(t: Vector2i) -> bool: return not inside(t) or opaque[ti(t)] == 1
+func actor_at(hx: Vector2i): return occ.get(hx)
+func can_step(a: Actor, hx: Vector2i) -> bool:
+	if is_blocked(hx): return false
+	var o = occ.get(hx)
+	return o == null or o == a
+
+# ---------------------------------------------------------------- loading
+func load_map(map_id: String, spawn := "default") -> void:
+	id = map_id
+	var saved: Dictionary = G.state["maps"].get(map_id, {})
+	def = saved["def"] if saved.has("def") else DB.map(map_id)
+	if def.is_empty():
+		push_error("Map not found: " + map_id)
+		return
+	w = int(def["w"]); h = int(def["h"])
+	G.mapview = self
+	G.state["map"] = map_id
+	_build_nodes()
+	_build_grids()
+	_build_floor()
+	_build_walls()
+	_build_props(saved)
+	_build_zones()
+	_build_astar()
+	_spawn_actors(saved, spawn)
+	var first: bool = not saved.get("visited", false)
+	if not G.state["maps"].has(map_id): G.state["maps"][map_id] = {}
+	G.state["maps"][map_id]["visited"] = true
+	if def.get("outdoor", true):
+		weather = G.state.get("weather", "overcast")
+	else:
+		weather = "clear"
+	_apply_weather()
+	_update_ambient(true)
+	Audio.music(def.get("music", "wasteland"))
+	Audio.amb(def.get("amb", "wind"))
+	_center_cam(true)
+	_update_cutaway()
+	if first: G.run(def.get("first_enter"))
+	G.run(def.get("on_enter"))
+	if not G.request.is_connected(_on_request): G.request.connect(_on_request)
+	if not G.time_passed.is_connected(_on_time): G.time_passed.connect(_on_time)
+	_check_triggers()
+
+func _exit_tree() -> void:
+	if G.request.is_connected(_on_request): G.request.disconnect(_on_request)
+	if G.time_passed.is_connected(_on_time): G.time_passed.disconnect(_on_time)
+	if G.mapview == self: G.mapview = null
+
+func _build_nodes() -> void:
+	_floor_root = Node2D.new(); _floor_root.z_index = -20; add_child(_floor_root)
+	_decals = Node2D.new(); _decals.z_index = -10; add_child(_decals)
+	_overlay = _Overlay.new(); _overlay.map = self; _overlay.z_index = -5; add_child(_overlay)
+	_ysort = Node2D.new(); _ysort.y_sort_enabled = true; add_child(_ysort)
+	fx = Node2D.new(); fx.z_index = 60; add_child(fx)
+	_modulate = CanvasModulate.new(); add_child(_modulate)
+	cam = Camera2D.new(); add_child(cam); cam.make_current()
+	cam.position_smoothing_enabled = true; cam.position_smoothing_speed = 6.0
+	combat = Combat.new(); combat.map = self; add_child(combat)
+	var g := Gradient.new()
+	g.set_color(0, Color(1, 1, 1, 1)); g.set_color(1, Color(0, 0, 0, 1))
+	for i in range(1, 10):
+		var t := i / 10.0
+		var v := pow(1.0 - t, 2.4)
+		g.add_point(t, Color(v, v, v, 1))
+	var gt := GradientTexture2D.new()
+	gt.gradient = g; gt.fill = GradientTexture2D.FILL_RADIAL; gt.fill_from = Vector2(0.5, 0.5); gt.fill_to = Vector2(1.0, 0.5); gt.width = 256; gt.height = 256
+	_light_tex = gt
+	var g2 := Gradient.new()
+	g2.set_color(0, Color(1, 1, 1, 1)); g2.set_color(1, Color(1, 1, 1, 0))
+	g2.add_point(0.5, Color(1, 1, 1, 0.45))
+	var gt2 := GradientTexture2D.new()
+	gt2.gradient = g2; gt2.fill = GradientTexture2D.FILL_RADIAL; gt2.fill_from = Vector2(0.5, 0.5); gt2.fill_to = Vector2(1.0, 0.5); gt2.width = 128; gt2.height = 128
+	_soft_tex = gt2
+	_weather_layer = CanvasLayer.new(); _weather_layer.layer = 2; add_child(_weather_layer)
+	var gl := CanvasLayer.new(); gl.layer = 3; add_child(gl)
+	_grade = ColorRect.new()
+	_grade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_grade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sh := ShaderMaterial.new()
+	sh.shader = load("res://scripts/world/grade.gdshader")
+	_grade.material = sh
+	_grade.visible = bool(G.settings.get("grade", true))
+	gl.add_child(_grade)
+
+func _build_grids() -> void:
+	blocked.resize(w * h); blocked.fill(0)
+	opaque.resize(w * h); opaque.fill(0)
+	coverg.resize(w * h); coverg.fill(0)
+	floor_type.resize(w * h)
+	var fk: Dictionary = def.get("floor_key", {})
+	var rows: Array = def.get("floor", [])
+	for y in h:
+		var row: String = rows[y] if y < rows.size() else ""
+		for x in w:
+			var ch := row[x] if x < row.length() else " "
+			var ft: String = fk.get(ch, "")
+			floor_type[y * w + x] = ft
+			if ft == "" or ft == "water" or ft == "toxic_deep": blocked[y * w + x] = 1
+
+func _build_floor() -> void:
+	var prio := {}
+	for i in FLOOR_ORDER.size(): prio[FLOOR_ORDER[i]] = i
+	var base := {}      # type -> [verts, uvs, cols]
+	var over := {}
+	for y in h:
+		for x in w:
+			var ft: String = floor_type[y * w + x]
+			if ft == "": continue
+			_quad(base, ft, x, y, [1.0, 1.0, 1.0, 1.0])
+			# soft neighbours of higher priority bleed onto this tile
+			var seen := {}
+			for dy in [-1, 0, 1]:
+				for dx in [-1, 0, 1]:
+					if dx == 0 and dy == 0: continue
+					var nx: int = x + dx
+					var ny: int = y + dy
+					if nx < 0 or ny < 0 or nx >= w or ny >= h: continue
+					var nt: String = floor_type[ny * w + nx]
+					if nt == "" or nt == ft or seen.has(nt) or HARD.has(nt): continue
+					if int(prio.get(nt, 0)) <= int(prio.get(ft, 0)): continue
+					seen[nt] = true
+					var a := [0.0, 0.0, 0.0, 0.0]
+					for k in 4:
+						var cx: int = x + [0, 1, 1, 0][k]
+						var cy: int = y + [0, 0, 1, 1][k]
+						for q in [[-1, -1], [0, -1], [-1, 0], [0, 0]]:
+							var tx: int = cx + q[0]
+							var ty: int = cy + q[1]
+							if tx >= 0 and ty >= 0 and tx < w and ty < h and floor_type[ty * w + tx] == nt: a[k] = 1.0
+					_quad(over, nt, x, y, a)
+	for pass_d in [base, over]:
+		for ft in FLOOR_ORDER:
+			if not pass_d.has(ft): continue
+			var arr: Array = pass_d[ft]
+			var m := ArrayMesh.new()
+			var arrays := []
+			arrays.resize(Mesh.ARRAY_MAX)
+			arrays[Mesh.ARRAY_VERTEX] = PackedVector2Array(arr[0])
+			arrays[Mesh.ARRAY_TEX_UV] = PackedVector2Array(arr[1])
+			arrays[Mesh.ARRAY_COLOR] = PackedColorArray(arr[2])
+			m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+			var mi := MeshInstance2D.new()
+			mi.mesh = m
+			mi.texture = DB.tex("floors/%s.png" % ft)
+			mi.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+			_floor_root.add_child(mi)
+
+func _quad(store: Dictionary, ft: String, x: int, y: int, a: Array) -> void:
+	if not store.has(ft): store[ft] = [[], [], []]
+	var arr: Array = store[ft]
+	var cs := [Vector2(x, y), Vector2(x + 1, y), Vector2(x + 1, y + 1), Vector2(x, y + 1)]
+	for i in [0, 1, 2, 0, 2, 3]:
+		var p: Vector2 = cs[i]
+		arr[0].append(w2s(p.x, p.y))
+		arr[1].append(p / 8.0)
+		arr[2].append(Color(1, 1, 1, a[i]))
+
+func _wall_mat(x: int, y: int) -> String:
+	if x < 0 or y < 0 or x >= w or y >= h: return ""
+	var rows: Array = def.get("walls", [])
+	if y >= rows.size(): return ""
+	var row: String = rows[y]
+	if x >= row.length(): return ""
+	return def.get("wall_key", {}).get(row[x], "")
+
+func _is_wallish(x: int, y: int) -> bool:
+	if _wall_mat(x, y) != "": return true
+	var p = prop_tile.get(Vector2i(x, y))
+	return p != null and p["def"].has("door")
+
+func _build_walls() -> void:
+	# doors must be known for wall masks: pre-scan props
+	var door_tiles := {}
+	for pd in def.get("props", []):
+		if pd.has("door"): door_tiles[Vector2i(int(pd["x"]), int(pd["y"]))] = true
+	var man: Dictionary = DB.manifests["walls"]
+	for y in h:
+		for x in w:
+			var mat := _wall_mat(x, y)
+			if mat == "": continue
+			var mask := 0
+			if _wall_mat(x, y - 1) != "" or door_tiles.has(Vector2i(x, y - 1)): mask |= 1
+			if _wall_mat(x + 1, y) != "" or door_tiles.has(Vector2i(x + 1, y)): mask |= 2
+			if _wall_mat(x, y + 1) != "" or door_tiles.has(Vector2i(x, y + 1)): mask |= 4
+			if _wall_mat(x - 1, y) != "" or door_tiles.has(Vector2i(x - 1, y)): mask |= 8
+			var nm := "%s_%d" % [mat, mask]
+			var suffix := ""
+			if mask == 5 or mask == 10:
+				var v := (x * 7 + y * 13) % 3
+				if v > 0 and man.has("%s_full_v%d" % [nm, v]): suffix = "_v%d" % v
+			var fn := nm + "_full" + suffix
+			var ln := nm + "_low" + suffix
+			if not man.has(fn): fn = nm + "_full"
+			if not man.has(ln): ln = nm + "_low"
+			if not man.has(fn): continue
+			var s := Sprite2D.new()
+			s.centered = false
+			s.texture = DB.tex("walls/%s.png" % fn)
+			s.position = w2s(x + 0.5, y + 0.5)
+			s.offset = -Vector2(man[fn]["anchor"][0], man[fn]["anchor"][1])
+			_ysort.add_child(s)
+			walls[Vector2i(x, y)] = {"s": s, "full": fn, "low": ln, "low_on": false}
+			blocked[y * w + x] = 1
+			opaque[y * w + x] = 1
+
+func _prop_sprite_name(pd: Dictionary) -> String:
+	var man: Dictionary = DB.manifests["props"]
+	if pd.has("door"):
+		var d: Dictionary = pd["door"]
+		var along_y := _wall_mat(int(pd["x"]), int(pd["y"]) - 1) != "" or _wall_mat(int(pd["x"]), int(pd["y"]) + 1) != ""
+		return "door_%s_%s%s" % [d.get("type", "wood"), "open" if d.get("open", false) else "closed", "_r" if along_y else ""]
+	var n: String = pd.get("prop", "")
+	if pd.has("state_sprite") and pd.get("used", false): n = pd["state_sprite"]
+	if int(pd.get("r", 0)) == 1 and man.has(n + "_r"): n += "_r"
+	return n
+
+func _build_props(saved: Dictionary) -> void:
+	var man: Dictionary = DB.manifests["props"]
+	var sp: Dictionary = saved.get("props", {})
+	var i := 0
+	for src in def.get("props", []):
+		i += 1
+		var pd: Dictionary = src.duplicate(true)
+		if not pd.has("id"): pd["id"] = "p%d" % i
+		if sp.has(pd["id"]):
+			var st: Dictionary = sp[pd["id"]]
+			for k in st:
+				if k == "door" and pd.has("door"): pd["door"].merge(st[k], true)
+				elif k == "container" and pd.has("container"): pd["container"].merge(st[k], true)
+				else: pd[k] = st[k]
+		if pd.get("removed", false): continue
+		if pd.has("if") and not G.eval(pd["if"]): continue
+		_add_prop(pd)
+
+func _add_prop(pd: Dictionary) -> void:
+	var man: Dictionary = DB.manifests["props"]
+	var name := _prop_sprite_name(pd)
+	var me: Dictionary = man.get(name, {})
+	var size := Vector2i(1, 1)
+	if me.has("size"): size = Vector2i(int(me["size"][0]), int(me["size"][1]))
+	var p := {"def": pd, "id": pd["id"], "node": null, "tiles": [], "size": size, "height": float(me.get("height", 1.0)), "tex": null, "rect": Rect2()}
+	var x := int(pd["x"]); var y := int(pd["y"])
+	var flat: bool = pd.get("flat", false)
+	if me.has("anchor"):
+		var tex := DB.tex("props/%s.png" % name)
+		var tl := w2s(x + size.x * 0.5, y + size.y * 0.5) - Vector2(me["anchor"][0], me["anchor"][1])
+		var node := _make_sprite(tex, tl, x, y, size.x, size.y, flat, float(pd.get("zb", 0.0)))
+		if pd.has("tint"): node.modulate = Color(pd["tint"])
+		p["node"] = node
+		p["tex"] = tex
+		p["rect"] = Rect2(tl, tex.get_size())
+	var solid: bool = pd.get("solid", not flat)
+	for dy in size.y:
+		for dx in size.x:
+			var t := Vector2i(x + dx, y + dy)
+			if not inside(t): continue
+			p["tiles"].append(t)
+			if _interactive(pd) or solid: prop_tile[t] = p
+			if solid and not pd.has("door"):
+				blocked[ti(t)] = 1
+				if float(p["height"]) >= 1.9 and not pd.get("see_through", false): opaque[ti(t)] = 1
+				elif float(p["height"]) >= 0.6: coverg[ti(t)] = 25 if float(p["height"]) < 1.2 else 40
+	if pd.has("door"):
+		prop_tile[Vector2i(x, y)] = p
+		_door_state(p)
+	if pd.has("light"):
+		var L: Dictionary = pd["light"]
+		_add_light(w2s(x + size.x * 0.5, y + size.y * 0.5) + Vector2(0, -float(L.get("z", 1.0)) * 58.8), Color(L.get("color", "#ffc070")), float(L.get("r", 5)), float(L.get("e", 1.0)), float(L.get("flicker", 0.0)), L.get("always", false), p)
+	props[pd["id"]] = p
+
+func _make_sprite(tex: Texture2D, tl: Vector2, x: int, y: int, sw: int, sh: int, flat := false, zb := 0.0) -> CanvasItem:
+	## Sprite whose image top-left is at `tl`. Big footprints are cut into vertical strips with their own
+	## depth keys so that characters in front of either visible face are drawn over the object and others behind it.
+	if flat or (sw == 1 and sh == 1):
+		var s := Sprite2D.new()
+		s.centered = false
+		s.texture = tex
+		s.position = w2s(x + sw * 0.5, y + sh * 0.5) + Vector2(0, zb)
+		s.offset = tl - s.position
+		if flat: _decals.add_child(s)
+		else: _ysort.add_child(s)
+		return s
+	var g := Node2D.new()
+	g.y_sort_enabled = true
+	_ysort.add_child(g)
+	var tw := int(tex.get_width())
+	var th := int(tex.get_height())
+	var d0 := float(x + sw - y - sh)
+	var px := 0
+	while px < tw:
+		var wd := mini(24, tw - px)
+		var d := (tl.x + px + wd * 0.5) / 48.0
+		var key := 24.0 * ((2.0 * (x + sw) - d) if d >= d0 else (2.0 * (y + sh) + d)) - 3.0 + zb
+		var s := Sprite2D.new()
+		s.centered = false
+		s.texture = tex
+		s.region_enabled = true
+		s.region_rect = Rect2(px, 0, wd, th)
+		s.position = Vector2(tl.x + px, key)
+		s.offset = Vector2(0, tl.y - key)
+		g.add_child(s)
+		px += wd
+	return g
+
+func _interactive(pd: Dictionary) -> bool:
+	return pd.has("use") or pd.has("dialogue") or pd.has("container") or pd.has("door") or pd.has("to") or pd.has("text")
+
+func _door_state(p: Dictionary) -> void:
+	var pd: Dictionary = p["def"]
+	var d: Dictionary = pd["door"]
+	var t := Vector2i(int(pd["x"]), int(pd["y"]))
+	var open: bool = d.get("open", false)
+	var locked: bool = int(d.get("lock", 0)) > 0 or String(d.get("key", "")) != "" and not d.get("unlocked", false)
+	if int(d.get("lock", 0)) == 0 and d.get("unlocked", false): locked = false
+	blocked[ti(t)] = 1 if (not open and locked) else 0
+	opaque[ti(t)] = 0 if open else 1
+	_swap_tex(p, _prop_sprite_name(pd))
+	if _astar.has_point(ti(t)): _astar.set_point_disabled(ti(t), blocked[ti(t)] == 1)
+
+func _build_zones() -> void:
+	var man: Dictionary = DB.manifests["roofs"]
+	for zd in def.get("zones", []):
+		var z := {"def": zd, "rect": Rect2i(int(zd["x"]), int(zd["y"]), int(zd["w"]), int(zd["h"])), "roof": null}
+		var rn := "%s_%dx%d" % [zd.get("roof", ""), int(zd["w"]), int(zd["h"])]
+		if zd.has("roof") and man.has(rn):
+			var tex := DB.tex("roofs/%s.png" % rn)
+			var tl := w2s(int(zd["x"]), int(zd["y"])) - Vector2(man[rn]["anchor"][0], man[rn]["anchor"][1])
+			z["roof"] = _make_sprite(tex, tl, int(zd["x"]), int(zd["y"]), int(zd["w"]), int(zd["h"]))
+		zones.append(z)
+
+func _build_astar() -> void:
+	_astar.clear()
+	_astar.reserve_space(w * h)
+	for y in h:
+		for x in w:
+			_astar.add_point(y * w + x, hex_center(Vector2i(x, y)))
+			if blocked[y * w + x] == 1: _astar.set_point_disabled(y * w + x, true)
+	for y in h:
+		for x in w:
+			var hx := Vector2i(x, y)
+			for n in neighbors(hx):
+				if inside(n) and ti(n) > ti(hx): _astar.connect_points(ti(hx), ti(n))
+
+func set_blocked(t: Vector2i, v: bool) -> void:
+	blocked[ti(t)] = 1 if v else 0
+	_astar.set_point_disabled(ti(t), v)
+
+func _spawn_actors(saved: Dictionary, spawn: String) -> void:
+	var sa: Dictionary = saved.get("actors", {})
+	var i := 0
+	for src in def.get("actors", []):
+		i += 1
+		var ad: Dictionary = src.duplicate(true)
+		if not ad.has("id"): ad["id"] = "a%d" % i
+		var aid: String = ad["id"]
+		if G.companion(ad.get("tpl", "")) or G.companion(aid): continue
+		if sa.has(aid):
+			var st: Dictionary = sa[aid]
+			if st.get("removed", false): continue
+			_add_actor(st["c"], Vector2i(int(st["hex"][0]), int(st["hex"][1])), ad, int(st.get("face", 2)))
+			continue
+		if ad.has("if") and not G.eval(ad["if"]): continue
+		if G.flag("gone_" + aid): continue
+		var c: Dictionary = G.make_char(ad["tpl"])
+		c["id"] = aid
+		for k in ["team", "name", "dialogue", "ai", "barter"]:
+			if ad.has(k): c[k] = ad[k]
+		_add_actor(c, free_hex_near(Vector2i(int(ad["x"]), int(ad["y"]))), ad, int(ad.get("face", randi() % 8)))
+	for aid in sa:
+		if sa[aid].get("dyn", false) and not sa[aid].get("removed", false):
+			_add_actor(sa[aid]["c"], Vector2i(int(sa[aid]["hex"][0]), int(sa[aid]["hex"][1])), {"id": aid, "dyn": true}, int(sa[aid].get("face", 2)))
+	# party
+	var sp = def.get("spawns", {}).get(spawn, def.get("spawns", {}).get("default", [w / 2, h / 2]))
+	if spawn == "_saved" and G.state.has("pos"): sp = G.state["pos"]
+	var ph := free_hex_near(Vector2i(int(sp[0]), int(sp[1])))
+	player = _add_actor(G.player, ph, {"id": "player", "face": int(def.get("spawn_face", 2))}, int(def.get("spawn_face", 2)))
+	_player_light = PointLight2D.new()
+	_player_light.texture = _light_tex
+	_player_light.color = Color(1.0, 0.82, 0.58)
+	_player_light.texture_scale = 2.6
+	_player_light.scale = Vector2(1, 0.62)
+	_player_light.position = Vector2(0, -40)
+	player.add_child(_player_light)
+	player.step_done.connect(_on_player_step)
+	player.arrived.connect(_on_player_arrived)
+	for c in G.state["companions"]:
+		if int(c.get("hp", 1)) <= 0 and c.get("perma_dead", false): continue
+		_add_actor(c, free_hex_near(ph, 1), {"id": c["id"]}, 2)
+
+func _add_actor(c: Dictionary, hx: Vector2i, placement: Dictionary, face := 2) -> Actor:
+	var a := Actor.new()
+	placement["face"] = face
+	a.setup(self, c, hx, placement)
+	_ysort.add_child(a)
+	actors.append(a)
+	if not a.dead: occ[hx] = a
+	a.hostile_now = G.hostile_to_player(c.get("team", "neutral")) and not c.get("surrendered", false)
+	if placement.get("hostile", false): a.hostile_now = true
+	if c.has("light"):
+		var L: Dictionary = c["light"]
+		var pl := PointLight2D.new()
+		pl.texture = _light_tex; pl.color = Color(L.get("color", "#80ff80")); pl.texture_scale = float(L.get("r", 2)) * 0.75; pl.energy = float(L.get("e", 0.8))
+		pl.scale = Vector2(1, 0.62); pl.position = Vector2(0, -30)
+		a.add_child(pl)
+	return a
+
+func free_hex_near(hx: Vector2i, min_d := 0) -> Vector2i:
+	if min_d == 0 and not is_blocked(hx) and not occ.has(hx): return hx
+	var seen := {hx: true}
+	var q: Array = [hx]
+	while q.size() > 0:
+		var cur: Vector2i = q.pop_front()
+		for n in neighbors(cur):
+			if seen.has(n) or not inside(n): continue
+			seen[n] = true
+			if not is_blocked(n):
+				if not occ.has(n): return n
+				q.append(n)
+			elif seen.size() < 40: q.append(n)
+		if seen.size() > 600: break
+	return hx
+
+func move_actor(a: Actor, hx: Vector2i) -> void:
+	if occ.get(a.hex) == a: occ.erase(a.hex)
+	a.hex = hx
+	if not a.dead: occ[hx] = a
+	var p = prop_tile.get(hx)
+	if p != null and p["def"].has("door") and not p["def"]["door"].get("open", false):
+		p["def"]["door"]["open"] = true
+		_door_state(p)
+		Audio.sfx("door_" + ("metal" if p["def"]["door"].get("type", "wood") != "wood" else "wood"))
+
+func actor_by_id(aid: String):
+	for a in actors:
+		if a.id == aid: return a
+	return null
+
+func actor_alive(aid: String) -> bool:
+	var a = actor_by_id(aid)
+	if a == null: return not G.flag("dead_" + aid)
+	return not a.dead
+
+# ---------------------------------------------------------------- persistence
+func store_state() -> void:
+	var st: Dictionary = G.state["maps"].get(id, {})
+	st["visited"] = true
+	var sa := {}
+	for a in actors:
+		if a == player or a.c.get("companion", false): continue
+		sa[a.id] = {"c": a.c, "hex": [a.hex.x, a.hex.y], "face": a.facing, "dyn": a.def.get("dyn", false)}
+	for aid in st.get("actors", {}):
+		if st["actors"][aid].get("removed", false): sa[aid] = st["actors"][aid]
+	st["actors"] = sa
+	var sp: Dictionary = st.get("props", {})
+	for pid in props:
+		var pd: Dictionary = props[pid]["def"]
+		var e := {}
+		if pd.has("door"): e["door"] = pd["door"]
+		if pd.has("container"): e["container"] = pd["container"]
+		for k in ["used", "lock", "state"]:
+			if pd.has(k): e[k] = pd[k]
+		if pd.get("dyn", false): e = pd
+		if not e.is_empty(): sp[pid] = e
+	st["props"] = sp
+	G.state["maps"][id] = st
+	G.state["pos"] = [player.hex.x, player.hex.y]
+	G.state["weather"] = weather
+
+# ---------------------------------------------------------------- pathing and sight
+func find_path(from: Vector2i, to: Vector2i, a: Actor = null, near := 0) -> Array:
+	## Path of hexes (without the start). near > 0: stop within that distance of `to`.
+	if not inside(to) or not inside(from): return []
+	var disabled: Array = []
+	for o in actors:
+		if o == a or o.dead: continue
+		if o.hex != to and not _astar.is_point_disabled(ti(o.hex)):
+			_astar.set_point_disabled(ti(o.hex), true); disabled.append(ti(o.hex))
+	var best: Array = []
+	var targets: Array = [to]
+	if near > 0 or is_blocked(to) or (occ.has(to) and occ[to] != a):
+		targets = []
+		var ring: Array = [to]
+		var seen := {to: true}
+		for d in maxi(near, 1):
+			var nxt: Array = []
+			for r in ring:
+				for n in neighbors(r):
+					if seen.has(n): continue
+					seen[n] = true; nxt.append(n)
+					if not is_blocked(n) and (not occ.has(n) or occ[n] == a): targets.append(n)
+			ring = nxt
+		if targets.has(from):
+			for i in disabled: _astar.set_point_disabled(i, false)
+			return []
+	for t in targets:
+		if _astar.is_point_disabled(ti(t)): continue
+		var ids := _astar.get_id_path(ti(from), ti(t))
+		if ids.size() > 0 and (best.is_empty() or ids.size() < best.size()): best = Array(ids)
+	for i in disabled: _astar.set_point_disabled(i, false)
+	var out: Array = []
+	for k in range(1, best.size()): out.append(Vector2i(int(best[k]) % w, int(best[k]) / w))
+	return out
+
+func los(a: Vector2i, b: Vector2i) -> bool:
+	var pa := hex_center(a)
+	var pb := hex_center(b)
+	var n := int(pa.distance_to(pb) * 3.0) + 1
+	for i in range(1, n):
+		var p := pa.lerp(pb, float(i) / n)
+		var t := Vector2i(int(floor(p.x)), int(floor(p.y)))
+		if t == a or t == b: continue
+		if is_opaque(t): return false
+	return true
+
+func cover_between(from: Vector2i, target: Vector2i) -> int:
+	var pa := hex_center(target)
+	var pb := hex_center(from)
+	var d := pa.distance_to(pb)
+	if d < 1.6: return 0
+	var best := 0
+	for i in range(1, 6):
+		var p := pa.lerp(pb, minf(1.0, (i * 0.35) / d))
+		var t := Vector2i(int(floor(p.x)), int(floor(p.y)))
+		if t == target or not inside(t): continue
+		best = maxi(best, int(coverg[ti(t)]))
+	return best
+
+func darkness() -> int:
+	if def.get("outdoor", true): return int((1.0 - daylight()) * 25.0)
+	return int(def.get("dark", 15))
+
+func daylight() -> float:
+	var hr := float(int(G.state["time"]) % 1440) / 60.0
+	if hr < 5.0 or hr >= 21.5: return 0.0
+	if hr < 7.5: return (hr - 5.0) / 2.5
+	if hr > 19.0: return (21.5 - hr) / 2.5
+	return 1.0
+
+# ---------------------------------------------------------------- lights, ambience, weather
+func _add_light(pos: Vector2, color: Color, radius: float, energy: float, flicker: float, always: bool, owner_prop = null) -> PointLight2D:
+	var l := PointLight2D.new()
+	l.texture = _light_tex
+	l.color = color
+	l.texture_scale = radius * 0.75
+	l.scale = Vector2(1, 0.62)
+	l.position = pos
+	l.energy = energy
+	l.blend_mode = Light2D.BLEND_MODE_ADD
+	add_child(l)
+	lights.append({"node": l, "energy": energy, "flicker": flicker, "always": always, "prop": owner_prop, "seed": randf() * 100.0})
+	return l
+
+func flash_light(pos: Vector2, color: Color, dur: float) -> void:
+	var l := PointLight2D.new()
+	l.texture = _light_tex; l.color = color; l.texture_scale = 3.0; l.scale = Vector2(1, 0.62); l.position = pos; l.energy = 1.6
+	add_child(l)
+	var tw := l.create_tween()
+	tw.tween_property(l, "energy", 0.0, dur)
+	tw.tween_callback(l.queue_free)
+
+func _update_ambient(instant := false) -> void:
+	var col: Color
+	var nf := 1.0
+	if def.get("outdoor", true):
+		var dl := daylight()
+		var hr := float(int(G.state["time"]) % 1440) / 60.0
+		var night := Color(0.2, 0.235, 0.36)
+		var day := Color(0.93, 0.9, 0.84)
+		var warm := Color(0.95, 0.66, 0.5)
+		col = night.lerp(day, dl)
+		if dl > 0.02 and dl < 0.98: col = col.lerp(warm, sin(dl * PI) * 0.45)
+		col = col * WEATHER_TINT.get(weather, Color.WHITE)
+		nf = clampf(1.0 - dl * 0.9, 0.1, 1.0)
+		if weather == "radstorm" or weather == "rain": nf = maxf(nf, 0.35)
+		var _unused := hr
+	else:
+		var am = def.get("ambient", [0.3, 0.32, 0.34])
+		col = Color(am[0], am[1], am[2])
+	_modulate.color = col
+	for L in lights:
+		L["base"] = float(L["energy"]) * (1.0 if L["always"] or not def.get("outdoor", true) else nf)
+		L["node"].energy = L["base"]
+	if _player_light:
+		_player_light.energy = 0.0 if (def.get("outdoor", true) and daylight() > 0.4) else (0.5 if def.get("outdoor", true) else 0.8)
+		if Rules.has_flag(G.player, "night_vision"): _player_light.color = Color(0.6, 1.0, 0.75)
+
+func set_weather(kind: String) -> void:
+	weather = kind
+	G.state["weather"] = kind
+	_apply_weather()
+	_update_ambient()
+
+func _apply_weather() -> void:
+	for n in _weather_nodes: n.queue_free()
+	_weather_nodes.clear()
+	if not def.get("outdoor", true): return
+	var vs := Vector2(1700, 1000)
+	match weather:
+		"rain":
+			var img := Image.create(2, 22, false, Image.FORMAT_RGBA8); img.fill(Color(1, 1, 1, 1))
+			_particles(ImageTexture.create_from_image(img), 520, 0.75, Vector2(-0.22, 1), 1250, 1500, 0.5, 0.9, Color(0.72, 0.78, 0.88, 0.28), vs, 0.0)
+		"ash":
+			_particles(_soft_tex, 200, 9.0, Vector2(0.35, 1), 28, 70, 0.012, 0.028, Color(0.8, 0.78, 0.74, 0.55), vs, 30.0)
+		"radstorm":
+			_particles(_soft_tex, 320, 4.0, Vector2(1, 0.45), 160, 320, 0.012, 0.03, Color(0.6, 1.0, 0.45, 0.6), vs, 40.0)
+			_particles(_soft_tex, 14, 9.0, Vector2(1, 0.1), 30, 60, 3.0, 6.0, Color(0.4, 0.9, 0.3, 0.06), vs, 0.0)
+		"fog":
+			var veil := ColorRect.new()
+			veil.color = Color(0.62, 0.67, 0.66, 0.2)
+			veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			_weather_layer.add_child(veil); _weather_nodes.append(veil)
+			_particles(_soft_tex, 30, 18.0, Vector2(1, 0.1), 8, 22, 5.0, 10.0, Color(0.82, 0.86, 0.86, 0.10), vs, 0.0)
+		"overcast":
+			_particles(_soft_tex, 40, 12.0, Vector2(0.4, 1), 14, 36, 0.01, 0.02, Color(0.8, 0.78, 0.74, 0.35), vs, 20.0)
+
+func _particles(tex: Texture2D, amount: int, life: float, dir: Vector2, v0: float, v1: float, s0: float, s1: float, col: Color, area: Vector2, spread: float) -> void:
+	var p := CPUParticles2D.new()
+	p.texture = tex
+	p.amount = amount
+	p.lifetime = life
+	p.preprocess = life
+	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	p.emission_rect_extents = area * 0.6
+	p.position = area * 0.5 - dir.normalized() * 200.0
+	p.direction = dir.normalized()
+	p.spread = spread
+	p.gravity = Vector2.ZERO
+	p.initial_velocity_min = v0
+	p.initial_velocity_max = v1
+	p.scale_amount_min = s0
+	p.scale_amount_max = s1
+	p.color = col
+	if tex != _soft_tex:
+		p.angle_min = rad_to_deg(-atan2(dir.x, dir.y)); p.angle_max = p.angle_min
+	_weather_layer.add_child(p)
+	_weather_nodes.append(p)
+
+func _on_time(minutes: int) -> void:
+	_update_ambient()
+	if not def.get("outdoor", true): return
+	_weather_t += minutes
+	if _weather_t > 150:
+		_weather_t = 0
+		var table: Array = def.get("weather", ["overcast", "overcast", "clear", "ash", "fog", "rain", "ash"])
+		var nw: String = table[randi() % table.size()]
+		if nw != weather: set_weather(nw)
+	if weather == "radstorm" and minutes > 0 and not in_zone_indoor():
+		G.rads(minutes * 2)
+
+func in_zone_indoor() -> bool:
+	return _zone_in != null and _zone_in["def"].get("indoor", true)
+
+# ---------------------------------------------------------------- cutaway / roofs
+func _update_cutaway() -> void:
+	if player == null: return
+	var pt := player.hex
+	var zin = null
+	for z in zones:
+		if (z["rect"] as Rect2i).has_point(pt): zin = z
+	if zin != _zone_in:
+		if _zone_in != null and _zone_in["roof"]: _fade(_zone_in["roof"], 1.0)
+		_zone_in = zin
+		if zin != null:
+			if zin["roof"]: _fade(zin["roof"], 0.0)
+			var zd: Dictionary = zin["def"]
+			if zd.has("enter") and not (zd.get("once", true) and G.flag("zone_%s_%s" % [id, zd.get("id", "")])):
+				G.set_flag("zone_%s_%s" % [id, zd.get("id", "")])
+				G.run(zd["enter"])
+	var all_cut: bool = def.get("cutaway", "zone") == "all"
+	var ps := pt.x + pt.y
+	var man: Dictionary = DB.manifests["walls"]
+	for t in walls:
+		var wd: Dictionary = walls[t]
+		var low := false
+		if all_cut:
+			low = (t.x + t.y) > ps and absi(t.x - pt.x) <= 11 and absi(t.y - pt.y) <= 11
+		elif zin != null and (zin["rect"] as Rect2i).has_point(t):
+			low = (t.x + t.y) > ps
+		if low != wd["low_on"]:
+			wd["low_on"] = low
+			var nm: String = wd["low"] if low else wd["full"]
+			wd["s"].texture = DB.tex("walls/%s.png" % nm)
+			wd["s"].offset = -Vector2(man[nm]["anchor"][0], man[nm]["anchor"][1])
+	for pid in props:
+		var p: Dictionary = props[pid]
+		if p["def"].has("door") and p["node"]:
+			var t := Vector2i(int(p["def"]["x"]), int(p["def"]["y"]))
+			var cut := false
+			if all_cut: cut = (t.x + t.y) > ps and absi(t.x - pt.x) <= 11 and absi(t.y - pt.y) <= 11
+			elif zin != null and (zin["rect"] as Rect2i).has_point(t): cut = (t.x + t.y) > ps
+			p["node"].modulate.a = 0.35 if cut else 1.0
+
+func _fade(n: CanvasItem, a: float) -> void:
+	var tw := n.create_tween()
+	tw.tween_property(n, "modulate:a", a, 0.35)
+
+# ---------------------------------------------------------------- per-frame
+func _process(dt: float) -> void:
+	if player == null: return
+	if not cam_free:
+		cam.position = player.position + Vector2(0, -40)
+	if _shake > 0.0:
+		_shake = maxf(0.0, _shake - dt * 14.0)
+		cam.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _shake
+	var t := Time.get_ticks_msec() / 1000.0
+	for L in lights:
+		if float(L["flicker"]) > 0.0:
+			L["node"].energy = float(L.get("base", L["energy"])) * (1.0 - float(L["flicker"]) * (0.5 + 0.5 * sin(t * 9.0 + float(L["seed"])) * sin(t * 23.0 + float(L["seed"]) * 2.0)))
+	if paused: return
+	if not in_combat:
+		_clock += dt
+		if _clock >= 1.0:
+			_clock -= 1.0
+			G.pass_time(1)
+		_ai_clock += dt
+		if _ai_clock >= 0.3:
+			_ai_clock = 0.0
+			_explore_ai()
+	_overlay.queue_redraw()
+
+func _explore_ai() -> void:
+	var party_hexes: Array = []
+	for a in actors:
+		if a.c.get("team", "") == "player" and not a.dead: party_hexes.append(a.hex)
+	for a in actors:
+		if a.dead or a == player: continue
+		if a.c.get("companion", false):
+			if hex_dist(a.hex, player.hex) > 3 and not a.moving:
+				a.speed = 5.2
+				a.walk(find_path(a.hex, player.hex, a, 2))
+			continue
+		if a.hostile_now and not a.c.get("asleep", false):
+			var rng := float(Rules.sight(a.c)) * (0.75 if darkness() > 12 and not Rules.has_flag(a.c, "night_vision") else 1.0)
+			if player.sneaking: rng *= clampf(1.0 - Rules.skill(G.player, "stealth") / 130.0, 0.15, 1.0)
+			for ph in party_hexes:
+				if hex_dist(a.hex, ph) <= int(rng) and los(a.hex, ph):
+					a.aware = true
+					combat.start(a)
+					return
+			continue
+		# idle life
+		a.wander_t -= 0.3
+		if a.wander_t <= 0.0 and not a.moving:
+			a.wander_t = randf_range(3.0, 9.0)
+			var r := int(a.def.get("wander", 0))
+			if r > 0:
+				var tgt: Vector2i = a.home + Vector2i(randi_range(-r, r), randi_range(-r, r))
+				if inside(tgt) and not is_blocked(tgt) and not occ.has(tgt):
+					a.speed = 2.2
+					var p := find_path(a.hex, tgt, a)
+					if p.size() <= r * 3: a.walk(p)
+
+func _on_player_step() -> void:
+	_update_cutaway()
+	var ft: String = floor_type[ti(player.hex)] if inside(player.hex) else "dirt"
+	Audio.step(STEP.get(ft, "dirt"))
+	_check_triggers()
+
+func _check_triggers() -> void:
+	if player == null: return
+	var t := player.hex
+	for e in def.get("exits", []):
+		if Rect2i(int(e["x"]), int(e["y"]), int(e.get("w", 1)), int(e.get("h", 1))).has_point(t):
+			if in_combat:
+				continue
+			if e.has("if") and not G.eval(e["if"]):
+				if e.has("else"): G.say(e["else"])
+				continue
+			player.stop()
+			var to: String = e.get("to", "world")
+			if to == "world": G.request.emit("worldmap", null)
+			else:
+				var parts := to.split(":")
+				G.request.emit("map", {"map": parts[1] if parts.size() > 1 else to, "spawn": parts[2] if parts.size() > 2 else "default"})
+			return
+	var done: Dictionary = G.state["maps"][id].get("triggers", {})
+	for tr in def.get("triggers", []):
+		var tid: String = tr.get("id", "")
+		if tr.get("once", true) and done.has(tid): continue
+		if not Rect2i(int(tr["x"]), int(tr["y"]), int(tr.get("w", 1)), int(tr.get("h", 1))).has_point(t): continue
+		if tr.has("if") and not G.eval(tr["if"]): continue
+		done[tid] = true
+		G.state["maps"][id]["triggers"] = done
+		if tr.get("stop", true): player.stop()
+		G.run(tr.get("do"))
+
+func _on_player_arrived() -> void:
+	if _pending.is_valid():
+		var cb := _pending
+		_pending = Callable()
+		if hex_dist(player.hex, _pending_target) <= _pending_range: cb.call()
+
+func _center_cam(instant := false) -> void:
+	if player == null: return
+	cam.position = player.position + Vector2(0, -40)
+	if instant: cam.reset_smoothing()
+
+# ---------------------------------------------------------------- input
+func mouse_world() -> Vector2:
+	return get_global_mouse_position()
+
+func _unhandled_input(ev: InputEvent) -> void:
+	if paused or player == null: return
+	if ev is InputEventMouseMotion:
+		if ev.button_mask & MOUSE_BUTTON_MASK_MIDDLE:
+			cam_free = true
+			cam.position -= ev.relative / cam.zoom
+		_update_hover()
+	elif ev is InputEventMouseButton and ev.pressed:
+		if ev.button_index == MOUSE_BUTTON_WHEEL_UP: cam.zoom = (cam.zoom * 1.1).clamp(Vector2(0.6, 0.6), Vector2(1.8, 1.8))
+		elif ev.button_index == MOUSE_BUTTON_WHEEL_DOWN: cam.zoom = (cam.zoom / 1.1).clamp(Vector2(0.6, 0.6), Vector2(1.8, 1.8))
+		elif ev.button_index == MOUSE_BUTTON_LEFT:
+			_update_hover()
+			_click()
+		elif ev.button_index == MOUSE_BUTTON_RIGHT:
+			_update_hover()
+			_examine()
+
+func _update_hover() -> void:
+	var mp := mouse_world()
+	var ha: Actor = null
+	var best := -1e9
+	for a in actors:
+		if a == player or not a.visible: continue
+		if a.screen_rect().has_point(mp) and a.position.y > best and not (a.dead and a.c.get("inv", []).is_empty() and a.c.get("eq", {}).is_empty()):
+			best = a.position.y; ha = a
+	var hp = null
+	if ha == null:
+		var bestp := -1e9
+		for pid in props:
+			var p: Dictionary = props[pid]
+			if not _interactive(p["def"]) or p["node"] == null: continue
+			var r: Rect2 = p["rect"]
+			if r.has_point(mp) and r.end.y > bestp:
+				if _alpha_at(p["tex"], mp - r.position):
+					bestp = r.end.y; hp = p
+	if ha != hover_actor:
+		if hover_actor: hover_actor.set_highlight(false); hover_actor.refresh_bar()
+		hover_actor = ha
+		if ha: ha.set_highlight(true, Color(1, 0.4, 0.3) if ha.hostile_now else Color(1, 1, 0.8)); ha.refresh_bar()
+	if hp != hover_prop:
+		if hover_prop != null and is_instance_valid(hover_prop["node"]): hover_prop["node"].modulate = Color(1, 1, 1, hover_prop["node"].modulate.a)
+		hover_prop = hp
+		if hp != null: hp["node"].modulate = Color(1.35, 1.35, 1.2, hp["node"].modulate.a)
+	hover_hex = hex_at(s2w(mp))
+	_path_preview = []
+	if in_combat and combat.player_turn and not combat.busy and ha == null and hp == null and inside(hover_hex) and not is_blocked(hover_hex):
+		_path_preview = find_path(player.hex, hover_hex, player)
+
+var _alpha_cache := {}
+func _alpha_at(tex: Texture2D, p: Vector2) -> bool:
+	var img: Image = _alpha_cache.get(tex)
+	if img == null:
+		img = tex.get_image()
+		if img == null: return true
+		if img.is_compressed(): img.decompress()
+		_alpha_cache[tex] = img
+	if p.x < 0 or p.y < 0 or p.x >= img.get_width() or p.y >= img.get_height(): return false
+	return img.get_pixel(int(p.x), int(p.y)).a > 0.2
+
+func hover_info() -> Dictionary:
+	if hover_actor != null:
+		var a := hover_actor
+		var info := {"name": a.c.get("name", "?"), "kind": "actor", "hostile": a.hostile_now, "dead": a.dead}
+		if in_combat and a.hostile_now and not a.dead:
+			var d := hex_dist(player.hex, a.hex)
+			var wpn := Rules.weapon(G.player)
+			info["chance"] = Rules.hit_chance(G.player, a.c, d, combat.aim_part, {"cover": cover_between(player.hex, a.hex), "dark": darkness()}) if (d <= int(wpn["range"]) and los(player.hex, a.hex)) else 0
+			info["hp"] = "%d/%d" % [int(a.c["hp"]), Rules.max_hp(a.c)]
+		return info
+	if hover_prop != null:
+		return {"name": hover_prop["def"].get("name", String(hover_prop["def"].get("prop", "door")).replace("_", " ").capitalize()), "kind": "prop"}
+	return {}
+
+func _examine() -> void:
+	if hover_actor != null:
+		var a := hover_actor
+		var hpf := float(a.c.get("hp", 0)) / float(Rules.max_hp(a.c))
+		var cond := "dead" if a.dead else ("unhurt" if hpf > 0.95 else ("wounded" if hpf > 0.5 else ("badly wounded" if hpf > 0.2 else "almost dead")))
+		G.say("You see %s. %s (%s)" % [a.c.get("name", "someone"), DB.actors.get(a.c.get("tpl", ""), {}).get("desc", ""), cond])
+	elif hover_prop != null:
+		var pd: Dictionary = hover_prop["def"]
+		G.say(pd.get("desc", "You see %s." % String(pd.get("name", pd.get("prop", "a door"))).replace("_", " ")))
+	elif inside(hover_hex):
+		var p = prop_tile.get(hover_hex)
+		if p != null: G.say(p["def"].get("desc", "You see %s." % String(p["def"].get("name", p["def"].get("prop", "something"))).replace("_", " ")))
+
+func _click() -> void:
+	cam_free = false
+	if in_combat:
+		if not combat.player_turn or combat.busy: return
+		if hover_actor != null and not hover_actor.dead and (hover_actor.hostile_now or attack_mode):
+			combat.player_attack(hover_actor)
+		elif hover_actor != null and hover_actor.dead:
+			if hex_dist(player.hex, hover_actor.hex) <= 1: _loot_actor(hover_actor)
+		elif hover_prop != null:
+			if _prop_dist(hover_prop) <= 1 and combat.spend(player, 2): interact(hover_prop)
+		elif inside(hover_hex) and not is_blocked(hover_hex):
+			combat.player_move(hover_hex)
+		return
+	if hover_actor != null:
+		var a := hover_actor
+		if a.dead:
+			_go(a.hex, 1, func(): _loot_actor(a))
+		elif a.hostile_now or attack_mode:
+			attack_mode = false
+			combat.start(null, true)
+			combat.player_attack(a)
+		else:
+			_go(a.hex, 2, func(): talk(a))
+	elif hover_prop != null:
+		var p: Dictionary = hover_prop
+		var tgt: Vector2i = p["tiles"][0] if p["tiles"].size() > 0 else Vector2i(int(p["def"]["x"]), int(p["def"]["y"]))
+		var best := tgt
+		var bd := 999
+		for t in p["tiles"]:
+			var d := hex_dist(player.hex, t)
+			if d < bd: bd = d; best = t
+		_go(best, 1, func(): interact(p))
+	elif inside(hover_hex) and not is_blocked(hover_hex):
+		_pending = Callable()
+		player.speed = 4.6
+		var path := find_path(player.hex, hover_hex, player)
+		player.walk(path)
+		_click_marker(hover_hex)
+
+func _prop_dist(p: Dictionary) -> int:
+	var bd := 999
+	for t in p["tiles"]: bd = mini(bd, hex_dist(player.hex, t))
+	return bd
+
+func _go(target: Vector2i, rng: int, cb: Callable) -> void:
+	if hex_dist(player.hex, target) <= rng and (rng <= 1 or los(player.hex, target)):
+		player.stop()
+		player.face_hex(target)
+		cb.call()
+		return
+	_pending = cb
+	_pending_target = target
+	_pending_range = rng
+	player.speed = 4.6
+	var path := find_path(player.hex, target, player, rng)
+	if path.is_empty():
+		_pending = Callable()
+		G.say("You cannot reach that.")
+		return
+	player.walk(path)
+
+func _click_marker(hx: Vector2i) -> void:
+	var m := _Ring.new()
+	m.position = hex_pos(hx)
+	m.z_index = -4
+	add_child(m)
+	var tw := m.create_tween()
+	tw.tween_property(m, "modulate:a", 0.0, 0.5)
+	tw.tween_callback(m.queue_free)
+
+# ---------------------------------------------------------------- interaction
+func talk(a: Actor) -> void:
+	player.face_hex(a.hex)
+	a.face_hex(player.hex)
+	var dlg: String = a.c.get("dialogue", "")
+	if dlg != "" and DB.dialogues.has(dlg):
+		G.request.emit("dialogue", {"id": dlg, "actor": a})
+	else:
+		var barks: Array = DB.actors.get(a.c.get("tpl", ""), {}).get("barks", ["..."])
+		a.bark(G.fmt(barks[randi() % barks.size()]))
+
+func _loot_actor(a: Actor) -> void:
+	for slot in a.c.get("eq", {}).keys():
+		var it = a.c["eq"][slot]
+		if it is Dictionary and not DB.item(it["id"]).get("no_loot", false): a.c["inv"].append(it)
+		a.c["eq"].erase(slot)
+	G.request.emit("loot", {"name": a.c.get("name", "Body"), "inv": a.c["inv"]})
+
+func interact(p: Dictionary) -> void:
+	var pd: Dictionary = p["def"]
+	G.ctx = {"prop": pd}
+	if pd.has("door"):
+		_use_door(p)
+	elif pd.has("container"):
+		_open_container(p)
+	elif pd.has("dialogue"):
+		G.request.emit("dialogue", {"id": pd["dialogue"], "prop": pd})
+	elif pd.has("text"):
+		G.show_text(pd.get("name", ""), pd["text"])
+		if pd.has("use") and not pd.get("used", false):
+			pd["used"] = true
+			G.run(pd["use"])
+	elif pd.has("to"):
+		var parts := String(pd["to"]).split(":")
+		if parts[0] == "world": G.request.emit("worldmap", null)
+		else: G.request.emit("map", {"map": parts[1] if parts.size() > 1 else parts[0], "spawn": parts[2] if parts.size() > 2 else "default"})
+	elif pd.has("use"):
+		if pd.get("once", false) and pd.get("used", false):
+			G.say(pd.get("used_text", "Nothing more to do here."))
+			return
+		if pd.has("req") and not G.eval(pd["req"]):
+			G.say(pd.get("req_fail", "You cannot use this yet."))
+			return
+		pd["used"] = true
+		G.run(pd["use"])
+		if pd.has("state_sprite"): _refresh_prop(p)
+
+func _refresh_prop(p: Dictionary) -> void:
+	_swap_tex(p, _prop_sprite_name(p["def"]))
+
+func _swap_tex(p: Dictionary, name: String) -> void:
+	var me: Dictionary = DB.manifests["props"].get(name, {})
+	if p["node"] is Sprite2D and me.has("anchor"):
+		var s: Sprite2D = p["node"]
+		s.texture = DB.tex("props/%s.png" % name)
+		s.offset = -Vector2(me["anchor"][0], me["anchor"][1])
+		p["tex"] = s.texture
+		p["rect"] = Rect2(s.position + s.offset, s.texture.get_size())
+
+func _try_lock(lock: int, key: String, what: String) -> bool:
+	## Returns true when the lock is now open.
+	if key != "" and G.has_item(key):
+		G.say("You unlock the %s with the %s." % [what, DB.item(key).get("name", "key")]); Audio.sfx("lock_open")
+		return true
+	if lock <= 0: return key == ""
+	if lock >= 999:
+		G.say("The %s cannot be opened from here." % what); Audio.sfx("lock_fail")
+		return false
+	var bonus := 20 if G.has_item("lockpick") else 0
+	if G.skill("lockpicking") + bonus >= lock:
+		G.say("You pick the lock. [Lockpicking %d]" % lock, "good"); Audio.sfx("lock_open")
+		G.add_xp(lock / 2)
+		return true
+	G.say("The lock is beyond your skill. [Lockpicking %d required%s]" % [lock, "" if bonus > 0 else ", lockpicks would help"], "bad"); Audio.sfx("lock_fail")
+	return false
+
+func _use_door(p: Dictionary) -> void:
+	var d: Dictionary = p["def"]["door"]
+	var t := Vector2i(int(p["def"]["x"]), int(p["def"]["y"]))
+	if d.get("open", false):
+		if occ.has(t): return
+		d["open"] = false
+	else:
+		if (int(d.get("lock", 0)) > 0 or String(d.get("key", "")) != "") and not d.get("unlocked", false):
+			if d.has("req") and not G.eval(d["req"]):
+				G.say(d.get("req_fail", "It will not open.")); Audio.sfx("lock_fail")
+				return
+			if not _try_lock(int(d.get("lock", 0)), d.get("key", ""), "door"): return
+			d["unlocked"] = true; d["lock"] = 0
+		d["open"] = true
+		if p["def"].has("use") and not p["def"].get("used", false):
+			p["def"]["used"] = true
+			G.run(p["def"]["use"])
+	Audio.sfx("door_" + {"wood": "wood", "metal": "metal", "blast": "blast"}.get(d.get("type", "wood"), "wood"))
+	_door_state(p)
+	_update_cutaway()
+
+func _open_container(p: Dictionary) -> void:
+	var cd: Dictionary = p["def"]["container"]
+	if (int(cd.get("lock", 0)) > 0 or String(cd.get("key", "")) != "") and not cd.get("unlocked", false):
+		if not _try_lock(int(cd.get("lock", 0)), cd.get("key", ""), String(p["def"].get("name", "container")).to_lower()): return
+		cd["unlocked"] = true; cd["lock"] = 0
+	if not cd.has("inv"):
+		var inv: Array = []
+		for e in cd.get("items", []):
+			var n = e[1] if e.size() > 1 else 1
+			if n is Array: n = randi_range(int(n[0]), int(n[1]))
+			if DB.items.has(e[0]): inv.append(G.make_item(e[0], int(n), e[2] if e.size() > 2 else ""))
+		if cd.has("loot"): inv.append_array(G.roll_loot(cd["loot"]))
+		cd["inv"] = inv
+		if p["def"].has("use") and not p["def"].get("used", false):
+			p["def"]["used"] = true
+			G.run(p["def"]["use"])
+	Audio.sfx("footlocker")
+	G.request.emit("loot", {"name": p["def"].get("name", "Container"), "inv": cd["inv"]})
+
+# ---------------------------------------------------------------- world requests from scripts
+func _on_request(what: String, arg) -> void:
+	match what:
+		"spawn":
+			var c: Dictionary = G.make_char(arg["tpl"])
+			_dyn += 1
+			c["id"] = "dyn_%s_%d_%d" % [arg["tpl"], int(G.state["time"]), _dyn]
+			if String(arg.get("team", "")) != "": c["team"] = arg["team"]
+			_add_actor(c, free_hex_near(Vector2i(int(arg["x"]), int(arg["y"]))), {"id": c["id"], "dyn": true}, randi() % 8)
+		"kill":
+			var a = actor_by_id(arg)
+			if a and not a.dead: combat.kill(a, null)
+		"remove_actor":
+			var a = actor_by_id(arg)
+			G.set_flag("gone_" + String(arg))
+			if a:
+				if occ.get(a.hex) == a: occ.erase(a.hex)
+				actors.erase(a)
+				a.queue_free()
+		"set_prop":
+			var p = props.get(arg["id"])
+			if p != null:
+				var pd: Dictionary = p["def"]
+				if arg["key"] == "removed" and arg["value"]:
+					for t in p["tiles"]:
+						if prop_tile.get(t) == p: prop_tile.erase(t)
+						set_blocked(t, false); opaque[ti(t)] = 0
+					if p["node"]: p["node"].queue_free()
+					pd["removed"] = true
+					var st: Dictionary = G.state["maps"][id].get("props", {})
+					st[arg["id"]] = {"removed": true}
+					G.state["maps"][id]["props"] = st
+					props.erase(arg["id"])
+				elif pd.has("door") and ["open", "lock", "unlocked", "key"].has(arg["key"]):
+					pd["door"][arg["key"]] = arg["value"]
+					if arg["key"] == "lock" and int(arg["value"]) == 0: pd["door"]["unlocked"] = true
+					_door_state(p)
+				elif pd.has("container") and ["lock", "unlocked"].has(arg["key"]):
+					pd["container"][arg["key"]] = arg["value"]
+				else:
+					pd[arg["key"]] = arg["value"]
+					_refresh_prop(p)
+		"combat":
+			if String(arg) != "":
+				G.set_hostile(String(arg), true)
+			refresh_hostility()
+			combat.start(null, false)
+		"shake":
+			_shake = float(arg)
+		"weather":
+			set_weather(String(arg))
+		"companion_joined":
+			var a = actor_by_id(String(arg))
+			if a:
+				for c in G.state["companions"]:
+					if c["id"] == String(arg):
+						c.merge(a.c, false)
+						a.c = c
+						for k in ["inv", "eq", "hp", "statuses"]: c[k] = a.c[k]
+				a.hostile_now = false
+		"companion_left":
+			var a = actor_by_id(String(arg))
+			if a:
+				a.c.erase("companion")
+				a.c["team"] = DB.actors.get(a.c.get("tpl", ""), {}).get("team", "neutral")
+				a.home = a.hex
+
+func refresh_hostility() -> void:
+	for a in actors:
+		if a.dead or a == player: continue
+		a.hostile_now = G.hostile_to_player(a.c.get("team", "neutral")) and not a.c.get("surrendered", false) and not a.c.get("companion", false)
+
+func toggle_sneak() -> void:
+	player.sneaking = not player.sneaking
+	player.modulate.a = 0.6 if player.sneaking else 1.0
+	G.say("You move quietly." if player.sneaking else "You stop sneaking.")
+	if player.sneaking: G.player["statuses"]["sneaking"] = 99999
+	else: G.player["statuses"].erase("sneaking")
+	G.changed.emit()
+
+func reach_hexes(a: Actor, ap: int) -> Dictionary:
+	## hex -> AP cost for all hexes the actor can walk to with the given action points.
+	var cost := Rules.move_cost(a.c)
+	var out := {a.hex: 0}
+	var q: Array = [a.hex]
+	while q.size() > 0:
+		var cur: Vector2i = q.pop_front()
+		var cc: int = out[cur]
+		if cc + cost > ap: continue
+		for n in neighbors(cur):
+			if out.has(n) or is_blocked(n) or occ.has(n): continue
+			out[n] = cc + cost
+			q.append(n)
+	return out
+
+class _Ring extends Node2D:
+	func _draw() -> void:
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.5))
+		draw_arc(Vector2.ZERO, 16.0, 0, TAU, 24, Color(0.4, 1.0, 0.55, 0.9), 2.0)
+
+class _Overlay extends Node2D:
+	var map: MapView
+	func hex_poly(hx: Vector2i, shrink := 0.94) -> PackedVector2Array:
+		var c := MapView.hex_center(hx)
+		var pts := PackedVector2Array()
+		for o in [Vector2(0, -0.6667), Vector2(0.5, -0.3333), Vector2(0.5, 0.3333), Vector2(0, 0.6667), Vector2(-0.5, 0.3333), Vector2(-0.5, -0.3333)]:
+			pts.append(MapView.w2s(c.x + o.x * shrink, c.y + o.y * shrink))
+		return pts
+	func outline(hx: Vector2i, col: Color, wd := 1.5) -> void:
+		var p := hex_poly(hx)
+		p.append(p[0])
+		draw_polyline(p, col, wd, true)
+	func _draw() -> void:
+		if map.player == null: return
+		if map.in_combat:
+			var cb: Combat = map.combat
+			if cb.player_turn and not cb.busy:
+				var reach: Dictionary = map.reach_hexes(map.player, int(G.player.get("ap", 0)))
+				for hx in reach:
+					if hx == map.player.hex: continue
+					draw_colored_polygon(hex_poly(hx), Color(0.3, 1.0, 0.45, 0.07))
+					outline(hx, Color(0.35, 1.0, 0.5, 0.42), 1.2)
+				if map._path_preview.size() > 0:
+					var cost := Rules.move_cost(G.player)
+					var i := 0
+					for hx in map._path_preview:
+						i += 1
+						var ok: bool = i * cost <= int(G.player.get("ap", 0))
+						draw_colored_polygon(hex_poly(hx, 0.7), Color(0.4, 1.0, 0.5, 0.3) if ok else Color(1.0, 0.3, 0.2, 0.25))
+			for a in map.actors:
+				if a.dead or not a.visible: continue
+				if a.hostile_now:
+					outline(a.hex, Color(1.0, 0.25, 0.18, 0.75), 2.0)
+				elif a.c.get("team", "") == "player":
+					outline(a.hex, Color(0.4, 1.0, 0.5, 0.8), 2.0)
+			if cb.current != null and not cb.current.dead:
+				outline(cb.current.hex, Color(1, 1, 1, 0.9), 2.5)
+		elif map.hover_actor == null and map.hover_prop == null and map.inside(map.hover_hex) and not map.is_blocked(map.hover_hex):
+			outline(map.hover_hex, Color(0.4, 1.0, 0.55, 0.5), 1.5)
+		if map.hover_actor != null and not map.hover_actor.dead:
+			outline(map.hover_actor.hex, Color(1.0, 0.3, 0.2, 0.95) if map.hover_actor.hostile_now else Color(1, 0.95, 0.6, 0.9), 2.5)

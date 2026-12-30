@@ -1,0 +1,21 @@
+{
+ "pistols": {"name": "Pistols", "base": 5, "attrs": {"AGI": 4}, "desc": "Handguns and revolvers."},
+ "rifles": {"name": "Rifles", "base": 0, "attrs": {"AGI": 2, "PER": 2}, "desc": "Rifles, shotguns and sniper rifles."},
+ "heavy": {"name": "Heavy Weapons", "base": 0, "attrs": {"STR": 2, "END": 1}, "desc": "Machine guns, launchers and other crew weapons."},
+ "energy": {"name": "Energy Weapons", "base": 0, "attrs": {"PER": 2, "INT": 1}, "desc": "Lasers, arc projectors and stranger technology."},
+ "melee": {"name": "Melee Weapons", "base": 20, "attrs": {"STR": 2, "AGI": 2}, "desc": "Blades, clubs and anything else you can swing."},
+ "unarmed": {"name": "Unarmed Combat", "base": 30, "attrs": {"STR": 2, "AGI": 2}, "desc": "Fists, boots and knuckles."},
+ "stealth": {"name": "Stealth", "base": 5, "attrs": {"AGI": 3}, "desc": "Moving unseen, ambushes and sneak attacks."},
+ "lockpicking": {"name": "Lockpicking", "base": 10, "attrs": {"PER": 1, "AGI": 1}, "desc": "Opening locks without the key."},
+ "pickpocket": {"name": "Pickpocketing", "base": 0, "attrs": {"AGI": 3}, "desc": "Taking, or planting, things on other people."},
+ "medicine": {"name": "Medicine", "base": 0, "attrs": {"INT": 2, "PER": 1}, "desc": "Treating wounds, disease and radiation. Makes medical supplies more effective."},
+ "science": {"name": "Science", "base": 0, "attrs": {"INT": 4}, "desc": "Chemistry, biology and physics. Understanding the old world."},
+ "engineering": {"name": "Engineering", "base": 0, "attrs": {"INT": 3}, "desc": "Repairing and building machines, restoring power, upgrading equipment."},
+ "survival": {"name": "Survival", "base": 0, "attrs": {"END": 2, "INT": 2}, "desc": "Travel, foraging, tracking and staying alive outdoors."},
+ "persuasion": {"name": "Persuasion", "base": 0, "attrs": {"CHA": 5}, "desc": "Convincing people with reason, charm and well-chosen lies."},
+ "intimidation": {"name": "Intimidation", "base": 0, "attrs": {"STR": 2, "CHA": 2}, "desc": "Convincing people with the promise of pain."},
+ "trading": {"name": "Trading", "base": 0, "attrs": {"CHA": 4}, "desc": "Better prices when buying and selling."},
+ "computing": {"name": "Computing", "base": 0, "attrs": {"INT": 3, "PER": 1}, "desc": "Terminals, security systems and prewar networks."},
+ "explosives": {"name": "Explosives", "base": 10, "attrs": {"PER": 1, "AGI": 1}, "desc": "Grenades, mines, traps and how to disarm them."},
+ "animals": {"name": "Animal Handling", "base": 0, "attrs": {"CHA": 2, "WIL": 2}, "desc": "Calming, commanding and understanding creatures."}
+}

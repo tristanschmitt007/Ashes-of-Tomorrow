@@ -2,6 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://d4breq3o6rqg6"
+path="res://.godot/imported/geiger_storm.ogg-65d540ab9a34f8ffa8eef72c5ce3f7e2.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/amb/geiger_storm.ogg"
+dest_files=["res://.godot/imported/geiger_storm.ogg-65d540ab9a34f8ffa8eef72c5ce3f7e2.oggvorbisstr"]
 
 [params]
 

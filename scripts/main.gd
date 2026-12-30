@@ -1,0 +1,71 @@
+extends Node
+## Root: switches between the main menu, character creation, the game and the ending screen.
+
+var screen: Node = null
+var game: GameScreen = null
+
+func _ready() -> void:
+	get_window().min_size = Vector2i(1280, 720)
+	if G.settings.get("fullscreen", false): get_window().mode = Window.MODE_FULLSCREEN
+	var cur := DB.tex("ui/cursor_default.png")
+	if cur: Input.set_custom_mouse_cursor(cur, Input.CURSOR_ARROW, Vector2(2, 2))
+	var args := OS.get_cmdline_user_args()
+	for a in args:
+		if a.begins_with("--test="):
+			var t: Node = load("res://tests/%s.gd" % a.substr(7)).new()
+			t.set("main", self)
+			add_child(t)
+			return
+	show_menu()
+
+func _swap(n: Node) -> void:
+	if screen != null: screen.queue_free()
+	game = null
+	screen = n
+	add_child(n)
+
+func show_menu() -> void:
+	var m := Control.new()
+	m.set_script(load("res://scripts/ui/main_menu.gd"))
+	m.set("main", self)
+	_swap(m)
+
+func show_creation() -> void:
+	if not ResourceLoader.exists("res://scripts/ui/char_create.gd"):
+		start_game({"name": "Kessler", "background": "watchman", "tags": ["pistols", "medicine", "persuasion"]})
+		return
+	var m := Control.new()
+	m.set_script(load("res://scripts/ui/char_create.gd"))
+	m.set("main", self)
+	_swap(m)
+
+func start_game(char_data: Dictionary) -> void:
+	G.reset()
+	G.state["player"] = G.new_player(char_data)
+	var start: Dictionary = DB.read_json("res://data/start.json", {})
+	for f in start.get("rep", {}): G.state["rep"][f] = int(start["rep"][f])
+	G.state["world"]["x"] = float(start.get("world", [600, 500])[0]); G.state["world"]["y"] = float(start.get("world", [600, 500])[1])
+	for loc in start.get("known", []): G.state["world"]["known"][loc] = true
+	var gs := GameScreen.new()
+	gs.main = self
+	_swap(gs)
+	game = gs
+	await gs.enter_map(start.get("map", "eisenheim"), start.get("spawn", "default"))
+	G.run(start.get("do", []))
+
+func load_slot(slot: String) -> bool:
+	if not G.load_game(slot): return false
+	var gs := GameScreen.new()
+	gs.main = self
+	_swap(gs)
+	game = gs
+	await gs.enter_map(G.state["map"], "_saved")
+	G.say("Game loaded.")
+	return true
+
+func show_ending(id: String) -> void:
+	var m := Control.new()
+	m.set_script(load("res://scripts/ui/ending.gd"))
+	m.set("main", self)
+	m.set("ending_id", id)
+	_swap(m)

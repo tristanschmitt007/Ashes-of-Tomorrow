@@ -2,6 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://vovkn3mt6wu"
+path="res://.godot/imported/dungeon_deep.ogg-9560ce2a21ce0769299f5bbca2cfd356.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/music/dungeon_deep.ogg"
+dest_files=["res://.godot/imported/dungeon_deep.ogg-9560ce2a21ce0769299f5bbca2cfd356.oggvorbisstr"]
 
 [params]
 

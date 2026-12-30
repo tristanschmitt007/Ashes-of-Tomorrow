@@ -2,6 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://r57jg5m0xyow"
+path="res://.godot/imported/dungeon_bunker.ogg-e05c15e49df977ba4505819e3422f95e.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/music/dungeon_bunker.ogg"
+dest_files=["res://.godot/imported/dungeon_bunker.ogg-e05c15e49df977ba4505819e3422f95e.oggvorbisstr"]
 
 [params]
 

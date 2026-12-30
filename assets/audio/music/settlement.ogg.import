@@ -2,6 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://bers5k5rcku2l"
+path="res://.godot/imported/settlement.ogg-e6cb7f08168a971a13c97af9982b900f.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/music/settlement.ogg"
+dest_files=["res://.godot/imported/settlement.ogg-e6cb7f08168a971a13c97af9982b900f.oggvorbisstr"]
 
 [params]
 

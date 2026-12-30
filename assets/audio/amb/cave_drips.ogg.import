@@ -2,6 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://dcqyvwvkw7gam"
+path="res://.godot/imported/cave_drips.ogg-cbd9a1d3785426113124b62ef355778c.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/amb/cave_drips.ogg"
+dest_files=["res://.godot/imported/cave_drips.ogg-cbd9a1d3785426113124b62ef355778c.oggvorbisstr"]
 
 [params]
 

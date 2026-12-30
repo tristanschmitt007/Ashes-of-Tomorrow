@@ -1,0 +1,10 @@
+{
+ "STR": {"name": "Strength", "desc": "Raw physical power. Melee damage, carry weight, hit points and the weapons you can handle."},
+ "PER": {"name": "Perception", "desc": "Sharp senses. Ranged accuracy at distance, initiative, spotting traps, secrets and lies."},
+ "END": {"name": "Endurance", "desc": "Toughness. Hit points, healing, and resistance to radiation, poison and disease."},
+ "CHA": {"name": "Charisma", "desc": "Presence and charm. Prices, companion loyalty, and talking your way through entire conflicts."},
+ "INT": {"name": "Intelligence", "desc": "Reasoning and memory. Skill points per level, scientific solutions and what you can say. Very low Intelligence changes every conversation."},
+ "AGI": {"name": "Agility", "desc": "Speed and coordination. Action points, armor class and most weapon skills."},
+ "LCK": {"name": "Luck", "desc": "Fortune. Critical hits, better loot and the strange turns of fate."},
+ "WIL": {"name": "Willpower", "desc": "Mental resilience. Mutation stability, resistance to fear, addiction and psychic influence."}
+}

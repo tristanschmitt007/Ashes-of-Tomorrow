@@ -2,6 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
+uid="uid://cgefll2cap0ks"
+path="res://.godot/imported/boss.ogg-23e3278b8020b47fa59ea84d54c5f21c.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/music/boss.ogg"
+dest_files=["res://.godot/imported/boss.ogg-23e3278b8020b47fa59ea84d54c5f21c.oggvorbisstr"]
 
 [params]
 
