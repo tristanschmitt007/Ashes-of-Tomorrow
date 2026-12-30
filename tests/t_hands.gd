@@ -8,6 +8,7 @@ extends Node
 ##    covers it, is put away when unequipped; reloading and using an item play their own poses, a thrown weapon leaves
 ##    the hand, a shot starts at the muzzle; guards and enemies carry openly, civilians only in a fight; the dead and
 ##    figures without hands (animals, old sheets) show nothing and still finish every animation.
+const Hands = preload("res://scripts/systems/hands.gd")
 var main
 var fails := 0
 

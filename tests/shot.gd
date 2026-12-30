@@ -8,8 +8,9 @@ func _arg(name: String, default := "") -> String:
 	return default
 
 func _lineup(m: MapView, spec: String) -> void:
-	## --lineup="sprite:item:facing:column;..."  figures standing still in rows of eight around the player, each with an
-	## item in the hand, a facing (0-7) and a column of its sheet: to look at weapons in the hand. "-" as item = nothing.
+	## --lineup="sprite:item:facing:column[:hand model];..."  figures standing still in rows of eight around the player,
+	## each with an item in the hand, a facing (0-7) and a column of its sheet: to look at weapons in the hand.
+	## "-" as item = nothing; "a+b" = several items (weapon, helmet, armour).
 	var i := 0
 	m.player.visible = false
 	for e in spec.split(";"):
@@ -20,13 +21,17 @@ func _lineup(m: MapView, spec: String) -> void:
 		c["sprite"] = f[0]
 		c["eq"] = {}
 		c.erase("tint")
-		if f[1] != "-": c["eq"]["weapon"] = G.make_item(f[1], 1)
+		if f[1] != "-":
+			for iid in f[1].split("+"):
+				var it := G.make_item(iid, 1)
+				c["eq"][G.slot_for(it)] = it
 		var a := Actor.new()
 		var row := i / 8
 		var k := i % 8 - 4
 		a.setup(m, c, m.player.hex + Vector2i(k + row * 3 - 1, -k + row * 3 - 1), {"face": int(f[2])})
 		m._ysort.add_child(a)
 		a._sync_hand(true)
+		if f.size() > 4: a.show_hand(f[4])           # a fifth field puts that hand model into the hand (a bottle while drinking)
 		a._set_frame(int(f[3]))
 		a.set_process(false)
 		i += 1
@@ -57,6 +62,18 @@ func _ready() -> void:
 	if _arg("zoom") != "": m.cam.zoom = Vector2.ONE * float(_arg("zoom"))
 	if _arg("keep", "0") == "0": gs.close_window()
 	if _arg("do") != "": G.run(_arg("do").split(";"))
+	if _arg("hand") != "":                           # --hand=<item id>[,<item id>...]: the player equips these (weapon, helmet, armour)
+		for id in _arg("hand").split(","):
+			var it := G.make_item(id, 1)
+			G.add_item(G.player, it)
+			var sl := G.slot_for(it)
+			if G.player["eq"].get(sl) is Dictionary: G.unequip(G.player, sl)
+			G.equip(G.player, it, sl)
+		m.player.rebuild()
+		m.player._sync_hand(true)
+		if _arg("face") != "": m.player.facing = int(_arg("face"))
+		m.player._set_frame(int(_arg("col", "0")))
+		if _arg("col") != "": m.player.set_process(false)
 	if _arg("lineup") != "": _lineup(m, _arg("lineup"))
 	if _arg("win") != "": gs.open_window(_arg("win"))
 	if _arg("nohud", "0") == "1":      # a clean picture of the world (intro slides, key art): no console, no quest markers

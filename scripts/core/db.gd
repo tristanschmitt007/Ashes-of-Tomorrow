@@ -29,7 +29,7 @@ var biomes := {}         # data/biomes.json
 var sites := {}          # data/sites*.json: templates that turn a world location into a map
 var bosses := {}         # data/bosses.json
 var puzzles := {}        # data/puzzles.json
-var manifests := {"chars": {}, "props": {}, "walls": {}, "roofs": {}, "flora": {}, "hands": {}}
+var manifests := {"chars": {}, "props": {}, "walls": {}, "roofs": {}, "flora": {}, "hands": {}, "wear": {}}
 var _maps := {}
 var map_adds := {}       # data/map_adds/*.json, see map()
 var _tex := {}
@@ -239,7 +239,7 @@ func apply_quality() -> void:
 	var half := int(G.settings.get("tex_quality", 1)) <= 0
 	if half == tex_half: return
 	tex_half = half
-	for cat in ["chars", "props", "walls", "roofs", "hands"]:
+	for cat in ["chars", "props", "walls", "roofs", "hands", "wear"]:
 		for id in manifests[cat]:
 			var e = manifests[cat][id]
 			if not (e is Dictionary) or not e.has("s"): continue

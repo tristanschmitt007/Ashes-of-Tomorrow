@@ -277,9 +277,12 @@ assert len(plan) == NCOL, len(plan)
 # the chest, which helmets and vests are laid on.
 # --extra renders the poses the clips do not have (drawing a weapon, reloading, using something in the hands) into
 # <id>_x.webp: 9 more columns, numbered on from the main sheet (26-28 draw, 29-31 reload, 32-34 use).
-HANDS = bool(opt('--hands', False)); EXTRA = bool(opt('--extra', False))
+# --wear renders stiff body armour on this figure: one sheet a vest (assets/wear/<vest>__<id>.webp). The vest hangs on
+# the chest bone and the figure itself is only there to cover it, so an arm, a backpack or a coat tail in front of the
+# vest stays in front. Each frame is cut to the vest and packed; the manifest says where each piece lies in its frame.
+HANDS = bool(opt('--hands', False)); EXTRA = bool(opt('--extra', False)); WEAR = opt('--wear', None)
 XCOLS = 0
-if (HANDS or EXTRA) and not (BEAST or QUAD or STATIC) and has('fire') and has('idle'):
+if (HANDS or EXTRA or WEAR) and not (BEAST or QUAD or STATIC) and has('fire') and has('idle'):
     LARM = [b.name for b in arm.pose.bones if b.name.startswith('L_') and any(t in b.name for t in ('Clavicle', 'Upperarm', 'Forearm', 'Hand', 'Thumb', 'Index', 'Mid', 'Ring', 'Pinky', 'Elbow'))]
     def basis(clip, f):
         set_clip(clip); sc.frame_set(int(f), subframe=f - int(f)); bpy.context.view_layer.update()
@@ -317,7 +320,7 @@ def _world_verts():
         n0 += len(me.vertices); ev.to_mesh_clear()
     return np.concatenate(pts), np.concatenate(tris)
 
-if HANDS or EXTRA:
+if HANDS or EXTRA or WEAR:
     # The sheet in the game was rendered at some height and yaw that nobody wrote down: both are read back from it.
     RV = np.array(right); UV = np.array(up); BV = np.array(back)
     def project(P): return np.stack([P @ RV * PX, -(P @ UV) * PX], axis=1)           # logical px from the anchor
@@ -377,6 +380,12 @@ if HANDS:
         if pi_ in (0, 6): th = math.atan2(u.y, u.x) if f.z < 0 else math.atan2(-u.y, -u.x)
         else: th = math.atan2(f.y, f.x)
         return int(round(math.degrees(th) / 15)) % 24 + 24 * pi_
+    def fine(f, u):
+        """Head and chest are followed more closely: heading in 10 degree steps (0-35), pitch in 15 degree steps (0-12, 6 = level)."""
+        pi_ = int(round((math.degrees(math.asin(max(-1.0, min(1.0, f.z)))) + 90) / 15))
+        if pi_ in (0, 12): th = math.atan2(u.y, u.x) if f.z < 0 else math.atan2(-u.y, -u.x)
+        else: th = math.atan2(f.y, f.x)
+        return int(round(math.degrees(th) / 10)) % 36, pi_
     TR = {k_: [] for k_ in ('gun1', 'gun2', 'melee', 'fist', 'left', 'head', 'chest')}
     cols = len(plan)
     rows = {k_: [[None] * cols for _ in range(8)] for k_ in TR}
@@ -424,7 +433,10 @@ if HANDS:
                     o = q + (rzi @ back) * 0.03
                     if bvh.ray_cast(o, rzi @ back, 30.0)[0] is not None: hid += 1
                 front = 1 if (not samples or hid * 2 <= len(samples)) else 0
-                rows[name][k_][ci] = [int(round(sx * 10)), int(round(sy * 10)), tile(fk, uk), front]
+                if name in ('head', 'chest'):                                                  # [x, y, heading, pitch]: what is worn there has its own, finer picture set
+                    rows[name][k_][ci] = [int(round(sx * 10)), int(round(sy * 10))] + list(fine(fk, uk))
+                else:
+                    rows[name][k_][ci] = [int(round(sx * 10)), int(round(sy * 10)), tile(fk, uk), front]
         print('track', ci, flush=True)
     # sizes the equipment is fitted to
     sc.frame_set(0); ad.action = None
@@ -452,6 +464,182 @@ if HANDS:
             fh.write('{\n' + ',\n'.join(' %s: %s' % (json.dumps(k_), json.dumps(allh[k_], separators=(',', ':'))) for k_ in sorted(allh)) + '\n}\n')
     print('hands', out_id, 'columns', cols, 'head', entry['head_h'], 'shoulders', entry['shoulders'], flush=True)
     if not EXTRA: sys.exit(0)
+
+if WEAR:
+    WEAR_SRC = opt('--wear-src', '/mnt/project-files/assets/tripo/ausruestung')
+    VESTS = {
+        # id               file ("_godot.glb")          clip   top    len    in the file the front is +X, the wearer's left +Y
+        #   clip  cut everything further out than this share of the half width (sleeves and arm pieces would hang stiff)
+        #   top   share of the height above the shoulder line (collar, neck ring)
+        #   len   how far down it reaches, in lengths shoulder joint to hip joint
+        'vest_flak':      ('09_plattenweste_gruen',    None,  0.05,  1.00),
+        'vest_plate':     ('11_plattenweste_grau',     None,  0.06,  1.00),
+        'vest_plate_mk2': ('12_plattenweste_sand',     None,  0.08,  1.00),
+        'vest_leather':   ('21_lederweste_riemen',     None,  0.04,  1.05),
+        'vest_utility':   ('23_taschenweste',          None,  0.04,  1.05),
+        'vest_apron':     ('24_schuerzenruestung',     0.74,  0.06,  1.10),
+        'vest_medic':     ('02_sanitaeter_ruestung',   0.56,  0.10,  1.10),
+        'vest_frame':     ('03_rahmen_torso',          0.62,  0.10,  1.00),
+        'vest_diver':     ('04_taucher_torso',         None,  0.14,  1.05),
+    }
+    want = list(VESTS) if WEAR is True or WEAR == 'all' else [v for v in str(WEAR).split(',') if v]
+    for v in want:
+        if v not in VESTS: raise SystemExit('unknown vest %s' % v)
+    import bmesh
+    B = arm.data.bones
+    def bn(*names):
+        for n_ in names:
+            if n_ in arm.pose.bones: return n_
+        return None
+    CHEST, HIPB = bn('Spine02', 'Spine01'), bn('Hip')
+    LU, RU = bn('L_Upperarm'), bn('R_Upperarm')
+    if not (CHEST and HIPB and LU and RU): raise SystemExit('no chest, hip or shoulder bone in %s' % glb)
+    # ---- the torso in the rest pose, in the armature's own space: forward, left, up, how wide and deep
+    sc.frame_set(0); ad.action = None
+    for b in arm.pose.bones: b.matrix_basis = Matrix.Identity(4)
+    arm.location = (0, 0, 0); arm.rotation_euler = (0, 0, 0); arm.scale = (S, S, S); pivot.rotation_euler = (0, 0, 0)
+    bpy.context.view_layer.update()
+    AW = arm.matrix_world.copy(); AWI = np.array(AW.inverted())
+    V, _ = _world_verts()
+    VL = V @ AWI[:3, :3].T + AWI[:3, 3]
+    kind = []                                             # 0 torso, 1 arm, 2 leg, 3 head: by the bone that moves the vertex most
+    ARMK = ('Upperarm', 'Forearm', 'Hand', 'Thumb', 'Index', 'Mid', 'Ring', 'Pinky', 'Elbow'); LEGK = ('Thigh', 'Calf', 'Foot', 'Toe', 'Knee'); HEADK = ('Head', 'Neck')
+    for m in meshes:
+        names = [g.name for g in m.vertex_groups]
+        for v in m.data.vertices:
+            best = max(v.groups, key=lambda g: g.weight, default=None)
+            n_ = names[best.group] if best is not None else ''
+            kind.append(1 if any(t in n_ for t in ARMK) else 2 if any(t in n_ for t in LEGK) else 3 if any(t in n_ for t in HEADK) else 0)
+    kind = np.array(kind)
+    if len(kind) != len(VL): raise SystemExit('the meshes changed their vertex count when evaluated')
+    foot = bn('L_Foot'); toe = bn('L_ToeBase')
+    FR = (B[toe].head_local - B[foot].head_local) if foot and toe else Vector((1, 0, 0))
+    FR.z = 0; FR.normalize(); UPV = Vector((0, 0, 1)); LEFT = UPV.cross(FR)
+    zh = B[HIPB].head_local.z; zs = (B[LU].head_local.z + B[RU].head_local.z) / 2; T = zs - zh
+    sp = B[CHEST].head_local
+    band = (kind == 0) & (VL[:, 2] > zh + 0.25 * T) & (VL[:, 2] < zh + 0.62 * T)
+    fw = VL[band] @ np.array(FR) - sp.dot(FR); lf = VL[band] @ np.array(LEFT) - sp.dot(LEFT)
+    f_ = float(np.percentile(fw, 99)); b_ = float(-np.percentile(fw, 1)); wd_ = float(np.percentile(lf, 99) - np.percentile(lf, 1)); lc = float((np.percentile(lf, 99) + np.percentile(lf, 1)) / 2)
+    b_ = min(b_, 0.9 * f_)                               # a backpack or a coat's back is not the back: it will stand out of the vest
+    print('torso of %s: width %.3f, front %.3f, back %.3f, shoulder to hip %.3f (model units; one unit = %.2f m)' % (out_id, wd_, f_, b_, T, S), flush=True)
+    # ---- the vests: cut, measured the same way, laid on the torso, hung on the chest bone
+    body_mats = set(bpy.data.materials)
+    roots = {}
+    for vid in want:
+        src, clip, top, ln = VESTS[vid]
+        before = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=os.path.join(WEAR_SRC, src + '_godot.glb'))
+        new = [o for o in bpy.data.objects if o not in before]
+        vm = [o for o in new if o.type == 'MESH']
+        bpy.context.view_layer.update()
+        if clip is not None:
+            for o in vm:
+                bm_ = bmesh.new(); bm_.from_mesh(o.data)
+                mwi = o.matrix_world.inverted()
+                ys = [(o.matrix_world @ v.co).y for v in bm_.verts]; half = max(abs(min(ys)), abs(max(ys)))
+                for sgn in (1, -1):
+                    geom = bm_.verts[:] + bm_.edges[:] + bm_.faces[:]
+                    co = mwi @ Vector((0, sgn * clip * half, 0)); no = (mwi.to_3x3() @ Vector((0, sgn, 0))).normalized()
+                    bmesh.ops.bisect_plane(bm_, geom=geom, plane_co=co, plane_no=no, clear_outer=True)
+                bm_.to_mesh(o.data); bm_.free(); o.data.update()
+            bpy.context.view_layer.update()
+        P = np.concatenate([np.array([o.matrix_world @ v.co for v in o.data.vertices]) for o in vm])
+        lo, hi = P.min(axis=0), P.max(axis=0); H = hi[2] - lo[2]
+        bd = P[(P[:, 2] > lo[2] + 0.2 * H) & (P[:, 2] < lo[2] + 0.5 * H)]
+        vx0, vx1 = np.percentile(bd[:, 0], 1), np.percentile(bd[:, 0], 99); vy0, vy1 = np.percentile(bd[:, 1], 1), np.percentile(bd[:, 1], 99)
+        sx = (f_ + b_) * 1.12 / (vx1 - vx0); sy = wd_ * 1.10 / (vy1 - vy0); sz = (0.08 + ln) * T / ((1 - top) * H)
+        # model point -> armature space: its band centre goes to the torso's, its shoulder line a little above the joints
+        cx = (vx0 + vx1) / 2; cy = (vy0 + vy1) / 2; zsh = hi[2] - top * H
+        org = Vector(sp) - FR * sp.dot(FR) - LEFT * sp.dot(LEFT); org.z = 0
+        org += FR * (sp.dot(FR) + (f_ - b_) / 2) + LEFT * (sp.dot(LEFT) + lc) + UPV * (zs + 0.08 * T)
+        Rm = Matrix((FR * sx, LEFT * sy, UPV * sz)).transposed().to_4x4()
+        ML = Matrix.Translation(org) @ Rm @ Matrix.Translation(Vector((-cx, -cy, -zsh)))
+        root = bpy.data.objects.new('wear_' + vid, None); sc.collection.objects.link(root)
+        for o in new:
+            if o.parent is None:
+                mw = o.matrix_world.copy(); o.parent = root; o.matrix_parent_inverse = Matrix.Identity(4); o.matrix_world = mw
+        bpy.context.view_layer.update()
+        root.parent = arm; root.parent_type = 'BONE'; root.parent_bone = CHEST
+        bpy.context.view_layer.update()
+        root.matrix_world = AW @ ML
+        bpy.context.view_layer.update()
+        roots[vid] = (root, vm)
+        print('vest %s: scale depth %.2f width %.2f height %.2f' % (vid, sx, sy, sz), flush=True)
+    for mat in bpy.data.materials:
+        if mat not in body_mats and mat.use_nodes:
+            for n in mat.node_tree.nodes:
+                if n.type == 'BSDF_PRINCIPLED':
+                    n.inputs['Roughness'].default_value = 0.85
+                    if 'Specular IOR Level' in n.inputs: n.inputs['Specular IOR Level'].default_value = 0.25
+    if not opt('--wear-show', False):
+        for m in meshes: m.is_holdout = True              # the figure only covers
+    def show(vid):
+        for v2, (root, vm) in roots.items():
+            for o in vm: o.hide_render = v2 != vid
+    cols_w = [0, 6, 13, 17, 24, NCOL + 2, NCOL + 7][:5 + (2 if XCOLS else 0)] if TEST else list(range(NCOL + XCOLS))
+    F2 = FRAME * SS
+    tmpw = '/tmp/tripo_wear_%s.png' % out_id
+    frames = {vid: {} for vid in want}
+    import time as _time
+    t0 = _time.time()
+    for ci, c in enumerate(cols_w):
+        clip, f, extra = plan[c]
+        for k_ in range(8):
+            pose(clip, f, k_, extra)
+            for vid in want:
+                show(vid)
+                sc.render.filepath = tmpw; bpy.ops.render.render(write_still=True)
+                frames[vid][(k_, c)] = Image.open(tmpw).convert('RGBA')
+        print('wear col', c, '%.0f s' % (_time.time() - t0), flush=True)
+    if TEST:
+        for vid in want:
+            bg = Image.new('RGBA', (F2 * len(cols_w), F2 * 8), (70, 64, 58, 255))
+            body = Image.open(sheet_path).convert('RGBA') if sheet_path else None
+            xb = os.path.join(OUT, out_id + '_x.webp'); xbody = Image.open(xb).convert('RGBA') if os.path.exists(xb) else None
+            for ci, c in enumerate(cols_w):
+                for k_ in range(8):
+                    if body is not None and c < NCOL: bg.alpha_composite(body.crop((c * F2, k_ * F2, (c + 1) * F2, (k_ + 1) * F2)), (ci * F2, k_ * F2))
+                    elif xbody is not None and c >= NCOL: bg.alpha_composite(xbody.crop(((c - NCOL) * F2, k_ * F2, (c - NCOL + 1) * F2, (k_ + 1) * F2)), (ci * F2, k_ * F2))
+                    bg.alpha_composite(frames[vid][(k_, c)], (ci * F2, k_ * F2))
+            bg.convert('RGB').save('/tmp/tripo_wear_test_%s__%s.jpg' % (vid, out_id), quality=88)
+        print('done wear test', out_id); sys.exit(0)
+    WOUT = os.path.join(ROOT, 'assets', 'wear'); os.makedirs(WOUT, exist_ok=True)
+    ncol = NCOL + XCOLS; PAD = 4; MAXW = 4096
+    entries = {}
+    for vid in want:
+        cuts = []
+        for k_ in range(8):
+            for c in range(ncol):
+                im = frames[vid][(k_, c)]; a = np.asarray(im)[:, :, 3] > 6
+                if not a.any(): cuts.append(None); continue
+                ys_, xs_ = np.where(a); x0, x1, y0, y1 = xs_.min(), xs_.max() + 1, ys_.min(), ys_.max() + 1
+                cuts.append((im.crop((x0, y0, x1, y1)), int(x0), int(y0)))
+        # shelves, tallest first; the corner (0, 0) stays empty for frames that show nothing of the vest
+        order = sorted([i for i, c_ in enumerate(cuts) if c_], key=lambda i: -cuts[i][0].height)
+        x, y, rowh, place = 8 + PAD, 0, 0, {}
+        for i in order:
+            w_, h_ = cuts[i][0].size
+            if x + w_ > MAXW: x = 0; y += rowh + PAD; rowh = 0
+            place[i] = (x, y); x += w_ + PAD; rowh = max(rowh, h_)
+        sheet = Image.new('RGBA', (MAXW if y > 0 else max(16, x), max(16, y + rowh)), (0, 0, 0, 0))
+        rects = []
+        for i, c_ in enumerate(cuts):
+            if c_ is None: rects += [0, 0, 4, 4, 0, 0]; continue
+            sheet.paste(c_[0], place[i]); rects += [place[i][0], place[i][1], c_[0].width, c_[0].height, c_[1], c_[2]]
+        name = '%s__%s' % (vid, out_id)
+        sheet.save(os.path.join(WOUT, name + '.webp'), 'WEBP', quality=92, method=4, alpha_quality=100)
+        entries[name] = {'s': SS, 'cols': ncol, 'frame': FRAME, 'anchor': list(ANCH), 'size': list(sheet.size), 'rects': rects}
+        print('sheet %s %dx%d' % (name, sheet.width, sheet.height), flush=True)
+    import fcntl
+    mp = os.path.join(WOUT, 'manifest.json')
+    with open(mp + '.lock', 'w') as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        man = json.load(open(mp)) if os.path.exists(mp) else {}
+        man.update(entries)
+        with open(mp, 'w') as fh:
+            fh.write('{\n' + ',\n'.join(' %s: %s' % (json.dumps(k_), json.dumps(man[k_], separators=(',', ':'))) for k_ in sorted(man)) + '\n}\n')
+    print('done wear', out_id)
+    sys.exit(0)
 
 if EXTRA:
     if not XCOLS: raise SystemExit('%s has no idle and fire clip to build the extra poses from' % glb)

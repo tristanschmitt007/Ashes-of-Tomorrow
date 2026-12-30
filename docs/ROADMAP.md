@@ -113,6 +113,7 @@ Three limits stand over everything below:
 | Recorded footsteps | Partial | nine surfaces; steps in water have no recording yet |
 | Timed autosave | Done | every five minutes of walking about, besides the one on entering a place; test `t_save` |
 | Wolves and deer | Done | `scripts/world/ext/wildlife.gd`, test `t_wildlife` (93 checks); their calls are synthesised, not recorded |
+| Weapons and items in the hand | Partial | `scripts/systems/hands.gd`, test `t_hands` (66 checks): every weapon is seen in the hand by type, with drawing, putting away, reloading, throwing and using an item, and shots start at the muzzle. Open: the commander, the Brute and the Brute chief have no draw, reload and use poses and switch at once; pistols are fired from the rifle stance of the figures; the older `m_*`/`f_*` sheets keep their painted weapon layers |
 
 ## Known loose ends of the building work (wave 4)
 

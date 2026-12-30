@@ -1,0 +1,32 @@
+{
+ "_doc": "Helmets, masks and stiff body armour that are seen on a figure (scripts/systems/hands.gd, scripts/world/actor.gd). head: item id -> head model of assets/hands (hold 'head', laid on the head of any figure). body: item id -> vest; a figure shows it if assets/wear has the sheet <vest>__<figure> (tools/art_tripo_chars.py --wear renders the vest on that figure). Jackets, coats and whole suits are not layers: they would need figures of their own.",
+ "head": {
+  "helmet": "helm_pot",
+  "du_shift_lamp": "helm_pot",
+  "helmet_combat": "helm_goggles",
+  "helmet_visor": "helm_visor",
+  "helmet_riot": "helm_riot",
+  "helmet_frame": "helm_riot",
+  "gasmask": "gasmask",
+  "du_moss_mask": "gasmask",
+  "gasmask_sealed": "helm_diver",
+  "welding_mask": "helm_welder",
+  "hazmat_hood": "hood",
+  "helmet_scrap": "helm_bucket",
+  "cap": "cap",
+  "du_inspector_cap": "cap"
+ },
+ "body": {
+  "flak_vest": "vest_flak",
+  "du_duty_vest": "vest_flak",
+  "combat_armor": "vest_plate",
+  "riot_armor": "vest_plate",
+  "combat_armor_mk2": "vest_plate_mk2",
+  "leather_armor": "vest_leather",
+  "utility_vest": "vest_utility",
+  "apron_armor": "vest_apron",
+  "medic_armor": "vest_medic",
+  "frame_harness": "vest_frame",
+  "diver_cuirass": "vest_diver"
+ }
+}

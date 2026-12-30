@@ -32,6 +32,7 @@ ids = [a for i, a in enumerate(args) if not a.startswith('--') and (i == 0 or ar
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'assets', 'hands')
 PX = 67.882; SS = 2; NYAW = 24; NPITCH = 7
+GRID = {'head': (36, 13)}               # what is worn on the head turns with it in finer steps: 36 headings x 13 pitches
 
 MODELS = {
     # id            source                              tip in the file   length  hold     grip            tile
@@ -71,6 +72,18 @@ MODELS = {
     'lamp':        ('make:lamp',                        None,             0.20,  'gun1',  (0.30, 0.0),     40),
     'can':         ('make:can',                         None,             0.11,  'melee', (0.50, 0.0),     32),
     'bandage':     ('make:bandage',                     None,             0.09,  'gun1',  (0.50, 0.0),     32),
+    # worn on the head (hold 'head'): "length" is the depth front to back on a man of 1.78 m, the grip is the joint of
+    # head and neck (where assets/chars/hands.json puts the head), the direction is the way the face looks
+    'helm_pot':    ('05_helm_tarnnetz',                 (1, 0, 0),        0.300, 'head',  (0.45, -0.40),   56),
+    'helm_goggles': ('06_helm_brille',                  (1, 0, 0),        0.290, 'head',  (0.40, -0.37),   56),
+    'gasmask':     ('07_gasmaske',                      (1, 0, 0),        0.270, 'head',  (0.33, -0.29),   56),
+    'helm_visor':  ('08_helm_visier_gelb',              (1, 0, 0),        0.310, 'head',  (0.42, -0.29),   56),
+    'helm_riot':   ('17_helm_gruen_visier',             (1, 0, 0),        0.310, 'head',  (0.42, -0.40),   56),
+    'helm_diver':  ('18_helm_taucher',                  (1, 0, 0),        0.330, 'head',  (0.45, -0.40),   64),
+    'helm_welder': ('19_helm_schweisser',               (1, 0, 0),        0.300, 'head',  (0.42, -0.31),   56),
+    'hood':        ('20_helm_weiss',                    (1, 0, 0),        0.310, 'head',  (0.44, -0.41),   56),
+    'helm_bucket': ('make:bucket',                      None,             0.265, 'head',  (0.47, -0.37),   56),
+    'cap':         ('make:cap',                         None,             0.225, 'head',  (0.47, -0.62),   48),
 }
 
 # ---------------------------------------------------------------- builders: forward +X, up +Z, in metres, any origin
@@ -137,6 +150,19 @@ def make_bandage():
     g = mat('gauze', (0.82, 0.78, 0.68), 0.95)
     cyl('roll', 0.042, 0.075, (0.0375, 0, 0), g); cyl('core', 0.013, 0.079, (0.0375, 0, 0), mat('core', (0.45, 0.35, 0.25), 0.9)); box('tail', (0.07, 0.004, 0.06), (0.0375, 0.04, -0.045), g)
 
+def make_bucket():
+    cyl('pail', 0.125, 0.27, (0, 0, 0.135), RUST(), axis='Z', r2=0.116, verts=20); cyl('rim', 0.131, 0.02, (0, 0, 0.012), STEEL(), axis='Z', verts=20)
+    box('slit', (0.03, 0.15, 0.028), (0.112, 0, 0.125), mat('dark', (0.01, 0.01, 0.01), 0.95)); box('weld', (0.01, 0.012, 0.25), (-0.122, 0, 0.135), STEEL())
+def make_cap():
+    wool = mat('wool', (0.045, 0.055, 0.075), 1.0)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=0.105, location=(0, 0, 0))
+    o = bpy.context.active_object; o.scale = (1.04, 0.94, 0.86); bpy.ops.object.transform_apply(scale=True); o.data.materials.append(wool)
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(0, 0, 0), plane_no=(0, 0, -1), clear_outer=True)
+    bm.to_mesh(o.data); bm.free()
+    bpy.ops.mesh.primitive_torus_add(major_radius=0.104, minor_radius=0.017, major_segments=24, minor_segments=8, location=(0, 0, 0.006))
+    t = bpy.context.active_object; t.scale = (1.04, 0.94, 1.0); t.data.materials.append(mat('cuff', (0.06, 0.07, 0.095), 1.0))
+
 # ---------------------------------------------------------------- scene
 def scene(tile):
     sc = bpy.context.scene
@@ -202,13 +228,14 @@ def render(hid):
     root, tip_d, bore = build(hid)
     sc = scene(tile)
     tmp = '/tmp/hand_%s.png' % hid
-    yaws = range(NYAW) if not TEST else (0, 3, 6, 9, 12, 15, 18, 21); pitches = range(NPITCH) if not TEST else (0, 1, 3, 5, 6)
+    ny, npi = GRID.get(hold, (NYAW, NPITCH))
+    yaws = range(ny) if not TEST else range(0, ny, ny // 8); pitches = range(npi) if not TEST else sorted({0, npi // 6, npi // 2, npi - 1 - npi // 6, npi - 1})
     T2 = tile * SS
     sheet = Image.new('RGBA', (T2 * len(list(yaws)), T2 * len(list(pitches))), (0, 0, 0, 0))
     for pj, pi in enumerate(pitches):
-        ph = math.radians(pi * 30 - 90)
+        ph = math.radians(pi * 180 / (npi - 1) - 90)
         for yj, yi in enumerate(yaws):
-            th = math.radians(yi * 360 / NYAW)
+            th = math.radians(yi * 360 / ny)
             root.matrix_world = Matrix.Rotation(th, 4, 'Z') @ Matrix.Rotation(-ph, 4, 'Y')
             sc.render.filepath = tmp; bpy.ops.render.render(write_still=True)
             sheet.paste(Image.open(tmp).convert('RGBA'), (yj * T2, pj * T2))
@@ -223,7 +250,7 @@ def render(hid):
     with open(mp + '.lock', 'w') as lk:
         fcntl.flock(lk, fcntl.LOCK_EX)
         man = json.load(open(mp)) if os.path.exists(mp) else {}
-        man[hid] = {'tile': tile, 's': SS, 'yaws': NYAW, 'pitches': NPITCH, 'hold': hold, 'tip': round(tip_d, 3), 'bore': round(bore, 3), 'length': length}
+        man[hid] = {'tile': tile, 's': SS, 'yaws': ny, 'pitches': npi, 'hold': hold, 'tip': round(tip_d, 3), 'bore': round(bore, 3), 'length': length}
         json.dump(man, open(mp, 'w'), indent=1, sort_keys=True)
     print('done', hid, flush=True)
 

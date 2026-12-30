@@ -1,4 +1,7 @@
-class_name Hands
+extends RefCounted
+## Hands:   const Hands = preload("res://scripts/systems/hands.gd")
+## (no class_name on purpose: a copy of the game that is started without an import pass knows no new global classes)
+##
 ## What a figure holds in its hand: which hand model an item uses and where the hand is in every frame of a figure's sheet.
 ##
 ## A figure's sheet does not contain a weapon. tools/art_tripo_chars.py --hands writes assets/chars/hands.json: for each
@@ -11,6 +14,7 @@ const PX := 67.882                      # px a metre in the figures' art
 
 static var _map: Dictionary = {}
 static var _tracks: Dictionary = {}
+static var _wear: Dictionary = {}
 static var _ready := false
 
 static func _load() -> void:
@@ -18,6 +22,7 @@ static func _load() -> void:
 	_ready = true
 	_map = DB.read_json("res://data/hands.json", {})
 	_tracks = DB.read_json("res://assets/chars/hands.json", {})
+	_wear = DB.read_json("res://data/wear.json", {})
 
 static func reload() -> void:
 	_ready = false
@@ -70,3 +75,28 @@ static func tip(hid: String, tile: int) -> Vector2:
 	var f := Vector3(cos(ph) * cos(th), cos(ph) * sin(th), sin(ph)) * float(inf.get("tip", 0.2))
 	f += Vector3(-sin(ph) * cos(th), -sin(ph) * sin(th), cos(ph)) * float(inf.get("bore", 0.0))
 	return Vector2((f.x + f.y) * 0.70711, -((f.y - f.x) * 0.35355 + f.z * 0.86603)) * PX
+
+# ---------------------------------------------------------------- helmets, masks, stiff body armour
+static func head_model(item_id: String) -> String:
+	## Head model of a helmet or mask, "" when the item shows nothing (scarf, goggles) or its pictures are missing.
+	_load()
+	var hid := String(_wear.get("head", {}).get(item_id, ""))
+	return hid if String(info(hid).get("hold", "")) == "head" else ""
+
+static func vest_sheet(item_id: String, sprite: String) -> String:
+	## Sheet of assets/wear that shows a piece of body armour on a figure, "" when it is not rendered for that figure.
+	_load()
+	var vid := String(_wear.get("body", {}).get(item_id, ""))
+	var sid := "%s__%s" % [vid, sprite]
+	return sid if vid != "" and DB.manifests.get("wear", {}).has(sid) else ""
+
+static func worn(c: Dictionary, sprite: String) -> Dictionary:
+	## What is seen of a character's armour: {"head": head model, "body": sheet of assets/wear}, "" for nothing.
+	## Only the player's party is dressed this way; everybody else wears what the figure itself shows (a soldier's
+	## helmet is part of the soldier), unless the character says "show_gear".
+	var out := {"head": "", "body": ""}
+	if String(c.get("team", "")) != "player" and not c.get("show_gear", false): return out
+	var eq: Dictionary = c.get("eq", {})
+	if eq.get("head") is Dictionary: out["head"] = head_model(String(eq["head"]["id"]))
+	if eq.get("armor") is Dictionary: out["body"] = vest_sheet(String(eq["armor"]["id"]), sprite)
+	return out

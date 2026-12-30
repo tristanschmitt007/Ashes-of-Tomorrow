@@ -2,6 +2,8 @@ class_name Actor
 extends Node2D
 ## A character on the map: layered sprite sheet, hex position, movement and animation.
 
+const Hands = preload("res://scripts/systems/hands.gd")
+
 signal arrived
 signal step_done
 signal footfall                         # a foot comes down in the walk cycle (frames 0 and 4 of 8): the moment for a step sound
@@ -56,6 +58,12 @@ var _plan: Array = []                  # during a one-shot animation: [frame, ha
 var _btex: Texture2D                   # the sheet, and the sheet of its extra poses
 var _xtex: Texture2D
 var _xname := ""                       # that sheet's name; it is loaded when one of its poses is first shown
+# what is worn (Hands.worn): a helmet or mask laid on the head, a stiff vest rendered on this very figure
+var _helm: Sprite2D
+var _helm_inf: Dictionary = {}
+var _vest: Sprite2D
+var _vest_inf: Dictionary = {}
+var _top: Sprite2D                     # the last of body, vest and helmet: what a hand in front of the body is drawn after
 
 func setup(m, chr: Dictionary, h: Vector2i, placement: Dictionary = {}) -> void:
 	map = m; c = chr; hex = h; def = placement
@@ -103,9 +111,35 @@ func _build() -> void:
 	_xtex = null
 	_xname = ""
 	_hand = null
+	_helm = null
+	_vest = null
+	_top = _body
 	_trk = Hands.track(sprite_id)
 	if not _trk.is_empty():
 		_xname = (sprite_id + "_x") if DB.manifests["chars"].has(sprite_id + "_x") else ""
+		var gear := Hands.worn(c, sprite_id)
+		if gear["body"] != "":
+			_vest_inf = DB.manifests["wear"][gear["body"]]
+			_vest = Sprite2D.new()
+			_vest.texture = DB.tex("wear/%s.png" % gear["body"])
+			_vest.centered = false
+			_vest.region_enabled = true
+			_vest.modulate = _body.modulate
+			var vk := float(_vest_inf.get("s", 1))
+			_vest.scale = Vector2(1.0 / vk, 1.0 / vk)
+			add_child(_vest)
+			_top = _vest
+		if gear["head"] != "":
+			_helm_inf = Hands.info(gear["head"])
+			_helm = Sprite2D.new()
+			_helm.texture = DB.tex("hands/%s.png" % gear["head"])
+			_helm.region_enabled = true
+			_helm.modulate = _body.modulate
+			# head models are made for a man of 1.78 m; taller and shorter figures get them a little larger or smaller
+			var hk := clampf(float(_trk.get("height", 1.78)) / 1.78, 0.9, 1.3) / float(_helm_inf.get("s", 1))
+			_helm.scale = Vector2(hk, hk)
+			add_child(_helm)
+			_top = _helm
 		_hand = Sprite2D.new()
 		_hand.region_enabled = true
 		_hand.modulate = _body.modulate
@@ -197,7 +231,32 @@ func _place_hand(col: int) -> void:
 	_hand.region_rect = Rect2((_hand_tile % Hands.YAWS) * t, (_hand_tile / Hands.YAWS) * t, t, t)
 	# before or behind the body: by the order of the children, so that the figure stays one thing for the map's sorting
 	var front := int(_grip[i + 3]) == 1
-	if front != (_hand.get_index() > _body.get_index()): move_child(_hand, _body.get_index())
+	var hi := _hand.get_index()
+	if front and hi < _top.get_index(): move_child(_hand, _top.get_index())
+	elif not front and hi > _body.get_index(): move_child(_hand, _body.get_index())
+
+func _place_gear(col: int) -> void:
+	## The helmet goes where the head is and turns with it; the vest is a sheet of its own with one picture a frame.
+	var cols := int(_trk.get("cols", XCOL))
+	var tc := col if col < cols else 0
+	if _helm != null:
+		var hd: Array = _trk.get("head", [])
+		var i := (facing * cols + tc) * 4
+		if i + 3 < hd.size():
+			_helm.position = Vector2(float(hd[i]), float(hd[i + 1])) * 0.1
+			var t := float(_helm_inf["tile"]) * float(_helm_inf.get("s", 1))
+			_helm.region_rect = Rect2(int(hd[i + 2]) * t, int(hd[i + 3]) * t, t, t)
+	if _vest != null:
+		# "rects": for every frame the piece of the sheet that holds the vest and where it lies in the frame
+		# (x, y, w, h, dx, dy in the sheet's own pixels; nothing to see = the empty corner of the sheet)
+		var vc := int(_vest_inf.get("cols", XCOL))
+		var rc: Array = _vest_inf.get("rects", [])
+		var j := (facing * vc + (col if col < vc else 0)) * 6
+		var q := float(_vest_inf.get("s", 1)) / float(_vest_inf.get("s0", _vest_inf.get("s", 1)))      # texture detail "low": half the pixels
+		if j + 5 < rc.size():
+			_vest.region_rect = Rect2(float(rc[j]) * q, float(rc[j + 1]) * q, float(rc[j + 2]) * q, float(rc[j + 3]) * q)
+			var an: Array = _vest_inf.get("anchor", [72, 112])
+			_vest.offset = Vector2(float(rc[j + 4]), float(rc[j + 5])) * q - Vector2(float(an[0]), float(an[1])) * float(_vest_inf.get("s", 1))
 
 func _sync_hand(at_once := false) -> void:
 	## Brings the hand in line with what the figure carries: taken out or put away with a movement when it changes.
@@ -247,6 +306,7 @@ func _set_frame(col: int) -> void:
 		if x:
 			var k: float = _body.get_meta("k", 1.0)
 			_body.region_rect = Rect2((col - XCOL) * _frame * k, facing * _frame * k, _frame * k, _frame * k)
+	if _helm != null or _vest != null: _place_gear(col)
 	if _hand != null and _hand_id != "": _place_hand(col)
 
 func play(anim: String, on_done := Callable(), plan: Array = []) -> void:
