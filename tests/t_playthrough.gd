@@ -990,11 +990,22 @@ func _stage_eisenheim() -> void:
 			await _frames(3)
 		if m.in_combat:
 			if not await _fight(): return
+		# A hound that was shot and ran is a fair end of this fight (combat.gd: game that got away does not hold a fight,
+		# and a runaway that has caught its breath comes back). Only a hound that still stands its ground is a failure.
 		var alive := 0
+		var fled := 0
+		var left := ""
 		for id in ["hound1", "hound2", "hound3"]:
 			var x = _actor(id)
-			if x != null and not x.dead: alive += 1
-		_ok(alive == 0, "%d hounds are still alive after the fight" % alive)
+			if x == null or x.dead: continue
+			if String(x.c.get("ai_state", "")) == "flee" and MapView.hex_dist(x.hex, m.player.hex) > 14:
+				fled += 1
+				continue
+			alive += 1
+			left += " [%s at %s, %d steps from the player at %s, health %d, %s%s%s]" % [id, str(x.hex), MapView.hex_dist(x.hex, m.player.hex), str(m.player.hex), int(x.c.get("hp", 0)),
+				String(x.c.get("ai_state", "no state")), ", standing off" if x.has_meta("standoff") else "", ", hostile" if x.hostile_now else ", not hostile"]
+		if fled > 0: _say("%d wounded hound(s) ran away and the fight ended without them" % fled)
+		_ok(alive == 0, "%d hounds still stand after the fight:%s" % [alive, left])
 		await _loot_bodies()
 	# through the door, down the hatch
 	await _use("Pump house door")
