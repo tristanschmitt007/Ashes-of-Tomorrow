@@ -1,7 +1,7 @@
 {
  "luna_wanda": {"name": "Wanda Kroll", "sprite": "tp_villager_f", "tint": "#d4b8a8", "portrait": "f_old", "level": 3,
    "attrs": {"STR": 4, "PER": 7, "END": 6, "CHA": 7, "INT": 6, "AGI": 4, "LCK": 5, "WIL": 8}, "skills": {"trading": 60, "persuasion": 55, "pistols": 40, "survival": 45},
-   "eq": {"weapon": "revolver"}, "inv": [["ammo_357", 6], ["coin", [20, 40]]], "team": "luna", "ai": "civilian", "tags": ["human"], "sfx": {"hurt": "hurt_f", "die": "death_f"},
+   "eq": {"weapon": "revolver"}, "inv": [["ammo_357", 4], ["coin", [20, 40]]], "team": "luna", "ai": "civilian", "tags": ["human"], "sfx": {"hurt": "hurt_f", "die": "death_f"},
    "dialogue": "luna_wanda", "barter": {"stock": "luna_kiosk", "money": [40, 90], "markup": 1.5, "buys": "all", "restock_days": 4},
    "barks": ["Tickets at the booth. Everybody pays. Everybody.", "Mind the pier. It is not what it was."],
    "desc": "Sixty, salt-cured, in a ticket seller's peaked cap that is older than she is. Her grandmother sold tickets from this booth. As far as Wanda is concerned the park never closed; it has simply had a quiet century."},

@@ -9,7 +9,7 @@ signal quest_changed(id: String)
 signal request(what: String, arg)          # ui / world requests: dialogue, barter, loot, map, window, combat, ending...
 signal time_passed(minutes: int)
 
-const SAVE_DIR := "user://saves"
+var SAVE_DIR := "user://saves"            # test and screenshot runs use user://saves_test (see _ready), never the player's saves
 const VERSION := 1
 const START_TIME := 4 * 60 + 40            # 04:40 on day 1
 
@@ -21,6 +21,10 @@ var _expr := {}
 var _uid := 1
 
 func _ready() -> void:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--test="):                 # automated runs must never touch real saves or settings
+			SAVE_DIR = "user://saves_test"
+			SETTINGS_PATH = "user://settings_test.json"
 	randomize()
 	load_settings()
 	reset()
@@ -425,10 +429,12 @@ func roll_loot(table_id: String) -> Array:
 				var id: String = e[0]
 				if id == "": break
 				if id.begins_with("@"):
+					if id.begins_with("@pool_ammo") and randf() < AMMO_MISS: break      # ammunition is rare: many finds hold none
 					out.append_array(roll_loot(id.substr(1)))
 				elif DB.items.has(id):
 					var n = e[2] if e.size() > 2 else 1
 					if n is Array: n = randi_range(int(n[0]), int(n[1]))
+					n = _scarce(id, int(n))
 					var rar: String = e[3] if e.size() > 3 else ""
 					if rar == "" and (DB.item(id).has("weapon") or DB.item(id).has("armor")):
 						var lr := randf() * 100.0 - Rules.attr(player, "LCK") - Rules.mod(player, "loot_luck") if not player.is_empty() else 50.0
@@ -438,8 +444,17 @@ func roll_loot(table_id: String) -> Array:
 					out.append(make_item(id, int(n), rar))
 				break
 	for e in t.get("always", []):
-		if DB.items.has(e[0]): out.append(make_item(e[0], int(e[1]) if e.size() > 1 else 1))
+		if DB.items.has(e[0]): out.append(make_item(e[0], _scarce(e[0], int(e[1]) if e.size() > 1 else 1)))
 	return out
+
+## Ammunition and the parts to make it are scarce everywhere (containers, drops, shop stock): every bullet should count.
+const AMMO_SCARCITY := 0.45
+const AMMO_MISS := 0.35
+const AMMO_PARTS := ["casings", "gunpowder", "lead_scrap", "power_cell"]
+func _scarce(id: String, n: int) -> int:
+	if n <= 1: return n
+	if String(DB.item(id).get("type", "")) == "ammo" or AMMO_PARTS.has(id): return maxi(1, int(round(n * AMMO_SCARCITY)))
+	return n
 
 func add_item(c: Dictionary, it: Dictionary) -> void:
 	if not it.has("uid"):
@@ -603,7 +618,7 @@ func teams_hostile(a: String, b: String) -> bool:
 ## `<slot>.meta` repeats the meta so that listing the slots does not parse every save. Slots: "quicksave" (F5 / F9),
 ## "autosave" (written after entering a map), "slot01".."slot12" (manual, window `saveload`).
 ## Files are written under a temporary name and renamed, so a crash while saving cannot destroy an older save.
-const SETTINGS_PATH := "user://settings.json"
+var SETTINGS_PATH := "user://settings.json"
 const SETTING_RANGE := {"music": [0.0, 1.0], "sfx": [0.0, 1.0], "amb": [0.0, 1.0], "survival": [0, 2], "combat": [0, 2], "text_speed": [0, 2]}
 var _play_mark := -1                        # msec tick of the last play time update
 

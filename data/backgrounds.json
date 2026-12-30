@@ -1,6 +1,6 @@
 {
  "watchman": {"name": "Night Watchman", "desc": "You walked Eisenheim's wall for years. You know how to stay awake, shoot straight and notice what is wrong.", "mods": {"skill_pistols": 10, "skill_survival": 5, "sight": 2},
-   "eq": {"weapon": "pistol_9mm", "armor": "jacket"}, "items": [["ammo_9mm", 24], ["bandage", 2], ["water_clean", 2], ["canned_food", 2], ["knife", 1], ["coin", 20]]},
+   "eq": {"weapon": "pistol_9mm", "armor": "jacket"}, "items": [["ammo_9mm", 14], ["bandage", 2], ["water_clean", 2], ["canned_food", 2], ["knife", 1], ["coin", 20]]},
  "orderly": {"name": "Clinic Orderly", "desc": "By day you boiled instruments and held people down in Eisenheim's clinic. You have seen what is inside a person and you know how to put most of it back.", "mods": {"skill_medicine": 15, "skill_science": 5, "med_pct": 10},
    "eq": {"weapon": "knife", "armor": "jacket"}, "items": [["medkit", 1], ["bandage", 4], ["painkiller", 2], ["antibiotics", 1], ["water_clean", 2], ["bread", 2], ["coin", 25]]},
  "mechanic": {"name": "Pump House Mechanic", "desc": "You kept the town's water running with scrap, patience and bad language. Machines make sense to you. People less so.", "mods": {"skill_engineering": 15, "skill_computing": 5, "wear_pct": 20},

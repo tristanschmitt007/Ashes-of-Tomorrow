@@ -319,13 +319,13 @@ func _ready() -> void:
 
 	# ------------------------------------------------------------ barter
 	print("-- barter")
-	DB.loot["t_inv_stock"] = {"rolls": 0, "items": [], "always": [["medkit", 3], ["ammo_9mm", 40], ["machete", 1]]}
+	DB.loot["t_inv_stock"] = {"rolls": 0, "items": [], "always": [["medkit", 3], ["scrap_metal", 40], ["machete", 1]]}
 	var mer := {"id": "t_merchant", "name": "Test Trader", "level": 3, "attrs": {}, "skills": {}, "inv": [], "eq": {}, "statuses": {}, "muts": {}, "perks": {}, "traits": [],
 		"team": "neutral", "rad": 0.0, "hp": 30, "portrait": "m_merchant",
 		"barter": {"stock": "t_inv_stock", "money": [200, 200], "markup": 1.5, "buys": ["weapon", "ammo", "med"], "restock_days": 2}}
 	for a in Rules.ATTRS: mer["attrs"][a] = 5
 	ok(Barter.restock(mer), "first trade rolls the stock")
-	ok(G.count_item(mer, "medkit") == 3 and G.count_item(mer, "ammo_9mm") == 40 and G.count_item(mer, "machete") == 1 and G.count_item(mer, "coin") == 200, "stock and money are in the merchant's pack")
+	ok(G.count_item(mer, "medkit") == 3 and G.count_item(mer, "scrap_metal") == 40 and G.count_item(mer, "machete") == 1 and G.count_item(mer, "coin") == 200, "stock and money are in the merchant's pack")
 	ok(not Barter.restock(mer), "no restock on the same day")
 	# buy two medkits (static functions)
 	var coins0 := G.money()
