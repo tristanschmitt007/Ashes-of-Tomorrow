@@ -164,6 +164,11 @@ m.actor("mutant_hound", 49, 3, id="hound1", wander=2); m.actor("mutant_hound", 5
 # ---------------------------------------------------------------- ways in and out
 m.spawn("default", 56, 27); m.spawn("from_world", 62, 27); m.spawn("south", 31, 56); m.spawn("from_hatch", 52, 15)
 m.exit(65, 24, 1, 8, "world", name="East road"); m.exit(29, 59, 6, 1, "world", name="South road")
+# The lane along the north edge, past the graveyard fence, is the hounds' short way round to the north-west corner of
+# the wall (33 steps instead of 70 by the east road): whatever the wild edge scattered into it is taken out again.
+# tests/t_rules_throw.gd waits for them on the town side of the wall and fails when they cannot come.
+LANE = {(x, 0) for x in range(28, 49)} | {(x, y) for x in (45, 46) for y in range(0, 7)}
+m.props = [p for p in m.props if not (p.get("_sc") and p["prop"] != "grass_tuft" and (p["x"], p["y"]) in LANE)]
 import buildings
 buildings.orient_map(m, quiet=True)      # furniture turns its back to the wall it stands at
 m.save()
