@@ -778,7 +778,7 @@ func _refresh() -> void:
 	_body_lbl.text = BODIES[body]["name"]
 	var at := sprite_texture(sprite_id())
 	preview.texture = at
-	if at != null: preview.custom_minimum_size = at.region.size * 2.0
+	if at != null: preview.custom_minimum_size = at.region.size * 2.0 / float(DB.manifests["chars"].get(sprite_id(), {}).get("s", 1))      # shown at twice the logical size whatever the sheet resolution
 	portrait.texture = DB.tex("portraits/%s.png" % portrait_id())
 	for id in bg_btns:
 		var bb: Button = bg_btns[id]

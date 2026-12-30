@@ -1,0 +1,118 @@
+{
+ "rh_key_2": {
+  "name": "Key to Room 2",
+  "type": "quest",
+  "icon": "key",
+  "weight": 0,
+  "value": 0,
+  "desc": "A motel key on a brass fob the size of a saucer, stamped 2. The Last Litre does not expect its guests to remember where they put things."
+ },
+ "rh_key_3": {
+  "name": "Key to Room 3",
+  "type": "quest",
+  "icon": "key",
+  "weight": 0,
+  "value": 0,
+  "desc": "The landlady's pass key, on a loop of fan belt. Room 3 is paid up for a month, in advance, in Directorate scrip."
+ },
+ "rh_vault_key": {
+  "name": "Henk's Keys",
+  "type": "quest",
+  "icon": "key",
+  "weight": 0,
+  "value": 0,
+  "desc": "Three keys on a split ring cut from a piston: one for the padlock on the grease pit, one for the padlock on a door under it, and one very old one that fits nothing Henk has ever found."
+ },
+ "rh_henk_notes": {
+  "name": "Henk's Exercise Book",
+  "type": "book",
+  "icon": "book",
+  "weight": 0.2,
+  "value": 5,
+  "desc": "A school exercise book with a rubber band round it. Columns of figures in pencil, a date against each.",
+  "text": "Every line is a night. Against each night, two figures and a time.\n\n'11 Oct.  Cells 81.  Draw 4.  Nothing.'\n'12 Oct.  Cells 81.  Draw 4.  Nothing.'\n'13 Oct.  Cells 81.  Draw 4.  Nothing.'\n'14 Oct.  03:17.  Cells 81 to 64 in ONE MINUTE. Every lamp out. It took it back. Then let go.'\n'15 Oct.  03:17.  Same. Cells 60.'\n'16 Oct.  03:17.  Same. 57. It is not a fault. A fault does not keep time.'\n\nUnder the last line, pressed hard into the paper:\n\n'Father said it was a battery nobody was using. Somebody is using it.'\n\nAnd on the inside of the cover, older, in a different pencil: a sketch of the pit floor, a ladder, a gallery with three round hatches, and a door marked with a cross.",
+  "read_do": ["set_flag('rh_read_notes')"]
+ },
+ "rh_line_log": {
+  "name": "Line Inspector's Duty Log",
+  "type": "book",
+  "icon": "document",
+  "weight": 0.3,
+  "value": 45,
+  "rarity": "uncommon",
+  "desc": "A duty log of the Federal Office for Continuity, Line Section West. The cover is stamped RELAY 4. The last pages are in pencil.",
+  "text": "FEDERAL OFFICE FOR CONTINUITY - LINE SECTION WEST - RELAY 4 - DUTY LOG\n\n'The relay passes the nightly count from the eastern stations to the western terminal and returns the acknowledgement. The inspector does not read the count. The inspector ensures that it passes.'\n\n5 Nov 2073.  03:17  Count passed. Acknowledged.\n6 Nov 2073.  03:17  Eastern terminal lost. Western terminal answers. Holding the line open as instructed.\n6 Nov 2073.  04:00  No relief. Forecourt above full of cars. Nobody is selling them anything.\n\n(pencil)  Day 9. Count passes west to east now. I did not know it could.\nDay 31. Somebody is alive at the western terminal. It acknowledges. It never asks who is holding the line.\nDay 60. Stopped winding my watch. The relay keeps better time.\n\n(last entry, very faint)  If the west ever fails to answer, the relay will ask until it is answered. That is what it is for. Whoever finds this: it draws on the cells when it asks. Do not put anything else on the cells.",
+  "read_do": ["set_flag('rh_read_log')", "xp(40)"]
+ },
+ "rh_atlas_page": {
+  "name": "Page 61 of a Road Atlas",
+  "type": "book",
+  "icon": "document",
+  "weight": 0.05,
+  "value": 8,
+  "desc": "A page cut from a pre-war road atlas with a ruler and a great deal of care. Lotte Sauer has gone over one road in pencil.",
+  "text": "FEDERAL MOTORWAY 4 - BASIN SECTION. Scale 1 : 200 000.\n\nA red line runs across the page from margin to margin. On it, printed, a small symbol of a pump: SERVICES, 24 h. Somebody has ringed it in pencil and written beside it, in a round school hand: 'us'.\n\nWest of the ring the pencil follows the red line to the edge of the paper. Along it, at intervals, small neat crosses, each with a date four years old. They stop a thumb's width short of the margin.\n\nIn the corner: '400 km to the sea. 4 hours.' And under that, later, in a firmer hand: 'Find out how the telephone works.'"
+ },
+ "rh_stew": {
+  "name": "Stew of the House",
+  "type": "food",
+  "icon": "soup",
+  "weight": 0.5,
+  "value": 9,
+  "desc": "Brown, hot, and better than it has any right to be. The slate in the Last Litre says: do not ask what is in the stew.",
+  "use": {"food": 45, "heal": 6, "sfx": "eat"}
+ },
+ "sq_courier_bag": {
+  "name": "Sealed Courier Bag",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "A waxed canvas satchel of the Free Cities post, closed with a lead seal that shows the scales of Dreistrom. Addressed to Toll Station Nine, Kreuzweg. Whoever reads what is inside has broken the seal.",
+  "text": "The lead parts under your thumbnail with a small, expensive sound.\n\nInside: the quarter's tariff sheets; a private note to Tollmaster Weiss that an auditor will ride in at the month's end 'in the western matter'; and a folded writ on stiff paper, which you take out.\n\nThe bag will not look sealed again without the right pliers.",
+  "read_do": ["set_flag('sq_bag_opened')", "give('sq_writ', 1)", "karma_add(-1)"]
+ },
+ "sq_writ": {
+  "name": "Writ of Foreclosure",
+  "type": "quest",
+  "icon": "certificate",
+  "weight": 0,
+  "value": 0,
+  "desc": "A writ of the House of Marquardt, Dreistrom, taken from the courier's bag. It concerns the Last Litre.",
+  "text": "HOUSE OF MARQUARDT, DREISTROM - WRIT OF FORECLOSURE\n\nWhereas the property known as THE LAST LITRE (motor station, Basin motorway, kilometre 212) stands surety for a loan of seed, salt and tokens made to one G. SAUER in the hunger year 2171;\nand whereas the said loan with interest now stands at FOUR HUNDRED TOKENS;\n\nthe Tollmaster of Station Nine is directed to collect the said sum by the last day of the month, or failing payment to take the property into the keeping of the Free Cities and install a collector.\n\n'We do not hold grudges in Dreistrom. We hold receipts.'\n\nIn the margin, a clerk's pencil: 'They will not have it. Nobody on that road has four hundred of anything.'"
+ },
+ "sq_vogt_chit": {
+  "name": "Toll Clerk's Chit",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "A slip from the Toll Station Nine pad, signed A. Vogt, second clerk: 'Bearer acts for this office in the matter of the western bag.' There is a soup stain on it."
+ },
+ "sq_census_cards": {
+  "name": "Tray of Punch Cards",
+  "type": "quest",
+  "icon": "keycard",
+  "weight": 0,
+  "value": 0,
+  "desc": "Sixty stiff cards from a census tabulator, banded with red tape and stamped PROPERTY OF THE CENSUS DIRECTORATE, HALDEN. A strip of printer paper is folded round them.",
+  "text": "The strip of paper is the night print of a tabulating machine. The type is square and very black.\n\n14.10.  03:17   REGISTER  11188   OF  11400\n                COUNT INCOMPLETE. HELD.\n15.10.  03:17   REGISTER  11188   OF  11400\n                COUNT INCOMPLETE. HELD.\n16.10.  03:17   REGISTER  11188   OF  11400\n                COUNT INCOMPLETE. HELD.\n\nIn a clerk's quick hand down the margin: 'Our own total is 9,640. We have never fed it any other. Where does it get the rest? WHO IS 11,400?'\n\nAnd lower, smaller: 'Asked the Director. Was told the question had been noted.'"
+ },
+ "sq_thal_book": {
+  "name": "Thal's Ration Book",
+  "type": "quest",
+  "icon": "certificate",
+  "weight": 0,
+  "value": 0,
+  "desc": "A Directorate ration book in the name of THAL, Jakob, clerk, Census Directorate. Every page is stamped. The last page is stamped twice."
+ },
+ "sq_watch_log": {
+  "name": "Carbon of the Watch Log",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "The carbon copy of your last entry in the Eisenheim gate book.",
+  "text": "EISENHEIM WATCH - GATE BOOK\n\n14 October. Night patrol: {name}.\nOut 21:00 by the east gate. In 04:40.\n\nSouth gate: bar lifted and laid on the ground. Not forced.\nGraves wicket: open.\nPump house: locked. Ground before the door trodden flat, in a line, two abreast.\nLamps: all burning.\nPersons present: 1.\n\nNobody is here."
+ }
+}

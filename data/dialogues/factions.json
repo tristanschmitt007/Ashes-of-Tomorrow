@@ -1,0 +1,4986 @@
+{
+ "fa_dir_raabe": {
+  "name": "Enumerator-Sergeant Gesine Raabe",
+  "portrait": "f_soldier",
+  "start": [
+   {
+    "if": "flag('fa_met_raabe')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "barks": [
+   {
+    "if": "fac_standing('directorate') <= -1",
+    "text": "You are not under arrest. You are under consideration."
+   },
+   "Name, settlement, ration number.",
+   "Two hundred and twelve on the roll. I count one."
+  ],
+  "nodes": {
+   "standing": {
+    "do": [
+     "fac_tell('directorate')"
+    ],
+    "text": "She turns back four pages without having to look for the place.\n\n{rumour}\n\n\"That is what is written. What is written is what you are.\"",
+    "options": [
+     {
+      "text": "About what stands against my name.",
+      "to": "bounty",
+      "if": "fac_bounty('directorate') > 0"
+     },
+     {
+      "text": "What would the Directorate want from me?",
+      "to": "raise"
+     },
+     {
+      "text": "Understood.",
+      "to": "hub"
+     }
+    ]
+   },
+   "raise": {
+    "text": "\"1. Work for the Count: forms served, posts held, roads kept. 2. No dealings that we would have to write down. The Ashen, the Kingsyard scrappers and the forest people are entered as hostile to order, and what you do for them is subtracted from what you do for us. 3. Nothing showing.\" Her eyes go over your hands, your throat, your eyes. \"A visible deviation is Form 9. I do not make the forms.\"\n\n\"Enlisted personnel rise by merit: Auxiliary, Corporal of the Count, Adjutant, Director's Hand. Pay weekly, by rank. Those in our coat pass our posts without question, until somebody asks one.\"",
+    "options": [
+     {
+      "text": "Understood.",
+      "to": "hub"
+     }
+    ]
+   },
+   "bounty": {
+    "do": [
+     "fac_tell('directorate')"
+    ],
+    "text": "\"A fine is not a grudge. It is an amount.\"\n\n{rumour}",
+    "options": [
+     {
+      "text": "[Pay the fine.]",
+      "to": "bounty_paid",
+      "if": "fac_bounty('directorate') > 0 and money() >= fac_cost('directorate')",
+      "do": [
+       "fac_pay('directorate')"
+      ]
+     },
+     {
+      "text": "One offence, in a town with no magistrate left to hear it. There is a column for mitigation. Use it.",
+      "to": "bounty_cut",
+      "if": "fac_cut_ok('directorate')",
+      "skill": [
+       "persuasion",
+       50
+      ],
+      "fail": "bounty_no",
+      "do": [
+       "fac_cut('directorate', 50)"
+      ]
+     },
+     {
+      "text": "I will come back with the money.",
+      "to": "hub"
+     }
+    ]
+   },
+   "bounty_paid": {
+    "text": "She counts it twice, writes a receipt in duplicate and gives you the carbon.\n\n\"Closed. You are under consideration again, which is where most people live.\"",
+    "options": [
+     {
+      "text": "Understood.",
+      "to": "hub"
+     }
+    ]
+   },
+   "bounty_cut": {
+    "text": "She thinks about it for exactly as long as it deserves.\n\n\"Mitigation is a column too. Half, on account of circumstances. The other half on the table, citizen.\"",
+    "options": [
+     {
+      "text": "[Pay the fine.]",
+      "to": "bounty_paid",
+      "if": "fac_bounty('directorate') > 0 and money() >= fac_cost('directorate')",
+      "do": [
+       "fac_pay('directorate')"
+      ]
+     },
+     {
+      "text": "I will come back with the money.",
+      "to": "hub"
+     }
+    ]
+   },
+   "bounty_no": {
+    "text": "\"No.\" She does not raise her voice. She has no need to. \"The amount stands.\"",
+    "options": [
+     {
+      "text": "I will come back with the money.",
+      "to": "hub"
+     }
+    ]
+   },
+   "pay": {
+    "text": "\"Pay is weekly, by rank, in tokens of the Halden mint. Issue is drawn once per rank. Sign here, and here.\"",
+    "options": [
+     {
+      "text": "[Draw your pay.]",
+      "to": "pay_done",
+      "if": "fac_due('directorate') > 0",
+      "do": [
+       "fac_stipend('directorate')"
+      ]
+     },
+     {
+      "text": "[Draw what stores are holding for your rank.]",
+      "to": "pay_done",
+      "if": "fac_issue_due('directorate')",
+      "do": [
+       "fac_issue('directorate')"
+      ]
+     },
+     {
+      "text": "Understood.",
+      "to": "hub"
+     }
+    ]
+   },
+   "pay_done": {
+    "text": "\"Entered.\"",
+    "options": [
+     {
+      "text": "[Draw your pay.]",
+      "to": "pay_done",
+      "if": "fac_due('directorate') > 0",
+      "do": [
+       "fac_stipend('directorate')"
+      ]
+     },
+     {
+      "text": "[Draw what stores are holding for your rank.]",
+      "to": "pay_done",
+      "if": "fac_issue_due('directorate')",
+      "do": [
+       "fac_issue('directorate')"
+      ]
+     },
+     {
+      "text": "Understood.",
+      "to": "hub"
+     }
+    ]
+   },
+   "resign": {
+    "text": "\"Service ends by discharge, death or desertion. You are asking for the first, and I am obliged to tell you it will be entered as the third.\"",
+    "options": [
+     {
+      "text": "Enter it.",
+      "to": "resigned",
+      "do": [
+       "fac_leave('directorate')"
+      ]
+     },
+     {
+      "text": "As you were, Sergeant.",
+      "to": "hub"
+     }
+    ]
+   },
+   "resigned": {
+    "text": "She rules a line through your name. It is a very straight line.\n\n\"Struck. Hand in nothing. The coat is on your account now.\"",
+    "options": [
+     {
+      "text": "That will be all, Sergeant.",
+      "to": "end"
+     }
+    ]
+   },
+   "rejoin": {
+    "text": "\"Re-enlistment. There is a form.\" There is. \"You start again as Auxiliary. The Count remembers, and so do I.\"",
+    "options": [
+     {
+      "text": "[Sign.]",
+      "to": "hub",
+      "do": [
+       "fac_join('directorate')"
+      ]
+     },
+     {
+      "text": "As you were, Sergeant.",
+      "to": "hub"
+     }
+    ]
+   },
+   "leader": {
+    "do": [
+     "fac_meet('directorate', true)"
+    ],
+    "text": "\"The First Director, Henrike Reuss, at Bastion Halden. Under her, five Directors: Supply, Census, Arms, Works, Health. I am Census.\" She says it the way other people say their family name. \"The First Director has never withdrawn an order once it was stamped. Some call that a fault. I call it a wall.\"",
+    "options": [
+     {
+      "text": "Understood.",
+      "to": "hub"
+     }
+    ]
+   },
+   "first": {
+    "do": [
+     "set_flag('fa_met_raabe')",
+     "fac_meet('directorate')"
+    ],
+    "text": "A folding table has been set up in the yard inside the gate, with a ledger squared to its edge and three inkwells in a row. The woman behind it wears a grey greatcoat buttoned to the throat. She does not look up until the line is finished.\n\n\"Name, settlement, ration number. In that order.\"",
+    "options": [
+     {
+      "text": "{name}. Eisenheim. We never had ration numbers.",
+      "to": "first2"
+     },
+     {
+      "text": "This is my town. Who are you to ask?",
+      "to": "first2"
+     },
+     {
+      "text": "ME {name}. ME LIVE HERE. EVERYBODY ELSE GONE.",
+      "to": "first_dumb",
+      "dumb": true
+     },
+     {
+      "text": "I have nothing to declare.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "first_dumb": {
+    "text": "She writes it down exactly as you said it, and reads it back to you to be sure.\n\n\"Everybody else gone. Yes. That is also what I have.\" She turns the ledger so that you can see the column: two hundred and twelve lines, and one tick. \"That tick is you. You are the only correct entry in this town. Stand where I can find you.\"",
+    "options": [
+     {
+      "text": "ME STAND HERE.",
+      "to": "hub",
+      "dumb": true
+     },
+     {
+      "text": "BYE GREY LADY.",
+      "to": "end",
+      "dumb": true
+     }
+    ]
+   },
+   "first2": {
+    "text": "\"Raabe. Enumerator-Sergeant, Census Command, out of Bastion Halden.\" She writes while she talks. \"Eisenheim, Basin roll 0418: two hundred and twelve on the last return. Present: one. That is a discrepancy of two hundred and eleven, and I am not permitted to carry a discrepancy over the end of a month.\"\n\nShe looks at you for the first time. It is like being read.\n\n\"You are not under arrest. You are under consideration.\"",
+    "options": [
+     {
+      "text": "Consider quickly. What do you want here?",
+      "to": "about"
+     },
+     {
+      "text": "Carry on, Sergeant.",
+      "to": "hub"
+     }
+    ]
+   },
+   "about": {
+    "text": "\"1. A settlement of two hundred and twelve does not vanish. It is mislaid, and what is mislaid can be found by counting. 2. Until it is found, Eisenheim is under count: nothing leaves, nothing is melted, nothing is sold. 3. When the count is closed the Directorate will post a garrison, and whoever lives here will be fed.\" She blots the line. \"Nobody starves in the Directorate. Nobody does anything else without a form either.\"",
+    "options": [
+     {
+      "text": "And the people who do not want to be counted?",
+      "to": "about2"
+     },
+     {
+      "text": "Understood.",
+      "to": "hub"
+     }
+    ]
+   },
+   "about2": {
+    "text": "\"They are counted as unwilling. It is a column like any other.\" A pause, the length of one breath. \"I have closed forty-one counts, citizen. I have never before had one where the beds were still warm. I do not like it. Liking is not in my orders.\"",
+    "options": [
+     {
+      "text": "Understood.",
+      "to": "hub"
+     }
+    ]
+   },
+   "offer": {
+    "text": "\"Enlistment is three signatures: yours, mine, and the work's.\"\n\n\"1. You will post the Notice of Count on your town's board, so that nobody can say they were not told. 2. You will serve a notice to quit on the scrap crew at the workshop. 3. The third task I will name when I have seen the first two.\"\n\n\"In return: three meals, boots, a coat, a rifle when you have earned one, and a number that is yours for life. Well?\"",
+    "options": [
+     {
+      "text": "Give me the notice.",
+      "to": "q_accept",
+      "do": [
+       "quest_set('fa_dir_entry', 10)",
+       "give('fa_notice')"
+      ]
+     },
+     {
+      "text": "ME HELP COUNT.",
+      "to": "q_accept",
+      "dumb": true,
+      "do": [
+       "quest_set('fa_dir_entry', 10)",
+       "give('fa_notice')"
+      ]
+     },
+     {
+      "text": "And if I say no?",
+      "to": "q_no"
+     },
+     {
+      "text": "NO. ME NOT A NUMBER.",
+      "to": "q_no",
+      "dumb": true
+     },
+     {
+      "text": "I need to think.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "q_no": {
+    "text": "\"Then you remain a civilian of a counted settlement, with every right that carries.\" She considers. \"I will have the list of those rights sent up from Halden. It is short.\"",
+    "options": [
+     {
+      "text": "Understood.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "q_accept": {
+    "text": "She slides a printed sheet across the table without creasing it.\n\n\"On the board in the square. Four pins, one at each corner. A notice with three pins is a rumour.\"",
+    "options": [
+     {
+      "text": "Four pins.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "q_step2": {
+    "do": [
+     "quest_set('fa_dir_entry', 20)",
+     "give('fa_form14')",
+     "rep_add('directorate', 4)"
+    ],
+    "text": "\"Seen. The corporal went to look.\" A tick. \"Second. There is a crew from Kingsyard at your workshop, removing material from a settlement under count. Form 14, notice to quit. Put it in the hand of the one they call Brake. He must take it. He need not like it.\"",
+    "options": [
+     {
+      "text": "Form 14. In his hand.",
+      "to": "hub"
+     }
+    ]
+   },
+   "q_lie_fail": {
+    "text": "\"The corporal saw him at the workshop not ten minutes ago, citizen, eating an onion.\" She takes a second copy of Form 14 from the pile, signs it, and holds it out. \"Whatever he paid you, it was less than a posting is worth. Serve it.\"",
+    "options": [
+     {
+      "text": "Yes, Sergeant.",
+      "to": "hub"
+     }
+    ]
+   },
+   "q_step3": {
+    "do": [
+     "quest_set('fa_dir_entry', 30)",
+     "give('fa_form9')"
+    ],
+    "text": "\"Third.\" For the first time she takes a moment over a form before she hands it across.\n\n\"There is a man kneeling at the pump house fence. Calls himself Brother Kilian. Eyes without colour. Hears, he says, what is not said. That is a visible deviation, and a visible deviation is Form 9: certificate of unfitness, transfer to the Lower Ward at Halden, where the Health Directorate will do what it can.\"\n\n\"A certificate needs a witness. My corporal will not sign; the man gave him soup. Sign as witness and serve it, and you are one of us.\"",
+    "options": [
+     {
+      "text": "What happens in the Lower Ward?",
+      "to": "q_ward"
+     },
+     {
+      "text": "Give it here.",
+      "to": "hub"
+     }
+    ]
+   },
+   "q_ward": {
+    "text": "\"Treatment.\" The pen turns once in her fingers. \"I have filed three hundred and six transfers to the Lower Ward. I have not filed a discharge from it. I assume the discharges go through another office.\"",
+    "options": [
+     {
+      "text": "I see.",
+      "to": "hub"
+     }
+    ]
+   },
+   "q_struck": {
+    "do": [
+     "take('fa_form9')",
+     "set_flag('fa_kilian_spared')",
+     "set_flag('fa_kilian_safe')",
+     "rep_add('children_of_ash', 5)",
+     "quest_set('fa_dir_entry', 40)"
+    ],
+    "text": "She reads the certificate again, slowly, as if someone else had written it.\n\n\"An error on a stamped form becomes policy. An error on an unstamped form is waste paper.\" She tears it once across, and files both halves. \"Subject not unfit. Entered. You have cost me a certificate and saved me a correction, and I find I would rather have you on the roll than not.\"",
+    "options": [
+     {
+      "text": "Then let us finish it.",
+      "to": "oath"
+     },
+     {
+      "text": "Later, Sergeant.",
+      "to": "hub"
+     }
+    ]
+   },
+   "q_form9_fail": {
+    "text": "\"You are not a medical officer, and that is not an argument. It is a wish.\" She squares the form on the table. \"Witness it or decline it.\"",
+    "options": [
+     {
+      "text": "Understood.",
+      "to": "hub"
+     }
+    ]
+   },
+   "q_refuse": {
+    "text": "\"Then you will not put it to anything of ours. Enlistment is not a list from which one chooses.\" She waits. She is good at it.",
+    "options": [
+     {
+      "text": "I refuse. Keep your number.",
+      "to": "q_refused",
+      "do": [
+       "take('fa_form9')",
+       "rep_add('directorate', -5)",
+       "quest_set('fa_dir_entry', 120)"
+      ]
+     },
+     {
+      "text": "Give me more time.",
+      "to": "hub"
+     }
+    ]
+   },
+   "q_refused": {
+    "text": "\"Declined.\" She takes the form back and lays it on a pile that is evidently for such things. \"The certificate will find another witness. They always do. Good day, citizen.\"",
+    "options": [
+     {
+      "text": "Good day.",
+      "to": "hub"
+     }
+    ]
+   },
+   "q_signed": {
+    "do": [
+     "rep_add('directorate', 8)",
+     "quest_set('fa_dir_entry', 40)"
+    ],
+    "text": "\"Witnessed.\" She stamps it. The sound is small and very final. \"The wagon will come for him with the next supply run.\"\n\nShe caps the red ink.\n\n\"That was the work's signature. There remain yours and mine.\"",
+    "options": [
+     {
+      "text": "Then let us finish it.",
+      "to": "oath"
+     },
+     {
+      "text": "Later, Sergeant.",
+      "to": "hub"
+     }
+    ]
+   },
+   "q_moot": {
+    "do": [
+     "take('fa_form9')",
+     "quest_set('fa_dir_entry', 40)"
+    ],
+    "text": "\"Deceased.\" She draws one line through the certificate, without hurry. \"A Form 9 cannot be served on the dead. That closes the third task, in a manner the manual did not foresee.\"\n\nShe looks at you a little longer than the entry requires.\n\n\"There remain your signature and mine.\"",
+    "options": [
+     {
+      "text": "Then let us finish it.",
+      "to": "oath"
+     },
+     {
+      "text": "Later, Sergeant.",
+      "to": "hub"
+     }
+    ]
+   },
+   "oath": {
+    "text": "She stands. It is the first time you have seen her do it; she is shorter than the table made her.\n\n\"Raise your right hand. Repeat: I will be counted. I will be fed. I will go where I am posted, and hold until I am relieved.\"",
+    "options": [
+     {
+      "text": "I will be counted. I will be fed. I will go where I am posted, and hold until I am relieved.",
+      "to": "sworn",
+      "if": "quest('fa_dir_entry') == 40",
+      "do": [
+       "quest_set('fa_dir_entry', 100)"
+      ]
+     },
+     {
+      "text": "ME COUNTED. ME FED. ME STAY PUT.",
+      "to": "sworn",
+      "dumb": true,
+      "if": "quest('fa_dir_entry') == 40",
+      "do": [
+       "quest_set('fa_dir_entry', 100)"
+      ]
+     },
+     {
+      "text": "I will be counted. I will be fed. I will go where I am posted, and hold until I am relieved.",
+      "to": "sworn",
+      "if": "quest('fa_dir_entry') == 110",
+      "do": [
+       "fac_join('directorate')",
+       "give('fa_posting_order')"
+      ]
+     },
+     {
+      "text": "ME COUNTED. ME FED. ME STAY PUT.",
+      "to": "sworn",
+      "dumb": true,
+      "if": "quest('fa_dir_entry') == 110",
+      "do": [
+       "fac_join('directorate')",
+       "give('fa_posting_order')"
+      ]
+     },
+     {
+      "text": "I did your work. I will keep my name.",
+      "to": "declined",
+      "if": "quest('fa_dir_entry') == 40",
+      "do": [
+       "quest_set('fa_dir_entry', 110)"
+      ]
+     },
+     {
+      "text": "NO. ME KEEP ME.",
+      "to": "declined",
+      "dumb": true,
+      "if": "quest('fa_dir_entry') == 40",
+      "do": [
+       "quest_set('fa_dir_entry', 110)"
+      ]
+     },
+     {
+      "text": "Not today.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "sworn": {
+    "text": "\"Entered.\" She writes your name in a different ledger, a thicker one, and blows on the ink.\n\n\"Auxiliary {name}, posted to settlement of origin until relieved. Draw your coat from stores. Counted, fed, posted.\" And then, because the form apparently allows for it: \"Welcome.\"",
+    "options": [
+     {
+      "text": "Sergeant.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "declined": {
+    "text": "\"Noted.\" She does not seem surprised; she seems to have a column for it. \"The work is entered to your credit regardless. The Directorate pays its debts, including the ones nobody collects.\"",
+    "options": [
+     {
+      "text": "Sergeant.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "ash_plea": {
+    "text": "\"The Ashen at the fence.\" She finds the form without looking. \"Made out, lacking only what it lacks. You have an interest?\"",
+    "options": [
+     {
+      "text": "I withdraw my signature from it.",
+      "to": "ash_withdrawn",
+      "if": "flag('fa_kilian_form9')",
+      "do": [
+       "set_flag('fa_kilian_form9', false)",
+       "set_flag('fa_kilian_safe')",
+       "rep_add('directorate', -10)",
+       "rep_add('children_of_ash', 6)"
+      ]
+     },
+     {
+      "text": "One preacher at a fence, and a wagon sent four days to fetch him. Count the cost, Sergeant.",
+      "to": "ash_dropped",
+      "if": "not flag('fa_kilian_form9')",
+      "skill": [
+       "persuasion",
+       45
+      ],
+      "fail": "ash_no",
+      "do": [
+       "set_flag('fa_kilian_safe')"
+      ]
+     },
+     {
+      "text": "Is there a bond? I will post one for him.",
+      "to": "ash_dropped",
+      "if": "not flag('fa_kilian_form9')",
+      "cost": 40,
+      "do": [
+       "set_flag('fa_kilian_safe')",
+       "set_flag('fa_kilian_bond')"
+      ]
+     },
+     {
+      "text": "Enter me as his guarantor.",
+      "to": "ash_vouched",
+      "if": "not flag('fa_kilian_form9')",
+      "do": [
+       "set_flag('fa_kilian_safe')",
+       "set_flag('fa_kilian_vouched')",
+       "rep_add('directorate', -6)",
+       "rep_add('children_of_ash', 4)"
+      ]
+     },
+     {
+      "text": "Nothing. Carry on.",
+      "to": "hub"
+     }
+    ]
+   },
+   "ash_dropped": {
+    "text": "\"Deferred.\" She moves the form from one pile to another; from where you stand it looks like the same pile. \"Deferred is not struck. But I have deferred things for eleven years that were due in a week.\"",
+    "options": [
+     {
+      "text": "Thank you, Sergeant.",
+      "to": "hub"
+     }
+    ]
+   },
+   "ash_no": {
+    "text": "\"I have counted the cost. It is one wagon. The Directorate has wagons.\"",
+    "options": [
+     {
+      "text": "Understood.",
+      "to": "hub"
+     }
+    ]
+   },
+   "ash_vouched": {
+    "text": "\"Guarantor.\" She writes your name under his. \"If he is found unfit, you are found negligent. It is a smaller form. It is not a pleasant one.\"",
+    "options": [
+     {
+      "text": "Understood.",
+      "to": "hub"
+     }
+    ]
+   },
+   "ash_withdrawn": {
+    "text": "\"A witness may withdraw within seven days. Form 9a.\" She fills it in herself, pressing hard. \"It will be noted against your reliability. Mine also, for having accepted you.\"",
+    "options": [
+     {
+      "text": "Understood.",
+      "to": "hub"
+     }
+    ]
+   },
+   "stakes": {
+    "text": "\"Depot survey, lot seven. Flour store, fodder store, a saw pit for the works detachment.\" She looks up. \"You have an objection. Civilians of counted settlements may lodge one.\"",
+    "options": [
+     {
+      "text": "That ground is colliery spoil. It floods black every spring. Your flour will float.",
+      "to": "stakes_ok",
+      "skill": [
+       "survival",
+       40
+      ],
+      "fail": "stakes_no",
+      "do": [
+       "set_flag('fa_roots_stakes_ok')",
+       "set_prop('fa_stake1', 'removed', true)",
+       "set_prop('fa_stake2', 'removed', true)"
+      ]
+     },
+     {
+      "text": "A saw pit, in a town you have not finished counting? Your own notice says nothing under count may be moved. That includes the trees.",
+      "to": "stakes_ok",
+      "skill": [
+       "persuasion",
+       50
+      ],
+      "fail": "stakes_no",
+      "do": [
+       "set_flag('fa_roots_stakes_ok')",
+       "set_prop('fa_stake1', 'removed', true)",
+       "set_prop('fa_stake2', 'removed', true)"
+      ]
+     },
+     {
+      "text": "Never mind.",
+      "to": "hub"
+     }
+    ]
+   },
+   "stakes_ok": {
+    "text": "She reads her own notice, upside down, on the pile in front of her.\n\n\"...Nothing under count may be moved, sold or melted. Or, by extension, sawn.\" A small, exact silence. \"Corporal. Lot seven is suspended until the count is closed. Draw the stakes.\"",
+    "options": [
+     {
+      "text": "Thank you, Sergeant.",
+      "to": "hub"
+     }
+    ]
+   },
+   "stakes_no": {
+    "text": "\"Objection heard. Objection entered. Objection overruled.\" She has a stamp for it.",
+    "options": [
+     {
+      "text": "Understood.",
+      "to": "hub"
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "fac_bounty('directorate') > 0",
+      "text": "\"There is a sum against your name. It is in the ledger, and it will not get smaller by being looked at.\""
+     },
+     {
+      "if": "fac_standing('directorate') <= -1",
+      "text": "The trooper shifts his rifle a hand's breadth. Raabe does not put down the pen.\n\n\"State your business. Briefly.\""
+     },
+     {
+      "if": "member('directorate')",
+      "text": "The pen stops, which from her is a salute.\n\n\"Report.\""
+     },
+     {
+      "if": "fac_standing('directorate') >= 1",
+      "text": "\"Citizen. Your papers are in order. I mention it because it is rare.\""
+     },
+     {
+      "text": "\"Citizen.\" The pen waits above the line."
+     }
+    ],
+    "options": [
+     {
+      "text": "I want to enlist.",
+      "to": "offer",
+      "if": "quest('fa_dir_entry') == 0 and not member('directorate') and fac_access('directorate', 0)"
+     },
+     {
+      "text": "The notice is on the board. Four pins.",
+      "to": "q_step2",
+      "if": "quest('fa_dir_entry') == 10 and flag('fa_dir_posted')"
+     },
+     {
+      "text": "Form 14 is served. He read every word.",
+      "to": "q_step3",
+      "if": "quest('fa_dir_entry') == 20 and flag('fa_dir_served')",
+      "do": [
+       "rep_add('directorate', 5)"
+      ]
+     },
+     {
+      "text": "The scrapper had gone before I got there. Dust on the road.",
+      "to": "q_step3",
+      "if": "quest('fa_dir_entry') == 20 and flag('fa_dir_bribed')",
+      "skill": [
+       "persuasion",
+       45
+      ],
+      "fail": "q_lie_fail",
+      "do": [
+       "set_flag('fa_dir_lied')"
+      ],
+      "fail_do": [
+       "set_flag('fa_dir_bribed', false)",
+       "give('fa_form14')",
+       "rep_add('directorate', -4)"
+      ]
+     },
+     {
+      "text": "The scrapper is dead. There is nobody left to serve.",
+      "to": "q_step3",
+      "if": "quest('fa_dir_entry') == 20 and flag('fa_volz_dead')",
+      "do": [
+       "take('fa_form14')"
+      ]
+     },
+     {
+      "text": "Form 9 is witnessed and served.",
+      "to": "q_signed",
+      "if": "quest('fa_dir_entry') == 30 and flag('fa_kilian_form9')"
+     },
+     {
+      "text": "I have looked at the man. That is an old burn, Sergeant, not a deviation. Certify a scar and you have stamped an error.",
+      "to": "q_struck",
+      "if": "quest('fa_dir_entry') == 30 and has_item('fa_form9')",
+      "skill": [
+       "medicine",
+       40
+      ],
+      "fail": "q_form9_fail"
+     },
+     {
+      "text": "One preacher, four days' wagon, and a certificate your own corporal would not sign. Tear it up.",
+      "to": "q_struck",
+      "if": "quest('fa_dir_entry') == 30 and has_item('fa_form9')",
+      "skill": [
+       "persuasion",
+       55
+      ],
+      "fail": "q_form9_fail"
+     },
+     {
+      "text": "The man at the fence is dead.",
+      "to": "q_moot",
+      "if": "quest('fa_dir_entry') == 30 and flag('fa_kilian_dead')"
+     },
+     {
+      "text": "I will not put my name to Form 9.",
+      "to": "q_refuse",
+      "if": "quest('fa_dir_entry') == 30 and not flag('fa_kilian_form9')"
+     },
+     {
+      "text": "I am ready for the oath.",
+      "to": "oath",
+      "if": "quest('fa_dir_entry') == 40 and not member('directorate')"
+     },
+     {
+      "text": "I have thought again about the oath.",
+      "to": "oath",
+      "if": "quest('fa_dir_entry') == 110 and not member('directorate') and not flag('left_directorate') and fac_access('directorate', 0)"
+     },
+     {
+      "text": "About Brother Kilian, and the Form 9 with his name on it.",
+      "to": "ash_plea",
+      "if": "quest('fa_ash_entry') == 30 and not flag('fa_kilian_safe')"
+     },
+     {
+      "text": "About your survey stakes by the pump house.",
+      "to": "stakes",
+      "if": "quest('fa_roots_entry') == 20 and not flag('fa_roots_stakes_ok') and num('fa_roots_stakes') < 2"
+     },
+     {
+      "text": "I want to re-enlist.",
+      "to": "rejoin",
+      "if": "flag('left_directorate') and not member('directorate') and quest_done('fa_dir_entry') and fac_access('directorate', 0)"
+     },
+     {
+      "text": "What is the Directorate doing in Eisenheim?",
+      "to": "about"
+     },
+     {
+      "text": "Who gives your orders?",
+      "to": "leader"
+     },
+     {
+      "text": "Where do I stand with the Directorate?",
+      "to": "standing"
+     },
+     {
+      "text": "Show me what the stores will sell.",
+      "to": "barter",
+      "if": "fac_access('directorate', 0)"
+     },
+     {
+      "text": "Pay and issue, Sergeant.",
+      "to": "pay",
+      "if": "member('directorate')"
+     },
+     {
+      "text": "I am leaving the service.",
+      "to": "resign",
+      "if": "member('directorate')"
+     },
+     {
+      "text": "That will be all, Sergeant.",
+      "to": "end"
+     }
+    ]
+   }
+  }
+ },
+ "fa_fc_brahm": {
+  "name": "Factor Leontine Brahm",
+  "portrait": "f_merchant",
+  "start": [
+   {
+    "if": "flag('fa_met_brahm')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "barks": [
+   {
+    "if": "fac_standing('free_cities') <= -1",
+    "text": "Cash only, and count it where I can see."
+   },
+   "Everything has a price. Most things have two.",
+   "I am valuing. Do go on."
+  ],
+  "nodes": {
+   "standing": {
+    "do": [
+     "fac_tell('free_cities')"
+    ],
+    "text": "She runs a finger down a column, and smiles at the number, whatever it is. She would smile at any number.\n\n{rumour}\n\n\"We do not hold grudges in Dreistrom. We hold receipts.\"",
+    "options": [
+     {
+      "text": "About what stands against my name.",
+      "to": "bounty",
+      "if": "fac_bounty('free_cities') > 0"
+     },
+     {
+      "text": "What would improve my credit?",
+      "to": "raise"
+     },
+     {
+      "text": "Thank you.",
+      "to": "hub"
+     }
+    ]
+   },
+   "raise": {
+    "text": "\"Carry our goods, carry our paper, pay what you sign for. That is all of it.\" She counts it on her fingers anyway. \"We do not mind your friends, with one exception: every favour to the Scrap Kings is entered against you, since what they call salvage we call our caravans. The Archive buys its paper from us. Be kind to them and I shall hear of it.\"\n\n\"A citizen by letter trades at the members' rate and draws a dividend every week. And skin, since people ask: coin has no skin. You would pay the same tolls, and be seated at the back.\"",
+    "options": [
+     {
+      "text": "Thank you.",
+      "to": "hub"
+     }
+    ]
+   },
+   "bounty": {
+    "do": [
+     "fac_tell('free_cities')"
+    ],
+    "text": "\"The debt. It is not personal. It has merely been sent to everyone you trade with.\"\n\n{rumour}",
+    "options": [
+     {
+      "text": "[Pay the debt in full.]",
+      "to": "bounty_paid",
+      "if": "fac_bounty('free_cities') > 0 and money() >= fac_cost('free_cities')",
+      "do": [
+       "fac_pay('free_cities')"
+      ]
+     },
+     {
+      "text": "Call it a disputed invoice. Disputed invoices settle at half. That is Dreistrom custom.",
+      "to": "bounty_cut",
+      "if": "fac_cut_ok('free_cities')",
+      "skill": [
+       "trading",
+       50
+      ],
+      "fail": "bounty_no",
+      "do": [
+       "fac_cut('free_cities', 50)"
+      ]
+     },
+     {
+      "text": "I shall return with the money.",
+      "to": "hub"
+     }
+    ]
+   },
+   "bounty_paid": {
+    "text": "She writes PAID across the entry in a hand like copperplate, and blots it tenderly.\n\n\"There. I do so prefer you solvent.\"",
+    "options": [
+     {
+      "text": "Thank you.",
+      "to": "hub"
+     }
+    ]
+   },
+   "bounty_cut": {
+    "text": "\"...It is custom. I had hoped you would not know that.\" She amends the figure. \"Half. I dislike it. That is how I know it is fair.\"",
+    "options": [
+     {
+      "text": "[Pay the debt in full.]",
+      "to": "bounty_paid",
+      "if": "fac_bounty('free_cities') > 0 and money() >= fac_cost('free_cities')",
+      "do": [
+       "fac_pay('free_cities')"
+      ]
+     },
+     {
+      "text": "I shall return with the money.",
+      "to": "hub"
+     }
+    ]
+   },
+   "bounty_no": {
+    "text": "\"A fair price is the one we both dislike, and you like that one far too much. No.\"",
+    "options": [
+     {
+      "text": "I shall return with the money.",
+      "to": "hub"
+     }
+    ]
+   },
+   "pay": {
+    "text": "\"The dividend is weekly, by standing in the ledger. Stores hold one issue for each step.\"",
+    "options": [
+     {
+      "text": "[Draw your pay.]",
+      "to": "pay_done",
+      "if": "fac_due('free_cities') > 0",
+      "do": [
+       "fac_stipend('free_cities')"
+      ]
+     },
+     {
+      "text": "[Draw what stores are holding for your rank.]",
+      "to": "pay_done",
+      "if": "fac_issue_due('free_cities')",
+      "do": [
+       "fac_issue('free_cities')"
+      ]
+     },
+     {
+      "text": "Thank you.",
+      "to": "hub"
+     }
+    ]
+   },
+   "pay_done": {
+    "text": "\"Sign for it. Thank you. One never regrets a signature until much later.\"",
+    "options": [
+     {
+      "text": "[Draw your pay.]",
+      "to": "pay_done",
+      "if": "fac_due('free_cities') > 0",
+      "do": [
+       "fac_stipend('free_cities')"
+      ]
+     },
+     {
+      "text": "[Draw what stores are holding for your rank.]",
+      "to": "pay_done",
+      "if": "fac_issue_due('free_cities')",
+      "do": [
+       "fac_issue('free_cities')"
+      ]
+     },
+     {
+      "text": "Thank you.",
+      "to": "hub"
+     }
+    ]
+   },
+   "resign": {
+    "text": "\"You wish to surrender your letter.\" A small silence, quite kind. \"One may. The ledger will show that a citizen of Dreistrom chose not to be. It tends to be read as a defect of judgement.\"",
+    "options": [
+     {
+      "text": "Cancel the seal.",
+      "to": "resigned",
+      "do": [
+       "fac_leave('free_cities')"
+      ]
+     },
+     {
+      "text": "On reflection, no.",
+      "to": "hub"
+     }
+    ]
+   },
+   "resigned": {
+    "text": "She takes the letter back, cancels the seal with two strokes and files it.\n\n\"We keep them. People return more often than you would think.\"",
+    "options": [
+     {
+      "text": "Good day, Factor.",
+      "to": "end"
+     }
+    ]
+   },
+   "rejoin": {
+    "text": "\"A letter re-issued.\" She already has it out. \"The same number as before. I told you we keep them.\"",
+    "options": [
+     {
+      "text": "[Take the letter.]",
+      "to": "hub",
+      "do": [
+       "fac_join('free_cities')"
+      ]
+     },
+     {
+      "text": "On reflection, no.",
+      "to": "hub"
+     }
+    ]
+   },
+   "leader": {
+    "do": [
+     "fac_meet('free_cities', true)"
+    ],
+    "text": "\"The First Syndic, Ottilie Marquardt. Seven towns, seven councils, one ledger, and she keeps it.\" Fond, and careful. \"Charming. Exact. She has never raised her voice in her life; she raises the interest. If you ever deal with her, remember that she believes everything has a price, her friends included. Sooner or later she quotes it. One should try not to be standing too near.\"",
+    "options": [
+     {
+      "text": "Thank you.",
+      "to": "hub"
+     }
+    ]
+   },
+   "broker": {
+    "do": [
+     "fac_quote('free_cities')"
+    ],
+    "text": "\"A go-between. Of course. It is the oldest business on the river.\" She draws a clean sheet toward her. \"The House takes a quarter for carrying money to people who are cross with you. A bought peace costs more, but it comes with a letter, and they honour our letters. They trade with us; they have to.\"\n\n{rumour}",
+    "options": [
+     {
+      "text": "[Settle the claim of the Directorate through the Ledger House.]",
+      "to": "broker_done",
+      "if": "fac_bounty('directorate') > 0 and rep('directorate') >= -40 and money() >= fac_cost('directorate', true)",
+      "do": [
+       "fac_pay('directorate', true)"
+      ]
+     },
+     {
+      "text": "[Buy a letter of peace with the Directorate.]",
+      "to": "broker_done",
+      "if": "rep('directorate') < -40 and money() >= fac_pardon_cost('directorate')",
+      "do": [
+       "fac_pardon('directorate')"
+      ]
+     },
+     {
+      "text": "[Settle the claim of the Children of Ash through the Ledger House.]",
+      "to": "broker_done",
+      "if": "fac_bounty('children_of_ash') > 0 and rep('children_of_ash') >= -40 and money() >= fac_cost('children_of_ash', true)",
+      "do": [
+       "fac_pay('children_of_ash', true)"
+      ]
+     },
+     {
+      "text": "[Buy a letter of peace with the Children of Ash.]",
+      "to": "broker_done",
+      "if": "rep('children_of_ash') < -40 and money() >= fac_pardon_cost('children_of_ash')",
+      "do": [
+       "fac_pardon('children_of_ash')"
+      ]
+     },
+     {
+      "text": "[Settle the claim of the Archive through the Ledger House.]",
+      "to": "broker_done",
+      "if": "fac_bounty('archive') > 0 and rep('archive') >= -40 and money() >= fac_cost('archive', true)",
+      "do": [
+       "fac_pay('archive', true)"
+      ]
+     },
+     {
+      "text": "[Buy a letter of peace with the Archive.]",
+      "to": "broker_done",
+      "if": "rep('archive') < -40 and money() >= fac_pardon_cost('archive')",
+      "do": [
+       "fac_pardon('archive')"
+      ]
+     },
+     {
+      "text": "[Settle the claim of the Scrap Kings through the Ledger House.]",
+      "to": "broker_done",
+      "if": "fac_bounty('scrap_kings') > 0 and rep('scrap_kings') >= -40 and money() >= fac_cost('scrap_kings', true)",
+      "do": [
+       "fac_pay('scrap_kings', true)"
+      ]
+     },
+     {
+      "text": "[Buy a letter of peace with the Scrap Kings.]",
+      "to": "broker_done",
+      "if": "rep('scrap_kings') < -40 and money() >= fac_pardon_cost('scrap_kings')",
+      "do": [
+       "fac_pardon('scrap_kings')"
+      ]
+     },
+     {
+      "text": "[Settle the claim of the Roots through the Ledger House.]",
+      "to": "broker_done",
+      "if": "fac_bounty('roots') > 0 and rep('roots') >= -40 and money() >= fac_cost('roots', true)",
+      "do": [
+       "fac_pay('roots', true)"
+      ]
+     },
+     {
+      "text": "[Buy a letter of peace with the Roots.]",
+      "to": "broker_done",
+      "if": "rep('roots') < -40 and money() >= fac_pardon_cost('roots')",
+      "do": [
+       "fac_pardon('roots')"
+      ]
+     },
+     {
+      "text": "Not today.",
+      "to": "hub"
+     }
+    ]
+   },
+   "broker_done": {
+    "do": [
+     "fac_quote('free_cities')"
+    ],
+    "text": "\"It will go by the next courier, under seal. You will find them civil, or at least silent. One cannot buy warm.\"",
+    "options": [
+     {
+      "text": "There is another matter.",
+      "to": "broker"
+     },
+     {
+      "text": "Thank you.",
+      "to": "hub"
+     }
+    ]
+   },
+   "first": {
+    "do": [
+     "set_flag('fa_met_brahm')",
+     "fac_meet('free_cities')"
+    ],
+    "text": "At the second market stall somebody has set out a pair of scales, a ledger and a row of samples, exactly as if the market were only late. The woman behind them wears river blue with a brass clasp, and she is looking at the clock tower the way a butcher looks at a pig.\n\n\"Good day. Leontine Brahm, Factor, Ledger House of Dreistrom. I am valuing.\" A warm smile; it is entirely sincere, and it has a price list. \"And you, I think, are the sitting tenant. I like you already. That is free. Everything else is on the board behind me.\"",
+    "options": [
+     {
+      "text": "Valuing what?",
+      "to": "about"
+     },
+     {
+      "text": "This town is not for sale.",
+      "to": "first_ns"
+     },
+     {
+      "text": "LADY IN SHOP. SHOP OPEN?",
+      "to": "first_dumb",
+      "dumb": true
+     },
+     {
+      "text": "Good day.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "first_ns": {
+    "text": "\"Of course not. Nothing is for sale until somebody asks the price. That is the whole charm of it.\" She makes a small note. \"I only establish what it is worth, so that when it is stolen, burned or requisitioned, you will know exactly what you have lost. People find that a comfort.\"",
+    "options": [
+     {
+      "text": "Do they.",
+      "to": "hub"
+     }
+    ]
+   },
+   "first_dumb": {
+    "text": "\"Open? Why, yes. I suppose I am the only shop in town.\" She looks at you carefully, and then moves the scales a little to one side, so that nothing stands between you.\n\n\"I will tell you how a shop works, because nobody ever tells anybody. You give me a thing. I give you a thing. If we are both a little sorry afterwards, it was fair. I will never give you less because of how you ask. That is a promise, and I am from Dreistrom. We write those down.\" She does.",
+    "options": [
+     {
+      "text": "ME BUY THING LATER.",
+      "to": "hub",
+      "dumb": true
+     },
+     {
+      "text": "BYE BLUE LADY.",
+      "to": "end",
+      "dumb": true
+     }
+    ]
+   },
+   "about": {
+    "text": "\"An empty town is an entry without a column, and that is untidy. Two hundred and twelve persons absent: very sad. Sixty-one roofs, one well, one pump, a workshop with its tools still on the bench: unowned, as far as any ledger knows. The Directorate will call that a depot. The Crowns will call it a quarry.\" She squares the scales. \"The Free Cities would call it an estate, held in trust for its owners until they return, with one of them already present to sign. That is you. You see why I like you.\"",
+    "options": [
+     {
+      "text": "I see.",
+      "to": "hub"
+     }
+    ]
+   },
+   "offer": {
+    "text": "\"Citizenship of the Free Cities is by letter, and a letter is bought or earned. You, I think, would rather earn the discount first.\"\n\n\"Three pieces of business. One: walk my valuation for me. I need a living owner's eyes on the well, the workshop and the pump house, and my feet hurt. Two: carry a little paper to Kreuzweg. Three: we discuss the price of the letter, like friends.\"",
+    "options": [
+     {
+      "text": "I'll walk it.",
+      "to": "q_in",
+      "do": [
+       "quest_set('fa_fc_entry', 10)"
+      ]
+     },
+     {
+      "text": "ME LOOK AT WELL FOR YOU.",
+      "to": "q_in",
+      "dumb": true,
+      "do": [
+       "quest_set('fa_fc_entry', 10)"
+      ]
+     },
+     {
+      "text": "I am nobody's citizen but Eisenheim's.",
+      "to": "q_no"
+     },
+     {
+      "text": "NO. ME ALREADY FROM HERE.",
+      "to": "q_no",
+      "dumb": true
+     },
+     {
+      "text": "Another day.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "q_in": {
+    "text": "\"Lovely. Just stand at each one and look at it as if you owned it. I shall see what you look at. It is how one learns what a thing is worth.\"",
+    "options": [
+     {
+      "text": "Well, workshop, pump house.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "q_no": {
+    "text": "\"And very properly. One cannot be a citizen of two places at once.\" She considers. \"That is untrue, actually. I am a citizen of three. But it sounded well.\"",
+    "options": [
+     {
+      "text": "Good day, Factor.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "q_step2": {
+    "do": [
+     "quest_set('fa_fc_entry', 20)",
+     "give('fa_invoice')",
+     "give('coin', 15)",
+     "rep_add('free_cities', 5)"
+    ],
+    "text": "\"You stood longest at the pump house,\" she says, writing. \"And you did not look at the workshop at all; you looked at its door. Thank you. That tells me what the town thinks it is for.\" She counts fifteen tokens onto the scale pan: a walker's fee.\n\n\"Now the paper. The Archive keeps a Reader at Kreuzweg, by the toll clock: a Quirin Halm. The Archive owes the House for forty reams, twelve casks of lamp oil and six pots of glue. This is the third notice. Bring me his signature. I do not need his money today. A signed receipt is worth more to us than the money was.\"",
+    "options": [
+     {
+      "text": "His signature. Understood.",
+      "to": "hub"
+     }
+    ]
+   },
+   "q_step3": {
+    "do": [
+     "take('fa_receipt')",
+     "take('fa_invoice')",
+     "quest_set('fa_fc_entry', 30)",
+     "rep_add('free_cities', 6)"
+    ],
+    "text": [
+     {
+      "if": "not flag('fa_fc_signed')",
+      "text": "\"Dead.\" She takes the invoice back and looks at it for a moment as one looks at a letter returned unopened. \"Then the debt passes to the Archive and the receipt to their next Reader. We shall send a fourth notice. We are patient. It is our chief asset.\"\n\nShe puts the paper away and folds her hands.\n\n\"You carried it, and that was the business. Which brings us to the letter.\""
+     },
+     {
+      "if": "flag('fa_fc_unpaid')",
+      "text": "\"'Received, disputed.'\" She reads it twice, and sighs like a woman shown a slightly cracked vase. \"It is a signature. A disputed debt is still a debt, and now it is one he has admitted reading. It will do.\"\n\nShe files it, with its two pages of footnotes, and folds her hands.\n\n\"Which brings us to the letter.\""
+     },
+     {
+      "text": "\"Signed in full.\" She holds the slip to the light, and for one moment looks almost greedy. \"Do you know what this is? This is the Archive admitting that it owes. They have not admitted that since 2161.\"\n\nShe files it and folds her hands.\n\n\"Which brings us to the letter.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "The letter, then.",
+      "to": "letter"
+     }
+    ]
+   },
+   "letter": {
+    "text": "\"Ninety tokens buys it outright. That is the house price and I am not ashamed of it. Or...\" She turns the ledger toward you. \"...you sign here, as owner present, and Eisenheim stands surety for it. No money changes hands. The town merely becomes an entry. Estates in trust are very safe. Nothing can happen to them without my signature.\"",
+    "options": [
+     {
+      "text": "Outright. Ninety.",
+      "to": "sworn",
+      "cost": 90,
+      "do": [
+       "quest_set('fa_fc_entry', 100)"
+      ]
+     },
+     {
+      "text": "Ninety is the price for strangers. I carried your paper. I am a known hand. Fifty.",
+      "to": "sworn",
+      "skill": [
+       "trading",
+       50
+      ],
+      "fail": "letter_no",
+      "cost": 50,
+      "do": [
+       "quest_set('fa_fc_entry', 100)"
+      ]
+     },
+     {
+      "text": "Eisenheim stands surety. Where do I sign?",
+      "to": "sworn_mort",
+      "do": [
+       "set_flag('fa_eis_mortgaged')",
+       "karma_add(-3)",
+       "quest_set('fa_fc_entry', 100)"
+      ]
+     },
+     {
+      "text": "ME BUY LETTER. NINETY.",
+      "to": "sworn",
+      "dumb": true,
+      "cost": 90,
+      "do": [
+       "quest_set('fa_fc_entry', 100)"
+      ]
+     },
+     {
+      "text": "ME SIGN PAPER FOR TOWN?",
+      "to": "letter_dumb",
+      "dumb": true
+     },
+     {
+      "text": "I carried your paper. I do not want your letter.",
+      "to": "declined",
+      "do": [
+       "give('coin', 25)",
+       "quest_set('fa_fc_entry', 110)"
+      ]
+     },
+     {
+      "text": "ME NO WANT LETTER.",
+      "to": "declined",
+      "dumb": true,
+      "do": [
+       "give('coin', 25)",
+       "quest_set('fa_fc_entry', 110)"
+      ]
+     },
+     {
+      "text": "Not today.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "letter_dumb": {
+    "text": "\"No,\" she says, quite quickly, and closes the ledger over her own hand. \"No. Not that one. Not you.\"\n\nShe is silent for a moment. Something is being added up, and for once it is not money.\n\n\"Thirty. For you the letter is thirty, and if anyone at the House asks, I mis-added. It has been known. Once.\"",
+    "options": [
+     {
+      "text": "ME PAY THIRTY.",
+      "to": "sworn",
+      "dumb": true,
+      "cost": 30,
+      "do": [
+       "quest_set('fa_fc_entry', 100)"
+      ]
+     },
+     {
+      "text": "LATER.",
+      "to": "hub",
+      "dumb": true
+     }
+    ]
+   },
+   "letter_no": {
+    "text": "\"Fifty.\" She laughs, a real one. \"No. But ask me again when you have learned what I paid for the oil.\"",
+    "options": [
+     {
+      "text": "Then let us look at the price again.",
+      "to": "letter"
+     },
+     {
+      "text": "Another day.",
+      "to": "hub"
+     }
+    ]
+   },
+   "sworn": {
+    "text": "She writes your name on a sheet of heavy cream paper, sands it, seals it with blue wax, and reads it aloud, because in Dreistrom a contract is not finished until both parties have heard it.\n\n\"...and is by this letter a citizen of the Free Cities, with a voice at any of the seven councils and a seat at any of their tables. There.\" She hands it over with both hands. \"Citizen. The ledger is open.\"",
+    "options": [
+     {
+      "text": "Thank you, Factor.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "sworn_mort": {
+    "text": "You sign. The pen is very good. It does not scratch at all.\n\n\"Held in trust,\" says Brahm, blotting your name. \"Sixty-one roofs, one well, one pump, and whoever comes back to them. Nothing will happen to it.\" She seals your letter in blue wax and hands it over with both hands. \"Citizen. The ledger is open.\"\n\nNothing has changed. The town looks exactly as it did. That is how you can tell it belongs to a ledger now.",
+    "options": [
+     {
+      "text": "Thank you, Factor.",
+      "to": "hub"
+     }
+    ]
+   },
+   "declined": {
+    "text": "\"A carrier who declines the letter.\" She is not offended. She is interested. \"Then I shall pay you as a carrier.\" Twenty-five tokens, counted onto the pan. \"And I shall keep the letter made out. It costs nothing to keep a thing made out.\"",
+    "options": [
+     {
+      "text": "Good day, Factor.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "letter_late": {
+    "text": "\"The letter I kept made out.\" It is in her hand before you have finished the sentence. \"Ninety, as before. Prices are the one thing here that has not changed.\"",
+    "options": [
+     {
+      "text": "Ninety. Outright.",
+      "to": "sworn",
+      "cost": 90,
+      "do": [
+       "fac_join('free_cities')",
+       "give('fa_citizen_letter')"
+      ]
+     },
+     {
+      "text": "ME BUY LETTER NOW.",
+      "to": "sworn",
+      "dumb": true,
+      "cost": 90,
+      "do": [
+       "fac_join('free_cities')",
+       "give('fa_citizen_letter')"
+      ]
+     },
+     {
+      "text": "Not today.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "fac_bounty('free_cities') > 0",
+      "text": "\"Ah. There you are, and there is the debt, standing just behind you.\" The smile does not change at all. That is the frightening part."
+     },
+     {
+      "if": "fac_standing('free_cities') <= -1",
+      "text": "\"Cash only, and count it where I can see.\" She moves the samples a little further from your side of the stall."
+     },
+     {
+      "if": "member('free_cities')",
+      "text": "\"Citizen. The ledger is open.\" She says it as other people say good morning, and means rather more by it."
+     },
+     {
+      "if": "fac_standing('free_cities') >= 1",
+      "text": "\"A known hand. Your credit is good until it is not. What may I do for you?\""
+     },
+     {
+      "text": "\"I like you. That is free. Everything else is on the board behind me.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "How does one become a citizen of the Free Cities?",
+      "to": "offer",
+      "if": "quest('fa_fc_entry') == 0 and not member('free_cities') and fac_access('free_cities', 0)"
+     },
+     {
+      "text": "I walked your valuation. Well, workshop, pump house.",
+      "to": "q_step2",
+      "if": "quest('fa_fc_entry') == 10 and num('fa_fc_valued') >= 3"
+     },
+     {
+      "text": "The Archive's Reader has signed.",
+      "to": "q_step3",
+      "if": "quest('fa_fc_entry') == 20 and has_item('fa_receipt')"
+     },
+     {
+      "text": "The Archive's Reader is dead. Your invoice has nobody to sign it.",
+      "to": "q_step3",
+      "if": "quest('fa_fc_entry') == 20 and flag('fa_halm_dead') and not has_item('fa_receipt')"
+     },
+     {
+      "text": "About the price of the letter.",
+      "to": "letter",
+      "if": "quest('fa_fc_entry') == 30"
+     },
+     {
+      "text": "About the letter you kept made out.",
+      "to": "letter_late",
+      "if": "quest('fa_fc_entry') == 110 and not member('free_cities') and not flag('left_free_cities') and fac_access('free_cities', 0)"
+     },
+     {
+      "text": "I would like my letter back.",
+      "to": "rejoin",
+      "if": "flag('left_free_cities') and not member('free_cities') and quest_done('fa_fc_entry') and fac_access('free_cities', 0)"
+     },
+     {
+      "text": "What is the Ledger House doing in an empty town?",
+      "to": "about"
+     },
+     {
+      "text": "Who keeps the ledger in Dreistrom?",
+      "to": "leader"
+     },
+     {
+      "text": "Where do I stand in your ledger?",
+      "to": "standing"
+     },
+     {
+      "text": "I need a go-between. There are people who will not take money from my hand.",
+      "to": "broker"
+     },
+     {
+      "text": "Show me your samples.",
+      "to": "barter",
+      "if": "fac_access('free_cities', 0)"
+     },
+     {
+      "text": "My dividend, and whatever the stores hold for me.",
+      "to": "pay",
+      "if": "member('free_cities')"
+     },
+     {
+      "text": "I wish to surrender my letter.",
+      "to": "resign",
+      "if": "member('free_cities')"
+     },
+     {
+      "text": "Good day, Factor.",
+      "to": "end"
+     }
+    ]
+   }
+  }
+ },
+ "fa_ash_kilian": {
+  "name": "Brother Kilian",
+  "portrait": "m_cultist",
+  "start": [
+   {
+    "if": "flag('fa_met_kilian')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "barks": [
+   {
+    "if": "fac_standing('children_of_ash') <= -1",
+    "text": "Cold heart. Walk softly."
+   },
+   {
+    "if": "visible_mut()",
+    "text": "You carry it where it can be seen. The road is warm today."
+   },
+   "Listen. No, lower than that.",
+   "They are quiet now. It is not yet the third hour."
+  ],
+  "nodes": {
+   "standing": {
+    "do": [
+     "fac_tell('children_of_ash')"
+    ],
+    "text": "He does not consult anything. He tilts his head, as if somebody standing behind you were telling him.\n\n{rumour}\n\n\"So they say of you. They are not always kind. They are usually right.\"",
+    "options": [
+     {
+      "text": "About what stands against my name.",
+      "to": "bounty",
+      "if": "fac_bounty('children_of_ash') > 0"
+     },
+     {
+      "text": "What would warm me in your eyes?",
+      "to": "raise"
+     },
+     {
+      "text": "I hear you.",
+      "to": "hub"
+     }
+    ]
+   },
+   "raise": {
+    "text": "\"Carry our pilgrims' burdens. Sit with the changed when they are frightened; they often are, at first. And do not help those who would put the fire out: every service to the Directorate, or to the paper-keepers of the Archive, is heard among us, and it cools you in our eyes.\"\n\n\"If the gift shows on you, you will find us quicker to love you. I am sorry it is so. It is a weakness in us. Those who walk the road rise as it warms them: Pilgrim, Ember, Kindled, Bearer of the Key. We share what the alms plate holds, each week, by the heat of the calling.\"",
+    "options": [
+     {
+      "text": "I hear you.",
+      "to": "hub"
+     }
+    ]
+   },
+   "bounty": {
+    "do": [
+     "fac_tell('children_of_ash')"
+    ],
+    "text": "\"We do not fine, friend. We ask an offering, in the measure of the harm, and until it is made no door of ours will open to you. I did not make the measure.\"\n\n{rumour}",
+    "options": [
+     {
+      "text": "[Make the offering in full.]",
+      "to": "bounty_paid",
+      "if": "fac_bounty('children_of_ash') > 0 and money() >= fac_cost('children_of_ash')",
+      "do": [
+       "fac_pay('children_of_ash')"
+      ]
+     },
+     {
+      "text": "An offering given grudgingly is no offering at all. Ask for what I can give gladly.",
+      "to": "bounty_cut",
+      "if": "fac_cut_ok('children_of_ash')",
+      "skill": [
+       "persuasion",
+       40
+      ],
+      "fail": "bounty_no",
+      "do": [
+       "fac_cut('children_of_ash', 50)"
+      ]
+     },
+     {
+      "text": "I will come back with it.",
+      "to": "hub"
+     }
+    ]
+   },
+   "bounty_paid": {
+    "text": "He receives it in both hands, and pours it into the alms bag without counting.\n\n\"It is burned. What is burned is finished. That is the whole of our theology, friend.\"",
+    "options": [
+     {
+      "text": "I hear you.",
+      "to": "hub"
+     }
+    ]
+   },
+   "bounty_cut": {
+    "text": "He listens to that for a while: to you, and perhaps to someone else.\n\n\"...Yes. That is truer than the measure. Half, gladly given.\"",
+    "options": [
+     {
+      "text": "[Make the offering in full.]",
+      "to": "bounty_paid",
+      "if": "fac_bounty('children_of_ash') > 0 and money() >= fac_cost('children_of_ash')",
+      "do": [
+       "fac_pay('children_of_ash')"
+      ]
+     },
+     {
+      "text": "I will come back with it.",
+      "to": "hub"
+     }
+    ]
+   },
+   "bounty_no": {
+    "text": "\"I hear what is not said, friend,\" says Kilian, quite gently, \"and what you are not saying is that you would rather keep the money.\"",
+    "options": [
+     {
+      "text": "I will come back with it.",
+      "to": "hub"
+     }
+    ]
+   },
+   "pay": {
+    "text": "\"The alms are shared each week, by the heat of the calling. And the stores keep a little for each step of the road.\"",
+    "options": [
+     {
+      "text": "[Draw your pay.]",
+      "to": "pay_done",
+      "if": "fac_due('children_of_ash') > 0",
+      "do": [
+       "fac_stipend('children_of_ash')"
+      ]
+     },
+     {
+      "text": "[Draw what stores are holding for your rank.]",
+      "to": "pay_done",
+      "if": "fac_issue_due('children_of_ash')",
+      "do": [
+       "fac_issue('children_of_ash')"
+      ]
+     },
+     {
+      "text": "I hear you.",
+      "to": "hub"
+     }
+    ]
+   },
+   "pay_done": {
+    "text": "\"Take it without shame. Even fire must eat.\"",
+    "options": [
+     {
+      "text": "[Draw your pay.]",
+      "to": "pay_done",
+      "if": "fac_due('children_of_ash') > 0",
+      "do": [
+       "fac_stipend('children_of_ash')"
+      ]
+     },
+     {
+      "text": "[Draw what stores are holding for your rank.]",
+      "to": "pay_done",
+      "if": "fac_issue_due('children_of_ash')",
+      "do": [
+       "fac_issue('children_of_ash')"
+      ]
+     },
+     {
+      "text": "I hear you.",
+      "to": "hub"
+     }
+    ]
+   },
+   "resign": {
+    "text": "\"You want to lay down the cord.\" No anger; a great, tired pity. \"A gift cannot be forced. Nor can a road. But those who love the fire less gently than I do will call you a cold heart for it.\"",
+    "options": [
+     {
+      "text": "Untie it.",
+      "to": "resigned",
+      "do": [
+       "fac_leave('children_of_ash')"
+      ]
+     },
+     {
+      "text": "No. Leave it.",
+      "to": "hub"
+     }
+    ]
+   },
+   "resigned": {
+    "text": "He unknots the cord from your wrist himself, and holds your hand a moment longer than the knot required.\n\n\"Walk warm, friend. Wherever it is.\"",
+    "options": [
+     {
+      "text": "Keep listening, brother.",
+      "to": "end"
+     }
+    ]
+   },
+   "rejoin": {
+    "text": "\"The road does not close behind anyone. Give me your wrist.\"",
+    "options": [
+     {
+      "text": "[Hold out your wrist.]",
+      "to": "hub",
+      "do": [
+       "fac_join('children_of_ash')"
+      ]
+     },
+     {
+      "text": "No. Leave it.",
+      "to": "hub"
+     }
+    ]
+   },
+   "leader": {
+    "do": [
+     "fac_meet('children_of_ash', true)"
+    ],
+    "text": "\"Father Ignaz Lohe, the Ashen Shepherd, at the Aschendom where the seam burns.\" The warmth in his voice is real, and so is something more careful under it. \"The greatest preacher living. When he speaks of the Voices, grown men weep.\" He is quiet a moment. \"I hear what is not said, friend. I will tell you only that I have stood near him while he preached, and that I pray for him.\"\n\n\"If you ever go there, ask for Sister Wenna Kohl of the Quiet Ash. She will tell you that a gift cannot be forced. Others of us have forgotten it.\"",
+    "options": [
+     {
+      "text": "I hear you.",
+      "to": "hub"
+     }
+    ]
+   },
+   "first": {
+    "do": [
+     "set_flag('fa_met_kilian')",
+     "fac_meet('children_of_ash')"
+    ],
+    "text": "A man in an ash-grey habit kneels by the pump house fence with his head a little on one side, the way people stand near a wall when the neighbours are talking. When he turns, his eyes have no colour in them at all.\n\n\"Forgive me. I was listening.\" He gets up slowly, brushing his knees. \"Kilian. I walked here from the Cinder at Kreuzweg, because they sang of this place. You are unlit, friend. It is no shame. Wood is not ashamed before the match.\"",
+    "options": [
+     {
+      "text": "Listening to what?",
+      "to": "about"
+     },
+     {
+      "text": "What happened to your eyes?",
+      "to": "eyes"
+     },
+     {
+      "text": "WHAT YOU HEAR? ME HEAR NOTHING.",
+      "to": "first_dumb",
+      "dumb": true
+     },
+     {
+      "text": "I'll leave you to it.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "first_dumb": {
+    "text": "\"Nothing. Yes.\" He smiles, with great gentleness. \"That is what most people hear, and they are not wrong to. Come. Kneel here. Put your hand flat on the ground. No, lower than that. There.\"\n\nThe ground is cold. Far down, something hums, like a kettle in another house.\n\n\"You feel it. You do not need the words for it. Half my brothers have the words and never felt it once.\"",
+    "options": [
+     {
+      "text": "GROUND SINGS. ME LIKE.",
+      "to": "hub",
+      "dumb": true
+     },
+     {
+      "text": "BYE GREY BROTHER.",
+      "to": "end",
+      "dumb": true
+     }
+    ]
+   },
+   "about": {
+    "text": "\"Them. The ones below.\" He says it as simply as a man naming his village. \"Under your iron town a great many people are asleep, and around them, like a market heard through a wall, there are voices. We have always said the saints wait beyond the Burning Gate. I did not expect to find a side door under a pump house.\"\n\n\"They are quiet until the third hour. Then they all speak at once. And one of them, a little out of breath, keeps asking for somebody by name.\" The colourless eyes rest on you a moment too long. \"I do not write the name down. It is not mine to keep.\"",
+    "options": [
+     {
+      "text": "I hear you.",
+      "to": "hub"
+     }
+    ]
+   },
+   "eyes": {
+    "text": "\"The fire asked for them. Nine years ago, at the Aschendom, I took the Ash, and in the morning the colour had gone out of them like dye out of cloth.\" He does not sound sorry. \"I see as well as you do. But since that night I hear what is not said. It was a fair exchange. The fire asked nothing of us but everything.\"",
+    "options": [
+     {
+      "text": "And what do you hear, down there?",
+      "to": "about"
+     },
+     {
+      "text": "I hear you.",
+      "to": "hub"
+     }
+    ]
+   },
+   "offer": {
+    "text": "\"The same way all of us did. A pilgrimage, and the Ordeal, and after the Ordeal a kindness, because fire that warms nobody is only burning.\"\n\n\"The pilgrimage first. It need not be long. At Kreuzweg, on the north side, the Children keep a fire we call the Cinder. Walk there. Take a measure of its ash with your own hand, and carry it back to me. That is all. People are disappointed by how simple it is.\"",
+    "options": [
+     {
+      "text": "I'll walk it.",
+      "to": "q_in",
+      "do": [
+       "quest_set('fa_ash_entry', 10)"
+      ]
+     },
+     {
+      "text": "ME WALK. ME BRING ASH.",
+      "to": "q_in",
+      "dumb": true,
+      "do": [
+       "quest_set('fa_ash_entry', 10)"
+      ]
+     },
+     {
+      "text": "I have enough ash in my life.",
+      "to": "q_no"
+     },
+     {
+      "text": "NO. FIRE HURTS.",
+      "to": "q_no_dumb",
+      "dumb": true
+     },
+     {
+      "text": "Perhaps later.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "q_in": {
+    "text": "\"Then go unlit and come back a pilgrim. Mind the road. It is only holy in places.\"",
+    "options": [
+     {
+      "text": "I'll be back.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "q_no": {
+    "text": "\"So have we all,\" says Kilian, and it is not a rebuke. \"The road is there if you want it. It has been there some time.\"",
+    "options": [
+     {
+      "text": "I hear you.",
+      "to": "hub"
+     }
+    ]
+   },
+   "q_no_dumb": {
+    "text": "\"Yes,\" he says. \"It does. Anyone who tells you otherwise is selling something. You are wiser than most pilgrims.\"",
+    "options": [
+     {
+      "text": "ME GO NOW.",
+      "to": "hub",
+      "dumb": true
+     }
+    ]
+   },
+   "q_step2": {
+    "do": [
+     "take('fa_cinder_ash')",
+     "quest_set('fa_ash_entry', 20)",
+     "rep_add('children_of_ash', 5)"
+    ],
+    "text": "He opens the twist of cloth, wets a finger, and draws a short grey line on your forehead. It is still faintly warm, or you imagine it.\n\n\"Pilgrim.\" He says it as though it were your name. \"Now the Ordeal. It has two forms, because Sister Wenna fought for the second, and I thank her for it nightly.\"\n\n\"The first form: take the Ash. A cup, in the old way, and whatever the fire wishes to give you, it gives. It may give nothing. It may give a great deal. The second form: a night's service to the changed. I have a fever in me that comes with the listening. Nurse me through one night of it. Either is the Ordeal. Neither is the lesser.\"",
+    "options": [
+     {
+      "text": "Let me think which.",
+      "to": "hub"
+     },
+     {
+      "text": "I am ready now.",
+      "to": "ordeal"
+     }
+    ]
+   },
+   "ordeal": {
+    "text": "\"Which form, pilgrim? The cup, or the night?\"",
+    "options": [
+     {
+      "text": "The cup. I will take the Ash.",
+      "to": "ordeal_cup",
+      "do": [
+       "set_flag('fa_ash_cup')",
+       "quest_set('fa_ash_entry', 30)",
+       "rep_add('children_of_ash', 6)",
+       "mutagen('')"
+      ]
+     },
+     {
+      "text": "The night. I know how to bring a fever down.",
+      "to": "ordeal_night",
+      "skill": [
+       "medicine",
+       35
+      ],
+      "fail": "ordeal_fail",
+      "do": [
+       "add_time(8)",
+       "quest_set('fa_ash_entry', 30)",
+       "rep_add('children_of_ash', 6)"
+      ]
+     },
+     {
+      "text": "The night. I have bandages and clean hands, if not the art.",
+      "to": "ordeal_night2",
+      "if": "has_item('bandage', 2)",
+      "do": [
+       "take('bandage', 2)",
+       "add_time(8)",
+       "quest_set('fa_ash_entry', 30)",
+       "rep_add('children_of_ash', 4)"
+      ]
+     },
+     {
+      "text": "The night. I have nothing to bring but my hands.",
+      "to": "ordeal_night3",
+      "do": [
+       "add_time(8)",
+       "quest_set('fa_ash_entry', 30)",
+       "rep_add('children_of_ash', 3)"
+      ]
+     },
+     {
+      "text": "ME DRINK CUP.",
+      "to": "ordeal_cup",
+      "dumb": true,
+      "do": [
+       "set_flag('fa_ash_cup')",
+       "quest_set('fa_ash_entry', 30)",
+       "rep_add('children_of_ash', 6)",
+       "mutagen('')"
+      ]
+     },
+     {
+      "text": "ME SIT WITH YOU ALL NIGHT.",
+      "to": "ordeal_night3",
+      "dumb": true,
+      "do": [
+       "add_time(8)",
+       "quest_set('fa_ash_entry', 30)",
+       "rep_add('children_of_ash', 3)"
+      ]
+     },
+     {
+      "text": "Not yet.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "ordeal_fail": {
+    "text": "\"You have a kind heart and no training,\" he says, not unkindly, \"and at the third hour I will not be able to tell you what to do. Sit the night with me if you wish. But do not promise me medicine.\"",
+    "options": [
+     {
+      "text": "Then let me choose again.",
+      "to": "ordeal"
+     },
+     {
+      "text": "Not yet.",
+      "to": "hub"
+     }
+    ]
+   },
+   "ordeal_cup": {
+    "text": "He mixes it in a tin cup: ash, water, and something from a stoppered phial that smells of struck matches.\n\nIt tastes of nothing. Then of metal. Then your own pulse is very loud, and something in you, politely, asks a question.\n\n\"Whatever you answer,\" says Kilian, steadying the cup, \"you drank. That was the Ordeal. The fire asks. It does not insist. Remember that when you meet those of us who have forgotten it.\"",
+    "options": [
+     {
+      "text": "And the kindness?",
+      "to": "q_step3",
+      "any": true
+     }
+    ]
+   },
+   "ordeal_night": {
+    "text": "The fever comes at the third hour, as he said. You keep him cool, keep him drinking, and keep his hands from his ears when he begins to answer people who are not there. By first light it has broken.\n\n\"You knew what you were doing,\" he whispers. \"Most of us are nursed by the frightened. It was a mercy to be nursed by the competent.\"",
+    "options": [
+     {
+      "text": "And the kindness?",
+      "to": "q_step3"
+     }
+    ]
+   },
+   "ordeal_night2": {
+    "text": "The fever comes at the third hour. You have no art, only cold cloths and patience, and you use up both. He talks, much of the night, to people who are not there. Once he says your name, in a voice that is not quite his.\n\nBy first light it has broken.\n\n\"You stayed,\" he says. \"That is the whole of the second form.\"",
+    "options": [
+     {
+      "text": "And the kindness?",
+      "to": "q_step3"
+     }
+    ]
+   },
+   "ordeal_night3": {
+    "text": "The fever comes at the third hour. You have nothing to give him but a hand to hold, so you give him that, for five hours, while he answers a market of voices you cannot hear. Once he says your name, and it does not sound like him saying it.\n\nBy first light it has broken.\n\n\"You stayed,\" he says. \"Empty hands, and you stayed. The cup would have been easier.\"",
+    "options": [
+     {
+      "text": "And the kindness?",
+      "to": "q_step3",
+      "any": true
+     }
+    ]
+   },
+   "q_step3": {
+    "text": [
+     {
+      "if": "flag('fa_kilian_safe')",
+      "text": "\"And now the kindness.\" He stops, and tilts his head, and something in his face comes undone. \"...But you have done it already. The sergeant's paper with my eyes on it. I heard her pen stop, days ago, and did not know whose hand had stopped it.\"\n\n\"Then the road is walked, pilgrim. There remains only the asking.\""
+     },
+     {
+      "if": "flag('fa_raabe_dead')",
+      "text": "\"And now the kindness. There was to have been one: a paper at the gate, with my eyes written on it.\" He is quiet for a while. \"But she is dead, the exact one, and her paper with her. I did not want that. I want you to know that I did not want that.\"\n\n\"The road is walked, pilgrim. There remains only the asking.\""
+     },
+     {
+      "text": "\"And now the kindness. I am ashamed to say that it is a kindness to me.\"\n\n\"The sergeant at the gate has a paper with my eyes written on it. Form 9. They take the changed to a place called the Lower Ward, and nobody has ever heard a voice come back from it. Not even I. It wants only a witness. I am not afraid of dying, pilgrim. I am afraid of going where it is silent.\"\n\n\"Speak to her. She is not cruel. She is only exact.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Then ask.",
+      "to": "oath",
+      "if": "flag('fa_kilian_safe') or flag('fa_raabe_dead')",
+      "do": [
+       "quest_set('fa_ash_entry', 40)",
+       "rep_add('children_of_ash', 6)"
+      ]
+     },
+     {
+      "text": "I will speak to her.",
+      "to": "hub",
+      "if": "not flag('fa_kilian_safe') and not flag('fa_raabe_dead')"
+     },
+     {
+      "text": "Give me a little time.",
+      "to": "hub"
+     }
+    ]
+   },
+   "q_form_hint": {
+    "text": "\"She is exact, pilgrim, not cruel. Exact people can be moved by a better sum. Or by someone standing surety. Or simply by being asked, which happens to them so seldom.\"",
+    "options": [
+     {
+      "text": "I will speak to her.",
+      "to": "hub"
+     }
+    ]
+   },
+   "q_ready": {
+    "do": [
+     "quest_set('fa_ash_entry', 40)",
+     "rep_add('children_of_ash', 8)"
+    ],
+    "text": "He already knows. Of course he does.\n\n\"I heard her pen stop,\" he says. \"Thank you. It is a strange thing, to owe one's noise to somebody.\"\n\nHe takes a knotted grey cord from his sleeve.\n\n\"That was the road. There remains only the asking.\"",
+    "options": [
+     {
+      "text": "Then ask.",
+      "to": "oath"
+     },
+     {
+      "text": "Give me a little time.",
+      "to": "hub"
+     }
+    ]
+   },
+   "oath": {
+    "text": "\"I will not make you swear. The fire has had enough oaths. I ask three things, and you answer as you can.\"\n\n\"Will you be patient with the unlit, who are only wood? Will you be patient with the changed, who are frightened? And will you remember that the gift is given, and never forced?\"",
+    "options": [
+     {
+      "text": "I will.",
+      "to": "sworn",
+      "if": "quest('fa_ash_entry') == 40",
+      "do": [
+       "quest_set('fa_ash_entry', 100)"
+      ]
+     },
+     {
+      "text": "ME PATIENT. ME NOT PUSH ANYBODY IN FIRE.",
+      "to": "sworn",
+      "dumb": true,
+      "if": "quest('fa_ash_entry') == 40",
+      "do": [
+       "quest_set('fa_ash_entry', 100)"
+      ]
+     },
+     {
+      "text": "I will.",
+      "to": "sworn",
+      "if": "quest('fa_ash_entry') == 110",
+      "do": [
+       "fac_join('children_of_ash')",
+       "give('fa_pilgrim_cord')"
+      ]
+     },
+     {
+      "text": "ME PATIENT. ME NOT PUSH ANYBODY IN FIRE.",
+      "to": "sworn",
+      "dumb": true,
+      "if": "quest('fa_ash_entry') == 110",
+      "do": [
+       "fac_join('children_of_ash')",
+       "give('fa_pilgrim_cord')"
+      ]
+     },
+     {
+      "text": "I walked your road gladly. I will not wear your cord.",
+      "to": "declined",
+      "if": "quest('fa_ash_entry') == 40",
+      "do": [
+       "quest_set('fa_ash_entry', 110)"
+      ]
+     },
+     {
+      "text": "NO CORD. STILL FRIENDS?",
+      "to": "declined",
+      "dumb": true,
+      "if": "quest('fa_ash_entry') == 40",
+      "do": [
+       "quest_set('fa_ash_entry', 110)"
+      ]
+     },
+     {
+      "text": "Not yet.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "sworn": {
+    "text": "He knots the cord round your wrist: three turns, for the three questions.\n\n\"Then you are of the Children of Ash, pilgrim, and the last in every queue until the fire says otherwise.\" He smiles. \"That part is not a joke. Draw a habit from our stores when you are near them. Ash on your brow, friend. Breathe easy.\"",
+    "options": [
+     {
+      "text": "Breathe easy, brother.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "declined": {
+    "text": "\"We are still friends,\" says Kilian, as if the other thing had never been in doubt. \"You walked the road for its own sake, which is more than most of us can say.\" He puts the cord back in his sleeve. \"It will keep. Ash does.\"",
+    "options": [
+     {
+      "text": "Keep listening, brother.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "form9": {
+    "text": "He takes the form and reads it with his colourless eyes held close to the paper.\n\n\"'Fit for: nothing listed.'\" He almost laughs. \"She has left a line for a witness. That would be you.\" He holds it out again, steadily. \"I will not make it hard for you, friend. If you sign, I will go when the wagon comes. I only ask that you sign it here, where I can hear you do it, and not behind a wall.\"",
+    "options": [
+     {
+      "text": "[Sign as witness.]",
+      "to": "form9_signed",
+      "do": [
+       "take('fa_form9')",
+       "set_flag('fa_kilian_form9')",
+       "rep_add('children_of_ash', -12)",
+       "karma_add(-6)"
+      ]
+     },
+     {
+      "text": "Is it true? Is that what you are?",
+      "to": "form9_true"
+     },
+     {
+      "text": "I am not signing this here. Keep kneeling.",
+      "to": "hub"
+     }
+    ]
+   },
+   "form9_true": {
+    "text": "\"Unfit? My eyes are a burn, friend. Any healer would tell her so, and the fire has left me no other mark. The hearing she cannot see and cannot prove.\" A pause. \"But I will not lie to her if she asks me. So it had better be you who tells her about burns.\"",
+    "options": [
+     {
+      "text": "[Sign as witness.]",
+      "to": "form9_signed",
+      "do": [
+       "take('fa_form9')",
+       "set_flag('fa_kilian_form9')",
+       "rep_add('children_of_ash', -12)",
+       "karma_add(-6)"
+      ]
+     },
+     {
+      "text": "I will speak to the sergeant.",
+      "to": "hub"
+     }
+    ]
+   },
+   "form9_signed": {
+    "text": "You sign. The pencil is very loud.\n\n\"Thank you for not doing it behind a wall,\" says Kilian. He turns back to the fence and puts his head on one side, and you understand that he means to use the time he has left for listening.",
+    "options": [
+     {
+      "text": "[Leave him.]",
+      "to": "end"
+     }
+    ]
+   },
+   "book": {
+    "text": "\"My listening book.\" He touches his sleeve, where it evidently lives. \"Nine years of nights. And the paper-keepers want it for a shelf inside a mountain.\" He does not sound angry. He sounds like a man asked for his diary. \"They would file the saints under Folklore, Basin, unverified.\"",
+    "options": [
+     {
+      "text": "They would file it where it will still exist in a hundred years. Will your sleeve?",
+      "to": "book_given",
+      "skill": [
+       "persuasion",
+       35
+      ],
+      "fail": "book_no",
+      "do": [
+       "give('fa_listening_book')",
+       "set_flag('fa_arc_lent')"
+      ]
+     },
+     {
+      "text": "Lend it to a pilgrim of your own fire.",
+      "to": "book_given",
+      "if": "fac_standing('children_of_ash') >= 1",
+      "do": [
+       "give('fa_listening_book')",
+       "set_flag('fa_arc_lent')"
+      ]
+     },
+     {
+      "text": "An offering for the alms bag, then. For the loan.",
+      "to": "book_given",
+      "cost": 30,
+      "do": [
+       "give('fa_listening_book')",
+       "set_flag('fa_arc_lent')"
+      ]
+     },
+     {
+      "text": "Let me sit here and copy it out.",
+      "to": "book_copied",
+      "do": [
+       "add_time(5)",
+       "set_flag('fa_arc_copied')"
+      ]
+     },
+     {
+      "text": "[Take it from his sleeve while he listens.]",
+      "to": "book_stolen",
+      "skill": [
+       "pickpocket",
+       45
+      ],
+      "fail": "book_caught",
+      "do": [
+       "give('fa_listening_book')",
+       "set_flag('fa_arc_stole')",
+       "karma_add(-4)"
+      ],
+      "fail_do": [
+       "fac_crime('children_of_ash', 'theft')"
+      ]
+     },
+     {
+      "text": "Keep it. I will tell them no.",
+      "to": "hub"
+     }
+    ]
+   },
+   "book_given": {
+    "text": "He draws out a pilgrim's notebook, soft as cloth with handling, and puts it into your hands like something alive.\n\n\"Tell them it is a loan. Tell them I know they do not return things. Tell them I lent it anyway.\"",
+    "options": [
+     {
+      "text": "I will tell them.",
+      "to": "hub"
+     }
+    ]
+   },
+   "book_copied": {
+    "text": "It takes most of the day. He turns the pages for you and will not let the book leave his hand. Dates, hours, what was heard. Your wrist aches by the end.\n\n\"There,\" says Kilian. \"Now there are two, and the saints are twice as hard to lose. I begin to see why they do it.\"",
+    "options": [
+     {
+      "text": "Thank you, brother.",
+      "to": "hub"
+     }
+    ]
+   },
+   "book_no": {
+    "text": "\"A hundred years.\" He shakes his head. \"Friend, they sang before paper and they will sing after it.\"",
+    "options": [
+     {
+      "text": "Then let me ask another way.",
+      "to": "book"
+     },
+     {
+      "text": "As you say.",
+      "to": "hub"
+     }
+    ]
+   },
+   "book_caught": {
+    "text": "His hand closes over yours, inside the sleeve, without his head even turning.\n\n\"I hear what is not said,\" says Kilian sadly. \"Did you think I would not hear that?\"",
+    "options": [
+     {
+      "text": "[Leave.]",
+      "to": "end"
+     }
+    ]
+   },
+   "book_stolen": {
+    "text": "He is listening to something far below, with his whole face. The book leaves his sleeve like a breath.\n\nHe does not notice. You will, for some time.",
+    "options": [
+     {
+      "text": "[Leave.]",
+      "to": "end"
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "fac_bounty('children_of_ash') > 0",
+      "text": "\"There is a debt of ash between you and us, friend. The fire remembers faces. It is not proud of it.\""
+     },
+     {
+      "if": "fac_standing('children_of_ash') <= -1",
+      "text": "He does not get up.\n\n\"Cold heart. I will hear you. I hear everyone. But walk softly.\""
+     },
+     {
+      "if": "member('children_of_ash')",
+      "text": "\"Ash on your brow, friend. Breathe easy.\" He makes room for you by the fence."
+     },
+     {
+      "if": "visible_mut()",
+      "text": "His head turns before you have made a sound.\n\n\"Ah. You carry it where it can be seen. Sit, sit. The road is warm today.\""
+     },
+     {
+      "if": "fac_standing('children_of_ash') >= 1",
+      "text": "\"Pilgrim. The road is warm today. Sit, if the ground does not trouble you.\""
+     },
+     {
+      "text": "\"You are unlit, friend, and welcome. Sit, if the ground does not trouble you.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "How does one of the unlit join the Children?",
+      "to": "offer",
+      "if": "quest('fa_ash_entry') == 0 and not member('children_of_ash') and fac_access('children_of_ash', 0)"
+     },
+     {
+      "text": "Ash from the Cinder at Kreuzweg. Taken with my own hand.",
+      "to": "q_step2",
+      "if": "quest('fa_ash_entry') == 10 and has_item('fa_cinder_ash')"
+     },
+     {
+      "text": "I am ready for the Ordeal.",
+      "to": "ordeal",
+      "if": "quest('fa_ash_entry') == 20"
+     },
+     {
+      "text": "The sergeant has let her Form 9 go.",
+      "to": "q_ready",
+      "if": "quest('fa_ash_entry') == 30 and flag('fa_kilian_safe')"
+     },
+     {
+      "text": "The sergeant is dead, and her paper with her.",
+      "to": "q_step3",
+      "if": "quest('fa_ash_entry') == 30 and flag('fa_raabe_dead') and not flag('fa_kilian_safe')"
+     },
+     {
+      "text": "About the sergeant's paper.",
+      "to": "q_form_hint",
+      "if": "quest('fa_ash_entry') == 30 and not flag('fa_kilian_safe') and not flag('fa_raabe_dead')"
+     },
+     {
+      "text": "I am ready to be asked.",
+      "to": "oath",
+      "if": "quest('fa_ash_entry') == 40 and not member('children_of_ash')"
+     },
+     {
+      "text": "About the cord you said would keep.",
+      "to": "oath",
+      "if": "quest('fa_ash_entry') == 110 and not member('children_of_ash') and not flag('left_children_of_ash') and fac_access('children_of_ash', 0)"
+     },
+     {
+      "text": "I have a paper to serve on you. Form 9.",
+      "to": "form9",
+      "if": "quest('fa_dir_entry') == 30 and has_item('fa_form9') and not flag('fa_kilian_form9')"
+     },
+     {
+      "text": "The Archive would like your listening book.",
+      "to": "book",
+      "if": "quest('fa_arc_entry') == 20 and not has_item('fa_listening_book') and not flag('fa_arc_copied')"
+     },
+     {
+      "text": "I want to take up the cord again.",
+      "to": "rejoin",
+      "if": "flag('left_children_of_ash') and not member('children_of_ash') and quest_done('fa_ash_entry') and fac_access('children_of_ash', 0)"
+     },
+     {
+      "text": "What do you hear, down there?",
+      "to": "about"
+     },
+     {
+      "text": "Who leads the Children of Ash?",
+      "to": "leader"
+     },
+     {
+      "text": "Where do I stand with the Children?",
+      "to": "standing"
+     },
+     {
+      "text": "I could use a healer's stores.",
+      "to": "barter",
+      "if": "fac_access('children_of_ash', 0)"
+     },
+     {
+      "text": "My share of the alms, and what the stores keep for me.",
+      "to": "pay",
+      "if": "member('children_of_ash')"
+     },
+     {
+      "text": "I want to lay down the cord.",
+      "to": "resign",
+      "if": "member('children_of_ash')"
+     },
+     {
+      "text": "Keep listening, brother.",
+      "to": "end"
+     }
+    ]
+   }
+  }
+ },
+ "fa_arc_halm": {
+  "name": "Reader Quirin Halm",
+  "portrait": "m_scientist",
+  "start": [
+   {
+    "if": "flag('fa_met_halm')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "barks": [
+   {
+    "if": "fac_standing('archive') <= -1",
+    "text": "Unreliable source. Touch nothing."
+   },
+   "Interesting. Wrong, but interesting.",
+   "Do not touch the case.",
+   "Four seconds a day. Fast."
+  ],
+  "nodes": {
+   "standing": {
+    "do": [
+     "fac_tell('archive')"
+    ],
+    "text": "He takes a card from one of the pockets. It has your name on it, and it has had for some time.\n\n{rumour}\n\n\"Your file. It is thin, but it is legible.\"",
+    "options": [
+     {
+      "text": "About what stands against my name.",
+      "to": "bounty",
+      "if": "fac_bounty('archive') > 0"
+     },
+     {
+      "text": "What would thicken my file?",
+      "to": "raise"
+     },
+     {
+      "text": "Noted.",
+      "to": "hub"
+     }
+    ]
+   },
+   "raise": {
+    "text": "\"Bring us holdings: books, tapes, records, an accurate account of anything. Do not damage a source. And be aware that the Archive reads everything, including the reports of what you do for the Children of Ash and the forest people. Both burn or bury what we would keep, and services to them are entered against you. The Free Cities sell us our paper. We notice who is civil to them.\"\n\n\"Those we admit rise by reading rights: Supplier, Reader, Indexer, Keeper of a Stack. There is a stipend. Visible mutation is, I regret, a matter of admission. Such persons are specimens under the statutes, not colleagues. I did not write the statutes.\"",
+    "options": [
+     {
+      "text": "Noted.",
+      "to": "hub"
+     }
+    ]
+   },
+   "bounty": {
+    "do": [
+     "fac_tell('archive')"
+    ],
+    "text": "\"You have damaged or removed something. The Archive does not punish. It assesses replacement cost.\" He turns the card over. The back is fuller than the front.\n\n{rumour}",
+    "options": [
+     {
+      "text": "[Pay the assessment.]",
+      "to": "bounty_paid",
+      "if": "fac_bounty('archive') > 0 and money() >= fac_cost('archive')",
+      "do": [
+       "fac_pay('archive')"
+      ]
+     },
+     {
+      "text": "Replacement cost assumes the source is lost. It is not lost. It is misfiled. Assess it as a retrieval.",
+      "to": "bounty_cut",
+      "if": "fac_cut_ok('archive')",
+      "skill": [
+       "science",
+       45
+      ],
+      "fail": "bounty_no",
+      "do": [
+       "fac_cut('archive', 50)"
+      ]
+     },
+     {
+      "text": "I will return with the sum.",
+      "to": "hub"
+     }
+    ]
+   },
+   "bounty_paid": {
+    "text": "He counts it, enters it, and initials the card.\n\n\"Assessed and settled. Your file notes it. Your file notes everything.\"",
+    "options": [
+     {
+      "text": "Noted.",
+      "to": "hub"
+     }
+    ]
+   },
+   "bounty_cut": {
+    "text": "\"...Retrieval is a different tariff.\" He checks a table in the back of his notebook, visibly irritated to find you right. \"Half.\"",
+    "options": [
+     {
+      "text": "[Pay the assessment.]",
+      "to": "bounty_paid",
+      "if": "fac_bounty('archive') > 0 and money() >= fac_cost('archive')",
+      "do": [
+       "fac_pay('archive')"
+      ]
+     },
+     {
+      "text": "I will return with the sum.",
+      "to": "hub"
+     }
+    ]
+   },
+   "bounty_no": {
+    "text": "\"Interesting. Wrong, but interesting. The assessment stands.\"",
+    "options": [
+     {
+      "text": "I will return with the sum.",
+      "to": "hub"
+     }
+    ]
+   },
+   "pay": {
+    "text": "\"The stipend is weekly, by reading rights. Stores issue once per grade. Sign legibly.\"",
+    "options": [
+     {
+      "text": "[Draw your pay.]",
+      "to": "pay_done",
+      "if": "fac_due('archive') > 0",
+      "do": [
+       "fac_stipend('archive')"
+      ]
+     },
+     {
+      "text": "[Draw what stores are holding for your rank.]",
+      "to": "pay_done",
+      "if": "fac_issue_due('archive')",
+      "do": [
+       "fac_issue('archive')"
+      ]
+     },
+     {
+      "text": "Noted.",
+      "to": "hub"
+     }
+    ]
+   },
+   "pay_done": {
+    "text": "\"Entered. In duplicate.\"",
+    "options": [
+     {
+      "text": "[Draw your pay.]",
+      "to": "pay_done",
+      "if": "fac_due('archive') > 0",
+      "do": [
+       "fac_stipend('archive')"
+      ]
+     },
+     {
+      "text": "[Draw what stores are holding for your rank.]",
+      "to": "pay_done",
+      "if": "fac_issue_due('archive')",
+      "do": [
+       "fac_issue('archive')"
+      ]
+     },
+     {
+      "text": "Noted.",
+      "to": "hub"
+     }
+    ]
+   },
+   "resign": {
+    "text": "\"You wish to be removed from the register.\" He seems honestly puzzled. \"One may. We do not erase a name for a resignation; that is reserved for those who take a holding out. But it will be cross-referenced under Lapsed.\"",
+    "options": [
+     {
+      "text": "Enter me as Lapsed.",
+      "to": "resigned",
+      "do": [
+       "fac_leave('archive')"
+      ]
+     },
+     {
+      "text": "No. Leave the card as it is.",
+      "to": "hub"
+     }
+    ]
+   },
+   "resigned": {
+    "text": "He draws a single line under your entry. Under, you notice, not through.\n\n\"Lapsed. The card stays. Cards always stay.\"",
+    "options": [
+     {
+      "text": "I'll leave you to your seconds.",
+      "to": "end"
+     }
+    ]
+   },
+   "rejoin": {
+    "text": "\"Lapsed is not Struck.\" He finds the card at once. \"Reinstated at Supplier. Do try to remain filed.\"",
+    "options": [
+     {
+      "text": "[Initial the card.]",
+      "to": "hub",
+      "do": [
+       "fac_join('archive')"
+      ]
+     },
+     {
+      "text": "No. Leave the card as it is.",
+      "to": "hub"
+     }
+    ]
+   },
+   "leader": {
+    "do": [
+     "fac_meet('archive', true)"
+    ],
+    "text": "\"The Head Archivist, Dr. Sibylle Kern, at Stack Zero. Seventy-one. She has read more than any person living, and is kind to books in a way she has never quite managed with people.\" He hesitates, which is clearly rare. \"She keeps a shelf marked 'to be read later'. It is where she files what she would rather not know. I have seen that shelf. It is long.\"\n\n\"There are also the Redactors, under Tobias Lenz, who believe the record should be corrected. I am an Indexer. We do not speak of it at meals.\"",
+    "options": [
+     {
+      "text": "Noted.",
+      "to": "hub"
+     }
+    ]
+   },
+   "first": {
+    "do": [
+     "set_flag('fa_met_halm')",
+     "fac_meet('archive')"
+    ],
+    "text": "Beside the toll clock stands a thin man in a grey coat with too many pockets, holding a stopwatch in each hand. He does not look at you. He looks at the clock, then at the left watch, then at the right, and writes down something that appears to annoy him.\n\n\"Four seconds a day. Fast. Every clock in this town is four seconds a day fast, and nobody has ever asked why.\" Now he looks at you, the way other people look at a shelf: for the gap. \"Halm. Reader, the Archive, field deposit. You are standing in my light, but do go on.\"",
+    "options": [
+     {
+      "text": "What is the Archive doing at a toll gate?",
+      "to": "about"
+     },
+     {
+      "text": "I am from Eisenheim. Our clocks all stopped at once. 03:17.",
+      "to": "first_eis"
+     },
+     {
+      "text": "WHY TWO CLOCKS IN HANDS?",
+      "to": "first_dumb",
+      "dumb": true
+     },
+     {
+      "text": "Sorry. I'll move.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "first_eis": {
+    "do": [
+     "set_flag('fa_arc_told')"
+    ],
+    "text": "Both stopwatches stop. He does not seem to have pressed anything.\n\n\"All of them. Simultaneously. You observed this.\" He has a notebook out before you have answered. \"A settlement of two hundred, one common instant, mechanical and electrical movements alike. That is not a failure. That is an event.\" He writes for a long time. \"Interesting. Not wrong. I very seldom get to say that.\"",
+    "options": [
+     {
+      "text": "Glad to be of use.",
+      "to": "hub"
+     }
+    ]
+   },
+   "first_dumb": {
+    "text": "\"Because one clock tells you the time,\" says Halm, \"and two clocks tell you that you do not know the time. That is the beginning of science. It is also, I am told, the end of happiness.\"\n\nHe considers you, and then holds out the left-hand watch.\n\n\"Here. Press the top when the big hand on the tower moves. ...Yes. Good. That was a more careful reading than my last assistant ever took, and he had a degree.\"",
+    "options": [
+     {
+      "text": "ME PRESS AGAIN?",
+      "to": "hub",
+      "dumb": true
+     },
+     {
+      "text": "BYE CLOCK MAN.",
+      "to": "end",
+      "dumb": true
+     }
+    ]
+   },
+   "about": {
+    "text": "\"Observing. Kreuzweg is where four roads bring their lies to be compared.\" He winds the right-hand watch. \"The Archive holds that nothing may be lost. Not a ledger, not a song, not the reason a town's clocks run fast. We do not take sides. We take notes. When everybody else has finished being right at each other, somebody will want to know what actually happened, and we shall have it, catalogued, in the cold.\"",
+    "options": [
+     {
+      "text": "Noted.",
+      "to": "hub"
+     }
+    ]
+   },
+   "offer": {
+    "text": "\"One does not join the Archive. One is admitted, on the strength of holdings. Bring me three things that would otherwise be lost, and I will put your name on a card.\"\n\n\"I am told there is a settlement west of here where every clock stopped at once. I cannot leave my instruments. You can walk. First holding: two readings from Eisenheim. The exact time shown on the standing clock in the square, read from directly beneath it. And a rubbing of the cast plate beside the pump house door. Such plates carry an office and a number.\" He parts with a sheet of heavy paper as if it were skin. \"Rag paper. One sheet. Do not fold it.\"",
+    "options": [
+     {
+      "text": "Two readings. Understood.",
+      "to": "q_in",
+      "do": [
+       "quest_set('fa_arc_entry', 10)",
+       "give('fa_archive_paper')"
+      ]
+     },
+     {
+      "text": "ME LOOK AT CLOCK. ME RUB PLATE.",
+      "to": "q_in",
+      "dumb": true,
+      "do": [
+       "quest_set('fa_arc_entry', 10)",
+       "give('fa_archive_paper')"
+      ]
+     },
+     {
+      "text": "I am not a specimen collector.",
+      "to": "q_no"
+     },
+     {
+      "text": "NO. PAPER BORING.",
+      "to": "q_no_dumb",
+      "dumb": true
+     },
+     {
+      "text": "Another time.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "q_in": {
+    "text": "\"Lay the paper flat on the plate and rub with the side of the charcoal, not the point. Read the clock from beneath, not from across the square. Parallax has ruined better observations than yours.\"",
+    "options": [
+     {
+      "text": "From beneath. Flat. Understood.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "q_no": {
+    "text": "\"No. You are a primary source, which is worse. They wander off.\" He goes back to his watches. \"The offer is on file.\"",
+    "options": [
+     {
+      "text": "Noted.",
+      "to": "hub"
+     }
+    ]
+   },
+   "q_no_dumb": {
+    "text": "\"It is, rather,\" Halm admits. \"Nobody has said so to my face before. I shall note it. The offer is on file, should paper ever improve.\"",
+    "options": [
+     {
+      "text": "OK CLOCK MAN.",
+      "to": "hub",
+      "dumb": true
+     }
+    ]
+   },
+   "q_step2": {
+    "do": [
+     "take('fa_rubbing')",
+     "quest_set('fa_arc_entry', 20)",
+     "rep_add('archive', 6)"
+    ],
+    "text": "He reads the rubbing three times, and the third time he sits down on his instrument case, which he has told four people today not to touch.\n\n\"'Federal Office for Continuity. Facility E-2. No admittance without registration.' That office does not appear in any holding of ours later than 2071. And the clock: seventeen minutes past three, to the second, with every other clock in the settlement.\" He looks up. \"I have spent four days timing a toll clock. You have brought me an event and an address.\"\n\n\"Second holding. There is a listener of the Children of Ash at that same pump house, a Brother Kilian, who keeps a book of what he claims to hear below it. Folklore, unverified. I want it. A loan, a purchase, a fair copy: the Archive is not particular about how a thing comes to exist on a shelf.\"",
+    "options": [
+     {
+      "text": "Kilian's book. Understood.",
+      "to": "hub"
+     }
+    ]
+   },
+   "q_step3": {
+    "text": [
+     {
+      "if": "flag('fa_kilian_dead') and not flag('fa_arc_have_book')",
+      "text": "\"Dead. And the book?\" He waits, and understands the answer from your face. \"Lost. Nine years of observation, lost.\" He writes the word down, and underlines it, and it is the nearest you have seen him come to anger. \"Entered: holding not obtained, source deceased. That is also a record. It is the kind I like least.\""
+     },
+     {
+      "if": "flag('fa_arc_copied') and not flag('fa_arc_have_book')",
+      "text": "He reads your copy standing up.\n\n\"'At seventeen minutes past the third hour everything stops, as if a hand were laid on a string.'\" Very quietly: \"Independent corroboration. From a mystic. Kern will file it under Folklore, and she will be wrong.\" He squares the pages. \"A fair hand. The Indexers prefer originals. I prefer what exists.\""
+     },
+     {
+      "text": "He reads standing up, turning the pages by their edges.\n\n\"'At seventeen minutes past the third hour everything stops, as if a hand were laid on a string.'\" Very quietly: \"Independent corroboration. From a mystic. Kern will file it under Folklore, and she will be wrong.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "And the third holding?",
+      "to": "q_step3b"
+     }
+    ]
+   },
+   "q_step3b": {
+    "text": "\"The third holding is the deposit, and then we are done. You are the only living witness to the event at Eisenheim, which makes you, I am sorry to say, a document. I should like to take you down: three hours, my questions, your answers, nothing left out.\"\n\n\"If you would rather not be a document, there is a registration fee instead, sixty tokens, and I will make do with whatever you choose to tell me. Or write it yourself, if you can write to the standard.\"",
+    "options": [
+     {
+      "text": "Let me think about it.",
+      "to": "hub"
+     },
+     {
+      "text": "Now, then.",
+      "to": "deposit"
+     }
+    ]
+   },
+   "deposit": {
+    "text": "\"The deposit. An interview, a fee, or your own written account, if it meets the standard.\"",
+    "options": [
+     {
+      "text": "Ask your questions. All of them.",
+      "to": "dep_interview",
+      "do": [
+       "add_time(3)",
+       "set_flag('fa_arc_interview')",
+       "quest_set('fa_arc_entry', 40)",
+       "rep_add('archive', 8)"
+      ]
+     },
+     {
+      "text": "The fee. Some of that morning is mine to keep.",
+      "to": "dep_fee",
+      "cost": 60,
+      "do": [
+       "quest_set('fa_arc_entry', 40)",
+       "rep_add('archive', 3)"
+      ]
+     },
+     {
+      "text": "I will write it myself: times, distances, what I measured and what I only think.",
+      "to": "dep_report",
+      "skill": [
+       "science",
+       45
+      ],
+      "fail": "dep_no",
+      "do": [
+       "add_time(2)",
+       "set_flag('fa_arc_report')",
+       "quest_set('fa_arc_entry', 40)",
+       "rep_add('archive', 6)"
+      ]
+     },
+     {
+      "text": "ME TELL YOU EVERYTHING. ME TALK SLOW.",
+      "to": "dep_interview",
+      "dumb": true,
+      "do": [
+       "add_time(3)",
+       "set_flag('fa_arc_interview')",
+       "quest_set('fa_arc_entry', 40)",
+       "rep_add('archive', 8)"
+      ]
+     },
+     {
+      "text": "Not now.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "dep_interview": {
+    "text": "Three hours. He asks what you ate the evening before, which way the wind stood, whether the dogs barked, what you were dreaming when you woke. He asks what the first certificate smelled of. He never once asks how you feel, and by the end you find that it has helped more than if he had.\n\n\"Thank you,\" says Halm, capping his pen. \"You are now catalogued. Whatever happens to you, that morning cannot be lost. I am aware this is not the comfort I think it is.\"",
+    "options": [
+     {
+      "text": "And the card?",
+      "to": "oath",
+      "any": true
+     },
+     {
+      "text": "I need some air.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "dep_fee": {
+    "text": "\"As you wish. A source may redact itself.\" He writes a receipt for sixty tokens, and under 'holding' he writes: Withheld by the witness. \"That is also a fact, and I have filed it.\"",
+    "options": [
+     {
+      "text": "And the card?",
+      "to": "oath"
+     },
+     {
+      "text": "Later.",
+      "to": "hub"
+     }
+    ]
+   },
+   "dep_report": {
+    "text": "You write for two hours on his rag paper, and he reads it with a pencil in his hand and uses the pencil only once.\n\n\"You distinguish what you saw from what you concluded,\" he says slowly. \"Do you know how rare that is? I have colleagues who cannot do it.\"",
+    "options": [
+     {
+      "text": "And the card?",
+      "to": "oath"
+     },
+     {
+      "text": "Later.",
+      "to": "hub"
+     }
+    ]
+   },
+   "dep_no": {
+    "text": "\"An account must separate observation from inference. Yours, I think, would not. Very few do.\" He is not being unkind. He is being accurate. \"The interview or the fee.\"",
+    "options": [
+     {
+      "text": "Then let me choose again.",
+      "to": "deposit"
+     },
+     {
+      "text": "Not now.",
+      "to": "hub"
+     }
+    ]
+   },
+   "oath": {
+    "text": "He takes a blank card from an inner pocket, and a pen he has clearly been saving.\n\n\"Admission. There is no oath. The Archive distrusts speech. There is a rule, and you sign beneath it.\" He reads it out anyway. \"'I will lose nothing. I will take nothing out. What I observe I will record, and what I record I will not improve.'\"",
+    "options": [
+     {
+      "text": "[Sign beneath it.]",
+      "to": "sworn",
+      "if": "quest('fa_arc_entry') == 40",
+      "do": [
+       "quest_set('fa_arc_entry', 100)"
+      ]
+     },
+     {
+      "text": "ME MAKE MARK. ME NOT LOSE THINGS.",
+      "to": "sworn",
+      "dumb": true,
+      "if": "quest('fa_arc_entry') == 40",
+      "do": [
+       "quest_set('fa_arc_entry', 100)"
+      ]
+     },
+     {
+      "text": "[Sign beneath it.]",
+      "to": "sworn",
+      "if": "quest('fa_arc_entry') == 110",
+      "do": [
+       "fac_join('archive')",
+       "give('fa_reader_slip')"
+      ]
+     },
+     {
+      "text": "ME MAKE MARK. ME NOT LOSE THINGS.",
+      "to": "sworn",
+      "dumb": true,
+      "if": "quest('fa_arc_entry') == 110",
+      "do": [
+       "fac_join('archive')",
+       "give('fa_reader_slip')"
+      ]
+     },
+     {
+      "text": "You have your holdings. Leave my name off the card.",
+      "to": "declined",
+      "if": "quest('fa_arc_entry') == 40",
+      "do": [
+       "quest_set('fa_arc_entry', 110)"
+      ]
+     },
+     {
+      "text": "NO CARD. ME JUST HELP.",
+      "to": "declined",
+      "dumb": true,
+      "if": "quest('fa_arc_entry') == 40",
+      "do": [
+       "quest_set('fa_arc_entry', 110)"
+      ]
+     },
+     {
+      "text": "Not yet.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "sworn": {
+    "text": "He blots your signature, reads it, and files the card in a tin box between two others, with the satisfaction of a man closing a gap on a shelf.\n\n\"Supplier {name}. You may draw a coat and a reader's card from any deposit. You may read what your grade allows. You may not breathe on it.\" A pause. \"Colleague,\" he adds, experimentally, as though trying on a hat.",
+    "options": [
+     {
+      "text": "Colleague.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "declined": {
+    "text": "\"An anonymous donor.\" He writes exactly that on the card, where the name would go. \"It is a recognised category. The holdings are no worse for it.\"",
+    "options": [
+     {
+      "text": "Noted.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "invoice": {
+    "text": "He reads it at arm's length, like a specimen.\n\n\"Forty reams, twelve casks, six pots. Correct. One hundred and eighty tokens. Also correct. The Archive's field allowance for this quarter is thirty.\" He lowers the page. \"I can offer the Ledger House an accurate description of my embarrassment, in triplicate.\"",
+    "options": [
+     {
+      "text": "Sign it. A signature costs you nothing today, and the fourth notice goes to every trader on four roads.",
+      "to": "invoice_signed",
+      "skill": [
+       "persuasion",
+       40
+      ],
+      "fail": "invoice_no",
+      "do": [
+       "take('fa_invoice')",
+       "give('fa_receipt')",
+       "set_flag('fa_fc_signed')"
+      ]
+     },
+     {
+      "text": "I will cover the lamp oil. Sign for the rest.",
+      "to": "invoice_helped",
+      "cost": 60,
+      "do": [
+       "take('fa_invoice')",
+       "give('fa_receipt')",
+       "set_flag('fa_fc_signed')",
+       "rep_add('archive', 6)"
+      ]
+     },
+     {
+      "text": "Sign it for a supplier of the Archive.",
+      "to": "invoice_signed",
+      "if": "fac_standing('archive') >= 1",
+      "do": [
+       "take('fa_invoice')",
+       "give('fa_receipt')",
+       "set_flag('fa_fc_signed')"
+      ]
+     },
+     {
+      "text": "Write what you like on it, as long as you sign.",
+      "to": "invoice_disputed",
+      "do": [
+       "take('fa_invoice')",
+       "give('fa_receipt')",
+       "set_flag('fa_fc_signed')",
+       "set_flag('fa_fc_unpaid')"
+      ]
+     },
+     {
+      "text": "I will come back.",
+      "to": "hub"
+     }
+    ]
+   },
+   "invoice_signed": {
+    "text": "He signs. He has a signature like a call number.\n\n\"Received and acknowledged. Do tell the Factor that the Archive has never failed to pay, over a sufficiently long interval.\"",
+    "options": [
+     {
+      "text": "I will tell her.",
+      "to": "hub"
+     }
+    ]
+   },
+   "invoice_helped": {
+    "text": "He looks at the sixty tokens as though you had handed him a live fish.\n\n\"That is... not a transaction I have a heading for.\" He signs, carefully, in full. \"I shall enter it under Benefactions, Unsolicited. There have been four entries in that column since 2126. You are the fifth.\"",
+    "options": [
+     {
+      "text": "Think nothing of it.",
+      "to": "hub"
+     }
+    ]
+   },
+   "invoice_no": {
+    "text": "\"Threats are also a form of documentation,\" says Halm mildly. \"Unverified. I shall wait for the fourth notice and compare.\"",
+    "options": [
+     {
+      "text": "Then let us try this another way.",
+      "to": "invoice"
+     },
+     {
+      "text": "I will come back.",
+      "to": "hub"
+     }
+    ]
+   },
+   "invoice_disputed": {
+    "text": "He writes for some time. When he hands it back the receipt reads RECEIVED, DISPUTED, see attached; and there are now two pages attached, with footnotes.\n\n\"The glue was of inferior quality,\" he says. \"I have documented it.\"",
+    "options": [
+     {
+      "text": "I am sure you have.",
+      "to": "hub"
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "fac_bounty('archive') > 0",
+      "text": "\"You are entered under Damage and Removals. It is not a long section. People generally settle.\""
+     },
+     {
+      "if": "fac_standing('archive') <= -1",
+      "text": "\"Unreliable source.\" He moves between you and the instrument case. \"Touch nothing. Speak, if you must.\""
+     },
+     {
+      "if": "member('archive')",
+      "text": "\"Colleague. Mind the humidity.\" He does not look up from the watch, which from him is intimacy."
+     },
+     {
+      "if": "fac_standing('archive') >= 1",
+      "text": "\"Supplier. Your file is pleasantly thick. What have you brought?\""
+     },
+     {
+      "text": "\"We do not take sides. We take notes. You have something to be noted?\""
+     }
+    ],
+    "options": [
+     {
+      "text": "How does one join the Archive?",
+      "to": "offer",
+      "if": "quest('fa_arc_entry') == 0 and not member('archive') and fac_access('archive', 0)"
+     },
+     {
+      "text": "Two readings from Eisenheim: the clock, and the plate.",
+      "to": "q_step2",
+      "if": "quest('fa_arc_entry') == 10 and has_item('fa_rubbing') and flag('fa_arc_clock')"
+     },
+     {
+      "text": "Brother Kilian's listening book.",
+      "to": "q_step3",
+      "if": "quest('fa_arc_entry') == 20 and has_item('fa_listening_book')",
+      "do": [
+       "take('fa_listening_book')",
+       "set_flag('fa_arc_have_book')",
+       "quest_set('fa_arc_entry', 30)",
+       "rep_add('archive', 6)"
+      ]
+     },
+     {
+      "text": "A fair copy of Brother Kilian's listening book.",
+      "to": "q_step3",
+      "if": "quest('fa_arc_entry') == 20 and flag('fa_arc_copied') and not has_item('fa_listening_book')",
+      "do": [
+       "quest_set('fa_arc_entry', 30)",
+       "rep_add('archive', 4)"
+      ]
+     },
+     {
+      "text": "The listener is dead. His book went with him.",
+      "to": "q_step3",
+      "if": "quest('fa_arc_entry') == 20 and flag('fa_kilian_dead') and not has_item('fa_listening_book') and not flag('fa_arc_copied')",
+      "do": [
+       "quest_set('fa_arc_entry', 30)"
+      ]
+     },
+     {
+      "text": "About the deposit.",
+      "to": "deposit",
+      "if": "quest('fa_arc_entry') == 30"
+     },
+     {
+      "text": "About that card.",
+      "to": "oath",
+      "if": "quest('fa_arc_entry') == 40 and not member('archive')"
+     },
+     {
+      "text": "About the card with no name on it.",
+      "to": "oath",
+      "if": "quest('fa_arc_entry') == 110 and not member('archive') and not flag('left_archive') and fac_access('archive', 0)"
+     },
+     {
+      "text": "The Ledger House of Dreistrom sends its third notice.",
+      "to": "invoice",
+      "if": "quest('fa_fc_entry') == 20 and has_item('fa_invoice')"
+     },
+     {
+      "text": "I should like to be reinstated.",
+      "to": "rejoin",
+      "if": "flag('left_archive') and not member('archive') and quest_done('fa_arc_entry') and fac_access('archive', 0)"
+     },
+     {
+      "text": "What is the Archive doing at a toll gate?",
+      "to": "about"
+     },
+     {
+      "text": "Who heads the Archive?",
+      "to": "leader"
+     },
+     {
+      "text": "What does my file say?",
+      "to": "standing"
+     },
+     {
+      "text": "My stipend, and whatever the stores hold for my grade.",
+      "to": "pay",
+      "if": "member('archive')"
+     },
+     {
+      "text": "Remove me from the register.",
+      "to": "resign",
+      "if": "member('archive')"
+     },
+     {
+      "text": "I'll leave you to your seconds.",
+      "to": "end"
+     }
+    ]
+   }
+  }
+ },
+ "fa_sk_volz": {
+  "name": "\"Brake\" Henner Volz",
+  "portrait": "m_raider",
+  "start": [
+   {
+    "if": "flag('fa_met_volz')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "barks": [
+   {
+    "if": "fac_standing('scrap_kings') <= -1",
+    "text": "Hands where the yard can see them."
+   },
+   "It's not stolen. It's between owners.",
+   "By my axle, a customer."
+  ],
+  "nodes": {
+   "standing": {
+    "do": [
+     "fac_tell('scrap_kings')"
+    ],
+    "text": "He licks a thumb and pages through a greasy book with a bolt for a clasp.\n\n{rumour}\n\n\"That's you. I've seen worse. I've been worse.\"",
+    "options": [
+     {
+      "text": "About what stands against my name.",
+      "to": "bounty",
+      "if": "fac_bounty('scrap_kings') > 0"
+     },
+     {
+      "text": "What would put me higher in the yard book?",
+      "to": "raise"
+     },
+     {
+      "text": "Fair enough.",
+      "to": "hub"
+     }
+    ]
+   },
+   "raise": {
+    "text": "\"Bring us weight: scrap, parts, a job done and the cut paid. Don't short anybody. And mind who you drink with. Every favour you do the grey coats or the river merchants gets told in Kingsyard before you're home, and it costs you.\"\n\n\"Those who ride with us go up by what they carry: Yard Hand, Trusted Wrench, Rail Knight, Crown's Own. A share every week, by rank. Skin's your own affair. A third arm's a discount on a second mechanic.\"",
+    "options": [
+     {
+      "text": "Fair enough.",
+      "to": "hub"
+     }
+    ]
+   },
+   "bounty": {
+    "do": [
+     "fac_tell('scrap_kings')"
+    ],
+    "text": "\"The yard's got a price on you. Good news is, with us a price is only a price.\"\n\n{rumour}",
+    "options": [
+     {
+      "text": "[Pay the yard its price.]",
+      "to": "bounty_paid",
+      "if": "fac_bounty('scrap_kings') > 0 and money() >= fac_cost('scrap_kings')",
+      "do": [
+       "fac_pay('scrap_kings')"
+      ]
+     },
+     {
+      "text": "That's a retail number, Brake. Nobody on the line pays retail.",
+      "to": "bounty_cut",
+      "if": "fac_cut_ok('scrap_kings')",
+      "skill": [
+       "trading",
+       45
+      ],
+      "fail": "bounty_no",
+      "do": [
+       "fac_cut('scrap_kings', 50)"
+      ]
+     },
+     {
+      "text": "I'll be back when I've got it.",
+      "to": "hub"
+     }
+    ]
+   },
+   "bounty_paid": {
+    "text": "He bites one token on principle and drops the rest in his apron.\n\n\"Square. Clean slate, friend, and I mean it. We're the only people in this country who really do forget.\"",
+    "options": [
+     {
+      "text": "Fair enough.",
+      "to": "hub"
+     }
+    ]
+   },
+   "bounty_cut": {
+    "text": "\"Ha! Listen to it. Half, then, and only because it'd cost me more than that to stop laughing.\"",
+    "options": [
+     {
+      "text": "[Pay the yard its price.]",
+      "to": "bounty_paid",
+      "if": "fac_bounty('scrap_kings') > 0 and money() >= fac_cost('scrap_kings')",
+      "do": [
+       "fac_pay('scrap_kings')"
+      ]
+     },
+     {
+      "text": "I'll be back when I've got it.",
+      "to": "hub"
+     }
+    ]
+   },
+   "bounty_no": {
+    "text": "\"No, no. That's the price. I never cheat a friend, and you're not a friend yet. You're an account.\"",
+    "options": [
+     {
+      "text": "I'll be back when I've got it.",
+      "to": "hub"
+     }
+    ]
+   },
+   "pay": {
+    "text": "\"Share-out's weekly, by rank, and stores owe you one issue for every step up. Don't spend it all in one yard.\"",
+    "options": [
+     {
+      "text": "[Draw your pay.]",
+      "to": "pay_done",
+      "if": "fac_due('scrap_kings') > 0",
+      "do": [
+       "fac_stipend('scrap_kings')"
+      ]
+     },
+     {
+      "text": "[Draw what stores are holding for your rank.]",
+      "to": "pay_done",
+      "if": "fac_issue_due('scrap_kings')",
+      "do": [
+       "fac_issue('scrap_kings')"
+      ]
+     },
+     {
+      "text": "Fair enough.",
+      "to": "hub"
+     }
+    ]
+   },
+   "pay_done": {
+    "text": "\"Counted out. Count it again yourself. I would.\"",
+    "options": [
+     {
+      "text": "[Draw your pay.]",
+      "to": "pay_done",
+      "if": "fac_due('scrap_kings') > 0",
+      "do": [
+       "fac_stipend('scrap_kings')"
+      ]
+     },
+     {
+      "text": "[Draw what stores are holding for your rank.]",
+      "to": "pay_done",
+      "if": "fac_issue_due('scrap_kings')",
+      "do": [
+       "fac_issue('scrap_kings')"
+      ]
+     },
+     {
+      "text": "Fair enough.",
+      "to": "hub"
+     }
+    ]
+   },
+   "resign": {
+    "text": "\"Leaving the line?\" For once he does not grin. \"Nobody's chained to a wagon, friend. But the yard remembers who jumped off.\"",
+    "options": [
+     {
+      "text": "I'm off the line.",
+      "to": "resigned",
+      "do": [
+       "fac_leave('scrap_kings')"
+      ]
+     },
+     {
+      "text": "Forget I spoke.",
+      "to": "hub"
+     }
+    ]
+   },
+   "resigned": {
+    "text": "He holds out his hand, and when you take it he turns yours over and looks at the palm, the way you look at a tool you are lending out.\n\n\"Off the book. Go easy.\"",
+    "options": [
+     {
+      "text": "Mind your fingers.",
+      "to": "end"
+     }
+    ]
+   },
+   "rejoin": {
+    "text": "\"Back on the footplate? Good. The Queen never throws anything away, and that goes for people.\"",
+    "options": [
+     {
+      "text": "[Shake on it.]",
+      "to": "hub",
+      "do": [
+       "fac_join('scrap_kings')"
+      ]
+     },
+     {
+      "text": "Forget I spoke.",
+      "to": "hub"
+     }
+    ]
+   },
+   "leader": {
+    "do": [
+     "fac_meet('scrap_kings', true)"
+    ],
+    "text": "\"Roswitha Kranich. The Crane. Queen of the Line, seven Crowns under her, and a timetable in her head that'd make a station master weep.\" Real warmth in it. \"Generous as a boiler, and as loud. Two things, friend, if you ever stand in front of her: she never throws anything away, and she never forgives being shorted. Not a token. She'd burn the yard down over a token and call it bookkeeping.\"",
+    "options": [
+     {
+      "text": "Fair enough.",
+      "to": "hub"
+     }
+    ]
+   },
+   "broker": {
+    "do": [
+     "fac_quote('scrap_kings')"
+    ],
+    "text": "\"Ah. That kind of errand.\" He lowers his voice, which brings it down to a shout. \"I can carry money to people who won't take it from your hand. A quarter on top, for my legs and my neck.\"\n\n{rumour}",
+    "options": [
+     {
+      "text": "[Settle the claim of the Directorate through Brake.]",
+      "to": "broker_done",
+      "if": "fac_bounty('directorate') > 0 and rep('directorate') >= -40 and money() >= fac_cost('directorate', true)",
+      "do": [
+       "fac_pay('directorate', true)"
+      ]
+     },
+     {
+      "text": "[Buy a letter of peace with the Directorate.]",
+      "to": "broker_done",
+      "if": "rep('directorate') < -40 and money() >= fac_pardon_cost('directorate')",
+      "do": [
+       "fac_pardon('directorate')"
+      ]
+     },
+     {
+      "text": "[Settle the claim of the Free Cities through Brake.]",
+      "to": "broker_done",
+      "if": "fac_bounty('free_cities') > 0 and rep('free_cities') >= -40 and money() >= fac_cost('free_cities', true)",
+      "do": [
+       "fac_pay('free_cities', true)"
+      ]
+     },
+     {
+      "text": "[Buy a letter of peace with the Free Cities.]",
+      "to": "broker_done",
+      "if": "rep('free_cities') < -40 and money() >= fac_pardon_cost('free_cities')",
+      "do": [
+       "fac_pardon('free_cities')"
+      ]
+     },
+     {
+      "text": "[Settle the claim of the Children of Ash through Brake.]",
+      "to": "broker_done",
+      "if": "fac_bounty('children_of_ash') > 0 and rep('children_of_ash') >= -40 and money() >= fac_cost('children_of_ash', true)",
+      "do": [
+       "fac_pay('children_of_ash', true)"
+      ]
+     },
+     {
+      "text": "[Buy a letter of peace with the Children of Ash.]",
+      "to": "broker_done",
+      "if": "rep('children_of_ash') < -40 and money() >= fac_pardon_cost('children_of_ash')",
+      "do": [
+       "fac_pardon('children_of_ash')"
+      ]
+     },
+     {
+      "text": "[Settle the claim of the Archive through Brake.]",
+      "to": "broker_done",
+      "if": "fac_bounty('archive') > 0 and rep('archive') >= -40 and money() >= fac_cost('archive', true)",
+      "do": [
+       "fac_pay('archive', true)"
+      ]
+     },
+     {
+      "text": "[Buy a letter of peace with the Archive.]",
+      "to": "broker_done",
+      "if": "rep('archive') < -40 and money() >= fac_pardon_cost('archive')",
+      "do": [
+       "fac_pardon('archive')"
+      ]
+     },
+     {
+      "text": "[Settle the claim of the Roots through Brake.]",
+      "to": "broker_done",
+      "if": "fac_bounty('roots') > 0 and rep('roots') >= -40 and money() >= fac_cost('roots', true)",
+      "do": [
+       "fac_pay('roots', true)"
+      ]
+     },
+     {
+      "text": "[Buy a letter of peace with the Roots.]",
+      "to": "broker_done",
+      "if": "rep('roots') < -40 and money() >= fac_pardon_cost('roots')",
+      "do": [
+       "fac_pardon('roots')"
+      ]
+     },
+     {
+      "text": "Not today.",
+      "to": "hub"
+     }
+    ]
+   },
+   "broker_done": {
+    "do": [
+     "fac_quote('scrap_kings')"
+    ],
+    "text": "\"It'll be in the right hand by the end of the week. It's not a bribe, friend. It's between consciences.\"",
+    "options": [
+     {
+      "text": "There is more to carry.",
+      "to": "broker"
+     },
+     {
+      "text": "Fair enough.",
+      "to": "hub"
+     }
+    ]
+   },
+   "first": {
+    "do": [
+     "set_flag('fa_met_volz')",
+     "fac_meet('scrap_kings')"
+    ],
+    "text": "Behind the workshop, Eisenheim's scrap heap is being taken apart with great tenderness. The man doing it is as wide as the workshop door. A yellow crown is painted across the back of his leather.\n\n\"By my axle, a local! I'd heard you were extinct.\" He wipes one hand on the other, which helps neither. \"Brake Volz, Rail Crowns, salvage ticket number none-of-your-business. Everything's for sale but the rails, and the rails are for rent. What'll it be?\"",
+    "options": [
+     {
+      "text": "That heap belongs to Eisenheim.",
+      "to": "first_claim"
+     },
+     {
+      "text": "What are the Scrap Kings doing in my town?",
+      "to": "about"
+     },
+     {
+      "text": "THAT OUR JUNK.",
+      "to": "first_dumb",
+      "dumb": true
+     },
+     {
+      "text": "Nothing. Carry on.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "first_claim": {
+    "text": "\"Belonged. Lovely word, the past tense. Whole trade's built on it.\" He holds a brass tap up to the light. \"A town's a thing somebody's holding. Nobody's holding this one. So it's not stolen, friend. It's between owners.\" He grins, not unkindly. \"If you're the owner, say so, and we'll talk price like civilised people.\"",
+    "options": [
+     {
+      "text": "We'll see.",
+      "to": "hub"
+     }
+    ]
+   },
+   "first_dumb": {
+    "text": "He stops work entirely, which the yard hand notices.\n\n\"Your junk? All right. Fair's fair.\" He thinks, then digs out of the heap an old brass motor horn, shaped like a tulip, and squeezes the bulb for you. It makes a sound like a goose with opinions.\n\n\"There. That's the best thing in the pile, and it stays here with your name on it. Come and honk it whenever you like. No charge to owners.\"",
+    "options": [
+     {
+      "text": "HONK.",
+      "to": "hub",
+      "dumb": true
+     },
+     {
+      "text": "BYE BIG MAN.",
+      "to": "end",
+      "dumb": true
+     }
+    ]
+   },
+   "about": {
+    "text": "\"Word came down the line that a whole town had gone quiet. Quiet towns are full of copper.\" He says it like a man describing mushrooms after rain. \"The Rail Crowns sent me to look before Red Gero's lot hear of it. They'd take your roof off with you under it. Me, I take what's loose and I leave a receipt. Mostly.\"\n\nHe nods toward the gate, where a grey coat is writing something down.\n\n\"And now there's her. Counting. You know what the Directorate calls salvage? Theft. You know what they call theft when they do it? Requisition.\"",
+    "options": [
+     {
+      "text": "Fair enough.",
+      "to": "hub"
+     }
+    ]
+   },
+   "offer": {
+    "text": "\"Same as anywhere on the line. Win a wager, do a job, pay a share. Three things, and after the third you're yard, with colours on your back and a cut every week.\"\n\nHe fishes a brass coupling pin from his pocket and stands three tin cups on an upturned oil drum.\n\n\"First the wager, so I know your luck. Twenty tokens on the drum, pin under a cup. Or if you've no twenty, sort that pile for an hour and I'll count the sweat as your stake. Are you in?\"",
+    "options": [
+     {
+      "text": "I'm in.",
+      "to": "wager",
+      "do": [
+       "quest_set('fa_sk_entry', 10)"
+      ]
+     },
+     {
+      "text": "ME PLAY CUPS.",
+      "to": "wager",
+      "dumb": true,
+      "do": [
+       "quest_set('fa_sk_entry', 10)"
+      ]
+     },
+     {
+      "text": "Not my kind of company.",
+      "to": "q_no"
+     },
+     {
+      "text": "NO. CUPS CHEAT.",
+      "to": "q_no",
+      "dumb": true
+     },
+     {
+      "text": "Later.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "q_no": {
+    "text": "\"Suit yourself.\" No offence taken; he seems not to own any. \"The offer keeps. I never throw one away either.\"",
+    "options": [
+     {
+      "text": "Fair enough.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "wager": {
+    "text": "Three tin cups on the drum, and a brass pin under one of them. His hands are quicker than hands that size have any right to be.\n\n\"Watch the pin, not my face. My face lies. It's a professional face.\"",
+    "options": [
+     {
+      "text": "[Play it straight. Pick a cup.]",
+      "to": "wager_roll",
+      "cost": 20,
+      "do": [
+       "set_flag('fa_sk_luck', chance(30 + attr('LCK') * 3))"
+      ]
+     },
+     {
+      "text": "[Watch his elbow, not his hands.]",
+      "to": "wager_won",
+      "attr": [
+       "PER",
+       7
+      ],
+      "cost": 20
+     },
+     {
+      "text": "[Palm the pin yourself, and find it under your own cup.]",
+      "to": "wager_won",
+      "skill": [
+       "pickpocket",
+       40
+      ],
+      "fail": "wager_caught",
+      "cost": 20
+     },
+     {
+      "text": "[Sort the scrap pile for an hour instead.]",
+      "to": "wager_work",
+      "do": [
+       "add_time(1)",
+       "set_flag('fa_sk_worked')",
+       "quest_set('fa_sk_entry', 20)",
+       "rep_add('scrap_kings', 2)"
+      ]
+     },
+     {
+      "text": "Not now.",
+      "to": "hub"
+     }
+    ]
+   },
+   "wager_roll": {
+    "text": [
+     {
+      "if": "flag('fa_sk_luck')",
+      "text": "You lift the cup. The pin is there. He looks at it as if it had let him down personally.\n\n\"Well, by my boiler. Luck. You can't buy it and you can't weld it.\""
+     },
+     {
+      "text": "Nothing under the cup but a ring of rust.\n\n\"Ah. Hard luck. Twenty to the yard.\" He scoops it up. \"Go again? The pin's got to be somewhere.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Take your stake back, doubled.]",
+      "to": "job_brief",
+      "if": "flag('fa_sk_luck')",
+      "do": [
+       "give('coin', 40)",
+       "set_flag('fa_sk_won')",
+       "quest_set('fa_sk_entry', 20)"
+      ]
+     },
+     {
+      "text": "Again.",
+      "to": "wager",
+      "if": "not flag('fa_sk_luck')"
+     },
+     {
+      "text": "Enough for now.",
+      "to": "hub",
+      "if": "not flag('fa_sk_luck')"
+     }
+    ]
+   },
+   "wager_won": {
+    "text": "You lift the cup. The pin is there, because of course it is.\n\n\"Now how...\" He looks at your eyes, then your hands, then laughs until the yard hand looks round. \"No, don't tell me. That's worth more than twenty.\"",
+    "options": [
+     {
+      "text": "[Take your stake back, doubled.]",
+      "to": "job_brief",
+      "do": [
+       "give('coin', 40)",
+       "set_flag('fa_sk_won')",
+       "quest_set('fa_sk_entry', 20)"
+      ]
+     }
+    ]
+   },
+   "wager_caught": {
+    "text": "His hand closes over yours, pin and all. It is like being shaken by a vice.\n\n\"Slow,\" he says kindly. \"You showed me the palm. Never show the palm.\" He lets go. \"That lesson's free. The next one costs fingers. Go again, or sort scrap.\"",
+    "options": [
+     {
+      "text": "Again.",
+      "to": "wager"
+     },
+     {
+      "text": "Enough for now.",
+      "to": "hub"
+     }
+    ]
+   },
+   "wager_work": {
+    "text": "It takes an hour. Copper here, steel there, glass for the Queen. At the end of it your hands are black to the wrist, and he looks over the piles like a man reading a letter.\n\n\"Sorted true. No luck in you, maybe, but there's work, and the line runs on work.\"",
+    "options": [
+     {
+      "text": "And the job?",
+      "to": "job_brief"
+     }
+    ]
+   },
+   "job_brief": {
+    "text": "\"The job. See the grey sergeant's table by the gate? There's a box beside it, and in the box there's a hand stamp. Counting eagle, brass handle. Paper with that mark on it rides free through every Directorate post from here to Halden, for about a week, until they change the ink.\"\n\nHe spreads his hands.\n\n\"I want it. Lift it when nobody grey is looking: go low, go at night, and don't run after. If thieving's not in you, I'll take the worth of it instead: a tool kit and ten of scrap metal. And remember, friend. It's not stolen...\"",
+    "options": [
+     {
+      "text": "It's between owners. I know.",
+      "to": "hub"
+     }
+    ]
+   },
+   "job_done": {
+    "do": [
+     "take('fa_census_stamp')",
+     "quest_set('fa_sk_entry', 30)",
+     "rep_add('scrap_kings', 6)"
+    ],
+    "text": "He turns the stamp over, breathes on it, and prints a perfect counting eagle on the back of his own hand.\n\n\"Oh, that's lovely. That's forty wagons through Halden gate with nobody lifting the tarp.\" The stamp vanishes into the leather. \"Two done.\"",
+    "options": [
+     {
+      "text": "And the third?",
+      "to": "cut_brief"
+     }
+    ]
+   },
+   "job_kind": {
+    "do": [
+     "take('tool_kit')",
+     "take('scrap_metal', 10)",
+     "quest_set('fa_sk_entry', 30)",
+     "rep_add('scrap_kings', 3)"
+    ],
+    "text": "\"Honest goods.\" He says it without contempt, weighing the kit in one hand. \"Not what I asked for, but weight's weight. Two done.\"",
+    "options": [
+     {
+      "text": "And the third?",
+      "to": "cut_brief"
+     }
+    ]
+   },
+   "cut_brief": {
+    "text": "\"Third's the share. Everything that comes up the line pays the Queen her cut, and so does everybody on it.\"\n\nHe nods across the roofs, toward the pump house.\n\n\"Here's how I see it. There's a pump in your town with more copper in its windings than I've seen in one place since I was a boy. Tell me it's yours to sell, and sell it to me, and the Queen's cut comes out of my end. Or keep your pump and pay the share out of your own pocket: fifty. Either way she's paid. She's always paid.\"",
+    "options": [
+     {
+      "text": "Pump or pocket. Let me think.",
+      "to": "cut"
+     }
+    ]
+   },
+   "cut": {
+    "text": "\"The Queen's cut, friend. Pump or pocket?\"",
+    "options": [
+     {
+      "text": "The pump house is yours. Take the copper when the grey coats have gone.",
+      "to": "cut_pump",
+      "do": [
+       "set_flag('fa_eis_pump_sold')",
+       "give('coin', 60)",
+       "karma_add(-3)",
+       "rep_add('scrap_kings', 6)",
+       "quest_set('fa_sk_entry', 40)"
+      ]
+     },
+     {
+      "text": "Out of my pocket. The pump stays where it is.",
+      "to": "cut_paid",
+      "cost": 50,
+      "do": [
+       "set_flag('fa_pump_safe')",
+       "rep_add('scrap_kings', 4)",
+       "quest_set('fa_sk_entry', 40)"
+      ]
+     },
+     {
+      "text": "That pump was rewound in the war years. Aluminium, economy issue. You'd haul it to Kingsyard for the price of the axle grease.",
+      "to": "cut_talked",
+      "skill": [
+       "engineering",
+       40
+      ],
+      "fail": "cut_no",
+      "do": [
+       "set_flag('fa_pump_safe')",
+       "rep_add('scrap_kings', 3)",
+       "quest_set('fa_sk_entry', 40)"
+      ]
+     },
+     {
+      "text": "ME GIVE YOU PUMP.",
+      "to": "cut_dumb",
+      "dumb": true
+     },
+     {
+      "text": "ME PAY FIFTY. PUMP STAY.",
+      "to": "cut_paid",
+      "dumb": true,
+      "cost": 50,
+      "do": [
+       "set_flag('fa_pump_safe')",
+       "rep_add('scrap_kings', 4)",
+       "quest_set('fa_sk_entry', 40)"
+      ]
+     },
+     {
+      "text": "I need to think about it.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "cut_dumb": {
+    "do": [
+     "set_flag('fa_pump_safe')",
+     "rep_add('scrap_kings', 3)",
+     "quest_set('fa_sk_entry', 40)"
+    ],
+    "text": "He opens his mouth to say Sold, and shuts it again. It is the first time you have seen him turn down weight.\n\n\"No. Hold on.\" He scratches his jaw with the wrench. \"Friend, that pump's where your town gets its water. If your people ever come home, they'll be thirsty, and they'll ask who sold it, and you'll tell them, because you're honest.\" A long breath. \"I'm not buying that from you. By my boiler, I must be getting old. Call the share paid. I'll square it with the Queen out of the heap.\"",
+    "options": [
+     {
+      "text": "PUMP STAY. GOOD.",
+      "to": "oath",
+      "dumb": true
+     },
+     {
+      "text": "ME GO NOW.",
+      "to": "hub",
+      "dumb": true
+     }
+    ]
+   },
+   "cut_pump": {
+    "text": "\"Sold!\" He spits in his palm, and you find you have shaken on it before you decided to.\n\nHe counts sixty tokens into your hand: your end, less the Queen's.\n\n\"We'll have it out clean, when the counting lady's gone home. You won't know we were here. Well. You'll know.\"\n\nIt occurs to you, a little late, that a town which wakes up will want its water.",
+    "options": [
+     {
+      "text": "And now?",
+      "to": "oath"
+     },
+     {
+      "text": "I have to go.",
+      "to": "hub"
+     }
+    ]
+   },
+   "cut_paid": {
+    "text": "\"Fifty, and the pump stays where it is. Sentimental.\" But he nods as he counts. \"The Queen likes sentimental. Sentimental people pay on time.\"",
+    "options": [
+     {
+      "text": "And now?",
+      "to": "oath",
+      "any": true
+     },
+     {
+      "text": "I have to go.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "cut_no": {
+    "text": "\"Aluminium.\" He looks at you for a long moment. \"I've had my hand on that housing, friend. It's cold the way copper's cold. Pump or pocket.\"",
+    "options": [
+     {
+      "text": "Fair enough.",
+      "to": "hub"
+     }
+    ]
+   },
+   "cut_talked": {
+    "text": "He goes very quiet, and you can see him doing the haulage in his head.\n\n\"...War windings. Damn. Damn! Forty kilometres of bad road for pot metal.\" Then the grin comes back, wider. \"Then there's no take, and a share of nothing is nothing, and nothing's paid in full. You'd make a Crown, you know that?\"",
+    "options": [
+     {
+      "text": "And now?",
+      "to": "oath"
+     },
+     {
+      "text": "I have to go.",
+      "to": "hub"
+     }
+    ]
+   },
+   "oath": {
+    "text": "He takes a pot of yellow paint out of his tool roll, where he apparently keeps it.\n\n\"No oath. We're not a church. One rule: what you carry is yours, and what the line carries pays the Queen. Short her and she'll find you. Now hold still.\"",
+    "options": [
+     {
+      "text": "[Hold still.]",
+      "to": "sworn",
+      "if": "quest('fa_sk_entry') == 40",
+      "do": [
+       "quest_set('fa_sk_entry', 100)"
+      ]
+     },
+     {
+      "text": "ME WANT CROWN ON BACK.",
+      "to": "sworn",
+      "dumb": true,
+      "if": "quest('fa_sk_entry') == 40",
+      "do": [
+       "quest_set('fa_sk_entry', 100)"
+      ]
+     },
+     {
+      "text": "[Hold still.]",
+      "to": "sworn",
+      "if": "quest('fa_sk_entry') == 110",
+      "do": [
+       "fac_join('scrap_kings')",
+       "give('fa_yard_tally')"
+      ]
+     },
+     {
+      "text": "ME WANT CROWN ON BACK.",
+      "to": "sworn",
+      "dumb": true,
+      "if": "quest('fa_sk_entry') == 110",
+      "do": [
+       "fac_join('scrap_kings')",
+       "give('fa_yard_tally')"
+      ]
+     },
+     {
+      "text": "I've done your three things. I'll stay a paying passenger.",
+      "to": "declined",
+      "if": "quest('fa_sk_entry') == 40",
+      "do": [
+       "quest_set('fa_sk_entry', 110)"
+      ]
+     },
+     {
+      "text": "NO PAINT.",
+      "to": "declined",
+      "dumb": true,
+      "if": "quest('fa_sk_entry') == 40",
+      "do": [
+       "quest_set('fa_sk_entry', 110)"
+      ]
+     },
+     {
+      "text": "Not yet.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "sworn": {
+    "text": "He paints the crown across your shoulders in four strokes, and steps back like an artist.\n\n\"There. Yard Hand. Colours are in stores, the law's in the little book, and the first round at Kingsyard is on whoever's newest, which is you.\" He hands you a notched brass tag. \"Crown's luck, friend.\"",
+    "options": [
+     {
+      "text": "Crown's luck.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "declined": {
+    "text": "\"A paying passenger who's done three jobs. That's the best kind. I ought to frame you.\" He shrugs, enormous and easy. \"Paint keeps.\"",
+    "options": [
+     {
+      "text": "Fair enough.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "form14": {
+    "text": "He takes the form between two black fingers and reads it with real enjoyment, moving his lips at the good parts.\n\n\"'Refusal to read this notice does not affect it.' Oh, that's lovely. That's a professional, that is.\" He looks at you over the top of it. \"Now. You can say you served it, and I'll be gone by sundown, back by moonrise, and no hard feelings. Or you can tell the sergeant I'd already left, and here's forty for your trouble.\"",
+    "options": [
+     {
+      "text": "It's served. What you do at moonrise is your affair.",
+      "to": "form14_served",
+      "do": [
+       "take('fa_form14')",
+       "set_flag('fa_dir_served')",
+       "rep_add('scrap_kings', -4)"
+      ]
+     },
+     {
+      "text": "[Take the forty.]",
+      "to": "form14_bribed",
+      "do": [
+       "take('fa_form14')",
+       "give('coin', 40)",
+       "set_flag('fa_dir_bribed')",
+       "rep_add('scrap_kings', 3)"
+      ]
+     },
+     {
+      "text": "I'll hold on to it for now.",
+      "to": "hub"
+     }
+    ]
+   },
+   "form14_served": {
+    "text": "\"Served and received.\" He folds it into a paper boat, neatly, and sets it on the oil drum. \"Tell her I read every word.\"",
+    "options": [
+     {
+      "text": "I will.",
+      "to": "hub"
+     }
+    ]
+   },
+   "form14_bribed": {
+    "text": "\"Good. Remember: I was gone. Dust on the road. You might mention the dust.\" He lights his pipe with the form.",
+    "options": [
+     {
+      "text": "Dust. Right.",
+      "to": "hub"
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "fac_bounty('scrap_kings') > 0",
+      "text": "\"There's a number on you in the yard book, friend. Numbers want feeding.\""
+     },
+     {
+      "if": "fac_standing('scrap_kings') <= -1",
+      "text": "\"Hands where the yard can see them.\" The wrench stays in his fist. \"Talk.\""
+     },
+     {
+      "if": "member('scrap_kings')",
+      "text": "\"Crown's luck! Where's my cut?\" He laughs before you can answer. He always does. You are never quite sure it is a joke."
+     },
+     {
+      "if": "fac_standing('scrap_kings') >= 1",
+      "text": "\"By my boiler, a friend with money. Say you've got money.\""
+     },
+     {
+      "text": "\"Back again. Buying, selling, or just admiring the work?\""
+     }
+    ],
+    "options": [
+     {
+      "text": "How does a person ride with the Scrap Kings?",
+      "to": "offer",
+      "if": "quest('fa_sk_entry') == 0 and not member('scrap_kings') and fac_access('scrap_kings', 0)"
+     },
+     {
+      "text": "About that wager.",
+      "to": "wager",
+      "if": "quest('fa_sk_entry') == 10"
+     },
+     {
+      "text": "I have something off the grey sergeant's table.",
+      "to": "job_done",
+      "if": "quest('fa_sk_entry') == 20 and has_item('fa_census_stamp')"
+     },
+     {
+      "text": "No stamp. A tool kit and ten of scrap, as good as.",
+      "to": "job_kind",
+      "if": "quest('fa_sk_entry') == 20 and has_item('tool_kit') and has_item('scrap_metal', 10) and not has_item('fa_census_stamp')"
+     },
+     {
+      "text": "Tell me about the job again.",
+      "to": "job_brief",
+      "if": "quest('fa_sk_entry') == 20"
+     },
+     {
+      "text": "About the Queen's cut.",
+      "to": "cut",
+      "if": "quest('fa_sk_entry') == 30"
+     },
+     {
+      "text": "About those colours.",
+      "to": "oath",
+      "if": "quest('fa_sk_entry') == 40 and not member('scrap_kings')"
+     },
+     {
+      "text": "About that paint you said would keep.",
+      "to": "oath",
+      "if": "quest('fa_sk_entry') == 110 and not member('scrap_kings') and not flag('left_scrap_kings') and fac_access('scrap_kings', 0)"
+     },
+     {
+      "text": "I have a paper for you. Form 14.",
+      "to": "form14",
+      "if": "quest('fa_dir_entry') == 20 and has_item('fa_form14') and not flag('fa_dir_served') and not flag('fa_dir_bribed')"
+     },
+     {
+      "text": "I want back on the footplate.",
+      "to": "rejoin",
+      "if": "flag('left_scrap_kings') and not member('scrap_kings') and quest_done('fa_sk_entry') and fac_access('scrap_kings', 0)"
+     },
+     {
+      "text": "What are the Scrap Kings doing in my town?",
+      "to": "about"
+     },
+     {
+      "text": "Who is your Queen?",
+      "to": "leader"
+     },
+     {
+      "text": "Where do I stand with the Crowns?",
+      "to": "standing"
+     },
+     {
+      "text": "I need money carried to somebody who would rather shoot me than take it.",
+      "to": "broker"
+     },
+     {
+      "text": "Let's trade.",
+      "to": "barter",
+      "if": "fac_access('scrap_kings', 0)"
+     },
+     {
+      "text": "My share, and whatever stores owe me.",
+      "to": "pay",
+      "if": "member('scrap_kings')"
+     },
+     {
+      "text": "I'm getting off the line.",
+      "to": "resign",
+      "if": "member('scrap_kings')"
+     },
+     {
+      "text": "Mind your fingers.",
+      "to": "end"
+     }
+    ]
+   }
+  }
+ },
+ "fa_roots_soltau": {
+  "name": "Planter Imke Soltau",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "flag('fa_met_soltau')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "barks": [
+   {
+    "if": "fac_standing('roots') <= -1",
+    "text": "You walk loud. Walk elsewhere."
+   },
+   "Plant something before you ask me for anything.",
+   "You walk loud.",
+   "Roots down, green up."
+  ],
+  "nodes": {
+   "standing": {
+    "do": [
+     "fac_tell('roots')"
+    ],
+    "text": "She looks you over, top to bottom, like a tree she is thinking of grafting.\n\n{rumour}\n\n\"That is how you stand. She will have her own opinion. She has roots under everything.\"",
+    "options": [
+     {
+      "text": "About what stands against my name.",
+      "to": "bounty",
+      "if": "fac_bounty('roots') > 0"
+     },
+     {
+      "text": "What would make her think better of me?",
+      "to": "raise"
+     },
+     {
+      "text": "I understand.",
+      "to": "hub"
+     }
+    ]
+   },
+   "raise": {
+    "text": "\"Plant. Carry seed. Leave a place quieter than you found it. And keep away from those who saw and those who dig: whatever you do for the Directorate or for the Archive is known in Grünwehr by the next rain, and counted against you.\"\n\n\"What the land has changed in a person we take as her answer, and welcome it. What came out of a needle is another matter. Those who take the leaf grow into it: Planter, Leafsworn, Warden's Shade, Voice of the Wood. We have little coin. We share what there is.\"",
+    "options": [
+     {
+      "text": "I understand.",
+      "to": "hub"
+     }
+    ]
+   },
+   "bounty": {
+    "do": [
+     "fac_tell('roots')"
+    ],
+    "text": "\"You have harmed something that grows, or someone who tends it. We do not want your money.\" She sighs. \"The towns have taught us to take it anyway. It buys seed.\"\n\n{rumour}",
+    "options": [
+     {
+      "text": "[Pay for the mending.]",
+      "to": "bounty_paid",
+      "if": "fac_bounty('roots') > 0 and money() >= fac_cost('roots')",
+      "do": [
+       "fac_pay('roots')"
+      ]
+     },
+     {
+      "text": "Half in tokens and half in work. I know which end of a spade bites.",
+      "to": "bounty_cut",
+      "if": "fac_cut_ok('roots')",
+      "skill": [
+       "survival",
+       40
+      ],
+      "fail": "bounty_no",
+      "do": [
+       "fac_cut('roots', 50)"
+      ]
+     },
+     {
+      "text": "I will come back with it.",
+      "to": "hub"
+     }
+    ]
+   },
+   "bounty_paid": {
+    "text": "She ties the tokens into a corner of her cloak without counting them.\n\n\"It is mended. Not forgotten. Nothing is forgotten; it only gets grown over.\"",
+    "options": [
+     {
+      "text": "I understand.",
+      "to": "hub"
+     }
+    ]
+   },
+   "bounty_cut": {
+    "text": "\"...Hm.\" She looks at your hands again. \"Half, then. And you will dig that bed over before you leave. To the depth of the blade.\"",
+    "options": [
+     {
+      "text": "[Pay for the mending.]",
+      "to": "bounty_paid",
+      "if": "fac_bounty('roots') > 0 and money() >= fac_cost('roots')",
+      "do": [
+       "fac_pay('roots')"
+      ]
+     },
+     {
+      "text": "I will come back with it.",
+      "to": "hub"
+     }
+    ]
+   },
+   "bounty_no": {
+    "text": "\"Words are a town crop,\" says Imke Soltau. \"They do not root. No.\"",
+    "options": [
+     {
+      "text": "I will come back with it.",
+      "to": "hub"
+     }
+    ]
+   },
+   "pay": {
+    "text": "\"We share out each week, what there is, by how deep a person has grown. And the store keeps a little for each ring.\"",
+    "options": [
+     {
+      "text": "[Draw your pay.]",
+      "to": "pay_done",
+      "if": "fac_due('roots') > 0",
+      "do": [
+       "fac_stipend('roots')"
+      ]
+     },
+     {
+      "text": "[Draw what stores are holding for your rank.]",
+      "to": "pay_done",
+      "if": "fac_issue_due('roots')",
+      "do": [
+       "fac_issue('roots')"
+      ]
+     },
+     {
+      "text": "I understand.",
+      "to": "hub"
+     }
+    ]
+   },
+   "pay_done": {
+    "text": "\"There. Do not thank me. Thank whoever weeded.\"",
+    "options": [
+     {
+      "text": "[Draw your pay.]",
+      "to": "pay_done",
+      "if": "fac_due('roots') > 0",
+      "do": [
+       "fac_stipend('roots')"
+      ]
+     },
+     {
+      "text": "[Draw what stores are holding for your rank.]",
+      "to": "pay_done",
+      "if": "fac_issue_due('roots')",
+      "do": [
+       "fac_issue('roots')"
+      ]
+     },
+     {
+      "text": "I understand.",
+      "to": "hub"
+     }
+    ]
+   },
+   "resign": {
+    "text": "\"You want to give back the leaf.\" She does not look surprised. She has seen autumn. \"Leaves fall. But the wood will know you as one who was let in and left, and the Thorns have a name for that.\"",
+    "options": [
+     {
+      "text": "Take it back.",
+      "to": "resigned",
+      "do": [
+       "fac_leave('roots')"
+      ]
+     },
+     {
+      "text": "No. I will keep it.",
+      "to": "hub"
+     }
+    ]
+   },
+   "resigned": {
+    "text": "She takes the leaf from its cord and puts it in the earth at her feet, and covers it.\n\n\"It will feed something,\" she says. \"That is all any of us do, in the end.\"",
+    "options": [
+     {
+      "text": "I'll walk quieter.",
+      "to": "end"
+     }
+    ]
+   },
+   "rejoin": {
+    "text": "\"The same tree leafs again every spring and nobody calls it a liar.\" She threads a new leaf on the old cord.",
+    "options": [
+     {
+      "text": "[Take the leaf.]",
+      "to": "hub",
+      "do": [
+       "fac_join('roots')"
+      ]
+     },
+     {
+      "text": "No. I will keep it.",
+      "to": "hub"
+     }
+    ]
+   },
+   "leader": {
+    "do": [
+     "fac_meet('roots', true)"
+    ],
+    "text": "\"Warden Hedda Tann, in Grünwehr. Sixty-seven. Her skin drinks the sun now; she has not eaten bread in eleven years.\" It is said with love, and with worry. \"She has listened to the forest so long that she cannot refuse her anything. And the forest has no mercy, child. She is not cruel. She has simply never needed it.\"\n\n\"Maren Lind speaks for us Gardeners. Ulrich Dorn speaks for the Thorns, who would burn every machine and empty every town. Which of them the Warden hears, on the day it matters, may come down to who is standing nearer.\"",
+    "options": [
+     {
+      "text": "I understand.",
+      "to": "hub"
+     }
+    ]
+   },
+   "first": {
+    "do": [
+     "set_flag('fa_met_soltau')",
+     "fac_meet('roots')"
+    ],
+    "text": "Along the fence of the green somebody has dug over a strip of Kreuzweg's verge, without asking anybody, and an old woman in a cloak the colour of bark is kneeling in it. She has a crate of seed beside her and soil under every fingernail. She finishes pressing in the seedling in front of her before she speaks.\n\n\"You walk loud.\" She does not turn round. \"Town feet. Heel first, as if the ground owed you something. Imke Soltau. Planter. Plant something before you ask me for anything.\"",
+    "options": [
+     {
+      "text": "[Take a seedling from the crate and plant it.]",
+      "to": "first_plant",
+      "do": [
+       "set_flag('fa_roots_first')",
+       "rep_add('roots', 2)"
+      ]
+     },
+     {
+      "text": "What are the Roots doing in a market town?",
+      "to": "about"
+     },
+     {
+      "text": "ME DIG HOLE?",
+      "to": "first_dumb",
+      "dumb": true
+     },
+     {
+      "text": "I'll walk quieter.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "first_plant": {
+    "text": "You make a hole with two fingers, the way your grandmother did with beans, and heel the soil in round the stem.\n\nShe turns round then, and looks at your hands for longer than at your face.\n\n\"Too deep. But you did it before you asked what it paid.\" Something that is nearly a smile. \"Now you may ask.\"",
+    "options": [
+     {
+      "text": "Then I will.",
+      "to": "hub"
+     }
+    ]
+   },
+   "first_dumb": {
+    "do": [
+     "set_flag('fa_roots_first')",
+     "rep_add('roots', 2)"
+    ],
+    "text": "\"Yes,\" says Imke Soltau, and shifts over to make room. \"That is exactly the right question, and you are the first person in this town to ask it.\"\n\nShe shows you: two fingers, so deep, the root down and the green up. You plant four. They are the straightest four in the row.\n\n\"The ground does not care how clever anybody is,\" she says. \"She only cares who comes back with water.\"",
+    "options": [
+     {
+      "text": "ME COME BACK WITH WATER.",
+      "to": "hub",
+      "dumb": true
+     },
+     {
+      "text": "BYE TREE LADY.",
+      "to": "end",
+      "dumb": true
+     }
+    ]
+   },
+   "about": {
+    "text": "\"Trading seed. Clean seed, that sets true. The towns have none left, and they pay for it, and every field they plant with ours is a field that is not a mine.\" She sits back on her heels. \"That is the Gardeners' way: heal the land with the people in it. There are others in Grünwehr who would rather the towns were empty.\"\n\nA sidelong look, quick as a bird's.\n\n\"I hear one of them has had his wish, in the Iron Basin. I did not wish it. I want you to know that.\"",
+    "options": [
+     {
+      "text": "I understand.",
+      "to": "hub"
+     }
+    ]
+   },
+   "offer": {
+    "text": "\"The same way a seed does. Slowly, and from underneath.\" She wipes her hands on the cloak. \"Three things. Plant a tithe. Stand between the land and a saw. Walk the underway. Then the leaf, if you still want it, and if she wants you.\"\n\n\"The tithe first. I hear you are from the iron town. Your people broke the ground there in three places and never mended it: where they dug, where they traded, and where they kept watch. Take three black alders. Alder drinks what the collieries left behind. Plant one by the pump house fence, one where the market cobbles give out, and one inside the gate.\"",
+    "options": [
+     {
+      "text": "Three alders. I'll plant them.",
+      "to": "q_in",
+      "do": [
+       "quest_set('fa_roots_entry', 10)",
+       "give('fa_seedling', 3)"
+      ]
+     },
+     {
+      "text": "ME PLANT THREE TREES.",
+      "to": "q_in",
+      "dumb": true,
+      "do": [
+       "quest_set('fa_roots_entry', 10)",
+       "give('fa_seedling', 3)"
+      ]
+     },
+     {
+      "text": "I have enough to bury already.",
+      "to": "q_no"
+     },
+     {
+      "text": "NO. HANDS TIRED.",
+      "to": "q_no",
+      "dumb": true
+     },
+     {
+      "text": "Later, perhaps.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "q_in": {
+    "text": "\"Roots down, green up. Heel them in. And say nothing to them. They have heard enough from people.\"",
+    "options": [
+     {
+      "text": "Roots down, green up.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "q_no": {
+    "text": "\"Then come back when you have less to carry,\" she says. \"The alders will keep a week in the moss. I will keep longer.\"",
+    "options": [
+     {
+      "text": "I'll walk quieter.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "q_step2": {
+    "do": [
+     "quest_set('fa_roots_entry', 20)",
+     "rep_add('roots', 6)"
+    ],
+    "text": "\"I know. The wind was from the west this morning. It smelled of turned earth.\" Probably she is joking. \"Good. That is the tithe.\"\n\n\"Now the saw. The grey coats have come to your town to count it, and behind a count comes a depot, and behind a depot a saw pit. They have staked ground by the pump house already; I had it from a carter. Stakes first, then the works detachment, then every tree for a day's walk.\"\n\n\"Have those stakes out of the ground. Pull them yourself when no grey coat is looking, or talk their sergeant into drawing them. I do not mind which. The alders will not mind either.\"",
+    "options": [
+     {
+      "text": "The stakes by the pump house. I understand.",
+      "to": "hub"
+     }
+    ]
+   },
+   "q_step3": {
+    "do": [
+     "quest_set('fa_roots_entry', 30)",
+     "rep_add('roots', 6)"
+    ],
+    "text": [
+     {
+      "if": "flag('fa_roots_stakes_ok')",
+      "text": "\"Talked out. By their own rule.\" She laughs, once, like a branch cracking. \"Child, that is better than pulling them. A pulled stake they drive in again. A rule they will obey until they die.\""
+     },
+     {
+      "text": "\"Pulled.\" She nods. \"They will drive them in again, in time. But time is the whole of what we plant.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "And the underway?",
+      "to": "underway_brief"
+     }
+    ]
+   },
+   "underway_brief": {
+    "text": "\"Under this country there are old ways: drains, cuttings, cable runs, things the towns dug and forgot. She has grown through them. We walk them without a light, because a light is a kind of shouting.\"\n\n\"There is a mouth of one beyond the west gate. I will walk you a mile of it and back, in the dark. You will hold my cloak. Nothing down there will hurt you, unless you are the sort who must know what a thing is before trusting it. Tell me when you are ready.\"",
+    "options": [
+     {
+      "text": "I am ready now.",
+      "to": "underway"
+     },
+     {
+      "text": "Not yet.",
+      "to": "hub"
+     }
+    ]
+   },
+   "underway": {
+    "text": "\"No light. No talking. Hold the cloak. If you fall, fall quietly.\"",
+    "options": [
+     {
+      "text": "[Walk as she walks: toe first, weight late.]",
+      "to": "under_quiet",
+      "skill": [
+       "survival",
+       40
+      ],
+      "fail": "under_loud",
+      "do": [
+       "add_time(4)",
+       "quest_set('fa_roots_entry', 40)",
+       "rep_add('roots', 8)"
+      ],
+      "fail_do": [
+       "add_time(4)",
+       "quest_set('fa_roots_entry', 40)",
+       "hurt(6)",
+       "rep_add('roots', 3)"
+      ]
+     },
+     {
+      "text": "[Hold the cloak and trust it.]",
+      "to": "under_trust",
+      "do": [
+       "add_time(4)",
+       "quest_set('fa_roots_entry', 40)",
+       "rep_add('roots', 5)"
+      ]
+     },
+     {
+      "text": "ME HOLD CLOAK. ME QUIET AS MOUSE.",
+      "to": "under_trust",
+      "dumb": true,
+      "do": [
+       "add_time(4)",
+       "quest_set('fa_roots_entry', 40)",
+       "rep_add('roots', 5)"
+      ]
+     },
+     {
+      "text": "Not tonight.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "under_quiet": {
+    "text": "A mile of dark. Roots brush your face like the fingers of someone blind and curious. Water, somewhere. Once, a great slow breath of air that smells of leaf mould, from a side passage she does not take.\n\nYou put each foot down as she does: toe first, weight late. When you come up into the air again she stops, and listens to the place behind you where your noise ought to be.\n\n\"Nothing,\" says Imke Soltau. \"She will hardly know you passed. That is the highest thing I know how to say.\"",
+    "options": [
+     {
+      "text": "And the leaf?",
+      "to": "oath"
+     },
+     {
+      "text": "Let me get my breath.",
+      "to": "hub"
+     }
+    ]
+   },
+   "under_loud": {
+    "text": "A mile of dark. You try to walk as she walks, and discover that knowing how is not the same as feet. You find a root with your shin and a wall with your forehead, and say a word that echoes for some time.\n\nWhen you come up into the air again she is shaking, and it takes you a moment to see that she is laughing.\n\n\"Loud,\" she says. \"Loud as a cart. But you did not let go and you did not ask for a light. She will forgive the rest.\"",
+    "options": [
+     {
+      "text": "And the leaf?",
+      "to": "oath"
+     },
+     {
+      "text": "Let me get my breath.",
+      "to": "hub"
+     }
+    ]
+   },
+   "under_trust": {
+    "text": "A mile of dark. You hold a fistful of cloak and put your feet where it leads. Roots brush your face like the fingers of someone blind and curious. Once a great slow breath of air comes from a side passage, smelling of leaf mould, and the cloak does not turn that way, and you are glad.\n\nWhen you come up into the air again your hand has cramped shut.\n\n\"You did not ask what anything was,\" says Imke Soltau. \"Most cannot bear that. It is all she asks of anyone.\"",
+    "options": [
+     {
+      "text": "And the leaf?",
+      "to": "oath",
+      "any": true
+     },
+     {
+      "text": "Let me get my breath.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "oath": {
+    "text": "She takes a pressed alder leaf from a fold of the cloak, threaded on a cord.\n\n\"This is the whole of our paperwork. Take it, and you promise three things. No engine into Grünwehr. No seed stock sold out of it. And when the day comes that somebody stands at a door in the earth and asks what should be done with it, you will remember there was a wood here first.\"\n\nA pause.\n\n\"I am told you have people asleep under your town, child. I am a Gardener. I would have them woken before anything is buried. Not everyone who wears the leaf would. You should know that before you take it.\"",
+    "options": [
+     {
+      "text": "I promise.",
+      "to": "sworn",
+      "if": "quest('fa_roots_entry') == 40",
+      "do": [
+       "quest_set('fa_roots_entry', 100)"
+      ]
+     },
+     {
+      "text": "ME PROMISE. NO ENGINE. NO SELL SEED. REMEMBER WOOD.",
+      "to": "sworn",
+      "dumb": true,
+      "if": "quest('fa_roots_entry') == 40",
+      "do": [
+       "quest_set('fa_roots_entry', 100)"
+      ]
+     },
+     {
+      "text": "I promise.",
+      "to": "sworn",
+      "if": "quest('fa_roots_entry') == 110",
+      "do": [
+       "fac_join('roots')",
+       "give('fa_leaf')"
+      ]
+     },
+     {
+      "text": "ME PROMISE. NO ENGINE. NO SELL SEED. REMEMBER WOOD.",
+      "to": "sworn",
+      "dumb": true,
+      "if": "quest('fa_roots_entry') == 110",
+      "do": [
+       "fac_join('roots')",
+       "give('fa_leaf')"
+      ]
+     },
+     {
+      "text": "I planted your trees. I cannot promise your third thing.",
+      "to": "declined",
+      "if": "quest('fa_roots_entry') == 40",
+      "do": [
+       "quest_set('fa_roots_entry', 110)"
+      ]
+     },
+     {
+      "text": "NO LEAF. ME STILL WATER TREES.",
+      "to": "declined",
+      "dumb": true,
+      "if": "quest('fa_roots_entry') == 40",
+      "do": [
+       "quest_set('fa_roots_entry', 110)"
+      ]
+     },
+     {
+      "text": "Not yet.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "sworn": {
+    "text": "She hangs the leaf round your neck herself, and tucks it inside your collar, like a mother before a cold walk.\n\n\"Planter,\" she says. \"There is a cloak for you in any hold of ours. It will not make you one of us, but it keeps off the rain. We outlast, child. Sit. There is tea, of a kind.\"",
+    "options": [
+     {
+      "text": "We outlast.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "declined": {
+    "text": "\"Then you are honest, and you planted regardless.\" She closes her hand over the leaf. \"I would rather have that at my back than ten who promised quickly. The trees are yours to water. I never said they were not.\"",
+    "options": [
+     {
+      "text": "I'll walk quieter.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "fac_bounty('roots') > 0",
+      "text": "\"You have harmed something of ours, and you come walking in as if the ground had forgotten. She has not.\""
+     },
+     {
+      "if": "fac_standing('roots') <= -1",
+      "text": "\"You walk loud. Walk elsewhere.\" She does not look up from the bed. \"Or say what you came to say, and then walk elsewhere.\""
+     },
+     {
+      "if": "member('roots')",
+      "text": "\"We outlast. Sit. There is tea, of a kind.\" She moves the seed crate so that you can get at the kettle."
+     },
+     {
+      "if": "visible_mut()",
+      "text": "She looks at what shows on you for a long moment, without any embarrassment at all.\n\n\"The land's own answer,\" she says. \"I hope it was the land's. Sit down, child.\""
+     },
+     {
+      "if": "fac_standing('roots') >= 1",
+      "text": "\"Planter. The ground speaks well of you. What do you need?\""
+     },
+     {
+      "text": "\"Plant something before you ask me for anything.\" It seems to be a greeting. \"Well?\""
+     }
+    ],
+    "options": [
+     {
+      "text": "How does a person come to the Roots?",
+      "to": "offer",
+      "if": "quest('fa_roots_entry') == 0 and not member('roots') and fac_access('roots', 0)"
+     },
+     {
+      "text": "Three alders are in the ground at Eisenheim.",
+      "to": "q_step2",
+      "if": "quest('fa_roots_entry') == 10 and num('fa_roots_planted') >= 3"
+     },
+     {
+      "text": "The survey stakes are out of the ground.",
+      "to": "q_step3",
+      "if": "quest('fa_roots_entry') == 20 and (num('fa_roots_stakes') >= 2 or flag('fa_roots_stakes_ok'))"
+     },
+     {
+      "text": "I am ready to walk the underway.",
+      "to": "underway",
+      "if": "quest('fa_roots_entry') == 30"
+     },
+     {
+      "text": "About the leaf.",
+      "to": "oath",
+      "if": "quest('fa_roots_entry') == 40 and not member('roots')"
+     },
+     {
+      "text": "About the leaf you kept in your hand.",
+      "to": "oath",
+      "if": "quest('fa_roots_entry') == 110 and not member('roots') and not flag('left_roots') and fac_access('roots', 0)"
+     },
+     {
+      "text": "I would take the leaf again, if you will give it.",
+      "to": "rejoin",
+      "if": "flag('left_roots') and not member('roots') and quest_done('fa_roots_entry') and fac_access('roots', 0)"
+     },
+     {
+      "text": "What are the Roots doing in a market town?",
+      "to": "about"
+     },
+     {
+      "text": "Who leads the Roots?",
+      "to": "leader"
+     },
+     {
+      "text": "How do I stand with the Roots?",
+      "to": "standing"
+     },
+     {
+      "text": "I would like to see your seed and remedies.",
+      "to": "barter",
+      "if": "fac_access('roots', 0)"
+     },
+     {
+      "text": "My share, and what the store keeps for me.",
+      "to": "pay",
+      "if": "member('roots')"
+     },
+     {
+      "text": "I want to give back the leaf.",
+      "to": "resign",
+      "if": "member('roots')"
+     },
+     {
+      "text": "I'll walk quieter.",
+      "to": "end"
+     }
+    ]
+   }
+  }
+ }
+}

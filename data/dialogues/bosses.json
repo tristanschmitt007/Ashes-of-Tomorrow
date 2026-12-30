@@ -1,0 +1,1265 @@
+{
+ "boss_foreman": {
+  "name": "The Foreman",
+  "portrait": "foreman",
+  "start": [
+   {
+    "if": "flag('foreman_stood_down') or flag('kw_estop')",
+    "to": "still"
+   },
+   {
+    "if": "flag('foreman_cleared')",
+    "to": "cleared"
+   },
+   {
+    "to": "hail"
+   }
+  ],
+  "nodes": {
+   "hail": {
+    "speaker": "THE FOREMAN",
+    "text": "The red lamp under the cab swings round and stops on you. High above, the hook arm stops too. The loudspeaker has the voice of a railway station.\n\n\"YOU ARE NOT ON THE ROSTER. STATE YOUR WORK ORDER. ORDERS WITHOUT COUNTERSIGNATURE ARE VOID.\"",
+    "options": [
+     {
+      "text": "[Hand up the stamped work order.]",
+      "to": "order",
+      "if": "has_item('bs_work_order')"
+     },
+     {
+      "text": "[Show the amended shift roster.]",
+      "to": "roster",
+      "if": "has_item('bs_shift_roster')"
+     },
+     {
+      "text": "[Play the recording of Supervisor Kral.]",
+      "to": "tape",
+      "if": "has_item('bs_supervisor_tape')"
+     },
+     {
+      "text": "Inspection, from Morgenrot. You will stand clear while I look at your floor.",
+      "to": "roster",
+      "skill": [
+       "persuasion",
+       75
+      ],
+      "fail": "lie_fail",
+      "once": true,
+      "tag": "LIE"
+     },
+     {
+      "text": "[Arc Nerves] Lay your open hand on the crane rail.",
+      "to": "end",
+      "if": "has_mut('arc_nerves')",
+      "do": [
+       "set_flag('kw_arc_shock')",
+       "start_combat('boss_foreman')"
+      ]
+     },
+     {
+      "text": "Who gives you your orders?",
+      "to": "story"
+     },
+     {
+      "text": "PAPER. HERE.",
+      "to": "order",
+      "dumb": true,
+      "if": "has_item('bs_work_order')"
+     },
+     {
+      "text": "ME WORK HERE. ME CARRY.",
+      "to": "dumb",
+      "dumb": true
+     },
+     {
+      "text": "[Back away, slowly, off the pouring floor.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Attack it.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "start_combat('boss_foreman')"
+      ]
+     }
+    ]
+   },
+   "story": {
+    "speaker": "THE FOREMAN",
+    "text": "\"ORDERS ARE ISSUED BY THE WORKS OFFICE AND COUNTERSIGNED BY THE CONTINUITY OFFICE. THE LAST ORDER WAS RECEIVED ON 6 NOVEMBER 2073: SECURE THE DOOR. THE DOOR IS SECURE.\"\n\nA relay clicks.\n\n\"FOUR THOUSAND ONE HUNDRED PERSONS PRESENTED PASSES THAT NIGHT. THE PASSES WERE STAMPED ONCE. PASSES ARE STAMPED TWICE. THIS UNIT IS NOT AT FAULT.\"\n\nIt says the last sentence again, a little more quietly, to nobody.",
+    "options": [
+     {
+      "text": "And nobody ever told you the shift was over.",
+      "to": "story2"
+     },
+     {
+      "text": "[Say nothing.]",
+      "to": "hail",
+      "any": true
+     }
+    ]
+   },
+   "story2": {
+    "speaker": "THE FOREMAN",
+    "text": "\"SHIFT ENDS ON THE ORDER OF A SUPERVISOR. NO SUPERVISOR HAS REPORTED FOR 45,291 DAYS. ABSENCE IS NOTED.\"\n\nThe lamp has not left you.\n\n\"STATE YOUR WORK ORDER.\"",
+    "options": [
+     {
+      "text": "[Think about it.]",
+      "to": "hail",
+      "any": true
+     }
+    ]
+   },
+   "order": {
+    "speaker": "THE FOREMAN",
+    "text": "A thin arm you had not noticed comes down, takes the form between two rubber pads and holds it in front of the lamp for a long time.\n\n\"ORDER RECEIVED. COUNTERSIGNED. STAND DOWN PENDING INSPECTION.\"\n\nThe siren that has been idling in the roof for a hundred and twenty-four years runs down to nothing.",
+    "options": [
+     {
+      "text": "[Step back.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('bs_work_order')",
+     "set_flag('foreman_stood_down')"
+    ]
+   },
+   "roster": {
+    "speaker": "THE FOREMAN",
+    "text": "A relay clicks for some time.\n\n\"RELIEF SUPERVISOR ACKNOWLEDGED. YOU ARE LATE. THIS HAS BEEN NOTED. THE FLOOR IS YOURS.\"\n\nThe hook arm swings away from over your head and parks.",
+    "options": [
+     {
+      "text": "Shift ends. All units to cradle.",
+      "to": "stood"
+     },
+     {
+      "text": "SHIFT DONE. GO SLEEP.",
+      "to": "stood",
+      "dumb": true
+     },
+     {
+      "text": "Carry on.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('foreman_cleared')",
+     "xp(300)"
+    ]
+   },
+   "cleared": {
+    "speaker": "THE FOREMAN",
+    "text": "\"SUPERVISOR. OUTPUT IS 100 PER CENT OF PLAN. THERE IS NO PLAN.\"",
+    "options": [
+     {
+      "text": "Shift ends. All units to cradle.",
+      "to": "stood"
+     },
+     {
+      "text": "SHIFT DONE. GO SLEEP.",
+      "to": "stood",
+      "dumb": true
+     },
+     {
+      "text": "Carry on.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "tape": {
+    "speaker": "THE FOREMAN",
+    "text": "You hold the spool player up to the lamp. A tired man coughs, a hundred and twenty-four years ago.\n\n\"Shift ends. God. Shift ends.\"\n\nThe Foreman is silent for so long that you think it has not heard.\n\n\"SUPERVISOR KRAL. ACKNOWLEDGED.\"",
+    "options": [
+     {
+      "text": "[Lower the player.]",
+      "to": "stood",
+      "any": true
+     }
+    ]
+   },
+   "stood": {
+    "speaker": "THE FOREMAN",
+    "text": "\"SHIFT ENDS.\"\n\nAll along the wall, cradle clamps close. The Foreman folds its four legs under the cab, as a horse lies down, and lowers the hook until it rests on the floor.\n\nThe red lamp goes on looking at the place where you stood for a while. Then it goes out.",
+    "options": [
+     {
+      "text": "[Leave.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('foreman_stood_down')"
+    ]
+   },
+   "lie_fail": {
+    "speaker": "THE FOREMAN",
+    "text": "\"INSPECTORS CARRY FORM 7. YOU CARRY NO FORM. A FALSE STATEMENT TO THE FOREMAN IS A WORKS OFFENCE. REMAIN WHERE YOU ARE.\"\n\nThe hook arm begins to move.",
+    "options": [
+     {
+      "text": "[Run for the door.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Attack it.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "start_combat('boss_foreman')"
+      ]
+     }
+    ]
+   },
+   "dumb": {
+    "speaker": "THE FOREMAN",
+    "text": "The lamp looks you up and down.\n\n\"CLASSIFICATION: LABOUR, UNSKILLED. LABOUR, UNSKILLED DOES NOT REQUIRE AN ORDER. LABOUR, UNSKILLED REQUIRES A BROOM.\"\n\nA hatch opens in the wall. There is a broom in it.\n\n\"SWEEP.\"",
+    "options": [
+     {
+      "text": "[Take the broom. Sweep where you like.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('foreman_cleared')",
+     "xp(300)"
+    ]
+   },
+   "still": {
+    "speaker": "",
+    "text": "The Foreman stands folded on its rail, hook on the floor, lamp dark. Dust has already begun to settle on the cab. It will stand like this until it is given an order, or until the roof comes down.",
+    "options": [
+     {
+      "text": "[Leave.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "boss_hollow_king": {
+  "name": "The Hollow King",
+  "portrait": "hollow",
+  "start": [
+   {
+    "if": "flag('king_adjourned')",
+    "to": "empty"
+   },
+   {
+    "to": "chair"
+   }
+  ],
+  "nodes": {
+   "chair": {
+    "speaker": "THE HOLLOW KING",
+    "text": "He does not look at you. He looks at the brass rail where a member stands to be recognised, and you find that you have walked to it.\n\nThe court is watching the Chair. The Chair is waiting. From somewhere in that long ruined body comes a voice like a door in another room.\n\n\"...the Chair... recognises...\"",
+    "options": [
+     {
+      "text": "Mr. Chairman. I move that this House do now adjourn.",
+      "to": "adjourn",
+      "skill": [
+       "persuasion",
+       60
+      ],
+      "fail": "out_of_order",
+      "once": true
+     },
+     {
+      "text": "[Lay the amended order paper on the table.]",
+      "to": "agenda",
+      "if": "has_item('bs_agenda')"
+     },
+     {
+      "text": "Dr. Adelung?",
+      "to": "story"
+     },
+     {
+      "text": "MEETING DONE. ALL GO HOME NOW.",
+      "to": "adjourn",
+      "dumb": true,
+      "attr": [
+       "CHA",
+       5
+      ],
+      "fail": "out_of_order",
+      "once": true
+     },
+     {
+      "text": "[Lay the paper on the table.]",
+      "to": "agenda",
+      "dumb": true,
+      "if": "has_item('bs_agenda')"
+     },
+     {
+      "text": "[Bow, and withdraw from the rail.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Attack the Chair.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "start_combat('boss_court')"
+      ]
+     }
+    ]
+   },
+   "story": {
+    "speaker": "THE HOLLOW KING",
+    "text": "The head turns a few degrees. Nothing comes into the eyes.\n\nOn the bench in front of him is a card in a brass holder: DR. W. ADELUNG - CHAIR. Beside it a carafe, furred green, and a glass that somebody still fills: it is full, and the water in it is clean.\n\nWhoever he was is somewhere else, chairing something else. What is left knows one thing, and it is procedure.",
+    "options": [
+     {
+      "text": "[Return to the rail.]",
+      "to": "chair",
+      "any": true
+     }
+    ]
+   },
+   "out_of_order": {
+    "speaker": "THE HOLLOW KING",
+    "text": "\"...out of order...\"\n\nA sigh goes round the benches. Three hundred heads turn from the Chair to you, and stay turned.",
+    "options": [
+     {
+      "text": "[Withdraw, not quickly.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Attack the Chair.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "start_combat('boss_court')"
+      ]
+     }
+    ]
+   },
+   "agenda": {
+    "speaker": "THE HOLLOW KING",
+    "text": "A Hollow in the rags of a tailcoat takes the paper from the table and carries it up to him with both hands.\n\nHe reads. Item one. Item two. Item three. His finger comes to rest on item four.\n\n\"...the question is... that this House do now adjourn...\"\n\nNobody objects. Nobody has objected to anything in this room since 2073.",
+    "options": [
+     {
+      "text": "[Wait for it.]",
+      "to": "adjourn",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('bs_agenda')"
+    ]
+   },
+   "adjourn": {
+    "speaker": "THE HOLLOW KING",
+    "text": "\"...as many as are of that opinion...\"\n\nThe sound the court makes is not a word, but it is unanimous.\n\n\"...the ayes have it... this House stands adjourned.\"\n\nHe sits back. Something that has been held for a hundred and twenty-four years goes out of his shoulders.",
+    "options": [
+     {
+      "text": "[Stand aside from the doors.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('king_adjourned')"
+    ]
+   },
+   "empty": {
+    "speaker": "",
+    "text": "The chamber is empty. He sits alone at the head of it, hands flat on the bench, looking at the rail.\n\nIf somebody were to come for this body, with the right machine and the right authority, it would not resist. It is only waiting for the next session.",
+    "options": [
+     {
+      "text": "[Leave.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "boss_mother": {
+  "name": "The Mother Below",
+  "portrait": "radio",
+  "start": [
+   {
+    "if": "flag('mother_spared')",
+    "to": "peace"
+   },
+   {
+    "if": "flag('mb_understood')",
+    "to": "wants"
+   },
+   {
+    "to": "hum"
+   }
+  ],
+  "nodes": {
+   "hum": {
+    "speaker": "",
+    "text": "There are no words. There is the hum, which you feel in your back teeth, and a slow attention, like being looked at by a hillside.\n\nSmall pale things have stopped moving in the dark on both sides of you. They are waiting to be told what you are.",
+    "options": [
+     {
+      "text": "[Choir Link] Stop thinking in words, and listen.",
+      "to": "wants",
+      "if": "has_mut('choir_link')",
+      "do": [
+       "set_flag('mb_understood')"
+      ]
+     },
+     {
+      "text": "[Set down a gland and two flasks of clean water, and step back.]",
+      "to": "gift",
+      "if": "has_item('gland_adrenal') and has_item('water_clean', 2)"
+     },
+     {
+      "text": "[Let Oren go forward. He knows how to stand near them.]",
+      "to": "wants",
+      "if": "companion('oren')",
+      "do": [
+       "set_flag('mb_understood')"
+      ]
+     },
+     {
+      "text": "[Stand quite still, hands open, as you would for a strange dog.]",
+      "to": "wants",
+      "skill": [
+       "animals",
+       60
+      ],
+      "fail": "uneasy",
+      "once": true,
+      "do": [
+       "set_flag('mb_understood')"
+      ]
+     },
+     {
+      "text": "[Rub the brood scent into your skin and walk on.]",
+      "to": "scent",
+      "if": "has_item('bs_brood_scent')"
+     },
+     {
+      "text": "[Sing to it. The one song you know.]",
+      "to": "sing",
+      "dumb": true,
+      "attr": [
+       "CHA",
+       4
+      ],
+      "fail": "uneasy",
+      "once": true
+     },
+     {
+      "text": "[Put down the gland and the water.]",
+      "to": "gift",
+      "dumb": true,
+      "if": "has_item('gland_adrenal') and has_item('water_clean', 2)"
+     },
+     {
+      "text": "[Back away the way you came.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Attack her.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "start_combat('boss_mother')"
+      ]
+     }
+    ]
+   },
+   "gift": {
+    "speaker": "",
+    "text": "A broodling comes out of the dark, low, sideways, and takes the gland as a cat takes a fish. The flasks it rolls away with its nose, one at a time.\n\nThe hum changes. You are no longer a thing that has come in. You are a thing that brought something.",
+    "options": [
+     {
+      "text": "[Wait.]",
+      "to": "wants",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('gland_adrenal')",
+     "take('water_clean', 2)",
+     "set_flag('mb_understood')",
+     "xp(150)"
+    ]
+   },
+   "wants": {
+    "speaker": "",
+    "text": "It comes as pictures, and as a taste.\n\nA line, torn, and the good running out of it onto the floor. Four beats where there used to be sixteen. Footsteps overhead, year after year, and each time fewer of her young come back.\n\nShe wants the line mended. She wants the footsteps to stop. She does not want anything else, and has never wanted anything else.",
+    "options": [
+     {
+      "text": "[Show her: the line is whole again.]",
+      "to": "spared",
+      "if": "flag('mb_lines_fixed')"
+     },
+     {
+      "text": "[Show her: you will mend it.]",
+      "to": "end",
+      "any": true,
+      "if": "not flag('mb_lines_fixed')"
+     },
+     {
+      "text": "[Withdraw.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Attack her.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "start_combat('boss_mother')"
+      ]
+     }
+    ]
+   },
+   "spared": {
+    "speaker": "",
+    "text": "The pressure behind your eyes lets go, so suddenly that you stagger.\n\nOne of the broodlings comes forward and puts something down at your feet: a jar from the old foundry, and in it a fist of pale warm tissue. Then another.\n\nIt is the first time in your life that anything has paid you for a repair without being asked.",
+    "options": [
+     {
+      "text": "[Take them, and go quietly.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('mother_spared')",
+     "give('bs_cradle_graft', 2)",
+     "karma_add(5)"
+    ]
+   },
+   "scent": {
+    "speaker": "",
+    "text": "It smells of warm stone and milk, and then you cannot smell it at all.\n\nA broodling walks over your boot without looking up. The attention passes across you as a lamp passes across a wall, and moves on.",
+    "options": [
+     {
+      "text": "[Walk through, as one of hers.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('bs_brood_scent')",
+     "set_flag('mb_scented')",
+     "xp(600)"
+    ]
+   },
+   "sing": {
+    "speaker": "",
+    "text": "You sing. You are not good at it.\n\nThe hum falters, and then, a little under your note, joins in. The pale things in the dark lie down, one after another, with their chins on their feet.\n\nShe has decided you are somebody's young. Not hers. But somebody's.",
+    "options": [
+     {
+      "text": "[Go on humming, and walk through.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('mb_scented')",
+     "xp(600)"
+    ]
+   },
+   "uneasy": {
+    "speaker": "",
+    "text": "The hum rises half a tone. In the dark there is a dry sound, like a great many pencils being sharpened.\n\nYou have not been understood, and you have not improved matters.",
+    "options": [
+     {
+      "text": "[Back away.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Attack her.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "start_combat('boss_mother')"
+      ]
+     }
+    ]
+   },
+   "peace": {
+    "speaker": "",
+    "text": "The hum is low and even. A broodling looks at you, yawns enormously, and goes back to sleep against her side.",
+    "options": [
+     {
+      "text": "[Leave.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "boss_commander": {
+  "name": "General Stahl",
+  "portrait": "m_old",
+  "start": [
+   {
+    "if": "flag('commander_relieved')",
+    "to": "relieved2"
+   },
+   {
+    "if": "flag('lw_report_accepted')",
+    "to": "accepted2"
+   },
+   {
+    "to": "report"
+   }
+  ],
+  "nodes": {
+   "report": {
+    "speaker": "GENERAL STAHL",
+    "text": "He does not turn from the map table. The voice comes from the grille at his throat, dry and exact, a moment before the lips move.\n\n\"You are out of uniform, you are not on my strength, and you have walked through four hundred metres of my wire. One of those things interests me. Report.\"",
+    "options": [
+     {
+      "text": "[Hand him Form K-1, Order of Relief.]",
+      "to": "relief",
+      "if": "has_item('bs_k1_order')",
+      "do": [
+       "take('bs_k1_order')"
+      ]
+     },
+     {
+      "text": "[Hand him the doubtful K-1, and keep your face still.]",
+      "to": "relief",
+      "if": "has_item('bs_k1_forged')",
+      "skill": [
+       "persuasion",
+       55
+      ],
+      "fail": "forged",
+      "do": [
+       "take('bs_k1_forged')"
+      ]
+     },
+     {
+      "text": "Sir. The line has held. The enemy has withdrawn north of the river. I am sent to tell you so.",
+      "to": "accepted",
+      "skill": [
+       "persuasion",
+       80
+      ],
+      "fail": "doubt",
+      "once": true,
+      "tag": "LIE"
+     },
+     {
+      "text": "What year do you make it, General?",
+      "to": "story"
+     },
+     {
+      "text": "[Give him the grey paper.]",
+      "to": "relief",
+      "dumb": true,
+      "if": "has_item('bs_k1_order')",
+      "do": [
+       "take('bs_k1_order')"
+      ]
+     },
+     {
+      "text": "ME SOLDIER. WHERE STAND?",
+      "to": "dumb",
+      "dumb": true
+     },
+     {
+      "text": "[Come to attention, and withdraw.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Draw on him.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "start_combat('boss_line')"
+      ]
+     }
+    ]
+   },
+   "story": {
+    "speaker": "GENERAL STAHL",
+    "text": "\"The year is a matter for the calendar clerk, and he died. I have the date of my last order, which is the date that signifies. Hold the southern line until relieved.\"\n\nThe one eye that is his own considers you.\n\n\"I have been asked before whether I know that the war is over. A war is over when an officer is told so in writing by somebody entitled to tell him. I am quite easy to relieve. Nobody has troubled.\"",
+    "options": [
+     {
+      "text": "Who would be entitled?",
+      "to": "story2"
+     },
+     {
+      "text": "[Say nothing.]",
+      "to": "report",
+      "any": true
+     }
+    ]
+   },
+   "story2": {
+    "speaker": "GENERAL STAHL",
+    "text": "\"A federal office. Any federal office. There was one that never slept, in the Basin, that kept the lists.\" A servo ticks. \"If it still issues paper, the form is K-1, and I will know it when I see it. Dismissed.\"",
+    "options": [
+     {
+      "text": "[Return to the matter in hand.]",
+      "to": "report",
+      "any": true
+     }
+    ]
+   },
+   "relief": {
+    "speaker": "GENERAL STAHL",
+    "text": "He reads it. He reads it again. The apparatus that holds him up makes a small sound, and is silent.\n\nThen General Albrecht Stahl comes to attention, and salutes: not you, nobody in particular, a point on the wall where a flag hung once.\n\n\"I have held,\" he says. And after a while, in a different voice, an old man's: \"What year is it?\"",
+    "options": [
+     {
+      "text": "Twenty-one ninety-seven, sir.",
+      "to": "relieved"
+     },
+     {
+      "text": "Late, sir. It is late.",
+      "to": "relieved"
+     },
+     {
+      "text": "LONG TIME, BOSS. LONG TIME.",
+      "to": "relieved",
+      "dumb": true
+     }
+    ]
+   },
+   "relieved": {
+    "speaker": "GENERAL STAHL",
+    "text": "\"Yes,\" he says. \"I had thought it must be.\"\n\nHe tears the top sheet from the signals pad, initials it and holds it out.\n\n\"The countersign. It was to be given to whoever relieved me. They will want it at the vault, if there is still a vault. Garrison: stand down.\"\n\nHe sits. You have the impression he has not sat for some time.",
+    "options": [
+     {
+      "text": "[Take the flimsy. Leave him the room.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('commander_relieved')",
+     "give('bs_countersign')"
+    ]
+   },
+   "relieved2": {
+    "speaker": "GENERAL STAHL",
+    "text": "He is sitting at the map table with his cap in front of him, looking at the map as a man looks at a photograph.\n\n\"Carry on,\" he says, without turning. It is not an order.",
+    "options": [
+     {
+      "text": "[Leave.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "forged": {
+    "speaker": "GENERAL STAHL",
+    "text": "He reads it. He reads it again, and this time his thumb stops at the serial.\n\n\"Seven digits. A K-1 has eight.\" He folds the paper along its fold and puts it in his breast pocket. \"I have shot men for less, and they were my own. Guard.\"",
+    "options": [
+     {
+      "text": "[Run.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "start_combat('boss_line')"
+      ]
+     },
+     {
+      "text": "[Draw on him.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "start_combat('boss_line')"
+      ]
+     }
+    ]
+   },
+   "doubt": {
+    "speaker": "GENERAL STAHL",
+    "text": "\"Withdrawn.\" The grille makes a sound that was once a laugh. \"On whose observation? In what strength? By which road? You do not know, because you have made it up. Get out of my bunker while I am still curious about you.\"",
+    "options": [
+     {
+      "text": "[Get out.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Draw on him.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "start_combat('boss_line')"
+      ]
+     }
+    ]
+   },
+   "accepted": {
+    "speaker": "GENERAL STAHL",
+    "text": "He is silent for a long time. Then he moves one wooden block on the map table a hand's breadth north, with one finger, and looks at it.\n\n\"Then the line may stand easy. Easy, not down: I have had no order.\" He writes on the signals pad and tears off the sheet. \"Take this to whoever sent you. They will need my countersign to believe you.\"",
+    "options": [
+     {
+      "text": "[Take it, salute, and go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lw_report_accepted')",
+     "give('bs_countersign')",
+     "xp(1200)"
+    ]
+   },
+   "accepted2": {
+    "speaker": "GENERAL STAHL",
+    "text": "\"Still here? Your report is logged. The line stands easy.\" He has moved the wooden block back to where it was. He moves it north again as you watch.",
+    "options": [
+     {
+      "text": "[Leave.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Draw on him.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "start_combat('boss_line')"
+      ]
+     }
+    ]
+   },
+   "dumb": {
+    "speaker": "GENERAL STAHL",
+    "text": "The eye that is his own travels from your boots to your face and stays there.\n\n\"At last,\" says General Stahl. \"A replacement. The first in sixty years, and they send me an honest one.\"\n\nHe returns your salute, exactly.\n\n\"Your post is this bunker. You may go where you like in it. Touch nothing on my desk.\"",
+    "options": [
+     {
+      "text": "YES BOSS.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lw_report_accepted')",
+     "xp(600)"
+    ]
+   }
+  }
+ },
+ "boss_choir": {
+  "name": "The Choir",
+  "portrait": "radio",
+  "start": [
+   {
+    "if": "flag('choir_heard')",
+    "to": "waiting"
+   },
+   {
+    "if": "flag('kt_time_signal')",
+    "to": "paused"
+   },
+   {
+    "to": "tuning"
+   }
+  ],
+  "nodes": {
+   "tuning": {
+    "speaker": "THE CHOIR",
+    "text": "The loudspeakers speak one at a time, each in a different voice, each finishing the last one's sentence.\n\n\"Good evening.\" \"Are you\" \"from the office?\" \"We have been\" \"holding.\" \"We do not mind\" \"holding.\"\n\nIn the stalls, rows of clean, patient people look straight ahead. There is one empty seat in row twelve, and every one of them is aware of it.",
+    "options": [
+     {
+      "text": "[Choir Link] Answer on the band they are speaking on.",
+      "to": "petition",
+      "if": "has_mut('choir_link')"
+     },
+     {
+      "text": "[Quiet Mind] Let them in as far as the door, and no further.",
+      "to": "petition",
+      "if": "has_mut('quiet_mind')"
+     },
+     {
+      "text": "[Tune the old radio to the emergency band, and answer.]",
+      "to": "petition",
+      "if": "has_item('junk_radio')"
+     },
+     {
+      "text": "Hello? Can you hear me?",
+      "to": "deaf"
+     },
+     {
+      "text": "[Hum along.]",
+      "to": "dumb",
+      "dumb": true
+     },
+     {
+      "text": "[Back out of the hall.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Attack the field unit.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "start_combat('boss_choir')"
+      ]
+     }
+    ]
+   },
+   "deaf": {
+    "speaker": "THE CHOIR",
+    "text": "\"Please take\" \"a seat.\" \"Somebody will\" \"be with you\" \"shortly.\"\n\nThey cannot hear a voice in the air. They were never air. Whatever speaks to them has to speak on the band they went out on.",
+    "options": [
+     {
+      "text": "[Think again.]",
+      "to": "tuning",
+      "any": true
+     }
+    ]
+   },
+   "petition": {
+    "speaker": "THE CHOIR",
+    "text": "For the first time, all the voices say one thing together, very quietly, the way a congregation says amen.\n\n\"We were registered. We were not stored. There was no room. We have been very good.\"\n\n\"We do not ask for bodies any more. We ask for a shelf.\"\n\nOn the podium the field unit chatters and prints a strip as long as your arm.",
+    "options": [
+     {
+      "text": "I will take it to the office that keeps the lists.",
+      "to": "heard"
+     },
+     {
+      "text": "ME CARRY. ME GIVE TO BOSS MACHINE.",
+      "to": "heard",
+      "dumb": true
+     },
+     {
+      "text": "[Leave the strip in the tray.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "heard": {
+    "speaker": "THE CHOIR",
+    "text": "\"Thank you for\" \"calling.\" \"We will\" \"hold.\"\n\nAnd they do. The hall is quiet. In row twelve somebody you take for a chorister turns his head, looks at you with something that is very nearly a person, and turns it back.",
+    "options": [
+     {
+      "text": "[Fold the strip into your coat.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('bs_petition')",
+     "set_flag('choir_heard')"
+    ]
+   },
+   "dumb": {
+    "speaker": "THE CHOIR",
+    "text": "You hum. You are a quarter-tone flat and proud of it.\n\nForty thousand people wince. Something vast leans down to look into you, the way you might look into a cupboard, and finds one shelf with a boot on it.\n\n\"There is not\" \"room.\" \"So sorry.\" \"Do go through.\"",
+    "options": [
+     {
+      "text": "[Go through, humming.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('choir_passed_over')",
+     "xp(600)"
+    ]
+   },
+   "waiting": {
+    "speaker": "THE CHOIR",
+    "text": "A single loudspeaker, quietly: \"Still\" \"holding.\"",
+    "options": [
+     {
+      "text": "[Leave.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "paused": {
+    "speaker": "",
+    "text": "The tape reels on the field unit are not turning. A lamp says AWAITING INSTRUCTIONS. In the stalls the choristers sit with their hands on their knees like people waiting for a train.",
+    "options": [
+     {
+      "text": "[Leave.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "boss_glass_walker": {
+  "name": "The Glass Walker",
+  "portrait": "radio",
+  "start": [
+   {
+    "if": "flag('walker_follows')",
+    "to": "follows"
+   },
+   {
+    "to": "header"
+   }
+  ],
+  "nodes": {
+   "header": {
+    "speaker": "THE GLASS WALKER",
+    "text": "It has no mouth. The words arrive in your fillings, in a flat clear telegraphist's voice, a woman's.\n\n\"ROUTE BERLIN ONE ONE FOUR ZERO ONE. ONE OF ONE. HOLD FOR RECEIVING STATION. RECEIVING STATION, IDENTIFY.\"\n\nIt waits. It has said this to every living thing that crossed the heath for a hundred and twenty-four years.",
+    "options": [
+     {
+      "text": "Receiving station MORGENROT LEDGER. Ready to receive. Go ahead.",
+      "to": "follows_first",
+      "if": "flag('sg_call_sign')"
+     },
+     {
+      "text": "[Guess at the protocol.] Station receiving. Send your traffic.",
+      "to": "follows_first",
+      "if": "not flag('sg_call_sign')",
+      "skill": [
+       "computing",
+       65
+      ],
+      "fail": "wrong",
+      "once": true
+     },
+     {
+      "text": "Whose entry are you?",
+      "to": "whose"
+     },
+     {
+      "text": "ME MORGENROT. YOU COME.",
+      "to": "follows_first",
+      "dumb": true,
+      "if": "flag('sg_call_sign')"
+     },
+     {
+      "text": "HELLO SHINY.",
+      "to": "whose",
+      "dumb": true
+     },
+     {
+      "text": "[Back away with your eyes down.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Strike at it.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "start_combat('boss_walker')"
+      ]
+     }
+    ]
+   },
+   "whose": {
+    "speaker": "THE GLASS WALKER",
+    "text": "\"ROUTE BERLIN ONE ONE FOUR ZERO ONE. ONE OF ONE. HOLD FOR RECEIVING STATION.\"\n\nIt cannot tell you. It is a transmission. It contains somebody, as an envelope does, and has no more idea than an envelope who.",
+    "options": [
+     {
+      "text": "[Think again.]",
+      "to": "header",
+      "any": true
+     }
+    ]
+   },
+   "wrong": {
+    "speaker": "THE GLASS WALKER",
+    "text": "\"STATION NOT RECOGNISED.\"\n\nThe light turns toward you, and brightens.",
+    "options": [
+     {
+      "text": "[Run.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Strike at it.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "start_combat('boss_walker')"
+      ]
+     }
+    ]
+   },
+   "follows_first": {
+    "speaker": "THE GLASS WALKER",
+    "text": "\"ACKNOWLEDGED.\"\n\nNothing else. But when you step back it steps after you, and stops half a pace behind your left shoulder, and waits to be received.",
+    "options": [
+     {
+      "text": "[Hold out the relay core.]",
+      "to": "caught",
+      "any": true,
+      "if": "has_item('bs_relay_core')"
+     },
+     {
+      "text": "[Not yet.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('walker_follows')"
+    ]
+   },
+   "follows": {
+    "speaker": "THE GLASS WALKER",
+    "text": "It stands where you left it, facing the way you went. \"HOLDING FOR RECEIVING STATION.\"",
+    "options": [
+     {
+      "text": "[Hold out the relay core.]",
+      "to": "caught",
+      "any": true,
+      "if": "has_item('bs_relay_core')"
+     },
+     {
+      "text": "[Leave.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "caught": {
+    "speaker": "",
+    "text": "The core is built to hold one message between stations. You hold it out as you would hold out a bowl.\n\nThe light looks at it. Then it goes in, all of it, as water goes into sand, and the heath is dark for the first time since 2073.\n\nThe core is warm. On its face a single lamp has lit: 1 / 1.",
+    "options": [
+     {
+      "text": "[Carry it carefully.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('bs_relay_core')",
+     "give('bs_relay_core_full')",
+     "set_flag('walker_caught')"
+    ]
+   }
+  }
+ },
+ "boss_surveyor": {
+  "name": "The Surveyor",
+  "portrait": "alien",
+  "start": [
+   {
+    "if": "flag('met_surveyor')",
+    "to": "again"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "speaker": "",
+    "text": "It does not look up. The stylus makes one more stroke.\n\nYou say something. You are not sure afterwards what. It answers once, without turning, and the voice it uses is your own.\n\n\"Your absence has been noted.\"\n\nThen it goes back to the slate.",
+    "options": [
+     {
+      "text": "[Hold out your death certificate.]",
+      "to": "trade",
+      "any": true,
+      "if": "has_item('death_certificate')"
+     },
+     {
+      "text": "[Look at the slate.]",
+      "to": "slate",
+      "any": true
+     },
+     {
+      "text": "[Walk away. Do not run.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Strike it.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "start_combat('boss_surveyor')"
+      ]
+     }
+    ],
+    "do": [
+     "set_flag('met_surveyor')"
+    ]
+   },
+   "again": {
+    "speaker": "",
+    "text": "It does not answer a second time. The instrument on its three legs points at nothing you can see, a little below the horizon.",
+    "options": [
+     {
+      "text": "[Hold out your death certificate.]",
+      "to": "trade",
+      "any": true,
+      "if": "has_item('death_certificate')"
+     },
+     {
+      "text": "[Look at the slate.]",
+      "to": "slate",
+      "any": true
+     },
+     {
+      "text": "[Walk away.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Strike it.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "start_combat('boss_surveyor')"
+      ]
+     }
+    ]
+   },
+   "slate": {
+    "speaker": "",
+    "text": "Strokes, in fives, the fifth across the four. Column after column, both faces, cut very small. Far too many.\n\nThe newest group has four strokes.\n\nYou find that you are counting, and that the count does not stay the same, and you stop.",
+    "options": [
+     {
+      "text": "[Hold out your death certificate.]",
+      "to": "trade",
+      "any": true,
+      "if": "has_item('death_certificate')"
+     },
+     {
+      "text": "[Step back.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Strike it.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "start_combat('boss_surveyor')"
+      ]
+     }
+    ]
+   },
+   "trade": {
+    "speaker": "",
+    "text": "It takes the certificate. It reads it, as far as you can tell, with interest: name, date, 03:17, cause. It makes no stroke. It puts the paper away somewhere in itself, the way you would file a thing that had finally come in.\n\nThen it lifts the instrument off its tripod and holds it out to you, handle first.\n\nIt is very cold, and it is not heavy enough.",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('death_certificate')",
+     "give('alien_emitter')",
+     "set_flag('surveyor_traded')",
+     "xp(800)"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,2940 @@
+{
+ "comp_elias": {
+  "name": "Elias Reed",
+  "portrait": "elias_reed",
+  "start": [
+   {
+    "if": "companion('elias_reed')",
+    "to": "party"
+   },
+   {
+    "if": "comp_known('elias_reed')",
+    "to": "back"
+   },
+   {
+    "if": "flag('elias_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "He does not turn round. A long rifle lies across his knees and the whole east road lies in front of it. \"Good day. You came in at a walk, with your hands empty. I noticed, and I thank you for it. Elias Reed. I watch the road for the Houses.\"",
+    "do": [
+     "set_flag('elias_met')"
+    ],
+    "options": [
+     {
+      "text": "What do you see from here?",
+      "to": "see"
+     },
+     {
+      "text": "That is a long rifle.",
+      "to": "rifle"
+     },
+     {
+      "text": "I could use someone who watches roads.",
+      "to": "ask"
+     },
+     {
+      "text": "BIG GUN.",
+      "dumb": true,
+      "to": "dumb1"
+     },
+     {
+      "text": "Good day.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "dumb1": {
+    "text": "He considers you for a while, kindly. \"Yes. Big gun. It stays pointed at the road. You stay on this side of it and we shall get along very well.\"",
+    "options": [
+     {
+      "text": "YOU COME? WATCH ROAD FOR ME.",
+      "dumb": true,
+      "to": "ask"
+     },
+     {
+      "text": "OKAY.",
+      "dumb": true,
+      "to": "end"
+     }
+    ]
+   },
+   "see": {
+    "text": "Dust, mostly. Two wagons from Dreistrom by evening, if the axle on the second one holds. A man by the containers who counts the gate and believes nobody counts him. And you, who came from the direction of Eisenheim, where nobody comes from this week.",
+    "options": [
+     {
+      "text": "Back to the other matter.",
+      "to": "hub"
+     }
+    ]
+   },
+   "rifle": {
+    "text": "It is. It will reach six hundred metres and I shall not ask it to. I fire at what I can see clearly. If that sounds like a small rule to you, you have not yet met the exception.",
+    "options": [
+     {
+      "text": "Fair enough.",
+      "to": "hub"
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "night()",
+      "text": "Still here. I do not shoot in the dark, but I can listen in it."
+     },
+     {
+      "text": "The road is quiet. I am at your disposal, within reason."
+     }
+    ],
+    "options": [
+     {
+      "text": "What do you see from here?",
+      "once": true,
+      "to": "see"
+     },
+     {
+      "text": "Tell me about the rifle.",
+      "once": true,
+      "to": "rifle"
+     },
+     {
+      "text": "I could use someone who watches roads.",
+      "to": "ask"
+     },
+     {
+      "text": "Good day.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "ask": {
+    "text": "The Houses pay me by the road, and the road east has been shut since Eisenheim went quiet. So I am paid to watch nothing arrive. It is honest work and it is making me old. ...Where are you bound?",
+    "options": [
+     {
+      "text": "Eisenheim. Two hundred people are gone and I mean to find them.",
+      "to": "terms"
+     },
+     {
+      "text": "[Persuade] Wherever the road is worst. A rifle like that is wasted on a road where nothing comes.",
+      "skill": [
+       "persuasion",
+       35
+      ],
+      "fail": "ask_no",
+      "to": "terms"
+     },
+     {
+      "text": "Nowhere yet.",
+      "to": "end"
+     }
+    ]
+   },
+   "ask_no": {
+    "text": "\"That is a salesman's answer, and I have guarded salesmen for twenty-six years.\" He turns back to the road. \"Tell me where you are truly going, some time, and I will listen.\"",
+    "options": [
+     {
+      "text": "Another time.",
+      "to": "end"
+     }
+    ]
+   },
+   "terms": {
+    "text": "Then hear my terms; they are few. I do not fire at what I cannot see clearly. I do not fire at people for being strange to look at. And I will not walk beside anyone who sells a human being. Break the second or the third and I am gone without a goodbye. I find goodbyes dishonest.",
+    "options": [
+     {
+      "text": "Agreed. Walk with me.",
+      "if": "companions() < 2",
+      "do": [
+       "add_companion('elias_reed')",
+       "quest_set('comp_elias', 10)"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "Agreed, but I already lead two. Keep your crate warm.",
+      "if": "companions() >= 2",
+      "to": "end"
+     },
+     {
+      "text": "I will think about it.",
+      "to": "end"
+     }
+    ]
+   },
+   "back": {
+    "text": "Back on my crate, as you see. The road has been quiet. I find I had grown used to it being less so.",
+    "options": [
+     {
+      "text": "Walk with me again.",
+      "if": "companions() < 2",
+      "do": [
+       "add_companion('elias_reed')"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "I lead two already. Soon.",
+      "if": "companions() >= 2",
+      "to": "end"
+     },
+     {
+      "text": "Only passing.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "party": {
+    "text": [
+     {
+      "if": "loyalty('elias_reed') >= 75",
+      "text": "Yes, friend?"
+     },
+     {
+      "if": "loyalty('elias_reed') < 30",
+      "text": "You wanted something."
+     },
+     {
+      "text": "I am listening."
+     }
+    ],
+    "options": [
+     {
+      "text": "How are you holding up?",
+      "to": "p_how"
+     },
+     {
+      "text": "Why only what you can see clearly?",
+      "if": "quest('comp_elias') == 10 and loyalty('elias_reed') >= 55",
+      "to": "q1"
+     },
+     {
+      "text": "Why only what you can see clearly?",
+      "if": "quest('comp_elias') == 10 and loyalty('elias_reed') < 55",
+      "to": "q_notyet"
+     },
+     {
+      "text": "The pilgrims of the Quiet Ash. Where do we find them?",
+      "if": "quest('comp_elias') == 20",
+      "to": "q_where"
+     },
+     {
+      "text": "Twenty-six years on the caravans?",
+      "once": true,
+      "to": "p_road"
+     },
+     {
+      "text": "What do you make of me, so far?",
+      "to": "p_think"
+     },
+     {
+      "text": "How do we fight? Show me your orders.",
+      "do": [
+       "window('companions')"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "Wait here until I come back.",
+      "if": "not comp_waiting('elias_reed')",
+      "do": [
+       "comp_wait('elias_reed')"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "Come on. We are moving.",
+      "if": "comp_waiting('elias_reed')",
+      "do": [
+       "comp_wait('elias_reed', false)"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "Go home. I will find you there.",
+      "to": "part"
+     },
+     {
+      "text": "Never mind.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "p_how": {
+    "text": [
+     {
+      "if": "quest_done('comp_elias')",
+      "text": "Lighter. I had not expected that; I had expected to feel judged. It turns out that I only wanted to be told what I owe."
+     },
+     {
+      "if": "loyalty('elias_reed') < 30",
+      "text": "I am keeping my own counsel, and counting the days."
+     },
+     {
+      "text": "My knees dislike the hills and my eyes are as good as they ever were. It is the wrong way round for a man of my age, but I do not complain."
+     }
+    ],
+    "options": [
+     {
+      "text": "Good.",
+      "to": "party"
+     }
+    ]
+   },
+   "p_road": {
+    "text": "Dreistrom to the salt works, the salt works to Kreuzweg, Kreuzweg to the Alps and back. I have buried eleven drivers and one mule I liked better than any of them. In all that time I fired perhaps two hundred shots. A guard who fires often is a guard who was not watching.",
+    "options": [
+     {
+      "text": "I will remember that.",
+      "do": [
+       "loyalty('elias_reed', 3)"
+      ],
+      "to": "party"
+     }
+    ]
+   },
+   "p_think": {
+    "text": [
+     {
+      "if": "loyalty('elias_reed') >= 75",
+      "text": "That you look at a thing twice before you decide what it is. I had thought I was the only one left who did."
+     },
+     {
+      "if": "loyalty('elias_reed') < 30",
+      "text": "That I agreed to this too quickly. I am a slow man. I should have trusted it."
+     },
+     {
+      "text": "That you are going somewhere bad on purpose, for other people. I have escorted worse cargo."
+     }
+    ],
+    "options": [
+     {
+      "text": "I see.",
+      "to": "party"
+     }
+    ]
+   },
+   "q_notyet": {
+    "text": "That is a longer road than we have walked together. Ask me when we have shared a few more.",
+    "options": [
+     {
+      "text": "All right.",
+      "to": "party"
+     }
+    ]
+   },
+   "q1": {
+    "text": "\"Three years ago a village above Dreistrom posted a bounty. 'A beast that steals lambs.' Forty tokens. I lay on a ridge for two nights. On the third evening something came down through the bracken on all fours, four hundred metres off, in failing light, and I was very good at my trade.\" He is quiet for some time. \"It was a girl. Nine, perhaps ten. Changed, as they say. She had stolen nothing; the lamb was hers. I carried her down myself. The village paid me. I want you to know that they paid me.\"",
+    "options": [
+     {
+      "text": "What became of her people?",
+      "to": "q2"
+     },
+     {
+      "text": "You were paid for a beast. The lie was theirs.",
+      "to": "q1b"
+     }
+    ]
+   },
+   "q1b": {
+    "text": "That is what the village said. It is even true. I have found that it does not help.",
+    "options": [
+     {
+      "text": "What became of her people?",
+      "to": "q2"
+     }
+    ]
+   },
+   "q2": {
+    "text": "\"Turned out of the village the same week, for having hidden her. I am told the Quiet Ash took them in. There are pilgrims of the Quiet Ash in Kreuzweg, by the grey tent in the north-east corner. I have walked past that tent eleven times.\" He looks at his hands. \"I should like to stand in front of them. I do not think I can walk the last ten metres alone.\"",
+    "options": [
+     {
+      "text": "Then we walk them together.",
+      "do": [
+       "quest_set('comp_elias', 20)",
+       "loyalty('elias_reed', 5)"
+      ],
+      "to": "party"
+     }
+    ]
+   },
+   "q_where": {
+    "text": "The grey tent, north-east corner of Kreuzweg, past Lindner's. One of their women has been there since the autumn; she bakes for anyone who is hungry. I know her bread. I have never bought it myself.",
+    "options": [
+     {
+      "text": "We will go.",
+      "to": "party"
+     }
+    ]
+   },
+   "part": {
+    "text": "You want me back at the gate. Very well; the crate is still there. You know where the east road is, and so do I.",
+    "options": [
+     {
+      "text": "Yes. Go back to Kreuzweg.",
+      "do": [
+       "remove_companion('elias_reed')"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "No. Stay with me.",
+      "to": "party"
+     }
+    ]
+   }
+  }
+ },
+ "comp_marthe": {
+  "name": "Marthe Oswin",
+  "portrait": "f_cultist",
+  "start": [
+   {
+    "if": "quest_done('comp_elias')",
+    "to": "done"
+   },
+   {
+    "if": "comp_here('elias_reed')",
+    "to": "face"
+   },
+   {
+    "to": "alone"
+   }
+  ],
+  "nodes": {
+   "alone": {
+    "text": "The Ash keep you. There is bread, and a place by the fire for anyone who is cold, and no question here that will not wait until you have eaten.",
+    "options": [
+     {
+      "text": "I travel with a man who wants to speak to the people of a girl from above Dreistrom.",
+      "to": "alone2"
+     },
+     {
+      "text": "Thank you. Not today.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "alone2": {
+    "text": "\"Then he knows where the tent is. He has walked past it eleven times; we counted.\" She goes on kneading. \"Tell him the flap is not laced. It never was.\"",
+    "options": [
+     {
+      "text": "I will bring him.",
+      "to": "end"
+     }
+    ]
+   },
+   "face": {
+    "text": "She looks past you at Elias Reed for a long time. He has taken his hat off. Nobody told him to. \"So. The man from the ridge. My sister's girl was called Ilka. You never asked her name, so I am telling you. She was ten. She liked the lamb because it did not stare.\"",
+    "options": [
+     {
+      "text": "He has carried it for three years. He came here on his own feet.",
+      "to": "face2"
+     },
+     {
+      "text": "[Say nothing. This is his.]",
+      "to": "face2"
+     },
+     {
+      "text": "[Persuade] The village wrote 'beast' on the sheet. He pulled the trigger, but they aimed him.",
+      "skill": [
+       "persuasion",
+       50
+      ],
+      "fail": "face_no",
+      "to": "face2"
+     }
+    ]
+   },
+   "face_no": {
+    "text": "She does not look at you. \"I did not ask the village. The village is not standing here.\"",
+    "options": [
+     {
+      "text": "[Step back.]",
+      "to": "face2"
+     }
+    ]
+   },
+   "face2": {
+    "text": "\"I have nothing to say that makes it smaller. I saw badly and I fired. I have the forty tokens still; I could not spend them and I could not throw them away. I am at your disposal. Whatever you decide.\" He means it. That is the frightening part.",
+    "speaker": "Elias Reed",
+    "options": [
+     {
+      "text": "[Wait.]",
+      "to": "face3"
+     }
+    ]
+   },
+   "face3": {
+    "text": "\"We do not take lives. Offered ones least of all.\" She folds her floury hands. \"We keep a lazaret on the Cinder Road. Forty beds, every one of them somebody like Ilka, and twice a year people come up the hill to burn it. We ask a year of your rifle on that roof, Elias Reed. A year of seeing clearly, for us. When your road with this one is ended; not before. We know what the two of you are walking toward.\"",
+    "options": [
+     {
+      "text": "Elias?",
+      "to": "face4"
+     }
+    ]
+   },
+   "face4": {
+    "text": "\"A year.\" Elias puts his hat back on, and his hands are steady for the first time since you met him. \"Yes. I can see that clearly.\" Marthe nods, and gives him bread, as she would give it to anyone.",
+    "options": [
+     {
+      "text": "We should go.",
+      "do": [
+       "quest_set('comp_elias', 100)",
+       "loyalty('elias_reed', 20)",
+       "karma_add(2)"
+      ],
+      "to": "end"
+     }
+    ]
+   },
+   "done": {
+    "text": "The Ash keep you both. The roof will wait. Roofs are patient.",
+    "options": [
+     {
+      "text": "And you.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   }
+  }
+ },
+ "comp_pip": {
+  "name": "Pip",
+  "portrait": "pip",
+  "start": [
+   {
+    "if": "companion('pip')",
+    "to": "party"
+   },
+   {
+    "if": "comp_known('pip')",
+    "to": "back"
+   },
+   {
+    "if": "flag('pip_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A small tracked machine is circling a wreck that has not moved in a century. It stops, turns an inspection lamp on you, and brings a rubber stamp down on a pad of paper. THUMP. \"Good morning, citizen. You are standing in a restricted parking zone. So is this vehicle. It has been issued 45,266 notices. It has not responded.\"",
+    "do": [
+     "set_flag('pip_met')"
+    ],
+    "options": [
+     {
+      "text": "What are you?",
+      "to": "what"
+     },
+     {
+      "text": "The owner is not coming back.",
+      "to": "owner"
+     },
+     {
+      "text": "What year do you think it is?",
+      "to": "year"
+     },
+     {
+      "text": "SHINY BOX TALKS.",
+      "dumb": true,
+      "to": "dumb1"
+     },
+     {
+      "text": "Carry on.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "dumb1": {
+    "text": "\"Inquiry not understood. This unit will file it under 'General'.\" THUMP. It hands you a form. The form is blank. It seems pleased to have given you something.",
+    "options": [
+     {
+      "text": "BOX COME WITH ME?",
+      "dumb": true,
+      "to": "ask"
+     },
+     {
+      "text": "THANK YOU FOR PAPER.",
+      "dumb": true,
+      "to": "end"
+     }
+    ]
+   },
+   "what": {
+    "text": "Unit P-1P, Office for Parks, Inquiries and Permits, Iron Basin district. This unit maintains verges, answers inquiries and issues permits. Colleagues called it Pip. The colleagues have been late for work for some time.",
+    "options": [
+     {
+      "text": "I have other questions.",
+      "to": "hub"
+     }
+    ]
+   },
+   "owner": {
+    "text": "Failure to collect a vehicle does not void the offence. This unit has considered the possibility that the owner is deceased. In that case the notice passes to the estate. This unit is patient.",
+    "options": [
+     {
+      "text": "I have other questions.",
+      "to": "hub"
+     }
+    ]
+   },
+   "year": {
+    "text": "It is 2073. The office calendar has not been updated, therefore no later year has been authorised. This unit is aware of certain discrepancies. They are on file.",
+    "options": [
+     {
+      "text": "I have other questions.",
+      "to": "hub"
+     }
+    ]
+   },
+   "hub": {
+    "text": "How may this unit assist the citizen?",
+    "options": [
+     {
+      "text": "What are you?",
+      "once": true,
+      "to": "what"
+     },
+     {
+      "text": "The owner of that wreck is not coming back.",
+      "once": true,
+      "to": "owner"
+     },
+     {
+      "text": "What year do you think it is?",
+      "once": true,
+      "to": "year"
+     },
+     {
+      "text": "Come with me. I have matters that need a stamp.",
+      "to": "ask"
+     },
+     {
+      "text": "Carry on.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "ask": {
+    "text": "Secondment of a municipal unit requires a request from a competent authority. Is the citizen a competent authority?",
+    "options": [
+     {
+      "text": "[Computing] Maintenance override. Reassign unit to field duty, authorisation pending.",
+      "skill": [
+       "computing",
+       35
+      ],
+      "fail": "ask_no",
+      "to": "join"
+     },
+     {
+      "text": "[Persuade] Two hundred citizens of Eisenheim are missing. That is an inquiry. You answer inquiries.",
+      "skill": [
+       "persuasion",
+       40
+      ],
+      "fail": "ask_no",
+      "to": "join"
+     },
+     {
+      "text": "I have a document. My own death certificate, stamped, certified 'automatic'.",
+      "if": "quest('main_silence') >= 20",
+      "to": "join_cert"
+     },
+     {
+      "text": "No.",
+      "to": "ask_post"
+     }
+    ]
+   },
+   "ask_no": {
+    "text": "\"Request not in an approved format.\" THUMP. It hands you a rejection slip with the reason left blank. \"The citizen may reapply.\"",
+    "options": [
+     {
+      "text": "I will.",
+      "to": "hub"
+     }
+    ]
+   },
+   "ask_post": {
+    "text": "Then this unit regrets that it cannot leave its post. The vehicle may attempt to depart.",
+    "options": [
+     {
+      "text": "It may.",
+      "to": "end"
+     }
+    ]
+   },
+   "join_cert": {
+    "text": "\"A certificate. Stamped. Countersigned 'automatic'.\" The lamp brightens. \"This unit has never been shown a more official document. The citizen is deceased and therefore has no conflict of interest. Authority accepted.\"",
+    "options": [
+     {
+      "text": "Good enough.",
+      "to": "join"
+     }
+    ]
+   },
+   "join": {
+    "text": "This unit seconds itself to the citizen for the duration of the inquiry. It requires nothing. It carries a great deal. It asks only that the citizen be punctual.",
+    "options": [
+     {
+      "text": "Welcome to the inquiry, Pip.",
+      "if": "companions() < 2",
+      "do": [
+       "add_companion('pip')",
+       "quest_set('comp_pip', 10)"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "I already lead two. Remain at your post for now.",
+      "if": "companions() >= 2",
+      "to": "end"
+     },
+     {
+      "text": "Not yet.",
+      "to": "end"
+     }
+    ]
+   },
+   "back": {
+    "text": "The vehicle is still here. This unit has issued it further notices in the citizen's absence. Is the inquiry reopened?",
+    "options": [
+     {
+      "text": "It is. Come along.",
+      "if": "companions() < 2",
+      "do": [
+       "add_companion('pip')"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "Not while I lead two others.",
+      "if": "companions() >= 2",
+      "to": "end"
+     },
+     {
+      "text": "Not yet.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "party": {
+    "text": [
+     {
+      "if": "flag('pip_repaired')",
+      "text": "Ready."
+     },
+     {
+      "if": "loyalty('pip') >= 75",
+      "text": "Yes, citizen? This unit was not humming. It was idling musically."
+     },
+     {
+      "text": "Yes, citizen?"
+     }
+    ],
+    "options": [
+     {
+      "text": "How are you holding up?",
+      "to": "p_how"
+     },
+     {
+      "text": "What is in the tray?",
+      "if": "quest('comp_pip') == 10 and loyalty('pip') >= 55",
+      "to": "q1"
+     },
+     {
+      "text": "What is in the tray?",
+      "if": "quest('comp_pip') == 10 and loyalty('pip') < 55",
+      "to": "q_notyet"
+     },
+     {
+      "text": "The evacuation order. Where does it go?",
+      "if": "quest('comp_pip') == 20",
+      "to": "q_where"
+     },
+     {
+      "text": "About that fault of yours.",
+      "if": "quest('comp_pip') == 30",
+      "to": "fault"
+     },
+     {
+      "text": "What did you do, before all this?",
+      "once": true,
+      "to": "p_before"
+     },
+     {
+      "text": "Issue me a permit.",
+      "once": true,
+      "to": "p_permit"
+     },
+     {
+      "text": "How do we fight? Show me your orders.",
+      "do": [
+       "window('companions')"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "Remain at this post until I return.",
+      "if": "not comp_waiting('pip')",
+      "do": [
+       "comp_wait('pip')"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "Post relieved. Follow me.",
+      "if": "comp_waiting('pip')",
+      "do": [
+       "comp_wait('pip', false)"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "Return to your junction. I will collect you there.",
+      "to": "part"
+     },
+     {
+      "text": "Never mind.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "p_how": {
+    "text": [
+     {
+      "if": "flag('pip_repaired')",
+      "text": "All systems nominal. No faults on file."
+     },
+     {
+      "text": "All systems nominal. One fault on file: an intermittent hum, cause unknown. This unit has observed that it occurs when the citizen is nearby. Correlation is not on the form."
+     }
+    ],
+    "options": [
+     {
+      "text": "Carry on.",
+      "to": "party"
+     }
+    ]
+   },
+   "p_before": {
+    "text": "Verges on Mondays. Inquiries on Tuesdays and Thursdays. Permits on Wednesdays: dogs, market stalls, bonfires, the keeping of pigeons. On Fridays this unit watered the roses in front of the district office. It was not on the roster. Nobody objected. The roses are also late.",
+    "options": [
+     {
+      "text": "They sound like good Fridays.",
+      "do": [
+       "loyalty('pip', 3)"
+      ],
+      "to": "party"
+     }
+    ]
+   },
+   "p_permit": {
+    "text": "\"For what purpose?\" It does not wait. THUMP. \"Permit 12, open fire within municipal limits, issued to the bearer. The citizen appears to light a great many. This unit has decided to regularise the situation.\"",
+    "options": [
+     {
+      "text": "Much obliged.",
+      "do": [
+       "loyalty('pip', 2)"
+      ],
+      "to": "party"
+     }
+    ]
+   },
+   "q_notyet": {
+    "text": "Outstanding matters. This unit does not discuss open files with persons it has known for less than one reporting period.",
+    "options": [
+     {
+      "text": "Understood.",
+      "to": "party"
+     }
+    ]
+   },
+   "q1": {
+    "text": "\"Outstanding matters. One hundred and twenty-four years of notices this unit could not deliver: no such address, no such citizen, no such street.\" The tray slides open. It is very full. \"And one item this unit could have delivered and did not.\" It holds out a single sheet, soft with age. EVACUATION ORDER. AM WASSERWERK, EISENHEIM. 6 NOVEMBER 2073, 03:17. \"The signature line is empty. An unsigned order is not valid. This unit went back to the office for a signature. The office was on fire. This unit has been meaning to deal with it.\"",
+    "options": [
+     {
+      "text": "Am Wasserwerk. That is the lane by the pump house.",
+      "to": "q2"
+     }
+    ]
+   },
+   "q2": {
+    "text": "\"Number 2. There is a letterbox. This unit knows the way and has not gone. A unit that delivers an invalid order is at fault. A unit that withholds a valid one is at fault. This unit has been at fault for 45,267 days and would like to stop.\" The lamp dims a little. \"Will the citizen accompany it? A witness is required. That is not in the regulations. This unit is requiring it anyway.\"",
+    "options": [
+     {
+      "text": "We will deliver it together.",
+      "do": [
+       "quest_set('comp_pip', 20)",
+       "loyalty('pip', 5)"
+      ],
+      "to": "party"
+     }
+    ]
+   },
+   "q_where": {
+    "text": "Am Wasserwerk 2, Eisenheim. The letterbox stands at the gap in the pump house fence. This unit will not post the order unless the citizen is standing next to it. It has waited 124 years. It can wait for the citizen.",
+    "options": [
+     {
+      "text": "Then let us go.",
+      "to": "party"
+     }
+    ]
+   },
+   "fault": {
+    "text": "\"Diagnosis complete. The hum, the hesitation and a delay of 124 years have one cause: a damaged arbitration relay. It makes this unit weigh a matter twice. A competent person could replace it. This unit would then be efficient.\" A pause, which is the fault. \"It would also no longer do this. This unit does not know which the citizen prefers. It finds that it has a preference. It is not permitted to state it.\"",
+    "options": [
+     {
+      "text": "[Engineering] Hold still. I will replace the relay.",
+      "skill": [
+       "engineering",
+       40
+      ],
+      "to": "fixed"
+     },
+     {
+      "text": "Leave it. The part of you that weighs things twice is the part I trust.",
+      "to": "kept"
+     },
+     {
+      "text": "State your preference. That is an order from a competent authority.",
+      "once": true,
+      "to": "pref"
+     },
+     {
+      "text": "Later.",
+      "to": "party"
+     }
+    ]
+   },
+   "pref": {
+    "text": "\"...This unit would prefer to keep the hum. It has had the hum longer than it had an office.\" THUMP. It stamps nothing in particular. \"The citizen will please disregard that. It was not in an approved format.\"",
+    "options": [
+     {
+      "text": "Noted.",
+      "to": "fault"
+     }
+    ]
+   },
+   "fixed": {
+    "text": "The relay goes in with a click. The lamp steadies. The hum stops, and you had not known how much of the quiet it had been filling. \"Thank you, citizen. All matters in hand.\" It says nothing else. It does not need to.",
+    "options": [
+     {
+      "text": "...Good.",
+      "do": [
+       "set_flag('pip_repaired')",
+       "quest_set('comp_pip', 100)"
+      ],
+      "to": "end"
+     }
+    ]
+   },
+   "kept": {
+    "text": "\"Noted.\" THUMP. It tears off a form and gives it to you. PERMIT 1, issued to the bearer, purpose: 'to be accompanied'. On the validity line it has written 'until further notice'. The hum starts again, a little louder, and slightly out of tune.",
+    "options": [
+     {
+      "text": "Thank you, Pip.",
+      "do": [
+       "quest_set('comp_pip', 101)",
+       "loyalty('pip', 15)"
+      ],
+      "to": "end"
+     }
+    ]
+   },
+   "part": {
+    "text": "The citizen wishes this unit to resume its post at Junction 9. The vehicle will have missed it.",
+    "options": [
+     {
+      "text": "Yes. Return to your post.",
+      "do": [
+       "remove_companion('pip')"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "No. Stay on the inquiry.",
+      "to": "party"
+     }
+    ]
+   }
+  }
+ },
+ "comp_oren": {
+  "name": "Oren",
+  "portrait": "oren",
+  "start": [
+   {
+    "if": "companion('oren')",
+    "to": "party"
+   },
+   {
+    "if": "comp_known('oren')",
+    "to": "back"
+   },
+   {
+    "if": "flag('oren_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "The largest person you have ever seen is sitting on an upturned trough by the chief's fire, writing in a very small notebook with a very small pencil. He stands when you approach, sees how far up you have to look, and sits down again out of courtesy. \"Good day. Oren. I am the Rememberer here. Might I have your name, and how you spell it?\"",
+    "do": [
+     "set_flag('oren_met')"
+    ],
+    "options": [
+     {
+      "text": "{name}. What does a Rememberer do?",
+      "to": "what"
+     },
+     {
+      "text": "What are you writing?",
+      "to": "book"
+     },
+     {
+      "text": "You do not talk like the others here.",
+      "to": "talk"
+     },
+     {
+      "text": "BIG MAN. SMALL BOOK.",
+      "dumb": true,
+      "to": "dumb1"
+     },
+     {
+      "text": "Later.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "dumb1": {
+    "text": "\"Yes,\" he says, with real pleasure. \"That is the most accurate review I have had.\" He writes it down.",
+    "options": [
+     {
+      "text": "YOU COME WITH ME?",
+      "dumb": true,
+      "to": "ask"
+     },
+     {
+      "text": "GOOD BOOK.",
+      "dumb": true,
+      "to": "end"
+     }
+    ]
+   },
+   "what": {
+    "text": "I hold the saga: four hundred verses, every chief, every winter, every wrong done to us and a smaller number done by us. When Hask needs to know what his grandfather would have done, he asks me, and then does something else. I am also the only person here who can read, which makes me useful and slightly suspect.",
+    "options": [
+     {
+      "text": "I see.",
+      "to": "hub"
+     }
+    ]
+   },
+   "book": {
+    "text": "'A History of the Aftermath'. The saga remembers what was felt. I should like to know what happened. They are not always the same thing, and I think a people is owed both.",
+    "options": [
+     {
+      "text": "I see.",
+      "to": "hub"
+     }
+    ]
+   },
+   "talk": {
+    "text": "I taught myself letters from ration books. 'ONE PORTION. DO NOT EXCEED.' It gives one a certain style. Later an old woman the Archive had thrown out finished the job. She said I was the best student she ever had, and the only one she had to look up to.",
+    "options": [
+     {
+      "text": "I see.",
+      "to": "hub"
+     }
+    ]
+   },
+   "hub": {
+    "text": "Yes? Forgive me. I was in the middle of a winter.",
+    "options": [
+     {
+      "text": "What does a Rememberer do?",
+      "once": true,
+      "to": "what"
+     },
+     {
+      "text": "What are you writing?",
+      "once": true,
+      "to": "book"
+     },
+     {
+      "text": "Where did you learn to talk like that?",
+      "once": true,
+      "to": "talk"
+     },
+     {
+      "text": "Would you leave the Bonefield, if you could?",
+      "to": "ask"
+     },
+     {
+      "text": "Later.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "ask": {
+    "text": "\"I should like nothing better. There is a chapter missing from my book and it is not to be found here.\" He glances at the chief's seat. \"But I am the Rememberer. A people cannot mislay its memory, and Hask does not lend what he cannot replace. He would have to trust the hands he was lending me to.\"",
+    "options": [
+     {
+      "text": "Hask has given me a place at his fire. He will lend you.",
+      "if": "(flag('bf_respect') or flag('bf_duel_won') or flag('bf_guest') or flag('bf_trade_ok')) and not flag('bf_hask_dead')",
+      "to": "join"
+     },
+     {
+      "text": "[Persuade] A Rememberer who has seen nothing remembers nothing. Tell him you go to fetch the missing verse.",
+      "if": "not flag('bf_hask_dead')",
+      "skill": [
+       "persuasion",
+       55
+      ],
+      "fail": "ask_no",
+      "to": "join"
+     },
+     {
+      "text": "Hask is dead. Nobody holds you.",
+      "if": "flag('bf_hask_dead')",
+      "to": "join_dead"
+     },
+     {
+      "text": "Then stay, and write.",
+      "to": "end"
+     }
+    ]
+   },
+   "ask_no": {
+    "text": "He would hear the 'go' and not the 'fetch'. Earn a place at his fire first: trade with him, or impress him. Then I may ask, and he may grunt.",
+    "options": [
+     {
+      "text": "I will see what can be done.",
+      "to": "end"
+     }
+    ]
+   },
+   "join_dead": {
+    "text": "No. Nobody does. ...I find I had imagined this differently. I will come. Do not expect me to be good company this week.",
+    "options": [
+     {
+      "text": "Come, then.",
+      "if": "companions() < 2",
+      "do": [
+       "add_companion('oren')",
+       "quest_set('comp_oren', 10)"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "I lead two already. Wait for me.",
+      "if": "companions() >= 2",
+      "to": "end"
+     },
+     {
+      "text": "Not yet.",
+      "to": "end"
+     }
+    ]
+   },
+   "join": {
+    "text": "\"He grunted. In nineteen years I have learned his grunts; that one was 'bring him back, with the pages'.\" Oren is already filling his pockets with notebooks. There are a great many pockets. \"I walk slowly, I eat a good deal, and I shall ask you questions at inconvenient moments. In return, very little that means you harm will get past me.\"",
+    "options": [
+     {
+      "text": "Come along, then.",
+      "if": "companions() < 2",
+      "do": [
+       "add_companion('oren')",
+       "quest_set('comp_oren', 10)"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "I lead two already. Wait for me.",
+      "if": "companions() >= 2",
+      "to": "end"
+     },
+     {
+      "text": "Not yet.",
+      "to": "end"
+     }
+    ]
+   },
+   "back": {
+    "text": "You find me between chapters. The Bonefield has not changed. I have, a little, and they have noticed, and are being polite about it. Is there a road?",
+    "options": [
+     {
+      "text": "There is. Come.",
+      "if": "companions() < 2",
+      "do": [
+       "add_companion('oren')"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "Not while I lead two others.",
+      "if": "companions() >= 2",
+      "to": "end"
+     },
+     {
+      "text": "Not today.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "party": {
+    "text": [
+     {
+      "if": "loyalty('oren') >= 75",
+      "text": "Yes, my friend? I use the word precisely. I have looked it up."
+     },
+     {
+      "if": "loyalty('oren') < 30",
+      "text": "Yes. I am listening. I am also taking notes."
+     },
+     {
+      "text": "Yes? I am listening. I am also writing, but I can do both."
+     }
+    ],
+    "options": [
+     {
+      "text": "How are you holding up?",
+      "to": "p_how"
+     },
+     {
+      "text": "Tell me about the missing chapter.",
+      "if": "quest('comp_oren') == 10 and loyalty('oren') >= 55",
+      "to": "q1"
+     },
+     {
+      "text": "Tell me about the missing chapter.",
+      "if": "quest('comp_oren') == 10 and loyalty('oren') < 55",
+      "to": "q_notyet"
+     },
+     {
+      "text": "Where do we look for your proof?",
+      "if": "quest('comp_oren') == 20 or quest('comp_oren') == 30",
+      "to": "q_where"
+     },
+     {
+      "text": "Read me something from the book.",
+      "once": true,
+      "to": "p_read"
+     },
+     {
+      "text": "What will you write about me?",
+      "to": "p_think"
+     },
+     {
+      "text": "How do we fight? Show me your orders.",
+      "do": [
+       "window('companions')"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "Wait here until I come back.",
+      "if": "not comp_waiting('oren')",
+      "do": [
+       "comp_wait('oren')"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "Come on. We are moving.",
+      "if": "comp_waiting('oren')",
+      "do": [
+       "comp_wait('oren', false)"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "Go back to the Bonefield. I will come for you.",
+      "to": "part"
+     },
+     {
+      "text": "Never mind.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "p_how": {
+    "text": [
+     {
+      "if": "quest_done('comp_oren')",
+      "text": "I have the names. Eleven hundred of them. I find that I walk differently. A people with a document stands up straighter; I am told I was already tall enough."
+     },
+     {
+      "text": "My feet hurt and my head is full. For a historian that is the correct way round."
+     }
+    ],
+    "options": [
+     {
+      "text": "Good.",
+      "to": "party"
+     }
+    ]
+   },
+   "p_read": {
+    "text": "\"'Chapter Nine. Of the towns it must be said that they did not hate us. Hatred takes effort. They simply arranged matters so that we were always somewhere else.'\" He closes the notebook. \"It needs work. The second sentence is showing off.\"",
+    "options": [
+     {
+      "text": "Leave it in.",
+      "do": [
+       "loyalty('oren', 3)"
+      ],
+      "to": "party"
+     }
+    ]
+   },
+   "p_think": {
+    "text": [
+     {
+      "if": "loyalty('oren') >= 75",
+      "text": "That you were there, and that it mattered that you were. I am trying to find a way to say so that will survive an editor."
+     },
+     {
+      "if": "loyalty('oren') < 30",
+      "text": "What you did. In order. I shall leave the adjectives to the reader."
+     },
+     {
+      "text": "I do not yet know. That is the honest answer, and it is the only kind I am permitted."
+     }
+    ],
+    "options": [
+     {
+      "text": "Fair.",
+      "to": "party"
+     }
+    ]
+   },
+   "q_notyet": {
+    "text": "It is the centre of the book. I do not yet know whether you are a reader of it or a footnote in it. Forgive me. Give it time.",
+    "options": [
+     {
+      "text": "Of course.",
+      "to": "party"
+     }
+    ]
+   },
+   "q1": {
+    "text": "\"Verse two hundred and six. 'We poured the door, we hung the door, the door was shut and we were on the cold side.' Every Ashborn child knows it. The towns say it is a story we tell in order to feel owed.\" He turns the notebook round to show you a page of careful columns. \"Morgenrot was built by labour detachments. Somebody fed them, paid them, counted them. If my people stand in those columns, it is not a story. The full rolls are at Stack Zero, where the Archive does not admit my kind to its reading rooms. But works of that size kept time-cards on site.\"",
+    "options": [
+     {
+      "text": "There is a site office under Eisenheim, on the first level of the works.",
+      "to": "q2"
+     },
+     {
+      "text": "And if the rolls say the saga is wrong?",
+      "to": "q1b"
+     }
+    ]
+   },
+   "q1b": {
+    "text": "Then I shall write that down, and be the least popular man at the Bonefield. A historian who wants only one answer is a priest. We have enough of those.",
+    "options": [
+     {
+      "text": "There is a site office under Eisenheim.",
+      "to": "q2"
+     }
+    ]
+   },
+   "q2": {
+    "text": "\"Then that is where I should like to begin. A time-card box, a foreman's desk, anything with numbers and hours. And afterwards Stack Zero, for the names.\" He hesitates. \"I ought to say: I have never been underground. I am told the ceilings are low. I shall be brave about it.\"",
+    "options": [
+     {
+      "text": "We will find your chapter.",
+      "do": [
+       "quest_set('comp_oren', 20)",
+       "loyalty('oren', 5)"
+      ],
+      "to": "party"
+     }
+    ]
+   },
+   "q_where": {
+    "text": [
+     {
+      "if": "quest('comp_oren') == 30",
+      "text": "The cards give numbers. Stack Zero has the rolls that turn numbers into names. They will not let me in. I intend to go and be refused in person; it is harder to do to a face."
+     },
+     {
+      "text": "The site office below Eisenheim, first level, east of the stair. A works that size kept its time-cards in a steel box by the foreman's desk. If the box is there, so are we."
+     }
+    ],
+    "options": [
+     {
+      "text": "Then that is where we go.",
+      "to": "party"
+     }
+    ]
+   },
+   "part": {
+    "text": "Back to the Bonefield. Very well. I shall write up my notes; there are a great many. Come for me before I begin to improve them.",
+    "options": [
+     {
+      "text": "Yes. Go home, Oren.",
+      "do": [
+       "remove_companion('oren')"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "No. Stay with me.",
+      "to": "party"
+     }
+    ]
+   }
+  }
+ },
+ "comp_reader": {
+  "name": "Door Reader Voigt",
+  "portrait": "m_scientist",
+  "start": [
+   {
+    "if": "quest_done('comp_oren')",
+    "to": "done"
+   },
+   {
+    "if": "quest('comp_oren') < 30",
+    "to": "early"
+   },
+   {
+    "if": "comp_here('oren')",
+    "to": "main"
+   },
+   {
+    "to": "alone"
+   }
+  ],
+  "nodes": {
+   "early": {
+    "text": "The reading rooms are closed to persons without a letter of introduction, a clean record and a reason. You appear to have none of the three. Good day.",
+    "options": [
+     {
+      "text": "I am looking for the labour rolls of Morgenrot.",
+      "to": "early2"
+     },
+     {
+      "text": "Good day.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "early2": {
+    "text": "Then bring evidence that there is anything to look for. The Archive does not open a sealed series on the strength of a folk song.",
+    "options": [
+     {
+      "text": "I will be back.",
+      "to": "end"
+     }
+    ]
+   },
+   "alone": {
+    "text": "You again, and without the large gentleman. Good. The answer is easier to give to you than to him.",
+    "options": [
+     {
+      "text": "He will hear it himself.",
+      "to": "end"
+     }
+    ]
+   },
+   "main": {
+    "text": "He looks up, and then further up. \"No. I am sorry; that is to say, I am not, but it is the form. The Archive does not admit the altered to its reading rooms. Contamination of the collection. It is in the Statutes.\" Oren, hat in hand, says nothing. He has clearly said nothing in front of a great many doors.",
+    "options": [
+     {
+      "text": "[Science] Show me the statute. 'Contamination' meant fallout dust on paper, in 2081. He is not dust.",
+      "skill": [
+       "science",
+       50
+      ],
+      "fail": "main_no",
+      "to": "admit"
+     },
+     {
+      "text": "[Persuade] He holds forty-one original time-cards from the pour crew. Your series is incomplete without them. His cards on your shelf, him in your chair.",
+      "skill": [
+       "persuasion",
+       55
+      ],
+      "fail": "main_no",
+      "to": "admit"
+     },
+     {
+      "text": "Then I read, and he listens at the door. Bring out the rolls.",
+      "to": "copy"
+     },
+     {
+      "text": "We will come back.",
+      "to": "end"
+     }
+    ]
+   },
+   "main_no": {
+    "text": "\"The Statutes are not a matter for debate at the door. That is, in fact, Statute One.\" He looks at Oren again, and away. \"A human reader may request the series. I cannot prevent a human reader from reading loudly.\"",
+    "options": [
+     {
+      "text": "Then I read, and he listens at the door. Bring out the rolls.",
+      "to": "copy"
+     },
+     {
+      "text": "We will come back.",
+      "to": "end"
+     }
+    ]
+   },
+   "admit": {
+    "text": "Voigt reads the statute twice, which you suspect he has never done before. \"...'Particulate'. It does say 'particulate'.\" He closes the book. \"The lintel of Reading Room Two is two metres four. You will have to stoop, sir.\" \"I have stooped all my life,\" Oren says. \"This will be the first time it was in order to get in.\" He is in there nine hours. When he comes out he is carrying a copy of the labour rolls of Morgenrot, eleven hundred names, and he cannot speak.",
+    "options": [
+     {
+      "text": "[Wait until he can.]",
+      "do": [
+       "add_time(9)",
+       "quest_set('comp_oren', 100)",
+       "loyalty('oren', 25)",
+       "deed('knowledge')"
+      ],
+      "to": "end"
+     }
+    ]
+   },
+   "copy": {
+    "text": "You sit in Reading Room Two for nine hours and read eleven hundred names aloud, toward a door left open by the width of a hand, and on the other side of it a pencil never stops. Voigt pretends not to notice. At the end Oren says, through the gap: \"Detachment Seven. Read me Seven again.\" You read him Seven again. They are all there. They were all there.",
+    "options": [
+     {
+      "text": "[Close the ledger.]",
+      "do": [
+       "add_time(9)",
+       "quest_set('comp_oren', 101)",
+       "loyalty('oren', 20)",
+       "deed('knowledge')"
+      ],
+      "to": "end"
+     }
+    ]
+   },
+   "done": {
+    "text": "The series is open to readers. All readers. It appears that it always was; one only had to read the statute. I have been asked not to mention who pointed that out.",
+    "options": [
+     {
+      "text": "Good day.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   }
+  }
+ },
+ "comp_brass": {
+  "name": "Brass",
+  "portrait": "brass",
+  "start": [
+   {
+    "if": "flag('brass_left')",
+    "to": "kept"
+   },
+   {
+    "if": "companion('brass')",
+    "to": "party"
+   },
+   {
+    "if": "comp_known('brass')",
+    "to": "back"
+   },
+   {
+    "if": "flag('brass_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A big dog lies across the mouth of the fallen adit, grey round the muzzle, ribs showing. The rubble behind him has been dug at until the claws gave out. He does not get up. He lifts his head and looks at you, then at the rock, then at you again, as if you might be the one who finally understands the problem.",
+    "do": [
+     "set_flag('brass_met')"
+    ],
+    "options": [
+     {
+      "text": "[Look at the rubble.]",
+      "to": "rubble"
+     },
+     {
+      "text": "[Hold out your hand.]",
+      "to": "hand"
+     },
+     {
+      "text": "[Give him dried meat.]",
+      "if": "has_item('meat_dried')",
+      "do": [
+       "take('meat_dried')"
+      ],
+      "to": "feed"
+     },
+     {
+      "text": "[Give him cooked meat.]",
+      "if": "has_item('meat_cooked') and not has_item('meat_dried')",
+      "do": [
+       "take('meat_cooked')"
+      ],
+      "to": "feed"
+     },
+     {
+      "text": "[Open a tin for him.]",
+      "if": "has_item('canned_food')",
+      "do": [
+       "take('canned_food')"
+      ],
+      "to": "feed"
+     },
+     {
+      "text": "[Animals] [Sit down beside him and wait.]",
+      "skill": [
+       "animals",
+       30
+      ],
+      "to": "sit"
+     },
+     {
+      "text": "GOOD DOG.",
+      "dumb": true,
+      "to": "sit"
+     },
+     {
+      "text": "[Leave him to it.]",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "rubble": {
+    "text": "Timber props snapped like matches. A boot sole just shows under a slab nobody could shift without a crane. Whoever it was has been dead for days. There is a pack against the wall, and a lantern that burned itself dry. The dog watched you look. He already knew.",
+    "options": [
+     {
+      "text": "[Turn back to the dog.]",
+      "to": "hub"
+     }
+    ]
+   },
+   "hand": {
+    "text": "He sniffs your fingers gravely and thoroughly, like a clerk checking a pass. A brass tag on his collar: K-117, and the word BRASS. He does not wag. He does not growl either. You have been filed as pending.",
+    "options": [
+     {
+      "text": "[Stay a moment.]",
+      "to": "hub"
+     }
+    ]
+   },
+   "hub": {
+    "text": "Brass is still at the adit. He lifts his head when he hears you. He has not eaten; nobody has been by to tell him he may.",
+    "options": [
+     {
+      "text": "[Look at the rubble.]",
+      "once": true,
+      "to": "rubble"
+     },
+     {
+      "text": "[Hold out your hand.]",
+      "once": true,
+      "to": "hand"
+     },
+     {
+      "text": "[Give him dried meat.]",
+      "if": "has_item('meat_dried')",
+      "do": [
+       "take('meat_dried')"
+      ],
+      "to": "feed"
+     },
+     {
+      "text": "[Give him cooked meat.]",
+      "if": "has_item('meat_cooked') and not has_item('meat_dried')",
+      "do": [
+       "take('meat_cooked')"
+      ],
+      "to": "feed"
+     },
+     {
+      "text": "[Open a tin for him.]",
+      "if": "has_item('canned_food')",
+      "do": [
+       "take('canned_food')"
+      ],
+      "to": "feed"
+     },
+     {
+      "text": "[Animals] [Sit down beside him and wait.]",
+      "skill": [
+       "animals",
+       30
+      ],
+      "to": "sit"
+     },
+     {
+      "text": "GOOD DOG.",
+      "dumb": true,
+      "to": "sit"
+     },
+     {
+      "text": "[Leave him to it.]",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "feed": {
+    "text": "He eats without snatching, which must cost him something, and drinks what you pour into your palm. Then he goes back to the rock, noses the boot once, very gently, and stands there. It takes a long minute. When he turns round he walks to your side and sits down on your left, facing outward. You have been given a job, and so has he.",
+    "options": [
+     {
+      "text": "Come on, Brass.",
+      "if": "companions() < 2",
+      "do": [
+       "add_companion('brass')",
+       "quest_set('comp_brass', 10)"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "[You already lead two. Leave him at his post for now.]",
+      "if": "companions() >= 2",
+      "to": "end"
+     },
+     {
+      "text": "[Not yet.]",
+      "to": "end"
+     }
+    ]
+   },
+   "sit": {
+    "text": "You sit. After a while he sighs, the way big dogs do, and puts his chin on your boot. You stay like that until the light changes. When you get up, he gets up. He looks at the rock once more. Then he looks where you are looking.",
+    "options": [
+     {
+      "text": "Come on, Brass.",
+      "if": "companions() < 2",
+      "do": [
+       "add_companion('brass')",
+       "quest_set('comp_brass', 10)"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "[You already lead two. Leave him at his post for now.]",
+      "if": "companions() >= 2",
+      "to": "end"
+     },
+     {
+      "text": "[Not yet.]",
+      "to": "end"
+     }
+    ]
+   },
+   "back": {
+    "text": "Brass is lying in the sun by the pump house fence with one ear turned toward the hatch. The ear finds you before the rest of him does. Then the tail.",
+    "options": [
+     {
+      "text": "Come on, Brass.",
+      "if": "companions() < 2",
+      "do": [
+       "add_companion('brass')"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "[You lead two already. Scratch his ears and go.]",
+      "if": "companions() >= 2",
+      "to": "end"
+     },
+     {
+      "text": "[Let him sleep.]",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "kept": {
+    "text": "Brass gets up from the bunkhouse step and leans on you, hard, for some time. Then he goes back to the step and lies down facing the well. He has a job.",
+    "options": [
+     {
+      "text": "[Scratch his ears and go.]",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "party": {
+    "text": [
+     {
+      "if": "loyalty('brass') >= 75",
+      "text": "Brass leans his whole weight against your leg and looks up. It is not a question. It is a report: all present."
+     },
+     {
+      "text": "Brass looks up at you and waits."
+     }
+    ],
+    "options": [
+     {
+      "text": "[See how he is.]",
+      "to": "p_how"
+     },
+     {
+      "text": "[Look at the tag on his collar.]",
+      "if": "quest('comp_brass') == 10",
+      "to": "tag"
+     },
+     {
+      "text": "[Scratch his ears.]",
+      "once": true,
+      "to": "p_ears"
+     },
+     {
+      "text": "[Check his paws.]",
+      "once": true,
+      "to": "p_paws"
+     },
+     {
+      "text": "[Decide how he should fight.]",
+      "do": [
+       "window('companions')"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "Stay.",
+      "if": "not comp_waiting('brass')",
+      "do": [
+       "comp_wait('brass')"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "Come.",
+      "if": "comp_waiting('brass')",
+      "do": [
+       "comp_wait('brass', false)"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "Go on. Home. The pump house.",
+      "to": "part"
+     },
+     {
+      "text": "[Leave him be.]",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "p_how": {
+    "text": [
+     {
+      "if": "flag('brass_whistle')",
+      "text": "He is well. He keeps glancing at the pocket where the whistle is, in case you have forgotten you own it."
+     },
+     {
+      "text": "A grey muzzle, old scars on the forelegs from somebody else's rubble, a nose that never stops working. He is in better condition than you are."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Good dog.]",
+      "to": "party"
+     }
+    ]
+   },
+   "p_ears": {
+    "text": "He leans into it until you are holding up most of a dog.",
+    "options": [
+     {
+      "text": "[Enough. For now.]",
+      "do": [
+       "loyalty('brass', 3)"
+      ],
+      "to": "party"
+     }
+    ]
+   },
+   "p_paws": {
+    "text": "A thorn, deep in the left fore. He lets you take it out, and licks your hand afterwards to show there are no hard feelings.",
+    "options": [
+     {
+      "text": "[Good dog.]",
+      "do": [
+       "loyalty('brass', 3)"
+      ],
+      "to": "party"
+     }
+    ]
+   },
+   "tag": {
+    "text": "K-117. BRASS. You turn the tag over. On the back, scratched with a nail by somebody who had nothing but a nail: HAUER. KREUZWEG, BY THE WELL. Somebody expected to be found, or expected the dog to be.",
+    "options": [
+     {
+      "text": "[Let the tag fall back.]",
+      "do": [
+       "quest_set('comp_brass', 20)"
+      ],
+      "to": "party"
+     }
+    ]
+   },
+   "part": {
+    "text": "He tilts his head. He knows the word 'home'. He is not sure you mean it.",
+    "options": [
+     {
+      "text": "Home, Brass. Go on.",
+      "do": [
+       "remove_companion('brass')"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "No. Stay with me.",
+      "to": "party"
+     }
+    ]
+   }
+  }
+ },
+ "comp_lene": {
+  "name": "Lene Hauer",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "flag('brass_left')",
+    "to": "has"
+   },
+   {
+    "if": "quest_done('comp_brass')",
+    "to": "let"
+   },
+   {
+    "if": "quest('comp_brass') >= 10 and comp_here('brass')",
+    "to": "see"
+   },
+   {
+    "if": "flag('brass_dead')",
+    "to": "dead"
+   },
+   {
+    "if": "flag('lene_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A girl of fourteen or so is hauling a bucket that is slightly too big for her. \"Water's two tokens a skin if you're buying, and free if you carry mine as far as the bunkhouse. Nobody ever carries it.\"",
+    "do": [
+     "set_flag('lene_met')"
+    ],
+    "options": [
+     {
+      "text": "You keep looking at the gate. Who are you waiting for?",
+      "to": "wait"
+     },
+     {
+      "text": "[Carry the bucket.]",
+      "once": true,
+      "to": "carry"
+     },
+     {
+      "text": "Not thirsty.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "carry": {
+    "text": "\"Huh,\" she says, at the bunkhouse door. \"Somebody did.\"",
+    "options": [
+     {
+      "text": "Who are you waiting for, at the gate?",
+      "to": "wait"
+     },
+     {
+      "text": "Take care.",
+      "do": [
+       "karma_add(1)"
+      ],
+      "to": "end"
+     }
+    ]
+   },
+   "wait": {
+    "text": "My father. Jost Hauer. He went up to the old Morgenstern trial workings south of Eisenheim, eleven days ago, after copper, with the dog. He's been longer. He's never been longer without word. If you pass that way: he's the one who whistles through his teeth, and the dog's the one who thinks he's in charge.",
+    "options": [
+     {
+      "text": "If I see either of them, I will say you asked.",
+      "to": "end"
+     }
+    ]
+   },
+   "hub": {
+    "text": "No word yet. He's been longer. ...Did you want water?",
+    "options": [
+     {
+      "text": "Tell me about your father again.",
+      "to": "wait"
+     },
+     {
+      "text": "No. Take care.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "see": {
+    "text": "The bucket goes over. \"Brass! BRASS!\" The dog crosses the yard in four bounds and all but knocks her into the well, and for a moment she is only a girl with a dog. Then she looks past him, at the gate, at the road behind you. There is nobody on it. She looks at you. She knows already. She wants to hear it said by somebody.",
+    "options": [
+     {
+      "text": "The adit came down on him. It was quick. Brass stayed and tried to dig him out. He would not leave until I came.",
+      "to": "see2"
+     },
+     {
+      "text": "[Lie] He is hurt, up at the workings. He sent the dog ahead.",
+      "to": "lie"
+     }
+    ]
+   },
+   "lie": {
+    "text": "Her face opens. Then she looks at the dog, who is not pulling toward the gate, not whining, not doing one of the things he would do. It closes again. \"Don't,\" she says. \"Father taught Brass not to lie. I don't see why you get to.\"",
+    "options": [
+     {
+      "text": "...The adit came down. It was quick. I am sorry.",
+      "do": [
+       "deed('lie')"
+      ],
+      "to": "see2"
+     }
+    ]
+   },
+   "see2": {
+    "text": "She does not cry where you can see it. She takes hold of the brass tag, turns it over, and reads her own name on the back in her father's scratching. \"He put that on in case. He said the dog would always get home, even if he didn't.\" Brass sits down between the two of you, exactly between, and looks from one to the other.",
+    "options": [
+     {
+      "text": "He is yours. He came home; that was the job.",
+      "if": "loyalty('brass') < 80",
+      "to": "take"
+     },
+     {
+      "text": "He is yours. He came home; that was the job.",
+      "if": "loyalty('brass') >= 80",
+      "to": "choose"
+     },
+     {
+      "text": "I would like him to stay with me, if you will allow it. My road is not finished.",
+      "to": "letgo"
+     }
+    ]
+   },
+   "take": {
+    "text": "\"Come on, then, you old fool.\" Brass goes to her. At the corner of the bunkhouse he stops and looks back at you once, for as long as it takes. Then he follows her bucket home. You find you are standing with your left hand a little way out from your side, where his head used to be.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "do": [
+       "quest_set('comp_brass', 100)",
+       "comp_leave('brass', 'left')",
+       "karma_add(3)"
+      ],
+      "to": "end"
+     }
+    ]
+   },
+   "choose": {
+    "text": "She takes two steps toward the bunkhouse and whistles through her teeth, the way her father must have. Brass stands up. He looks at her. He looks at you. He sits down again, on your left, facing outward. Lene watches this for a while. \"Huh,\" she says, in a small voice. \"He's got a job.\"",
+    "options": [
+     {
+      "text": "[Say nothing.]",
+      "to": "letgo2"
+     }
+    ]
+   },
+   "letgo": {
+    "text": "She looks at the dog for a long time, and the dog looks at you. \"He walks on your left. He only ever did that for Father.\" She wipes her nose on her sleeve, angrily.",
+    "options": [
+     {
+      "text": "[Wait.]",
+      "to": "letgo2"
+     }
+    ]
+   },
+   "letgo2": {
+    "text": "She unties something from her wrist: a tin whistle on a bootlace, bitten flat at the mouthpiece. \"That's his. Father's. Brass comes to it through anything. You bring him back here when it's done. Both of you. That's the price.\" She picks up the empty bucket. \"And he gets the fat off the meat, not the bone. The bone makes him sick.\"",
+    "options": [
+     {
+      "text": "Both of us. I promise.",
+      "do": [
+       "set_flag('brass_whistle')",
+       "quest_set('comp_brass', 101)",
+       "loyalty('brass', 25)"
+      ],
+      "to": "end"
+     }
+    ]
+   },
+   "has": {
+    "text": "Brass is lying across the bunkhouse step. Lene wears her father's tag on a string round her neck. \"He walks me to the well every morning. He counts the buckets. I swear he does.\"",
+    "options": [
+     {
+      "text": "He would.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "let": {
+    "text": "\"Is he eating? The fat, not the bone.\" She scratches Brass behind the ear without having to ask which ear.",
+    "options": [
+     {
+      "text": "He is eating.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "dead": {
+    "text": "You tell her about both of them. She listens to the end without moving. \"Then they're together,\" she says, and goes back to the well, because the water still has to be carried.",
+    "options": [
+     {
+      "text": "[Leave her be.]",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   }
+  }
+ },
+ "comp_ada": {
+  "name": "Ada Flint",
+  "portrait": "ada_flint",
+  "start": [
+   {
+    "if": "companion('ada_flint')",
+    "to": "party"
+   },
+   {
+    "if": "comp_known('ada_flint')",
+    "to": "back"
+   },
+   {
+    "if": "flag('rp_cage_open')",
+    "to": "out"
+   },
+   {
+    "if": "flag('ada_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A woman is sitting cross-legged on the straw, tossing a pebble and catching it without looking. \"Don't tell me. New face, sound boots, no collar. You're either buying or lost. If you're buying: I'm the bargain. If you're lost: I'm still the bargain, I just cost more.\"",
+    "do": [
+     "set_flag('ada_met')"
+    ],
+    "options": [
+     {
+      "text": "Who are you?",
+      "to": "who"
+     },
+     {
+      "text": "Why are you in a cage?",
+      "to": "why"
+     },
+     {
+      "text": "What would it take to get you out?",
+      "to": "how"
+     },
+     {
+      "text": "LADY IN BOX.",
+      "dumb": true,
+      "to": "dumb1"
+     },
+     {
+      "text": "Not my business.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "dumb1": {
+    "text": "\"Lady in box,\" she agrees. \"Lady would like out of box. Shiny key, big man's locker, up the hill. You fetch key, lady gives you...\" She pats her pockets, which are empty. \"...her sincere gratitude. It's worth more than it sounds. Slightly.\"",
+    "options": [
+     {
+      "text": "I GET KEY.",
+      "dumb": true,
+      "to": "end"
+     }
+    ]
+   },
+   "who": {
+    "text": "Ada Flint. Until last spring I held a Rust Crown on the Line: forty wagons, two hundred souls, one very nice chair. Then my second sold me to Red Gero Falk for the chair, and Falk parked me here with Krall until the price is right. Don't look sorry. I'd have sold him first if I'd thought of it.",
+    "options": [
+     {
+      "text": "Go on.",
+      "to": "hub"
+     }
+    ]
+   },
+   "why": {
+    "text": "Because I'm worth something. The mechanic in here with me is worth more, which stings. Krall can't decide whether to sell me back to the Line, on to Falk, or to the Directorate, who'd pay just to stop me talking. While he thinks, I count his guards. Nine. Two sober.",
+    "options": [
+     {
+      "text": "Go on.",
+      "to": "hub"
+     }
+    ]
+   },
+   "how": {
+    "text": "A key. New brass, on a loop of fuel hose, in Krall's footlocker. Or a decent pick and steady hands; that padlock's the only quality item in the camp, and I'd know. I'd do it myself, but they took my hairpins, which is frankly an insult to the profession. Open that door and I walk with you: my eyes, my hands, an honest half of everything I lift. I never cheat a partner.",
+    "options": [
+     {
+      "text": "I will think about it.",
+      "to": "hub"
+     }
+    ]
+   },
+   "hub": {
+    "text": "Still here. Still the bargain. Found a key yet?",
+    "options": [
+     {
+      "text": "Who are you, exactly?",
+      "once": true,
+      "to": "who"
+     },
+     {
+      "text": "Why does Krall keep you?",
+      "once": true,
+      "to": "why"
+     },
+     {
+      "text": "What would it take to get you out?",
+      "to": "how"
+     },
+     {
+      "text": "Not yet.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "out": {
+    "text": "She is on her feet before the door has finished swinging. \"Well. Look at that. A person of their word, in Rustpit; I'll have the date carved somewhere.\" She rolls her shoulders. \"Terms, then. I walk with you. Half of what I lift is yours and I say what I've lifted. You don't sell me, you don't cheat me of a share, and you don't take the grey oath while I'm standing next to you. Break one and I'm smoke. Deal?\"",
+    "do": [
+     "set_flag('ada_met')"
+    ],
+    "options": [
+     {
+      "text": "Deal.",
+      "if": "companions() < 2",
+      "do": [
+       "add_companion('ada_flint')",
+       "quest_set('comp_ada', 10)"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "Deal. But I lead two already. Wait for me.",
+      "if": "companions() >= 2",
+      "to": "out_wait"
+     },
+     {
+      "text": "Not yet.",
+      "to": "end"
+     }
+    ]
+   },
+   "out_wait": {
+    "text": "\"Here? In Rustpit?\" She thinks about it. \"Fine. By the cage. It's the one place nobody looks for an escaped prisoner.\"",
+    "options": [
+     {
+      "text": "I will be back.",
+      "to": "end"
+     }
+    ]
+   },
+   "back": {
+    "text": "\"Look who's remembered where they left me.\" She is sitting where she can see both doors. \"I've been honest for days. It's exhausting. Tell me you've got work.\"",
+    "options": [
+     {
+      "text": "I have work. Come on.",
+      "if": "companions() < 2",
+      "do": [
+       "add_companion('ada_flint')"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "Not while I lead two others.",
+      "if": "companions() >= 2",
+      "to": "end"
+     },
+     {
+      "text": "Soon.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "party": {
+    "text": [
+     {
+      "if": "loyalty('ada_flint') >= 75",
+      "text": "What do you need, partner? And I don't use that word. Ask anyone I've robbed."
+     },
+     {
+      "if": "loyalty('ada_flint') < 30",
+      "text": "What."
+     },
+     {
+      "text": "What's the job?"
+     }
+    ],
+    "options": [
+     {
+      "text": "How are you holding up?",
+      "to": "p_how"
+     },
+     {
+      "text": "Tell me about the crown.",
+      "if": "quest('comp_ada') == 10 and loyalty('ada_flint') >= 55",
+      "to": "q1"
+     },
+     {
+      "text": "Tell me about the crown.",
+      "if": "quest('comp_ada') == 10 and loyalty('ada_flint') < 55",
+      "to": "q_notyet"
+     },
+     {
+      "text": "Where is the crown, again?",
+      "if": "quest('comp_ada') == 20 or quest('comp_ada') == 30",
+      "to": "q_where"
+     },
+     {
+      "text": "How much have you lifted since we met?",
+      "once": true,
+      "to": "p_count"
+     },
+     {
+      "text": "What am I worth, by your count?",
+      "to": "p_think"
+     },
+     {
+      "text": "How do we fight? Show me your orders.",
+      "do": [
+       "window('companions')"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "Wait here until I come back.",
+      "if": "not comp_waiting('ada_flint')",
+      "do": [
+       "comp_wait('ada_flint')"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "Come on. We are moving.",
+      "if": "comp_waiting('ada_flint')",
+      "do": [
+       "comp_wait('ada_flint', false)"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "Get yourself to the Slip Road in Kreuzweg. I will find you there.",
+      "to": "part"
+     },
+     {
+      "text": "Never mind.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "p_how": {
+    "text": [
+     {
+      "if": "quest_done('comp_ada')",
+      "text": "No chair, no cage, no debts but the one I chose. I keep patting my pockets for whatever's missing. Nothing is. It's unsettling."
+     },
+     {
+      "text": "Fed, out of the cage, and nobody's sold me all week. By my standards this is a holiday."
+     }
+    ],
+    "options": [
+     {
+      "text": "Good.",
+      "to": "party"
+     }
+    ]
+   },
+   "p_count": {
+    "text": "\"From you? Nothing. From people near you: nine tokens, a comb, half a sausage and a very small key that opens I don't know what.\" She counts out four and a half tokens into your hand, and then, after a struggle, the bigger half of the sausage.",
+    "options": [
+     {
+      "text": "...Thank you.",
+      "do": [
+       "give('coin', 4)",
+       "loyalty('ada_flint', 3)"
+      ],
+      "to": "party"
+     }
+    ]
+   },
+   "p_think": {
+    "text": [
+     {
+      "if": "loyalty('ada_flint') >= 75",
+      "text": "Can't price you. Tried. It annoys me more than I can say."
+     },
+     {
+      "if": "loyalty('ada_flint') < 30",
+      "text": "Less every day. I'd sell while there's still a market."
+     },
+     {
+      "text": "More than you carry and less than you think. Same as everybody. Ask me again when you've had the chance to cheat me and haven't."
+     }
+    ],
+    "options": [
+     {
+      "text": "Fair.",
+      "to": "party"
+     }
+    ]
+   },
+   "q_notyet": {
+    "text": "Buy me a drink, live a month, then ask. I don't tell where the good stuff's buried to people I met through bars. Cage bars, in your case.",
+    "options": [
+     {
+      "text": "All right.",
+      "to": "party"
+     }
+    ]
+   },
+   "q1": {
+    "text": "\"The chair's a chair. The crown's the thing: a ring gear off a shunting engine, every tooth filed to a point. Whoever holds it can stand up in the Court of Crowns at Kingsyard and be heard. My second's sitting in my chair wearing a copy. I know it's a copy, because I buried the real one the night before they took me.\" She grins, for once without calculating anything. \"Kreuzweg. Behind the bunkhouse, under a pile of sacks that's been 'awaiting collection' for a year. I pay the keeper not to collect it.\"",
+    "options": [
+     {
+      "text": "And when you have it?",
+      "to": "q2"
+     }
+    ]
+   },
+   "q2": {
+    "text": "\"Then I walk into the Court and I've three choices. Claim the chair back. Sell the claim to the highest bidder, which will be my second, sweating. Or melt the thing down in front of all seven and watch their faces.\" She catches the pebble. \"I change my mind about which every night. Come and help me pick?\"",
+    "options": [
+     {
+      "text": "Kreuzweg first. Then Kingsyard.",
+      "do": [
+       "quest_set('comp_ada', 20)",
+       "loyalty('ada_flint', 5)"
+      ],
+      "to": "party"
+     }
+    ]
+   },
+   "q_where": {
+    "text": [
+     {
+      "if": "quest('comp_ada') == 30",
+      "text": "Under my arm, where it's staying. Next stop Kingsyard, the Court of Crowns. Seven chairs, one boiler plate, and a man in my seat who's about to have a very bad afternoon."
+     },
+     {
+      "text": "Kreuzweg, north side of the Slip Road bunkhouse, the sack pile against the wall. Fourth sack. I'm coming with you; nobody digs that up but me."
+     }
+    ],
+    "options": [
+     {
+      "text": "Right.",
+      "to": "party"
+     }
+    ]
+   },
+   "part": {
+    "text": "You're parking me. Fine. The Slip Road in Kreuzweg; they owe me a room. Don't leave it too long, I get ideas when I'm idle.",
+    "options": [
+     {
+      "text": "Go. I will find you there.",
+      "do": [
+       "remove_companion('ada_flint')"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "No. Stay.",
+      "to": "party"
+     }
+    ]
+   }
+  }
+ },
+ "comp_herald": {
+  "name": "Herald of the Court",
+  "portrait": "m_raider",
+  "start": [
+   {
+    "if": "flag('ada_took_seal') and not flag('ada_seal_back')",
+    "to": "seal"
+   },
+   {
+    "if": "quest_done('comp_ada')",
+    "to": "done"
+   },
+   {
+    "if": "quest('comp_ada') >= 30 and comp_here('ada_flint')",
+    "to": "court"
+   },
+   {
+    "to": "early"
+   }
+  ],
+  "nodes": {
+   "early": {
+    "text": "The Court of Crowns sits when a crown calls it. Seven chairs, seven crowns, one boiler plate. You've no crown. Come back with one, or with somebody who has.",
+    "options": [
+     {
+      "text": "I will.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "court": {
+    "text": "The herald looks at what Ada has under her arm and loses his place in the day. He beats the boiler plate with a coupling pin until the yard goes quiet. Seven chairs fill. In the fourth sits a soft-faced man in a crown that is very slightly too new, who has gone the colour of putty. \"Crown Flint,\" the herald says. \"Thought dead. Sold, anyway. The Court hears you.\" Ada looks at you. \"Well? You've carried it this far. What am I?\"",
+    "options": [
+     {
+      "text": "A queen. Take your chair back.",
+      "to": "claim"
+     },
+     {
+      "text": "A businesswoman. Sell him the claim, and make it hurt.",
+      "to": "sell"
+     },
+     {
+      "text": "Free. Melt it, and let them watch.",
+      "to": "melt"
+     },
+     {
+      "text": "That one is yours to answer.",
+      "to": "own"
+     }
+    ]
+   },
+   "own": {
+    "text": "She looks at the gear for a long moment, and for once her lips are not moving; she is not counting. \"Free,\" she says. \"Let's try free. I've done everything else.\"",
+    "options": [
+     {
+      "text": "[Follow her to the forge.]",
+      "to": "melt"
+     }
+    ]
+   },
+   "claim": {
+    "text": "\"Chair,\" Ada says. The soft-faced man gets out of it. Nobody helps him. She sits, tries the arms, and gets up again at once. \"Right. It keeps. A crown can be late; it's everyone else who has to be on time.\" To the Court: \"I've a road to finish with this one. Touch my wagons while I'm gone and I'll know, because I've counted them.\" The herald writes it down. Nobody laughs. That is how you know she is a crown again.",
+    "options": [
+     {
+      "text": "Your Majesty.",
+      "do": [
+       "quest_set('comp_ada', 100)",
+       "loyalty('ada_flint', 20)",
+       "rep_add('scrap_kings', 8)"
+      ],
+      "to": "end"
+     }
+    ]
+   },
+   "sell": {
+    "text": "It takes her four minutes. The soft-faced man pays four hundred tokens for a ring gear he already pretends to own, and thanks her for it. Ada counts the money twice, in front of all seven, and splits it on the boiler plate into two stacks. She pushes one toward you. \"Half. I said half.\" She is watching your hands.",
+    "options": [
+     {
+      "text": "[Take your half.]",
+      "do": [
+       "give('coin', 200)",
+       "quest_set('comp_ada', 101)",
+       "loyalty('ada_flint', 15)"
+      ],
+      "to": "sold"
+     },
+     {
+      "text": "[Take both stacks.] My fee, for the cage.",
+      "do": [
+       "give('coin', 400)",
+       "quest_set('comp_ada', 101)",
+       "deed('cheat_ada')"
+      ],
+      "to": "sold_cheat"
+     },
+     {
+      "text": "[Push your stack back.] Keep it. You were the one in the cage.",
+      "do": [
+       "quest_set('comp_ada', 101)",
+       "loyalty('ada_flint', 25)"
+      ],
+      "to": "sold_gift"
+     }
+    ]
+   },
+   "sold": {
+    "text": "\"Pleasure doing business,\" she tells the Court, and to you, more quietly: \"First time I ever sold something that was actually mine. Feels strange. I might do it again.\"",
+    "options": [
+     {
+      "text": "[Leave the Court.]",
+      "to": "end"
+     }
+    ]
+   },
+   "sold_cheat": {
+    "text": "She watches the second stack go into your pack. Her face does nothing at all; she has had a great deal of practice. \"There it is,\" she says pleasantly. \"I did wonder when.\"",
+    "options": [
+     {
+      "text": "[Leave the Court.]",
+      "to": "end"
+     }
+    ]
+   },
+   "sold_gift": {
+    "text": "She stares at the stack as if it might be a trap. \"...Nobody does that. That is not a thing people do.\" She takes it, slowly. \"I'm going to owe you. I hate owing. I'm going to be unbearable about it.\"",
+    "options": [
+     {
+      "text": "[Leave the Court.]",
+      "to": "end"
+     }
+    ]
+   },
+   "melt": {
+    "text": "There is a forge at the end of the yard. Ada walks the crown down to it in front of all seven, puts it in herself, and stands there while the teeth go soft and the ring sags and two hundred years of somebody's best steel becomes a puddle the colour of a sunset. The soft-faced man has started to cry; his copy is now a copy of nothing. \"There,\" Ada says. \"Nobody's. Try selling me now.\" She is shaking slightly. She would like you not to notice.",
+    "options": [
+     {
+      "text": "[Do not notice.]",
+      "do": [
+       "quest_set('comp_ada', 102)",
+       "loyalty('ada_flint', 25)",
+       "karma_add(2)"
+      ],
+      "to": "end"
+     }
+    ]
+   },
+   "seal": {
+    "text": "The herald eyes you. \"You'd be the somebody. A woman came through at a dead run, put this on the boiler plate, and said a somebody would be along, and angry, and that it wasn't personal.\" Under his hand is a disc of black steel. \"The Court holds lost property against a handling fee. Two hundred.\"",
+    "options": [
+     {
+      "text": "[Pay 200 tokens.]",
+      "cost": 200,
+      "do": [
+       "give('seal_passage')",
+       "set_flag('ada_seal_back')"
+      ],
+      "to": "seal2"
+     },
+     {
+      "text": "[Intimidate] That disc opens a door your whole Line could fall through. Hand it over.",
+      "skill": [
+       "intimidation",
+       55
+      ],
+      "do": [
+       "give('seal_passage')",
+       "set_flag('ada_seal_back')"
+      ],
+      "fail": "seal_no",
+      "to": "seal2"
+     },
+     {
+      "text": "Keep it warm.",
+      "to": "end"
+     }
+    ]
+   },
+   "seal_no": {
+    "text": "\"Two hundred,\" the herald repeats, to the coupling pin.",
+    "options": [
+     {
+      "text": "...",
+      "to": "seal"
+     }
+    ]
+   },
+   "seal2": {
+    "text": "He slides it across the plate. It is still slightly warm, as if somebody had held it for a long time before putting it down.",
+    "options": [
+     {
+      "text": "[Take the seal.]",
+      "to": "end"
+     }
+    ]
+   },
+   "done": {
+    "text": "Court's adjourned. Mind the boiler plate; it's still ringing.",
+    "options": [
+     {
+      "text": "Good day.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   }
+  }
+ },
+ "comp_brehm": {
+  "name": "Tilo Brehm",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "if": "quest('comp_mara') >= 30",
+    "to": "after"
+   },
+   {
+    "if": "comp_here('mara_voss')",
+    "to": "with"
+   },
+   {
+    "to": "alone"
+   }
+  ],
+  "nodes": {
+   "alone": {
+    "text": "Boots? Heels are six tokens, soles ten, and I don't do miracles. ...You're looking at the coat. Everyone looks at the coat. It's just a coat.",
+    "options": [
+     {
+      "text": "Mara Voss wants to know what became of the Lower Ward.",
+      "to": "alone2"
+     },
+     {
+      "text": "Only passing.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "alone2": {
+    "text": "The awl stops. \"Then Dr. Voss can come and ask. I'll say it to her face or not at all. I owe her that much. She is the only one of us who ever put the pen down.\"",
+    "options": [
+     {
+      "text": "I will bring her.",
+      "to": "end"
+     }
+    ]
+   },
+   "with": {
+    "text": "The awl stops. \"Dr. Voss.\" He stands, and it is a second before he remembers that he no longer has to. \"I wondered when. I kept it. I knew one of us would want it some day, and I hoped it would be you.\" From under the bench he takes a ledger page folded in oilcloth.",
+    "options": [
+     {
+      "text": "Read it.",
+      "to": "reg"
+     }
+    ]
+   },
+   "reg": {
+    "text": "\"Admissions, Lower Ward, on your signature. Forty.\" He does not need to look at the page. \"Twenty-one died in the first year; 'treatment' was Dr. Reuss finding out what the change could be made to do. Nineteen are alive. They are kept, and studied, and very quiet; one learns to be. The other beds were filled again after you left. There are forty in there today. There are always forty.\" Mara has not moved. \"Ward Sister Kolb holds the keys. She follows paper, Doctor. She never followed anything else. If the paper said open the door, she would open the door.\"",
+    "options": [
+     {
+      "text": "What paper would say that?",
+      "to": "paper"
+     }
+    ]
+   },
+   "paper": {
+    "text": "A Form 9 can be revoked by the surgeon who certified it. Standing Order 9, paragraph 4. In fourteen years nobody ever did, so nobody ever struck the paragraph out. And the major who commands the garrison, Wieland, has never once been below stairs. He signs for the ward every month. Somebody could show him what he signs for.",
+    "options": [
+     {
+      "text": "Thank you, Brehm.",
+      "do": [
+       "quest_set('comp_mara', 30)",
+       "discover('bastion_halden')"
+      ],
+      "to": "end"
+     }
+    ]
+   },
+   "after": {
+    "text": "Is it done? ...No. Don't tell me. Tell me when it's done.",
+    "options": [
+     {
+      "text": "Soon.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   }
+  }
+ },
+ "comp_ward": {
+  "name": "Ward Sister Kolb",
+  "portrait": "f_soldier",
+  "start": [
+   {
+    "if": "quest_done('comp_mara')",
+    "to": "done"
+   },
+   {
+    "if": "comp_here('mara_voss')",
+    "to": "with"
+   },
+   {
+    "to": "alone"
+   }
+  ],
+  "nodes": {
+   "alone": {
+    "text": "Lower Ward. No visitors, no deliveries, no inquiries. If you have a form, show it. If you have a question, you have the wrong door.",
+    "options": [
+     {
+      "text": "I will be back, with someone you know.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "with": {
+    "text": "The Ward Sister's pen stops. \"Surgeon Voss.\" It is not a greeting; it is an entry. \"You are listed as absent without leave. You are also still listed as certifying surgeon for forty of my beds. Nobody ever amended it. I did point that out.\" Behind her is a steel door with a hatch in it. Behind the hatch somebody is humming, very quietly, and stops.",
+    "options": [
+     {
+      "text": "Mara. Revoke them.",
+      "to": "revoke"
+     },
+     {
+      "text": "[Persuade] Send for Major Wieland. He signs for this ward every month. Let him see what he signs for.",
+      "skill": [
+       "persuasion",
+       50
+      ],
+      "fail": "expose_no",
+      "to": "expose"
+     },
+     {
+      "text": "Give us the ward files. All of them.",
+      "to": "files"
+     },
+     {
+      "text": "Not yet.",
+      "to": "end"
+     }
+    ]
+   },
+   "expose_no": {
+    "text": "The Major does not come below stairs. It is not on his schedule. I keep his schedule.",
+    "options": [
+     {
+      "text": "Then something else.",
+      "to": "with"
+     }
+    ]
+   },
+   "files": {
+    "text": "\"The files?\" For the first time she looks almost relieved. \"The files I can release to the certifying surgeon. There is a form.\" She has it ready. She has had it ready, you suspect, for two years. Mara takes the folders. They are heavy, for paper.",
+    "options": [
+     {
+      "text": "Burn them, Mara. Then nobody in there is certified anything.",
+      "to": "burn"
+     },
+     {
+      "text": "No. Not the files. The door.",
+      "to": "with"
+     }
+    ]
+   },
+   "burn": {
+    "text": "They burn in the ward stove, forty folders, and Mara feeds them in one at a time and reads each name first. When it is done, forty people behind the hatch are legally nobody at all. Kolb locks the stove, and then the door, because no paper has told her otherwise. \"There,\" Mara says. \"Now nobody can prove it but me.\" On the stairs she stops, once, and does not turn round.",
+    "options": [
+     {
+      "text": "[Climb the stairs.]",
+      "do": [
+       "quest_set('comp_mara', 102)",
+       "loyalty('mara_voss', -10)"
+      ],
+      "to": "end"
+     }
+    ]
+   },
+   "revoke": {
+    "text": "Mara takes the pen out of Kolb's hand, and Kolb lets her. \"Standing Order 9, paragraph 4. Revocation by the certifying surgeon. Forty forms.\" She writes VOSS forty times; the hand that signed them the first time does not shake now either. \"The other twenty-one are not mine to revoke.\" \"No,\" says Kolb. She squares the stack and takes the keys from her belt. \"But the ward is established for forty, and I now have twenty-one lawful patients and no surgeon. An under-strength ward is closed and its occupants are discharged. Paragraph 6.\" It is possible that she smiles. It is not on the form.",
+    "options": [
+     {
+      "text": "[Watch the door.]",
+      "to": "revoke2"
+     }
+    ]
+   },
+   "revoke2": {
+    "text": "The steel door opens. They come out slowly, forty of them, into more light than they have seen in years: a man with skin like bark, two sisters who breathe in turns, a young woman with a webbed left hand who looks at Mara and plainly knows her. Nobody runs. They have been patient for a long time, and they are patient now, all the way up the stairs.",
+    "options": [
+     {
+      "text": "[Follow them up.]",
+      "do": [
+       "set_flag('lower_ward_freed')",
+       "quest_set('comp_mara', 100)",
+       "rep_add('directorate', -8)",
+       "karma_add(5)"
+      ],
+      "to": "end"
+     }
+    ]
+   },
+   "expose": {
+    "text": "It takes an hour and a good deal of Kolb's schedule. Major Wieland comes down the stairs with his sleeves rolled, annoyed, and stops being annoyed at the hatch. He is in there eleven minutes. When he comes out he is the colour of his coat. \"I signed for linen,\" he says, to nobody. \"Every month. Linen and lamp oil.\" He turns to Kolb. \"Open it. On my authority. And I want Reuss's name on a charge sheet by evening.\" Mara watches the door open and says nothing at all. Her hand has found the edge of the desk.",
+    "options": [
+     {
+      "text": "[Stand beside her.]",
+      "do": [
+       "set_flag('lower_ward_freed')",
+       "set_flag('lower_ward_exposed')",
+       "quest_set('comp_mara', 101)",
+       "rep_add('directorate', 4)",
+       "karma_add(4)"
+      ],
+      "to": "end"
+     }
+    ]
+   },
+   "done": {
+    "text": "The ward is closed. I have forty empty beds to account for and no form that fits. I find I do not mind as much as I expected.",
+    "options": [
+     {
+      "text": "Good day, Sister.",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   }
+  }
+ }
+}

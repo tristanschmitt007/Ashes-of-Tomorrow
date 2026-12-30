@@ -157,7 +157,10 @@ static func move_cost(c: Dictionary) -> int:
 	return maxi(1, 1 + int(mod(c, "ap_move")))
 
 static func sight(c: Dictionary) -> int:
-	return 6 + attr(c, "PER") * 2 + int(mod(c, "sight"))
+	var v := 6 + attr(c, "PER") * 2 + int(mod(c, "sight"))
+	if c.has("tags") and has_tag(c, "machine") and G.has_mut("static_veil"):      # A08: Static Veil blinds lenses
+		v = maxi(2, int(v * (1.0 - G.Mut.p(G.player, "static_veil", "machine_sight_pct") / 100.0)))
+	return v
 
 static func xp_for_level(l: int) -> int:
 	return l * (l - 1) * 500
@@ -466,10 +469,14 @@ static func item_rarity(inst: Dictionary) -> String:
 
 static func buy_price(c: Dictionary, inst: Dictionary, merchant_markup := 1.4) -> int:
 	var t := float(skill(c, "trading"))
-	return maxi(1, int(round(item_value(inst) * merchant_markup * (1.25 - t / 250.0) * (1.0 - mod(c, "price_pct") / 100.0))))
+	return maxi(1, int(round(item_value(inst) * merchant_markup * (1.25 - t / 250.0) * (1.0 - mod(c, "price_pct") / 100.0) * standing_price(c, true))))
 
 static func sell_price(c: Dictionary, inst: Dictionary) -> int:
 	var t := float(skill(c, "trading"))
 	# never above what the cheapest merchant would charge for the same thing, or trade becomes a money machine
-	var cap := item_value(inst) * (1.25 - t / 250.0) * (1.0 - mod(c, "price_pct") / 100.0) * 0.9
-	return int(floor(minf(cap, item_value(inst) * clampf(0.35 + t / 300.0, 0.2, 0.9) * (1.0 + mod(c, "price_pct") / 100.0))))
+	var cap := item_value(inst) * (1.25 - t / 250.0) * (1.0 - mod(c, "price_pct") / 100.0) * 0.9 * standing_price(c, true)
+	return int(floor(minf(cap, item_value(inst) * clampf(0.35 + t / 300.0, 0.2, 0.9) * (1.0 + mod(c, "price_pct") / 100.0) * standing_price(c, false))))
+
+static func standing_price(c: Dictionary, buying: bool) -> float:
+	## A29: what the trader's faction thinks of the player moves the price (G.fac_price, scripts/systems/factions.gd).
+	return float(G.fac_price(buying)) if is_same(c, G.player) else 1.0

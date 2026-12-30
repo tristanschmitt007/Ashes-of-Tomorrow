@@ -61,7 +61,7 @@ fi
 for name in "${names[@]}"; do
 	src="tests/$name.gd"; log="$LOGDIR/$name.log"; t0=$(date +%s)
 	if [ ! -f "$src" ]; then report FAIL "$name" 0 "no such test: $src"; continue; fi
-	timeout -k 5 "$TMO" "$GODOT" --headless --path . -- --test="$name" > "$log" 2>&1; code=$?
+	timeout -k 5 "$TMO" "$GODOT" --headless --windowed --resolution 1600x900 --path . -- --test="$name" > "$log" 2>&1; code=$?
 	secs=$(( $(date +%s) - t0 ))
 	# the test's own OK line: last literal with the word OK in its source, cut at the first format placeholder
 	marker=$(grep -oE '"[^"]*\bOK\b[^"]*"' "$src" | grep -v -E 'NOT OK|not OK|FAIL|PARTIAL' | tail -1 | tr -d '"' | sed -E 's/%.*$//; s/[[:space:]]+$//')

@@ -14,7 +14,7 @@ const VERSION := 1
 const START_TIME := 4 * 60 + 40            # 04:40 on day 1
 
 var state: Dictionary = {}
-var settings := {"music": 0.7, "sfx": 0.8, "amb": 0.6, "survival": 1, "combat": 1, "permadeath_companions": false, "fullscreen": false, "grade": true, "text_speed": 1}
+var settings := {"music": 0.7, "sfx": 0.8, "amb": 0.6, "survival": 1, "combat": 1, "permadeath_companions": false, "fullscreen": false, "grade": true, "text_speed": 1, "flora": 2}
 var mapview = null                          # current MapView node (set by it)
 var ctx := {}                               # script context: {"actor": char dict of the speaker, "prop": prop dict}
 var _expr := {}
@@ -24,6 +24,7 @@ func _ready() -> void:
 	randomize()
 	load_settings()
 	reset()
+	_quest_boot()      # A28: quest rules listen to quest_changed and time_passed
 
 func reset() -> void:
 	state = {"version": VERSION, "player": {}, "companions": [], "flags": {}, "quests": {}, "rep": {}, "time": START_TIME, "map": "", "spawn": "default",
@@ -161,15 +162,14 @@ func quest_set(id: String, stage: int) -> void:
 	quest_changed.emit(id)
 	changed.emit()
 func rep_add(f: String, n: int) -> void:
-	state["rep"][f] = clampi(rep(f) + n, -100, 100)
-	say("%s reputation %s%d." % [DB.factions.get(f, {}).get("name", f.capitalize()), "+" if n >= 0 else "", n], "good" if n >= 0 else "bad")
-	changed.emit()
+	fac_sys().rep_add(f, n)                 # A29: the change, what rivals and allies make of it, ranks (scripts/systems/factions.gd)
 func karma_add(n: int) -> void:
 	state["karma"] = int(state["karma"]) + n
 func heal(n: int) -> void:
 	player["hp"] = mini(Rules.max_hp(player), int(player["hp"]) + n)
 	changed.emit()
 func hurt(n: int, _dtype := "normal") -> void:
+	if _dtype == "trap": n = Mut.trap_damage(player, n)      # A08: Magnetic Grip draws metal traps
 	player["hp"] = int(player["hp"]) - n
 	say("You take %d damage." % n, "bad")
 	changed.emit()
@@ -180,6 +180,7 @@ func rads(n: int) -> void:
 	if n > 0:
 		Audio.sfx("geiger")
 		if r >= 1: say("You absorb %d rads." % int(r), "bad")
+	sv_rad()      # A10: sickness stage, request "rad_threshold"
 	changed.emit()
 func add_status(id: String, dur := -1) -> void:
 	status_add(player, id, dur)
@@ -193,40 +194,20 @@ func feed(n := 100.0) -> void:
 func rest(hours: float) -> void:
 	pass_time(int(hours * 60), true)
 	say("You rest for %d hours." % int(hours))
-func mutate(id: String) -> void: request.emit("mutation_offer", id)
+func mutate(id: String) -> void: Mut.offer_request(id, "script")      # A08: queued, always voluntary (scripts/systems/mutations.gd)
 func grant_mut(id: String) -> bool: return learn_mutation(player, id)
-func add_companion(id: String) -> void:
-	if companion(id): return
-	if state["companions"].size() >= 2:
-		say("You cannot lead more than two companions."); return
-	var c: Dictionary = make_char(id)
-	c["team"] = "player"
-	c["companion"] = true
-	c["loyalty"] = 50
-	state["companions"].append(c)
-	say("%s joins you." % c["name"], "good")
-	request.emit("companion_joined", id)
-	changed.emit()
-func remove_companion(id: String) -> void:
-	for c in state["companions"]:
-		if c.get("id", "") == id:
-			state["companions"].erase(c)
-			say("%s leaves your group." % c["name"])
-			request.emit("companion_left", id)
-			break
-	changed.emit()
-func loyalty(id: String, n := 0) -> int:
-	for c in state["companions"]:
-		if c.get("id", "") == id:
-			c["loyalty"] = clampi(int(c.get("loyalty", 50)) + n, 0, 100)
-			return int(c["loyalty"])
-	return 0
+# A24: the three companion effects live in scripts/world/ext/companions.gd (static part): limit of two, roster of
+# dismissed companions (they go home and can be asked again), loyalty with consequences.
+func add_companion(id: String) -> void: comp_lib().recruit(id)
+func remove_companion(id: String) -> void: comp_lib().dismiss(id)
+func loyalty(id: String, n := 0) -> int: return comp_lib().loyalty(id, n)
 func goto_map(map_id: String, spawn := "default") -> void: request.emit("map", {"map": map_id, "spawn": spawn})
 func world_map() -> void: request.emit("worldmap", null)
 func barter(merchant_id := "") -> void: request.emit("barter", merchant_id)
 func dialogue(id: String) -> void: request.emit("dialogue", {"id": id})
 func start_combat(team := "") -> void: request.emit("combat", team)
 func set_hostile(team: String, v := true) -> void:
+	fac_sys().on_set_hostile(team, v)       # A29: an attack on peaceful faction people becomes a crime with witnesses
 	state["hostile"][team] = v
 	if mapview != null and is_instance_valid(mapview) and mapview.has_method("refresh_hostility"): mapview.refresh_hostility()
 func sfx(id: String) -> void: Audio.sfx(id)
@@ -242,7 +223,9 @@ func discover(loc: String) -> void:
 	if not state["world"]["known"].has(loc):
 		state["world"]["known"][loc] = true
 		say("Marked on your map: %s" % DB.locations.get(loc, {}).get("name", loc), "quest")
-func ending(id: String) -> void: request.emit("ending", id)
+func ending(id: String) -> void:
+	comp_lib().on_ending(id)         # A24: companions who turn on the player at this ending (flags for the epilogues)
+	request.emit("ending", id)
 func window(name: String) -> void: request.emit("window", name)
 func show_text(title: String, text: String) -> void: request.emit("text", {"title": title, "text": fmt(text)})
 func spawn(tpl: String, x: int, y: int, team := "") -> void: request.emit("spawn", {"tpl": tpl, "x": x, "y": y, "team": team})
@@ -367,6 +350,7 @@ func learn_mutation(c: Dictionary, id: String) -> bool:
 	if c == player:
 		say("Your body changes. You gain the mutation %s%s." % [md.get("name", id), "" if act else " (dormant)"], "mut")
 		Audio.sfx("mutate")
+	Mut.learned(c, id)      # A08: stability tier, charges
 	c["hp"] = mini(int(c["hp"]), Rules.max_hp(c))
 	changed.emit()
 	return true
@@ -498,6 +482,9 @@ func equip(c: Dictionary, it: Dictionary, slot := "") -> bool:
 	## but must fit the item (weapons: weapon / weapon2, armour: its own slot).
 	var want := slot_for(it)
 	if want == "": return false
+	if c.get("no_gear", false):      # A24: Brass and Pip carry things but cannot use weapons or armour
+		say("%s cannot use that." % c.get("name", "Your companion"), "bad")
+		return false
 	var auto := slot == ""
 	if auto: slot = want
 	elif slot != want and not (want == "weapon" and slot == "weapon2"): return false
@@ -561,8 +548,7 @@ func use_item(c: Dictionary, it: Dictionary) -> bool:
 	if u.has("fatigue"): c["fatigue"] = maxf(0.0, float(c.get("fatigue", 0)) - float(u["fatigue"]))
 	for s in u.get("cure", []): c["statuses"].erase(s)
 	for s in u.get("status", []): status_add(c, s[0], int(s[1]) if s.size() > 1 else -1)
-	if u.has("addict") and c == player and randf() * 100.0 < float(u["addict"]) - Rules.attr(c, "WIL") * 2:
-		status_add(c, "addicted", 2000); say("You crave more. You have become addicted.", "bad")
+	sv_used(c, it["id"], u)      # A10: dependency per chem family ("addict"), bad water, medicines acting on related conditions
 	if c == player and u.has("do"): run(u["do"])
 	Audio.sfx(u.get("sfx", "pickup"))
 	remove_inst(c, it, 1)
@@ -572,23 +558,9 @@ func use_item(c: Dictionary, it: Dictionary) -> bool:
 func pass_time(minutes: int, resting := false) -> void:
 	if minutes <= 0: return
 	state["time"] = int(state["time"]) + minutes
-	var h := minutes / 60.0
-	var lvl := int(settings["survival"])
-	for c in party():
-		if int(c["hp"]) <= 0: continue
-		var regen := h * (Rules.attr(c, "END") / 3.0 + Rules.mod(c, "regen")) * (3.0 if resting else 0.5)
-		c["hp"] = mini(Rules.max_hp(c), int(c["hp"]) + int(regen))
-	if lvl > 0:
-		var k := 0.6 if lvl == 1 else 1.0
-		player["hunger"] = minf(100.0, float(player["hunger"]) + h * 2.2 * k * (1.0 + Rules.mod(player, "hunger_pct") / 100.0))
-		player["thirst"] = minf(100.0, float(player["thirst"]) + h * 3.2 * k * (1.0 + Rules.mod(player, "thirst_pct") / 100.0))
-		player["fatigue"] = maxf(0.0, minf(100.0, float(player["fatigue"]) + h * (-12.0 if resting else 2.6 * k)))
-		_survival_status("hungry", float(player["hunger"]) > 60)
-		_survival_status("thirsty", float(player["thirst"]) > 60)
-		_survival_status("tired", float(player["fatigue"]) > 70)
-		if float(player["hunger"]) >= 100 or float(player["thirst"]) >= 100:
-			player["hp"] = int(player["hp"]) - maxi(1, int(h * 2))
-			if int(player["hp"]) <= 0: request.emit("player_dead", null)
+	# A10: natural healing, hunger / thirst / fatigue in stages, radiation sickness, disease, dependency, wasting.
+	# The rules are in scripts/systems/survival.gd and respect settings["survival"] (0 off, 1 light, 2 full).
+	sv_tick(minutes, resting)
 	# timed conditions wear off outside of fights as well: one minute counts as one combat round
 	if mapview == null or mapview.get("in_combat") != true:
 		for c in party():
@@ -600,11 +572,8 @@ func pass_time(minutes: int, resting := false) -> void:
 					c["hp"] = maxi(1, int(c["hp"]) - int(sd["dot"]) * mini(minutes, left))
 				if left - minutes <= 0: c["statuses"].erase(s)
 				else: c["statuses"][s] = left - minutes
-	if resting and Rules.has_flag(player, "spare_heart"): state["flags"]["spare_heart_used"] = false
-	if resting: state["flags"]["bone_bloom_used"] = false
-	var r := float(player.get("rad", 0))
-	_survival_status("irradiated", r > 150)
-	time_passed.emit(minutes)
+	if resting: Mut.on_rest()      # A08: Spare Heart and Bone Bloom charges come back with rest
+	time_passed.emit(minutes)      # A10: the radiation stages (200 / 400 / 600 / 800 rads) are kept by sv_tick and sv_rad
 	changed.emit()
 
 func _survival_status(id: String, on: bool) -> void:
@@ -618,6 +587,7 @@ func time_text() -> String:
 func hostile_to_player(team: String) -> bool:
 	if team == "player": return false
 	if state["hostile"].has(team): return state["hostile"][team]
+	if fac_sys().on_sight(team): return true                                # A29: standing, bounty, disguise
 	return DB.factions.get(team, {}).get("hostile", false) or ["raiders", "beasts", "hollows", "machines", "hostile"].has(team)
 
 func teams_hostile(a: String, b: String) -> bool:
@@ -898,4 +868,329 @@ func repair(slot: String, pct: int, refund := "") -> void:
 func quest_advance(id: String, stage: int) -> void:
 	## Like quest_set, but only for a quest the player has already started (on_death hooks must not open a quest as "failed").
 	if quest(id) > 0: quest_set(id, stage)
+# --- A27 dialogue. Queries: talks(), days_since_talk(), voice(n), here_region(), in_region(id), npc_faction(), npc_rep(),
+#     npc_standing(), npc_member(), mut_view(), npc_flag(key), npc_num(key), can_trade(), eq_cond(slot), hp_pct(), has_rumour(scope).
+#     Effects: npc_set(key, v), npc_rep_add(n), rumour(scope). "npc" is the speaker of the running dialogue (ctx["actor"]).
+var _talk_data = null
+func talk_data() -> Dictionary:
+	## data/rumours.json: rumours per region, how locals describe their region ({about}, {hazard}) and their rulers ({rule}).
+	if _talk_data == null:
+		var d = DB.read_json("res://data/rumours.json", {})
+		_talk_data = d if d is Dictionary else {}
+	return _talk_data
+func npc() -> Dictionary:
+	var a = ctx.get("actor")
+	return a if a is Dictionary else {}
+func npc_mem() -> Dictionary:
+	## What one speaker remembers of the player. Lives in the actor's character dict, so it is saved with the map;
+	## talk without a speaker (terminals, triggers) shares one bucket per dialogue id.
+	var a := npc()
+	if not a.is_empty():
+		if not (a.get("mem") is Dictionary): a["mem"] = {}
+		return a["mem"]
+	if not (state["sim"].get("talk_mem") is Dictionary): state["sim"]["talk_mem"] = {}
+	var k := String(ctx.get("dlg", "_"))
+	if not state["sim"]["talk_mem"].has(k): state["sim"]["talk_mem"][k] = {}
+	return state["sim"]["talk_mem"][k]
+func talks() -> int: return int(ctx.get("talks", 0))                    ## earlier conversations with this speaker (0 = first meeting)
+func days_since_talk() -> int: return int(ctx.get("since", 0))          ## whole days since the last one (0 on the first meeting)
+func voice(n: int) -> int:
+	## 0..n-1, always the same for one speaker: people who share a dialogue open and answer differently.
+	var a := npc()
+	return int(("%s|%s|%s" % [state.get("map", ""), a.get("id", ""), a.get("name", "")]).hash() % maxi(1, n))
+func here_region() -> String:
+	## Region id of the place the party is in: the map's region, else the location with the map's id, else the nearest centre.
+	if mapview != null and is_instance_valid(mapview) and String(mapview.def.get("region", "")) != "": return String(mapview.def["region"])
+	var loc: Dictionary = DB.locations.get(String(state.get("map", "")), {})
+	if String(loc.get("region", "")) != "": return String(loc["region"])
+	var best := ""
+	var bd := INF
+	var p := Vector2(float(state["world"].get("x", 0.0)), float(state["world"].get("y", 0.0)))
+	for id in DB.regions:
+		var c = DB.regions[id].get("center")
+		if c is Array and c.size() >= 2 and p.distance_to(Vector2(c[0], c[1])) < bd:
+			bd = p.distance_to(Vector2(c[0], c[1])); best = id
+	return best
+func in_region(id: String) -> bool: return here_region() == id
+func npc_faction() -> String:
+	## The faction the speaker answers to: own key, template, team, the map, the location of the map; "" = nobody.
+	var a := npc()
+	var cands: Array = [a.get("faction", ""), DB.actors.get(String(a.get("tpl", "")), {}).get("faction", ""), a.get("team", "")]
+	if mapview != null and is_instance_valid(mapview):
+		cands.append(mapview.def.get("faction", ""))
+		cands.append(DB.locations.get(String(mapview.def.get("loc", mapview.def.get("location", ""))), {}).get("faction", ""))
+	cands.append(DB.locations.get(String(state.get("map", "")), {}).get("faction", ""))
+	for f in cands:
+		if f is String and f != "" and DB.factions.has(f): return f
+	return ""
+func npc_rep() -> int:
+	var f := npc_faction()
+	return rep(f) if f != "" else 0
+func npc_member() -> bool:
+	var f := npc_faction()
+	return f != "" and member(f)
+func npc_standing() -> int:
+	## A29 standing of the player with the speaker's faction: -2 Hunted, -1 Distrusted, 0 Neutral .. 4 Exalted (0 for plain folk).
+	var f := npc_faction()
+	return fac_standing(f) if f != "" else 0
+func mut_view() -> int:
+	## How the speaker takes the player's visible mutations: -2 revulsion .. 2 reverence; 0 when nothing shows.
+	## Built on A08 `mut_reaction(faction)` (attitude of the faction x how much shows; plain folk distrust it).
+	var r := mut_reaction(npc_faction())
+	if r == 0: return 0
+	return clampi(roundi(r / 10.0), -2, 2) if absi(r) >= 10 else signi(r)
+func npc_flag(key: String) -> bool:
+	var v = npc_mem().get(key, false)
+	return v if v is bool else v != null and float(v) != 0.0
+func npc_num(key: String) -> float:
+	var v = npc_mem().get(key, 0)
+	return float(v) if (v is float or v is int or v is bool) else 0.0
+func npc_set(key: String, v = true) -> void: npc_mem()[key] = v
+func npc_rep_add(n: int) -> void:
+	var f := npc_faction()
+	if f != "": rep_add(f, n)
+func can_trade() -> bool: return npc().get("barter") is Dictionary       ## the speaker has merchant stock (`to: "barter"` makes sense)
+func eq_cond(slot: String) -> int:
+	## Condition 0..100 of the player's equipped item ("weapon" | "armor" | "head"); 100 when nothing there can wear out.
+	var it = player.get("eq", {}).get(slot)
+	return int(it["cond"]) if (it is Dictionary and it.has("cond")) else 100
+func hp_pct() -> int: return int(100.0 * float(player.get("hp", 0)) / maxf(1.0, float(Rules.max_hp(player))))   ## health in percent
+func _rumour_pool(scope: String) -> Array:
+	var d := talk_data()
+	var regs: Dictionary = d.get("regions", {}) if d.get("regions") is Dictionary else {}
+	var here := here_region()
+	var src: Array = []
+	if scope == "far":                                                   # news from down the road: the four nearest other regions
+		var hc = DB.regions.get(here, {}).get("center", [0, 0])
+		var others: Array = regs.keys().filter(func(r): return r != here and DB.regions.has(r))
+		others.sort_custom(func(a, b): return Vector2(hc[0], hc[1]).distance_to(Vector2(DB.regions[a]["center"][0], DB.regions[a]["center"][1])) < Vector2(hc[0], hc[1]).distance_to(Vector2(DB.regions[b]["center"][0], DB.regions[b]["center"][1])))
+		for r in others.slice(0, 4): src.append_array(regs[r].get("rumours", []))
+	else:
+		src.append_array(regs.get(scope if scope != "" else here, {}).get("rumours", []))
+		src.append_array(d.get("any", []))
+	var out: Array = []
+	for r in src:
+		if not (r is Dictionary) or flag("rum_" + String(r.get("id", ""))): continue
+		if r.has("if") and not eval(r["if"]): continue
+		out.append(r)
+	return out
+func has_rumour(scope := "") -> bool: return not _rumour_pool(scope).is_empty()
+func rumour(scope := "") -> String:
+	## Tells one rumour the player has not heard: "" = of this region, "far" = of the neighbouring regions, or a region id.
+	## Marks its location on the world map (`discover`), runs its `do`, files it under notes; the text goes into {rumour}.
+	var pool := _rumour_pool(scope)
+	var text := ""
+	if pool.is_empty():
+		var none = talk_data().get("none", [])
+		text = String(none[randi() % none.size()]) if (none is Array and not none.is_empty()) else "Nothing you have not heard already."
+	else:
+		var fresh: Array = pool.filter(func(r): return r.has("loc") and not state["world"]["known"].has(r["loc"]))
+		var r: Dictionary = (fresh if not fresh.is_empty() else pool).pick_random()
+		state["flags"]["rum_" + String(r.get("id", ""))] = true
+		text = String(r.get("text", ""))
+		var loc := String(r.get("loc", ""))
+		if loc != "" and DB.locations.has(loc) and not DB.locations[loc].get("hidden", false): discover(loc)
+		run(r.get("do"))
+		state["notes"].append({"t": state["time"], "text": "Heard in %s: %s" % [DB.regions.get(here_region(), {}).get("name", "the wastes"), fmt(text)]})
+		state["stats"]["rumours"] = int(state["stats"].get("rumours", 0)) + 1
+	ctx["rumour"] = text
+	return text
+# --- A25 bosses: minute(), wait_until(hour), dismiss_team(team). The boss framework itself is scripts/world/ext/boss.gd.
+func minute() -> int: return int(state["time"]) % 60
+func wait_until(h: int) -> void:
+	## Lets time pass until the next full hour `h` (0..23): a vigil beside something that only comes at one hour.
+	var now := int(state["time"]) % 1440
+	var mins := posmod(h * 60 - now, 1440)
+	if mins == 0: mins = 1440
+	pass_time(mins, false)
+	say("You wait. %s." % time_text(), "dim")
+func dismiss_team(team: String) -> void:
+	## Everybody of an encounter's own team who is not a boss walks off the current map for good (a court that adjourns).
+	request.emit("dismiss_team", team)
+# --- A29 factions and reputation. The rules live in scripts/systems/factions.gd (`fac_sys()`); rep_add, set_hostile and
+#     hostile_to_player above call into it. Standing levels: -2 Hunted, -1 Distrusted, 0 Neutral, 1 Accepted, 2 Trusted,
+#     3 Honoured, 4 Exalted (reputation + reaction to visible mutations + what a worn uniform does).
+#     Queries: fac_standing(f), fac_rank(f), fac_bounty(f), fac_cost(f, broker), fac_pardon_cost(f), fac_access(f, lvl),
+#     fac_disguised(f), fac_seen(f), fac_due(f), fac_issue_due(f), fac_price(buying), fac_cut_ok(f).
+#     Effects: fac_join(f), fac_leave(f), fac_crime(f, kind, seen_only), fac_steal(f, item, n), fac_pay(f, broker), fac_cut(f, pct),
+#     fac_pardon(f), fac_clear(f), fac_stipend(f), fac_issue(f), fac_meet(f, leader), fac_tell(f) and fac_quote(skip)
+#     (both leave their numbers as `{rumour}` for the text of the dialogue node that calls them).
+#     Data keys: item `faction` (a uniform), prop `owner` (faction or team: taking from that container in view is theft),
+#     actor `faction`, `greets`; factions.json `uniform`, `stipend`, `issue`, `greet`, `join`.
+var _fac_script = null
+func fac_sys():
+	if _fac_script == null: _fac_script = load("res://scripts/systems/factions.gd")
+	return _fac_script
+func fac_standing(f: String) -> int: return fac_sys().standing(f)              ## -2 .. 4, see above
+func fac_rank(f: String) -> int: return fac_sys().rank(f)                      ## member rank 0 .. 4 (0 = no member, or no rank yet)
+func fac_bounty(f: String) -> int: return fac_sys().bounty(f)                  ## tokens the faction has set against the player
+func fac_cost(f: String, broker := false) -> int: return fac_sys().bounty_cost(f, broker)     ## what settling it costs (a go-between takes a quarter more)
+func fac_pardon_cost(f: String) -> int: return fac_sys().pardon_cost(f)        ## price of a bought peace (bounty and reputation back to -40)
+func fac_access(f: String, lvl := 1) -> bool: return fac_sys().access(f, lvl)  ## stores, doors, services: standing >= lvl and no open bounty
+func fac_disguised(f := "") -> bool:
+	## The player wears the colours of faction f (of any faction when f is "") and has not been found out.
+	var d: String = fac_sys().disguise()
+	return d != "" and (f == "" or d == f)
+func fac_seen(f: String) -> bool: return fac_sys().witnessed(f)                ## can one of that faction see the player right now?
+func fac_due(f: String) -> int: return fac_sys().stipend_due(f)                ## pay that is waiting for a member
+func fac_issue_due(f: String) -> bool: return not fac_sys().issue_due(f).is_empty()
+func fac_price(buying := true) -> float: return fac_sys().price_mult(buying)   ## price factor of the trader the player deals with (Rules)
+func fac_join(f: String) -> void: fac_sys().join(f)                            ## sets member_<f>, first rank, tells the rivals
+func fac_leave(f: String) -> void: fac_sys().leave(f, false)
+func fac_crime(f: String, kind: String, seen_only := false) -> void:
+	## kind: trespass | theft | false_colours | assault | murder | betrayal. seen_only: it only counts if one of that faction
+	## notices (in sight; a sneaking player may get away with it).
+	if seen_only: fac_sys().deed(f, kind)
+	else: fac_sys().crime(f, kind)
+func fac_tell(f: String) -> void: fac_sys().tell(f)                            ## log: reputation, standing, title, bounty, pay waiting
+func fac_steal(f: String, item: String, n := 1) -> void: fac_sys().steal(f, item, n)          ## gives the item; a theft if one of them sees it
+func fac_pay(f: String, broker := false) -> bool: return fac_sys().pay_bounty(f, broker)
+func fac_cut(f: String, pct := 50) -> bool: return fac_sys().cut_bounty(f, pct)               ## talk a bounty down, once
+func fac_cut_ok(f: String) -> bool: return fac_sys().can_cut(f)                ## there is a bounty and it has not been talked down yet
+func fac_quote(skip := "") -> void: fac_sys().quote(skip)                      ## a go-between's prices for every faction but `skip`, as {rumour}
+func fac_pardon(f: String) -> bool: return fac_sys().pardon(f)
+func fac_clear(f: String) -> void: fac_sys().clear_bounty(f)                   ## the faction drops the matter (worked off, forgiven)
+func fac_stipend(f: String) -> void: fac_sys().claim_stipend(f)
+func fac_issue(f: String) -> void: fac_sys().claim_issue(f)
+func fac_meet(f: String, leader := false) -> void:
+	## The player has dealt with the faction (it gets a dossier in the factions window); leader: and knows who leads it.
+	state["flags"]["fac_met_" + f] = true
+	if leader: state["flags"]["fac_leader_" + f] = true
+# --- A28 quests. The rules live in scripts/systems/quests.gd (`quests()`): tracked quest, counters, deadlines, markers,
+# job board, reward table. Queries: quest_tracked(), quest_active(id), quest_failed(id), quest_count(id, key = ''),
+# quest_hours_left(id), job_stage(). Effects: quest_track(id), quest_fail(id, text = ''), quest_deadline(id, hours, late_stage = 0),
+# reward(tier, faction = '', item = ''), job_event(what). Stage keys in quest data (obj, count, next, hours, late, mark, loc): see quests.gd.
+var _quest_script = null
+func quests():
+	if _quest_script == null: _quest_script = load("res://scripts/systems/quests.gd")
+	return _quest_script
+func _quest_boot() -> void:
+	## Called once from _ready(): stage changes and passing time reach the quest rules without touching quest_set or pass_time.
+	quest_changed.connect(func(id): quests().on_quest_changed(id))
+	time_passed.connect(func(m): quests().tick(m))
+func quest_tracked() -> String: return quests().tracked()                       ## id of the quest shown on the HUD ("" = none)
+func quest_active(id: String) -> bool: return quests().is_active(id)            ## started, not done, not failed
+func quest_failed(id: String) -> bool: return state["quests"].get(id, {}).get("failed", false)
+func quest_count(id: String, key := "") -> int: return quests().count_of(id, key)     ## a counter of the current stage (the first when key is '')
+func quest_hours_left(id: String) -> float:
+	## Game hours until the deadline of the current stage; -1 when the stage has none.
+	var m: int = quests().minutes_left(id)
+	return -1.0 if m < 0 else m / 60.0
+func quest_track(id: String) -> void: quests().track(id)                        ## '' stops tracking
+func quest_fail(id: String, text := "") -> void: quests().fail(id, text)        ## ends an active quest as failed (no "failed" stage needed)
+func quest_deadline(id: String, hours: float, late_stage := 0) -> void: quests().set_deadline(id, hours, late_stage)
+func reward(tier: int, faction := "", item := "") -> void: quests().reward(tier, faction, item)      ## standard pay for work of difficulty 1..5
+func job_event(what: String) -> void: quests().job_event(what)                  ## 'found': the speaker is the missing person of a board job
+func job_stage() -> int: return quests().job_stage()                            ## stage of the board job the speaker belongs to
+# --- A10 survival and medicine. The rules live in scripts/systems/survival.gd (`sv()`). Effects: rest_at(kind), clinic(price_mult),
+# injure(part), sicken(disease, pct), treat_all(). Queries: sick(disease), injured(), need(name), rad(), dependent().
+var _sv_scr = null
+func sv():
+	if _sv_scr == null: _sv_scr = load("res://scripts/systems/survival.gd")
+	return _sv_scr
+func sv_tick(minutes: int, resting := false) -> void: sv().tick(minutes, resting)          ## called by pass_time
+func sv_used(c: Dictionary, id: String, u: Dictionary) -> void: sv().used(c, id, u)         ## called by use_item
+func sv_rad() -> void: sv().rad_changed()                                                   ## called by rads
+func rest_at(kind := "") -> void:
+	## Opens the rest window (sleep or wait). kind: "bed", "tent", "bedroll", "fire", "ground"; "" = the best spot at hand.
+	ctx["rest"] = kind
+	request.emit("window", "rest")
+func clinic(price_mult := 1.0) -> void:
+	## Opens the medical window as a doctor's surgery: every treatment for tokens (price_mult 0.5 = half price, 0 = free).
+	var who = ctx.get("actor")
+	ctx["clinic"] = {"mult": price_mult, "name": String(who.get("name", "")) if who is Dictionary else ""}
+	request.emit("window", "medical")
+func injure(part := "") -> void: sv().injure(player, part)                                  ## "head", "eyes", "torso", "arms", "legs"; "" = random
+func sicken(disease: String, pct := 100.0) -> void: sv().catch_disease(player, disease, pct) ## "rustlung", "cistern", "gnaw", "glowrot"
+func treat_all() -> void: sv().heal_all(player)                                             ## a healer mends everything, free
+func sick(disease := "") -> bool: return sv().disease_of(player, disease) != ""             ## has this disease ("" = any)
+func injured() -> bool: return sv().needs_care(player)                                      ## anything a medic should see
+func need(n: String) -> int: return int(player.get(n, 0))                                   ## "hunger", "thirst", "fatigue": 0..100
+func rad() -> int: return int(player.get("rad", 0))
+func dependent() -> bool: return not sv().dependencies(player).is_empty()
+# --- A20 dungeon events, traps and rewards (scripts/world/ext/events.gd, scripts/systems/dungeon_events.gd).
+# Query: dun(key). Effects: dun_set(key, v), dun_event(kind, arg), dun_reward(tier, theme, into_container).
+func _dun_ext():
+	if mapview == null or not is_instance_valid(mapview) or not (mapview.get("ext") is Dictionary): return null
+	return mapview.ext.get("events")
+func dun(key: String):
+	## Event state of the current map: 'de3.fired' (absolute), or a short key inside the dialogue of an event actor.
+	var e = _dun_ext()
+	if e != null: return e.get_v(key)
+	return state["maps"].get(String(state["map"]), {}).get("de", {}).get(key, false)
+func dun_set(key: String, v = true) -> void:
+	var e = _dun_ext()
+	if e != null: e.set_v(key, v)
+func dun_event(kind: String, arg := "") -> void:
+	## Trap and event actions on the current map: 'disarm' / 'spring' / 'find' (trap prop id), 'reveal_traps',
+	## 'ambush' / 'alarm' / 'alarm_off' / 'stalk' (event id), and the outcomes used by the de_* dialogues.
+	var e = _dun_ext()
+	if e != null: e.fire(kind, arg)
+func dun_reward(tier: int, theme := "", into_container := false) -> void:
+	## A dungeon reward of tier 1..5 (table, theme pool, a weapon with random perks, sometimes a named unique). With
+	## into_container it joins the contents of the container being opened, otherwise the player receives it.
+	load("res://scripts/systems/dungeon_events.gd").grant(tier, theme, into_container)
+# --- A24 companions. The rules live in scripts/world/ext/companions.gd (`comp_lib()`, static part). Queries: comp_here(id)
+# (in the party, on their feet, on this map), comp_known(id) (travelled with the player at some time), comp_waiting(id)
+# (told to wait somewhere), loyalty(id).
+# Effects: comp_wait(id, on), comp_order(id, order), comp_leave(id, how = 'left' | 'betrayed' | 'dead') (for good, sets
+# the flag <id>_<how>), deed(kind, weight): something the player did that the companions present have an opinion on.
+var _comp_lib = null
+func comp_lib():
+	if _comp_lib == null: _comp_lib = load("res://scripts/world/ext/companions.gd")
+	return _comp_lib
+func comp_here(id: String) -> bool: return comp_lib().here(id)
+func comp_known(id: String) -> bool: return not comp_lib().known(id).is_empty()
+func comp_waiting(id: String) -> bool: return comp_lib().is_waiting(comp_lib().find(id))
+func comp_wait(id: String, on := true) -> void: comp_lib().set_wait(id, on)
+func comp_order(id: String, order: String) -> void: comp_lib().set_order(id, order)
+func comp_leave(id: String, how := "left") -> void: comp_lib().leave(id, how)
+func deed(kind: String, weight := 1.0) -> void: comp_lib().deed(kind, weight)
+# --- A16 sites: enter_site(loc_id, level = 0), site_level(), site_loc(), read_lore(id)
+func enter_site(loc_id: String, level := 0) -> void:
+	## Walks into a world location (hand-made map or generated site, scripts/systems/sites.gd); level > 0 = that underground level.
+	if not load("res://scripts/systems/sites.gd").enter(loc_id, level):
+		say("%s: there is no way in." % DB.locations.get(loc_id, {}).get("name", loc_id), "dim")
+func site_level() -> int:
+	## Underground level of the generated site the player is in: 0 on the surface (and on every other map).
+	return load("res://scripts/systems/sites.gd").level_of(String(state.get("map", "")))
+func site_loc() -> String:
+	## World location id of the current map ("" when the map belongs to no location).
+	return load("res://scripts/systems/sites.gd").loc_of(String(state.get("map", "")))
+func read_lore(id: String) -> void:
+	## A story note found in the world: shows the text of a lore entry and files it in the journal.
+	var le: Dictionary = DB.lore.get(id, {})
+	if le.is_empty(): return
+	show_text(String(le.get("title", le.get("name", "Note"))), String(le.get("text", "")))
+	lore(id)
+# --- A19 puzzles (scripts/systems/puzzles.gd). Effect puzzle(id, part): a map prop that is part of a puzzle was used.
+# Conditions: puzzle_gate(id) on a locked door (door.req; shows the puzzle while it is unsolved), puzzle_solved(id).
+func puzzle(id: String, part := "") -> void: load("res://scripts/systems/puzzles.gd").use(id, part)
+func puzzle_gate(id: String) -> bool: return load("res://scripts/systems/puzzles.gd").gate(id)
+func puzzle_solved(id: String) -> bool: return load("res://scripts/systems/puzzles.gd").solved(id)
+# --- A08 mutations (scripts/systems/mutations.gd: data schema, mods, flags, params and hooks are listed at its top).
+# `Mut` is the rule module (static functions): G.Mut.has(c, id), G.Mut.p(c, id, key), G.Mut.reaction(faction) ...
+# Conditions: mut_stage(id) (1..3, 0 = not active), mut_spec(id), stability() (0..100), mut_tier() (0 stable .. 3),
+# mut_reaction(faction) (-30..30: what the people of a faction make of the visible mutations; 0 = nothing shows),
+# voice_team(team) / voice_of(actor_id) (Borrowed Voice worn right now). Effects: mutate(id) (offer, can be refused),
+# mutagen(cat) (offer a random one, '' = any category), mut_grow(id, n) ('' = every active one), mut_remove(id),
+# mut_clinic(price_mult) (opens the mutations window with the surgeon's REMOVE button).
+var _mut_scr = null
+var Mut:
+	get:
+		if _mut_scr == null: _mut_scr = load("res://scripts/systems/mutations.gd")
+		return _mut_scr
+func mut_reaction(faction := "") -> int: return Mut.reaction(faction)
+func mut_stage(id: String) -> int: return Mut.stage(player, id)
+func mut_spec(id: String) -> String: return String(Mut.mstate(player, id).get("spec", ""))
+func stability() -> int: return Rules.stability(player)
+func mut_tier() -> int: return Mut.tier(player)
+func mutagen(cat := "", refund := "") -> void: Mut.mutagen(cat, refund)
+func mut_grow(id := "", n := 25) -> void: Mut.grow_by(id, n)
+func mut_remove(id: String) -> bool: return Mut.remove(player, id)
+func mut_clinic(mult := 1.0) -> void:
+	ctx["mut_clinic"] = mult
+	window("mutations")
+func voice_team(team: String) -> bool: return String(Mut.voice_now().get("team", "-")) == team
+func voice_of(actor_id: String) -> bool: return String(Mut.voice_now().get("id", "-")) == actor_id
 # === end extensions

@@ -1,0 +1,18 @@
+{
+ "job_parcel": {
+  "name": "Sealed Parcel",
+  "type": "quest",
+  "icon": "document",
+  "weight": 2.0,
+  "value": 0,
+  "desc": "Wrapped in oilcloth, tied with wire, sealed with a thumb of wax. Somebody is waiting for it. You were told not to open it, and so far you have not."
+ },
+ "job_keepsake": {
+  "name": "Tin Name Tag",
+  "type": "quest",
+  "icon": "key",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "A tin tag on a bootlace with a name scratched into it by a nail. Somebody at home will know it at once."
+ }
+}

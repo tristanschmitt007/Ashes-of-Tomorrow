@@ -35,7 +35,7 @@
    "after": {"speaker": "", "text": "The dial goes dark. The set is cold to the touch, as if it had never been on.", "do": ["quest_set('main_silence', 30)"], "options": [{"text": "Step away.", "any": true, "to": "end"}]},
    "dead": {"speaker": "", "text": "Nothing. Not even static.", "options": [{"text": "Step away.", "any": true, "to": "end"}]}
   }},
- "mara": {"name": "Mara Voss", "portrait": "mara_voss", "start": [{"if": "companion('mara_voss')", "to": "hub_c"}, {"if": "flag('mara_met')", "to": "hub"}, {"to": "first"}],
+ "mara": {"name": "Mara Voss", "portrait": "mara_voss", "start": [{"if": "companion('mara_voss')", "to": "hub_c"}, {"if": "comp_known('mara_voss')", "to": "back"}, {"if": "flag('mara_met')", "to": "hub"}, {"to": "first"}],
   "nodes": {
    "first": {"text": "Hands where I can see them. Good. You live here? Then tell me where two hundred people go in one night, because I walked nine hours to deliver insulin to a doctor who is not in her clinic.", "do": ["set_flag('mara_met')"], "options": [
      {"text": "I came back from patrol an hour ago. It was already like this.", "to": "hub"},
@@ -55,14 +55,47 @@
    "cert": {"text": "Show me. ...Cause of death: 'see file E-2'. Certified by 'automatic'. I have signed four hundred of these in my life and I have never seen one issued before the body. Somebody is keeping books on you.", "options": [{"text": "That is what frightens me.", "to": "hub"}]},
    "heal": {"text": "Sit. Don't talk. This will hurt less than what did it.", "do": ["heal(40)", "sfx('heal')", "add_time(0.5)"], "options": [{"text": "Thanks.", "to": "hub"}]},
    "join": {"text": "Below the town. Of course it is below the town; everything bad in this country is below something. Fine. I go where the wounded are. But I give the medical orders, and if I say run, we run.", "options": [
-     {"text": "Agreed. Come with me.", "do": ["add_companion('mara_voss')", "quest_set('comp_mara', 10)"], "to": "end"},
+     {"text": "Agreed. Come with me.", "if": "companions() < 2", "do": ["add_companion('mara_voss')", "quest_set('comp_mara', 10)"], "to": "end"},
+     {"text": "Agreed. But I already lead two. Wait for me at the clinic.", "if": "companions() >= 2", "to": "end"},
      {"text": "Not yet. Wait here.", "to": "end"}]},
+   "back": {"text": "The clinic is swept, the instruments are boiled, and nobody has come in. I had forgotten how loud a quiet surgery is. Well?", "options": [
+     {"text": "Get your bag. I need you again.", "if": "companions() < 2", "do": ["add_companion('mara_voss')"], "to": "end"},
+     {"text": "I lead two already. Soon.", "if": "companions() >= 2", "to": "end"},
+     {"text": "Patch me up.", "if": "player['hp'] < 25", "to": "heal"},
+     {"text": "Let me see what you carry.", "to": "barter"},
+     {"text": "Only looking in.", "any": true, "to": "end"}]},
    "hub_c": {"text": "Yes?", "options": [
      {"text": "How are you holding up?", "to": "c_how"},
      {"text": "Patch me up.", "if": "player['hp'] < 25", "to": "heal_c"},
-     {"text": "Wait here. I'll go on alone.", "do": ["remove_companion('mara_voss')"], "to": "end"},
+     {"text": "What did they ask you to sign?", "if": "quest('comp_mara') == 10 and loyalty('mara_voss') >= 55", "to": "m_q1"},
+     {"text": "What did they ask you to sign?", "if": "quest('comp_mara') == 10 and loyalty('mara_voss') < 55", "to": "m_notyet"},
+     {"text": "Brehm, the ward clerk. Where do we find him?", "if": "quest('comp_mara') == 20", "to": "m_where"},
+     {"text": "The register. What now?", "if": "quest('comp_mara') == 30", "to": "m_q3"},
+     {"text": "Fourteen years of field hospitals?", "once": true, "to": "c_years"},
+     {"text": "How do we fight? Show me your orders.", "do": ["window('companions')"], "to": "end"},
+     {"text": "Wait here until I come back.", "if": "not comp_waiting('mara_voss')", "do": ["comp_wait('mara_voss')"], "to": "end"},
+     {"text": "Come on. We are moving.", "if": "comp_waiting('mara_voss')", "do": ["comp_wait('mara_voss', false)"], "to": "end"},
+     {"text": "Go back to the clinic. I will find you there.", "to": "c_part"},
      {"text": "Never mind.", "any": true, "to": "end"}]},
    "c_how": {"text": "I have slept in worse places with worse people. Keep walking.", "options": [{"text": "Right.", "to": "hub_c"}]},
-   "heal_c": {"text": "Hold still.", "do": ["heal(40)", "sfx('heal')", "add_time(0.5)"], "options": [{"text": "Thanks.", "to": "hub_c"}]}
+   "heal_c": {"text": "Hold still.", "do": ["heal(40)", "sfx('heal')", "add_time(0.5)"], "options": [{"text": "Thanks.", "to": "hub_c"}]},
+   "c_years": {"text": "Fourteen. You learn to cut by lamplight, to sleep standing, and to tell from the sound of a stretcher party how bad it is before they reach the tent. You also learn to sign what the orderly puts in front of you. That last one I am still unlearning.", "options": [{"text": "You are doing well at it.", "do": ["loyalty('mara_voss', 3)"], "to": "hub_c"}]},
+   "c_part": {"text": "You are sending me back to an empty clinic. Fine. There is always something to boil. Do not come back with anything I cannot stitch.", "options": [
+     {"text": "Yes. Go back to Eisenheim.", "do": ["remove_companion('mara_voss')"], "to": "end"}, {"text": "No. Stay with me.", "to": "hub_c"}]},
+   "m_notyet": {"text": "Ask me when I have watched you make a hard decision badly and admit it afterwards. I am not being difficult. I am being careful; they look alike.", "options": [{"text": "All right.", "to": "hub_c"}]},
+   "m_q1": {"text": "\"Form 9. Certificate of unfitness. It says that a person's alteration is progressive and a danger to the settlement, and it sends them to the Lower Ward at Bastion Halden 'for treatment'. A surgeon's signature makes it lawful.\" She says it the way she would read a chart. \"I signed forty. They were sick, I told myself; the ward had beds; I had a queue. The forty-first was a girl of nine from a village where I had delivered half the children. Gill slits, and nothing else wrong with her. I put the pen down and walked out of the gate with my bag. I have never asked what became of the forty.\"", "options": [
+     {"text": "Ask now.", "to": "m_q2"}, {"text": "You stopped. Most people never do.", "to": "m_q2"}]},
+   "m_q2": {"text": "\"A ward clerk deserted in the same month I did. Tilo Brehm. He kept the admissions register; he was the sort who keeps things. I am told he mends boots in Kreuzweg now, in front of the bunkhouse, in a grey coat with the insignia picked off.\" She closes her bag, though it was not open. \"If you ask him, he will tell you. I find that I cannot ask. I should like to be standing there when he answers.\"", "options": [
+     {"text": "Then we go and ask him.", "do": ["quest_set('comp_mara', 20)", "loyalty('mara_voss', 5)"], "to": "hub_c"}]},
+   "m_where": {"text": "Kreuzweg. In front of the Slip Road bunkhouse, with an awl and a pile of other people's boots. He will not say it unless I am there to hear it. He is right not to.", "options": [{"text": "We will go.", "to": "hub_c"}]},
+   "m_q3": {"text": "\"Now I know. Nineteen alive. Twenty-one I killed with a fountain pen. Twenty-one more in the beds I emptied.\" Her voice is perfectly level. \"Halden. The Lower Ward. I can revoke my forty; Kolb will honour the paragraph or she will not. Or Wieland can be made to walk down one flight of stairs.\" She holds up the page. \"Or this goes in the fire, and I stop being the woman who signed it, and they stay where they are.\"", "options": [
+     {"text": "We go to Halden.", "to": "m_halden"},
+     {"text": "Burn it. You cannot carry forty names for ever.", "to": "m_burn"},
+     {"text": "Think about it. I will ask again.", "to": "hub_c"}]},
+   "m_halden": {"text": "Good. I wanted you to say it first. I was afraid that if I said it, it would sound like penance, and I do not believe in penance. I believe in discharge papers.", "options": [{"text": "Then let us go and write some.", "to": "end"}]},
+   "m_burn": {"text": "She looks at you for a long moment. \"Is that advice, or permission?\"", "options": [
+     {"text": "Permission.", "to": "m_burnt"}, {"text": "Neither. Forget I said it.", "to": "hub_c"}]},
+   "m_burnt": {"text": "The page takes a while to catch; oilcloth does. She watches it to the end, as she would watch a patient. \"There. Now nobody can prove it but me.\" She picks up her bag. \"I thought it would weigh less. Keep walking.\"", "options": [
+     {"text": "[Keep walking.]", "do": ["quest_set('comp_mara', 102)", "loyalty('mara_voss', -8)"], "to": "end"}]}
   }}
 }

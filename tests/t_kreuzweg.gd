@@ -156,7 +156,7 @@ func test_data() -> void:
 	var n_named := 0
 	for k in named:
 		if not String(k).begins_with("_m_") and k != "kw_guard": n_named += 1
-	ok(n_named >= 14 and n_named <= 18, "14 to 18 named NPCs with dialogue (found %d)" % n_named)
+	ok(n_named >= 14 and n_named <= 32, "14 to 32 named NPCs with dialogue, later content adds people through map_adds (found %d)" % n_named)
 	ok(merchants >= 4, "at least 4 merchants (found %d)" % merchants)
 	for p in def.get("props", []):
 		if p.has("dialogue"): ok(DB.dialogues.has(p["dialogue"]), "prop dialogue exists: " + str(p["dialogue"]))

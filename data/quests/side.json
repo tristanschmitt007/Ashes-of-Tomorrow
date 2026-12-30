@@ -1,0 +1,122 @@
+{
+ "sq_last_round": {
+  "name": "The Last Round",
+  "cat": "side",
+  "giver": "The gate book",
+  "loc": "eisenheim",
+  "desc": "The Eisenheim gate book still has my name on last night's patrol line, and nothing written against 'In'.",
+  "stages": {
+   "10": {"log": "The gate book at the east gate has me out at 21:00 and never back. Standing orders are pasted inside the cover: a patrol is not over until the south gate, the graves wicket and the pump house have been seen and the book is signed. There is nobody left to care whether I do it. I think that is the reason to do it."},
+   "100": {"log": "I wrote 'All quiet' in the gate book, as forty years of watchmen wrote before me, and signed myself in. It is even true. The book is in order. I am the only one who will ever read the entry, and I know what it leaves out.", "xp": 120, "done": true, "do": ["set_flag('sq_log_lie')"]},
+   "110": {"log": "I wrote down what I saw: gates open, nothing forced, lamps burning, nobody here. Then I left the east gate standing wide and trimmed the lantern on the gate table, so that anybody coming home in the dark can see it from the motorway. I took the carbon. A lit gate can be seen by other people too.", "xp": 200, "done": true, "do": ["set_flag('sq_gate_open')", "give('sq_watch_log', 1)", "karma_add(1)"]},
+   "120": {"log": "I wrote down what I saw and took the carbon. Then I put out the lantern, dropped the bar across the south gate and wound the chain round the east one from outside. Eisenheim is shut. If its people come back they will have to knock, and nobody will answer; but nobody else will walk in and help himself.", "xp": 200, "done": true, "do": ["set_flag('sq_gate_shut')", "give('sq_watch_log', 1)"]}
+  }
+ },
+ "sq_gleaners": {
+  "name": "Gleaners",
+  "cat": "side",
+  "giver": "Dora Pohl",
+  "loc": "eisenheim",
+  "desc": "Two people with a handcart are camped outside Eisenheim's east gate, waiting to be sure that nobody is coming back.",
+  "stages": {
+   "10": {"log": "Dora and Kurt Pohl are gleaners: they follow bad news along the roads, a day behind it, and pick over what it leaves. They have been sitting outside the east gate of Eisenheim counting the lamps and watching for anybody alive. They have counted one, and it is me. Dora wants to know what happened here, and whether the houses are 'free'."},
+   "100": {"log": "I told the Pohls it was cistern fever, and that I was the one who carried them all out. Kurt had the cart turned round before I had finished. Nobody will touch Eisenheim for a season. From here to Kreuzweg people will now hear that it was plague, and some of them had family here.", "xp": 180, "done": true, "do": ["set_flag('sq_eis_kept')", "set_flag('sq_eis_plague')", "set_flag('sq_pohls_gone')", "remove_actor('sq_dora')", "remove_actor('sq_kurt')"]},
+   "110": {"log": "I made it plain what happens to people I find inside those walls. The Pohls took their cart east. They will tell every fire on the motorway that Eisenheim has a mad watchman, which is not far wrong and will do for a lock.", "xp": 180, "done": true, "do": ["set_flag('sq_eis_kept')", "set_flag('sq_pohls_gone')", "remove_actor('sq_dora')", "remove_actor('sq_kurt')"]},
+   "120": {"log": "We struck a bargain at the gate: the market stalls and whatever was left out to spoil, and not one house door. I walked them through it myself. Kurt carried a cheese as if it were a child. They kept to it as far as I could watch, left me a finder's share, and were gone by morning.", "xp": 220, "done": true, "do": ["set_flag('sq_eis_gleaned')", "set_flag('sq_pohls_gone')", "give('coin', 25)", "give('lockpick', 2)", "karma_add(1)", "remove_actor('sq_dora')", "remove_actor('sq_kurt')"]},
+   "130": {"log": "I showed the Pohls which doors had the good locks and took a third. Forty years of other people's winters went east on a handcart. If anybody from Eisenheim ever comes home, they will find the doors open and me to thank.", "xp": 120, "done": true, "do": ["set_flag('sq_eis_looted')", "set_flag('sq_pohls_gone')", "give('coin', 90)", "karma_add(-5)", "remove_actor('sq_dora')", "remove_actor('sq_kurt')"]},
+   "140": {"log": "I hired the gleaners. Dora and Kurt Pohl keep the east gate of Eisenheim now: a lantern, a book, and a brother with a nail club. Dora says a thing somebody is paid to watch is worth more than a thing nobody owns, and that she will sell me what she finds outside the walls at a friend's price.", "xp": 260, "done": true, "do": ["set_flag('sq_eis_kept')", "set_flag('sq_gate_watched')", "karma_add(2)"]},
+   "150": {"log": "The Pohls are dead outside the gate they were waiting at. They had not taken anything yet. Eisenheim is safe from two people with a handcart.", "xp": 60, "done": true, "do": ["set_flag('sq_eis_kept')", "set_flag('sq_pohls_dead')", "karma_add(-4)"]}
+  }
+ },
+ "sq_overdue": {
+  "name": "The Clerk Is at Lunch",
+  "cat": "side",
+  "giver": "Anselm Vogt",
+  "loc": "kreuzweg",
+  "desc": "The western post bag for Toll Station Nine is nine days late, and the clerk who should have reported it has been at lunch ever since.",
+  "stages": {
+   "10": {"log": "Anselm Vogt, second clerk of Toll Station Nine, signed for the western courier bag nine days ago, before it had arrived, to save himself a form. It has not arrived. The courier, Ines Roth, was last seen at a motorway station called the Last Litre, half a day west of Kreuzweg. Vogt will pay 80 tokens for the bag with its seal whole, and would be glad if the Tollmaster never heard the word 'nine'. He gave me a chit with his signature and some soup on it."},
+   "20": {"log": "Ines Roth lies in Room 1 of the Last Litre with her leg splinted to a road sign. She put her foot through a rotten drain grating on the forecourt, in the dark, on a night when every lamp went out at once. The bag is in her footlocker, sealed. She will not walk for a month, and a courier who gives her bag to a stranger is finished on the route.", "xp": 60},
+   "100": {"log": "I put the bag on Vogt's table with its seal whole. He paid 80 tokens, wiped his mouth and walked it across the square as if he had only just received it. Whatever was in it is the Tollmaster's business now. It was addressed to him, and I am told the Free Cities always read their post.", "xp": 300, "done": true, "do": ["take('sq_courier_bag', 1)", "give('coin', 80)", "rep_add('free_cities', 5)", "set_flag('sq_writ_served')", "set_flag('sq_bag_done')"]},
+   "110": {"log": "I delivered the bag with a broken seal. Vogt looked at the lead, then at me, and counted out nothing at all. A bag that has been opened is a bag he must report, with the nine days. He carried it across the square like a man going to the dentist.", "xp": 160, "done": true, "do": ["take('sq_courier_bag', 1)", "rep_add('free_cities', -3)", "set_flag('sq_bag_done')", "set_flag('sq_vogt_reported')"]},
+   "120": {"log": "The bag reached Toll Station Nine sealed, one paper lighter. Old Tessen closed the lead again with the pliers he keeps for pump meters, and nobody in Kreuzweg can tell. The House of Marquardt will find out in a quarter that its writ never arrived, and send another. A quarter is a long time on the Basin road.", "xp": 320, "done": true, "do": ["take('sq_courier_bag', 1)", "give('coin', 80)", "rep_add('free_cities', 2)", "set_flag('sq_writ_lost')", "set_flag('sq_bag_done')", "karma_add(2)"]},
+   "130": {"log": "I told Anselm Vogt the bag is gone: a culvert, a flood, a courier with a broken leg and nothing in her locker. He has signed for a bag that does not exist. He thanked me, which was the worst part, and went back to his soup to wait for the audit.", "xp": 120, "done": true, "do": ["set_flag('sq_bag_done')", "set_flag('sq_vogt_ruined')", "karma_add(-2)"]},
+   "140": {"log": "I sold the Free Cities' post to Rustpit. Ruske read the tariff sheets twice and the note about the auditor three times, and paid 120 tokens without haggling, which tells me what it was worth. Toll Station Nine will never know why the Scrap Kings are suddenly so well informed.", "xp": 200, "done": true, "do": ["take('sq_courier_bag', 1)", "give('coin', 120)", "rep_add('scrap_kings', 5)", "rep_add('free_cities', -4)", "set_flag('sq_bag_sold')", "set_flag('sq_bag_done')", "set_flag('sq_vogt_ruined')", "karma_add(-3)"]}
+  }
+ },
+ "sq_room_three": {
+  "name": "Room Three",
+  "cat": "side",
+  "giver": "Corporal Zorn",
+  "loc": "kreuzweg",
+  "desc": "A Directorate provost waits at the Kreuzweg west gate for a runaway census clerk and a tray of punch cards.",
+  "stages": {
+   "10": {"log": "Corporal Almut Zorn, field provost of the Iron Directorate, may not cross the Free Cities' toll line under arms without a paper she does not have. West of it, somewhere on the motorway, is a census clerk named Jakob Thal, who walked out of Halden eleven days ago with a tray of punch cards. She pays 120 tokens for the man and 60 for the cards alone, and says she does not need to know which was easier."},
+   "20": {"log": "Jakob Thal is in Room 3 of the Last Litre, paid a month ahead. He kept the night tabulator in Halden. Every night since the 14th, at 03:17, it has printed the same line with nobody at the keys: REGISTER 11,188 OF 11,400. COUNT INCOMPLETE. The Directorate's own total is 9,640. He asked whose count that was. He was told the question had been noted. Then he ran.", "xp": 80},
+   "100": {"log": "I gave Corporal Zorn a room number. She took off her gorget, put it in her coat pocket and went for a walk along the motorway, as any traveller may. Room 3 is empty now and paid up to the end of the month. She paid in scrip and said the clerk would be 'heard'. In Halden that is not the same thing as being listened to.", "xp": 250, "done": true, "do": ["give('coin', 120)", "rep_add('directorate', 6)", "karma_add(-3)", "set_flag('sq_thal_gone')", "set_flag('sq_thal_taken')"]},
+   "110": {"log": "I told the provost that Jakob Thal died on the road. She stamped a form, closed her folder and went home to Halden with a dead man on her list. Thal is alive in Room 3 with nobody looking for him. He gave me the cards: he never wants to see that number again, and he thinks somebody ought to.", "xp": 320, "done": true, "do": ["set_flag('sq_thal_free')", "set_flag('sq_zorn_gone')", "karma_add(3)", "remove_actor('sq_provost')"]},
+   "120": {"log": "Zorn has her punch cards and not her clerk. I told her the man had gone west and left the tray behind. She paid the 60 and said the Directorate can replace a clerk; it is the count it cannot have walking about. Thal keeps his room and his life, and has nothing left to bargain with.", "xp": 260, "done": true, "do": ["take('sq_census_cards', 1)", "give('coin', 60)", "rep_add('directorate', 4)", "set_flag('sq_cards_home')", "set_flag('sq_zorn_gone')", "remove_actor('sq_provost')"]},
+   "130": {"log": "Jakob Thal is dead in a motel room, and I took the cards off him and carried them to Kreuzweg. Zorn paid for the tray. For the man she entered 'resisted', without asking, and without looking up. I had not told her that he resisted.", "xp": 120, "done": true, "do": ["take('sq_census_cards', 1)", "give('coin', 60)", "rep_add('directorate', 3)", "karma_add(-5)", "set_flag('sq_cards_home')", "set_flag('sq_zorn_gone')", "remove_actor('sq_provost')"]}
+  }
+ },
+ "sq_dead_line": {
+  "name": "Dead Line",
+  "cat": "side",
+  "giver": "The Last Litre",
+  "loc": "roadhouse",
+  "desc": "Every night at 03:17 the lamps of the Last Litre go out for sixty-one seconds. The mechanic knows why and will not say.",
+  "stages": {
+   "10": {"log": "The Last Litre has electric light, which nobody on the Basin road can explain and the Sauers do not discuss. Since the 14th every lamp goes out at 03:17, the dry pumps tick and the telephone rings; a minute later it is over. Whatever feeds the lamps is under the garage. The grease pit is padlocked, and Henk Sauer carries the keys."},
+   "20": {"log": "Under the grease pit lies the old tank gallery of the station: three fuel tanks behind steel hatches, a dead extractor fan, and at the far end a door that never belonged to a petrol company. The air is thick with fumes; one of the tanks is weeping. Something has dug its way in through the gallery wall.", "xp": 80},
+   "30": {"log": "Behind the steel door sits Line Relay 4 of the Federal Office for Continuity: two cabinets of relays and a cell bank on a buried line that runs under the motorway, east and west. Henk's cable is clamped across the cells. The Last Litre has burned a dead government's standby power for three generations. Every night at 03:17 the relay takes its cells back for sixty-one seconds and asks the west something. The west does not answer.", "xp": 150},
+   "100": {"log": "I pulled Henk's cable off the cell bank. The Last Litre is dark now, like every other house on the Basin road: Wilma cooks by tallow and Tessen has hung a storm lantern over pump one. The relay has its cells to itself and goes on asking the west, every night at 03:17, where nobody has to watch.", "xp": 300, "done": true, "do": ["set_flag('rh_power_off')", "set_flag('rh_quiet')"]},
+   "110": {"log": "I ran Henk's tap through the relay's own load regulator, so that the house takes only what the relay can spare and lets go a heartbeat before 03:17. The lamps stay on. The pumps are quiet. The telephone does not ring. Under the garage the relay still asks its question every night, and the Sauers have agreed not to listen.", "xp": 420, "done": true, "do": ["set_flag('rh_quiet')", "set_flag('rh_balanced')", "karma_add(1)"]},
+   "120": {"log": "I threw the breakers on Relay 4 and cut the line where it enters the vault. Nothing asks anything under the Last Litre any more. The cells are Henk's, the lamps burn all night, and the Sauers think I have done them a kindness. East of here a toll clock was wired to that line. West of here something was asked a question every night and now hears nothing. I do not know which it prefers.", "xp": 300, "done": true, "do": ["set_flag('rh_quiet')", "set_flag('sq_line_cut')"]}
+  }
+ },
+ "sq_back_lot": {
+  "name": "The Duchess",
+  "cat": "side",
+  "giver": "Wilma Sauer",
+  "loc": "roadhouse",
+  "desc": "A tusker sow has farrowed under the camper bus behind the Last Litre. The landlady wants her kitchen garden back, and has views about the stew.",
+  "stages": {
+   "10": {"log": "Wilma Sauer wants the tusker sow out of her back lot. The beast came through the fence a fortnight ago, farrowed under the old camper bus, and comes down at dusk to dig up the turnips. Tessen calls her the Duchess and tips his cap to her. Wilma calls her forty kilos of bacon. She pays 60 tokens for the sow dead, and says she would settle for the sow gone."},
+   "100": {"log": "The Duchess is dead. It took some doing; she did not run, even at the end. The stew of the house will be very good this month. The shoats have scattered into the scrub. Tessen swept the back lot afterwards, slowly, and has not mentioned it.", "xp": 250, "done": true, "do": ["set_flag('rh_sow_killed')"]},
+   "110": {"log": "I closed the breach in the back fence with posts, wire and the door of a wrecked van, and left a gap on the far side where the scrub begins. The Duchess keeps the car park, Wilma keeps her turnips, and neither can get at the other. Wilma paid half and called it a fool's bargain. Tessen left a bottle of plum schnapps where I would find it.", "xp": 300, "done": true, "do": ["set_flag('rh_fenced')", "give('coin', 30)", "give('schnapps_plum', 1)", "karma_add(2)"]},
+   "120": {"log": "I walked the Duchess out: windfall and kitchen peelings, a few steps at a time, east along the verge to the oak scrub by the culvert, with the shoats in a line behind her like a school outing. She looked back once at the bus. Wilma paid in full. A sow that is gone is as good as a sow that is dead, and less to clean up.", "xp": 320, "done": true, "do": ["set_flag('rh_sow_gone')", "give('coin', 60)", "karma_add(2)", "remove_actor('rh_sow')", "remove_actor('rh_piglet1')", "remove_actor('rh_piglet2')"]},
+   "130": {"log": "I talked Wilma Sauer into keeping a tusker. Shoats fatten on scraps, a sow guards a yard better than any dog on the Basin, and in the hunger year her grandmother would have wept for a breeding pair. Lotte has charge of the swill bucket and the back lot is now called 'the farm'. The turnips remain a matter of dispute.", "xp": 300, "done": true, "do": ["set_flag('rh_sow_kept')", "give('rh_stew', 2)", "karma_add(1)"]}
+  }
+ },
+ "sq_road_tax": {
+  "name": "Road Tax",
+  "cat": "side",
+  "giver": "Wilma Sauer",
+  "loc": "roadhouse",
+  "desc": "Three riders from Rustpit sit on the forecourt of the Last Litre, eating on credit and waiting for the month's 'road tax'.",
+  "stages": {
+   "10": {"log": "Ruske collects for Rustpit on the Basin motorway: 80 tokens a month from the Last Litre, 'for the use of the road'. Wilma has 31. He has given her until he finishes his soup, and he is a slow eater. She did not ask me for anything. She told me the sum, and went on wiping the counter."},
+   "100": {"log": "I paid the Last Litre's road tax out of my own pocket. Ruske cut a notch in his tally stick, wished the house good health and rode east. He will be back in a month. He is always back in a month.", "xp": 220, "done": true, "do": ["set_flag('rh_tax_gone')", "set_flag('rh_tax_paid')", "karma_add(2)", "remove_actor('rh_collector')", "remove_actor('rh_taxman1')", "remove_actor('rh_taxman2')"]},
+   "105": {"log": "I haggled Rustpit's collector down to half. 'A bad month is a bad month,' Ruske said, and cut half a notch. I paid it. He rode east and will be back in thirty days for a whole one.", "xp": 260, "done": true, "do": ["set_flag('rh_tax_gone')", "set_flag('rh_tax_paid')", "karma_add(2)", "remove_actor('rh_collector')", "remove_actor('rh_taxman1')", "remove_actor('rh_taxman2')"]},
+   "110": {"log": "I talked Ruske into taking his tax in kind: the riders of Rustpit eat free at the Last Litre, and nobody else collects on this stretch. Wilma says it will cost her more than eighty a month in stew. But a diner where Rustpit eats is a diner nobody burns.", "xp": 300, "done": true, "do": ["set_flag('rh_tax_gone')", "set_flag('rh_protected')", "rep_add('scrap_kings', 2)", "remove_actor('rh_collector')", "remove_actor('rh_taxman1')", "remove_actor('rh_taxman2')"]},
+   "120": {"log": "Ruske and his riders are dead on the forecourt. Wilma looked at them for a long time and then fetched a tarpaulin. Rustpit counts its collectors. Somebody will come asking where three of them stopped for soup, and he will not bring a tally stick.", "xp": 200, "done": true, "do": ["set_flag('rh_tax_gone')", "set_flag('rh_tax_killed')", "rep_add('scrap_kings', -8)"]},
+   "125": {"log": "I told Ruske what this stretch of road would cost him. He looked at me, then at his soup, and decided that the Last Litre was a bad debt. Rustpit writes off bad debts. Sometimes it writes them off with petrol.", "xp": 280, "done": true, "do": ["set_flag('rh_tax_gone')", "set_flag('rh_tax_scared')", "rep_add('scrap_kings', -3)", "remove_actor('rh_collector')", "remove_actor('rh_taxman1')", "remove_actor('rh_taxman2')"]},
+   "130": {"log": "I told Ruske what is in tank 3. Rustpit runs on petrol and has been burning lamp oil. The Last Litre is a filling station again, with one customer: the riders guard the forecourt in shifts and call Tessen 'chief'. Tessen is the happiest man on the Basin. Wilma has not yet decided whether she has been saved or bought.", "xp": 320, "done": true, "do": ["set_flag('rh_rustpit_station')", "set_flag('rh_protected')", "give('coin', 100)", "rep_add('scrap_kings', 8)"]},
+   "140": {"log": "I took the collector's side. I told Wilma that 31 is not 80 and stood by while the riders carried out the coin box of the jukebox, the good pans and the shop till. Ruske paid me a tenth. The lamps of the Last Litre were on when they left. They looked the same as before.", "xp": 100, "done": true, "do": ["set_flag('rh_tax_gone')", "set_flag('rh_stripped')", "give('coin', 30)", "rep_add('scrap_kings', 4)", "karma_add(-5)", "remove_actor('rh_collector')", "remove_actor('rh_taxman1')", "remove_actor('rh_taxman2')"]}
+  }
+ },
+ "sq_long_distance": {
+  "name": "Long Distance",
+  "cat": "side",
+  "giver": "Lotte Sauer",
+  "loc": "roadhouse",
+  "desc": "The telephone in the booth outside the Last Litre rings every night at 03:17. Lotte Sauer is sixteen and has decided that it rings for her.",
+  "stages": {
+   "10": {"log": "Lotte Sauer's mother walked west along the motorway four years ago to fetch a doctor, and did not come back. Since the 14th the dead telephone in the booth by the diner rings every night at 03:17, two rings and a half, and Lotte is not allowed out of the house at that hour. She has asked me to be in the booth when it rings, and to pick up."},
+   "20": {"log": "I picked up. There was no voice. There was a tone, and under it a clicking, very fast and very even, like somebody counting on a machine; then a pause, exactly long enough for an answer; then the same again. Sixty-one seconds. Nobody is calling the Last Litre. Something is calling through it, and the booth is only where the wire comes up for air.", "xp": 120},
+   "100": {"log": "I told Lotte what I heard: a machine, counting, asking something of somebody further west, and no person in it anywhere. She was quiet for a while. Then she said her mother always called the telephone a liar, and went to bed. In the morning the note she kept pinned in the booth was gone, and she asked me whether a person could learn how a thing like that works.", "xp": 260, "done": true, "do": ["set_flag('sq_lotte_truth')", "karma_add(1)"]},
+   "110": {"log": "I told Lotte there was a woman's voice, very far off, saying that she was well and that the road was long. Lotte cried and thanked me. She sits at the shop window now every night at a quarter past three. Wilma knows what I did. She put a bowl of stew in front of me and did not charge for it, and did not thank me either.", "xp": 220, "done": true, "do": ["set_flag('sq_lotte_lie')", "give('rh_stew', 1)"]},
+   "120": {"log": "The telephone in the booth does not ring any more. I told Lotte it was a fault on an old wire and that the fault is mended. She looked at me the way her grandmother looks at a short-changed bill, and said thank you, because she was brought up to. The note is still pinned up inside the booth.", "xp": 180, "done": true, "do": ["set_flag('sq_lotte_silenced')"]}
+  }
+ }
+}

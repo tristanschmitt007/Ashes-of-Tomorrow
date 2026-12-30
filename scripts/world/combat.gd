@@ -117,6 +117,7 @@ func start(initiator: Actor = null, by_player := false) -> void:
 	Audio.push_music("boss" if _has_boss() else "combat")
 	if map.player.sneaking and not by_player: map.toggle_sneak()
 	idx = -1
+	G.Mut.combat_start(self)      # A08: Future Twitch reads the first move
 	started.emit()
 	changed.emit()
 	_next()
@@ -256,9 +257,8 @@ func _begin_turn(a: Actor) -> void:
 	if a.dead or c.get("unconscious", false):
 		_next.call_deferred()
 		return
-	if Rules.has_flag(c, "rapid_knit") and int(c["hp"]) < Rules.max_hp(c):
-		c["hp"] = mini(Rules.max_hp(c), int(c["hp"]) + maxi(1, Rules.max_hp(c) * 5 / 100))
 	c["ap"] = maxi(1, Rules.max_ap(c) + (int(Rules.mod(c, "ap_first_round")) if round_no == 1 else 0))
+	G.Mut.turn_start(self, a)      # A08: Rapid Knit, Sunskin, cooldowns, spasms of an unstable body, Static Veil
 	a.refresh_bar()
 	turn_started.emit(a)
 	changed.emit()
@@ -310,6 +310,8 @@ func player_move(hx: Vector2i) -> void:
 	if path.is_empty(): return
 	var cost := Rules.move_cost(p.c)
 	var n := mini(path.size(), int(p.c["ap"]) / cost)
+	var px = map.ext.get("pathing")                 # A14: action points by terrain (data/floors.json)
+	if px != null: n = px.afford(p, path)
 	if n <= 0:
 		G.say("Not enough action points to move.", "bad"); return
 	if not active or not player_turn or busy: return
@@ -346,10 +348,13 @@ func _walk(a: Actor, path: Array, spd := 5.5) -> void:
 func _ai_move(a: Actor, path: Array, spd := 5.5) -> int:
 	## Walk along the path and pay action points for the hexes actually covered. Returns that number.
 	var from := a.hex
+	var px = map.ext.get("pathing")                 # A14: terrain costs; never walk further than the action points pay for
+	if px != null and is_instance_valid(a): path = path.slice(0, px.afford(a, path))
 	await _walk(a, path, spd)
 	if not is_instance_valid(a): return 0
 	var walked := 0 if a.hex == from else path.find(a.hex) + 1
-	a.c["ap"] = maxi(0, int(a.c.get("ap", 0)) - walked * Rules.move_cost(a.c))
+	if px != null and is_instance_valid(px): px.charge(a, path, walked)      # A14
+	else: a.c["ap"] = maxi(0, int(a.c.get("ap", 0)) - walked * Rules.move_cost(a.c))
 	changed.emit()
 	return walked
 
@@ -519,6 +524,7 @@ func attack(att: Actor, tgt: Actor, part := "torso", decisive := false) -> bool:
 		ctx["sneak"] = sneak and s == 0
 		var ch := Rules.hit_chance(c, tgt.c, d, part, ctx)
 		if s > 0: ch = maxi(5, ch - 10 * s)
+		ch = G.Mut.hit_mod(self, att, tgt, ch, w, s)      # A08: Future Twitch (0 = foreseen), Static Veil
 		if not w["melee"]: _tracer(att, tgt, w)
 		if randi() % 100 < ch:
 			var res := _roll(c, tgt.c, part, ctx, decisive and s == 0)
@@ -617,14 +623,9 @@ func _apply_hit(att, tgt: Actor, res: Dictionary, part: String, w: Dictionary) -
 	var dmg: int = G.difficulty_damage(int(res["dmg"]), tgt.c)    # settings: combat difficulty
 	for dh in dmg_hooks:
 		if dh.is_valid(): dmg = int(dh.call(att, tgt, dmg, res, w))
-	res["dmg"] = dmg
 	var tc: Dictionary = tgt.c
-	# mutation hooks
-	if tgt.c.get("companion", false) and Rules.has_flag(G.player, "shared_pain") and not map.player.dead:
-		var take := int(dmg * 0.4)
-		if take > 0:
-			dmg -= take
-			_raw_damage(map.player, take, "Shared Pain", att)
+	dmg = G.Mut.on_damage(self, att, tgt, dmg, res, w)      # A08: mutation hooks (Shared Pain, Scar Memory, Scent Reader ...)
+	res["dmg"] = dmg
 	tc["hp"] = int(tc["hp"]) - dmg
 	# weapons agent: lifesteal ("leech" on weapons and affixes); Rules.roll_damage computes the amount
 	if att != null and att != tgt and int(res.get("leech", 0)) > 0 and not att.dead:
@@ -645,7 +646,6 @@ func _apply_hit(att, tgt: Actor, res: Dictionary, part: String, w: Dictionary) -
 	G.say(msg, "combat" if (att != null and _is_party(att)) else "bad" if _is_party(tgt) else "dim")
 	if int(res.get("absorbed", 0)) > 2 and tgt == map.player and Rules.has_flag(tc, "ironhide"):
 		G.say("Ironhide absorbs %d damage." % int(res["absorbed"]), "mut")
-	if Rules.has_flag(tc, "scar_memory"): tc["scar_type"] = res.get("dtype", "normal")
 	var st: String = res.get("status", "")
 	if st != "" and int(tc["hp"]) > 0:
 		if st == "disarmed":
@@ -654,8 +654,8 @@ func _apply_hit(att, tgt: Actor, res: Dictionary, part: String, w: Dictionary) -
 				tc["eq"].erase("weapon"); tc["inv"].append(wi)
 				tgt.float_text("Disarmed", Color("ffd24a"))
 				tgt.rebuild()
-		elif st == "crippled_leg" and tgt == map.player and Rules.has_flag(tc, "bone_bloom") and not G.flag("bone_bloom_used"):
-			G.set_flag("bone_bloom_used"); G.say("Bone Bloom knits the limb back together.", "mut")
+		elif G.Mut.block_status(self, tgt, st):      # A08: Bone Bloom refuses a crippling injury
+			pass
 		else:
 			G.status_add(tc, st)
 			tgt.float_text(DB.statuses.get(st, {}).get("name", st.capitalize()), Color("ffd24a"))
@@ -678,12 +678,7 @@ func _raw_damage(tgt: Actor, dmg: int, source: String, att) -> void:
 
 func _down(tgt: Actor, att, w: Dictionary) -> void:
 	var tc: Dictionary = tgt.c
-	if tgt == map.player and Rules.has_flag(tc, "spare_heart") and not G.flag("spare_heart_used"):
-		G.set_flag("spare_heart_used")
-		tc["hp"] = maxi(1, Rules.max_hp(tc) / 5)
-		G.say("Your first heart stops. The second one takes over.", "mut")
-		tgt.float_text("Spare Heart", Color("7dffb0"))
-		return
+	if G.Mut.cheat_death(self, tgt): return      # A08: Spare Heart
 	var soft: bool = nonlethal and att == map.player and (w.get("melee", false)) and not Rules.has_flag(tc, "mechanical")
 	if soft and not _is_party(tgt):
 		tc["hp"] = 1

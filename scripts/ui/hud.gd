@@ -18,6 +18,7 @@ var _w_info: Label
 var _w_ammo: Label
 var _status: HBoxContainer
 var _muts: HBoxContainer
+var _mut_bar = null      # A08: mutation bar and runtime
 var _tip: Label
 var _tip_panel: PanelContainer
 var _clock: Label
@@ -27,6 +28,7 @@ var _btn := {}
 var _banner: Label
 var _banner_sub: Label
 var _level_btn: Button
+var quest_tracker: Control      # A28: scripts/systems/quests.gd, class Tracker
 var _lines := 0
 var _aim: Button
 
@@ -126,6 +128,10 @@ func _ready() -> void:
 	_muts.anchor_left = 0.5; _muts.anchor_right = 0.5; _muts.anchor_top = 1.0; _muts.anchor_bottom = 1.0
 	_muts.offset_left = -790; _muts.offset_top = -196; _muts.offset_right = -400; _muts.offset_bottom = -156
 	add_child(_muts)
+	_muts.visible = false
+	_mut_bar = G.Mut.new()      # A08: stability chip and ability buttons (scripts/systems/mutations.gd, instance part)
+	_mut_bar.hud = self
+	add_child(_mut_bar)
 	# --- top-left clock
 	var cp := UI.screen(8)
 	cp.position = Vector2(12, 10)
@@ -167,11 +173,15 @@ func _ready() -> void:
 	_level_btn.offset_left = -170; _level_btn.offset_top = 12; _level_btn.offset_right = -14; _level_btn.offset_bottom = 52
 	_level_btn.visible = false
 	add_child(_level_btn)
+	quest_tracker = G.quests().Tracker.new()      # A28: tracked quest, objective, counters and time left (top right)
+	add_child(quest_tracker)
+	_a10_build()      # A10: need indicators above the bar
 	G.logged.connect(_on_log)
 	G.changed.connect(refresh)
 
 func bind(m: MapView) -> void:
 	map = m
+	_mut_bar.bind(m)      # A08
 	if not m.combat.changed.is_connected(refresh): m.combat.changed.connect(refresh)
 	refresh()
 
@@ -267,20 +277,83 @@ func refresh() -> void:
 	for ch in _status.get_children(): ch.queue_free()
 	for s in p["statuses"]:
 		var t := DB.tex("ui/status/%s.png" % DB.statuses.get(s, {}).get("icon", s))
-		if t == null: continue
+		if t == null or _a10_skip(s): continue      # A10: hunger, thirst and fatigue have their own indicators
 		var ic := UI.icon_rect(t, 26)
 		ic.mouse_filter = Control.MOUSE_FILTER_STOP
 		ic.tooltip_text = "%s\n%s" % [DB.statuses.get(s, {}).get("name", s.capitalize()), DB.statuses.get(s, {}).get("desc", "")]
 		_status.add_child(ic)
-	for ch in _muts.get_children(): ch.queue_free()
-	for m in p.get("muts", {}):
-		if not p["muts"][m].get("active", false): continue
-		var ic := UI.icon_rect(DB.tex("ui/mut/%s.png" % m), 40)
-		ic.mouse_filter = Control.MOUSE_FILTER_STOP
-		ic.tooltip_text = DB.mutations.get(m, {}).get("name", m)
-		_muts.add_child(ic)
+	# A08: the mutation row is drawn by _mut_bar (it refreshes itself on G.changed)
 	_level_btn.visible = int(p.get("unspent_skill", 0)) > 0 or int(p.get("unspent_perk", 0)) > 0
 	_clock.text = "%s\n%s%s" % [map.def.get("name", "") if map else "", G.time_text(), ("  " + map.weather.to_upper()) if map and map.def.get("outdoor", true) else ""]
+	_a10_refresh()      # A10
+
+# ---------------------------------------------------------------- A10 survival: need indicators above the bar, on the right
+## FOOD / WATER / REST are reserves that run down (amber: first penalty, red: severe, "!": costing health), RAD is the
+## absorbed dose (with a Geiger counter also the rate of the place). REST (T) and MED (H) open the two survival windows.
+var _a10 := {}
+func _a10_build() -> void:
+	var box := UI.hbox(6)
+	box.anchor_left = 0.5; box.anchor_right = 0.5; box.anchor_top = 1.0; box.anchor_bottom = 1.0
+	box.offset_left = 240; box.offset_right = 792; box.offset_top = -188; box.offset_bottom = -156
+	box.alignment = BoxContainer.ALIGNMENT_END
+	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(box)
+	_a10["box"] = box
+	for d in [["food", "FOOD", "Food. Eat before hunger starts to cost you strength."], ["water", "WATER", "Water. Runs down faster than food."], ["rest", "REST", "Rest. Sleep fills it (T); a bed does it best."], ["rad", "RAD 0", ""]]:
+		var cell := PanelContainer.new()
+		cell.add_theme_stylebox_override("panel", UI.flat(Color(0.02, 0.06, 0.03, 0.88), UI.GREEN_DARK, 1, 5))
+		cell.mouse_filter = Control.MOUSE_FILTER_STOP
+		var row := UI.hbox(5)
+		var l := UI.label(d[1], 14, UI.GREEN_DIM, "condb")
+		row.add_child(l)
+		var e := {"cell": cell, "label": l, "name": d[1], "tip": d[2], "stage": -1}
+		if d[0] != "rad":
+			var b := UI.bar(UI.GREEN_DIM, Vector2(46, 8))
+			b.max_value = 100
+			b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			b.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			row.add_child(b)
+			e["bar"] = b
+		cell.add_child(row)
+		box.add_child(cell)
+		_a10[d[0]] = e
+	for d in [["rest_btn", "REST", "rest", "Sleep or wait (T)"], ["med_btn", "MED", "medical", "Injuries, sickness and treatment (H)"]]:
+		var b := UI.button(d[1], _a10_open.bind(d[2]), 0, d[3])
+		b.add_theme_font_size_override("font_size", 15)
+		for sn in ["normal", "hover", "pressed", "disabled"]: b.add_theme_stylebox_override(sn, UI.sb("button_" + sn, 12, 3))
+		b.custom_minimum_size = Vector2(56, 30)
+		box.add_child(b)
+		_a10[d[0]] = b
+
+func _a10_open(win: String) -> void:
+	if gs != null and map != null: gs.open_window(win)
+
+func _a10_skip(s: String) -> bool:
+	var sd = DB.statuses.get(s, {}).get("sv")
+	return _a10.has("box") and sd is Dictionary and String(sd.get("kind", "")) == "need"
+
+func _a10_refresh() -> void:
+	if not _a10.has("box") or G.player.is_empty(): return
+	var st: Dictionary = G.sv().hud(map.ext.get("survival") if map != null else null)
+	for k in ["food", "water", "rest"]:
+		var e: Dictionary = _a10[k]
+		e["cell"].visible = st["needs"]
+		e["bar"].value = float(st[k])
+		var stage := int(st["st_" + k])
+		e["cell"].tooltip_text = "%s\n%d%% left%s" % [e["tip"], int(st[k]), ["", "  (it is costing you)", "  (severe)", "  (you are losing health)"][stage]]
+		if stage == int(e["stage"]): continue
+		e["stage"] = stage
+		var col: Color = UI.RED if stage >= 2 else (UI.AMBER if stage == 1 else UI.GREEN_DIM)
+		e["bar"].add_theme_stylebox_override("fill", UI.flat(col, Color(0, 0, 0, 0), 0, 0))
+		e["label"].add_theme_color_override("font_color", col)
+		e["label"].text = String(e["name"]) + ("!" if stage >= 3 else "")
+	var r: Dictionary = _a10["rad"]
+	var dose := float(st["dose"])
+	r["cell"].visible = float(st["rad"]) >= 1.0 or dose > 0.0
+	r["label"].text = "RAD %d%s" % [int(st["rad"]), ("  +%s/min" % str(snappedf(dose, 0.1))) if dose > 0.0 else ""]
+	r["label"].add_theme_color_override("font_color", UI.RED if int(st["rad_lvl"]) > 0 else (UI.AMBER if dose > 0.0 else UI.GREEN_DIM))
+	r["cell"].tooltip_text = "Absorbed radiation: %d rads. Sickness begins at 200 and worsens at 400, 600 and 800.%s" % [int(st["rad"]), "" if float(st["dose"]) >= 0.0 else "\nA Geiger counter would show how hot a place is."]
+	_a10["med_btn"].text = "MED!" if st["care"] else "MED"
 
 func _process(_dt: float) -> void:
 	if map == null or map.player == null: return

@@ -1,0 +1,265 @@
+{
+ "fa_dir_greatcoat": {
+  "name": "Directorate Service Greatcoat",
+  "type": "armor",
+  "icon": "coat",
+  "weight": 3.2,
+  "value": 260,
+  "rarity": "uncommon",
+  "faction": "directorate",
+  "desc": "Halden grey, double-breasted, with a number stitched inside the collar. Worn with a straight back it passes for the Directorate itself, until somebody asks for the number.",
+  "armor": {
+   "slot": "armor",
+   "mods": {
+    "ac": 4,
+    "dr_normal": 14,
+    "dt_normal": 1,
+    "dr_cold": 20,
+    "skill_intimidation": 5
+   }
+  }
+ },
+ "fa_fc_livery": {
+  "name": "Dreistrom Factor's Coat",
+  "type": "armor",
+  "icon": "jacket",
+  "weight": 2.0,
+  "value": 300,
+  "rarity": "uncommon",
+  "faction": "free_cities",
+  "desc": "River blue with a brass ledger clasp. Every inside pocket holds a pencil, and every seam a receipt.",
+  "armor": {
+   "slot": "armor",
+   "mods": {
+    "ac": 3,
+    "dr_normal": 9,
+    "skill_trading": 8,
+    "skill_persuasion": 4
+   }
+  }
+ },
+ "fa_ash_habit": {
+  "name": "Habit of the Cinder Road",
+  "type": "armor",
+  "icon": "robe",
+  "weight": 1.8,
+  "value": 160,
+  "rarity": "uncommon",
+  "faction": "children_of_ash",
+  "desc": "Undyed wool, washed in ash water until it holds no colour at all. The hem is scorched on purpose. The Children give one to every pilgrim who has kept a night's service.",
+  "armor": {
+   "slot": "armor",
+   "mods": {
+    "ac": 2,
+    "dr_normal": 7,
+    "dr_fire": 30,
+    "rad_resist": 15,
+    "stability": 6
+   }
+  }
+ },
+ "fa_arc_coat": {
+  "name": "Reader's Grey Coat",
+  "type": "armor",
+  "icon": "coat",
+  "weight": 1.9,
+  "value": 280,
+  "rarity": "uncommon",
+  "faction": "archive",
+  "desc": "Dust-coloured, cotton gloves buttoned to the cuffs, a card pocket over the heart. The Archive issues it so that its people can be told apart from the things they study.",
+  "armor": {
+   "slot": "armor",
+   "mods": {
+    "ac": 3,
+    "dr_normal": 10,
+    "dr_energy": 10,
+    "skill_science": 6,
+    "skill_computing": 4
+   }
+  }
+ },
+ "fa_sk_colours": {
+  "name": "Yard Colours",
+  "type": "armor",
+  "icon": "leather_armor",
+  "weight": 4.5,
+  "value": 290,
+  "rarity": "uncommon",
+  "faction": "scrap_kings",
+  "desc": "A brakeman's leather with a crown of rail spikes painted across the back in yellow. On the Line it is a ticket. Off the Line it is a confession.",
+  "armor": {
+   "slot": "armor",
+   "mods": {
+    "ac": 5,
+    "dr_normal": 16,
+    "dt_normal": 1,
+    "dr_fire": 10,
+    "skill_engineering": 5
+   }
+  }
+ },
+ "fa_roots_cloak": {
+  "name": "Leaf Cloak",
+  "type": "armor",
+  "icon": "coat",
+  "weight": 1.4,
+  "value": 240,
+  "rarity": "uncommon",
+  "faction": "roots",
+  "desc": "Felted moss-green wool sewn over with waxed leaves, a new layer every autumn. It smells of rain. In a wood it is very hard to find, and the Roots like to be asked before they are found.",
+  "armor": {
+   "slot": "armor",
+   "mods": {
+    "ac": 3,
+    "dr_normal": 8,
+    "dr_poison": 20,
+    "skill_stealth": 8,
+    "skill_survival": 6
+   }
+  }
+ },
+ "fa_notice": {
+  "name": "Notice of Count",
+  "type": "quest",
+  "icon": "certificate",
+  "weight": 0,
+  "value": 0,
+  "desc": "A printed sheet with four pinholes already punched, one at each corner. The Directorate thinks of everything.",
+  "text": "IRON DIRECTORATE - CENSUS COMMAND\nNOTICE OF COUNT\n\nThe settlement EISENHEIM (Basin roll 0418) is under count.\n\n1. All persons of the settlement are to present themselves at the census table, with name, settlement and ration number, in that order.\n2. Nothing under count may be moved, sold or melted.\n3. Absence does not excuse a person from being counted. It will be entered as absence.\n\nCounted, fed, posted.\n\nRaabe, Enumerator-Sergeant"
+ },
+ "fa_form14": {
+  "name": "Form 14, Notice to Quit",
+  "type": "quest",
+  "icon": "certificate",
+  "weight": 0,
+  "value": 0,
+  "desc": "Directorate paper, stamped in red. It gives a salvage crew until sundown to be somewhere else.",
+  "text": "IRON DIRECTORATE - CENSUS COMMAND\nFORM 14: NOTICE TO QUIT\n\nTo: the person or persons removing material from the settlement EISENHEIM (Basin roll 0418).\n\n1. The settlement is under count. Nothing under count may be moved, sold or melted.\n2. You are to quit the settlement and its roads by sundown of the day of service.\n3. Material already removed is to be listed on the reverse. The reverse has been left blank for your convenience.\n\nServed by hand. Refusal to read this notice does not affect it.\n\nRaabe, Enumerator-Sergeant"
+ },
+ "fa_form9": {
+  "name": "Form 9, Certificate of Unfitness",
+  "type": "quest",
+  "icon": "certificate",
+  "weight": 0,
+  "value": 0,
+  "desc": "Filled in with a careful hand, except for the line where a witness signs.",
+  "text": "IRON DIRECTORATE - HEALTH DIRECTORATE\nFORM 9: CERTIFICATE OF UNFITNESS\n\nSubject: male, about forty, calls himself Brother Kilian. No ration number.\nDeviation observed: eyes without colour; hears what is not said.\nFit for: nothing listed.\nDisposal: transfer to the Lower Ward, Bastion Halden, by the next supply wagon.\n\nWitnessed by: ____________________\n\nA certificate without a witness is not a certificate."
+ },
+ "fa_census_stamp": {
+  "name": "Census Hand Stamp",
+  "type": "quest",
+  "icon": "misc",
+  "weight": 0.3,
+  "value": 0,
+  "desc": "A brass-handled stamp with the Directorate's counting eagle. Whoever holds it can make any piece of paper true for about a week."
+ },
+ "fa_invoice": {
+  "name": "Dreistrom Invoice, Third Notice",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "Paper, lamp oil and binder's glue supplied to the Archive on account. Somebody has underlined 'third' twice, politely.",
+  "text": "LEDGER HOUSE OF DREISTROM\nTo the Archive, by the hand of its Reader at Kreuzweg.\n\n40 reams rag paper, 12 casks lamp oil, 6 pots binder's glue.\nTotal due: 180 tokens. This is the third notice.\n\nWe do not hold grudges in Dreistrom. We hold receipts.\n\nBrahm, Factor"
+ },
+ "fa_receipt": {
+  "name": "Signed Receipt",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "The Factor's invoice, countersigned at the bottom. To the Ledger House of Dreistrom this slip is worth more than the money was."
+ },
+ "fa_cinder_ash": {
+  "name": "Measure of Cinder Ash",
+  "type": "quest",
+  "icon": "powder",
+  "weight": 0.2,
+  "value": 0,
+  "desc": "A twist of cloth full of fine grey ash from the Cinder at Kreuzweg. Still faintly warm, or you imagine it."
+ },
+ "fa_listening_book": {
+  "name": "Brother Kilian's Listening Book",
+  "type": "quest",
+  "icon": "book",
+  "weight": 0.4,
+  "value": 0,
+  "desc": "A pilgrim's notebook, written in pencil in the dark. Dates, hours, and what was heard under the iron town.",
+  "text": "Night 9. They are quiet until the third hour and then they all speak at once, like a market.\n\nNight 11. One voice above the others. Out of breath. It says 'we' and then it says 'I'.\n\nNight 12. At seventeen minutes past the third hour everything stops, as if a hand were laid on a string. I counted. Seventeen minutes. Then the market again.\n\nNight 14. The one voice was asking for somebody. I wrote the name down and then I rubbed it out. It is not mine to keep.\n\nNight 15. The one the voice asks for walked past me today and did not know it."
+ },
+ "fa_rubbing": {
+  "name": "Rubbing of the Service Plate",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "Charcoal on Archive paper, from the cast plate beside the pump house door: FEDERAL OFFICE FOR CONTINUITY - FACILITY E-2 - SERVICE ACCESS - NO ADMITTANCE WITHOUT REGISTRATION."
+ },
+ "fa_archive_paper": {
+  "name": "Sheet of Archive Rag Paper",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "Heavy, clean, and probably older than you are. Reader Halm gave you one sheet and looked as if it hurt."
+ },
+ "fa_seedling": {
+  "name": "Black Alder Seedling",
+  "type": "quest",
+  "icon": "mushroom",
+  "weight": 0.3,
+  "value": 0,
+  "desc": "A finger-long tree in a ball of wet moss. Alder drinks what the collieries left in the ground and does not seem to mind the taste."
+ },
+ "fa_citizen_letter": {
+  "name": "Citizen's Letter of Dreistrom",
+  "type": "misc",
+  "icon": "certificate",
+  "weight": 0,
+  "value": 0,
+  "desc": "Seven seals and your name. It makes you a citizen of the Free Cities by letter, which is the cheapest kind and the only kind you can lose.",
+  "text": "BE IT KNOWN to all tollmen, factors and councils of the Seven Towns:\n\nthat {name}, lately of Eisenheim in the Iron Basin, is entered in the ledger of Dreistrom as a CITIZEN BY LETTER, to buy and sell at citizens' rates, to sue and be sued, and to be believed until proven otherwise.\n\nThis letter is the property of the Ledger House. So, in a sense, is the bearer."
+ },
+ "fa_leaf": {
+  "name": "The Leaf",
+  "type": "misc",
+  "icon": "mushroom",
+  "weight": 0,
+  "value": 0,
+  "desc": "One pressed alder leaf on a cord. The Roots give it to those who planted before they asked. It is the whole of their paperwork."
+ },
+ "fa_pilgrim_cord": {
+  "name": "Pilgrim's Cord",
+  "type": "misc",
+  "icon": "rope",
+  "weight": 0,
+  "value": 0,
+  "desc": "A grey cord with one knot for the night you kept. The Children of Ash add a knot for every service; the old ones wear theirs like chain mail."
+ },
+ "fa_reader_slip": {
+  "name": "Supplier's Slip",
+  "type": "misc",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "A numbered card from the Archive. It entitles the bearer to be paid for holdings and to wait in the outer room.",
+  "text": "THE ARCHIVE - OUTER INDEX\n\nBearer: {name}. Class: Supplier.\nMay deliver. May be paid. May wait.\nMay not handle, annotate, straighten, correct or breathe upon.\n\nNothing may be lost."
+ },
+ "fa_yard_tally": {
+  "name": "Yard Tally",
+  "type": "misc",
+  "icon": "coin",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "A punched brass disc on a bootlace. On the Amber Railway it means your share is counted with the crew's, and so are your debts."
+ },
+ "fa_posting_order": {
+  "name": "Posting Order",
+  "type": "misc",
+  "icon": "certificate",
+  "weight": 0,
+  "value": 0,
+  "desc": "Your name, a number, and the word AUXILIARY. You have been counted.",
+  "text": "IRON DIRECTORATE - CENSUS COMMAND\n\n{name}, of Eisenheim, Basin roll 0418, is entered as AUXILIARY and posted to the settlement of origin until relieved.\n\nCounted, fed, posted.\n\nRaabe, Enumerator-Sergeant"
+ }
+}

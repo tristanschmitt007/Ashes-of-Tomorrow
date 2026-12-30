@@ -1,0 +1,1132 @@
+{
+ "generic_settler": {"shared": true,
+  "barks": [
+   "Another day the roof stayed on.",
+   "Mind the mud.",
+   "Bread is late again.",
+   "Somebody count the hens.",
+   {"if": "night()", "text": "Should be indoors. So should you."},
+   {"if": "hour() >= 5 and hour() < 9", "text": "Morning. If you can call it one."},
+   {"if": "mut_view() < 0", "text": "Don't stare. Don't stare. ...I stared."},
+   {"if": "mut_view() > 0", "text": "Look at that. Carried openly."},
+   {"if": "companion('brass')", "text": "That is a good dog. You can tell."},
+   {"if": "npc_rep() >= 40", "text": "That one is all right. I said so from the start."}
+  ],
+  "start": [{"if": "npc_num('angry') >= day()", "to": "angry"}, {"if": "npc_standing() < 0 and npc_rep() <= -25", "to": "enemy"}, {"if": "talks() == 0 and mut_view() < 0", "to": "mut_bad"}, {"if": "talks() == 0 and mut_view() > 0", "to": "mut_good"}, {"if": "night()", "to": "night"}, {"if": "talks() == 0", "to": "first"}, {"if": "days_since_talk() >= 3", "to": "long"}, {"to": "again"}],
+  "nodes": {
+   "first": {"text": [{"if": "voice(3) == 1", "text": "\"Stranger.\" A nod at your boots. \"Those have walked. Sit if you like. There is nobody on that step but the cat, and the cat owes me.\""}, {"if": "voice(3) == 2", "text": "A bucket is set down, carefully, so as not to waste what is in it. \"You are not from the wall, or the field, or the last caravan. So you are new. We do not get much that is new and still polite.\""}, {"text": "You are looked over the way people here look at weather: to see what it will cost. \"New face. We get a few. Fewer leave than come, and I never worked out whether that is a good sign.\""}], "goto": "hub"},
+   "again": {"text": [{"if": "npc_rep() >= 40", "text": "\"There you are.\" It is said the way one says it to a neighbour. \"Come in out of the wind. People speak well of you here, and people here do not speak well of much.\""}, {"if": "voice(2) == 1", "text": "\"Still on your feet. Good. I had a small wager going with myself.\""}, {"text": "\"You again. Good. People who come back are the only kind worth learning the names of.\""}], "goto": "hub"},
+   "long": {"text": "\"Well. I thought the road had kept you. It keeps most.\" A long look, checking what is missing. \"What did it give you in exchange?\"", "goto": "hub"},
+   "night": {"text": [{"if": "talks() == 0", "text": "A door opens the width of a chain. One eye, one lamp. \"Honest people are in bed. I am up because of my knee. What is your reason?\""}, {"text": "\"Late to be walking about. The lamps are for the watch, not for us.\" The voice drops. \"What is it?\""}], "goto": "hub"},
+   "mut_bad": {"text": [{"if": "npc_faction() == 'directorate'", "text": "A glance, then a quick look up and down the street instead. \"Cover that. Not for my sake. There is a form for people like you, and a man here who gets an extra ration for every one he fills in.\""}, {"text": "A glance. Then a longer one. Then a careful study of your left shoulder. \"...You are not from here. I will say that and leave the rest. Folk will stare. I am trying not to.\""}], "goto": "hub"},
+   "mut_good": {"text": "\"Oh.\" It is the look people give a rare bird that has landed on their own fence. \"You carry it openly. Good. Nobody here will ask you to cover it. Some will ask to touch your sleeve. You may say no.\"", "goto": "hub"},
+   "enemy": {"text": "\"I know who you are. We all do; it went round with the bread.\" Arms folded, feet set. \"I have nothing for you. Say what you want and then go.\"", "options": [
+     {"text": "Whatever you were told, I did not do it to you. Five minutes. Then judge.", "dumb_text": "ME NOT BAD. ME JUST TALK.", "skill": ["persuasion", 45], "fail": "enemy_no", "to": "enemy_ok"},
+     {"text": "Then sell me the five minutes.", "dumb_text": "ME PAY FOR TALK.", "tag": "BRIBE", "cost": 10, "to": "enemy_ok"},
+     {"text": "I'm going.", "dumb_text": "ME GO.", "to": "end"}]},
+   "enemy_ok": {"text": "A long breath through the nose. The arms stay folded, but the feet shift. \"Five minutes. I am counting them.\"", "goto": "hub"},
+   "enemy_no": {"text": "\"No.\" Not angry. Only finished. \"I buried a cousin over your sort of five minutes. Good day.\"", "options": [
+     {"text": "[Leave.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "angry": {"text": "The door is already closing. \"Not you. I have told the watch what you look like, and I am good at faces.\"", "options": [
+     {"text": "For the fright. I was out of line.", "dumb_text": "ME SORRY. HERE.", "tag": "BRIBE", "cost": 15, "do": ["npc_set('angry', 0)"], "to": "angry_ok"},
+     {"text": "[Leave.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "angry_ok": {"text": "The tokens are counted twice. \"...Out of line. Yes. You were.\" The door opens a little further, which is not the same as forgiveness. \"Ask, then.\"", "goto": "hub"},
+   "hub": {"text": "", "options": [
+     {"text": "What sort of place is this?", "dumb_text": "WHAT THIS PLACE?", "to": "place"},
+     {"text": "Who is in charge here?", "dumb_text": "WHO BOSS HERE?", "to": "rule"},
+     {"text": "What should I watch out for around here?", "dumb_text": "WHAT BAD HERE?", "to": "hazard"},
+     {"text": "How do you get by?", "dumb_text": "HOW YOU EAT?", "to": "life"},
+     {"text": "Where does a traveller find a bed, a meal, a doctor?", "dumb_text": "WHERE BED? WHERE SOUP?", "to": "where"},
+     {"text": "Heard anything worth passing on?", "dumb_text": "TELL ME STORY.", "to": "rumour"},
+     {"text": "What do you make of my company?", "dumb_text": "YOU LIKE MY FRIENDS?", "if": "companions() > 0", "to": "company"},
+     {"text": "You look parched. Here. [Give clean water]", "dumb_text": "YOU THIRSTY. HERE WATER.", "if": "has_item('water_clean')", "once": true, "to": "water"},
+     {"text": "People here must keep their savings somewhere. Where?", "dumb_text": "WHERE SHINY THINGS? TELL.", "once": true, "tag": "THREAT", "skill": ["intimidation", 40], "fail": "threat_no", "to": "threat_ok"},
+     {"text": "Take care of yourself.", "dumb_text": "BYE BYE.", "to": "end"}]},
+   "place": {"text": [{"if": "attr('INT') <= 3", "text": "\"This is {place}.\" It is said slowly and kindly, with a finger for each thing. \"Houses. People. A wall. You are inside the wall. Inside is good.\""}, {"text": "\"{place}. {about}\" A shrug that has had a lot of practice. \"It is home. That is not the same as liking it, but it is close enough in winter.\""}], "options": [
+     {"text": "And the rest?", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rule": {"text": [{"if": "npc_member()", "text": "\"You wear their mark and you ask me?\" A dry look. \"{rule} There. Now you know what it sounds like from underneath.\""}, {"if": "npc_rep() >= 40", "text": "\"{rule}\" A glance over the shoulder, from habit. \"They think well of you. I would use that before it wears off. Everything does.\""}, {"text": "\"{rule}\""}], "options": [
+     {"text": "I see.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "hazard": {"text": "\"{hazard}\" The words come out flat, the way people recite the name of someone it happened to. \"That is what it costs to live here. Everything else is extra.\"", "options": [
+     {"text": "I'll remember.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "Then I'd better move while it is light.", "dumb_text": "ME GO NOW.", "to": "end"}]},
+   "life": {"text": [{"if": "in_region('iron_basin')", "text": "\"Slag picking, mostly. There is iron in the heaps if you have the back for it, and coal under them if you have the lungs. I had both. I have the back left.\""}, {"if": "in_region('drowned_coast') or in_region('sunken_lowlands')", "text": "\"Off the water. Fish when it gives, salvage when it takes. You mend nets in the morning and boats in the afternoon, and in the evening you count who came back.\""}, {"if": "in_region('red_orchard')", "text": "\"Pressing, picking, and not eating what I pick.\" A thin smile. \"My mother ate the red ones. She was very happy. She did not know me at the end, and she was very happy.\""}, {"if": "in_region('bavarian_dead_zone')", "text": "\"By the needle. You work the clean plots, you walk the clean paths, you eat what the counter passes. A long life here is a matter of arithmetic.\""}, {"if": "in_region('berlin_hollows')", "text": "\"Out of other people's cupboards. A city of four million left everything behind. You only have to be quiet about fetching it, and back before the streetlights fail.\""}, {"if": "in_region('black_forest') or in_region('bohemian_ring')", "text": "\"Charcoal, resin, a little trapping. The wood gives if you ask small. Ask big, and it remembers your face.\""}, {"text": "\"A patch of turnips, a share in a goat, and whatever the caravans need carried. Nobody gets fat. Nobody has starved since the bad winter, and we talk about that winter less than you would think.\""}], "options": [
+     {"text": "And otherwise?", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "where": {"text": "\"Look for the lamp over a door: that is where they sell beds. A white cloth hung out means a healer, or somebody who owns a needle and is not squeamish. Trade is on the square. And read the notice board before you ask anyone for work. It saves us all saying no.\"", "options": [
+     {"text": "Thanks.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "That will do. Thanks.", "dumb_text": "THANK YOU.", "to": "end"}]},
+   "rumour": {"text": [{"if": "attr('INT') <= 3", "text": "\"A story. All right.\" A moment to pick an easy one, and failing. \"{rumour}\" A pat on your arm. \"Do not go there, big one. That is the end of the story.\""}, {"text": "The voice drops, though there is nobody near. \"{rumour}\""}], "do": ["rumour()"], "options": [
+     {"text": "Anything else going round?", "dumb_text": "MORE STORY.", "if": "has_rumour()", "to": "rumour"},
+     {"text": "Worth knowing. Something else.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "company": {"text": [{"if": "companion('brass')", "text": "A hand goes out, palm down, and is sniffed and approved. \"A dog that size, that calm. Somebody trained him to find people. You can always tell: they look at you as if you were already lost.\""}, {"if": "companion('oren')", "text": "\"He is very large.\" A pause. \"He said good morning. I do not know which of the two unsettled me more.\""}, {"if": "companion('pip')", "text": "\"The little machine fined me for an unlit doorway. I paid. I do not know why I paid. It had a stamp.\""}, {"if": "companion('mara_voss')", "text": "\"The woman with the surgeon's hands? She looked at my knee from across the street and told me what was wrong with it. She was right. I did not ask her.\""}, {"text": "\"Two walk further than one. I do not ask who they are. Out here that is what manners are.\""}], "options": [
+     {"text": "Fair.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "water": {"text": "The cup is emptied in one go and held a moment longer, as if it might refill. \"...That is clean. Proper clean. You know what that is worth here, and you gave it anyway.\" The cup comes back wiped. \"I will remember that. I am good at faces.\"", "do": ["take('water_clean', 1)", "karma_add(1)", "npc_rep_add(1)", "xp(10)"], "options": [
+     {"text": "Don't mention it.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "threat_ok": {"text": "The colour goes out of the face in front of you. A hand finds the doorpost. \"...Under the hearthstone. Everybody's is under the hearthstone, that is the whole secret.\" A small bag, pressed into your hand to make you go away. \"That is mine. Leave the others theirs.\"", "do": ["give('coin', 15)", "karma_add(-3)", "npc_rep_add(-4)", "npc_set('angry', day() + 3)"], "options": [
+     {"text": "[Take it and go.]", "dumb_text": "[TAKE. GO.]", "to": "end"}]},
+   "threat_no": {"text": "\"Is that so.\" It turns out there was a hatchet behind the door the whole time. \"I have been frightened by winters. You are not a winter. WATCH!\"", "do": ["npc_rep_add(-3)", "karma_add(-1)", "npc_set('angry', day() + 3)"], "options": [
+     {"text": "[Back away.]", "dumb_text": "[RUN.]", "to": "end"}]}
+  }},
+ "generic_guard": {"shared": true,
+  "barks": [
+   "Keep it moving.",
+   "Weapons stay holstered inside the wall.",
+   "Twelve hours on. Twelve hours' worth of feet.",
+   "Nothing to see. I should know, I have been looking at it all day.",
+   {"if": "night()", "text": "Gate shuts at dark. You are cutting it fine."},
+   {"if": "mut_view() < 0", "text": "Eyes on that one."},
+   {"if": "npc_rep() >= 40", "text": "All quiet, friend. Go on through."},
+   {"if": "npc_rep() <= -25", "text": "I know your face. Behave."},
+   {"if": "companions() >= 2", "text": "Three came in. Three go out. I count."}
+  ],
+  "start": [{"if": "npc_standing() < 0 and npc_rep() <= -25", "to": "enemy"}, {"if": "npc_member()", "to": "member"}, {"if": "talks() == 0 and mut_view() < 0", "to": "mut_bad"}, {"if": "talks() == 0 and mut_view() > 0", "to": "mut_good"}, {"if": "night()", "to": "night"}, {"if": "talks() == 0", "to": "first"}, {"if": "days_since_talk() >= 3", "to": "long"}, {"to": "again"}],
+  "nodes": {
+   "first": {"text": [{"if": "companions() >= 2", "text": "\"Hold there. All three.\" A hand comes up: not unfriendly, not optional. \"I count three so that three leave. Names I forget. Business I write down.\""}, {"if": "voice(2) == 1", "text": "The guard does not move from the shade, and does not need to. \"New. Right. The short version: do not steal, do not shoot, do not make me run. I hate running.\""}, {"text": "\"Hold there.\" A hand comes up: not unfriendly, not optional. \"Name and business. The name I will forget. The business I write down.\""}], "goto": "hub"},
+   "again": {"text": [{"if": "npc_rep() >= 40", "text": "\"It's you. Go on through.\" A nod that is nearly a salute and stops itself. \"If the others give you trouble, say my post number. It is not worth much, but it is worth that.\""}, {"text": "\"You. Fine. You know the rules by now, so I will not recite them. My throat thanks you.\""}], "goto": "hub"},
+   "long": {"text": "\"Been a while. I had you down as eaten or converted.\" A stub of pencil crosses something out. \"Glad to correct the book.\"", "goto": "hub"},
+   "night": {"text": "\"Gate is shut and the hounds are not.\" The lamp stays on your face. \"Say it quickly, and say it from there.\"", "goto": "hub"},
+   "member": {"text": "A short nod, the kind that passes between people who draw the same rations. \"One of ours. Go where you like. And tell me if you see anything I ought to have seen first.\"", "goto": "hub"},
+   "mut_bad": {"text": [{"if": "npc_faction() == 'directorate'", "text": "The eyes go to it at once and stay there. \"Regulations say I report a visible change at once, on Form 9.\" A pause. \"Regulations do not say how fast I write. Keep it covered, and keep moving.\""}, {"text": "The eyes go to it at once and stay there. \"You will keep that covered inside the wall. It is not my rule. I only get the complaints.\""}], "goto": "hub"},
+   "mut_good": {"text": "\"The fire has been at you.\" The guard steps aside further than the gate needs. \"Go in, go in. Nobody here will make you hide it. I only keep out the ones who would.\"", "goto": "hub"},
+   "enemy": {"text": "\"No. Not you.\" The weapon moves a hand's width. \"Orders are that I turn you round. Nobody told me how gently.\"", "options": [
+     {"text": "Orders say turn me round. They do not say you cannot hear me out first.", "dumb_text": "ME JUST WANT TALK. PLEASE.", "skill": ["persuasion", 50], "fail": "enemy_no", "to": "enemy_ok"},
+     {"text": "Here is the toll, the fine, and something for the paperwork.", "dumb_text": "ME PAY. MANY COINS.", "tag": "BRIBE", "cost": 25, "to": "enemy_ok"},
+     {"text": "Count how many of you are on this gate. Now count again.", "dumb_text": "YOU SMALL. ME NOT SMALL.", "tag": "THREAT", "skill": ["intimidation", 55], "do": ["npc_rep_add(-2)"], "fail": "enemy_no", "to": "enemy_ok"},
+     {"text": "I'm leaving.", "dumb_text": "ME GO.", "to": "end"}]},
+   "enemy_ok": {"text": "A look left, a look right, and the weapon comes down a little. \"You were never here. I was looking at a dog. Be quick, and be nobody.\"", "goto": "hub"},
+   "enemy_no": {"text": "\"That is a no, and it was the polite one.\" A whistle hangs on a cord round the guard's neck; a thumb rests on it. \"Walk.\"", "do": ["npc_rep_add(-1)"], "options": [
+     {"text": "[Walk.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "hub": {"text": "", "options": [
+     {"text": "What are the rules here?", "dumb_text": "WHAT ME NOT DO HERE?", "to": "rules"},
+     {"text": "Where do I find things in {place}?", "dumb_text": "WHERE THINGS?", "to": "where"},
+     {"text": "Any trouble on the roads?", "dumb_text": "ROAD BAD?", "to": "roads"},
+     {"text": "Who gives the orders?", "dumb_text": "WHO YOUR BOSS?", "to": "rule"},
+     {"text": "Quiet watch?", "dumb_text": "YOU STAND HERE LONG?", "to": "watch"},
+     {"text": "What do the travellers say?", "dumb_text": "TELL ME STORY.", "to": "rumour"},
+     {"text": "Something for your trouble. What is not in the day book?", "dumb_text": "ME PAY. TELL SECRET.", "if": "has_rumour('far')", "tag": "BRIBE", "cost": 8, "to": "far"},
+     {"text": "I'm looking for work.", "dumb_text": "ME WANT WORK.", "to": "work"},
+     {"text": "Carry on.", "dumb_text": "BYE GUARD.", "to": "end"}]},
+   "rules": {"text": [{"if": "attr('INT') <= 3", "text": "The guard thinks about how to put it, and then holds up three fingers. \"No hitting. No taking. No fire.\" Each finger is folded down in turn. \"That is all of them. You are already doing well.\""}, {"if": "npc_faction() == 'directorate'", "text": "\"Papers on demand. If you have none, we issue some, and then you have papers on demand. Weapons holstered, curfew at the bell, and a queue is a queue even when it is you in it.\""}, {"if": "npc_faction() == 'roots'", "text": "\"No axes carried bare. No engines. No green wood on any fire, and you step where the stones are laid. Break one of those and it is not me you answer to. It is the wood, and the wood is slower and worse.\""}, {"if": "npc_faction() == 'scrap_kings'", "text": "\"What you carried in is yours. What is bolted down is somebody's. If you are not sure which, it is somebody's. And a wager is a contract; welshers go out on the next train, under it.\""}, {"text": "\"Weapons holstered. Fires in hearths. Debts paid before you leave, or they follow you down the road with my boots on. That is all of it. People keep hoping there is more.\""}], "options": [
+     {"text": "Clear enough.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "where": {"text": "\"Inn has a lamp over the door. Trader sets up on the square. The healer hangs a white cloth out when there is anybody in. Work is on the notice board, and the board is by the well, because everybody goes to the well.\"", "options": [
+     {"text": "And another thing.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "Thanks.", "dumb_text": "THANK YOU.", "to": "end"}]},
+   "roads": {"text": "\"From the wall, this week: {hazard}\" The guard spits, tidily, to one side. \"I write it in the book. Nobody reads the book. Then they are surprised.\"", "options": [
+     {"text": "I read. Go on.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rule": {"text": "\"{rule}\" A shrug in a uniform that almost fits. \"Me, I answer to whoever has the duty roster. It is a short chain and I am at the bottom of it. Suits me. Nothing falls on you there but rain.\"", "options": [
+     {"text": "And the rest?", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "watch": {"text": [{"if": "night()", "text": "\"Night watch is all listening. You learn what the dark sounds like when it is empty. Then you spend twelve hours hoping it goes on sounding like that.\""}, {"if": "hour() < 12", "text": "\"Morning watch. Carts, goats, and children asking whether the gun is real. It is real. I have never fired it inside the wall, and I mean to retire saying so.\""}, {"text": "\"Afternoon watch. Everybody who quarrelled at breakfast comes to tell me about it. I nod. Nodding is nine parts of this work.\""}], "options": [
+     {"text": "Sounds like it.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rumour": {"text": "\"What comes through the gate, comes through me.\" The guard counts something on gloved fingers and picks one. \"{rumour}\"", "do": ["rumour()"], "options": [
+     {"text": "What else?", "dumb_text": "MORE STORY.", "if": "has_rumour()", "to": "rumour"},
+     {"text": "Useful. Something else.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "far": {"text": "The tokens are gone before you see where. \"This did not come from me, and it is from further down the road than I have ever been. A drover told it at this gate.\" The voice is level and low. \"{rumour}\"", "do": ["rumour('far')"], "options": [
+     {"text": "Good. Something else.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "work": {"text": [{"if": "npc_rep() >= 20", "text": "\"Board by the well, same as for anyone. But you have a decent name here. If the board is empty, come back at dusk: the watch pays a few tokens for a spare pair of eyes on a bad night, and the nights have been bad.\""}, {"text": "\"Board by the well. Read it before you ask me, and read the small writing before you say yes. Half of what is pinned there is how the last stranger died.\""}], "options": [
+     {"text": "I'll look.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]}
+  }},
+ "generic_merchant": {"shared": true,
+  "barks": [
+   "Fair prices. Fair-ish.",
+   "Everything on this table has a story. The stories are free.",
+   "No credit. I knew a man who gave credit.",
+   "Look with your eyes. Hands are extra.",
+   {"if": "night()", "text": "Closed. Unless you are buying."},
+   {"if": "mut_view() < 0", "text": "...Coin is coin."},
+   {"if": "npc_rep() >= 40", "text": "My best customer. Do not tell the others."},
+   {"if": "money() >= 300", "text": "Now there walks a full purse. Good day to you!"}
+  ],
+  "start": [{"if": "npc_num('angry') >= day()", "to": "angry"}, {"if": "npc_standing() < 0 and npc_rep() <= -25", "to": "enemy"}, {"if": "npc_member()", "to": "member"}, {"if": "talks() == 0 and mut_view() < 0", "to": "mut_bad"}, {"if": "talks() == 0 and mut_view() > 0", "to": "mut_good"}, {"if": "night()", "to": "night"}, {"if": "talks() == 0", "to": "first"}, {"if": "days_since_talk() >= 3", "to": "long"}, {"to": "again"}],
+  "nodes": {
+   "first": {"text": [{"if": "voice(2) == 1", "text": "A cloth is whisked off the table like a conjuring trick that has been done ten thousand times. \"Everything you see is for sale. Some things you do not see are for sale too. Ask.\""}, {"text": "\"Come in. Look. Touch nothing sharp.\" Your coat has been valued before you reach the table. \"I buy, I sell, I do not lend. What are you short of?\""}], "goto": "hub"},
+   "again": {"text": [{"if": "npc_rep() >= 40", "text": "\"My favourite kind of customer: the returning kind.\" Something is slid out from under the table and dusted. \"I kept the good scales out for you.\""}, {"text": "\"Back again. Either I am cheap or you are loyal. I will take it either way.\""}], "goto": "hub"},
+   "long": {"text": "\"I kept something by for you.\" A pause. \"Then I sold it. Sentiment has a shelf life. What do you need?\"", "goto": "hub"},
+   "night": {"text": "A shutter opens a hand's width. \"At this hour I charge for the candle. Quick, then.\"", "goto": "hub"},
+   "member": {"text": "\"A colleague's rate for a colleague's mark.\" A finger is raised. \"It is still a rate, mind. I have children. Possibly. Somewhere.\"", "goto": "hub"},
+   "mut_bad": {"text": "A blink. Then the professional smile comes back, exactly as it was. \"Coin has no skin. Neither have I, when I am working. What do you need?\"", "goto": "hub"},
+   "mut_good": {"text": "\"The fire's own mark, at my table.\" Hands are wiped on an apron. \"You will find my scales honest today. They would not dare otherwise.\"", "goto": "hub"},
+   "enemy": {"text": "\"I know that face. It is on a list on my wall, under the word CASH.\" A ledger is closed, without hurry. \"You may buy, at my price. You may not haggle and you may not sit down.\"", "options": [
+     {"text": "A bad name pays in the same coin. Deal with me straight and I spend here, not next door.", "dumb_text": "MY COIN GOOD. SAME AS OTHER COIN.", "skill": ["trading", 50], "fail": "enemy_no", "to": "enemy_ok"},
+     {"text": "Fine. Your price. Show me.", "dumb_text": "ME BUY ANYWAY.", "if": "can_trade()", "to": "barter"},
+     {"text": "Keep your list.", "dumb_text": "ME GO.", "to": "end"}]},
+   "enemy_ok": {"text": "The merchant weighs this, as everything else is weighed. \"...Next door waters the lamp oil. Fine. Ask your questions. The prices stay where they are.\"", "goto": "hub"},
+   "enemy_no": {"text": "\"No. I have a name to keep too, and mine is still worth something.\" The ledger opens again. \"Buy or go.\"", "options": [
+     {"text": "Then show me what you have.", "dumb_text": "ME BUY.", "if": "can_trade()", "to": "barter"},
+     {"text": "[Go.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "angry": {"text": "\"Out.\" A hand is already under the counter. \"There is a bell under here, and a nephew on the wall who comes when it rings.\"", "options": [
+     {"text": "For the fright. And for the nephew.", "dumb_text": "ME SORRY. HERE COINS.", "tag": "BRIBE", "cost": 30, "do": ["npc_set('angry', 0)"], "to": "angry_ok"},
+     {"text": "[Go.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "angry_ok": {"text": "The tokens are bitten, one by one. \"...An expensive joke, that. Do not tell it again.\" The hand comes out from under the counter, empty. \"Well?\"", "goto": "hub"},
+   "hub": {"text": "", "options": [
+     {"text": "Let me see what you have.", "dumb_text": "ME LOOK AT THINGS.", "if": "can_trade()", "to": "barter"},
+     {"text": "Let me see what you have.", "dumb_text": "ME LOOK AT THINGS.", "if": "not can_trade()", "to": "empty"},
+     {"text": "What sells around here?", "dumb_text": "WHAT PEOPLE BUY?", "to": "sells"},
+     {"text": "Where do your goods come from?", "dumb_text": "WHERE THINGS COME FROM?", "to": "supply"},
+     {"text": "What do the caravans say?", "dumb_text": "TELL ME STORY.", "to": "rumour"},
+     {"text": "Who taxes you?", "dumb_text": "WHO TAKE YOUR COINS?", "to": "rule"},
+     {"text": "How is business?", "dumb_text": "YOU SELL MUCH?", "to": "business"},
+     {"text": "Now show me what you keep off the table.", "dumb_text": "SHOW HIDDEN THING.", "once": true, "skill": ["trading", 40], "fail": "special_no", "to": "special"},
+     {"text": "Nice stall. It would burn in a minute.", "dumb_text": "NICE TABLE. ME BREAK TABLE?", "once": true, "tag": "THREAT", "skill": ["intimidation", 50], "fail": "threat_no", "to": "threat_ok"},
+     {"text": "Just looking.", "dumb_text": "BYE SHOP.", "to": "end"}]},
+   "empty": {"text": "\"Today? Dust and good intentions.\" An empty crate is turned over to prove it. \"The last caravan was short and the next one is late. Come back in a few days. I will still be here. I have nowhere better to be poor.\"", "options": [
+     {"text": "Then let us talk instead.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "sells": {"text": [{"if": "attr('INT') <= 3", "text": "\"Food. Water. Bandages.\" Each is held up as it is named. \"You buy those three first, always. The shiny things come after. I will tell you when it is time for shiny things.\""}, {"if": "in_region('red_orchard')", "text": "\"Anything that is not an apple. I mean that. Salt fish, hard bread, a tin of something grey: they pay double for food that does not look back at them.\""}, {"if": "in_region('iron_basin')", "text": "\"Lamp oil, boots, and anything with an official stamp on it. Half the Basin cannot read the stamp. They buy it for the comfort.\""}, {"if": "in_region('bavarian_dead_zone')", "text": "\"Counters. Iodine. Lead foil by the hand's breadth. And for some reason, cow bells. People like to hear a bell on something that is alive.\""}, {"if": "in_region('amber_railway')", "text": "\"Timetables. Real ones, with the changes pencilled in. A man will pay more for knowing when the train comes than for a seat on it.\""}, {"text": "\"Salt, bullets, boots. In a bad year, hope: charms, saints, lucky casings. I am out of hope at present. It goes first.\""}], "options": [
+     {"text": "Noted.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "supply": {"text": "\"Caravans, when they arrive. Scavengers, when they are sober. And the road takes its share before I see any of it: {hazard}\" Fingers are rubbed together. \"Half of every price you pay me is what did not get here.\"", "options": [
+     {"text": "And the other half?", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rumour": {"text": "\"Information is stock like any other. This piece is free, because it brings you back.\" A look round the stall, out of habit. \"{rumour}\"", "do": ["rumour('far')"], "options": [
+     {"text": "What else have you heard?", "dumb_text": "MORE STORY.", "if": "has_rumour('far')", "to": "rumour"},
+     {"text": "Interesting. Something else.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rule": {"text": [{"if": "npc_faction() == 'free_cities'", "text": "\"{rule}\" The merchant taps a brass tally nailed to the table. \"Toll paid, weights checked, quarrels heard on Thursdays. I complain about every token of it. I would not trade under anyone else.\""}, {"text": "\"{rule}\" A small sour smile. \"They take theirs off the top, like cream. I am what is left in the churn.\""}], "options": [
+     {"text": "So it goes.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "business": {"text": [{"if": "npc_rep() >= 40", "text": "\"Better since you turned up, and I do not say that to everybody. People spend when they feel safe. Lately they have felt a little safer. I have noticed who is usually nearby when that happens.\""}, {"if": "night()", "text": "\"At this hour? I have sold one candle. To myself.\""}, {"text": "\"People buy what they need and look at what they want. It is the looking that keeps me going. A stall with nothing to want is only a cupboard.\""}], "options": [
+     {"text": "True enough.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "special": {"text": "The merchant considers you, and then the street, and then you again. \"You know your weights. All right.\" A flat box comes out from under a false bottom. \"Field medical kit. Sealed, look at the wax. I can let it go for forty to somebody who will not tell the others what it cost.\"", "options": [
+     {"text": "Forty. Done.", "dumb_text": "ME BUY BOX.", "cost": 40, "to": "special_buy"},
+     {"text": "Not today.", "dumb_text": "NO BOX.", "to": "hub"}]},
+   "special_buy": {"text": "\"Pleasure.\" The box changes hands under the table, out of long habit rather than need. \"If anybody asks: sixty.\"", "do": ["give('medkit', 1)"], "options": [
+     {"text": "Sixty. Naturally.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "special_no": {"text": "\"Off the table?\" The eyebrows go up in honest wonder. \"Friend, if I had anything off the table, the table would be bigger. Buy something that is on it.\"", "options": [
+     {"text": "Worth asking.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "threat_ok": {"text": "The smile stays where it is. The eyes do not. \"...I see. Insurance.\" A small stack of tokens is pushed across, each one placed quite precisely. \"Paid for the month. I keep receipts, here.\" A finger taps the temple. \"They are very good.\"", "do": ["give('coin', 20)", "karma_add(-3)", "npc_rep_add(-6)", "npc_set('angry', day() + 3)"], "options": [
+     {"text": "[Take the money.]", "dumb_text": "[TAKE COINS.]", "to": "end"}]},
+   "threat_no": {"text": "\"So would you.\" The merchant has not blinked. Under the counter a bell rings twice, and boots answer on the wall. \"That was a joke, I expect. Laugh, so my nephew can hear that it was a joke.\"", "do": ["npc_rep_add(-4)", "npc_set('angry', day() + 3)"], "options": [
+     {"text": "[Laugh. Leave.]", "dumb_text": "[HA HA. GO.]", "to": "end"}]}
+  }},
+ "generic_innkeeper": {"shared": true,
+  "barks": [
+   "Boots off the benches.",
+   "Soup is on. It was on yesterday as well.",
+   "If you break it, you have bought it.",
+   "Weapons under the table, hands on top.",
+   {"if": "night()", "text": "Beds are filling. Speak up if you want one."},
+   {"if": "mut_view() < 0", "text": "...We serve everyone. Corner table."},
+   {"if": "companion('brass')", "text": "Dog eats free. House rule."},
+   {"if": "npc_rep() >= 40", "text": "The usual bench is free for you."}
+  ],
+  "start": [{"if": "npc_standing() < 0 and npc_rep() <= -25", "to": "enemy"}, {"if": "talks() == 0 and mut_view() < 0", "to": "mut_bad"}, {"if": "talks() == 0 and mut_view() > 0", "to": "mut_good"}, {"if": "night()", "to": "night"}, {"if": "talks() == 0", "to": "first"}, {"if": "days_since_talk() >= 3", "to": "long"}, {"to": "again"}],
+  "nodes": {
+   "first": {"text": [{"if": "voice(2) == 1", "text": "\"Door!\" It is closed behind you, by you, before you have thought about it. \"Good. You take instruction. Bed, bowl or bottle?\""}, {"text": "\"Bed, bowl or bottle?\" The innkeeper does not look up from the mug being wiped. The mug has been clean for some time. \"Trouble is extra, and I do not serve it.\""}], "goto": "hub"},
+   "again": {"text": [{"if": "npc_rep() >= 40", "text": "A mug is on the counter before you reach it. \"First one is on the house. Do not make a face. It is the only free thing in the building.\""}, {"text": "\"Your bench is free. I did not keep it for you. Nobody wanted it.\""}], "goto": "hub"},
+   "long": {"text": "\"Well.\" The cloth stops. \"I drank to your memory, the second week. I will not charge you for the glass.\"", "goto": "hub"},
+   "night": {"text": "\"You are in luck: the lamp is still lit. A late bed costs the same. A late supper is whatever is left, and what is left is soup.\"", "goto": "hub"},
+   "mut_bad": {"text": "The cloth stops on the mug. Starts again. \"We serve everyone. Sit by the wall, where the lamp is poor, and nobody will make it my problem.\"", "goto": "hub"},
+   "mut_good": {"text": "\"Sit near the fire, where people can see you.\" A bench is cleared with one look. \"It is good for the house. They will buy a second round just to stay and stare politely.\"", "goto": "hub"},
+   "enemy": {"text": "\"I do not want you under my roof.\" It is said without heat, like a price. \"I will sell you a bowl through the door, because that is the custom on any road. Then I want the door shut.\"", "options": [
+     {"text": "A bowl, then. Through the door.", "dumb_text": "ME EAT OUTSIDE. OKAY.", "cost": 8, "to": "enemy_bowl"},
+     {"text": "Every inn on this road has fed worse than me and you know it. One evening. No trouble.", "dumb_text": "ME GOOD. ME SIT QUIET.", "skill": ["persuasion", 45], "fail": "enemy_no", "to": "enemy_ok"},
+     {"text": "Keep your soup.", "dumb_text": "ME GO.", "to": "end"}]},
+   "enemy_bowl": {"text": "The bowl is passed out at arm's length. It is hot, it is full, and the bread on top is today's. Custom is custom. The door shuts before you have finished saying thanks.", "do": ["feed(60)", "quench(20)"], "options": [
+     {"text": "[Eat. Leave.]", "dumb_text": "[EAT. GO.]", "to": "end"}]},
+   "enemy_ok": {"text": "A long look. Then a jerk of the head at the bench nearest the door. \"One evening. That bench. If a chair so much as falls over, it was you.\"", "goto": "hub"},
+   "enemy_no": {"text": "\"I have, and I regretted each one.\" The cloth points at the road. \"A bowl through the door, or nothing.\"", "options": [
+     {"text": "The bowl, then.", "dumb_text": "BOWL.", "cost": 8, "to": "enemy_bowl"},
+     {"text": "[Go.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "hub": {"text": "", "options": [
+     {"text": "A bed for the night.", "dumb_text": "ME SLEEP HERE.", "cost": 12, "to": "bed"},
+     {"text": "Something hot to eat.", "dumb_text": "ME HUNGRY.", "cost": 5, "to": "meal"},
+     {"text": "A drink. And whatever the room is saying tonight.", "dumb_text": "DRINK. AND STORY.", "cost": 3, "to": "drink"},
+     {"text": "Just water.", "dumb_text": "WATER.", "once": true, "to": "water"},
+     {"text": "Who comes through here?", "dumb_text": "WHO SLEEP HERE?", "to": "guests"},
+     {"text": "What kind of place is {place}?", "dumb_text": "WHAT THIS PLACE?", "to": "place"},
+     {"text": "What are the house rules?", "dumb_text": "WHAT ME NOT DO HERE?", "to": "rules"},
+     {"text": "Who took a room here and did not want to be seen?", "dumb_text": "WHO HIDE HERE? ME PAY.", "once": true, "tag": "BRIBE", "cost": 20, "to": "far"},
+     {"text": "Anyone hiring?", "dumb_text": "ME WANT WORK.", "to": "work"},
+     {"text": "Nothing just now.", "dumb_text": "BYE.", "to": "end"}]},
+   "bed": {"text": [{"if": "attr('INT') <= 3", "text": "You are shown the bed, and how the blanket works, and which side of the door the bolt is on. You sleep like a stone. In the morning there is a heel of bread on the stool that you did not pay for."}, {"text": "\"Up the ladder, second pallet. Clean straw, one blanket, and the door bolts from inside.\" You sleep. Nobody wakes you, which you had forgotten could happen."}], "do": ["rest(8)", "heal(12)"], "options": [
+     {"text": "[Come down in the morning.]", "dumb_text": "[WAKE UP.]", "to": "hub"},
+     {"text": "[Pay your respects and go.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "meal": {"text": [{"if": "in_region('drowned_coast') or in_region('sunken_lowlands') or in_region('elbe_march')", "text": "A bowl of something grey with a fish head in it, looking calm. It is hot and salt and there is a great deal of it. Halfway down you stop wondering what the other things are."}, {"if": "in_region('red_orchard')", "text": "\"It is not apple.\" The bowl is set down firmly. \"I promise you on my mother that nothing in it has ever been apple.\" It is barley and smoked pork, and you believe every word."}, {"if": "in_region('ash_plains')", "text": "Fungus, sliced thick and fried in something, on a slab of grey bread. It tastes of smoke and faintly of matches. It is, to your surprise, good."}, {"text": "Turnip, barley, and something that was running this morning. The bread is yesterday's, and has been introduced to the fire to apologise. You eat all of it."}], "do": ["feed(70)", "quench(25)"], "options": [
+     {"text": "[Push the bowl back.]", "dumb_text": "[ALL GONE.]", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "drink": {"text": "The mug is filled to the line and not a hair over. The innkeeper leans on the counter, which is how news is served here. \"{rumour}\"", "do": ["quench(20)", "rumour()"], "options": [
+     {"text": "Another. And another story.", "dumb_text": "MORE DRINK. MORE STORY.", "if": "has_rumour()", "cost": 3, "to": "drink"},
+     {"text": "[Set the mug down.]", "dumb_text": "[PUT MUG DOWN.]", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "water": {"text": "\"First cup of water is free. That is the custom, and older than this roof.\" It comes in a tin mug, cold, with a faint taste of the bucket. \"The second cup is commerce.\"", "do": ["quench(40)"], "options": [
+     {"text": "Thanks.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "guests": {"text": [{"if": "in_region('ash_plains')", "text": "\"Pilgrims, mostly. Each with the story of how the fire found them. I have heard every one. I mark them out of ten in my head. A seven is rare.\""}, {"if": "in_region('amber_railway')", "text": "\"Train people. They sleep four hours, by the clock, and pay as they come in, in case the whistle goes. It is honest money. It is jumpy money.\""}, {"if": "in_region('alpine_vaults')", "text": "\"Guides, mule drivers, people waiting for the pass. And now and then somebody who came down from a door in the rock and does not know what anything costs.\""}, {"if": "companions() > 0", "text": "\"Drovers, pedlars, the odd deserter who says he is a pedlar. And parties like yours: a few people who watch each other's backs without talking about it. Those I like. They pay, and they bring their own trouble home with them.\""}, {"text": "\"Drovers. Pedlars. The odd deserter who says he is a pedlar. Everybody on a road is running to something or away from something. I charge the same for both.\""}], "options": [
+     {"text": "And the place itself?", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "place": {"text": "\"{about}\" The cloth goes round the mug once more. \"From behind this counter, any place is the same place: tired people, wet boots. I like it. You always know what somebody needs.\"", "options": [
+     {"text": "Speaking of needs.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rules": {"text": "\"Weapons stay where I can see them and hands stay where I can see them. Feuds wait on the doorstep. And you pay before you sleep. The dead are terrible about bills.\"", "options": [
+     {"text": "Reasonable.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "far": {"text": "The tokens vanish into the apron. The voice does not change at all, which is the art of it. \"Two nights back. Hood up, ate facing the door, paid in coin from a long way off. Talked in their sleep, and the walls here are thin.\" A mug is polished with great attention. \"{rumour}\"", "do": ["rumour('far')", "xp(15)"], "options": [
+     {"text": "That was worth twenty.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "work": {"text": "\"Not from me, unless you can do something with that chimney. Read the board by the well. And if it says a thing is easy money, ask yourself why it is still pinned up.\"", "options": [
+     {"text": "Show me what is pinned up.", "dumb_text": "ME LOOK AT BOARD.", "do": ["window('jobs')"], "to": "end"},
+     {"text": "I will.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]}
+  }},
+ "generic_doctor": {"shared": true,
+  "barks": [
+   "Wash your hands. With what? With intent.",
+   "If it is green, come and see me.",
+   "Boil it first. Whatever it is. Boil it first.",
+   {"if": "hp_pct() < 40", "text": "You. Sit down before you fall down."},
+   {"if": "night()", "text": "No, I do not sleep. Thank you for asking."},
+   {"if": "mut_view() < 0", "text": "Hm. Stable, by the look of it."},
+   {"if": "npc_rep() >= 40", "text": "Keeping well? Good. Stay that way, I am busy."}
+  ],
+  "start": [{"if": "npc_standing() < 0 and npc_rep() <= -25", "to": "enemy"}, {"if": "talks() == 0 and mut_view() < 0", "to": "mut_bad"}, {"if": "talks() == 0 and mut_view() > 0", "to": "mut_good"}, {"if": "night()", "to": "night"}, {"if": "talks() == 0", "to": "first"}, {"if": "days_since_talk() >= 3", "to": "long"}, {"to": "again"}],
+  "nodes": {
+   "first": {"text": [{"if": "hp_pct() < 50", "text": "One look, and a stool is kicked towards you. \"Sit. No, do not tell me yet. I want to guess.\" Hands are scrubbed in something that smells like a still. \"That is at least two days old, and you have been walking on it.\""}, {"if": "voice(2) == 1", "text": "\"Tongue.\" You show it before you have decided to. \"Hm. Fed, watered, not from here. Good. I get so few healthy ones that I forget what to say to them.\""}, {"text": "\"Sit. Where does it hurt, and for how long have you been ignoring it?\" Hands are scrubbed in something that smells like a still."}], "goto": "hub"},
+   "again": {"text": [{"if": "hp_pct() < 50", "text": "\"Back, and leaking.\" A sigh, and the stool again. \"I do not get attached to my patients. You are making it difficult in the other direction.\""}, {"text": "\"Still alive. I am taking a share of the credit.\""}], "goto": "hub"},
+   "long": {"text": "\"I had filed you under 'did not come back'. It is a thick file.\" The file is not mentioned again. \"Let me look at you.\"", "goto": "hub"},
+   "night": {"text": "\"Night calls cost the same. I only complain more.\" A lamp is turned up. \"Well? Bleeding, burning or birthing?\"", "goto": "hub"},
+   "mut_bad": {"text": [{"if": "npc_faction() == 'directorate'", "text": "\"I am required to file a Form 9 for that.\" The doctor looks at the form, and at you, and at an empty inkwell. \"I am also required to have ink. A scandal, the state of supply. Sit down.\""}, {"if": "npc_faction() == 'archive'", "text": "\"May I?\" A lens is already out. \"I ask because the rules say I should send you to the measuring room. The measuring room has no door on the inside. Sit here instead, and I will forget to write.\""}, {"text": "\"May I?\" The doctor does not touch it; only looks, closely, the way one reads small print. \"Stable, I think. Does it hurt? ...Then it is none of my business, unless you make it so.\""}], "goto": "hub"},
+   "mut_good": {"text": "\"Ah. One who was changed and kept walking.\" The examination is quick and gentle. \"Here they call that a blessing. I call it a strong constitution. We are both pleased with you.\"", "goto": "hub"},
+   "enemy": {"text": "\"I treat everyone. That is the oath, and I mean it.\" A basin is set down harder than it needs to be. \"I do not have to talk to you while I do it.\"", "options": [
+     {"text": "Then treat me.", "dumb_text": "FIX ME.", "if": "hp_pct() < 100", "cost": 20, "to": "treat"},
+     {"text": "Doctor to patient, then. That is all I am asking.", "dumb_text": "ME JUST PATIENT. PLEASE.", "attr": ["CHA", 6], "fail": "enemy_no", "to": "enemy_ok"},
+     {"text": "I'll go.", "dumb_text": "ME GO.", "to": "end"}]},
+   "enemy_ok": {"text": "A breath. The shoulders come down a finger's width. \"...Doctor to patient. Fine. Patients may ask questions. Not many.\"", "goto": "hub"},
+   "enemy_no": {"text": "\"Patients are people who did not choose to come. You chose.\" The basin is taken up again. \"Bleed, and I am yours. Otherwise the door is behind you.\"", "options": [
+     {"text": "Then treat me.", "dumb_text": "FIX ME.", "if": "hp_pct() < 100", "cost": 20, "to": "treat"},
+     {"text": "[Go.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "hub": {"text": "", "options": [
+     {"text": "Patch me up.", "dumb_text": "ME HURT. FIX.", "if": "hp_pct() < 100", "cost": 20, "to": "treat"},
+     {"text": "Am I in one piece?", "dumb_text": "ME BROKEN?", "if": "hp_pct() >= 100", "to": "fine"},
+     {"text": "I want a proper examination. Everything.", "dumb_text": "LOOK AT ALL OF ME.", "do": ["clinic()"], "to": "end"},
+     {"text": "Something for the radiation.", "dumb_text": "ME GLOWY. FIX.", "if": "player.get('rad', 0) >= 50", "cost": 30, "to": "rad"},
+     {"text": "I am poisoned, or it has gone bad. Or both.", "dumb_text": "ME SICK IN BELLY.", "if": "player['statuses'].has('poisoned') or player['statuses'].has('infected')", "cost": 15, "to": "cure"},
+     {"text": "Let me see your supplies.", "dumb_text": "ME BUY BANDAGE.", "if": "can_trade()", "to": "barter"},
+     {"text": "What goes round, in these parts?", "dumb_text": "WHAT MAKE PEOPLE SICK HERE?", "to": "sickness"},
+     {"text": "Do you treat the changed?", "dumb_text": "YOU FIX CHANGED PEOPLE?", "to": "changed"},
+     {"text": "What do your patients talk about?", "dumb_text": "TELL ME STORY.", "to": "rumour"},
+     {"text": "Colleague to colleague: what are you short of?", "dumb_text": "ME DOCTOR TOO.", "once": true, "skill": ["medicine", 40], "fail": "shop_no", "to": "shop"},
+     {"text": "How do you keep a clinic going out here?", "dumb_text": "HOW YOU DO THIS?", "to": "clinic"},
+     {"text": "I'll manage. Thank you.", "dumb_text": "BYE DOCTOR.", "to": "end"}]},
+   "treat": {"text": [{"if": "attr('INT') <= 3", "text": "\"This will sting. Count to ten for me.\" You get to four, twice. By then it is done, and there is a clean bandage on it, and the doctor is telling you that you were very brave, and meaning it."}, {"text": "\"Hold still. Stiller than that.\" It is fast and not gentle, and it is done right: cleaned, closed, bound. \"Keep it dry. You will not, but I have said it.\""}], "do": ["heal(60)", "cure('bleeding')", "sfx('heal')", "add_time(0.5)"], "options": [
+     {"text": "Better. One more thing.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "Thank you, Doctor.", "dumb_text": "THANK YOU.", "to": "end"}]},
+   "fine": {"text": "A thumb pulls down your eyelid; two fingers find your pulse; an ear is put, briefly, to your chest. \"Annoyingly, yes. Come back when something is wrong. I will be here. Something is always wrong.\"", "options": [
+     {"text": "I'll try not to.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rad": {"text": "A needle, a grey tablet the size of a coin, and a mug of something that tastes of chalk and pennies. \"That will bring it down. It will not bring it to nothing. Nothing brings it to nothing. Drink water, and stay away from whatever it was.\"", "do": ["rads(-400)", "cure('irradiated')", "sfx('heal')", "add_time(0.5)"], "options": [
+     {"text": "Understood.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "cure": {"text": "\"Open. Swallow. No, all of it.\" Something black and bitter, then something worse. An hour later you are weak, empty and clear-headed. \"It is out. Eat plain for two days. I mean plain.\"", "do": ["cure('poisoned')", "cure('infected')", "cure('nauseous')", "sfx('heal')", "add_time(1)"], "options": [
+     {"text": "I will.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "sickness": {"text": [{"if": "in_region('elbe_march') or in_region('sunken_lowlands')", "text": "\"River fever. It comes up with the warm water and goes through a house in a week. I tell them to boil everything. They tell me their grandmother never boiled anything. I ask to meet her.\""}, {"if": "in_region('salt_kingdoms')", "text": "\"Salt lung and brine sores. The eyes go first, from the glare, then the chest. I can slow it. The cure is to leave, and nobody who signs for seven years is allowed to.\""}, {"if": "in_region('bavarian_dead_zone')", "text": "\"The slow sickness. Hair, gums, then the blood. I keep a counter by every bed, and I have learnt not to look at it while I am talking to the family.\""}, {"if": "in_region('red_orchard')", "text": "\"Contentment.\" It is not a joke. \"They eat the fruit, and they stop coming to see me. Nothing hurts them any more. I have never been so worried by healthy people.\""}, {"if": "in_region('glass_heath')", "text": "\"Cuts. Glass in feet, glass in hands, glass in places I will not describe. And eyes: the glare burns them. Smoked lenses cost less than I do.\""}, {"if": "in_region('silent_district')", "text": "\"The quiet sickness. They come back from the east with a clean bill of health and nothing behind the eyes. I have no instrument for it. I check the ears for wax, and I write it down.\""}, {"text": "\"Bad water, worse teeth, and wounds that people sat on for a week because they were ashamed. {hazard} That is the other half of my trade.\""}], "options": [
+     {"text": "Grim.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "changed": {"text": [{"if": "npc_faction() == 'directorate'", "text": "\"Officially I refer them to the Lower Ward. Unofficially my referral forms keep getting wet.\" A level look. \"A body is a body. I did not swear my oath to a census.\""}, {"if": "npc_faction() == 'children_of_ash'", "text": "\"Here the change is not an illness. So I set their bones and keep my opinions. But a body that changes too fast burns itself out, blessing or no blessing. That part they do not put in the hymns.\""}, {"if": "visible_mut()", "text": "\"I am treating one now, am I not?\" No smile, but no flinch either. \"A body is a body. Yours has more opinions than most. I can work with opinions.\""}, {"text": "\"A body is a body. Some have extra opinions. I have set a broken arm with two elbows; it healed as well as any. Better. There was more to work with.\""}], "options": [
+     {"text": "Good to know.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rumour": {"text": "\"People will say anything while you are stitching them. It takes their mind off the needle.\" A thread is bitten through. \"{rumour}\"", "do": ["rumour()"], "options": [
+     {"text": "What else do they say?", "dumb_text": "MORE STORY.", "if": "has_rumour()", "to": "rumour"},
+     {"text": "Useful. Something else.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "shop": {"text": "The doctor looks at your hands before answering, and seems satisfied with them. \"Everything. Clean thread, clean spirit, sleep. But you know that.\" A drawer opens. \"Here. I had these by for somebody who would use them properly. That is rarer than the bandages.\"", "do": ["give('bandage', 2)", "give('herbal_poultice', 1)", "npc_rep_add(1)"], "options": [
+     {"text": "I'll put them to use.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "shop_no": {"text": "\"Colleague.\" One eyebrow. \"Which artery am I looking at?\" You are not sure it is an artery. \"No. But you asked nicely, and you will stop to help when it matters, and that is most of it. Come back when you have read a book.\"", "options": [
+     {"text": "Fair.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "clinic": {"text": "\"{about}\" A tired gesture takes in one bench, one kettle, and a shelf of bottles with handwritten labels. \"You keep a clinic going the way you keep a fire going in rain. You do not stop, and you do not ask what for.\"", "options": [
+     {"text": "Somebody has to.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]}
+  }},
+ "generic_farmer": {"shared": true,
+  "barks": [
+   "Rain. Or no rain. Never the right one.",
+   "Mind the rows.",
+   "Anything that grows here has earned it.",
+   {"if": "night()", "text": "Fox hour. Shut the hens in."},
+   {"if": "in_region('red_orchard')", "text": "Not the red ones. Never the red ones."},
+   {"if": "in_region('bavarian_dead_zone')", "text": "Run the counter over it first."},
+   {"if": "mut_view() < 0", "text": "...Morning."},
+   {"if": "npc_rep() >= 40", "text": "There is a turnip with your name on it."}
+  ],
+  "start": [{"if": "npc_standing() < 0 and npc_rep() <= -25", "to": "enemy"}, {"if": "talks() == 0 and mut_view() < 0", "to": "mut_bad"}, {"if": "talks() == 0 and mut_view() > 0", "to": "mut_good"}, {"if": "night()", "to": "night"}, {"if": "talks() == 0", "to": "first"}, {"if": "days_since_talk() >= 3", "to": "long"}, {"to": "again"}],
+  "nodes": {
+   "first": {"text": [{"if": "voice(2) == 1", "text": "The farmer straightens up in three stages, one hand on the small of the back. \"If you have come about the goat, it was not my goat. If you have not come about the goat, good day.\""}, {"text": "Mud to the knee, and a hoe held like a walking stick. \"If you are here to buy, it is not ripe. If you are here to steal, it is not ripe either. That saves us both time.\""}], "goto": "hub"},
+   "again": {"text": "\"You.\" It is not unfriendly; it is how the weather is greeted. \"Still not ripe.\"", "goto": "hub"},
+   "long": {"text": "\"Two rains since you were here. One of them was useful.\" A slow look at your boots. \"You have been further than I have ever been. Was it worth it?\"", "goto": "hub"},
+   "night": {"text": "\"Nothing grows faster for being watched at night. I watch anyway.\" The lantern is shuttered to a slit. \"Something has been at the rows. Not you, I think. You do not have the feet for it.\"", "goto": "hub"},
+   "mut_bad": {"text": "The farmer looks, and goes on looking, honestly, the way a new calf is looked at. \"Well. The land does that to beets too. They still boil.\" A nod. \"Mind where you put your feet.\"", "goto": "hub"},
+   "mut_good": {"text": "\"Changed, and walking my rows.\" The hat comes off. \"Step where you like. They say it does the soil good. I do not know that it does, but I have had worse advice from the unchanged.\"", "goto": "hub"},
+   "enemy": {"text": "\"I heard about you from three fences.\" The hoe is not a walking stick any more. \"Whatever you want, it is not for sale. The gate is where you left it.\"", "options": [
+     {"text": "I am not here for your crop. I will pay for a word and go.", "dumb_text": "ME PAY FOR TALK.", "tag": "BRIBE", "cost": 8, "to": "enemy_ok"},
+     {"text": "[Go.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "enemy_ok": {"text": "The tokens are looked at for a while, lying in the dirt of a cracked palm. \"...A word, then. A short one.\"", "goto": "hub"},
+   "hub": {"text": "", "options": [
+     {"text": "What do you grow?", "dumb_text": "WHAT YOU GROW?", "to": "crop"},
+     {"text": "How was the harvest?", "dumb_text": "FOOD GOOD THIS YEAR?", "to": "harvest"},
+     {"text": "You look short-handed. I can work an hour or two.", "dumb_text": "ME STRONG. ME HELP.", "once": true, "attr": ["STR", 6], "fail": "work_weak", "to": "work"},
+     {"text": "Sell me something to eat.", "dumb_text": "ME BUY FOOD.", "cost": 4, "to": "buy"},
+     {"text": "I have a bag of fertilizer you could use.", "dumb_text": "ME HAVE DIRT FOOD. FOR YOU.", "if": "has_item('chem_fertilizer')", "to": "fert"},
+     {"text": "What eats your crop?", "dumb_text": "WHAT EAT YOUR FOOD?", "to": "pests"},
+     {"text": "Who takes a share of all this?", "dumb_text": "WHO TAKE YOUR FOOD?", "to": "rule"},
+     {"text": "Is the land getting better?", "dumb_text": "DIRT GET BETTER?", "to": "land"},
+     {"text": "Hear anything over the fence?", "dumb_text": "TELL ME STORY.", "to": "rumour"},
+     {"text": "I'll let you get on.", "dumb_text": "BYE FARMER.", "to": "end"}]},
+   "crop": {"text": [{"if": "in_region('red_orchard')", "text": "\"Beets. Barley. Cabbage. Anything that is not a tree.\" A thumb jerks at the red rows on the horizon. \"Those grow themselves and feed whoever asks. I grow things that have to be argued out of the ground. You can trust a vegetable that does not want to be eaten.\""}, {"if": "in_region('ash_plains')", "text": "\"Fungus, in the warm ash, in trays. Grey caps, mostly. You do not plant it so much as stop annoying it. It tastes of smoke. Everything here tastes of smoke, so nobody minds.\""}, {"if": "in_region('drowned_coast') or in_region('sunken_lowlands')", "text": "\"Kelp on the racks, and bulbs in the raised beds. You grind the bulbs for flour. It makes a grey bread that sits in you like a debt, but it keeps.\""}, {"if": "in_region('bavarian_dead_zone')", "text": "\"Whatever the counter lets me. Two fields out of five are clean this year. I plant those and leave the pretty ones alone. The pretty ones always tick.\""}, {"if": "in_region('black_forest') or in_region('bohemian_ring')", "text": "\"Rye, in the clearing, for as long as it stays a clearing. Every spring I cut the wood back. Every spring it has moved the fence.\""}, {"text": "\"Turnips. Barley, if the year lets me. Turnips again.\" A clod is broken between two fingers and frowned at. \"A turnip does not care what fell on it. That is the entire virtue of a turnip.\""}], "options": [
+     {"text": "Honest work.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "harvest": {"text": "\"{about}\" The farmer squints at the sky as at a relative who owes money. \"So you tell me how the harvest was. We ate. Some of us ate twice. That is a good year.\"", "options": [
+     {"text": "And the bad years?", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "work": {"text": "You dig, lift and carry until your hands have opinions. The farmer works beside you without a word and is, infuriatingly, faster. At the end there is a bowl of something hot, a heel of bread, and a few tokens counted out one at a time. \"You earned those. I do not say that for the pleasure of it.\"", "do": ["add_time(2)", "give('coin', 9)", "feed(50)", "quench(30)", "npc_rep_add(1)"], "options": [
+     {"text": "[Wipe your hands.]", "dumb_text": "[WIPE HANDS.]", "to": "hub"},
+     {"text": "[Take your pay and go.]", "dumb_text": "[TAKE COINS. GO.]", "to": "end"}]},
+   "work_weak": {"text": "You last most of an hour. The barrow wins. The farmer watches you fight it, takes it off you without comment, and hands you a heel of bread anyway. \"For the trying. Do not do that to your back again.\"", "do": ["add_time(1)", "give('bread', 1)"], "options": [
+     {"text": "[Sit down a minute.]", "dumb_text": "[SIT.]", "to": "hub"},
+     {"text": "[Go, slowly.]", "dumb_text": "[GO SLOW.]", "to": "end"}]},
+   "buy": {"text": "A loaf, dark and heavy as a brick, and a twist of pickled cabbage in a leaf. \"That is yesterday's bread. Today's is not for strangers. It is still better than anything with a label on it.\"", "do": ["give('bread', 1)", "give('kraut', 1)"], "options": [
+     {"text": "It'll do.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "fert": {"text": "The bag is opened, smelled, and closed again with great care. \"Where did you... no. I do not want to know.\" Tokens are dug out of a boot. \"That is a field's worth. That is a winter. Here, and do not let anyone tell you I paid too little.\"", "do": ["take('chem_fertilizer', 1)", "give('coin', 14)", "npc_rep_add(1)", "karma_add(1)"], "options": [
+     {"text": "Glad it's useful.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "pests": {"text": [{"if": "in_region('red_orchard')", "text": "\"Wasps as big as your fist, and boars drunk on windfall. The wasps I can smoke out. A drunk boar has no doubts at all.\""}, {"if": "in_region('iron_basin')", "text": "\"Rats the size of a boot, and beetles out of the slag when the weather turns. And the hounds: not for the crop, for whoever is standing in it at dusk.\""}, {"text": "\"Everything. Rats, crows, neighbours.\" The hoe is leaned on. \"And then there is this: {hazard} That I cannot scare off with a rag on a stick.\""}], "options": [
+     {"text": "I'll keep an eye out.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rule": {"text": "\"{rule}\" A sack is lifted and its weight considered. \"Whoever it is, the share is always one sack more than I can spare. That is how you know it is a government.\"", "options": [
+     {"text": "Some things never change.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "land": {"text": [{"if": "npc_faction() == 'roots'", "text": "\"She is healing. Slowly, and not for our sake.\" The farmer says \"she\" without thinking about it. \"The Roots taught me to leave one row in five for whatever wants it. I thought it was waste. The other four rows have never done better.\""}, {"if": "in_region('bavarian_dead_zone') or in_region('silent_district')", "text": "\"No.\" Flat, and without self-pity. \"It is getting no worse. My grandfather would have called that a miracle, so I try to.\""}, {"text": "\"A little. My grandmother could not grow a bean here. I can grow a bad bean. My grandchildren may see a good one.\" A shrug. \"It is slow. So am I. We suit each other.\""}], "options": [
+     {"text": "That's something.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rumour": {"text": "\"Fence talk. Take it for what it cost you.\" The farmer leans on the hoe, which is how it is done. \"{rumour}\"", "do": ["rumour()"], "options": [
+     {"text": "And beyond the next fence?", "dumb_text": "MORE STORY.", "if": "has_rumour()", "to": "rumour"},
+     {"text": "Worth hearing. Something else.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]}
+  }},
+ "generic_scavenger": {"shared": true,
+  "barks": [
+   "Finders keepers. Losers, well.",
+   "Do not ask where I got it.",
+   "Everything good is under something heavy.",
+   "I saw it first.",
+   {"if": "night()", "text": "Never dig at night. That is when it digs back."},
+   {"if": "mut_view() < 0", "text": "Seen stranger. Under a hospital. It waved."},
+   {"if": "in_region('berlin_hollows')", "text": "If there is a queue in front of it, leave it."},
+   {"if": "companion('pip')", "text": "How much for the little machine? ...Joking. How much?"}
+  ],
+  "start": [{"if": "npc_num('angry') >= day()", "to": "angry"}, {"if": "talks() == 0 and visible_mut()", "to": "mut"}, {"if": "night()", "to": "night"}, {"if": "talks() == 0", "to": "first"}, {"if": "days_since_talk() >= 3", "to": "long"}, {"to": "again"}],
+  "nodes": {
+   "first": {"text": [{"if": "voice(2) == 1", "text": "A head comes up out of a hole in the rubble, looks at you, and thinks it over. \"Nothing down here. Rats and a disappointing kettle. Tell your friends.\""}, {"text": "A pack bigger than its owner, hung with things that clink. \"I saw it first. Whatever it is. Now that is settled: hello.\""}], "goto": "hub"},
+   "again": {"text": [{"if": "npc_rep() >= 30", "text": "\"You. Good.\" The pack is put down and, a thing unheard of, left open. \"They speak well of you where I sell. That is worth more than a lamp, out here. Find anything?\""}, {"if": "npc_rep() <= -20", "text": "\"Oh. You.\" The pack stays on. \"I hear things about you, where I sell. I am not saying I believe them. I am saying the pack stays on.\""}, {"text": "\"Oh, it's you. I nearly hid.\" The pack is put down, which from a scavenger is a compliment. \"Find anything? No, do not tell me. Tell me.\""}], "goto": "hub"},
+   "long": {"text": "\"Thought a floor had got you. Floors get most of us, in the end.\" A sideways grin. \"Glad to be wrong. It is cheaper than a funeral.\"", "goto": "hub"},
+   "night": {"text": "\"Shh. Lamp down.\" A whisper from behind a wall. \"I do not dig at night and I do not talk loud at night. Pick one of those to respect.\"", "goto": "hub"},
+   "mut": {"text": "\"Huh. That is new.\" A professional squint, the kind given to an odd find. \"Does it help with digging? ...Pity. Still, a thing that is yours and cannot be stolen. I envy that a bit.\"", "goto": "hub"},
+   "angry": {"text": "There is a flare pistol in the scavenger's hand, and it is pointed at your middle. \"Far enough. I remember you. I remember everybody who made me turn out my pack.\"", "options": [
+     {"text": "I'll make it right. Here.", "dumb_text": "ME SORRY. HERE COINS.", "tag": "BRIBE", "cost": 20, "do": ["npc_set('angry', 0)"], "to": "angry_ok"},
+     {"text": "[Back away.]", "dumb_text": "[GO BACK.]", "to": "end"}]},
+   "angry_ok": {"text": "The pistol goes away, a little at a time. \"...Right. That is the going rate for sorry. We are square. Do not make me price it again.\"", "goto": "hub"},
+   "hub": {"text": "", "options": [
+     {"text": "What's it like out there?", "dumb_text": "WHAT OUTSIDE LIKE?", "to": "out"},
+     {"text": "Sell me a place worth digging.", "dumb_text": "ME PAY. WHERE GOOD HOLE?", "if": "has_rumour()", "cost": 15, "to": "tip"},
+     {"text": "What is the best thing you ever found?", "dumb_text": "WHAT BEST THING YOU FIND?", "to": "best"},
+     {"text": "What do you never touch?", "dumb_text": "WHAT YOU NOT TOUCH?", "to": "taboo"},
+     {"text": "Let's trade.", "dumb_text": "SWAP?", "if": "can_trade()", "to": "barter"},
+     {"text": "I have scrap to sell. [5 scrap metal]", "dumb_text": "ME HAVE METAL. YOU WANT?", "if": "has_item('scrap_metal', 5)", "to": "scrap"},
+     {"text": "Who buys what you dig up?", "dumb_text": "WHO BUY YOUR THINGS?", "to": "buyers"},
+     {"text": "Any advice for somebody starting out?", "dumb_text": "HOW ME FIND THINGS?", "to": "advice"},
+     {"text": "That lock on your belt, the one you gave up on. Let me see it.", "dumb_text": "ME OPEN YOUR LOCK.", "once": true, "skill": ["lockpicking", 30], "fail": "lock_no", "to": "lock"},
+     {"text": "Empty the pack. On the ground.", "dumb_text": "GIVE BAG.", "once": true, "tag": "THREAT", "skill": ["intimidation", 35], "fail": "threat_no", "to": "threat_ok"},
+     {"text": "Good hunting.", "dumb_text": "BYE DIGGER.", "to": "end"}]},
+   "out": {"text": "\"{about}\" The scavenger scratches under a hat that has been through a great deal. \"And for people in my line: {hazard} You asked.\"", "options": [
+     {"text": "I did.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "tip": {"text": "The tokens are checked against the light, one by one. \"All right. This one I have not worked out myself, and I do not mean to. It is yours.\" A grubby finger draws in the dust, and then rubs the drawing out. \"{rumour}\"", "do": ["rumour()", "xp(10)"], "options": [
+     {"text": "Got another?", "dumb_text": "MORE HOLE. ME PAY.", "if": "has_rumour()", "cost": 15, "to": "tip"},
+     {"text": "I'll take a look.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "best": {"text": [{"if": "voice(3) == 1", "text": "\"A piano. Whole. In a cellar, under a house that was not there any more. I could not carry it and I could not play it. I sat with it for an afternoon. Then I took the wire out and sold it. I still think about that afternoon.\""}, {"if": "voice(3) == 2", "text": "\"A tin of peaches with the label still on. Do you know what a label is worth? I looked at the picture for a week before I opened it. They were fine. The picture was better.\""}, {"text": "\"A pair of boots, never worn, in a box, in my size.\" A foot is stuck out to prove it. \"Ten years ago. People ask about gold. Nobody who walks for a living asks about gold.\""}], "options": [
+     {"text": "I can believe it.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "taboo": {"text": [{"if": "in_region('berlin_hollows')", "text": "\"Anything with a queue in front of it. If the Hollows are standing in line for it, it is theirs, and they have all the time there is.\""}, {"if": "in_region('silent_district')", "text": "\"Radios. Earphones. Anything with a speaker in it. Out here I do not even carry a bell.\""}, {"if": "in_region('glass_heath')", "text": "\"The standing glass. There are people in some of it. Not on it. In it. I have a rule about digging up people.\""}, {"if": "in_region('bohemian_ring')", "text": "\"Anything the machines have put a number on. They count their scrap. They come and ask for it back, and they do not ask twice.\""}, {"text": "\"A sealed door with scratches on the inside. Somebody in there wanted out more than I want in. I respect that, and I walk on.\""}], "options": [
+     {"text": "Sensible.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "scrap": {"text": "Each piece is hefted and rung against a knuckle. \"Honest iron. Not much of it. Twelve, and that is me being a friend.\" Twelve it is, counted into your hand.", "do": ["take('scrap_metal', 5)", "give('coin', 12)"], "options": [
+     {"text": "Done.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "buyers": {"text": [{"if": "npc_faction() == 'directorate'", "text": "\"The Directorate. Not buys: 'receives'. You hand it in, you get a chit, and the chit is worth a meal if the clerk likes you. I hand in the heavy rubbish and walk the rest out at night.\""}, {"if": "npc_faction() == 'archive'", "text": "\"The archivists, for paper. Any paper. They weigh it and sniff it and pay well, and look at you all the while as if you had been reading it.\""}, {"if": "npc_faction() == 'scrap_kings'", "text": "\"The Kings. By weight, on their scale, less their share. Complain, and you learn what the scale weighs when a boot is on it.\""}, {"text": "\"Whoever is short. Merchants for the tins, smiths for the iron, and for anything with writing on it there is always somebody strange. {rule}\""}], "options": [
+     {"text": "Makes sense.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "advice": {"text": [{"if": "attr('INT') <= 3", "text": "\"Three things. Count them.\" Three fingers, dirty to the knuckle. \"Do not go down if you cannot see the way up. Do not eat it. And if it hums, leave it.\" Each finger is tapped again, slowly, until you can say them back."}, {"text": "\"Three rules. Never go down where you cannot see the way up. Never take the first thing you see: it is the first thing everyone saw. And leave something, always, even a bad tin. The next one in might be you, on a worse day.\""}], "options": [
+     {"text": "Good rules.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "lock": {"text": "You have it open before the scavenger has finished explaining why it cannot be done. There is a long silence. \"...Three months, I carried that.\" A pick is pressed into your hand, the good kind, with a turned handle. \"Take it. I clearly do not deserve it.\"", "do": ["give('lockpick', 1)"], "options": [
+     {"text": "It was a stiff pin, that's all.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "lock_no": {"text": "You work at it until your fingers ache. Nothing. The scavenger takes it back and hangs it on the belt again, comforted. \"See? It is not only me.\"", "options": [
+     {"text": "It is not only you.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "threat_ok": {"text": "A long look, measuring. Then the pack comes off, slowly, and is turned out on the ground: scrap, string, a few tokens in a sock. \"Take it. I have been robbed by better and by worse.\" The eyes do not leave your face. They are learning it.", "do": ["give('scrap_metal', 3)", "give('coin', 10)", "karma_add(-4)", "npc_set('angry', day() + 5)"], "options": [
+     {"text": "[Take what is worth taking.]", "dumb_text": "[TAKE THINGS.]", "to": "end"}]},
+   "threat_no": {"text": "The flare pistol is out before you finish. \"No. Here is how it goes instead: I count three and you are somewhere else. It only has the one shot. It only needs the one.\"", "do": ["karma_add(-1)", "npc_set('angry', day() + 5)"], "options": [
+     {"text": "[Be somewhere else.]", "dumb_text": "[GO AWAY FAST.]", "to": "end"}]}
+  }},
+ "generic_elder": {"shared": true,
+  "barks": [
+   "I remember when that was a field. I remember when that field was a street.",
+   "Sit. The young stand because they do not know any better.",
+   "Count the lamps at dusk. Then count them again.",
+   {"if": "night()", "text": "Old bones keep the late watch. Nothing else will have us."},
+   {"if": "mut_view() < 0", "text": "Let them look. I have seen every kind of skin there is."},
+   {"if": "npc_rep() >= 40", "text": "That one may sit at my fire."},
+   {"if": "companion('oren')", "text": "The big one reads. I saw his lips move. Imagine."}
+  ],
+  "start": [{"if": "npc_standing() < 0 and npc_rep() <= -25", "to": "enemy"}, {"if": "talks() == 0 and mut_view() < 0", "to": "mut_bad"}, {"if": "talks() == 0 and mut_view() > 0", "to": "mut_good"}, {"if": "night()", "to": "night"}, {"if": "talks() == 0", "to": "first"}, {"if": "days_since_talk() >= 3", "to": "long"}, {"to": "again"}],
+  "nodes": {
+   "first": {"text": [{"if": "voice(2) == 1", "text": "The old one is shelling beans into a bowl, by feel, and does not stop. \"I heard your step at the gate. Too even for a drover, too tired for a thief. Sit down and be whatever you are.\""}, {"text": "\"Come where I can see you. My eyes went when the last doctor did.\" A long, unhurried inspection. \"You have the look of someone a place has happened to. Sit. Tell me, or do not.\""}], "goto": "hub"},
+   "again": {"text": [{"if": "npc_rep() >= 40", "text": "\"Ah. Our stranger. I have stopped calling you that to the others; it confuses them.\" A place is patted on the bench. \"Sit. They speak of you kindly here. I want to see whether it has spoiled you.\""}, {"text": "\"You came back. That is two visits. One more and I shall have to remember your name.\""}], "goto": "hub"},
+   "long": {"text": "\"I counted the days, for a while. Then I stopped, in case the number meant something.\" The old hands fold. \"Well. You are here. The young ones said you would not be.\"", "goto": "hub"},
+   "night": {"text": "\"Cannot sleep either? At my age it is the bladder. At yours it is the conscience, or the lack of one.\" A blanket is shifted to make room by the embers. \"Sit. Night is when the real talking is done.\"", "goto": "hub"},
+   "mut_bad": {"text": "\"Do not hide it on my account. I have seen every kind of skin this country grows.\" The eyes are pale and very steady. \"It is what is underneath that I check twice.\"", "goto": "hub"},
+   "mut_good": {"text": "The old one rises, which takes some time, and insists on it. \"No, let me stand. In my mother's day they stoned your kind at the gate. I threw one. I was six.\" A slow breath. \"You will sit at my fire, and I will pour.\"", "goto": "hub"},
+   "enemy": {"text": "\"They have told me what you did. I have told them I would hear you once.\" Both hands rest on the stick. \"This is once.\"", "options": [
+     {"text": "I will not say it did not happen. I will say why.", "dumb_text": "ME DID BAD THING. ME SORRY.", "attr": ["CHA", 5], "fail": "enemy_no", "to": "enemy_ok"},
+     {"text": "I have nothing to say that you would believe.", "dumb_text": "ME NOT KNOW WHAT TO SAY.", "to": "enemy_no"},
+     {"text": "[Leave.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "enemy_ok": {"text": "You say it. The old one listens all the way to the end without moving. \"...Hm. That is not an excuse. It is, however, a reason, and I have forgiven worse for less.\" The stick taps the ground once. \"Ask what you came to ask.\"", "goto": "hub"},
+   "enemy_no": {"text": "\"Then that was once.\" The stick is lifted an inch and set down again, and somewhere behind you a door opens. \"Go safely. I mean that. Go.\"", "options": [
+     {"text": "[Go.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "hub": {"text": "", "options": [
+     {"text": "Tell me about {place}.", "dumb_text": "TELL ABOUT THIS PLACE.", "to": "place"},
+     {"text": "What do you remember of the old days?", "dumb_text": "TELL OLD STORY.", "to": "old"},
+     {"text": "Who decides things here?", "dumb_text": "WHO BOSS HERE?", "to": "rule"},
+     {"text": "What do you make of the great powers?", "dumb_text": "WHO ARE BIG BOSSES OF WORLD?", "to": "powers"},
+     {"text": "What do your people need?", "dumb_text": "WHAT YOUR PEOPLE NEED?", "to": "needs"},
+     {"text": "Any advice for the road?", "dumb_text": "ROAD BAD? TELL.", "to": "advice"},
+     {"text": "Heard anything strange lately?", "dumb_text": "TELL ME STORY.", "to": "rumour"},
+     {"text": "Do the clocks here keep time?", "dumb_text": "CLOCKS WORK HERE?", "once": true, "to": "clocks"},
+     {"text": "In my town every clock stopped in the same minute. Seventeen past three.", "dumb_text": "MY HOME CLOCKS ALL STOP. SAME TIME.", "if": "quest('main_silence') >= 20", "once": true, "to": "clocks_317"},
+     {"text": "Thank you for your time.", "dumb_text": "BYE OLD ONE.", "to": "end"}]},
+   "place": {"text": [{"if": "attr('INT') <= 3", "text": "\"This is {place}. My mother's mother came here with a handcart and a hen.\" The old one speaks slowly, and waits to see that each piece has landed. \"The hen died. She stayed. That is how all towns start.\""}, {"text": "\"{place}. It began as somewhere to stop for one night. Everything does. Somebody was too tired to go on, and by spring there was a wall.\" A dry cough. \"{about}\""}], "options": [
+     {"text": "And since then?", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "old": {"text": [{"if": "voice(3) == 1", "text": "\"My grandmother had it from hers. Three years without a summer. They called them the Ash Years afterwards; at the time they called them nothing, they were too busy. One winter she boiled a leather belt, and gave half to her brother. He never forgave her for the smaller half.\""}, {"if": "voice(3) == 2", "text": "\"There was a man here when I was small who had been a child in the last days. He said the worst of it was not the fire. It was the post. For a month afterwards the letters kept arriving.\""}, {"text": "\"I remember being told. That is all anyone has now: being told. They say the lights went out in one minute, everywhere, and that in some places the clocks stopped with them. I never believed the part about the clocks.\""}], "options": [
+     {"text": "Go on.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rule": {"text": "\"{rule}\" The old one considers this as if somebody else had said it. \"I sit on the bench and they come and ask me things. That is not deciding. That is being a well: people lower a bucket, and now and then something comes up.\"", "options": [
+     {"text": "And further off?", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "powers": {"text": [{"if": "attr('INT') <= 3", "text": "\"Six big ones.\" Six beans are laid out on the bench. \"This one counts you. This one sells to you. This one prays at you. This one writes you down. This one takes your cart. This one plants a tree on you.\" The beans are swept back into the bowl. \"Be kind to all of them, and stand near none.\""}, {"text": "\"The Directorate will feed you and give you a number. The Free Cities will sell you the number back. The Children will pity you, the Archive will file you, the Kings will weigh you, and the Roots will plant something on top of you.\" A thin smile. \"Choose the one whose price you can read. I never could, so I stayed here.\""}], "options": [
+     {"text": "That's about what I'd heard.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "needs": {"text": [{"if": "npc_rep() >= 20 and not npc_flag('gift')", "text": "\"Less than we want, more than we have. It is on the board by the well, in three different hands.\" The old one reaches under the bench. \"But you have done right by us, and I am too old to owe. Take this. It is not payment. It is manners.\""}, {"text": "\"Less than we want, more than we have. It is on the board by the well, in three different hands. Read the oldest notice first. That is the one nobody dared to take.\""}], "options": [
+     {"text": "[Accept the bundle.]", "dumb_text": "[TAKE GIFT.]", "if": "npc_rep() >= 20 and not npc_flag('gift')", "to": "gift"},
+     {"text": "I'll read it.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "gift": {"text": "Dried herbs tied with a red thread, and two poultices wrapped in a clean leaf. \"My own mixing. It draws a wound better than anything with a label. Do not tell the doctor I said so.\"", "do": ["give('herbal_poultice', 2)", "give('herb_woundwort', 2)", "npc_set('gift')"], "options": [
+     {"text": "Thank you.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "advice": {"text": "\"Walk by day. Trust a place that has children in it and a dog that barks. And here, for what it is worth:\" The stick points beyond the wall. \"{hazard}\"", "options": [
+     {"text": "I'll keep it in mind.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rumour": {"text": "\"Strange? Everything is strange. It is only a question of how recently.\" The old one thinks. \"{rumour}\"", "do": ["rumour()"], "options": [
+     {"text": "And what else?", "dumb_text": "MORE STORY.", "if": "has_rumour()", "to": "rumour"},
+     {"text": "I'll remember that. Something else.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "clocks": {"text": "\"What a thing to ask.\" The old one looks at you for some time. \"We have one, on the square. I wind it every evening and I listen for it at night. I always have. I never asked myself why I listen.\" A pause. \"You ask as if you had heard one stop.\"", "options": [
+     {"text": "Maybe I have.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "clocks_317": {"text": "The beans stop falling into the bowl. For a while the only sound is the fire.\n\n\"Every one. In the same minute.\" It is not a question. \"My grandmother used to say: if the clock stops in the night, do not get up to wind it. Lie still and wait to be counted past.\" The old hands have closed on the stick. \"I thought it was a thing to tell children. Go carefully. And if you find your people, tell them that somewhere an old fool is winding a clock for them.\"", "do": ["xp(25)", "npc_rep_add(1)"], "options": [
+     {"text": "I will tell them.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll find them.", "dumb_text": "ME FIND THEM.", "to": "end"}]}
+  }},
+ "generic_mechanic": {"shared": true,
+  "barks": [
+   "If it moves, I oil it. If it does not, I hit it. If that fails, I charge.",
+   "Who left this out in the rain?",
+   "Hand me the... no. The other one.",
+   {"if": "night()", "text": "Lamp oil costs more than sleep. I do it anyway."},
+   {"if": "in_region('amber_railway')", "text": "Rails are honest. It is the timetable that lies."},
+   {"if": "eq_cond('weapon') < 50", "text": "That weapon of yours is one bad day from being a club."},
+   {"if": "mut_view() < 0", "text": "Can it hold a spanner? Then I have no opinion."},
+   {"if": "companion('pip')", "text": "Who has been servicing that unit? Nobody? It shows."}
+  ],
+  "start": [{"if": "npc_standing() < 0 and npc_rep() <= -25", "to": "enemy"}, {"if": "talks() == 0 and mut_view() < 0", "to": "mut_bad"}, {"if": "talks() == 0 and mut_view() > 0", "to": "mut_good"}, {"if": "night()", "to": "night"}, {"if": "talks() == 0", "to": "first"}, {"if": "days_since_talk() >= 3", "to": "long"}, {"to": "again"}],
+  "nodes": {
+   "first": {"text": [{"if": "eq_cond('weapon') < 60", "text": "Only the legs are visible, under something that used to be a pump. Then a face, upside down, looking at what you carry. \"Do not fire that. I mean it. Put it on the bench before it puts you on one.\""}, {"if": "voice(2) == 1", "text": "\"Hold this.\" You are holding a greasy shaft before you have agreed to. \"Higher. There. Good, you can stay. What is your name? Never mind, I will call you Clamp.\""}, {"text": "Only the legs are visible, under something that used to be a pump. \"If it is broken, put it on the bench. If it is you that is broken, wrong shop.\""}], "goto": "hub"},
+   "again": {"text": "\"Back.\" A rag is thrown at a hook and misses. \"What did you do to it?\"", "goto": "hub"},
+   "long": {"text": "\"I had a part put by for you. Then I needed it.\" No apology is offered, and none seems called for. \"Show me the damage.\"", "goto": "hub"},
+   "night": {"text": "\"I work nights. Machines are better company in the dark: they complain less than the day shift.\" A lamp swings round to you. \"Well?\"", "goto": "hub"},
+   "mut_bad": {"text": "The mechanic looks, shrugs, and goes back to a stubborn nut. \"Does it get in the way of a spanner? No? Then I have no opinion. I save those for carburettors.\"", "goto": "hub"},
+   "mut_good": {"text": "\"Changed. Hm.\" A grin with a tooth missing. \"They say round here it is holy. I say: if it gives you a better grip, I am hiring.\"", "goto": "hub"},
+   "enemy": {"text": "\"No.\" A wrench is set down on the bench, in easy reach. \"I mend things for people. I checked the list. You are not on it.\"", "options": [
+     {"text": "Double rate. Nobody needs to know whose it is.", "dumb_text": "ME PAY TWO TIMES.", "tag": "BRIBE", "cost": 20, "to": "enemy_ok"},
+     {"text": "[Go.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "enemy_ok": {"text": "The tokens are swept into a tin of washers, where nobody would look. \"It fell off a cart. I never saw who dropped it. Put it on the bench.\"", "goto": "hub"},
+   "hub": {"text": "", "options": [
+     {"text": "Fix up my weapon.", "dumb_text": "FIX MY GUN.", "if": "eq_cond('weapon') < 100", "cost": 25, "to": "fix_weapon"},
+     {"text": "Fifteen for the weapon, and I hold the lamp.", "dumb_text": "FIX GUN CHEAP. ME HELP.", "if": "eq_cond('weapon') < 100", "skill": ["trading", 45], "cost": 15, "to": "fix_weapon"},
+     {"text": "Look at my armour.", "dumb_text": "FIX MY COAT.", "if": "eq_cond('armor') < 100", "cost": 25, "to": "fix_armor"},
+     {"text": "Is my gear in order?", "dumb_text": "MY THINGS GOOD?", "if": "eq_cond('weapon') >= 100 and eq_cond('armor') >= 100", "to": "fine"},
+     {"text": "What are you working on?", "dumb_text": "WHAT THAT THING?", "to": "project"},
+     {"text": "Your timing is out. Let me.", "dumb_text": "ME FIX YOUR THING.", "once": true, "skill": ["engineering", 40], "fail": "help_no", "to": "help"},
+     {"text": "Let me see your parts.", "dumb_text": "ME BUY PARTS.", "if": "can_trade()", "to": "barter"},
+     {"text": "Where do you get parts?", "dumb_text": "WHERE PARTS FROM?", "to": "parts"},
+     {"text": "Teach me something useful.", "dumb_text": "TEACH ME FIX.", "once": true, "cost": 30, "to": "lesson"},
+     {"text": "Hear anything in the workshop?", "dumb_text": "TELL ME STORY.", "to": "rumour"},
+     {"text": "I'll leave you to it.", "dumb_text": "BYE FIXER.", "to": "end"}]},
+   "fix_weapon": {"text": [{"if": "attr('INT') <= 3", "text": "It is taken apart on a clean rag, and every piece is shown to you and named, as if you might be asked later. Then it is whole again, and it moves like new. \"Do not poke the little hole. That is the only rule.\""}, {"text": "It is stripped on a rag faster than you can follow, and three small things are frowned at and replaced. \"Who has been oiling this? No one. I can tell.\" It comes back tighter and quieter than you remember it."}], "do": ["repair('weapon', 50)", "add_time(0.5)"], "options": [
+     {"text": "That's better.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "Good work.", "dumb_text": "THANK YOU.", "to": "end"}]},
+   "fix_armor": {"text": "Straps, buckles, a split seam, a plate that had started to wander. The mechanic works with a curved needle and a rivet gun and a low stream of insults addressed to the armour. It fits again afterwards. It did not, before, and you had stopped noticing.", "do": ["repair('armor', 50)", "add_time(0.5)"], "options": [
+     {"text": "That's better.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "fine": {"text": "A glance. A thumb along an edge. \"Nothing wrong with it that using it will not cure. Come back when it rattles.\"", "options": [
+     {"text": "Will do.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "project": {"text": [{"if": "in_region('amber_railway')", "text": "\"Bogie off an ore wagon. The Kings want it rolling by the next train, and the next train does not wait. Nothing on this line waits. It is the one thing about the place that I respect.\""}, {"if": "in_region('sunken_lowlands') or in_region('elbe_march') or in_region('drowned_coast')", "text": "\"The pump. It is always the pump. If I stop, that field over there is a pond by Thursday, and the people in it are fishermen whether they like it or not.\""}, {"if": "in_region('bohemian_ring')", "text": "\"Something that walked up out of the valley, sat down in a ditch and stopped.\" A tarpaulin is twitched straight. \"I am taking it apart before it remembers what it was for.\""}, {"if": "in_region('iron_basin')", "text": "\"Winding gear, off the old pit. If it turns, we have a lift. If we have a lift, we have coal. If we have coal, I can stop burning chairs.\""}, {"text": "\"Generator. Older than the town, and with stronger views. It gives us four hours of light an evening when it feels respected. I respect it very much.\""}], "options": [
+     {"text": "Good luck with it.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "help": {"text": "You put an ear to the casing, turn one screw a quarter, then another an eighth. The knock goes out of it. The mechanic listens for a full minute and says nothing, which is high praise. Then a handful of oddments is dropped into your palm. \"From the good drawer. Do not let it go to your head.\"", "do": ["give('gears', 2)", "give('machine_oil', 1)", "npc_rep_add(1)"], "options": [
+     {"text": "Wouldn't dream of it.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "help_no": {"text": "You turn a screw. Something inside falls a short distance and stops. The mechanic closes both eyes. \"Give me that. No. Give it to me. Go and stand over there. Further.\"", "do": ["add_time(0.5)"], "options": [
+     {"text": "...Sorry.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "[Go and stand further.]", "dumb_text": "[GO STAND FAR.]", "to": "end"}]},
+   "parts": {"text": "\"From what is left. Wrecks, mostly; scavengers bring me the pieces and I tell them what they have found. {rule} So a part reaches me third-hand, and dear.\"", "options": [
+     {"text": "Everything's third-hand.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "lesson": {"text": "An hour, a stripped pump, and a great deal of being told you are holding it wrong. At the end you can hear the difference between a bearing that is tired and one that is about to go. You did not know there was a difference this morning.", "do": ["train('engineering', 1)", "add_time(1)"], "options": [
+     {"text": "That was worth thirty.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rumour": {"text": "\"People talk while they wait for a repair. They cannot help it. It is the smell of the oil.\" A bolt is held up to the light. \"{rumour}\"", "do": ["rumour()"], "options": [
+     {"text": "What else did they say?", "dumb_text": "MORE STORY.", "if": "has_rumour()", "to": "rumour"},
+     {"text": "Good to know. Something else.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]}
+  }},
+ "generic_preacher": {"shared": true,
+  "barks": [
+   "Somebody is counting. Be worth the arithmetic.",
+   "Names. I keep the names.",
+   "Peace. Or the nearest thing.",
+   {"if": "npc_faction() == 'children_of_ash'", "text": "The fire asked everything of us. It was a fair exchange."},
+   {"if": "npc_faction() == 'roots'", "text": "Plant something today. Anything."},
+   {"if": "night()", "text": "The dead keep better hours than you do."},
+   {"if": "mut_view() > 0", "text": "Lit. Lit, and walking among us."},
+   {"if": "mut_view() < 0", "text": "The same ground takes us all. Good day to you."}
+  ],
+  "start": [{"if": "npc_standing() < 0 and npc_rep() <= -25", "to": "enemy"}, {"if": "talks() == 0 and mut_view() < 0", "to": "mut_bad"}, {"if": "talks() == 0 and mut_view() > 0", "to": "mut_good"}, {"if": "night()", "to": "night"}, {"if": "talks() == 0", "to": "first"}, {"if": "days_since_talk() >= 3", "to": "long"}, {"to": "again"}],
+  "nodes": {
+   "first": {"text": [{"if": "npc_faction() == 'children_of_ash'", "text": "Ash to the elbows, and a smile of great gentleness. \"Unlit, and you have walked so far. Sit by our fire, friend. It asks nothing of you tonight.\""}, {"if": "npc_faction() == 'roots'", "text": "The preacher is on both knees in the dirt, pressing earth round a seedling, and finishes before looking up. \"There. That is today's sermon. You missed nothing; it was short.\""}, {"text": "\"Peace, or the nearest thing.\" There is a book under one arm, thick as a brick and held shut with a harness strap. \"I marry them, bury them and write them down. Which have you come for?\""}], "goto": "hub"},
+   "again": {"text": "\"You came back. Most do not. I try not to take it as a comment on the preaching.\"", "goto": "hub"},
+   "long": {"text": "\"I said your name on the long list for a while. The list of people on the road.\" The book is patted. \"I am glad to move it back to the short one.\"", "goto": "hub"},
+   "night": {"text": "\"Night is when they come. Not the wicked; the wicked sleep very well. The ones who did one thing, once.\" A candle is moved so that it lights your hands and not your face. \"Sit. I do not need to see who it is.\"", "goto": "hub"},
+   "mut_bad": {"text": [{"if": "npc_faction() == 'directorate'", "text": "The preacher's eyes go to it, and then, pointedly, away. \"I am to tell you there is a ward where they can help you. I have told you. Now I shall tell you that I have buried four who went.\""}, {"text": "\"I bury the changed and the unchanged in the same row. The ground has never once objected.\" A level, tired, kindly look. \"Neither shall I.\""}], "goto": "hub"},
+   "mut_good": {"text": "The preacher's breath catches. \"Lit.\" A hand comes halfway up, as if to touch your sleeve, and stops. \"Forgive me. One reads about it. One preaches about it. Then it walks in and asks the time.\"", "goto": "hub"},
+   "enemy": {"text": "\"I know what you have done here. I have written it down; that is all I do with anything.\" The book stays shut. \"I will not turn you away. I am not permitted to. Do not mistake that for welcome.\"", "options": [
+     {"text": "Then write this down as well.", "dumb_text": "WRITE THIS TOO. ME SORRY.", "attr": ["CHA", 5], "fail": "enemy_no", "to": "enemy_ok"},
+     {"text": "An offering. For the ones I wronged.", "dumb_text": "COINS. FOR PEOPLE ME HURT.", "cost": 20, "to": "enemy_ok"},
+     {"text": "[Leave.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "enemy_ok": {"text": "A long silence. Then the strap is undone, and a line is added to a page, slowly, in a small square hand. \"It is in the book. Both things are in the book now. Ask what you want.\"", "goto": "hub"},
+   "enemy_no": {"text": "\"No. Not yet. You are saying it to me, and I am not the one it was done to.\" The book stays shut. \"Come back when you have said it to them.\"", "options": [
+     {"text": "[Go.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "hub": {"text": "", "options": [
+     {"text": "What do you preach?", "dumb_text": "WHAT YOU SAY TO PEOPLE?", "to": "creed"},
+     {"text": "What is in the book?", "dumb_text": "WHAT IN BIG BOOK?", "to": "book"},
+     {"text": "For the poor box.", "dumb_text": "COINS FOR POOR PEOPLE.", "once": true, "cost": 10, "to": "alms"},
+     {"text": "Say something for the people I have lost.", "dumb_text": "MY PEOPLE GONE. SAY WORDS.", "to": "lost"},
+     {"text": "What do you make of the changed?", "dumb_text": "CHANGED PEOPLE GOOD OR BAD?", "to": "changed"},
+     {"text": "Who rules here, under heaven?", "dumb_text": "WHO BOSS HERE?", "to": "rule"},
+     {"text": "What do people confess to, round here?", "dumb_text": "TELL ME STORY.", "to": "rumour"},
+     {"text": "You do not believe a word of it, do you?", "dumb_text": "YOU NOT SURE. ME SEE IT.", "once": true, "skill": ["persuasion", 40], "fail": "doubt_no", "to": "doubt"},
+     {"text": "Peace to you.", "dumb_text": "BYE HOLY ONE.", "to": "end"}]},
+   "creed": {"text": [{"if": "attr('INT') <= 3", "text": "The preacher thinks about it honestly, for longer than the others did. \"Be kind. Share your bread. Say sorry.\" A smile. \"There is more. But that is all of it that works.\""}, {"if": "npc_faction() == 'children_of_ash'", "text": "\"That the fire was a baptism, and nobody asked whether we were ready. That the change is its sacrament. That there are voices beyond the Gate who made the crossing before us, and who are singing us across.\" The eyes shine. \"Listen. Lower than that. There.\""}, {"if": "npc_faction() == 'roots'", "text": "\"That the land is healing, and that we are the fever. Not the disease: the fever. A fever can break.\" Soil is rubbed off both palms. \"So: live lightly, plant, and unmake a little of what was dug. It is a small creed. It has to fit in a seed.\""}, {"if": "npc_faction() == 'directorate'", "text": "\"That order is the only mercy. It is painted on the wall, so I preach it.\" A very small pause. \"I add that mercy is also a kind of order. I am watched when I add it.\""}, {"text": "\"That everybody is owed a line in the book. A name, a date, one true thing. The old world kept records of what people owned. I keep a record that they were here.\" The strap is tightened. \"It is not much of a faith. It is all the faith I can check.\""}], "options": [
+     {"text": "I see.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "book": {"text": [{"if": "in_region('drowned_coast') or in_region('sunken_lowlands') or in_region('elbe_march')", "text": "\"Everyone who has died in {place} since the first winter. Name, day, and one true thing about them.\" The pages are thick with it, and a good many lines end in the same three words. \"'Gone to the water.' The water does not give them back, so I cannot write a day. I write the tide instead.\""}, {"if": "in_region('iron_basin') or in_region('amber_railway')", "text": "\"Everyone who has died in {place} since the first winter. Name, day, and one true thing about them.\" The pages are thick with it. \"Half of them I write the shift as well, and the seam, or the wagon. So that somebody knows where to stand when they say the name.\""}, {"if": "in_region('bavarian_dead_zone') or in_region('ash_plains') or in_region('glass_heath')", "text": "\"Everyone who has died in {place} since the first winter. Name, day, and one true thing about them.\" The pages are thick with it. \"Out here I also write what the counter said. It is not a true thing about them. But their children ask.\""}, {"text": "\"Everyone who has died in {place} since the first winter. Name, day, and one true thing about them: 'made good soup', 'afraid of geese'.\" The pages are thick with it. \"It is the only census I trust. Nobody in it is expected to do anything.\""}], "options": [
+     {"text": "A kinder count than most.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "alms": {"text": "The tokens go into a tin with a slot cut in the lid, and it rattles less than you would like. \"That is soup for six, on Thursday. I will not tell them who. They eat easier from nobody.\"", "do": ["karma_add(1)", "npc_rep_add(2)"], "options": [
+     {"text": "Good.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "lost": {"text": [{"if": "quest('main_silence') >= 20", "text": "\"Lost how?\" You tell as much as you can stand to. The preacher listens with the book shut. \"Then I cannot say the words for the dead. I do not think they are. I will say the ones for people on the road.\" A hand is laid on the cover. \"Keep them, wherever they are kept. And let whoever counts them count this one too, walking.\""}, {"text": "\"Tell me one true thing about them.\" You do. It is written down, in the back, where the pages are still mostly clean. \"There. Now it is in two places. That is the most I know how to do against forgetting.\""}], "options": [
+     {"text": "Thank you.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "That helped. A little.", "dumb_text": "THANK YOU.", "to": "end"}]},
+   "changed": {"text": [{"if": "npc_faction() == 'children_of_ash'", "text": "\"They are the lit. We are the wood.\" It is said with simple pride. \"I am to bring the unlit gently to the fire. Gently. There are some of my brothers who have forgotten that word, and I pray for them more than for you.\""}, {"if": "npc_faction() == 'directorate'", "text": "\"The catechism says: an error of the flesh, to be corrected.\" The preacher looks at the door, then at you. \"I have held the hands of people being corrected. I no longer teach that page.\""}, {"text": "\"Changed how? In the skin? I have known men who were changed where it does not show, and those are the ones I would warn you about.\""}], "options": [
+     {"text": "Fair.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rule": {"text": "\"{rule}\" Fingers drum on the book. \"Under heaven. Yes. I notice heaven is never asked to countersign.\"", "options": [
+     {"text": "No, it isn't.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rumour": {"text": "\"I do not tell what is confessed. I tell what is repeated at the door afterwards, loudly, by people hoping I will pass it on.\" A small dry cough. \"{rumour}\"", "do": ["rumour()"], "options": [
+     {"text": "What else is repeated at the door?", "dumb_text": "MORE STORY.", "if": "has_rumour()", "to": "rumour"},
+     {"text": "I'll bear it in mind.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "doubt": {"text": "The preacher is silent long enough for the candle to matter.\n\n\"...Not every word. Not every day.\" The book is turned over, and over. \"I have never heard anything answer. Not once. I stand up and say that something does, because they need somebody to stand up.\" A breath. \"The names are true. Hold on to that. I do.\"", "options": [
+     {"text": "Your secret is safe.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "That is enough to go on.", "dumb_text": "IT OKAY.", "to": "end"}]},
+   "doubt_no": {"text": "\"Do I not?\" The smile is perfectly serene, and gives you nothing at all. \"How fortunate that it does not depend on me.\"", "options": [
+     {"text": "Perhaps I was wrong.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]}
+  }},
+ "generic_soldier": {"shared": true,
+  "barks": [
+   "Hurry up and wait.",
+   "Boots. It is always the boots.",
+   "Nothing to report. That is the report.",
+   {"if": "npc_faction() == 'directorate'", "text": "Nobody starves in the Directorate."},
+   {"if": "night()", "text": "Stand to. No, not you. Go to bed."},
+   {"if": "mut_view() < 0", "text": "Sarge. Sarge, look at that one."},
+   {"if": "npc_member()", "text": "Soup's at the bell. Same as ever."},
+   {"if": "armed()", "text": "Keep that pointed at the ground, citizen."}
+  ],
+  "start": [{"if": "npc_standing() < 0 and npc_rep() <= -25", "to": "enemy"}, {"if": "npc_member()", "to": "member"}, {"if": "talks() == 0 and mut_view() < 0", "to": "mut_bad"}, {"if": "talks() == 0 and mut_view() > 0", "to": "mut_good"}, {"if": "night()", "to": "night"}, {"if": "talks() == 0", "to": "first"}, {"if": "days_since_talk() >= 3", "to": "long"}, {"to": "again"}],
+  "nodes": {
+   "first": {"text": [{"if": "npc_faction() == 'directorate'", "text": "\"Name, settlement, ration number. In that order.\" A pause, while it is seen that you have no ration number. \"...Then name and settlement. I shall leave a gap.\""}, {"if": "voice(2) == 1", "text": "The soldier is sitting on an ammunition box, darning a sock with enormous concentration. \"If you are an officer, I am cleaning my weapon. If you are not, sit down. This is a sock.\""}, {"text": "\"Civilian.\" It is not an insult. It is a category. \"You may talk to me. I may not answer. That is most of soldiering.\""}], "goto": "hub"},
+   "again": {"text": "\"You again. Still a civilian?\" A critical look. \"It suits you. Do not let anybody talk you out of it.\"", "goto": "hub"},
+   "long": {"text": "\"We had you on the board as overdue. There is a column for it.\" A shrug that makes the webbing creak. \"Somebody owes me a tin of peaches.\"", "goto": "hub"},
+   "night": {"text": "\"Halt. Who...\" The rifle comes down again. \"You. Do not walk up on a sentry in the dark; I have had less sleep than judgment. What is it?\"", "goto": "hub"},
+   "member": {"text": "\"At ease. You draw the same soup I do.\" Room is made on the ammunition box. \"What is the word from wherever they have had you?\"", "goto": "hub"},
+   "mut_bad": {"text": [{"if": "npc_faction() == 'directorate'", "text": "The soldier's eyes go to it. A hand goes to a breast pocket, where the forms are kept, and stays there. \"I am supposed to write that up.\" The hand comes away empty. \"My pencil is broken. Walk on, before somebody lends me one.\""}, {"text": "The soldier's eyes go to it and stay there, the way they would on a weapon. \"Keep it where I can see it, and we will get along.\""}], "goto": "hub"},
+   "mut_good": {"text": "\"One of the changed.\" The soldier comes to something like attention, and looks embarrassed to have done it. \"Orders are that you pass freely. I would have let you by anyway. You look as if you have had enough of gates.\"", "goto": "hub"},
+   "enemy": {"text": "\"I have your description on a card in my pocket.\" The safety comes off, without drama. \"Keep your hands out of yours.\"", "options": [
+     {"text": "If your orders were to shoot, you would have. So they are to watch. Watch me ask a question.", "dumb_text": "YOU NOT SHOOT YET. SO ME TALK.", "attr": ["PER", 6], "fail": "enemy_no", "to": "enemy_ok"},
+     {"text": "That card would be worth more to you if it were lost.", "dumb_text": "ME PAY. YOU LOSE CARD.", "tag": "BRIBE", "cost": 30, "to": "enemy_ok"},
+     {"text": "[Walk away slowly.]", "dumb_text": "[GO SLOW.]", "to": "end"}]},
+   "enemy_ok": {"text": "A long moment. Then the safety goes back on. \"...Hands where they are. Talk from there.\"", "goto": "hub"},
+   "enemy_no": {"text": "\"My orders are my business.\" The muzzle has not moved at all. \"Yours is the road. That way.\"", "options": [
+     {"text": "[Take the road.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "hub": {"text": "", "options": [
+     {"text": "Who do you serve?", "dumb_text": "WHO YOUR BOSS?", "to": "serve"},
+     {"text": "What is the duty here?", "dumb_text": "WHAT YOU DO HERE?", "to": "duty"},
+     {"text": "Seen any fighting?", "dumb_text": "YOU FIGHT MUCH?", "to": "fight"},
+     {"text": "Where does a person sign up?", "dumb_text": "ME WANT BE SOLDIER.", "to": "enlist"},
+     {"text": "What do you think of your officers?", "dumb_text": "YOUR BOSS GOOD?", "to": "brass"},
+     {"text": "What is the word from the patrols?", "dumb_text": "TELL ME STORY.", "to": "rumour"},
+     {"text": "Something for the mess fund. What is in the reports that is not on the board?", "dumb_text": "ME PAY. TELL SECRET.", "if": "has_rumour('far')", "tag": "BRIBE", "cost": 10, "to": "far"},
+     {"text": "A friendly bout? No blades.", "dumb_text": "WE PLAY FIGHT?", "once": true, "skill": ["unarmed", 40], "fail": "spar_no", "to": "spar"},
+     {"text": "Smokes for a ration tin? [Give cigarettes]", "dumb_text": "ME GIVE SMOKES. YOU GIVE FOOD?", "if": "has_item('junk_cigarettes')", "once": true, "to": "swap"},
+     {"text": "Stay sharp.", "dumb_text": "BYE SOLDIER.", "to": "end"}]},
+   "serve": {"text": [{"if": "npc_faction() == ''", "text": "\"The wall. The people behind it. Nobody pays me; I get fed, and I get to sleep on the inside.\" A tap on a rifle older than both of you. \"We call it a militia when there are visitors.\""}, {"if": "npc_member()", "text": "\"Same as you: {faction}.\" A sideways look. \"Though I hear you get to do it without the parades.\""}, {"text": "\"{Faction}.\" It is said like an address. \"{rule} That is the version on the wall. The version in the barracks has more swearing in it and comes to the same.\""}], "options": [
+     {"text": "Understood.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "duty": {"text": [{"if": "in_region('bavarian_dead_zone')", "text": "\"Walk the wire. Read the counter. Write the number down. Somewhere south of here another army is doing exactly the same, and has been for a hundred years. We wave. They do not.\""}, {"if": "in_region('iron_basin')", "text": "\"Checkpoint. Count carts, count heads, stamp books. The hounds come at night and the quota comes in the morning, and of the two I would rather meet the hounds.\""}, {"text": "\"Stand here. Then stand over there. In between: {hazard} That is what we are for. The rest is polishing.\""}], "options": [
+     {"text": "Somebody has to.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "fight": {"text": [{"if": "voice(3) == 1", "text": "\"Once. A raid on the wall, in the snow. I fired eleven rounds and hit a water butt. Afterwards the sergeant said I had 'suppressed' them. I have been a veteran ever since.\""}, {"if": "voice(3) == 2", "text": "\"Enough.\" That appears to be the whole answer. Then: \"It is nothing like the stories. In the stories nobody needs to relieve himself.\""}, {"text": "\"My father was in the War of Cinders. He came back with all his fingers and would not sit facing a fire for the rest of his life. That is what I know about fighting. I try to learn nothing more.\""}], "options": [
+     {"text": "I hear you.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "enlist": {"text": [{"if": "npc_faction() == ''", "text": "\"Here? You enlist by living here through one winter. After that somebody hands you a rifle and a turn on the wall. There is no oath. There is a rota.\""}, {"if": "npc_faction() == 'directorate'", "text": "\"Any post, any day. They take your name, and then they take the rest. You get boots, soup, a number, and a form for everything else you might want.\" A pause. \"The boots are good. I am told to say that, and it is also true.\""}, {"text": "\"Not with me. I only hold what I am given. Ask for whoever does the recruiting, and read what they give you before you put your mark on it. All of it. The back as well.\""}], "options": [
+     {"text": "I'll think about it.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "brass": {"text": "The soldier looks left, then right, then at you. \"Permission to speak freely is a thing officers say just before they stop listening.\" A grin, quickly put away. \"Ours is all right. Knows our names. Gets them wrong, but knows there are names.\"", "options": [
+     {"text": "High praise.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rumour": {"text": "\"Patrol talk. Half of it is true, and the half changes.\" The soldier settles on the ammunition box. \"{rumour}\"", "do": ["rumour()"], "options": [
+     {"text": "What else came in?", "dumb_text": "MORE STORY.", "if": "has_rumour()", "to": "rumour"},
+     {"text": "Good to know. Something else.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "far": {"text": "The tokens go into a boot, which is where a soldier keeps anything worth keeping. \"This came down the line with the dispatch rider. I was not listening, you follow. I was standing near.\" Very quietly: \"{rumour}\"", "do": ["rumour('far')"], "options": [
+     {"text": "You were never standing there.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "spar": {"text": "It lasts about a minute and a half. The soldier is strong and drilled and has never once been hit by anybody who did not announce it first. Afterwards you are both sitting in the dust, and one of you is laughing. \"Where did you learn that? No. Do not tell me. Show me the second part again.\"", "do": ["npc_rep_add(1)", "add_time(0.5)"], "options": [
+     {"text": "[Show the second part again.]", "dumb_text": "[SHOW AGAIN.]", "to": "hub"},
+     {"text": "[Dust yourself off.]", "dumb_text": "[GET UP.]", "to": "end"}]},
+   "spar_no": {"text": "It lasts about ten seconds. You are looking at the sky. A hand comes down into view and hauls you up, not unkindly. \"Feet. It is always the feet. You will feel that tomorrow.\"", "do": ["hurt(4)", "add_time(0.5)"], "options": [
+     {"text": "...I feel it now.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "[Limp off.]", "dumb_text": "[OW. GO.]", "to": "end"}]},
+   "swap": {"text": "The packet is sniffed, with the reverence of a man at an altar. \"Real ones. With paper.\" A ration tin is in your hand before you can change your mind. \"Done, and done, and you were never here.\"", "do": ["take('junk_cigarettes', 1)", "give('ration_d4', 1)"], "options": [
+     {"text": "Pleasure.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]}
+  }},
+ "generic_scrapper": {"shared": true,
+  "barks": [
+   "By weight. Everything is by weight.",
+   "It is not stolen. It is between owners.",
+   "Mind the pile. The pile does not mind you.",
+   "Copper! Who has copper?",
+   {"if": "night()", "text": "Night shift. The cutting torch likes the dark."},
+   {"if": "mut_view() < 0", "text": "Whatever works. Can it hold a torch?"},
+   {"if": "has_item('scrap_metal', 10)", "text": "You clink when you walk. I like that in a person."},
+   {"if": "in_region('bohemian_ring')", "text": "If it has a number on it, put it back."}
+  ],
+  "start": [{"if": "npc_num('angry') >= day()", "to": "angry"}, {"if": "npc_standing() < 0 and npc_rep() <= -25", "to": "enemy"}, {"if": "npc_member()", "to": "member"}, {"if": "talks() == 0 and visible_mut()", "to": "mut"}, {"if": "night()", "to": "night"}, {"if": "talks() == 0", "to": "first"}, {"if": "days_since_talk() >= 3", "to": "long"}, {"to": "again"}],
+  "nodes": {
+   "first": {"text": [{"if": "has_item('scrap_metal', 5)", "text": "A hammer stops in mid-air. Ears, it seems, can be trained like anything else. \"You are carrying iron. Four kilos? Five. Put it on the scale and let us be friends.\""}, {"if": "voice(2) == 1", "text": "Sparks, a visor, and behind the visor somebody who does not stop cutting. \"Mind your eyes! ...Too late. It wears off. What do you want?\""}, {"text": "A hammer stops in mid-air. \"Selling or gawping? Gawping is free until noon.\""}], "goto": "hub"},
+   "again": {"text": "\"Back. Brought me anything?\" The scale is slapped, fondly, like the rump of a horse. \"She has missed you.\"", "goto": "hub"},
+   "long": {"text": "\"Thought you had been melted down.\" It is, apparently, a figure of speech. \"Good. A customer is hard to recast.\"", "goto": "hub"},
+   "night": {"text": "A cutting torch throws blue light across a yard of dead machines. \"Night rate. Same as the day rate, only I am ruder. What is it?\"", "goto": "hub"},
+   "member": {"text": "\"One of the Line's own.\" A greasy hand is wiped, to no effect, and offered. \"For you I use the honest weights. Do not tell me you never knew there were two sets.\"", "goto": "hub"},
+   "mut": {"text": "The scrapper looks you over exactly as the pile is looked over: for what it will fetch. \"Whatever works. A third arm is a discount on a second mechanic. Not that you... well. Is anything spare?\"", "goto": "hub"},
+   "enemy": {"text": "\"You are bad for business. People see you in my yard and take their iron elsewhere.\" A thumb over the shoulder. \"Gate.\"", "options": [
+     {"text": "People do not see anything. It is a scrapyard. Sell to me round the back.", "dumb_text": "ME COME BACK DOOR. NOBODY SEE.", "skill": ["trading", 40], "fail": "enemy_no", "to": "enemy_ok"},
+     {"text": "[Go.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "enemy_ok": {"text": "A grunt. \"Round the back, then. And you pay what the scale says. Twice.\"", "goto": "hub"},
+   "enemy_no": {"text": "\"Gate,\" says the scrapper again, a little louder, and goes back to hammering as though you had already used it.", "options": [
+     {"text": "[Use it.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "angry": {"text": "\"You. With the ears.\" The hammer is held the other way round now. \"Nobody calls my scale a liar twice.\"", "options": [
+     {"text": "I spoke out of turn. For the insult.", "dumb_text": "ME SORRY. HERE COINS.", "tag": "BRIBE", "cost": 15, "do": ["npc_set('angry', 0)"], "to": "angry_ok"},
+     {"text": "[Go.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "angry_ok": {"text": "The tokens are weighed. On the scale. Naturally. \"...Fifteen. Spot on, she says.\" The hammer turns back the right way. \"We will say no more.\"", "goto": "hub"},
+   "hub": {"text": "", "options": [
+     {"text": "I have scrap. [5 scrap metal]", "dumb_text": "ME HAVE METAL. [5]", "if": "has_item('scrap_metal', 5)", "to": "sell_scrap"},
+     {"text": "I have electronics. [2]", "dumb_text": "ME HAVE BLINKY BITS. [2]", "if": "has_item('electronics', 2)", "to": "sell_elec"},
+     {"text": "Let me look through your stock.", "dumb_text": "ME LOOK AT PILE.", "if": "can_trade()", "to": "barter"},
+     {"text": "Let me pick over the pile.", "dumb_text": "ME DIG IN PILE.", "if": "not can_trade()", "once": true, "cost": 6, "to": "pile"},
+     {"text": "What is worth the most?", "dumb_text": "WHAT THING BEST?", "to": "worth"},
+     {"text": "Where does it all come from?", "dumb_text": "WHERE METAL FROM?", "to": "rumour"},
+     {"text": "Who gets a cut?", "dumb_text": "WHO TAKE YOUR COINS?", "to": "rule"},
+     {"text": "Your scale reads light. I can hear it.", "dumb_text": "YOUR SCALE LIE.", "once": true, "skill": ["trading", 40], "fail": "scale_no", "to": "scale"},
+     {"text": "What came in lately that should not have?", "dumb_text": "ME PAY. WHAT SECRET THING COME?", "if": "has_rumour('far')", "tag": "BRIBE", "cost": 12, "to": "far"},
+     {"text": "Half this pile has somebody's mark filed off it. The owners would pay to hear. So will you.", "dumb_text": "ME TELL ON YOU. PAY ME.", "once": true, "tag": "THREAT", "skill": ["intimidation", 45], "fail": "threat_no", "to": "threat"},
+     {"text": "Keep the iron hot.", "dumb_text": "BYE HAMMER.", "to": "end"}]},
+   "sell_scrap": {"text": "It goes on the scale. The needle is watched like a horse race. \"Fourteen. And before you say anything: that is the friendly needle.\"", "do": ["take('scrap_metal', 5)", "give('coin', 14)"], "options": [
+     {"text": "Here is another five.", "dumb_text": "MORE METAL.", "if": "has_item('scrap_metal', 5)", "to": "sell_scrap"},
+     {"text": "Fourteen it is.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "sell_elec": {"text": "The boards are turned to the light and one is, briefly, licked. \"Still got its gold. Eighteen for the pair. I am robbing myself.\"", "do": ["take('electronics', 2)", "give('coin', 18)"], "options": [
+     {"text": "And these two.", "dumb_text": "MORE BLINKY BITS.", "if": "has_item('electronics', 2)", "to": "sell_elec"},
+     {"text": "Eighteen.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "pile": {"text": "Six tokens buys you a quarter of an hour, elbow deep. Most of it is what it looks like. But under a mangle and a sewing machine there is a little nest of things that still turn. You come out black to the shoulder, with full pockets.", "do": ["give('gears', 1)", "give('spring', 1)", "give('wire', 2)", "add_time(0.25)"], "options": [
+     {"text": "[Wipe your hands.]", "dumb_text": "[WIPE HANDS.]", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "worth": {"text": [{"if": "attr('INT') <= 3", "text": "\"The orange metal.\" A bit of pipe is shown to you, and you are allowed to hold it. \"Copper. You find this, you bring it to me. Not the grey. The orange.\" You are given a small piece to remember by. It is a nice colour."}, {"if": "in_region('amber_railway')", "text": "\"Copper. Then brass. Then anything with a maker's plate that a Crown might want on a wall. Not rail: you do not sell rail here. You do not think about selling rail.\""}, {"if": "in_region('bohemian_ring')", "text": "\"Copper, same as everywhere. And machine parts, but only the dead kind. If it has a number stencilled on it, the valley wants it back, and the valley sends something to fetch it.\""}, {"text": "\"Copper. It is always copper. Then lead, then brass, then steel by the cartload. Gold?\" A laugh like a dropped bucket. \"What would I do with gold? You cannot make a kettle out of it.\""}], "options": [
+     {"text": "Copper. Right.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rumour": {"text": "\"Out of the ground, same as everything, only later.\" The scrapper jerks a thumb at the horizon. \"People bring it in and tell me where they found it, as if I had asked. {rumour}\"", "do": ["rumour()"], "options": [
+     {"text": "Where else?", "dumb_text": "MORE STORY.", "if": "has_rumour()", "to": "rumour"},
+     {"text": "That is worth knowing.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rule": {"text": [{"if": "npc_faction() == 'scrap_kings'", "text": "\"The Crown gets a tenth, the Queen gets a tenth of that, and the Line gets fed. {rule} I have paid worse people for less.\""}, {"text": "\"{rule}\" The hammer comes down on something that did not need it. \"And they want theirs by weight as well. Funny, how everybody trusts a scale when it is my iron on it.\""}], "options": [
+     {"text": "Funny, that.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "scale": {"text": "The hammer stops. The yard goes very quiet. Then, slowly, a wide brown grin. \"...Half a kilo in the ten. Nobody has called that in six years.\" Tokens are counted out with something like affection. \"That is what I owe you on today. The six years I am keeping.\"", "do": ["give('coin', 10)", "npc_rep_add(1)"], "options": [
+     {"text": "Keep the scale honest for me.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "scale_no": {"text": "\"Hear it, can you.\" The scrapper sets a stamped weight on the pan. The needle sits dead on the mark. \"There. Now say sorry to her.\"", "do": ["npc_set('angry', day() + 1)"], "options": [
+     {"text": "...Sorry.", "dumb_text": "SORRY, SCALE.", "to": "hub"},
+     {"text": "[Go.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "threat": {"text": "The hammer is put down, slowly, on the bench and not on you. \"...So that is the sort you are.\" Tokens are counted out of a tin, each one set down hard enough to dent. \"Twelve. That is what silence weighs today. Do not bring it to my scale again.\"", "do": ["give('coin', 12)", "npc_rep_add(-4)", "karma_add(-2)"], "options": [
+     {"text": "A pleasure doing business.", "dumb_text": "GOOD. ME QUIET NOW.", "to": "hub"},
+     {"text": "[Take the tokens and go.]", "dumb_text": "[TAKE COINS. GO.]", "to": "end"}]},
+   "threat_no": {"text": "The scrapper laughs: a short, ugly, honest sound. Two very large people have stopped cutting, somewhere behind you, and the yard is suddenly much quieter. \"Tell them. They sold it to me. Now take your ears and your opinions out of my gate.\"", "do": ["npc_set('angry', day() + 2)", "npc_rep_add(-2)"], "options": [
+     {"text": "[Go, while it is still an invitation.]", "dumb_text": "[GO FAST.]", "to": "end"}]},
+   "far": {"text": "The tokens are weighed, of course. \"A plate came in on a cart from down the line. Somebody had been at the lettering with a file, and not well.\" A glance at the gate. \"I can read filed lettering. I will not say what it said. But the carter talked.\" Low and quick: \"{rumour}\"", "do": ["rumour('far')"], "options": [
+     {"text": "I never heard it here.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]}
+  }},
+ "generic_archivist": {"shared": true,
+  "barks": [
+   "Write it down. Then write down where you put it.",
+   "Paper lasts longer than people. I have checked.",
+   "Is that a primary source, or did somebody tell you?",
+   {"if": "night()", "text": "The ink dries slower at night. I do not."},
+   {"if": "npc_faction() == 'archive'", "text": "Knowledge is the only inheritance. Mind the shelves."},
+   {"if": "mut_view() < 0", "text": "Fascinating. No, do not move. Fascinating."},
+   {"if": "has_item('junk_forms')", "text": "Is that paper? Blank on one side? Do not fold it!"},
+   {"if": "skill('science') >= 60", "text": "Ah. Somebody who reads the footnotes."}
+  ],
+  "start": [{"if": "npc_standing() < 0 and npc_rep() <= -25", "to": "enemy"}, {"if": "npc_member()", "to": "member"}, {"if": "talks() == 0 and mut_view() < 0", "to": "mut_bad"}, {"if": "talks() == 0 and mut_view() > 0", "to": "mut_good"}, {"if": "night()", "to": "night"}, {"if": "talks() == 0", "to": "first"}, {"if": "days_since_talk() >= 3", "to": "long"}, {"to": "again"}],
+  "nodes": {
+   "first": {"text": [{"if": "attr('INT') >= 8", "text": "The archivist looks up, and something in the way you looked at the shelves has been noticed. \"You read the spines before you looked at me. Sit down. I get one of you a year.\""}, {"if": "voice(2) == 1", "text": "\"Do not touch that. Or that. That one bites: the binding is wire.\" A pen is laid down with great care. \"Now. What do you know that I do not? It need not be much.\""}, {"text": "A desk, a lamp, and paper stacked like sandbags against the dark. \"A visitor. I shall need your name, the day, and one fact I can check. It is not suspicion. It is the catalogue.\""}], "goto": "hub"},
+   "again": {"text": "\"You are in the register already. Twice, now.\" A small tick is made. \"What have you seen since? Do not tidy it up. I shall do that.\"", "goto": "hub"},
+   "long": {"text": "\"I had you down as 'last seen walking east'. I have a great many entries that end that way.\" The entry is found and amended, with visible satisfaction. \"There. I do like to cross one out.\"", "goto": "hub"},
+   "night": {"text": "\"I work at night. The paper does not mind, and the people who would like to borrow it are asleep.\" The lamp is turned so that it falls on you. \"You are not here to borrow, I trust.\"", "goto": "hub"},
+   "member": {"text": "\"A colleague.\" Ink-stained fingers touch a brow, which seems to be the salute. \"Then you know the rule: nothing leaves, everything is copied. Ask.\"", "goto": "hub"},
+   "mut_bad": {"text": [{"if": "npc_faction() == 'archive'", "text": "The pen has started moving before the archivist has finished looking. \"Forgive me. It is a reflex: onset, extent, whether it runs in the family. We have forty years of such notes and not one conclusion.\" The pen is put down, with an effort. \"You are a visitor, not a specimen. I am to remember that.\""}, {"text": "The archivist's eyes go to it and then, with an effort you can see, to your face. \"I am told it is rude to make notes. I shall make them afterwards.\""}], "goto": "hub"},
+   "mut_good": {"text": "\"Changed.\" The archivist stands up, which the furniture makes difficult. \"They hold that sacred here. I only hold that it is under-described. May I ask you about it, later? Properly, with headings?\"", "goto": "hub"},
+   "enemy": {"text": "\"Your name is in three of my registers, and in none of them under 'benefactors'.\" The ledger is closed. \"The reading room is shut to you.\"", "options": [
+     {"text": "A record wants both sides. You have one. Write mine down.", "dumb_text": "YOU ONLY HEAR ONE SIDE. HEAR ME.", "skill": ["persuasion", 45], "fail": "enemy_no", "to": "enemy_ok"},
+     {"text": "A donation. For candles.", "dumb_text": "ME PAY FOR CANDLES.", "tag": "BRIBE", "cost": 25, "to": "enemy_ok"},
+     {"text": "[Leave.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "enemy_ok": {"text": "A long breath through the nose. Then the ledger opens again, at a clean page. \"...That is, regrettably, sound method. Speak. I shall decide later which register it belongs in.\"", "goto": "hub"},
+   "enemy_no": {"text": "\"I have both sides. Yours is the one written in other people's handwriting.\" The ledger stays shut.", "options": [
+     {"text": "[Leave.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "hub": {"text": "", "options": [
+     {"text": "What do you keep here?", "dumb_text": "WHAT ALL THIS PAPER?", "to": "keep"},
+     {"text": "What do the records say about this country?", "dumb_text": "WHAT THIS PLACE LIKE?", "to": "about"},
+     {"text": "What do you know about the war?", "dumb_text": "WHAT HAPPEN IN BIG WAR?", "to": "war"},
+     {"text": "Teach me to read the old machines.", "dumb_text": "TEACH ME MACHINE WORDS.", "once": true, "cost": 30, "to": "lesson"},
+     {"text": "I have paper. Blank on one side. [Give forms]", "dumb_text": "ME HAVE PAPER.", "if": "has_item('junk_forms')", "to": "paper"},
+     {"text": "Your dating is off. Those stamps were only used after the second winter.", "dumb_text": "THAT DATE WRONG.", "once": true, "skill": ["science", 40], "fail": "debate_no", "to": "debate"},
+     {"text": "What has come in lately?", "dumb_text": "TELL ME STORY.", "to": "rumour"},
+     {"text": "For the candle fund. What is in the locked drawer?", "dumb_text": "ME PAY. SHOW SECRET PAPER.", "if": "has_rumour('far')", "tag": "BRIBE", "cost": 20, "to": "far"},
+     {"text": "Who do you answer to?", "dumb_text": "WHO YOUR BOSS?", "to": "rule"},
+     {"text": "I'll leave you to your shelves.", "dumb_text": "BYE PAPER PERSON.", "to": "end"}]},
+   "keep": {"text": [{"if": "attr('INT') <= 3", "text": "\"Stories that happened.\" You are shown a page with a picture on it: a street, with glass in all the windows. \"This is how it was.\" You look at it for a long time. Nobody hurries you."}, {"if": "npc_faction() == 'archive'", "text": "\"Everything. That is not a boast, it is the instruction. Parish rolls, repair manuals, timetables for trains to towns that are craters. We do not choose. Choosing is how the old world lost what it lost.\""}, {"text": "\"Births, deaths, debts, the weather. Who planted what, and whether it came up. A hundred and twenty years of people being careful in small handwriting.\" A hand is laid flat on a stack. \"It is the only thing in {place} that nobody has ever tried to steal. I find that very sad.\""}], "options": [
+     {"text": "Worth keeping.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "about": {"text": "A drawer is opened, without looking, at the right place. \"{about}\" The drawer is shut. \"That is the summary. The detail is forty boxes, and most of it is rainfall.\"", "options": [
+     {"text": "The summary will do.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "war": {"text": [{"if": "quest('main_silence') >= 30", "text": "\"Less than you, by now, I suspect.\" The archivist looks at you over the lamp for some time. \"There is a mark on you that I have only seen in descriptions. People who went looking for the hour, and found the room it happened in. No. Do not tell me. Tell me when it is over, and tell me slowly.\""}, {"text": "\"The sixth of November, 2073. That much everybody agrees on. It lasted less than a day. Every log that survived stops at the same minute: seventeen past three in the morning. Not the same hour. The same minute, on clocks that were never set alike.\" A pause. \"A bomb does not do that. I do not know what does. I have a box for it. The box is labelled 'pending'.\""}], "options": [
+     {"text": "Seventeen past three.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "lesson": {"text": "An evening with a dead terminal, a candle and a wad of yellowed print. You are taught what the machines expected of people: where they wanted a name, and what they did when they did not get one. Most of it is patience. Some of it is cunning.", "do": ["train('computing', 1)", "add_time(1)"], "options": [
+     {"text": "That was worth thirty.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "paper": {"text": "The forms are taken from you like an injured bird. Each is turned over. \"Requisition for boot laces, in triplicate. The back is perfectly clean.\" Tokens are counted out without a glance at them. \"You have no idea what you carry about. People seldom do.\"", "do": ["take('junk_forms', 1)", "give('coin', 6)"], "options": [
+     {"text": "I have more.", "dumb_text": "MORE PAPER.", "if": "has_item('junk_forms')", "to": "paper"},
+     {"text": "Glad it is of use.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "debate": {"text": "The archivist opens a mouth to correct you, stops, and goes to a shelf. A box. A second box. A long silence, with page-turning in it.\n\n\"...After the second winter. You are right. That moves eleven entries.\" It is said the way another person might say that you had saved a child. \"Take this. It is the finder's fee. We have never before had to pay one.\"", "do": ["give('coin', 15)", "npc_rep_add(1)", "xp(20)"], "options": [
+     {"text": "Happy to be a footnote.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "debate_no": {"text": "\"Were they.\" A box is fetched, a page is found, and a stamp is shown to you under the lamp, with a date beside it. \"First winter. In the hand of the first keeper of this shelf.\" The box is closed, kindly. \"It was a good try. Most people do not try.\"", "options": [
+     {"text": "...I stand corrected.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rumour": {"text": "\"Travellers pay the reading fee in news. I enter it as hearsay, grade three.\" A slip is drawn from a spike of slips. \"{rumour}\"", "do": ["rumour()"], "options": [
+     {"text": "And the next slip?", "dumb_text": "MORE STORY.", "if": "has_rumour()", "to": "rumour"},
+     {"text": "Grade three will do.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "far": {"text": "The key is on a string round the archivist's neck. The drawer holds one sheet, copied small. \"This came in a dead man's coat from a long way off. I have not catalogued it, because then I should have to say where it is.\" It is read to you, once, quietly. \"{rumour}\"", "do": ["rumour('far')", "xp(15)"], "options": [
+     {"text": "I never saw the drawer.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rule": {"text": [{"if": "npc_faction() == 'archive'", "text": "\"The Head Archivist, and the catalogue. In that order on paper, and in the other order in practice.\" A thin smile. \"{rule}\""}, {"text": "\"{rule}\" A dry little cough. \"They leave me alone. Rulers do, until they want to prove that something has always been theirs. Then I am suddenly very popular, and very closely watched.\""}], "options": [
+     {"text": "History has its uses.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]}
+  }},
+ "generic_warden": {"shared": true,
+  "barks": [
+   "Stay on the path. It is a path for a reason.",
+   "Something came through here last night. Heavy. Unhurried.",
+   "Wind's changing.",
+   {"if": "night()", "text": "No fire after dark. They come to see who is cooking."},
+   {"if": "in_region('black_forest')", "text": "The trees were here first. Act like a guest."},
+   {"if": "mut_view() < 0", "text": "The land marked that one. Well. It marks us all."},
+   {"if": "has_perk('beast_whisperer') or companion('brass')", "text": "That animal trusts you. I shall take its word."},
+   {"if": "in_region('bavarian_dead_zone') or in_region('ash_plains')", "text": "Counter's ticking. Keep walking."}
+  ],
+  "start": [{"if": "npc_num('angry') >= day()", "to": "angry"}, {"if": "npc_standing() < 0 and npc_rep() <= -25", "to": "enemy"}, {"if": "talks() == 0 and mut_view() < 0", "to": "mut_bad"}, {"if": "talks() == 0 and mut_view() > 0", "to": "mut_good"}, {"if": "talks() == 0 and companion('brass')", "to": "dog"}, {"if": "night()", "to": "night"}, {"if": "talks() == 0", "to": "first"}, {"if": "days_since_talk() >= 3", "to": "long"}, {"to": "again"}],
+  "nodes": {
+   "first": {"text": [{"if": "skill('survival') >= 50", "text": "You did not see the warden until the warden chose it, and the warden saw that you nearly did. \"You walk quietly. And you came in downwind. Somebody taught you, or something chased you.\""}, {"if": "voice(2) == 1", "text": "A figure rises out of what you had taken for a bank of dead bracken. \"You have been making noise for half an hour. I thought I would come and see what was so careless and still alive.\""}, {"text": "\"Stop there.\" A voice first, then a shape: weathered, patched, a long gun held low and easy. \"Now tell me which way you came in, and what you saw moving.\""}], "goto": "hub"},
+   "again": {"text": "\"You again. The birds told me.\" It may even be true. \"What did you see out there?\"", "goto": "hub"},
+   "long": {"text": "\"I cut your trail a week back, going out. I did not cut it coming home.\" The long gun is shifted to the other arm. \"I do not often get to be pleased about that.\"", "goto": "hub"},
+   "night": {"text": "\"Voice down. Lamp down.\" The warden's own is hooded to a slit. \"Night is when it all moves. You may talk. Do it the way you would in a church you were robbing.\"", "goto": "hub"},
+   "dog": {"text": "The warden ignores you entirely and crouches, a hand held out flat. The dog considers the hand, and then allows it. \"Good bones. Good manners. Wasted on you, I expect.\" A glance up. \"It vouches for you. That will do for now.\"", "goto": "hub"},
+   "mut_bad": {"text": "A long, slow look, the same one a strange track would get. \"The land marks what crosses it. You have crossed a good deal of it.\" The gun stays low. \"I do not hold with the staring. I only like to know what I am looking at.\"", "goto": "hub"},
+   "mut_good": {"text": "\"One the land has spoken to.\" The warden's head dips, briefly. \"We hold that it means something, here. I could not tell you what. Walk where you like; nobody of ours will stop you.\"", "goto": "hub"},
+   "enemy": {"text": "\"I know your tracks. I have followed them to things I had to bury.\" The long gun is not low any more. \"Turn round.\"", "options": [
+     {"text": "Then you know I walk alone, and that I have not come to take anything.", "dumb_text": "ME ALONE. ME TAKE NOTHING.", "skill": ["survival", 45], "fail": "enemy_no", "to": "enemy_ok"},
+     {"text": "[Turn round.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "enemy_ok": {"text": "The warden looks at the ground behind you for a while, reading it. \"...One set. Light pack. No snares.\" The gun comes down a hand's breadth. \"Say what you want, and keep your feet where they are.\"", "goto": "hub"},
+   "enemy_no": {"text": "\"Turn round,\" says the warden again, in exactly the same voice, and you understand that there will not be a third time.", "options": [
+     {"text": "[Turn round.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "angry": {"text": "\"You. The one who takes without asking.\" The warden does not come any closer. \"I have nothing to say to you today. Try me when the weather turns.\"", "options": [
+     {"text": "I took more than I should. Here: for the ones who come after.", "dumb_text": "ME SORRY. HERE COINS.", "cost": 12, "do": ["npc_set('angry', 0)"], "to": "angry_ok"},
+     {"text": "[Go.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "angry_ok": {"text": "The tokens are looked at, not taken; then taken. \"For seed. Not for me.\" A breath. \"All right. We begin again.\"", "goto": "hub"},
+   "hub": {"text": "", "options": [
+     {"text": "What do you watch for?", "dumb_text": "WHAT YOU LOOK FOR?", "to": "watch"},
+     {"text": "What is dangerous out there?", "dumb_text": "WHAT BAD THING OUT THERE?", "to": "hazard"},
+     {"text": "May I gather on your ground?", "dumb_text": "ME PICK PLANTS HERE?", "to": "forage"},
+     {"text": "Woundwort grows on north banks, below the frost line. You have been looking in the wrong place.", "dumb_text": "ME KNOW WHERE GOOD PLANT IS.", "once": true, "skill": ["survival", 35], "fail": "herbs_no", "to": "herbs"},
+     {"text": "Teach me to read ground.", "dumb_text": "TEACH ME TRACKS.", "once": true, "cost": 25, "to": "lesson"},
+     {"text": "What have you found tracks of?", "dumb_text": "TELL ME STORY.", "to": "rumour"},
+     {"text": "Is the land getting better?", "dumb_text": "LAND GET BETTER?", "to": "heal"},
+     {"text": "Who sets you to this?", "dumb_text": "WHO YOUR BOSS?", "to": "rule"},
+     {"text": "Is there clean water near?", "dumb_text": "ME THIRSTY.", "to": "water"},
+     {"text": "Good hunting.", "dumb_text": "BYE TREE PERSON.", "to": "end"}]},
+   "watch": {"text": [{"if": "in_region('black_forest')", "text": "\"Fire, first. One fool with a pipe and it is forty years of growth gone in an afternoon. Then the hounds. Then people with axes who say they only want the dead wood.\" A look at the canopy. \"It has all grown back wrong, this forest. It has grown back, though. I will not have it argued with.\""}, {"if": "in_region('alpine_vaults')", "text": "\"Snow, and what the snow lets go of in spring. There are doors in these mountains, and every thaw one of them is a little more open than it was.\""}, {"if": "in_region('bavarian_dead_zone') or in_region('ash_plains')", "text": "\"The line. Where the counter starts to sing, I put a stake with a red rag on it, and every year I move the stakes. Some years I move them out.\" A pause. \"Not most years.\""}, {"if": "in_region('sunken_lowlands') or in_region('elbe_march') or in_region('drowned_coast')", "text": "\"Water. Where it stands, where it runs, what colour it is this week. A dyke goes in the night and there is a village to move by morning.\""}, {"text": "\"The edges. Where the fields stop and the rest begins. What comes over, what goes out and does not come home. Somebody has to stand where the map gets vague.\""}], "options": [
+     {"text": "Lonely work.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "hazard": {"text": "The warden counts on scarred fingers. \"{hazard} And cold, and bad water, and your own feet. People want it to be monsters. Mostly it is feet.\"", "options": [
+     {"text": "I'll mind my feet.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "forage": {"text": [{"if": "npc_rep() >= 20 or npc_member()", "text": "\"You, yes. You have been straight with us.\" A stick draws three lines in the dirt. \"One in three. Take the third plant, leave two. Never the first one you see: that is the one the patch grew from.\""}, {"text": "\"I cannot stop you. I can ask.\" A stick draws three lines in the dirt. \"One in three. Take the third plant, leave two. If I find a bank stripped, I shall know whose boots those are. I am good with boots.\""}], "options": [
+     {"text": "One in three.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "herbs": {"text": "The warden is silent for a moment, and then laughs: one short breath through the nose. \"North banks. Of course. I have been thirty years at this and I looked where my mother looked.\" A pouch comes off the belt. \"Take these. They are from the wrong place, and they will do.\"", "do": ["give('herb_woundwort', 2)", "give('herb_bitterroot', 1)", "npc_rep_add(1)"], "options": [
+     {"text": "Thirty years is still thirty years.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "herbs_no": {"text": "\"Woundwort.\" A leaf is pulled from a pouch and held up. \"This. Which grows in full sun, on the south side, as it always has.\" The leaf is put away. \"Do not eat anything you pick yourself. I say that as a friend.\"", "options": [
+     {"text": "...Noted.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "lesson": {"text": "An hour on your knees in the mud, being asked what walked here, and when, and whether it was frightened. You are wrong nine times. The tenth time you are right, and the warden only nods and goes on to the next one, which is the highest praise on offer.", "do": ["train('survival', 1)", "add_time(1)"], "options": [
+     {"text": "That was worth it.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rumour": {"text": "The warden crouches and draws in the dirt: a rough map, a line, a cross. \"Tracks do not lie. People do, but they lie in ways you can follow.\" The stick taps the cross. \"{rumour}\"", "do": ["rumour()"], "options": [
+     {"text": "What else have you cut the trail of?", "dumb_text": "MORE STORY.", "if": "has_rumour()", "to": "rumour"},
+     {"text": "I'll keep it in mind.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "heal": {"text": [{"if": "attr('INT') <= 3", "text": "The warden takes you by the sleeve and shows you a thing at the foot of a dead stump: small, green, and very new. Neither of you says anything. It is the best conversation you have had all week."}, {"if": "npc_faction() == 'roots'", "text": "\"Yes.\" No doubt in it at all. \"Slower than we can see, and faster than anyone deserves. The old ones say: leave it be, and it mends. Everything we dig up, it has to mend again.\""}, {"text": "\"In places. I have seen larks back on ground that was glass when my grandfather walked it.\" A hand is rocked, so-so. \"And I have seen a spring go bad in a week. It is not getting better, and it is not getting worse. It is getting on. So should we.\""}], "options": [
+     {"text": "That is something.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rule": {"text": "\"{rule}\" The warden shrugs, a rustle of patched oilcloth. \"Out here that is a long way behind me. The weather rules. I only take the minutes.\"", "options": [
+     {"text": "Somebody should.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "water": {"text": [{"if": "need('thirst') >= 40", "text": "The warden looks at your mouth, says nothing, and unhooks a skin from the belt. \"Drink. Slowly. All of it.\" It tastes of leather and stone, and it is the best thing that has happened to you today. \"There is a spring under the split rock. Boil it anyway.\""}, {"text": "\"There is a spring under the split rock. Boil it anyway.\" A water skin is held out. \"And have a pull at this, to be going on with. Nobody leaves my ground thirsty. It is the one rule I made myself.\""}], "do": ["quench(50)"], "options": [
+     {"text": "Thank you.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "That was needed.", "dumb_text": "GOOD WATER.", "to": "end"}]}
+  }},
+ "generic_caravaneer": {"shared": true,
+  "barks": [
+   "Check the axle. Then check it again.",
+   "Two days late already. Three, if it rains.",
+   "Hup. Hup, you bone-idle beast.",
+   "Roads are only rumours with ruts in them.",
+   {"if": "night()", "text": "Wagons in a ring, lamps on the inside. Old rule."},
+   {"if": "mut_view() < 0", "text": "Seen stranger on the road. Paid stranger, too."},
+   {"if": "npc_faction() == 'free_cities'", "text": "A fair contract, or none. Sign here."},
+   {"if": "in_region('amber_railway')", "text": "The Kings want a toll for looking at their rails."},
+   {"if": "has_item('junk_cards')", "text": "Is that a deck I see? A full one?"}
+  ],
+  "start": [{"if": "npc_standing() < 0 and npc_rep() <= -25", "to": "enemy"}, {"if": "npc_member()", "to": "member"}, {"if": "talks() == 0 and visible_mut()", "to": "mut"}, {"if": "night()", "to": "night"}, {"if": "talks() == 0", "to": "first"}, {"if": "days_since_talk() >= 3", "to": "long"}, {"to": "again"}],
+  "nodes": {
+   "first": {"text": [{"if": "companions() >= 2", "text": "The caravaneer counts your party with a carter's eye: heads, legs, loads. \"A convoy of your own. Good. People who travel alone want something from mine.\""}, {"if": "voice(2) == 1", "text": "\"If you are selling, I am loaded. If you are buying, I am listening. If you are lost...\" A boot is braced against a wheel and a strap hauled tight. \"...so am I, a little. Do not tell the mules.\""}, {"text": "Somebody is checking a wheel hub with the back of a hand, the way one feels a child for fever. \"A walker. On your own feet, by choice? You must tell me about it. It will be a short story with a sad end.\""}], "goto": "hub"},
+   "again": {"text": "\"The walker. Still walking.\" It is said with wonder, and not much of it is put on. \"Sit on the tailboard. Mind the crate that ticks.\"", "goto": "hub"},
+   "long": {"text": "\"I asked after you at two gates. Nobody had seen you, which on this road is either very good or very bad.\" A hand is clapped on your shoulder, hard, to test whether you are real.", "goto": "hub"},
+   "night": {"text": "The wagons are drawn up in a ring, with the lamps on the inside. \"Come into the light, where the watch can count you. Old rule of the road. The ones who would not are not carters any more.\"", "goto": "hub"},
+   "member": {"text": "\"A signed name. Good.\" Two fingers touch a hat brim. \"Then I can tell you the true rate for things, and not the road rate.\"", "goto": "hub"},
+   "mut": {"text": "The caravaneer looks, and then visibly decides it is none of a carter's business. \"I have hauled worse than you in a sealed crate, and been paid extra not to ask. What can I do for you?\"", "goto": "hub"},
+   "enemy": {"text": "\"No. I know what you are in this country, and I have to come back through it.\" The whip is not raised. It is only picked up. \"Walk on.\"", "options": [
+     {"text": "You haul for anyone who pays. I pay.", "dumb_text": "ME PAY. YOU CARRY FOR ALL.", "tag": "BRIBE", "cost": 20, "to": "enemy_ok"},
+     {"text": "[Walk on.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "enemy_ok": {"text": "The whip goes back on its hook. \"...Coin has no country. That is the whole of my politics. Ask, and be quick; I do not want to be seen being asked.\"", "goto": "hub"},
+   "hub": {"text": "", "options": [
+     {"text": "What is the news from down the road?", "dumb_text": "WHAT NEWS FAR AWAY?", "if": "has_rumour('far')", "to": "far"},
+     {"text": "What is the news from round here?", "dumb_text": "TELL ME STORY.", "to": "rumour"},
+     {"text": "How is the road?", "dumb_text": "ROAD GOOD OR BAD?", "to": "road"},
+     {"text": "What are you hauling?", "dumb_text": "WHAT IN WAGON?", "to": "cargo"},
+     {"text": "Let me see what you would part with.", "dumb_text": "ME BUY THINGS.", "if": "can_trade()", "to": "barter"},
+     {"text": "A hand of cards? Six a side.", "dumb_text": "WE PLAY CARDS?", "if": "npc_num('cards') < day()", "cost": 6, "to": "cards"},
+     {"text": "What should a stranger know about this country?", "dumb_text": "WHAT THIS PLACE LIKE?", "to": "about"},
+     {"text": "Who do you pay to pass?", "dumb_text": "WHO TAKE YOUR COINS?", "to": "rule"},
+     {"text": "Your near hind axle is running hot. I can smell it.", "dumb_text": "WHEEL SMELL BAD.", "once": true, "attr": ["PER", 6], "fail": "axle_no", "to": "axle"},
+     {"text": "Safe roads.", "dumb_text": "BYE WAGON PERSON.", "to": "end"}]},
+   "far": {"text": "\"News is the one cargo that pays no toll.\" The caravaneer settles against a wheel. \"This is from three stages back, so salt it accordingly. {rumour}\"", "do": ["rumour('far')"], "options": [
+     {"text": "And further off?", "dumb_text": "MORE FAR NEWS.", "if": "has_rumour('far')", "to": "far"},
+     {"text": "Good to know. Something else.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rumour": {"text": "\"Round here? I only hear what they tell a carter, which is what they want carried to the next town.\" A shrug. \"{rumour}\"", "do": ["rumour()"], "options": [
+     {"text": "What else do they want carried?", "dumb_text": "MORE STORY.", "if": "has_rumour()", "to": "rumour"},
+     {"text": "Consider it carried.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "road": {"text": [{"if": "night()", "text": "\"By day: bad. By night: I do not know, and I mean to die not knowing. {hazard}\""}, {"text": "\"There is a road. I will say that for it.\" A stick scratches at the caked mud on a spoke. \"{hazard} Add a day for every river, and two for every official.\""}], "options": [
+     {"text": "So, a normal road.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "cargo": {"text": [{"if": "voice(3) == 1", "text": "\"Salt, lamp oil, nails. And one crate I was paid well for and told not to tip.\" A glance at the crate. It ticks. \"I did not ask. I find the not asking is included in the price.\""}, {"if": "voice(3) == 2", "text": "\"Seed potatoes, and letters. Forty letters. Half of them are to people who will have died since they were written. I deliver them anyway. Somebody always wants to read them.\""}, {"text": "\"Whatever the last town had too much of and the next has none of. Today: rope, pots, dried fish, and a mill wheel that I curse on every hill.\""}], "options": [
+     {"text": "Honest freight.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "cards": {"text": "The deck is older than either of you, and the queen of spades is a drawing on a piece of boot leather. Six tokens each on the tailboard. The caravaneer deals with the speed of somebody who has waited at a great many river crossings.", "do": ["set_flag('g_cards', chance(38 + attr('LCK') * 3))", "npc_set('cards', day())", "add_time(0.25)"], "options": [
+     {"text": "[Show your hand.]", "dumb_text": "[SHOW CARDS.]", "if": "flag('g_cards')", "to": "cards_win"},
+     {"text": "[Show your hand.]", "dumb_text": "[SHOW CARDS.]", "if": "not flag('g_cards')", "to": "cards_lose"}]},
+   "cards_win": {"text": "Three of a kind, and one of them is the boot leather. The caravaneer looks at your hand, then at the sky, as if the complaint were best addressed there. \"Take it. Take it. I shall get it back off the next walker.\" Twelve tokens come across the tailboard.", "do": ["give('coin', 12)"], "options": [
+     {"text": "A pleasure.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "[Pocket the winnings.]", "dumb_text": "[TAKE COINS.]", "to": "end"}]},
+   "cards_lose": {"text": "You have a pair of sevens. The caravaneer has, with great regret, rather more than that. The tokens leave the tailboard quickly. \"No more today. One hand a day; any more and it stops being a game and becomes a wage.\"", "options": [
+     {"text": "Tomorrow, then.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "[Count what is left.]", "dumb_text": "[COUNT COINS.]", "to": "end"}]},
+   "about": {"text": "\"{about}\" The caravaneer spits, accurately, at a rut. \"That is what I tell new drivers. The ones who listen are still driving.\"", "options": [
+     {"text": "I'm listening.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rule": {"text": "\"Everybody. That is the trade.\" Fingers are counted off. \"{rule} Then the bridge, then the well, then the man who says he owns the shade under that tree. A carter is a purse with a whip.\"", "options": [
+     {"text": "And still you haul.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "axle": {"text": "The caravaneer puts a palm to the hub and takes it away fast. A word is said that the mules have plainly heard before. \"Dry as a sermon. Another hour and I would have been carrying this load on my back.\" Grease, a rag, a quarter of an hour. Then a parcel is pushed into your hands. \"Do not argue. That wheel is worth more than what is in there.\"", "do": ["give('ration_d4', 1)", "give('water_clean', 1)", "give('coin', 8)", "npc_rep_add(1)"], "options": [
+     {"text": "Glad I said something.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "axle_no": {"text": "The caravaneer puts a palm to the hub, and leaves it there, and looks at you. \"Cold as a creditor. What you can smell is the mule.\" The mule looks round, without shame.", "options": [
+     {"text": "...My mistake.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]}
+  }},
+ "generic_child": {"shared": true,
+  "barks": [
+   "You can't catch me!",
+   "I found a button. It is my button.",
+   "Are you a stranger? I am not to talk to you. Hello.",
+   "Seventeen past three, the big clock sleeps...",
+   {"if": "night()", "text": "I am not tired. I am not."},
+   {"if": "visible_mut()", "text": "What is THAT? Can I see? Does it hurt?"},
+   {"if": "companion('brass')", "text": "A DOG. There is a DOG."},
+   {"if": "companion('pip')", "text": "Does it talk? Make it talk!"},
+   {"if": "armed()", "text": "Is that real? Have you shot it? At what?"}
+  ],
+  "start": [{"if": "npc_num('angry') >= day()", "to": "angry"}, {"if": "talks() == 0 and visible_mut()", "to": "mut"}, {"if": "talks() == 0 and companion('brass')", "to": "dog"}, {"if": "night()", "to": "night"}, {"if": "talks() == 0", "to": "first"}, {"if": "days_since_talk() >= 3", "to": "long"}, {"to": "again"}],
+  "nodes": {
+   "first": {"text": [{"if": "attr('INT') <= 3", "text": "A child looks up at you, and keeps looking up, and decides at once that you are the right sort of grown-up. \"You are big. Do you want to see my button?\" You do. It is a very good button."}, {"if": "voice(2) == 1", "text": "A child is sitting on a wall, banging its heels and counting something on its fingers. \"You are number four. Four strangers this year. One of them died.\" It is reported as a score."}, {"text": "A child is watching you from behind a rain barrel, and has been for some time, with great skill. \"Are you a raider? You do not look like a raider. Raiders have better boots.\""}], "goto": "hub"},
+   "again": {"text": [{"if": "npc_rep() >= 30", "text": "\"It is you!\" Said as though you were a holiday. \"My gran says you are all right. She does not say that. She did not say it about the priest.\""}, {"if": "npc_rep() <= -20", "text": "\"It is you.\" The child keeps the rain barrel between you. \"I am not supposed to talk to you. They said. They did not say why, so I am going to.\""}, {"text": "\"It is you!\" Said as though you were a holiday. \"I told them you would come back. Nobody believed me. Stay there, I want them to see.\""}], "goto": "hub"},
+   "long": {"text": "\"I thought you were dead.\" The child reports this cheerfully. \"I said a rhyme for you and everything. Do I have to take it back now?\"", "goto": "hub"},
+   "night": {"text": "A small figure in a blanket, on the wrong side of a door. \"I am not out. I am looking for the cat. Do not tell.\" A pause. \"There is not a cat.\"", "goto": "hub"},
+   "dog": {"text": "The child does not see you at all. \"A DOG.\" Both arms go round the animal's neck before anybody can advise against it. The dog bears it with dignity, and looks at you: this is your doing. \"What is its name? Can it do tricks? Can it stay?\"", "goto": "hub"},
+   "mut": {"text": "The child stares with its whole face, the way only children are allowed to. \"What is that? Were you born with it? Can I touch it?\" A grown-up voice somewhere calls a name, sharply. The child does not go. \"Does it hurt? I think it is good. I want one.\"", "goto": "hub"},
+   "angry": {"text": "The child puts out a tongue at you, from a distance judged with care to be out of reach. \"I am not talking to you. You are mean. I told everybody.\"", "options": [
+     {"text": "I was unkind. I am sorry. [Give a toy]", "dumb_text": "ME SORRY. HERE TOY.", "if": "has_item('junk_toy')", "do": ["take('junk_toy', 1)", "npc_set('angry', 0)"], "to": "angry_ok"},
+     {"text": "I was unkind. I am sorry.", "dumb_text": "ME SORRY.", "attr": ["CHA", 5], "do": ["npc_set('angry', 0)"], "fail": "angry_no", "to": "angry_ok"},
+     {"text": "[Leave the child alone.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "angry_ok": {"text": "The child thinks it over, with a frown copied from somebody much older. \"...All right. But you have to say it again tomorrow.\"", "goto": "hub"},
+   "angry_no": {"text": "\"You do not mean it. I can tell. My gran taught me how.\" The tongue comes out again.", "options": [
+     {"text": "[Leave the child alone.]", "dumb_text": "[GO.]", "to": "end"}]},
+   "hub": {"text": "", "options": [
+     {"text": "What are you playing?", "dumb_text": "WHAT YOU PLAY?", "to": "game"},
+     {"text": "Do you know any secrets?", "dumb_text": "YOU KNOW SECRET?", "to": "secret"},
+     {"text": "Where are your people?", "dumb_text": "WHERE YOUR MAMA?", "to": "folks"},
+     {"text": "What is the scariest thing here?", "dumb_text": "WHAT SCARY HERE?", "to": "scary"},
+     {"text": "What will you be when you are grown?", "dumb_text": "WHAT YOU BE WHEN BIG?", "to": "grown"},
+     {"text": "What was that rhyme?", "dumb_text": "SAY THE SONG AGAIN.", "to": "rhyme"},
+     {"text": "Watch this coin. Now: which hand?", "dumb_text": "LOOK. COIN GONE!", "if": "money() >= 1", "once": true, "attr": ["AGI", 6], "fail": "trick_no", "to": "trick"},
+     {"text": "Are you hungry? [Give bread]", "dumb_text": "YOU HUNGRY? HERE BREAD.", "if": "has_item('bread')", "once": true, "to": "bread"},
+     {"text": "Run along, or I shall tell them where you hide.", "dumb_text": "GO AWAY OR ME TELL.", "tag": "THREAT", "to": "mean"},
+     {"text": "Be good.", "dumb_text": "BYE LITTLE ONE.", "to": "end"}]},
+   "game": {"text": [{"if": "voice(3) == 1", "text": "\"Raiders and Wall. I am the Wall. You cannot play, there are no raiders left: they all got called in for supper.\" A sigh at the injustice of it. \"You could be a raider. You have to fall down when I say.\""}, {"if": "voice(3) == 2", "text": "\"Shop. These stones are tokens, and this is bread, and this is a gun.\" They are all stones. \"The gun is nine tokens. You have not got nine tokens. Nobody has.\""}, {"text": "\"Counting crows. One is rain, two is a stranger, three is somebody dies.\" The child looks up. There are two. \"See? It works.\""}], "options": [
+     {"text": "A fine game.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "secret": {"text": "\"Lots.\" The child considers you, and then its own fingernails, like a merchant. \"Secrets cost. A toy, or two tokens. Two tokens is the price. I asked.\"", "options": [
+     {"text": "A toy for a secret. [Give a toy]", "dumb_text": "TOY FOR SECRET.", "if": "has_item('junk_toy')", "do": ["take('junk_toy', 1)"], "to": "secret_told"},
+     {"text": "Two tokens. A fair price.", "dumb_text": "TWO COINS. OKAY.", "cost": 2, "to": "secret_told"},
+     {"text": "Secrets should be free, between friends.", "dumb_text": "FRIENDS TELL FOR FREE.", "skill": ["persuasion", 30], "fail": "secret_no", "to": "secret_told"},
+     {"text": "Too rich for me.", "dumb_text": "TOO MANY COINS.", "to": "hub"}]},
+   "secret_told": {"text": "The child checks both ways, as it has seen done. Then, in a whisper that carries across the yard: \"I heard them say it when they thought I was asleep. {rumour}\" A nod, enormous with importance. \"That is real. I did not make it up. I make up better ones.\"", "do": ["rumour()"], "options": [
+     {"text": "Do you know another?", "dumb_text": "MORE SECRET?", "if": "has_rumour()", "to": "secret"},
+     {"text": "I will not tell a soul.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "secret_no": {"text": "\"We are not friends. I have known you for one minute.\" The price is repeated, slowly, for the hard of thinking. \"A toy. Or two tokens.\"", "options": [
+     {"text": "A toy, then. [Give a toy]", "dumb_text": "TOY FOR SECRET.", "if": "has_item('junk_toy')", "do": ["take('junk_toy', 1)"], "to": "secret_told"},
+     {"text": "Two tokens.", "dumb_text": "TWO COINS. OKAY.", "cost": 2, "to": "secret_told"},
+     {"text": "Never mind.", "dumb_text": "NO.", "to": "hub"}]},
+   "folks": {"text": [{"if": "voice(3) == 0", "text": "\"Working. They are always working.\" A heel bangs the wall. \"When I am big I shall work too, and then nobody will have to mind me, and I can stay up.\""}, {"if": "voice(3) == 1", "text": "\"My mam is inside. My da went out with the wagons.\" The child counts on its fingers, and runs out of them. \"He is coming back when the swallows do. They came back twice already. They must have missed him.\""}, {"text": "\"I have got a gran. She is not my real gran; she is everybody's.\" A shrug, with no sorrow in it. \"She says I was left on the step like a turnip. A good turnip.\""}], "options": [
+     {"text": "You are well looked after.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "scary": {"text": [{"if": "night()", "text": "The child looks past you, at the dark, and comes a step closer without seeming to know it. \"{hazard}\" A swallow. \"But I am not scared. You are here. You are scared instead.\""}, {"text": "\"{hazard}\" It is recited, word for word, in a grown-up's voice: somebody has taught it well. Then, in the child's own: \"And the cellar. There is nothing in the cellar. That is why.\""}], "options": [
+     {"text": "Stay out of the cellar.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "grown": {"text": [{"if": "npc_faction() == 'directorate'", "text": "\"A sergeant. You get a whistle.\" The child salutes, with the wrong hand. \"Or a baker. Bakers get the ends. I have not decided. They said I do not get to decide, but I shall.\""}, {"if": "npc_faction() == 'scrap_kings'", "text": "\"A driver. On the big engine, at the front, with the lever.\" A lever is worked, with noises. \"The Queen knows every timetable there is. I know two. So I am nearly a Queen.\""}, {"if": "npc_faction() == 'archive'", "text": "\"A reader. I can read already. I can read 'DANGER' and 'DO NOT' and my name.\""}, {"if": "visible_mut()", "text": "\"Like you.\" Without a moment's thought. \"With the...\" A wave at what shows. \"And I shall walk everywhere, and nobody will tell me when to come in.\""}, {"text": "\"Tall.\" A long think. \"And I shall have a dog, and a gun, and boots that are both the same.\""}], "options": [
+     {"text": "A sound plan.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rhyme": {"text": "The child sings it, flat and quick, skipping from one foot to the other:\n\n\"Seventeen past three, the big clock sleeps,\nwho stayed awake, the silence keeps.\nOne for the rain and two for the ash,\nthree for the ones who went in the flash.\"\n\n\"You have to hold your breath on 'flash'. If you do not, it gets you.\"", "options": [
+     {"text": "Who taught you that?", "dumb_text": "WHO TEACH YOU SONG?", "to": "rhyme2"},
+     {"text": "I held my breath.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "rhyme2": {"text": [{"if": "quest('main_silence') >= 20", "text": "\"Nobody. Everybody knows it.\" The child looks at you, head on one side. \"You went white. Did it get you? You did not hold your breath.\""}, {"text": "\"Nobody. Everybody knows it. It is for skipping.\" The child cannot see why anybody would ask."}], "options": [
+     {"text": "It is only a rhyme.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "trick": {"text": "The coin walks over your knuckles, vanishes, and comes out from behind a small and astonished ear. The child's mouth falls open. Then both fists grab your sleeve. \"AGAIN.\" You do it again. And again. After the sixth time you give the coin away: it is easier.", "do": ["take('coin', 1)", "karma_add(1)", "npc_rep_add(1)"], "options": [
+     {"text": "A magician never tells.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "trick_no": {"text": "The coin walks over one knuckle, falls, and rolls under a rain barrel. The child watches it go, and then looks at you with real pity. \"It is all right. I cannot do it either.\"", "do": ["take('coin', 1)"], "options": [
+     {"text": "...It needs practice.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "bread": {"text": "The bread is gone from your hand almost before you have offered it. Half is eaten at once, in three bites, eyes shut. The other half goes inside the shirt. \"For after,\" says the child, with its mouth full; and then, having been taught to: \"Thank you very much.\"", "do": ["take('bread', 1)", "karma_add(2)", "npc_rep_add(1)"], "options": [
+     {"text": "You are welcome.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "mean": {"text": "The child's face shuts like a door. For a moment it looks much older, and you can see exactly who it will be at forty. Then it runs, and the last you hear of it is a shout, to somebody out of sight, that the stranger is horrible.", "do": ["npc_set('angry', day() + 2)", "karma_add(-1)"], "options": [
+     {"text": "[Let it go.]", "dumb_text": "[IT GONE.]", "to": "end"}]}
+  }}
+}

@@ -102,7 +102,7 @@ func _check_data() -> void:
 			prop_ids[p.get("id", "")] = true
 			if p.has("prop"): _ok(props_man.has(p["prop"]), "%s: unknown prop %s" % [mid, p["prop"]])
 			if p.has("dialogue"): _ok(DB.dialogues.has(p["dialogue"]), "%s: unknown dialogue %s" % [mid, p["dialogue"]])
-			if p.has("container"):
+			if p.get("container") is Dictionary:
 				var c: Dictionary = p["container"]
 				for e in c.get("items", []): _ok(DB.items.has(e[0]), "%s: container item %s" % [mid, e[0]])
 				if c.has("loot"): _ok(DB.loot.has(c["loot"]), "%s: loot table %s" % [mid, c["loot"]])

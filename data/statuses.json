@@ -5,16 +5,27 @@
  "stunned": {"name": "Stunned", "desc": "Cannot act.", "dur": 1, "skip": true},
  "knockdown": {"name": "Knocked down", "desc": "On the ground: loses the turn and is easy to hit.", "dur": 1, "skip": true},
  "blind": {"name": "Blinded", "desc": "Accuracy and sight severely reduced.", "dur": 4, "mods": {"to_hit": -40, "sight": -10}},
- "crippled_arm": {"name": "Crippled arm", "icon": "crippled", "desc": "Accuracy reduced until treated.", "dur": 9999, "mods": {"to_hit": -20}},
- "crippled_leg": {"name": "Crippled leg", "icon": "crippled", "desc": "Movement costs more action points until treated.", "dur": 9999, "mods": {"ap_move": 1}},
- "irradiated": {"name": "Radiation sickness", "desc": "Weakness from absorbed radiation.", "dur": 99999, "mods": {"attr_STR": -1, "attr_END": -1, "max_hp_pct": -10}},
- "hungry": {"name": "Hungry", "desc": "You need to eat.", "dur": 99999, "mods": {"attr_STR": -1}},
- "thirsty": {"name": "Thirsty", "desc": "You need to drink.", "dur": 99999, "mods": {"attr_PER": -1, "attr_END": -1}},
- "tired": {"name": "Exhausted", "desc": "You need to sleep.", "dur": 99999, "mods": {"attr_AGI": -1, "to_hit": -5}},
+ "crippled_arm": {"name": "Crippled arm", "icon": "crippled", "desc": "Accuracy reduced until treated.", "dur": 9999, "mods": {"to_hit": -20},
+  "sv": {"kind": "injury", "part": "arms", "price": 45, "treat": [
+   {"label": "Set and splint the arm", "items": [["splint", 1]], "dc": 20, "time": 30},
+   {"label": "Improvise a splint from wood and cloth", "items": [["wood", 1], ["bandage", 1]], "dc": 45, "time": 45, "pain": 2}]}},
+ "crippled_leg": {"name": "Crippled leg", "icon": "crippled", "desc": "Movement costs more action points until treated.", "dur": 9999, "mods": {"ap_move": 1},
+  "sv": {"kind": "injury", "part": "legs", "price": 45, "treat": [
+   {"label": "Set and splint the leg", "items": [["splint", 1]], "dc": 20, "time": 30},
+   {"label": "Improvise a splint from wood and cloth", "items": [["wood", 1], ["bandage", 1]], "dc": 45, "time": 45, "pain": 2}]}},
+ "irradiated": {"name": "Radiation sickness", "desc": "200 rads and counting. Nausea, a metal taste, tired bones. Only medicine takes the dose away.", "dur": 99999, "mods": {"attr_END": -1, "max_hp_pct": -5},
+  "sv": {"kind": "rad"}},
+ "hungry": {"name": "Hungry", "desc": "You need to eat.", "dur": 99999, "mods": {"attr_STR": -1}, "sv": {"kind": "need"}},
+ "thirsty": {"name": "Thirsty", "desc": "You need to drink.", "dur": 99999, "mods": {"attr_PER": -1}, "sv": {"kind": "need"}},
+ "tired": {"name": "Tired", "desc": "You need to sleep. Your aim wanders.", "dur": 99999, "mods": {"attr_AGI": -1, "to_hit": -5}, "sv": {"kind": "need"}},
  "encumbered": {"name": "Overloaded", "desc": "Carrying too much.", "dur": 99999, "mods": {"ap": -2}},
  "sneaking": {"name": "Sneaking", "desc": "Moving quietly. Harder to notice, slower to move.", "dur": 99999},
- "addicted": {"name": "Addicted", "desc": "Your body demands its poison.", "dur": 2000, "mods": {"attr_WIL": -1, "attr_AGI": -1}},
- "infected": {"name": "Infected", "desc": "A wound has gone bad. Needs antibiotics.", "dur": 99999, "mods": {"max_hp_pct": -15, "attr_END": -1}},
+ "addicted": {"name": "Dependent", "desc": "Your body demands its poison. Bearable while supplied; go without and withdrawal sets in. A few hard days, a Clean Break Tonic or a doctor ends it.", "dur": 99999, "mods": {"attr_WIL": -1},
+  "sv": {"kind": "addiction", "price": 90}},
+ "infected": {"name": "Infected", "desc": "A wound has gone bad. Needs antibiotics or a hard wash, soon: left alone it reaches the blood.", "dur": 99999, "mods": {"max_hp_pct": -15, "attr_END": -1},
+  "sv": {"kind": "infection", "next": "sepsis", "hours": 48, "price": 50, "treat": [
+   {"label": "Open, wash with spirit and dress the wound", "items": [["chem_solvent", 1], ["bandage", 1]], "dc": 50, "time": 40, "pain": 3},
+   {"label": "Open, wash with vodka and dress the wound", "items": [["vodka", 1], ["bandage", 1]], "dc": 60, "time": 40, "pain": 3}]}},
  "defending": {"name": "Defending", "desc": "Braced for attack.", "dur": 1, "mods": {"ac": 4}},
  "stimmed": {"name": "Stimulated", "icon": "defending", "desc": "Chemically sharpened.", "dur": 8, "mods": {"ap": 1, "to_hit": 5}},
  "drunk": {"name": "Drunk", "icon": "addicted", "desc": "Braver, clumsier.", "dur": 30, "mods": {"attr_CHA": 1, "attr_PER": -1, "attr_AGI": -1}},
@@ -27,5 +38,87 @@
  "fury": {"name": "Red Mist", "icon": "burning", "desc": "Hits harder, thinks less, guards nothing.", "dur": 6, "mods": {"melee_dmg": 4, "dmg_pct": 15, "ac": -3, "attr_INT": -2}},
  "numb": {"name": "Numb", "icon": "defending", "desc": "Pain is something happening to somebody else.", "dur": 8, "mods": {"dr_all": 15, "attr_PER": -1}},
  "rad_shield": {"name": "Iodine-saturated", "icon": "irradiated", "desc": "The body absorbs far less radiation.", "dur": 40, "mods": {"rad_resist": 40}},
- "night_sight": {"name": "Night sight", "icon": "blind", "desc": "The dark is no obstacle.", "dur": 20, "mods": {"sight": 3}, "flags": ["night_vision"]}
+ "night_sight": {"name": "Night sight", "icon": "blind", "desc": "The dark is no obstacle.", "dur": 20, "mods": {"sight": 3}, "flags": ["night_vision"]},
+
+ "starving": {"name": "Starving", "icon": "hungry", "desc": "Your body has started on itself. Wounds will not close until you eat.", "dur": 99999, "mods": {"attr_STR": -2, "attr_END": -1, "max_hp_pct": -10}, "sv": {"kind": "need"}},
+ "dehydrated": {"name": "Dehydrated", "icon": "thirsty", "desc": "Cracked lips, a hammer behind the eyes. Wounds will not close until you drink.", "dur": 99999, "mods": {"attr_PER": -2, "attr_END": -2, "ap": -1}, "sv": {"kind": "need"}},
+ "exhausted": {"name": "Exhausted", "icon": "tired", "desc": "You are asleep on your feet. Everything is slow and far away.", "dur": 99999, "mods": {"attr_AGI": -2, "attr_PER": -1, "to_hit": -15, "ap": -1}, "sv": {"kind": "need"}},
+ "rested": {"name": "Well rested", "icon": "defending", "desc": "A full night in a decent bed. You learn a little faster and shoot a little straighter.", "dur": 720, "mods": {"xp_pct": 5, "to_hit": 2}},
+ "groggy": {"name": "Torn from sleep", "icon": "tired", "desc": "Awake, technically.", "dur": 2, "mods": {"ap": -2, "to_hit": -10}},
+
+ "rad_sick2": {"name": "Radiation poisoning", "icon": "irradiated", "desc": "400 rads. Vomiting, bleeding gums, hair in the comb. Wounds close at half speed.", "dur": 99999, "mods": {"attr_STR": -1, "attr_END": -1, "max_hp_pct": -15}, "sv": {"kind": "rad"}},
+ "rad_sick3": {"name": "Severe radiation poisoning", "icon": "irradiated", "desc": "600 rads. The body is coming apart quietly. Nothing heals by itself any more.", "dur": 99999, "mods": {"attr_STR": -2, "attr_END": -2, "attr_AGI": -1, "max_hp_pct": -25}, "sv": {"kind": "rad", "drain": 0.5}},
+ "rad_sick4": {"name": "Acute radiation syndrome", "icon": "irradiated", "desc": "800 rads. Without treatment this ends one way. At 1000 it ends.", "dur": 99999, "mods": {"attr_STR": -3, "attr_END": -3, "attr_AGI": -2, "attr_PER": -1, "max_hp_pct": -40}, "sv": {"kind": "rad", "drain": 3, "lethal": true}},
+
+ "concussion": {"name": "Concussion", "icon": "crippled", "desc": "A blow to the head. The world lags half a second behind. Passes in about two days, faster in a bed.", "dur": 99999, "mods": {"attr_PER": -1, "attr_INT": -1, "to_hit": -5},
+  "sv": {"kind": "injury", "part": "head", "heal_hours": 48, "price": 30, "treat": [
+   {"label": "Dark, quiet and something for the pain", "items": [["painkiller", 1]], "dc": 25, "time": 120}]}},
+ "eye_injury": {"name": "Injured eye", "icon": "blind", "desc": "Swollen shut and weeping. Distances are guesses. Heals in about three days if kept clean.", "dur": 99999, "mods": {"sight": -4, "to_hit_ranged": -15},
+  "sv": {"kind": "injury", "part": "eyes", "heal_hours": 72, "price": 40, "treat": [
+   {"label": "Rinse and pad the eye", "items": [["water_clean", 1], ["bandage", 1]], "dc": 35, "time": 30}]}},
+ "cracked_ribs": {"name": "Cracked ribs", "icon": "crippled", "desc": "Every breath is a decision. Knits in about four days; a tight binding makes it bearable at once.", "dur": 99999, "mods": {"ap": -1, "carry_pct": -20},
+  "sv": {"kind": "injury", "part": "torso", "heal_hours": 96, "price": 40, "treat": [
+   {"label": "Bind the chest tight", "items": [["bandage", 2]], "dc": 30, "time": 30}]}},
+ "deep_wound": {"name": "Deep wound", "icon": "bleeding", "desc": "It has stopped bleeding, mostly. Open flesh invites infection until it is stitched or closes by itself in about three days.", "dur": 99999, "mods": {"max_hp_pct": -15},
+  "sv": {"kind": "injury", "part": "torso", "heal_hours": 72, "infect": 12, "price": 40, "treat": [
+   {"label": "Clean and stitch the wound", "tools": ["sewing_kit"], "items": [["bandage", 1]], "dc": 40, "time": 40, "pain": 2},
+   {"label": "Pack it with a poultice and bind it", "items": [["herbal_poultice", 1]], "dc": 25, "time": 20}]}},
+
+ "sepsis": {"name": "Blood poisoning", "icon": "infected", "desc": "The infection is in the blood. Fever, a racing heart, red lines under the skin. This kills.", "dur": 99999, "mods": {"attr_STR": -2, "attr_END": -2, "max_hp_pct": -25, "ap": -1},
+  "sv": {"kind": "infection", "prev": "infected", "eased_with": ["infected"], "drain": 2, "lethal": true, "price": 120, "treat": [
+   {"label": "A full course of antibiotics and rest", "items": [["antibiotics", 2]], "dc": 45, "time": 120}]}},
+ "toxin": {"name": "Toxic blood", "icon": "poisoned", "desc": "Something is still working its way through you. It wears off in half a day, or at once with an antidote.", "dur": 720, "mods": {"attr_END": -1, "to_hit": -5},
+  "sv": {"kind": "poison", "cured_with": ["poisoned"], "drain": 1, "price": 35, "treat": [
+   {"label": "Charcoal and a lot of clean water", "items": [["charcoal_tabs", 1], ["water_clean", 1]], "dc": 25, "time": 20}]}},
+
+ "rustlung_1": {"name": "Rust Lung: dry cough", "icon": "poisoned", "desc": "Slag dust in the chest. A cough that gives you away. A strong body may clear it; steam and ashbloom help it along.", "dur": 99999, "mods": {"skill_stealth": -10},
+  "sv": {"kind": "disease", "disease": "rustlung", "stage": 1, "next": "rustlung_2", "hours": 60, "recover": 30, "cured_with": ["infected"], "price": 40, "treat": [
+   {"label": "Breathe steam over ashbloom", "items": [["herb_ashbloom", 1], ["water_clean", 1]], "dc": 25, "time": 30}]}},
+ "rustlung_2": {"name": "Rust Lung: red spit", "icon": "poisoned", "desc": "The cough brings up rust-coloured threads. You tire quickly and the nights are long.", "dur": 99999, "mods": {"skill_stealth": -20, "attr_END": -1, "fatigue_pct": 40},
+  "sv": {"kind": "disease", "disease": "rustlung", "stage": 2, "prev": "rustlung_1", "next": "rustlung_3", "hours": 72, "eased_with": ["infected"], "price": 80, "treat": [
+   {"label": "Antibiotics and ashbloom steam", "items": [["antibiotics", 1], ["herb_ashbloom", 1]], "dc": 40, "time": 45}]}},
+ "rustlung_3": {"name": "Rust Lung: drowning dry", "icon": "poisoned", "desc": "There is not enough air in the world. Without a doctor or strong medicine the lungs give out.", "dur": 99999, "mods": {"attr_END": -2, "ap": -1, "max_hp_pct": -20, "fatigue_pct": 80},
+  "sv": {"kind": "disease", "disease": "rustlung", "stage": 3, "prev": "rustlung_2", "eased_with": ["infected"], "drain": 0.5, "lethal": true, "price": 140, "treat": [
+   {"label": "Drain the chest and dose heavily", "items": [["antibiotics", 2]], "dc": 60, "time": 90, "pain": 3, "to": "rustlung_1"}]}},
+
+ "cistern_1": {"name": "Cistern Fever: cramps", "icon": "infected", "desc": "Bad water. Your gut is a clenched fist and you cannot keep fluid down. Often passes by itself.", "dur": 99999, "mods": {"thirst_pct": 40},
+  "sv": {"kind": "disease", "disease": "cistern", "stage": 1, "next": "cistern_2", "hours": 36, "recover": 40, "cured_with": ["infected", "nauseous"], "price": 30, "treat": [
+   {"label": "Bitterroot tea, sipped slowly", "items": [["herb_bitterroot", 1], ["water_clean", 1]], "dc": 25, "time": 30}]}},
+ "cistern_2": {"name": "Cistern Fever: the sweats", "icon": "infected", "desc": "Fever, shivering, water running through you faster than you can drink it.", "dur": 99999, "mods": {"thirst_pct": 80, "attr_STR": -1, "attr_END": -1},
+  "sv": {"kind": "disease", "disease": "cistern", "stage": 2, "prev": "cistern_1", "next": "cistern_3", "hours": 48, "eased_with": ["infected"], "price": 60, "treat": [
+   {"label": "Antibiotics, salt and clean water", "items": [["antibiotics", 1], ["water_clean", 2]], "dc": 40, "time": 60}]}},
+ "cistern_3": {"name": "Cistern Fever: delirium", "icon": "infected", "desc": "You are drying out from the inside and arguing with people who are not there.", "dur": 99999, "mods": {"thirst_pct": 120, "attr_STR": -2, "attr_END": -2, "attr_INT": -1, "max_hp_pct": -15},
+  "sv": {"kind": "disease", "disease": "cistern", "stage": 3, "prev": "cistern_2", "eased_with": ["infected"], "drain": 1, "lethal": true, "price": 110, "treat": [
+   {"label": "Force fluids and a double dose", "items": [["antibiotics", 2], ["water_clean", 2]], "dc": 60, "time": 120, "to": "cistern_1"}]}},
+
+ "gnaw_1": {"name": "Gnaw Fever: hot bite", "icon": "infected", "desc": "The bite is swollen, hot and smells wrong. Something lives in the mouths of the things out here.", "dur": 99999, "mods": {"to_hit": -5},
+  "sv": {"kind": "disease", "disease": "gnaw", "stage": 1, "next": "gnaw_2", "hours": 48, "recover": 20, "cured_with": ["infected"], "price": 40, "treat": [
+   {"label": "Cut the bite open and burn it clean", "items": [["chem_solvent", 1]], "dc": 35, "time": 20, "pain": 4}]}},
+ "gnaw_2": {"name": "Gnaw Fever: tremor", "icon": "infected", "desc": "Your hands will not hold still and your jaw aches from clenching.", "dur": 99999, "mods": {"to_hit": -12, "attr_AGI": -1},
+  "sv": {"kind": "disease", "disease": "gnaw", "stage": 2, "prev": "gnaw_1", "next": "gnaw_3", "hours": 60, "eased_with": ["infected"], "price": 80, "treat": [
+   {"label": "Antibiotics and a draught of nightshade for the spasms", "items": [["antibiotics", 1], ["herb_nightshade", 1]], "dc": 50, "time": 60}]}},
+ "gnaw_3": {"name": "Gnaw Fever: lockjaw", "icon": "infected", "desc": "Every muscle pulls against every other. You cannot open your mouth far enough to scream.", "dur": 99999, "mods": {"to_hit": -20, "attr_AGI": -2, "attr_CHA": -2, "ap": -1},
+  "sv": {"kind": "disease", "disease": "gnaw", "stage": 3, "prev": "gnaw_2", "eased_with": ["infected"], "drain": 1, "lethal": true, "price": 140, "treat": [
+   {"label": "Sedate, dose and wait out the spasms", "items": [["antibiotics", 2], ["morphine", 1]], "dc": 65, "time": 180, "to": "gnaw_1"}]}},
+
+ "glowrot_1": {"name": "Glow Rot: itching", "icon": "irradiated", "desc": "Pale patches that itch and, in the dark, shine faintly. It came off something that leaks.", "dur": 99999, "mods": {"attr_CHA": -1},
+  "sv": {"kind": "disease", "disease": "glowrot", "stage": 1, "next": "glowrot_2", "hours": 72, "recover": 15, "cured_with": ["burning"], "price": 40, "treat": [
+   {"label": "Scrub with carbolic until it stings", "items": [["carbolic_wash", 1]], "dc": 20, "time": 20, "pain": 2},
+   {"label": "Soap, clean water and patience", "items": [["junk_soap", 1], ["water_clean", 1]], "dc": 40, "time": 40}]}},
+ "glowrot_2": {"name": "Glow Rot: weeping sores", "icon": "irradiated", "desc": "The patches have opened. They glow enough to read by, and they are feeding you a slow dose.", "dur": 99999, "mods": {"attr_CHA": -2, "max_hp_pct": -10},
+  "sv": {"kind": "disease", "disease": "glowrot", "stage": 2, "prev": "glowrot_1", "next": "glowrot_3", "hours": 96, "eased_with": ["burning"], "rads": 3, "price": 80, "treat": [
+   {"label": "Carbolic, burn gel and clean dressings", "items": [["carbolic_wash", 1], ["burn_gel", 1], ["bandage", 1]], "dc": 45, "time": 45, "pain": 2}]}},
+ "glowrot_3": {"name": "Glow Rot: deep rot", "icon": "irradiated", "desc": "It is in the muscle now. People step back when they see you, and they are right to.", "dur": 99999, "mods": {"attr_CHA": -3, "attr_END": -1, "max_hp_pct": -20},
+  "sv": {"kind": "disease", "disease": "glowrot", "stage": 3, "prev": "glowrot_2", "eased_with": ["burning"], "rads": 8, "drain": 0.5, "price": 150, "treat": [
+   {"label": "Cut out the rot", "items": [["surgeon_kit", 1]], "dc": 55, "time": 90, "pain": 6}]}},
+
+ "wd_alcohol": {"name": "The shakes", "icon": "addicted", "desc": "Withdrawal from drink: sweat, tremor, things moving at the edge of sight.", "dur": 99999, "mods": {"to_hit": -10, "attr_PER": -1, "attr_CHA": -1}, "sv": {"kind": "withdrawal"}},
+ "wd_opiate": {"name": "Cold turkey", "icon": "addicted", "desc": "Withdrawal from painkillers: every old wound reports in at once.", "dur": 99999, "mods": {"attr_STR": -1, "attr_END": -1, "max_hp_pct": -10, "to_hit": -5}, "sv": {"kind": "withdrawal"}},
+ "wd_stim": {"name": "Stim crash", "icon": "addicted", "desc": "Withdrawal from stimulants: lead in the limbs, and sleep that does not help.", "dur": 99999, "mods": {"ap": -1, "attr_AGI": -1, "fatigue_pct": 60}, "sv": {"kind": "withdrawal"}},
+ "wd_focus": {"name": "The fog", "icon": "addicted", "desc": "Withdrawal from Clearhead: thoughts arrive late and leave early.", "dur": 99999, "mods": {"attr_INT": -2, "attr_PER": -1}, "sv": {"kind": "withdrawal"}},
+
+ "overheated": {"name": "Overheated", "icon": "burning", "desc": "The heat is getting into you. You sweat out water twice as fast.", "dur": 99999, "mods": {"attr_END": -1, "thirst_pct": 100}, "sv": {"kind": "exposure"}},
+ "heatstroke": {"name": "Heatstroke", "icon": "burning", "desc": "You have stopped sweating. That is not a good sign. Get out of the heat.", "dur": 99999, "mods": {"attr_END": -2, "attr_INT": -1, "ap": -1, "thirst_pct": 150}, "sv": {"kind": "exposure", "drain": 4, "lethal": true}},
+ "chilled": {"name": "Chilled", "icon": "encumbered", "desc": "Stiff fingers, slow feet. Find a fire.", "dur": 99999, "mods": {"attr_AGI": -1, "to_hit": -5}, "sv": {"kind": "exposure"}},
+ "hypothermia": {"name": "Hypothermia", "icon": "encumbered", "desc": "You have stopped shivering. That is not a good sign. Find a fire now.", "dur": 99999, "mods": {"attr_AGI": -2, "attr_STR": -1, "ap": -1, "fatigue_pct": 80}, "sv": {"kind": "exposure", "drain": 4, "lethal": true}}
 }

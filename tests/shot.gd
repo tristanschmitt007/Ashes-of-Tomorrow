@@ -1,5 +1,5 @@
 extends Node
-## Screenshot harness:  godot --path . -- --test=shot --map=eisenheim --at=31,27 --hour=5.5 --zoom=1 --out=/tmp/shot.png [--weather=rain] [--win=inventory] [--wait=1.5]
+## Screenshot harness:  godot --path . -- --test=shot --map=eisenheim --at=31,27 --hour=5.5 --zoom=1 --out=/tmp/shot.png [--site=<location id>] [--weather=rain] [--win=inventory] [--wait=1.5]
 var main
 
 func _arg(name: String, default := "") -> String:
@@ -18,7 +18,9 @@ func _ready() -> void:
 	gs.main = main
 	main._swap(gs)
 	main.game = gs
-	await gs.enter_map(_arg("map", "eisenheim"), _arg("spawn", "default"))
+	var map_id := _arg("map", "eisenheim")
+	if _arg("site") != "": map_id = String(load("res://scripts/systems/sites.gd").prepare(_arg("site")))      # --site=<location id>: a generated place
+	await gs.enter_map(map_id, _arg("spawn", "default"))
 	var m: MapView = gs.map
 	m.paused = _arg("live", "0") == "0"
 	if _arg("at") != "":

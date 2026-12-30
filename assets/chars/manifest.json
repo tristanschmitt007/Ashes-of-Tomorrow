@@ -458,7 +458,8 @@
   "layer": "body",
   "bare_head": false,
   "flash": false,
-  "tripo": true
+  "tripo": true,
+  "s": 2
  },
  "tp_mara": {
   "frame": 144,
@@ -469,7 +470,8 @@
   "layer": "body",
   "bare_head": false,
   "flash": false,
-  "tripo": true
+  "tripo": true,
+  "s": 2
  },
  "tp_hound": {
   "frame": 144,
@@ -480,7 +482,8 @@
   "layer": "body",
   "bare_head": false,
   "flash": false,
-  "tripo": true
+  "tripo": true,
+  "s": 2
  },
  "tp_raider": {
   "frame": 144,
@@ -491,7 +494,8 @@
   "layer": "body",
   "bare_head": false,
   "flash": false,
-  "tripo": true
+  "tripo": true,
+  "s": 2
  },
  "tp_villager_m": {
   "frame": 144,
@@ -502,7 +506,8 @@
   "layer": "body",
   "bare_head": false,
   "flash": false,
-  "tripo": true
+  "tripo": true,
+  "s": 2
  },
  "tp_villager_f": {
   "frame": 144,
@@ -513,7 +518,8 @@
   "layer": "body",
   "bare_head": false,
   "flash": false,
-  "tripo": true
+  "tripo": true,
+  "s": 2
  },
  "tp_soldier": {
   "frame": 144,
@@ -524,7 +530,8 @@
   "layer": "body",
   "bare_head": false,
   "flash": false,
-  "tripo": true
+  "tripo": true,
+  "s": 2
  },
  "tp_merchant": {
   "frame": 144,
@@ -535,7 +542,8 @@
   "layer": "body",
   "bare_head": false,
   "flash": false,
-  "tripo": true
+  "tripo": true,
+  "s": 2
  },
  "tp_cultist": {
   "frame": 144,
@@ -546,7 +554,8 @@
   "layer": "body",
   "bare_head": false,
   "flash": false,
-  "tripo": true
+  "tripo": true,
+  "s": 2
  },
  "tp_hollow": {
   "frame": 144,
@@ -557,7 +566,8 @@
   "layer": "body",
   "bare_head": false,
   "flash": false,
-  "tripo": true
+  "tripo": true,
+  "s": 2
  },
  "tp_scientist": {
   "frame": 144,
@@ -568,7 +578,8 @@
   "layer": "body",
   "bare_head": false,
   "flash": false,
-  "tripo": true
+  "tripo": true,
+  "s": 2
  },
  "tp_elias": {
   "frame": 144,
@@ -579,7 +590,8 @@
   "layer": "body",
   "bare_head": false,
   "flash": false,
-  "tripo": true
+  "tripo": true,
+  "s": 2
  },
  "tp_ada": {
   "frame": 144,
@@ -590,7 +602,8 @@
   "layer": "body",
   "bare_head": false,
   "flash": false,
-  "tripo": true
+  "tripo": true,
+  "s": 2
  },
  "tp_oren": {
   "frame": 176,
@@ -601,7 +614,8 @@
   "layer": "body",
   "bare_head": false,
   "flash": false,
-  "tripo": true
+  "tripo": true,
+  "s": 2
  },
  "tp_player_f": {
   "frame": 144,
@@ -612,7 +626,8 @@
   "layer": "body",
   "bare_head": false,
   "flash": false,
-  "tripo": true
+  "tripo": true,
+  "s": 2
  },
  "tp_brute": {
   "frame": 192,
@@ -623,7 +638,8 @@
   "layer": "body",
   "bare_head": false,
   "flash": false,
-  "tripo": true
+  "tripo": true,
+  "s": 2
  },
  "tp_secbot": {
   "frame": 176,
@@ -634,7 +650,8 @@
   "layer": "body",
   "bare_head": false,
   "flash": false,
-  "tripo": true
+  "tripo": true,
+  "s": 2
  },
  "tp_rat": {
   "frame": 176,
@@ -645,13 +662,205 @@
   "layer": "body",
   "bare_head": false,
   "flash": false,
-  "tripo": true
+  "tripo": true,
+  "s": 2
  },
  "tp_beetle": {
   "frame": 176,
   "anchor": [
    88,
    137
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2
+ },
+ "tp_hollow_king": {
+  "frame": 192,
+  "anchor": [
+   96,
+   149
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2
+ },
+ "tp_glasswalker": {
+  "frame": 208,
+  "anchor": [
+   104,
+   162
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2
+ },
+ "tp_brute_chief": {
+  "frame": 208,
+  "anchor": [
+   104,
+   162
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2
+ },
+ "tp_commander": {
+  "frame": 176,
+  "anchor": [
+   88,
+   137
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2
+ },
+ "tp_tusker": {
+  "frame": 192,
+  "anchor": [
+   96,
+   149
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2
+ },
+ "tp_shambler": {
+  "frame": 176,
+  "anchor": [
+   88,
+   137
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2
+ },
+ "tp_lurker": {
+  "frame": 192,
+  "anchor": [
+   96,
+   149
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2
+ },
+ "tp_drone": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2
+ },
+ "tp_warwalker": {
+  "frame": 256,
+  "anchor": [
+   128,
+   199
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2
+ },
+ "tp_bear": {
+  "frame": 256,
+  "anchor": [
+   128,
+   199
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2
+ },
+ "tp_alien": {
+  "frame": 160,
+  "anchor": [
+   80,
+   124
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2
+ },
+ "tp_brass": {
+  "frame": 160,
+  "anchor": [
+   80,
+   124
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2
+ },
+ "tp_pip": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2
+ },
+ "tp_mother": {
+  "frame": 352,
+  "anchor": [
+   176,
+   274
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true
+ },
+ "tp_choir": {
+  "frame": 288,
+  "anchor": [
+   144,
+   224
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2
+ },
+ "tp_foreman": {
+  "frame": 352,
+  "anchor": [
+   176,
+   274
   ],
   "layer": "body",
   "bare_head": false,

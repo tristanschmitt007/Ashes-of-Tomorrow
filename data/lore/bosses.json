@@ -1,0 +1,44 @@
+{
+ "bs_foreman": {
+  "title": "The Hand on the Door",
+  "name": "The Hand on the Door",
+  "cat": "creatures",
+  "text": "The Kladivo works were told to build overseers for Morgenrot and nobody told them to stop. Each unit leaves the pouring floor knowing one thing: an order without a countersignature is void.\n\nOn the last night of the old world one of them shut a door on four thousand labourers because their passes were stamped once and not twice. The Ashborn have a word for it. The machine has no word for them at all.\n\nBreak one and another walks out of Bohemia within weeks. Give it the right piece of paper and it will stand in a corner until it rusts."
+ },
+ "bs_hollow_king": {
+  "title": "The Chair",
+  "name": "The Chair",
+  "cat": "people",
+  "text": "Dr. Wolfram Adelung chaired the closed session of 6 November 2073 and was among the first to be registered. His mind sits on a Committee. His body sat down again when the chamber emptied, and has not been told the session is over.\n\nHollows gather where habit is strongest. Nothing in the old republic was ever obeyed as he was. They stand when he stands.\n\nHe answers to procedure and to nothing else. A house that has adjourned has no members."
+ },
+ "bs_mother": {
+  "title": "The Cradle",
+  "name": "The Cradle",
+  "cat": "creatures",
+  "text": "Before the project decided that growing bodies was too slow, it built one tissue foundry under what is now the Red Orchard. It was never switched off.\n\nWhat grew there is not a monster in any sense she would recognise. She is fed by four pumps and she feeds the orchard roots in turn, which is why the apples are the colour they are. The tunnel lurkers are hers.\n\nShe is the only place in the world where a body can be had that nobody is living in."
+ },
+ "bs_commander": {
+  "title": "Until Relieved",
+  "name": "Until Relieved",
+  "cat": "people",
+  "text": "General Albrecht Stahl took command of the southern line in the spring of 2073. No order relieving him was ever sent, because nobody was left to send it.\n\nHe held with soldiers, then with their sons, then with machines. The bunker has replaced him a piece at a time and he has signed for every piece.\n\nHe is the last lawful officer of the old state. The Iron Directorate swears its Old Oath to orders that only he could give, and has been careful for a century not to ask him for any."
+ },
+ "bs_choir": {
+  "title": "Register Everyone You Can Reach",
+  "name": "Register Everyone You Can Reach",
+  "cat": "history",
+  "text": "On the last night a mobile registration unit was sent east with that order and carried it out. It registered a city. It had storage for four hundred.\n\nThe rest have been going round on the emergency band ever since: forty thousand ordinary people, a little fainter each year, very polite, looking for somewhere to be put.\n\nEvery night at 03:17 the unit pauses for seventeen minutes, as its schedule says it must, to await instructions."
+ },
+ "bs_walker": {
+  "title": "One of One",
+  "name": "One of One",
+  "cat": "history",
+  "text": "Ledger entry 11,401 left Berlin at 03:16 on the last night and was passing through the relay on the heath when the sky came down. The relay became glass. The entry did not arrive and did not stop.\n\nIt walks the Spiegelgrund as light, repeating its routing header to anybody who comes near, and waits to be received.\n\nBullets pass through it. The old engineers earthed their masts for a reason."
+ },
+ "bs_surveyor": {
+  "title": "A Remark Heard in Lignite Country",
+  "name": "A Remark Heard in Lignite Country",
+  "cat": "rumours",
+  "text": "An old pit man at Kreuzweg, drunk, on the year 2049: they stopped the big digger for nine days that spring and nobody was told why. Men in clean coats came. Something went away on a lorry under canvas, about the size of a wardrobe, and the pit boss got a medal he never wore.\n\nThe first Press was switched on in 2051.\n\nHe said it had legs like a plate camera. He was very drunk."
+ }
+}

@@ -27,6 +27,7 @@ func open(gs, _arg) -> void:
 	_check(dh, "fullscreen", "Fullscreen", "")
 	_check(dh, "grade", "Colour grading", "")
 	v.add_child(_note("Colour grading is the gritty film look over the map. Turn it off for a plain, brighter picture."))
+	_choice(v, "flora", "Vegetation", ["OFF", "LOW", "FULL"], "Grass, weeds and other ground cover that moves in the wind. Low or off helps a slow machine.")      # A02: scripts/world/ext/flora.gd
 	_head(v, "GAME")
 	_choice(v, "survival", "Survival needs", ["OFF", "NORMAL", "HARD"], "Hunger, thirst and fatigue. Off: you never need food, water or sleep. Hard: they build up much faster.")
 	_choice(v, "combat", "Combat difficulty", ["EASY", "NORMAL", "HARD"], "Easy: your group takes 30% less damage and deals 15% more. Hard: it takes 30% more and deals 10% less.")

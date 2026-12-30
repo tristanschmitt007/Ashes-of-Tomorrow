@@ -8,6 +8,7 @@ extends Control
 
 const Travel = preload("res://scripts/systems/travel.gd")
 const MAPGEN := "res://scripts/systems/mapgen.gd"
+const Sites = preload("res://scripts/systems/sites.gd")      # A16: every location opens a map
 const TIME_RATE := 180.0          # game minutes per real second while travelling
 const TIME_CHUNK := 30            # minutes handed to G.pass_time in one go
 const GRACE_KM := 12.0            # no new encounter this soon after the last one
@@ -96,6 +97,8 @@ func open(gs, _arg) -> void:
 				var d := wp.distance_to(Travel.loc_pos(loc))
 				if d < hd:
 					hd = d; here = id
+		if here == "": here = Sites.loc_of(cur)      # A16: a generated place (surface or a level below it)
+		if here != "" and not DB.locations[here].has("x"): here = ""
 		if here != "":
 			_world["x"] = float(DB.locations[here]["x"]); _world["y"] = float(DB.locations[here]["y"])
 			_world["known"][here] = true; _world["visited"][here] = true
@@ -283,7 +286,7 @@ func _refresh() -> void:
 	_ration_button(_btn_eat, "food", "EAT")
 	_ration_button(_btn_drink, "drink", "DRINK")
 	_btn_look.visible = _has_mapgen() and not _can_return
-	_btn_look.disabled = _travelling or (at != "" and String(DB.locations[at].get("map", "")) != "")
+	_btn_look.disabled = _travelling or (at != "" and (String(DB.locations[at].get("map", "")) != "" or Sites.can_enter(at)))
 	_btn_return.visible = _can_return
 	_btn_return.text = "RETURN TO %s" % _origin_name.to_upper()
 
@@ -316,9 +319,10 @@ func _info_text() -> String:
 			var kmh := Travel.speed_kmh(G.player, _terrain(), _world, DB.vehicles, rid)
 			s += "Distance %d km, about %s\n" % [int(round(d)), Travel.fmt_hours(Travel.travel_minutes(d, kmh))]
 		if not _world["visited"].has(id): s += UI.col("Not visited yet.", UI.GREEN_DIM) + "\n"
+		s += _a28_info(id)      # A28: the quest that wants something here
 		s += "\n" + G.fmt(String(loc.get("desc", "")))
-		if String(loc.get("map", "")) == "":
-			s += "\n\n" + UI.col("This place cannot be entered in this build yet.", UI.AMBER)
+		if String(loc.get("map", "")) == "" and not Sites.can_enter(id):
+			s += "\n\n" + UI.col("There is no way into this place.", UI.AMBER)
 	else:
 		var rid := _region_id()
 		var reg: Dictionary = DB.regions.get(rid, {})
@@ -493,8 +497,9 @@ func enter_location() -> void:
 	_world["visited"][at] = true
 	var map_id := String(loc.get("map", ""))
 	var runtime: bool = G.state["maps"].get(map_id, {}).has("def")
-	if map_id == "" or not (DB.has_map(map_id) or runtime):
-		_say("%s: this place cannot be entered in this build yet." % loc.get("name", at), "dim")
+	if map_id == "" or not (DB.has_map(map_id) or runtime): map_id = Sites.prepare(at)      # A16: hand-made map of the place or a generated one
+	if map_id == "":
+		_say("%s: you find no way in." % loc.get("name", at), "dim")
 		_refresh()
 		return
 	_leaving = true
@@ -900,6 +905,7 @@ func _draw_map() -> void:
 		var lp := p + Vector2(12, 5)
 		c.draw_string_outline(fl, lp, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 4, Color(PAPER.r, PAPER.g, PAPER.b, 0.9))
 		c.draw_string(fl, lp, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, INK)
+	_a28_draw_marks(c, view)      # A28: quest targets
 	# route, sight and the party
 	var pp := _w2s(_pos)
 	var sight := Travel.sight_km(G.player, G.night()) * Travel.PX_PER_KM * _zoom
@@ -990,3 +996,30 @@ func _draw_icon(c: Control, p: Vector2, type: String, visited: bool) -> void:
 			_poly(c, p, hole, fill)
 		_:
 			c.draw_circle(p, 4.0, ink)
+
+# --- A28: quest targets on the map (scripts/systems/quests.gd world_marks()): a flag over every known place an
+# active quest points to, with a ring around the flag of the quest tracked on the HUD.
+func quest_marks() -> Array:
+	var out: Array = []
+	for m in G.quests().world_marks():
+		if _world["known"].has(m["loc"]): out.append(m)
+	return out
+
+func _a28_draw_marks(c: Control, view: Rect2) -> void:
+	for m in quest_marks():
+		var p := _w2s(Travel.loc_pos(DB.locations[m["loc"]]))
+		if not view.has_point(p): continue
+		var top := p + Vector2(0, -30)
+		c.draw_line(p + Vector2(0, -10), top, INK, 2.0, true)
+		var flag := PackedVector2Array([top, top + Vector2(15, 5), top + Vector2(0, 10)])
+		c.draw_colored_polygon(flag, ROUTE if m["tracked"] else Color(0.78, 0.5, 0.08))
+		c.draw_polyline(PackedVector2Array([top, top + Vector2(15, 5), top + Vector2(0, 10)]), INK, 1.2, true)
+		if m["tracked"]: c.draw_arc(p, 17.0 + 2.5 * sin(_t * 4.0), 0.0, TAU, 40, ROUTE, 2.0, true)
+
+func _a28_info(id: String) -> String:
+	var s := ""
+	for m in quest_marks():
+		if m["loc"] != id: continue
+		s += UI.col("Quest    %s" % String(m["name"]), UI.BRASS) + "\n"
+		if String(m["text"]) != "": s += UI.col(String(m["text"]), UI.GREEN) + "\n"
+	return s

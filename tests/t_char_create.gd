@@ -259,11 +259,11 @@ func _ready() -> void:
 	ok(cc.gender == "f" and cc.sprite_id() == "tp_player_f" and cc.portrait_id() == "player_f1", "FEMALE switches sprite and portrait ids")
 	ok(cc.portrait.texture == DB.tex("portraits/player_f1.png") and cc.portrait.texture != null, "the portrait picture changed")
 	var at = cc.preview.texture
-	var fr := int(DB.manifests["chars"].get("tp_player_f", {}).get("frame", 144))
+	var fr := int(DB.manifests["chars"].get("tp_player_f", {}).get("frame", 144)) * int(DB.manifests["chars"].get("tp_player_f", {}).get("s", 1))      # sheet pixels: high resolution sheets have 2 per logical pixel
 	ok(at is AtlasTexture and at.atlas != null, "the sprite preview is an AtlasTexture")
 	if at is AtlasTexture:
 		ok(at.region.position.y == fr and at.region.position.x >= 0 and at.region.end.x <= fr and at.region.end.y <= 2 * fr, "preview frame is row 1, column 0 (%s)" % str(at.region))
-		ok(cc.preview.custom_minimum_size == at.region.size * 2.0, "preview is drawn at 2x (%s)" % str(cc.preview.custom_minimum_size))
+		ok(cc.preview.custom_minimum_size == at.region.size * 2.0 / float(DB.manifests["chars"].get("tp_player_f", {}).get("s", 1)), "preview is drawn at 2x (%s)" % str(cc.preview.custom_minimum_size))
 		ok(at.atlas != cc.sprite_sheet("tp_player"), "female preview uses its own sheet")
 	_press(cc.btn_m)
 	ok(cc.gender == "m" and cc.preview.texture is AtlasTexture and cc.preview.texture.atlas == DB.tex("chars/tp_player.png"), "MALE preview is cut from DB.tex")

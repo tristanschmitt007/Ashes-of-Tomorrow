@@ -270,6 +270,7 @@ func _quest_detail(box: VBoxContainer, id: String) -> void:
 		var l: String = qd["loc"]
 		_kv(box, "Place", String(DB.locations.get(l, {}).get("name", DB.map(l).get("name", l.capitalize()))), UI.GREEN, 120)
 	if String(qd.get("desc", "")) != "": box.add_child(_para(G.fmt(String(qd["desc"])), 18))
+	if st == "active": _a28_tracking(box, id)      # A28: objective, counters, time left, TRACK button
 	box.add_child(UI.spacer(0, 6))
 	box.add_child(_head("LOG", 20, UI.GREEN_DIM))
 	box.add_child(_line())
@@ -281,6 +282,24 @@ func _quest_detail(box: VBoxContainer, id: String) -> void:
 		box.add_child(UI.label(time_str(e.get("t", 0)), 15, UI.AMBER if i == lg.size() - 1 else UI.GREEN_DIM))
 		box.add_child(_para(String(e.get("text", "")), 17, UI.GREEN if i == lg.size() - 1 else UI.GREEN.darkened(0.25)))
 		box.add_child(UI.spacer(0, 4))
+
+# --- A28: what the quest wants now (scripts/systems/quests.gd) and the button that puts it on the HUD.
+func _a28_tracking(box: VBoxContainer, id: String) -> void:
+	var s: Dictionary = G.quests().summary(id)
+	if String(s["text"]) != "": _kv(box, "Objective", String(s["text"]), UI.GREEN, 120)
+	for c in s["counts"]:
+		var val := ("%d of %d" % [int(c["have"]), int(c["need"])]) if int(c["need"]) > 1 else (("done" if c["done"] else "open") if int(c["need"]) == 1 else str(int(c["have"])))
+		_kv(box, String(c["text"]), val, UI.GREEN if c["done"] else UI.AMBER, 270)
+	if int(s["left"]) >= 0: _kv(box, "Time", G.quests().left_text(int(s["left"])), UI.RED if int(s["left"]) < 360 else UI.AMBER, 120)
+	var on: bool = G.quest_tracked() == id
+	var h := UI.hbox(12)
+	h.add_child(UI.button("STOP TRACKING" if on else "TRACK ON HUD", track_quest.bind("" if on else id), 190, "Show this quest, its objective and its counters on the HUD."))
+	if on: h.add_child(UI.label("Shown on the HUD.", 15, UI.GREEN_DIM))
+	box.add_child(h)
+
+func track_quest(id: String) -> void:
+	G.quest_track(id)
+	show_tab(tab)
 
 # ---------------------------------------------------------------- notes
 func _tab_notes() -> void:
@@ -514,7 +533,12 @@ func _tab_factions() -> void:
 	if ids.is_empty() and others.is_empty():
 		_empty(_content, "NO STANDING", "Nobody out here has made you choose a side yet.\nThe powers of the wasteland, and what they think of you, will be listed here.")
 		return
-	_content.add_child(_head("POWERS OF THE WASTELAND", 22, UI.AMBER))
+	var fhead := UI.hbox(12)                    # A29: the heading, and the way into the factions window (windows/factions.gd)
+	var ftitle := _head("POWERS OF THE WASTELAND", 22, UI.AMBER)
+	ftitle.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fhead.add_child(ftitle)
+	fhead.add_child(UI.button("DOSSIERS", func(): _gs.open_window("factions"), 170, "Standing, rank, bounty and consequences, faction by faction."))
+	_content.add_child(fhead)
 	_content.add_child(_line())
 	var lv := UI.vbox(8)
 	_content.add_child(UI.scroll(lv))

@@ -173,6 +173,7 @@
     "done": true,
     "do": [
      "set_flag('kw_town_directorate')",
+     "set_flag('kreuzweg_annexed')",
      "set_flag('kw_vesna_gone')",
      "remove_actor('kw_vesna')",
      "remove_actor('kw_convert1')",

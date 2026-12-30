@@ -158,7 +158,7 @@ func _game() -> void:
 		"t_near": {"name": "Nearby Ruin", "region": "t_reg", "x": 500, "y": 546, "type": "ruin", "desc": "Close to the road."},
 		"t_far": {"name": "Faraway Cave", "region": "t_reg", "x": 500, "y": 700, "type": "cave", "desc": "Far from the road."},
 		"t_town": {"name": "Test Town", "region": "t_reg", "x": 540, "y": 540, "type": "town", "desc": "A town.", "map": "eisenheim", "spawn": "from_world", "known": true, "faction": "free_cities", "danger": 1},
-		"t_nomap": {"name": "Unbuilt Bunker", "region": "t_reg", "x": 560, "y": 540, "type": "bunker", "desc": "Nothing here yet.", "known": true}}
+		"t_nomap": {"name": "Unbuilt Bunker", "region": "t_reg", "x": 560, "y": 540, "type": "unknown_type", "desc": "Nothing here yet.", "known": true}}
 	var row := ["settlement", "town", "camp", "ruin", "dungeon", "bunker", "park", "landmark", "facility", "cave", "unknown_type"]
 	for i in row.size():                          # one known place of every type, away from the test route (for the screenshots)
 		DB.locations["t_icon_%d" % i] = {"name": "%s icon" % String(row[i]).capitalize(), "region": "t_reg", "x": 400 + i * 22, "y": 610 + (i % 3) * 24, "type": row[i], "desc": "Icon sample.", "known": true}
@@ -231,7 +231,7 @@ func _game() -> void:
 	ok(w.travel_to(Vector2.ZERO, "t_nomap"), "trip to the place without a map")
 	_step(w)
 	w.enter_location()
-	ok(gs.window == w and world["visited"].has("t_nomap") and logged("cannot be entered in this build yet"), "a place without a map says so and counts as visited")
+	ok(gs.window == w and world["visited"].has("t_nomap") and logged("you find no way in"), "a place without a map says so and counts as visited")
 
 	# resting
 	t0 = int(G.state["time"])

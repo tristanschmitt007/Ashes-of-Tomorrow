@@ -1,0 +1,14 @@
+{
+ "roadhouse": {
+  "name": "The Last Litre",
+  "region": "iron_basin",
+  "x": 483,
+  "y": 534,
+  "type": "settlement",
+  "map": "roadhouse",
+  "spawn": "from_world",
+  "known": true,
+  "danger": 1,
+  "desc": "A motorway service station half a day east of Eisenheim, gone green to the gutters and still open: a diner with electric light, a garage with no cars, four motel rooms. Everybody on the Basin road has eaten the stew. Nobody has asked what is in it."
+ }
+}

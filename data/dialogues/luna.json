@@ -1,0 +1,400 @@
+{
+ "de_survivor": {
+  "start": [{"if": "dun('robbed')", "to": "robbed"}, {"if": "dun('saved')", "to": "saved"}, {"if": "dun('hurt')", "to": "hurt"}, {"if": "dun('pinned')", "to": "pinned"}, {"to": "snared"}],
+  "nodes": {
+   "hurt": {"text": "A hand comes up, empty, palm out.\n\n\"Don't. Please. I can still talk. The ones down here that can't talk, they don't ask, so you know I'm not one of them. Listen. I can still talk.\"\n\nOne leg is laid open from knee to ankle and bound with a sleeve that stopped being enough some hours ago.\n\n\"I had a partner. He went for help. That was... I don't know when that was.\"",
+    "options": [
+     {"text": "[Medicine] Clean it, close it, bind it properly.", "skill": ["medicine", 35], "to": "helped", "do": ["dun_set('saved')"], "fail": "hurt_fail"},
+     {"text": "Here. A bandage. Hold still.", "if": "has_item('bandage')", "any": true, "to": "helped", "do": ["take('bandage')", "dun_set('saved')"]},
+     {"text": "YOU LEAK. ME HAVE NOTHING FOR LEAK.", "if": "not has_item('bandage')", "dumb": true, "to": "leave_them"},
+     {"text": "What do you have on you?", "to": "rob_ask"},
+     {"text": "I can't help you.", "any": true, "to": "leave_them"}]},
+   "hurt_fail": {"text": "You do your best. Your best opens it again. They bite through a strip of their own collar rather than scream, which in a place like this is good manners.\n\n\"A bandage,\" they say, when they can say anything. \"Just a bandage. Anybody can do a bandage.\"",
+    "options": [
+     {"text": "Here. A bandage. Hold still.", "if": "has_item('bandage')", "any": true, "to": "helped", "do": ["take('bandage')", "dun_set('saved')"]},
+     {"text": "I have none. I'm sorry.", "any": true, "to": "leave_them"}]},
+   "pinned": {"text": "\"Here! Down here. Mind the...\" A cough, and dust.\n\nA beam has come down across both legs, with half a ceiling on top of it for weight. The face above it is grey and very calm.\n\n\"It doesn't hurt. I'm told that's the bad kind.\"",
+    "options": [
+     {"text": "[Strength] Take the beam on your shoulder and lift.", "attr": ["STR", 6], "to": "helped", "do": ["dun_set('saved')"], "fail": "pinned_fail"},
+     {"text": "[Engineering] Shift the load off it first. Then the beam.", "skill": ["engineering", 30], "to": "helped", "do": ["dun_set('saved')"], "fail": "pinned_fail"},
+     {"text": "Lever it up with the crowbar.", "if": "has_item('crowbar')", "any": true, "to": "helped", "do": ["dun_set('saved')"]},
+     {"text": "What do you have on you?", "to": "rob_ask"},
+     {"text": "I can't shift that. I'm sorry.", "any": true, "to": "leave_them"}]},
+   "pinned_fail": {"text": "It comes up a hand's width, hangs there while both of you look at it, and goes down again.\n\n\"No. All right. No.\" A breath. \"Something long. Iron. A bar. If you find one, I'll be here. I say that as a joke.\"",
+    "options": [
+     {"text": "Lever it up with the crowbar.", "if": "has_item('crowbar')", "any": true, "to": "helped", "do": ["dun_set('saved')"]},
+     {"text": "I'll look for one.", "any": true, "to": "end"}]},
+   "snared": {"text": "A wire noose round one ankle, the other end round something overhead: they hang head down with their fingertips on the floor, turning slowly, like something in a butcher's window that has not given up.\n\n\"Before you laugh,\" says the upside-down face, \"I'd like it known that I saw the first one.\"",
+    "options": [
+     {"text": "[Survival] Take the weight, work the noose open, let them down slowly.", "skill": ["survival", 25], "to": "helped", "do": ["dun_set('saved')"], "fail": "snared_fail"},
+     {"text": "Cut the wire.", "if": "has_item('knife') or has_item('knife_combat') or has_item('machete') or has_item('laser_cutter')", "any": true, "to": "helped", "do": ["dun_set('saved')"]},
+     {"text": "[Strength] Lift them clear and slip the foot out.", "attr": ["STR", 6], "any": true, "to": "helped", "do": ["dun_set('saved')"], "fail": "snared_fail"},
+     {"text": "What do you have on you?", "to": "rob_ask"},
+     {"text": "I can't get you down.", "any": true, "to": "leave_them"}]},
+   "snared_fail": {"text": "The wire is spring steel and has had hours to bed in. All you manage is to set them swinging.\n\n\"Stop. Stop helping.\" A pause, on the backswing. \"A blade. Anything with an edge. Please.\"",
+    "options": [
+     {"text": "Cut the wire.", "if": "has_item('knife') or has_item('knife_combat') or has_item('machete') or has_item('laser_cutter')", "any": true, "to": "helped", "do": ["dun_set('saved')"]},
+     {"text": "I'll find something.", "any": true, "to": "end"}]},
+   "helped": {"text": [
+     {"if": "dun('key')", "text": "It takes a while. Afterwards they sit with their back against the wall and look at their own hands as if they had been returned from somewhere.\n\n\"I've nothing that's worth what you just did. So take what I have.\" A pack is pushed across the floor. Then, after a moment, a flat steel key on a bootlace.\n\n\"Took that off a dead man two rooms back, before I knew what it had cost him. There's a strongbox down here it fits. I'm done with strongboxes.\""},
+     {"text": "It takes a while. Afterwards they sit with their back against the wall and look at their own hands as if they had been returned from somewhere.\n\n\"I've nothing that's worth what you just did. So take what I have.\" A pack is pushed across the floor. \"And if you're ever stuck somewhere, and I'm passing: I won't pass.\""}],
+    "do": ["dun_event('surv_gift')"],
+    "options": [
+     {"text": "Can you walk? Then go. The way behind me is clear.", "any": true, "to": "end", "do": ["dun_event('leave')"]},
+     {"text": "Stay here and get your strength back.", "any": true, "to": "end"}]},
+   "saved": {"text": "\"Still here. Getting the feeling back, which is worse than not having it. Don't let anybody tell you different.\"",
+    "options": [
+     {"text": "Time to go. The way out is clear.", "any": true, "to": "end", "do": ["dun_event('leave')"]},
+     {"text": "Rest a little longer.", "any": true, "to": "end"}]},
+   "rob_ask": {"text": "\"On me?\" It takes them a moment. Then something in the face closes, like a shutter going down on a shop.\n\n\"A pack. Behind me. I can't stop you, can I. That's what you were asking.\"",
+    "options": [
+     {"text": "[Take the pack.]", "tag": "THEFT", "to": "robbed_now", "do": ["dun_event('surv_rob')"]},
+     {"text": "No. Forget I asked.", "any": true, "to": "end"}]},
+   "robbed_now": {"text": "You take it. They watch you do it. Neither of you says anything, and you will remember afterwards which of you looked away first.",
+    "options": [{"text": "[Go.]", "any": true, "to": "end"}]},
+   "robbed": {"text": "They turn their face to the wall when they see who it is.",
+    "options": [{"text": "[Go.]", "any": true, "to": "end"}]},
+   "leave_them": {"text": "\"No. No, of course. Why would you.\" The hand goes down.\n\n\"If you pass a man in a red scarf on your way out, tell him I waited.\"",
+    "options": [{"text": "[Go.]", "any": true, "to": "end"}]}
+  }},
+
+ "de_rivals": {
+  "start": [{"if": "dun('deal')", "to": "dealt"}, {"to": "first"}],
+  "nodes": {
+   "first": {"text": "\"That's close enough to talk and too far to grab. Good. Stay there.\"\n\nA lamp, packs half filled, and hands that have stopped what they were doing. Not raiders: raiders would not have opened with a sentence.\n\n\"We opened this place. That makes what's in it ours, by a rule I made up this morning and intend to keep. You can walk through. You can't fill your pockets.\"",
+    "options": [
+     {"text": "What would it cost to work the same ground without treading on each other?", "to": "offer"},
+     {"text": "[Persuasion] There's more in here than you can carry. Tell me what you know and I'll take what you'd have left anyway.", "skill": ["persuasion", 45], "to": "deal", "do": ["dun_event('rivals_deal')"], "fail": "talk_fail"},
+     {"text": "[Strength] You've counted me. Now count what I walked through to get this far.", "attr": ["STR", 7], "tag": "THREAT", "to": "pack_up", "fail": "threat_fail"},
+     {"text": "Let's see what you'd sell.", "any": true, "to": "barter"},
+     {"text": "I'll have the place. And the packs.", "tag": "ATTACK", "any": true, "to": "end", "do": ["dun_event('rivals_fight')"]},
+     {"text": "ME ONLY WALK. NO TOUCH SHINY.", "dumb": true, "to": "end"},
+     {"text": "I'm only passing through.", "to": "end"}]},
+   "offer": {"text": "\"Cost.\" He looks at your boots, your pack and your hands, and prices all three.\n\n\"Forty tokens buys our sketch of the place: where the floor bites, which door beat us, and our word that we look the other way while you work. It's a fair price. It cost us more.\"",
+    "options": [
+     {"text": "[40 tokens] Done.", "cost": 40, "any": true, "to": "deal", "do": ["dun_event('rivals_deal')"]},
+     {"text": "Too much.", "any": true, "to": "end"}]},
+   "deal": {"text": [
+     {"if": "dun('key')", "text": "He draws with a nail on the back of a ration label: rooms, doors, and small crosses.\n\n\"Every cross cost us something. That one cost Jarek a boot, and most of what was in the boot.\" Then he unhooks a key from his belt and lays it on the sketch.\n\n\"And that. We found the box it fits and could not get near it. You look like somebody who'd enjoy trying.\""},
+     {"text": "He draws with a nail on the back of a ration label: rooms, doors, and small crosses.\n\n\"Every cross cost us something. That one cost Jarek a boot, and most of what was in the boot. Step where there's no cross and we'll both be richer by nightfall.\""}],
+    "options": [
+     {"text": "Let's see what you'd sell.", "any": true, "to": "barter"},
+     {"text": "Good hunting.", "any": true, "to": "end"}]},
+   "dealt": {"text": "\"We have a deal and I am keeping it. Mind you do.\"",
+    "options": [
+     {"text": "Let's see what you'd sell.", "any": true, "to": "barter"},
+     {"text": "I've changed my mind about sharing.", "tag": "ATTACK", "to": "end", "do": ["dun_event('rivals_fight')"]},
+     {"text": "Good hunting.", "any": true, "to": "end"}]},
+   "talk_fail": {"text": "\"You talk well. I have been robbed by people who talk well.\"\n\nThe coach gun across his knees does not move, which is its way of joining the conversation.",
+    "options": [
+     {"text": "Then name a price.", "to": "offer"},
+     {"text": "I'll be on my way.", "any": true, "to": "end"}]},
+   "threat_fail": {"text": "He looks you over for exactly as long as it takes, and is not impressed, and lets you see it.\n\n\"I've counted. I'd count again if I were you.\"",
+    "options": [
+     {"text": "Then name a price.", "to": "offer"},
+     {"text": "Have it your way.", "tag": "ATTACK", "to": "end", "do": ["dun_event('rivals_fight')"]},
+     {"text": "I'll be on my way.", "any": true, "to": "end"}]},
+   "pack_up": {"text": "A long look. Then the ledger behind his eyes closes with something like a snap.\n\n\"Pack up,\" he says, without turning his head. \"This one isn't worth a funeral. Not one of ours.\"\n\nThey are quick about it. People who do this for a living are.",
+    "do": ["dun_event('rivals_leave')"],
+    "options": [{"text": "[Watch them go.]", "any": true, "to": "end"}]}
+  }},
+
+ "de_follow": {"name": "Behind you", "portrait": "radio",
+  "start": [{"if": "dun('beast')", "to": "beast"}, {"to": "unit"}],
+  "nodes": {
+   "beast": {"text": "You stop. Behind you, a beat late, something else stops too.\n\nIt has been there for some time. Not close. It keeps exactly the distance at which you cannot be sure, and it has all the patience in the world, because it has done this before and knows how it ends: you tire, or you are hurt, or you start to run. Then it stops keeping its distance.",
+    "options": [
+     {"text": "[Animals] It is not hungry yet, only curious. Leave meat on the floor and walk on without hurrying.", "skill": ["animals", 35], "if": "has_item('meat_raw') or has_item('meat_dried') or has_item('meat_cooked')", "to": "fed", "do": ["dun_event('stalk_feed')"], "fail": "came"},
+     {"text": "[Stealth] Round the next corner, stop, and let it come to you.", "skill": ["stealth", 40], "to": "end", "do": ["dun_event('stalk_turn')"], "fail": "came"},
+     {"text": "Turn round and call it out. Now, while you are fresh.", "any": true, "to": "end", "do": ["dun_event('stalk_call')"]},
+     {"text": "ME HEAR FEET. NOT ME FEET. ME SHOUT AT FEET.", "dumb": true, "to": "end", "do": ["dun_event('stalk_call')"]},
+     {"text": "Keep walking. Do not look back.", "any": true, "to": "end"}]},
+   "unit": {"text": "A soft whirr, two rooms back, that stops when you stop.\n\nSomething on treads is keeping pace with you through the dark. It does not mean harm in any way it would recognise. VISITORS MUST BE ACCOMPANIED, says a voice like a wet loudspeaker, and then, more quietly, as if embarrassed: PLEASE WAIT.\n\nIt has had no visitors for a century. It has forgotten how the visit is supposed to end.",
+    "options": [
+     {"text": "[Computing] \"Visit concluded. Visitor signed out at the gate. Escort released. Log it.\"", "skill": ["computing", 40], "to": "stood", "do": ["dun_event('stalk_stand_down')"], "fail": "came"},
+     {"text": "[Arc Nerves] Reach back along the hum of it and let the charge out of its patience.", "if": "has_mut('arc_nerves')", "to": "stood", "do": ["dun_event('stalk_stand_down')"]},
+     {"text": "[Stealth] Round the next corner, stop, and let it come to you.", "skill": ["stealth", 40], "to": "end", "do": ["dun_event('stalk_turn')"], "fail": "came"},
+     {"text": "Turn round and face it.", "any": true, "to": "end", "do": ["dun_event('stalk_call')"]},
+     {"text": "ME HEAR WHEELS. ME SHOUT AT WHEELS.", "dumb": true, "to": "end", "do": ["dun_event('stalk_call')"]},
+     {"text": "Keep walking. Do not look back.", "any": true, "to": "end"}]},
+   "fed": {"text": "You put it down in the middle of the passage, the way you would put down a plate, and walk on, and do not look round.\n\nBehind you, after a long time, something eats. The footsteps do not start again.",
+    "options": [{"text": "[Go on.]", "any": true, "to": "end"}]},
+   "stood": {"text": "A click. A long pause, in which something very old consults something older.\n\nTHANK YOU FOR VISITING, says the voice, with enormous relief. The treads turn and go back the way they came, and the dark behind you is only dark again.",
+    "options": [{"text": "[Go on.]", "any": true, "to": "end"}]},
+   "came": {"text": "You get it wrong. You know that you have got it wrong because the sound behind you changes: it is not keeping its distance any more.",
+    "do": ["dun_event('stalk_call')"],
+    "options": [{"text": "[Turn.]", "any": true, "to": "end"}]}
+  }},
+
+ "luna_wanda": {"name": "Wanda Kroll", "portrait": "f_old",
+  "start": [{"if": "not flag('luna_met_wanda')", "to": "first"}, {"if": "flag('luna_wanda_shut')", "to": "shut"}, {"if": "quest('luna_ride') >= 100 and quest('luna_ride') < 200", "to": "report"}, {"to": "hub"}],
+  "nodes": {
+   "first": {"text": "A woman in a peaked cap is sitting on a folding stool beside the gate, with a cash box on her knees. The band of the cap says LUNAPARK in letters that were gold when her grandmother wore it.\n\n\"Admission is five tokens. Children half, dogs free, the drowned by arrangement. All rides included, of which there are currently none.\"",
+    "do": ["set_flag('luna_met_wanda')"],
+    "options": [
+     {"text": "[5 tokens] One, please.", "cost": 5, "any": true, "to": "paid", "do": ["give('luna_ticket')", "set_flag('luna_paid')"]},
+     {"text": "[Persuasion] I'm not a visitor. I'm passing trade, and trade gets in free everywhere.", "skill": ["persuasion", 35], "to": "paid_free", "do": ["give('luna_ticket')", "set_flag('luna_paid')"], "fail": "trade_fail"},
+     {"text": "And if I just walk in?", "to": "walk_in"},
+     {"text": "ME WANT RIDE WOOD HORSE.", "dumb": true, "to": "dumb_horse"},
+     {"text": "What is this place?", "to": "place"},
+     {"text": "Not today.", "any": true, "to": "end"}]},
+   "dumb_horse": {"text": "She looks at you for a while, not unkindly.\n\n\"The horses don't go round, love. They haven't gone round since before my mother. But you can sit on one. Sitting on one is free.\" She tears a ticket off the roll anyway, punches it twice, and tucks it into your collar like a napkin.",
+    "do": ["give('luna_ticket')", "set_flag('luna_paid')"],
+    "options": [{"text": "HORSE.", "dumb": true, "to": "end"}, {"text": "Thank you.", "any": true, "to": "end"}]},
+   "walk_in": {"text": "\"Then you walk in. I'm sixty-one and the turnstile rusted solid in my mother's time.\"\n\nShe shifts the cash box on her knees.\n\n\"But you'll know you didn't pay, and I'll know, and it will sit between us like a wet dog for as long as you're here.\"",
+    "options": [
+     {"text": "[5 tokens] All right. One.", "cost": 5, "any": true, "to": "paid", "do": ["give('luna_ticket')", "set_flag('luna_paid')"]},
+     {"text": "I'll live with the dog.", "any": true, "to": "end"}]},
+   "trade_fail": {"text": "\"Trade.\" She looks at what you are carrying. \"Trade has a cart. Trade has a mule. You have a pack and a way of standing. Five tokens.\"",
+    "options": [
+     {"text": "[5 tokens] One, then.", "cost": 5, "any": true, "to": "paid", "do": ["give('luna_ticket')", "set_flag('luna_paid')"]},
+     {"text": "Not today.", "any": true, "to": "end"}]},
+   "paid_free": {"text": "\"Trade.\" She thinks about it, and about the last time anybody came down the coast road with anything to sell. \"All right. Trade.\"\n\nShe tears a ticket off the roll anyway, punches it twice and holds it out. \"So I can count you. I count everybody. Mind the pier, it is not what it was. And stay off the ghost train.\"",
+    "options": [
+     {"text": "Why? What's wrong with the ghost train?", "to": "train"},
+     {"text": "I'll mind it.", "any": true, "to": "end"}]},
+   "paid": {"text": "She tears a ticket off a roll that must be the last roll of its kind in the world, punches it twice, and holds it out.\n\n\"Enjoy your visit. Mind the pier, it is not what it was. And stay off the ghost train.\"",
+    "options": [
+     {"text": "Why? What's wrong with the ghost train?", "to": "train"},
+     {"text": "I'll mind it.", "any": true, "to": "end"}]},
+   "place": {"text": "\"Lunapark Seebad. Opened in the summer of 1961, closed in the autumn of 2073, open again since my grandmother found the keys in a dead man's coat. Twelve of us live in it. We fish, we mend, we keep the salt off what we can.\"\n\nShe nods toward the pier without looking at it.\n\n\"The sea takes a little more every winter. The helter-skelter went when I was a girl. The pier will go in my time or the next. Until then it is a funfair, and a funfair charges admission.\"",
+    "options": [
+     {"text": "[5 tokens] One, please.", "if": "not flag('luna_paid')", "cost": 5, "any": true, "to": "paid", "do": ["give('luna_ticket')", "set_flag('luna_paid')"]},
+     {"text": "Tell me about the ghost train.", "if": "quest('luna_ride') < 10", "to": "train"},
+     {"text": "I'll look around.", "any": true, "to": "end"}]},
+   "hub": {"text": [
+     {"if": "quest('luna_ride') == 210", "text": "\"Eleven last tide,\" says Wanda. \"All paid. Exact change.\" She says it like someone reading out a good school report."},
+     {"if": "quest('luna_ride') == 200 or quest('luna_ride') == 230", "text": "\"They still come up at low water,\" says Wanda. \"They still queue. I go out and tell them it's closed. I know they can't hear it. I tell them anyway. You'd want to be told.\""},
+     {"if": "quest('luna_ride') >= 10", "text": "\"Well?\" says Wanda. She has not been sleeping. \"Is there word?\""},
+     {"text": "\"Back again. The ticket's good all day. It is always good all day; I've never worked out how to make one that isn't.\""}],
+    "options": [
+     {"text": "[5 tokens] I owe you for a ticket.", "if": "not flag('luna_paid')", "cost": 5, "any": true, "to": "paid", "do": ["give('luna_ticket')", "set_flag('luna_paid')"]},
+     {"text": "Tell me about the ghost train.", "if": "quest('luna_ride') < 10", "any": true, "to": "train"},
+     {"text": "Not yet. Tell me again what Henrik was doing.", "if": "quest('luna_ride') >= 10 and quest('luna_ride') < 20", "to": "henrik_hint"},
+     {"text": "Henrik is alive. He's stuck in his seat until the ride stops.", "if": "quest('luna_ride') == 20 and not flag('luna_told_alive')", "any": true, "to": "alive"},
+     {"text": "[8 tokens] Sell me a token for the ghost train.", "if": "quest('luna_ride') >= 10", "cost": 8, "any": true, "to": "token", "do": ["give('luna_ride_token')"]},
+     {"text": "What does the kiosk have?", "any": true, "to": "barter"},
+     {"text": "What is this place?", "to": "place"},
+     {"text": "Goodbye.", "any": true, "to": "end"}]},
+   "train": {"text": "\"It runs. That is what's wrong with it.\"\n\n\"There's a float under the pier, in a well. My great-great-grandfather fitted it to save on the electric. When the tide lifts it, it turns the chain, and the chain pulls the cars. At spring tide it runs all night, on its own, lights and all. And they come up the beach from the drowned town at low water, and they queue, and they ride it. I say they. I mean people. They were people.\"\n\nShe turns the cash box a quarter turn on her knees.\n\n\"My brother Henrik counts them. Eleven in, twelve out. Three nights ago he rode it himself to see where the twelfth gets on. The count for that night is twelve out, and no Henrik.\"",
+    "options": [
+     {"text": "I'll go in and look for him.", "to": "accept", "do": ["quest_set('luna_ride', 10)", "give('luna_ride_token')"]},
+     {"text": "ME FIND BROTHER.", "dumb": true, "to": "accept", "do": ["quest_set('luna_ride', 10)", "give('luna_ride_token')"]},
+     {"text": "Nobody else has gone in after him?", "to": "nobody"},
+     {"text": "That is not my business.", "any": true, "to": "end"}]},
+   "nobody": {"text": "\"Jannis wanted to. Jannis is nineteen and thinks it is a machine with a fault. Pelle won't go past the turnstile; he fishes off the pier and that is as near as he gets. The rest of us have children.\"\n\n\"And I sell the tickets. Somebody has to be at the gate. If I leave the gate, it isn't a funfair any more, it's twelve people in a ruin.\"",
+    "options": [
+     {"text": "I'll go in and look for him.", "to": "accept", "do": ["quest_set('luna_ride', 10)", "give('luna_ride_token')"]},
+     {"text": "I'm sorry. I can't.", "any": true, "to": "end"}]},
+   "accept": {"text": "She takes a brass token out of the cash box and puts it in your hand, and closes your fingers over it with her own.\n\n\"The turnstile takes these and nothing else. They pay with them too. Don't ask me where they get them.\"\n\n\"Don't run in there. Don't shout. And whatever the one with the stripe on his sleeve tells you to do, do it. He was good at his job.\"",
+    "options": [
+     {"text": "Anything else I should know?", "to": "henrik_hint"},
+     {"text": "I'll be back.", "any": true, "to": "end"}]},
+   "henrik_hint": {"text": "\"He had his tally book and a lamp. He said if the count was wrong then somebody was getting on between the station and the exit, and the only place you could is the Drop: there's a bit halfway round where the floor used to tip, to frighten people. The floor there has been bad for years.\"\n\n\"Jannis has the key to the service door at the far end, if you would rather not ride. And talk to Pelle. He watches them come up. He has opinions.\"",
+    "options": [{"text": "I'll find him.", "any": true, "to": "end"}]},
+   "alive": {"text": "She does not say anything. She puts the cash box down on the ground, very carefully, as if it were full to the brim, and sits with her hands in her lap.\n\n\"Three days in his seat,\" she says at last. \"He never could sit still as a boy.\"\n\n\"There is a red handle in the machine room. Our grandfather wired it open because it kept tripping. Pull it and everything stops, and stays stopped. Jannis will tell you there is a cleverer way. Jannis may be right. I want my brother.\"",
+    "do": ["set_flag('luna_told_alive')"],
+    "options": [{"text": "I'll get him out.", "any": true, "to": "end"}]},
+   "token": {"text": "A brass token, a grinning moon on one side. \"One ride. Or ten shots at the gallery, if Jannis has left the chain on. No refunds. There have never been refunds.\"",
+    "options": [{"text": "Thanks.", "any": true, "to": "hub"}]},
+   "report": {"text": [
+     {"if": "quest('luna_ride') == 120", "text": "Wanda is standing. She does not usually stand.\n\n\"The lamps on the midway went out an hour ago. All of them, at once. Jannis ran to the pier and came back with a face like a boiled sheet and won't speak.\" She looks at your pack, at the weight of it, at the way it hangs. \"Henrik is out. Thank you for that. Now tell me the rest.\""},
+     {"if": "flag('dead_luna_henrik')", "text": "She knows before you have opened your mouth. People who sell tickets learn to read a face coming up the path.\n\n\"No,\" says Wanda. Then: \"Tell me anyway. All of it. I'll want it later.\""},
+     {"if": "quest('luna_ride') == 110", "text": "Henrik is sitting on the ground beside her stool with a blanket round him, drinking something hot and holding the cup in both hands.\n\n\"He says it still runs,\" says Wanda. \"He says you put something on it.\""},
+     {"text": "Henrik is sitting on the ground beside her stool with a blanket round him, drinking something hot and holding the cup in both hands.\n\n\"It's stopped,\" says Wanda. It is not a question. \"I heard it stop. I have heard that chain every spring tide of my life.\""}],
+    "options": [
+     {"text": "I pulled the handle. It will not run again.", "if": "quest('luna_ride') == 100", "any": true, "to": "r_stopped", "do": ["quest_set('luna_ride', 200)", "give_random('shotgun_double', 'rare')", "give('coin', 40)", "karma_add(2)"]},
+     {"text": "Jannis's governor is on the drive. One lap a tide, and the bars lift at the end.", "if": "quest('luna_ride') == 110", "any": true, "to": "r_governed", "do": ["quest_set('luna_ride', 210)", "give_random('shotgun_double', 'rare')", "give('coin', 60)", "give('luna_ride_token', 3)", "karma_add(4)"]},
+     {"text": "I took the coil. Here. Take it back.", "if": "quest('luna_ride') == 120 and has_item('luna_coil')", "any": true, "to": "r_returned", "do": ["take('luna_coil')", "set_flag('luna_dark', false)", "quest_set('luna_ride', 230)", "karma_add(3)"]},
+     {"text": "The coil is copper. Copper is worth more than a ride nobody alive will take.", "if": "quest('luna_ride') == 120", "any": true, "to": "r_coil", "do": ["quest_set('luna_ride', 220)", "set_flag('luna_wanda_shut')", "karma_add(-6)"]},
+     {"text": "[Lie] The drive tore itself apart when I stopped it. There was nothing left to save.", "if": "quest('luna_ride') == 120", "skill": ["persuasion", 55], "tag": "LIE", "to": "r_lied", "do": ["quest_set('luna_ride', 220)", "give('coin', 40)", "karma_add(-8)"], "fail": "r_coil", "fail_do": ["quest_set('luna_ride', 220)", "set_flag('luna_wanda_shut')", "karma_add(-6)"]},
+     {"text": "Later.", "to": "end"}]},
+   "r_stopped": {"text": [
+     {"if": "flag('dead_luna_henrik')", "text": "\"Good. No. Not good.\" She takes off the cap and looks into it. \"Right. It was right. He'd have said so.\"\n\nShe reaches under the stool and brings out something long, wrapped in oilcloth.\n\n\"My mother kept this under the counter for the season of '32. She never told me why and I never asked. It has been waiting for somebody to be owed it.\""},
+     {"text": "\"Good. No. Not good.\" She takes off the cap and looks into it. \"Right. It was right.\"\n\n\"They'll still come, you know. Low water, up the beach, into the queue. Nobody can tell them it's closed.\" She puts the cap back on. \"I'll tell them. Every tide. It's only manners.\"\n\nShe reaches under the stool and brings out something long, wrapped in oilcloth.\n\n\"My mother kept this under the counter for the season of '32. She never told me why and I never asked. It has been waiting for somebody to be owed it.\""}],
+    "options": [{"text": "Look after him.", "any": true, "to": "end"}]},
+   "r_governed": {"text": "\"One lap,\" says Wanda. \"And the bars come up.\"\n\nShe is quiet for a time. Then she takes a slate from under the stool, spits on it, wipes it with her sleeve, and writes under ADMISSION 5, in careful capitals: GHOST TRAIN 1 TOKEN. EXACT CHANGE.\n\n\"If they are going to ride my ride, they can pay at my gate like anybody. Paying customers. First since 2073.\" Her mouth does something that has not been a smile for a while and is out of practice.\n\nShe reaches under the stool and brings out something long, wrapped in oilcloth. \"My mother kept this under the counter for the season of '32. It's been waiting for somebody to be owed it. And these. Come back at spring tide. You have never seen a queue like it.\"",
+    "options": [{"text": "I might.", "any": true, "to": "end"}]},
+   "r_returned": {"text": "She takes the weight of it in both arms, like a child that has been found.\n\n\"Jannis!\" Not loud. She does not need loud. \"He'll have it wound and seated by midsummer, and he'll put his governor on it this time, and I'll hear no more about it.\"\n\nShe looks at you over the copper. \"I'm not going to thank you for bringing back what you took. But I sell tickets. I know the difference between someone who walks out with the cash box and someone who comes back up the path with it. Your ticket's still good.\"",
+    "options": [{"text": "That's more than fair.", "any": true, "to": "end"}]},
+   "r_coil": {"text": "She does not argue. She does not raise her voice. She looks at you for as long as it takes to be sure she will know you again.\n\nThen she stands up, folds the stool, picks up the cash box, and walks into the ticket booth. The shutter comes down. It is a small sound. It is the sound of a funfair closing, and she has made it on your account.",
+    "options": [{"text": "[Go.]", "any": true, "to": "end"}]},
+   "r_lied": {"text": "\"Tore itself apart.\" She turns it over. She wants to believe it; that helps. \"A hundred and thirty years, and it goes the night a stranger lays a hand on it. Well. Things do.\"\n\nShe counts tokens out of the cash box into your palm, one at a time, for bringing her brother home. Each one is warm from the box. You will find they do not get any lighter.",
+    "options": [{"text": "[Take them.]", "any": true, "to": "end"}]},
+   "shut": {"text": "The shutter of the ticket booth is down. Behind it somebody is sitting very still.\n\nNobody answers.",
+    "options": [{"text": "[Go.]", "any": true, "to": "end"}]}
+  }},
+
+ "luna_jannis": {
+  "start": [{"if": "not flag('luna_met_jannis')", "to": "first"}, {"if": "quest('luna_ride') == 120 or quest('luna_ride') == 220", "to": "dark"}, {"if": "quest('luna_ride') >= 200 and not flag('luna_jannis_thanks')", "to": "after"}, {"to": "hub"}],
+  "nodes": {
+   "first": {"text": "A pair of boots sticks out from under the carousel. A hand comes out after them, open, waiting.\n\n\"The half-inch. No, the other... oh.\" A face follows the hand, black to the eyebrows. \"You're not Henrik.\"\n\nHe wipes his palm on his trousers, which does neither any good, and thinks better of offering it.\n\n\"Jannis. I look after the rides. That is, I look after this one. She turned a quarter turn yesterday. By hand. But she turned.\"",
+    "do": ["set_flag('luna_met_jannis')"],
+    "options": [
+     {"text": "What would it take to make her run?", "to": "carousel"},
+     {"text": "Tell me about the ghost train.", "to": "gt"},
+     {"text": "HORSE NOT GO ROUND.", "dumb": true, "to": "carousel"},
+     {"text": "I'll let you work.", "any": true, "to": "end"}]},
+   "hub": {"text": "\"Mind the grease.\" It is on everything, including, somehow, the back of his neck.",
+    "options": [
+     {"text": "What would it take to make the carousel run?", "to": "carousel"},
+     {"text": "Tell me about the ghost train.", "any": true, "to": "gt"},
+     {"text": "Wanda says you have the key to the service door.", "if": "quest('luna_ride') >= 10 and not flag('luna_got_key')", "to": "key"},
+     {"text": "What about the shooting gallery?", "to": "gallery"},
+     {"text": "I'll let you work.", "any": true, "to": "end"}]},
+   "carousel": {"text": "\"A main bearing the size of a dinner plate, and a motor, and something to feed the motor. I have the housing. I have twenty-two horses and a swan. The horses are sound: beech, every one. They knew how to build a horse.\"\n\nHe pats the nearest. It has one glass eye. The other is on a cord round his neck.\n\n\"People say why bother. I say: because it's a machine for going round and round and being happy, and somebody built it on purpose, and I've never seen anything else that somebody built for that.\"",
+    "options": [
+     {"text": "Tell me about the ghost train.", "any": true, "to": "gt"},
+     {"text": "Good luck with her.", "any": true, "to": "end"}]},
+   "gt": {"text": [
+     {"if": "quest('luna_ride') >= 100", "text": "\"I know what you did out there.\" He looks at his hands. \"Ask me something else.\""},
+     {"text": "\"The only machine in this park I never had to mend. A float in a well under the pier, a rack, a flywheel, a chain. No fuel. No wires to speak of. It has run every spring tide since before the war and all anybody ever did for it was grease the chain.\"\n\n\"Everyone will tell you to pull the red handle. Wanda will. Henrik would. Pull it and the brake shoes drop into the flywheel at full speed and that is the end: you'd never get them out again, not with what I have.\"\n\nHe ducks under the carousel and comes back with something wrapped in grease paper.\n\n\"I built this over the winter. A governor. There's a plate for one, four bolt holes, never fitted; the old man was too mean. With this on, she makes one lap a tide, slow, and trips her own bars at the end. Nobody stuck. Nothing broken. And the ones from the sea still get their ride. They're not hurting anybody. They only want their turn.\""}],
+    "options": [
+     {"text": "Give it here. I'll fit it.", "if": "quest('luna_ride') < 100 and not flag('luna_got_governor')", "any": true, "to": "governor", "do": ["give('luna_governor')", "give('luna_staff_key')", "set_flag('luna_got_governor')", "set_flag('luna_got_key')"]},
+     {"text": "Why haven't you fitted it yourself?", "if": "quest('luna_ride') < 100 and not flag('luna_got_governor')", "to": "why_not"},
+     {"text": "I'll think about it.", "any": true, "to": "end"}]},
+   "why_not": {"text": "He goes red under the black.\n\n\"I got as far as the turnstile. Twice. They were queuing. One of them turned round and looked at me, not at me, at where I was, and said 'one at a time, please', and I was back on the promenade before I knew I'd moved.\"\n\n\"I can mend anything. I can't do that.\"",
+    "options": [
+     {"text": "Give it here. I'll fit it.", "any": true, "to": "governor", "do": ["give('luna_governor')", "give('luna_staff_key')", "set_flag('luna_got_governor')", "set_flag('luna_got_key')"]},
+     {"text": "I'll think about it.", "any": true, "to": "end"}]},
+   "governor": {"text": "It is heavier than it looks, and beautifully made, and it has never been used.\n\n\"Four bolts. I've chalked the order on the housing. A child could do it; I mean that kindly. And take the service key: the door's at the far end of the shed, by the machine room. Saves you walking the track.\"\n\nHe hesitates.\n\n\"If it comes to it. If it's Henrik or the drive. Pull the handle. I'd rather have Henrik. Only don't tell him I had to think.\"",
+    "options": [{"text": "I won't.", "any": true, "to": "end"}]},
+   "key": {"text": "\"The service door. Far end of the shed, sea side of the exit. It lets you into the machine room without riding.\" He unhooks a key from a ring of forty. \"Lock it behind you. Not because of them. Because of the children.\"",
+    "do": ["give('luna_staff_key')", "set_flag('luna_got_key')"],
+    "options": [
+     {"text": "Tell me about the ghost train.", "any": true, "to": "gt"},
+     {"text": "Thanks.", "any": true, "to": "end"}]},
+   "gallery": {"text": "\"Ten Ducks? East end of the cross lane. Ten shots, ten ducks, one token. My father ran it. He said the bear was a lie even in 2073, there was never a bear, there was a picture of a bear.\"\n\n\"The rule was: clear all ten and the rifle's yours. Nobody ever has. The third duck sticks, and then it doesn't. Watch the chain, not the ducks.\"",
+    "options": [{"text": "I'll remember.", "any": true, "to": "hub"}]},
+   "after": {"text": [
+     {"if": "quest('luna_ride') == 210 or quest('luna_ride') == 230", "text": "He has grease to the elbows and a grin he cannot do anything about.\n\n\"She ran. I mean she will. I mean: I went out there. I walked the whole track with a lamp, and they were sitting in the cars, and one of them said 'mind the gap', and I said 'thank you' and kept walking.\"\n\nHe pushes a canvas roll into your hands. \"My father's. I've two. You fitted my governor; you should have the tools that made it.\""},
+     {"text": "He does not come out from under the carousel.\n\n\"I heard it stop. Wanda's got her brother. I know. I know it was right.\" A spanner turns, somewhere in the dark under the horses. \"I'd have liked to hear it run once. Knowing what I was listening to. That's all.\"\n\nAfter a while a hand comes out, holding a canvas roll. \"My father's. I've two. Take it. You got Henrik out.\""}],
+    "do": ["set_flag('luna_jannis_thanks')", "give('tool_kit')", "train('engineering', 2)"],
+    "options": [{"text": "Thank you.", "any": true, "to": "end"}]},
+   "dark": {"text": "He is sitting on the edge of the carousel with his hands hanging between his knees. The string of lamps over the midway is dark.\n\n\"There were four bolts,\" he says, to nobody. \"I chalked the order on the housing.\"",
+    "options": [{"text": "[Go.]", "any": true, "to": "end"}]}
+  }},
+
+ "luna_pelle": {
+  "start": [{"if": "not flag('luna_met_pelle')", "to": "first"}, {"to": "hub"}],
+  "nodes": {
+   "first": {"text": "An old man with four lines over the rail and his back to the ghost train. He does not turn round.\n\n\"If you're queuing, the queue's the other side. If you're fishing, find your own bit of rail. If you're asking, ask.\"",
+    "do": ["set_flag('luna_met_pelle')"],
+    "options": [
+     {"text": "You watch them come up?", "to": "them"},
+     {"text": "What's biting?", "to": "fish"},
+     {"text": "FISH MAN. ME WANT FISH.", "dumb": true, "to": "barter"},
+     {"text": "Never mind.", "any": true, "to": "end"}]},
+   "hub": {"text": "\"Tide's making,\" says Pelle, to the sea.",
+    "options": [
+     {"text": "Tell me about the ones from the sea.", "any": true, "to": "them"},
+     {"text": "How do I get through the ghost train in one piece?", "if": "quest('luna_ride') >= 10 and quest('luna_ride') < 100", "to": "advice"},
+     {"text": "Show me your catch.", "any": true, "to": "barter"},
+     {"text": "Never mind.", "any": true, "to": "end"}]},
+   "them": {"text": "\"Low water, springs. You see the roofs of the old town out there first, then you see them. They walk up. They don't swim, they don't breathe out there as far as I can tell, they just walk up the sand in a line, in what they were wearing. Holiday clothes, some of them.\"\n\n\"Whatever they were went out of them the night of the war, all at once, the way a tide goes out. Then the sea came in over the town and didn't want what was left either.\"\n\nHe hauls a line in a hand's breadth and lets it go.\n\n\"So what's left does what it remembers. It was a seaside town. It queues for the ride.\"",
+    "options": [
+     {"text": "Are they dangerous?", "to": "danger"},
+     {"text": "How do I get through the ghost train in one piece?", "if": "quest('luna_ride') >= 10 and quest('luna_ride') < 100", "to": "advice"},
+     {"text": "Show me your catch.", "any": true, "to": "barter"},
+     {"text": "I'll leave you to it.", "any": true, "to": "end"}]},
+   "danger": {"text": "\"Is a queue dangerous? Stand in it and it's the safest place on earth. Push in, and see.\"\n\n\"There's one with a stripe on his sleeve. Attendant. He's the one to mind. He doesn't like standing in the cars, he doesn't like running, and he doesn't like anybody going in by the out door. Thirty years he did that job, I'd say, and a hundred and twenty more since. He's had practice.\"",
+    "options": [
+     {"text": "How do I get through the ghost train in one piece?", "if": "quest('luna_ride') >= 10 and quest('luna_ride') < 100", "to": "advice"},
+     {"text": "I'll remember.", "any": true, "to": "end"}]},
+   "advice": {"text": "\"Pay your token. Don't push in. Inside, it's all the old frights, and half of them still work: there's a wire that drops a skeleton on you, and a smoke machine that's had a century to go bad, and the pickup rail's live where the boards have gone. Go slow and look at your feet and you'll see them. Henrik used to switch them off for the little ones.\"\n\n\"And at the Drop, look down. You can see my lines from there. That's where they get on.\"",
+    "options": [{"text": "Thanks, Pelle.", "any": true, "to": "end"}]},
+   "fish": {"text": "\"Herring, when they run. Flatfish. Boots. Once a wedding ring with the finger in it, and I put the finger back.\"",
+    "options": [
+     {"text": "Show me your catch.", "any": true, "to": "barter"},
+     {"text": "I'll leave you to it.", "any": true, "to": "end"}]}
+  }},
+
+ "luna_henrik": {
+  "start": [{"if": "flag('luna_henrik_free')", "to": "home"}, {"if": "quest('luna_ride') >= 100", "to": "bars_up"}, {"if": "flag('luna_met_henrik')", "to": "again"}, {"to": "first"}],
+  "nodes": {
+   "first": {"text": "Car four. A man sits bolt upright between two passengers in the rotted remains of summer coats, his knuckles white on the safety bar. Only his eyes move.\n\n\"Don't,\" he says, hardly moving his lips. \"Don't stand there. Stand to the side. He looks at whoever is standing in the gangway.\"\n\nA breath, let out a little at a time.\n\n\"You're from Wanda. Tell me you're from Wanda.\"",
+    "do": ["set_flag('luna_met_henrik')", "quest_set('luna_ride', 20)"],
+    "options": [
+     {"text": "I'm from Wanda. What happened?", "any": true, "to": "story"},
+     {"text": "How do I get you out of that seat?", "to": "bar"},
+     {"text": "MAN STUCK. ME PULL.", "dumb": true, "to": "bar"}]},
+   "again": {"text": "\"Still here,\" says Henrik, through his teeth. \"Still sitting. I'm very good at it now.\"",
+    "options": [
+     {"text": "Tell me again what happened.", "to": "story"},
+     {"text": "How do I get you out of that seat?", "any": true, "to": "bar"},
+     {"text": "Hold on.", "any": true, "to": "end"}]},
+   "story": {"text": "\"I counted them in. Eleven. I counted them out. Twelve. So I bought a token off my own sister and rode with them, to see where the twelfth gets on.\"\n\nHis eyes go to the place where the planks have gone and the sea shows through, black, with a line of pale light on it.\n\n\"Here. They come up the piles from the beach and take the empty seats. That's all. That is the whole of the mystery. Some of them are late, that's all. They only want their turn.\"\n\n\"Then the bar came down. It doesn't lift while the drive is turning, and the drive never stops, it only waits for the next tide. Three days. Every time I move, the one with the stripe turns round.\"",
+    "options": [
+     {"text": "How do I get you out of that seat?", "any": true, "to": "bar"},
+     {"text": "Hold on a little longer.", "any": true, "to": "end"}]},
+   "bar": {"text": "\"The bar lifts when the drive stops. Machine room, through that door, end of the track. There's a red handle. Our grandfather wired it open because it kept tripping.\"\n\nSomething that would be a laugh if he dared.\n\n\"Jannis will weep if you break it. Break it. Or don't. Do whatever it is Jannis wants, I don't care, only make the bar go up.\"",
+    "options": [
+     {"text": "[Strength] No time for that. Brace yourself. (Force the bar.)", "attr": ["STR", 7], "tag": "LOUD", "to": "forced", "fail": "force_fail"},
+     {"text": "Sit tight. I'll see to the drive.", "any": true, "to": "end"}]},
+   "force_fail": {"text": "You put your back into it. The ratchet holds. The whole car rocks on its wheels, and a seat creaks, and then another.\n\n\"Stop,\" breathes Henrik. \"Stop, stop, he's looking. Go and do it properly.\"",
+    "options": [{"text": "[Let go of the bar, slowly.]", "any": true, "to": "end"}]},
+   "forced": {"text": "You put your back into it. The ratchet goes with a crack like a pistol shot.\n\nHenrik does not wait to see how it ends. He is over the back of the car and away down the track toward the daylight on legs that have forgotten how, and he does not look round.\n\nEvery head in the car turns. Not toward him. Toward you: the one who is standing up.",
+    "do": ["set_flag('luna_henrik_free')", "remove_actor('luna_henrik')", "spawn('luna_henrik', 32, 51)"],
+    "options": [{"text": "[Turn and face them.]", "any": true, "to": "end", "do": ["start_combat('luna_riders')"]}]},
+   "bars_up": {"text": [
+     {"if": "quest('luna_ride') == 110", "text": "The car has stopped at the end of its lap and the bar is up. Henrik is looking at it as if it might change its mind.\n\nOn either side of him the passengers are getting down, one at a time, without hurry, and walking toward the exit. One of them says \"mind the gap\" to nobody.\n\n\"It let go,\" he whispers. \"It just let go.\""},
+     {"text": "The chain is silent. The bar is up. Henrik is looking at it as if it might change its mind.\n\nOn either side of him the passengers sit on in the dark, hands in their laps, waiting for the ride to start.\n\n\"They don't know,\" he whispers. \"Look at them. They don't know it's over.\""}],
+    "options": [{"text": "Up. Slowly. Don't run. Wanda's at the gate.", "any": true, "to": "end", "do": ["set_flag('luna_henrik_free')", "remove_actor('luna_henrik')", "spawn('luna_henrik', 32, 51)", "xp(40)"]}]},
+   "home": {"text": [
+     {"if": "not flag('luna_henrik_thanks')", "text": "Henrik has a blanket round his shoulders and both hands round a cup, and he is sitting on the ground, which he says he will be doing for some time, as a matter of preference.\n\n\"I'm all right. I keep saying it and it keeps being nearly true.\"\n\nHe fumbles in his coat and comes out with a pencil-written sheet and an old watch. \"My tally. Take it; I never want to count anything again. And this kept time the whole three days. I'd know: I watched it.\""},
+     {"text": "\"Twelve,\" says Henrik, into his cup. \"I'd been counting myself.\" He shakes his head slowly. \"No. That's not it either. Don't ask me. I've stopped counting.\""}],
+    "options": [
+     {"text": "I'll keep them safe.", "if": "not flag('luna_henrik_thanks')", "any": true, "to": "end", "do": ["set_flag('luna_henrik_thanks')", "give('luna_tally')", "give('val_watch')", "xp(30)"]},
+     {"text": "Rest.", "any": true, "to": "end"}]}
+  }},
+
+ "luna_drive": {"name": "Tide drive", "portrait": "computer",
+  "start": [{"if": "quest('luna_ride') >= 100", "to": "done"}, {"to": "look"}],
+  "nodes": {
+   "look": {"text": "Under a grating in the machine room floor the sea comes and goes.\n\nA float the size of a rowing boat hangs in a well beneath the pier. When the tide lifts it, a rack turns a flywheel, the flywheel turns the chain, and the chain pulls nine cars through the dark at walking pace whether anybody has paid or not. Somebody fitted it before the war to save on the electricity, and it never noticed the war.\n\nThere is a dead man's handle, painted red, wired open with a coat hanger. There is a copper coil as thick as your thigh, feeding the lamps. And there is a mounting plate with four empty bolt holes and a stencil: REGLER.",
+    "options": [
+     {"text": "[Engineering] Ease the load off the chain first. Then cut the coat hanger and let the handle fall.", "skill": ["engineering", 35], "to": "stopped", "do": ["quest_set('luna_ride', 100)", "give('luna_handle')"], "fail": "stopped_loud", "fail_do": ["quest_set('luna_ride', 100)", "give('luna_handle')"]},
+     {"text": "[Arc Nerves] Lay a hand on the coil and draw the life out of it gently, until the chain slows and stops.", "if": "has_mut('arc_nerves')", "to": "stopped", "do": ["quest_set('luna_ride', 100)", "give('luna_handle')"]},
+     {"text": "Bolt Jannis's governor onto the empty plate, in the order he chalked.", "if": "has_item('luna_governor')", "any": true, "to": "governed", "do": ["take('luna_governor')", "quest_set('luna_ride', 110)"]},
+     {"text": "Tear the coat hanger off and let the handle drop.", "any": true, "tag": "LOUD", "to": "stopped_loud", "do": ["quest_set('luna_ride', 100)", "give('luna_handle')"]},
+     {"text": "Unbolt the copper coil and take it.", "tag": "THEFT", "to": "coil", "do": ["give('luna_coil')", "set_flag('luna_dark')", "quest_set('luna_ride', 120)"]},
+     {"text": "Leave it alone for now.", "any": true, "to": "end"}]},
+   "stopped": {"text": "You take the load off link by link, the way you would let down a sleeper. Then the coat hanger, and the red handle falls through a quarter circle under its own weight, as it was built to do and has not been allowed to since.\n\nThe brake shoes go into the flywheel. The chain runs slower, and slower, and stops, and the handle comes away in your hand.\n\nOut on the track the safety bars lift, all nine cars together, with a sound like a sigh. Nobody in them gets up. Nobody has told them the ride is over.",
+    "options": [{"text": "[Keep the handle.]", "any": true, "to": "end"}]},
+   "stopped_loud": {"text": "The handle comes down through a quarter circle and the brake shoes go into the flywheel at full speed.\n\nThe noise is the noise of a hundred and thirty years ending all at once. The whole shed rings with it. The handle snaps off at the root and stays in your hand.\n\nOut on the track the safety bars fly up. And in the dark, car by car, everything that was sitting down stands up.",
+    "options": [{"text": "[Turn round.]", "any": true, "to": "end", "do": ["start_combat('luna_riders')"]}]},
+   "governed": {"text": "Four bolts, in the order chalked on the housing. It fits as if the plate had been waiting for it, which it has.\n\nThe flyweights open like a hand. The chain slows to the pace of somebody walking a child home. Out on the track nine cars finish their lap and stop at the platform, and the safety bars lift, all together, with a sound like a sigh.\n\nIt will do that once every tide, now, for as long as there is a pier.",
+    "options": [{"text": "[Wipe your hands.]", "any": true, "to": "end"}]},
+   "coil": {"text": "Four bolts and a strong back. The coil comes out of its cradle like a tooth.\n\nThe chain runs on for a few seconds on what the flywheel remembers, then stops. Out on the track the safety bars lift. On the midway, the string of lamps that a boy spent a winter wiring to this machine goes dark from one end to the other.\n\nEleven kilos of pre-war copper. Any smith on the coast will pay for it, and none will ask.",
+    "options": [{"text": "[Shoulder it.]", "any": true, "to": "end"}]},
+   "done": {"text": [
+     {"if": "quest('luna_ride') == 110 or quest('luna_ride') == 210", "text": "The governor turns, unhurried. Under the grating the sea comes and goes. It will be a while before the next lap."},
+     {"if": "quest('luna_ride') == 120 or quest('luna_ride') == 220", "text": "An empty cradle, four bolts on the floor, and the sea going up and down in the well for nobody."},
+     {"text": "The brake shoes are welded into the flywheel. Under the grating the float still rises and falls with the tide, lifting nothing."}],
+    "options": [{"text": "[Leave it.]", "any": true, "to": "end"}]}
+  }},
+
+ "luna_gallery": {"name": "Ten Ducks", "portrait": "computer",
+  "start": [{"if": "flag('luna_gallery_won')", "to": "won"}, {"to": "look"}],
+  "nodes": {
+   "look": {"text": "Ten tin ducks on a chain, a counter worn hollow by elbows, and a rifle the colour of a fire engine chained to it.\n\nA card in the corner: TEN SHOTS - TEN DUCKS - TAKE HOME THE BEAR. ONE TOKEN. Under it somebody has added in pencil, a long time ago: there is no bear.\n\nThe ducks are still going round. Jannis keeps the chain greased. He says it is good practice.",
+    "options": [
+     {"text": "[1 ghost train token] Put a token in the slot and pick up the rifle.", "if": "has_item('luna_ride_token')", "any": true, "to": "aim", "do": ["take('luna_ride_token')"]},
+     {"text": "(It takes a brass token. You have none.)", "if": "not has_item('luna_ride_token')", "any": true, "to": "end"},
+     {"text": "Leave it.", "any": true, "to": "end"}]},
+   "aim": {"text": "The token drops. Ten rounds rattle into the tube. The ducks come round: nine at an even pace, and the third one sticking for half a heartbeat on a bent link, every time, and then jerking on.",
+    "options": [
+     {"text": "[Rifles] Shoot as you were taught: breathe, squeeze, next.", "skill": ["rifles", 45], "to": "win", "do": ["give('u_ten_ducks')", "give('ammo_22', 20)", "set_flag('luna_gallery_won')", "xp(80)"], "fail": "miss"},
+     {"text": "[Perception] Watch the chain, not the ducks. Wait for the third one to stick.", "attr": ["PER", 7], "to": "win", "do": ["give('u_ten_ducks')", "give('ammo_22', 20)", "set_flag('luna_gallery_won')", "xp(80)"], "fail": "miss"},
+     {"text": "BANG BANG BANG BANG BANG.", "dumb": true, "to": "miss"},
+     {"text": "Just shoot.", "any": true, "to": "miss"}]},
+   "miss": {"text": "Seven. Eight, on a good day, and this is not one. The third duck sticks, and you fire where it ought to be, and it is not there yet.\n\nIt has been getting away since 2073. It goes round again, unhurried, with a small dent in its tail that is not yours.",
+    "options": [
+     {"text": "[1 ghost train token] Again.", "if": "has_item('luna_ride_token')", "any": true, "to": "aim", "do": ["take('luna_ride_token')"]},
+     {"text": "Enough.", "any": true, "to": "end"}]},
+   "win": {"text": "Ten shots. Ten ducks. The last one goes over with a sound like a small bell, and the chain runs on, empty, for the first time since anybody can remember.\n\nThere is no bear. But the rule was always: clear all ten and the rifle is yours. The padlock on its chain rusted through years ago. Nobody ever won, so nobody ever noticed.\n\nSomebody, somewhere behind you on the midway, starts to clap, slowly, and then stops, embarrassed.",
+    "options": [{"text": "[Take the rifle.]", "any": true, "to": "end"}]},
+   "won": {"text": "Ten tin ducks, going round. A counter, a card, and a length of chain with nothing on the end of it.",
+    "options": [{"text": "[Leave it.]", "any": true, "to": "end"}]}
+  }}
+}

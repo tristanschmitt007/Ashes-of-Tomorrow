@@ -7,7 +7,8 @@
   "size": [
    7,
    5
-  ]
+  ],
+  "s": 2
  },
  "gable_tile_5x6": {
   "anchor": [
@@ -17,7 +18,8 @@
   "size": [
    5,
    6
-  ]
+  ],
+  "s": 2
  },
  "flat_concrete_6x6": {
   "anchor": [
@@ -27,7 +29,8 @@
   "size": [
    6,
    6
-  ]
+  ],
+  "s": 2
  },
  "t_clinic_9x7": {
   "anchor": [
@@ -70,7 +73,8 @@
   "size": [
    9,
    6
-  ]
+  ],
+  "s": 2
  },
  "flat_concrete_7x6": {
   "anchor": [
@@ -80,7 +84,8 @@
   "size": [
    7,
    6
-  ]
+  ],
+  "s": 2
  },
  "flat_concrete_5x5": {
   "anchor": [
@@ -90,7 +95,8 @@
   "size": [
    5,
    5
-  ]
+  ],
+  "s": 2
  },
  "t_fachwerk_5x6": {
   "anchor": [
@@ -111,6 +117,39 @@
   "size": [
    6,
    5
+  ],
+  "s": 2
+ },
+ "flat_concrete_12x7": {
+  "anchor": [
+   355,
+   180
+  ],
+  "size": [
+   12,
+   7
+  ],
+  "s": 2
+ },
+ "gable_tile_9x6": {
+  "anchor": [
+   318,
+   208
+  ],
+  "size": [
+   9,
+   6
+  ],
+  "s": 2
+ },
+ "gable_rust_18x9": {
+  "anchor": [
+   462,
+   227
+  ],
+  "size": [
+   18,
+   9
   ],
   "s": 2
  }

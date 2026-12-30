@@ -1,0 +1,1113 @@
+{
+ "_doc": {"doc": "Tables of the dungeon generator scripts/systems/dungen.gd (A17). tiers: per danger 1..5. themes: walls, floors, light, room kind weights, default enemies, texts. kinds: room purposes with furniture rules {p: prop or [props], at: wall|back|corner|center|mid|any|rows, n: count or [min,max], ch: chance, c: loot table, c_hi: table from danger 3, cch: chance that a piece is a container, lock: [min,max], name, names, desc, text, station, with: {p} companion piece, on: lamp burns even in a dark room, rows: step, off, gap, inset, axis}. lights: named light presets. prop_lights: glow of older props that have no default in data/props.json."},
+ "tiers": {
+  "1": {
+   "name": "Abandoned",
+   "occupancy": 0.3,
+   "group": [1, 1],
+   "max_enemies": 6,
+   "locks": 0,
+   "lit": 0.45,
+   "dark_add": 0,
+   "vault": 0.25,
+   "pick": 25,
+   "contam": 0.0,
+   "loot": 0
+  },
+  "2": {
+   "name": "Dangerous",
+   "occupancy": 0.45,
+   "group": [1, 2],
+   "max_enemies": 10,
+   "locks": 1,
+   "lit": 0.6,
+   "dark_add": 0,
+   "vault": 0.35,
+   "pick": 35,
+   "contam": 0.0,
+   "loot": 0
+  },
+  "3": {
+   "name": "Contaminated",
+   "occupancy": 0.55,
+   "group": [1, 3],
+   "max_enemies": 14,
+   "min_enemies": 3,
+   "locks": 1,
+   "lit": 0.5,
+   "dark_add": 1,
+   "vault": 0.45,
+   "pick": 45,
+   "contam": 0.45,
+   "loot": 1
+  },
+  "4": {
+   "name": "Extreme",
+   "occupancy": 0.68,
+   "group": [2, 3],
+   "max_enemies": 19,
+   "locks": 2,
+   "lit": 0.4,
+   "dark_add": 2,
+   "vault": 0.55,
+   "pick": 55,
+   "contam": 0.25,
+   "loot": 1,
+   "litter": ["blood_stain", "bone_pile", "blood_stain"]
+  },
+  "5": {
+   "name": "Nightmare",
+   "occupancy": 0.8,
+   "group": [2, 4],
+   "max_enemies": 25,
+   "locks": 2,
+   "lit": 0.28,
+   "dark_add": 4,
+   "vault": 0.65,
+   "pick": 65,
+   "contam": 0.35,
+   "loot": 2,
+   "litter": ["blood_stain", "bone_pile", "corpse_bag", "blood_stain"]
+  }
+ },
+ "blockers": {
+  "room": [
+    {"p": "shelf_empty", "name": "Empty shelf", "desc": "It stands a hand away from the wall, and not quite straight.", "open": "You put your shoulder to the shelf. It scrapes aside. Behind it is a doorway.", "fail": "The shelf is bolted to something behind it. A lever would do it, or a stronger back.", "hint": "A draught moves the dust at the foot of the shelf. There is a space behind it."},
+    {"p": "locker", "name": "Dented locker", "desc": "The only locker in the row that does not stand flush.", "open": "The locker walks aside on its corners. There is a doorway behind it.", "fail": "It is wedged tight. A lever would do it, or a stronger back.", "hint": "Scrape marks on the floor, in a quarter circle. This locker has been moved, more than once."},
+    {"p": "crate_large", "name": "Stacked crates", "desc": "Empty, all of them. Somebody stacked empty crates with great care.", "open": "The crates come down one by one. They were hiding a doorway.", "fail": "The stack is nailed together. A lever would do it, or a stronger back.", "hint": "The crates sound hollow, and so does the wall behind them."}
+   ],
+  "rock": [
+    {"p": "rubble_pile", "name": "Heap of rubble", "desc": "Stacked, not fallen. Somebody built this.", "open": "You drag the stones aside, one after another. There is a way through.", "fail": "Too heavy to shift with bare hands. A lever would do it, or a stronger back.", "hint": "A draught comes through the rubble. There is a space behind it."},
+    {"p": "rock_small", "name": "Wedged boulder", "desc": "It sits in the passage like a cork in a bottle.", "open": "The boulder rocks, tips and rolls clear. The passage goes on behind it.", "fail": "It rocks by the width of a finger and settles back. A lever would do it, or a stronger back.", "hint": "The dust around the boulder is fresher than the dust on it. It was rolled here."}
+   ]
+ },
+ "boss_warn": ["Whatever lives down here lives behind this door. If you mean to go in, this is the moment to load, to bandage and to think.", "The floor ahead is scuffed by something heavy that walks the same line every day. It is in there now. Check your weapon.", "It is very quiet ahead, in the way a held breath is quiet. Whatever you came for, or whatever will stop you, is in the next room."],
+ "lights": {
+  "cold": {"color": "#bfe0ff", "r": 6, "e": 0.85, "flicker": 0.06, "z": 2.4},
+  "lab": {"color": "#e8f4ff", "r": 6.5, "e": 0.95, "flicker": 0.03, "z": 2.4},
+  "warm": {"color": "#ffcf8a", "r": 6, "e": 0.9, "flicker": 0.08, "z": 2.2},
+  "amber": {"color": "#ffb054", "r": 6, "e": 0.85, "flicker": 0.12, "z": 2.4},
+  "sodium": {"color": "#ffa040", "r": 6.5, "e": 0.8, "flicker": 0.2, "z": 2.6},
+  "red": {"color": "#ff5a40", "r": 4.5, "e": 0.55, "flicker": 0.25, "z": 2.2},
+  "green": {"color": "#5aff8a", "r": 4.5, "e": 0.6, "flicker": 0.12, "z": 1.6},
+  "blue": {"color": "#8ad0ff", "r": 5, "e": 0.6, "flicker": 0.05, "z": 1.8},
+  "sick": {"color": "#9fe63a", "r": 5, "e": 0.5, "flicker": 0.15, "z": 1.0},
+  "torch": {"color": "#ff9a4a", "r": 5.5, "e": 0.8, "flicker": 0.3, "z": 1.6},
+  "day": {"color": "#cdd6dc", "r": 7, "e": 0.8, "flicker": 0.0, "z": 3.0},
+  "glow": {"color": "#6ad8a0", "r": 6, "e": 0.55, "flicker": 0.1, "z": 1.0}
+ },
+ "prop_lights": {
+  "campfire": {"color": "#ff9a4a", "r": 7, "e": 1.1, "flicker": 0.35, "z": 0.4, "always": true},
+  "fire_barrel": {"color": "#ff9a4a", "r": 6, "e": 1.0, "flicker": 0.35, "z": 1.0, "always": true},
+  "lamp_floor": {"color": "#ffd9a0", "r": 5, "e": 0.9, "flicker": 0.03, "z": 1.5},
+  "lamp_bunker": {"color": "#ffe9b0", "r": 6, "e": 0.9, "flicker": 0.08, "z": 2.2},
+  "barrel_toxic": {"color": "#6dff5a", "r": 3.5, "e": 0.7, "flicker": 0.1, "z": 0.6, "always": true},
+  "mushroom_glow": {"color": "#5affb0", "r": 2.5, "e": 0.6, "flicker": 0.1, "z": 0.2, "always": true},
+  "desk_terminal": {"color": "#5aff8a", "r": 3, "e": 0.6, "flicker": 0.12, "z": 1.0, "always": true},
+  "printer_terminal": {"color": "#5aff8a", "r": 3, "e": 0.6, "flicker": 0.12, "z": 1.0, "always": true},
+  "console": {"color": "#5aff8a", "r": 3, "e": 0.5, "flicker": 0.1, "z": 1.0, "always": true},
+  "t_pc": {"color": "#5aff8a", "r": 3, "e": 0.55, "flicker": 0.12, "z": 1.0, "always": true},
+  "server_rack": {"color": "#6ab0ff", "r": 2.5, "e": 0.4, "flicker": 0.2, "z": 1.2, "always": true},
+  "specimen_tank": {"color": "#5affb0", "r": 4, "e": 0.8, "flicker": 0.05, "z": 1.2, "always": true},
+  "cryo_pod": {"color": "#8ad0ff", "r": 3, "e": 0.6, "flicker": 0.05, "z": 1.0, "always": true}
+ },
+ "keys": {
+  "default": ["dg_key_iron", "dg_key_brass", "dg_key_bone"],
+  "cards": ["dg_keycard_amber", "dg_keycard_red", "dg_keycard_grey"]
+ },
+ "stair_names": {"stairs_up": "Stairs up", "stairs_down": "Stairs down", "ladder_up": "Ladder up", "ladder_down": "Shaft down", "hatch_open": "Open hatch"},
+ "door_names": {"armoury": "Armoury door", "vault": "Strongroom door", "barracks": "Dormitory door", "office": "Office door", "lab": "Laboratory door", "generator": "Plant room door", "storage": "Store room door", "canteen": "Canteen door", "infirmary": "Sick bay door", "control": "Control room door", "cells": "Cell block door", "security": "Guard post door", "washroom": "Washroom door", "server": "Machine room door", "cryo": "Cold room door", "workshop": "Workshop door", "tomb": "Tomb door", "ossuary": "Ossuary gate", "chapel": "Chapel door", "shrine": "Low door", "embalming": "Preparation room door", "powder": "Powder store door", "foreman": "Foreman's door", "pump": "Pump room door", "cistern": "Cistern door", "platform": "Platform door", "ticket": "Ticket hall door", "depot": "Depot door", "assembly": "Shop floor door", "foundry": "Foundry door", "boss": "Heavy door"},
+ "themes": {
+  "bunker": {
+   "name": "Bunker",
+   "cell": 11,
+   "wall": "bunker",
+   "floor": "concrete",
+   "corridor_floor": "concrete_cracked",
+   "door": "metal",
+   "door_heavy": "blast",
+   "light": "cold",
+   "lamp": "lamp_bunker",
+   "music": "dungeon_bunker",
+   "amb": "bunker_hum",
+   "ambient": [0.23, 0.25, 0.29],
+   "dark": 13,
+   "junctions": 0.22,
+   "merge": 0.1,
+   "loops": 0.3,
+   "empty": 0.05,
+   "keys": ["dg_keycard_amber", "dg_keycard_red", "dg_keycard_grey"],
+   "lock_kinds": ["key", "key", "switch"],
+   "switches": [["lever_panel", "Door control"], ["fuse_box", "Breaker box"]],
+   "floors": {"barracks": "wood_planks", "canteen": "tiles_dark", "control": "metal_plate", "generator": "metal_plate", "office": "carpet_red", "armoury": "metal_plate"},
+   "rooms": {"barracks": 3, "armoury": 2, "storage": 3, "canteen": 2, "generator": 2, "office": 2, "control": 2, "infirmary": 2, "washroom": 1, "security": 2, "vault": 1, "workshop": 1.5, "cells": 1, "server": 1},
+   "litter": ["water_puddle", "blood_stain", "bone_pile"],
+   "litter_density": 0.015,
+   "enemies": {"1": ["giant_rat", "hollow_clerk"], "2": ["giant_rat", "hollow_clerk", "hollow_usher"], "3": ["hollow_clerk", "hollow_usher", "secbot_patrol"], "4": ["hollow_usher", "secbot_patrol", "combat_drone"], "5": ["hollow_usher", "secbot_patrol", "combat_drone"]},
+   "enter": ["The air is dry and does not move. Concrete, poured thick, built to outlast the people it was built for. It has.", "A blast door stands open by the width of a hand. Beyond it the corridor lights come on one by one, as if something were counting you in."],
+   "notes": ["STANDING ORDER 4. In the event of loss of contact with the surface, personnel will remain at their posts. Relief will arrive. Somebody has underlined WILL three times, and later, in another pen, crossed it out.", "DUTY ROSTER. The same six names, week after week. Then five. Then three. The last week has one name, written in all seven rows."]
+  },
+  "lab": {
+   "name": "Research Facility",
+   "cell": 11,
+   "wall": "plaster",
+   "floor": "tiles_clinic",
+   "corridor_floor": "tiles_dark",
+   "door": "metal",
+   "door_heavy": "blast",
+   "light": "lab",
+   "lamp": "lamp_floor",
+   "music": "dungeon_bunker",
+   "amb": "bunker_hum",
+   "ambient": [0.25, 0.27, 0.3],
+   "dark": 12,
+   "junctions": 0.2,
+   "merge": 0.12,
+   "loops": 0.3,
+   "empty": 0.05,
+   "keys": ["dg_keycard_amber", "dg_keycard_red", "dg_keycard_grey"],
+   "lock_kinds": ["key", "switch", "key"],
+   "switches": [["lever_panel", "Door control"], ["fuse_box", "Breaker box"]],
+   "floors": {"office": "carpet_red", "storage": "concrete", "generator": "metal_plate", "canteen": "tiles_dark"},
+   "walls": {"generator": "concrete", "storage": "concrete", "vault": "bunker"},
+   "rooms": {"lab": 4, "cryo": 2, "server": 2, "office": 2, "infirmary": 2, "storage": 2, "control": 2, "generator": 1, "washroom": 1, "vault": 1, "security": 1, "canteen": 1},
+   "litter": ["water_puddle", "blood_stain"],
+   "litter_density": 0.012,
+   "enemies": {"1": ["giant_rat", "hollow_clerk"], "2": ["hollow_clerk", "hollow_usher"], "3": ["hollow_clerk", "hollow_usher", "secbot_patrol"], "4": ["hollow_usher", "secbot_patrol", "combat_drone"], "5": ["secbot_patrol", "combat_drone", "hollow_usher"]},
+   "enter": ["White tiles, and a smell of vinegar and cold metal. A sign asks visitors to wait for an escort. You have waited long enough.", "The lights here are whiter than daylight. Under them everything looks like evidence."],
+   "notes": ["SAMPLE LOG. Series nine was stable for eleven days. On the twelfth it asked what day it was. Nobody had taught it to ask.", "REMINDER. Coats are to be left in the airlock. So are wedding rings, since last month. Do not ask why. You saw why."]
+  },
+  "factory": {
+   "name": "Factory",
+   "cell": 12,
+   "wall": "brick",
+   "floor": "concrete_cracked",
+   "corridor_floor": "metal_grate",
+   "corridor_w": 2,
+   "door": "metal",
+   "door_heavy": "blast",
+   "light": "amber",
+   "lamp": "lamp_floor",
+   "music": "dungeon_bunker",
+   "amb": "machinery",
+   "ambient": [0.25, 0.24, 0.24],
+   "dark": 13,
+   "junctions": 0.18,
+   "merge": 0.2,
+   "loops": 0.35,
+   "empty": 0.06,
+   "keys": ["dg_keycard_amber", "dg_keycard_red", "dg_keycard_grey"],
+   "lock_kinds": ["key", "switch", "switch"],
+   "switches": [["lever_panel", "Door control"], ["fuse_box", "Breaker box"]],
+   "floors": {"office": "wood_planks", "canteen": "tiles_dark", "control": "metal_plate"},
+   "walls": {"office": "plaster", "control": "concrete"},
+   "rooms": {"assembly": 4, "foundry": 2, "workshop": 3, "storage": 3, "depot": 2, "generator": 2, "office": 2, "canteen": 1.5, "washroom": 1, "security": 1, "control": 1.5, "vault": 0.7},
+   "litter": ["water_puddle", "blood_stain"],
+   "litter_density": 0.015,
+   "enemies": {"1": ["giant_rat", "slag_beetle"], "2": ["raider_scav", "raider_gunner", "slag_beetle"], "3": ["raider_gunner", "raider_bruiser", "secbot_patrol"], "4": ["raider_sniper", "secbot_patrol", "combat_drone"], "5": ["secbot_patrol", "combat_drone", "brute_warrior"]},
+   "enter": ["Somewhere below, a machine is still running. One, out of hundreds. You can feel it in your teeth.", "A time clock by the door, a rack of cards. Every card was stamped IN on the same morning. None was stamped OUT."],
+   "notes": ["PRODUCTION TARGET: 400 UNITS PER SHIFT. Chalked beneath, in a tired hand: of what, they never told us.", "NOTICE. The management reminds all hands that the line does not stop. If you stop, the line does not."]
+  },
+  "metro": {
+   "name": "Underground Station",
+   "cell": 12,
+   "wall": "concrete",
+   "floor": "tiles_dark",
+   "corridor_floor": "gravel",
+   "corridor_w": 2,
+   "door": "metal",
+   "door_heavy": "blast",
+   "light": "sodium",
+   "lamp": "lamp_floor",
+   "music": "dungeon_deep",
+   "amb": "cave_drips",
+   "ambient": [0.22, 0.23, 0.26],
+   "dark": 14,
+   "junctions": 0.2,
+   "merge": 0.22,
+   "loops": 0.35,
+   "empty": 0.08,
+   "keys": ["dg_keycard_amber", "dg_keycard_red", "dg_keycard_grey"],
+   "lock_kinds": ["key", "switch", "key"],
+   "switches": [["lever_panel", "Door control"], ["fuse_box", "Breaker box"]],
+   "floors": {"platform": "concrete", "office": "wood_planks", "generator": "metal_plate", "depot": "concrete_cracked"},
+   "walls": {"depot": "brick", "generator": "brick"},
+   "rooms": {"platform": 4, "ticket": 2, "depot": 2, "storage": 2, "generator": 1.5, "office": 1.5, "washroom": 1.5, "control": 1.5, "canteen": 1, "workshop": 1, "security": 1, "squat": 1.5},
+   "litter": ["water_puddle", "bone_pile", "blood_stain"],
+   "litter_density": 0.02,
+   "enemies": {"1": ["giant_rat", "wild_dog"], "2": ["wild_dog", "raider_scav", "raider_gunner"], "3": ["raider_gunner", "raider_bruiser", "raider_sniper"], "4": ["raider_bruiser", "raider_sniper", "tunnel_lurker"], "5": ["tunnel_lurker", "combat_drone", "raider_sniper"]},
+   "enter": ["The stairs go down further than a station should need. At the bottom the tiles spell a name with half its letters gone.", "Wind comes up the tunnel, steady, as if a train were always about to arrive."],
+   "notes": ["SERVICE NOTICE. Owing to an incident, trains are not running. Passengers are advised to remain on the platform. Passengers remained.", "LOST PROPERTY. One umbrella. One left glove. One child's satchel, name inside. Uncollected."]
+  },
+  "sewer": {
+   "name": "Sewers",
+   "cell": 11,
+   "wall": "brick",
+   "floor": "concrete_cracked",
+   "corridor_floor": "concrete_cracked",
+   "corridor_w": 2,
+   "wide": 0.85,
+   "channel": "water",
+   "door": "metal",
+   "door_heavy": "metal",
+   "light": "sick",
+   "lamp": "lamp_floor",
+   "lit": 0.75,
+   "music": "dungeon_deep",
+   "amb": "cave_drips",
+   "ambient": [0.21, 0.24, 0.24],
+   "dark": 15,
+   "junctions": 0.3,
+   "merge": 0.15,
+   "loops": 0.4,
+   "empty": 0.08,
+   "keys": ["dg_key_iron", "dg_key_brass", "dg_key_bone"],
+   "lock_kinds": ["key", "switch", "switch"],
+   "switches": [["valve_wheel", "Sluice wheel"], ["lever_panel", "Gate lever"]],
+   "up": "ladder_up",
+   "down": "ladder_down",
+   "floors": {"squat": "dirt", "storage": "concrete"},
+   "rooms": {"cistern": 3, "pump": 3, "sludge": 2, "storage": 2, "workshop": 1.5, "squat": 2, "nest": 2, "generator": 1, "office": 0.7},
+   "litter": ["water_puddle", "water_puddle", "bone_pile", "blood_stain"],
+   "litter_density": 0.035,
+   "enemies": {"1": ["giant_rat"], "2": ["giant_rat", "slag_beetle", "scavenger_desperate"], "3": ["slag_beetle", "mutant_hound", "tunnel_lurker"], "4": ["mutant_hound", "tunnel_lurker", "hollow_usher"], "5": ["tunnel_lurker", "brute_warrior", "mutant_hound"]},
+   "enter": ["The ladder ends in ankle-deep water and a smell you will be carrying for days.", "Brick vaults, older than the war. The water still knows which way is down."],
+   "notes": ["WATER BOARD. Flow readings, twice daily, in a neat column. The last entry is not a number. It says: something is swimming against it."]
+  },
+  "crypt": {
+   "name": "Crypt",
+   "stash": ["w_trunk_duffel", "w_crate_wood", "w_chest_locked"],
+   "stash_loot": ["corpse_civilian", "crate"],
+   "cell": 10,
+   "wall": "brick",
+   "floor": "cobble",
+   "corridor_floor": "cobble",
+   "door": "wood",
+   "door_heavy": "metal",
+   "light": "torch",
+   "lamp": "w_lantern",
+   "lit": 0.7,
+   "music": "dungeon_deep",
+   "amb": "cave_drips",
+   "ambient": [0.22, 0.22, 0.25],
+   "dark": 15,
+   "junctions": 0.2,
+   "merge": 0.1,
+   "loops": 0.25,
+   "empty": 0.08,
+   "keys": ["dg_key_iron", "dg_key_brass", "dg_key_bone"],
+   "lock_kinds": ["key", "key", "switch"],
+   "switches": [["lever_panel", "Counterweight lever"], ["valve_wheel", "Winch wheel"]],
+   "floors": {"embalming": "tiles_dark", "storage": "dirt", "ossuary": "dirt"},
+   "walls": {"ossuary": "rock", "tomb": "rock"},
+   "dim_lamps": ["w_lantern"],
+   "rooms": {"tomb": 4, "ossuary": 3, "chapel": 2, "shrine": 2, "embalming": 1.5, "storage": 1, "vault": 1, "cells": 1},
+   "litter": ["bone_pile", "bone_pile", "blood_stain", "water_puddle"],
+   "litter_density": 0.03,
+   "enemies": {"1": ["giant_rat", "hollow_clerk"], "2": ["giant_rat", "hollow_clerk", "hollow_usher"], "3": ["hollow_usher", "mutant_hound", "hollow_clerk"], "4": ["hollow_usher", "tunnel_lurker", "mutant_hound"], "5": ["tunnel_lurker", "hollow_usher", "brute_shaman"]},
+   "enter": ["Steps worn hollow in the middle by people carrying something heavy between them.", "It is quiet in the way a room is quiet when everyone in it is holding their breath."],
+   "notes": ["BURIAL REGISTER. The handwriting changes every few pages as the sextons change. The last sexton entered his own name, and the date, and left the cause blank."]
+  },
+  "cave": {
+   "name": "Caves",
+   "organic": true,
+   "daylight": true,
+   "secret_room": "hollow",
+   "stash": ["w_trunk_duffel", "w_crate_wood", "w_trunk_duffel"],
+   "stash_loot": ["corpse_civilian", "crate", "corpse_civilian"],
+   "cell": 12,
+   "wall": "rock",
+   "floor": "rock",
+   "corridor_floor": "rock",
+   "door": "wood",
+   "door_heavy": "wood",
+   "light": "glow",
+   "lamp": "w_lantern",
+   "lit": 0.45,
+   "corridor_lit": 0.25,
+   "music": "dungeon_deep",
+   "amb": "cave_drips",
+   "ambient": [0.31, 0.33, 0.36],
+   "dark": 16,
+   "junctions": 0.25,
+   "loops": 0.35,
+   "empty": 0.1,
+   "locks_max": 0,
+   "up": "ladder_up",
+   "down": "ladder_down",
+   "wobble": 2.4,
+   "tunnel_wide": 0.45,
+   "dim_lamps": ["mushroom_glow", "w_lantern"],
+   "floors": {"grotto": "mud", "nest": "dirt", "camp": "dirt"},
+   "rooms": {"cavern": 5, "nest": 3, "grotto": 3, "camp": 1.5, "ore": 1.5},
+   "litter": ["bone_pile", "water_puddle", "mushroom_glow"],
+   "litter_density": 0.03,
+   "enemies": {"1": ["giant_rat", "slag_beetle"], "2": ["giant_rat", "slag_beetle", "mutant_hound"], "3": ["slag_beetle", "mutant_hound", "tunnel_lurker"], "4": ["tunnel_lurker", "tusker", "slag_beetle"], "5": ["tunnel_lurker", "ash_bear", "tusker"]},
+   "enter": ["Daylight gives out after twenty paces. After forty you stop expecting it back.", "The rock sweats. Somewhere ahead, something large shifts its weight and is still again."],
+   "notes": []
+  },
+  "mine": {
+   "name": "Mine",
+   "organic": true,
+   "daylight": true,
+   "secret_room": "hollow",
+   "cell": 12,
+   "wall": "rock",
+   "floor": "dirt",
+   "corridor_floor": "gravel",
+   "door": "wood",
+   "door_heavy": "wood",
+   "light": "warm",
+   "lamp": "lamp_floor",
+   "lit": 0.5,
+   "corridor_lit": 0.3,
+   "music": "dungeon_deep",
+   "amb": "cave_drips",
+   "ambient": [0.25, 0.26, 0.28],
+   "dark": 15,
+   "junctions": 0.25,
+   "loops": 0.3,
+   "empty": 0.1,
+   "locks_max": 2,
+   "keys": ["dg_key_iron", "dg_key_brass", "dg_key_bone"],
+   "lock_kinds": ["key"],
+   "up": "ladder_up",
+   "down": "ladder_down",
+   "wobble": 1.4,
+   "tunnel_wide": 0.25,
+   "gates": 0.12,
+   "dim_lamps": ["w_lantern", "lamp_floor"],
+   "floors": {"cavern": "rock", "nest": "rock", "grotto": "mud"},
+   "rooms": {"gallery": 4, "oreface": 3, "cavern": 2, "foreman": 1.5, "powder": 1.2, "camp": 1, "nest": 1.5, "grotto": 1, "ore": 1},
+   "litter": ["bone_pile", "water_puddle"],
+   "litter_density": 0.02,
+   "enemies": {"1": ["giant_rat", "slag_beetle"], "2": ["slag_beetle", "raider_scav", "raider_gunner"], "3": ["raider_gunner", "raider_bruiser", "slag_beetle"], "4": ["brute_runt", "brute_warrior", "tunnel_lurker"], "5": ["brute_warrior", "brute_hurler", "brute_shaman", "tunnel_lurker"]},
+   "enter": ["The cage is gone from the shaft, but the ladder beside it holds. Mostly.", "Timber, coal dust, the ghost of a carbide lamp. Men worked here and counted the hours."],
+   "notes": ["SAFETY FIRST. 0 DAYS SINCE LAST ACCIDENT. The zero is painted on. It was never meant to be changed."]
+  }
+ },
+ "kinds": {
+  "junction": {
+   "name": "Crossing",
+   "props": []
+  },
+  "room": {
+   "name": "Room",
+   "props": [
+     {"p": ["w_crate_wood", "w_crate_wood", "crate", "crate_large", "w_crate_broken"], "at": "wall", "n": [1, 3]},
+     {"p": "barrel", "at": "corner", "n": [0, 2]},
+     {"p": ["rubble_pile", "scrap_pile"], "at": "wall", "n": [0, 1]}
+    ]
+  },
+  "entry": {
+   "name": "Entrance",
+   "lit_add": 0.3,
+   "enemy": 0.0,
+   "fill": 0.16,
+   "props": [
+     {"p": "notice_board", "at": "back", "n": 1, "ch": 0.7, "note": true},
+     {"p": "w_warning_light", "at": "wall", "n": 1, "ch": 0.5, "on": true},
+     {"p": ["w_crate_wood", "w_crate_wood", "crate", "crate_large", "w_crate_broken"], "at": "wall", "n": [0, 2]},
+     {"p": "barrel", "at": "corner", "n": [0, 1]}
+    ]
+  },
+  "exit": {
+   "name": "Stairwell",
+   "fill": 0.14,
+   "enemy": 0.7,
+   "props": [
+     {"p": ["w_crate_wood", "w_crate_wood", "crate", "crate_large", "w_crate_broken"], "at": "wall", "n": [0, 2]},
+     {"p": "w_warning_light", "at": "wall", "n": 1, "ch": 0.6, "on": true},
+     {"p": "barrel", "at": "corner", "n": [0, 2]}
+    ]
+  },
+  "final": {
+   "rich": true,
+   "name": "The far end",
+   "fill": 0.22,
+   "enemy": 1.3,
+   "props": [
+     {"p": ["w_chest_locked", "w_trunk_duffel"], "at": "back", "n": 1, "cache": true},
+     {"p": "w_flightcase", "at": "wall", "n": 1, "ch": 0.6},
+     {"p": ["w_crate_wood", "w_crate_wood", "crate", "crate_large", "w_crate_broken"], "at": "wall", "n": [1, 3]},
+     {"p": "w_lantern", "at": "wall", "n": 1, "on": true}
+    ],
+   "say": ["Nothing leads on from here. Whoever came this far stopped, and some of them stayed."]
+  },
+  "boss": {
+   "rich": true,
+   "name": "The last hall",
+   "big": true,
+   "fill": 0.1,
+   "enemy": 1.0,
+   "lit_add": 0.5,
+   "props": [
+     {"p": ["sandbags", "barricade"], "at": "center", "n": [2, 4]},
+     {"p": "w_floodlight", "at": "corner", "n": [1, 2], "on": true},
+     {"p": ["w_trunk_duffel", "w_chest_locked"], "at": "back", "n": 1, "cache": true},
+     {"p": "w_medkit_box", "at": "wall", "n": 1}
+    ]
+  },
+  "barracks": {
+   "hall": true,
+   "name": "Barracks",
+   "min": [5, 4],
+   "max": 2,
+   "props": [
+     {"p": "bunk", "at": "rows", "n": 8, "off": 0, "step": 3, "gap": 1, "axis": "x"},
+     {"p": "locker", "at": "wall", "n": [1, 3], "c": "locker", "names": ["Locker", "Staff locker", "Dented locker"]},
+     {"p": "w_trunk_duffel", "at": "wall", "n": 1, "ch": 0.6},
+     {"p": "table", "at": "center", "n": 1, "ch": 0.7, "with": {"p": "chair"}},
+     {"p": "footlocker", "at": "wall", "n": [0, 2], "c": "footlocker_military", "c_hi": "footlocker_military"}
+    ],
+   "say": ["Bunks made up tight enough to bounce a token on. Nobody has slept in them for a hundred years.", "A dormitory. Boots are still lined up under two of the bunks."]
+  },
+  "armoury": {
+   "rich": true,
+   "name": "Armoury",
+   "min": [4, 4],
+   "max": 1,
+   "where": "dead",
+   "vault": true,
+   "door": "metal",
+   "enemy": 0.6,
+   "props": [
+     {"p": "locker", "at": "back", "n": [1, 2], "c": "pool_weapons_civ", "c_hi": "pool_weapons_mil", "names": ["Arms locker"]},
+     {"p": "w_ammo_box", "at": "wall", "n": [1, 3]},
+     {"p": "w_trunk_duffel", "at": "wall", "n": 1},
+     {"p": "shelf", "at": "wall", "n": [1, 2], "c": "pool_ammo", "c_hi": "pool_ammo_mil", "names": ["Ammunition shelf"]},
+     {"p": "workbench", "at": "wall", "n": 1, "ch": 0.5, "station": "workbench"},
+     {"p": "w_flightcase", "at": "wall", "n": 1, "ch": 0.5},
+     {"p": "sandbags", "at": "center", "n": 1, "ch": 0.4}
+    ],
+   "say": ["Racks, mostly empty. Whoever emptied them signed for nothing."]
+  },
+  "storage": {
+   "hall": true,
+   "name": "Store room",
+   "min": [4, 4],
+   "max": 3,
+   "enemy": 0.8,
+   "fill": 0.42,
+   "props": [
+     {"p": ["shelf", "shelf", "shelf_empty"], "at": "rows", "n": 10, "step": 3, "off": 1, "inset": 1, "c": "crate", "cch": 0.35, "names": ["Storage shelf"]},
+     {"p": ["w_crate_wood", "w_crate_wood", "crate", "crate_large", "w_crate_broken"], "at": "wall", "n": [2, 4]},
+     {"p": "barrel", "at": "corner", "n": [1, 2]},
+     {"p": "sack_pile", "at": "wall", "n": [0, 2], "c": "pool_food", "cch": 0.6, "names": ["Sacks"]},
+     {"p": "w_crate_bottles", "at": "wall", "n": 1, "ch": 0.4}
+    ],
+   "say": ["Shelves to the ceiling. Most of what they held has been carried off or eaten.", "Stores. The labels have faded to the colour of the boxes."]
+  },
+  "canteen": {
+   "hall": true,
+   "name": "Canteen",
+   "min": [5, 5],
+   "max": 1,
+   "where": "main",
+   "props": [
+     {"p": "table", "at": "rows", "n": 6, "step": 3, "off": 2, "gap": 2, "inset": 1, "axis": "x"},
+     {"p": "stove", "at": "back", "n": 1},
+     {"p": "w_fridge", "at": "back", "n": 1},
+     {"p": "counter", "at": "back", "n": 1},
+     {"p": "sink", "at": "wall", "n": 1},
+     {"p": "cooking_pot", "at": "wall", "n": 1, "ch": 0.5, "station": "campfire"},
+     {"p": "chair", "at": "center", "n": [2, 5]},
+     {"p": "w_crate_bottles", "at": "wall", "n": 1, "ch": 0.5}
+    ],
+   "say": ["Long tables, a serving hatch. A menu board still offers soup on Thursdays."]
+  },
+  "generator": {
+   "name": "Plant room",
+   "min": [5, 4],
+   "max": 1,
+   "light": "amber",
+   "props": [
+     {"p": ["generator", "w_generator"], "at": "mid", "n": 1, "name": "Generator", "desc": "Cold. The fuel gauge has stuck at a quarter."},
+     {"p": "generator", "at": "center", "n": 1, "ch": 0.5},
+     {"p": "transformer", "at": "back", "n": [1, 2]},
+     {"p": "fuse_box", "at": "wall", "n": 1},
+     {"p": "pipe_cluster", "at": "wall", "n": [1, 2]},
+     {"p": "valve_wheel", "at": "wall", "n": [0, 2]},
+     {"p": "w_toolbox", "at": "wall", "n": 1},
+     {"p": "barrel", "at": "corner", "n": [1, 3]}
+    ],
+   "say": ["The machines here are cold, but they were greased not long ago.", "A plant room. The floor is black with a century of oil."]
+  },
+  "office": {
+   "name": "Office",
+   "min": [4, 4],
+   "max": 2,
+   "small": true,
+   "props": [
+     {"p": "desk", "at": "back", "n": 1, "c": "desk", "with": {"p": "chair"}},
+     {"p": "w_desk_lamp", "at": "wall", "n": 1, "ch": 0.7},
+     {"p": "shelf", "at": "wall", "n": [1, 2], "c": "pool_books", "cch": 0.5, "names": ["Bookshelf", "File shelf"]},
+     {"p": "safe", "at": "corner", "n": 1, "ch": 0.45, "c": "safe", "lock": [30, 45]},
+     {"p": "locker", "at": "wall", "n": [0, 1], "c": "locker"},
+     {"p": "wall_clock_post", "at": "back", "n": 1, "ch": 0.4, "name": "Clock", "desc": "Stopped."}
+    ],
+   "say": ["An office. Somebody tidied the desk before they left it for good."]
+  },
+  "control": {
+   "name": "Control room",
+   "min": [5, 4],
+   "max": 1,
+   "light": "green",
+   "props": [
+     {"p": ["console", "console", "console_broken"], "at": "back", "n": [2, 3], "name": "Control desk"},
+     {"p": "desk_terminal", "at": "wall", "n": 1, "name": "Terminal", "desc": "The cursor blinks on an empty line."},
+     {"p": "server_rack", "at": "wall", "n": [1, 3]},
+     {"p": "chair", "at": "center", "n": [1, 2]},
+     {"p": "wall_clock_post", "at": "wall", "n": 1, "ch": 0.5, "name": "Clock", "desc": "Stopped."},
+     {"p": "fuse_box", "at": "wall", "n": 1, "ch": 0.5}
+    ],
+   "say": ["Rows of dials, most of them dark. Two needles still tremble."]
+  },
+  "infirmary": {
+   "hall": true,
+   "name": "Sick bay",
+   "min": [5, 4],
+   "max": 1,
+   "floor": "tiles_clinic",
+   "props": [
+     {"p": "bed_hospital", "at": "rows", "n": 6, "off": 0, "step": 3, "gap": 1, "axis": "x"},
+     {"p": "iv_stand", "at": "center", "n": [1, 2]},
+     {"p": "medical_cabinet", "at": "wall", "n": [1, 2], "c": "medicine_cabinet", "lock": [0, 0]},
+     {"p": "w_medkit_box", "at": "wall", "n": 1},
+     {"p": "sink", "at": "wall", "n": 1},
+     {"p": "operating_table", "at": "center", "n": 1, "ch": 0.4},
+     {"p": "desk", "at": "wall", "n": 1, "ch": 0.5, "c": "desk"}
+    ],
+   "say": ["Beds with the sheets pulled square. One of them has straps."]
+  },
+  "washroom": {
+   "name": "Washroom",
+   "min": [3, 3],
+   "max": 1,
+   "small": true,
+   "floor": "tiles_clinic",
+   "enemy": 0.5,
+   "props": [
+     {"p": "toilet", "at": "back", "n": [2, 3]},
+     {"p": "sink", "at": "wall", "n": [1, 2]},
+     {"p": "water_puddle", "at": "any", "n": [1, 2]},
+     {"p": "locker", "at": "wall", "n": [0, 1], "c": "locker"}
+    ]
+  },
+  "security": {
+   "name": "Guard post",
+   "min": [4, 4],
+   "max": 1,
+   "where": "main",
+   "enemy": 1.5,
+   "props": [
+     {"p": ["desk_terminal", "console"], "at": "back", "n": 1, "name": "Monitor desk", "desc": "Six screens. Five show empty corridors."},
+     {"p": "locker", "at": "wall", "n": [1, 2], "c": "footlocker_military", "lock": [25, 40], "names": ["Arms locker"]},
+     {"p": "w_ammo_box", "at": "wall", "n": 1},
+     {"p": "sandbags", "at": "center", "n": [1, 2]},
+     {"p": "chair", "at": "center", "n": 1},
+     {"p": "turret_base", "at": "corner", "n": 1, "ch": 0.3, "name": "Turret mount", "desc": "The gun was unbolted long ago."}
+    ],
+   "say": ["A guard post. The duty roster on the wall ends in the middle of a week."]
+  },
+  "vault": {
+   "rich": true,
+   "name": "Strongroom",
+   "min": [4, 4],
+   "max": 1,
+   "where": "dead",
+   "vault": true,
+   "small": true,
+   "enemy": 0.3,
+   "props": [
+     {"p": "safe", "at": "back", "n": [1, 2], "c": "safe", "lock": [35, 50]},
+     {"p": "w_chest_locked", "at": "wall", "n": 1},
+     {"p": "w_flightcase", "at": "wall", "n": 1},
+     {"p": "shelf", "at": "wall", "n": 1, "c": "pool_valuables", "names": ["Deposit shelf"]},
+     {"p": "w_trunk_duffel", "at": "wall", "n": 1, "ch": 0.5}
+    ],
+   "say": ["A strongroom. The dust on the floor has no footprints in it but yours."]
+  },
+  "workshop": {
+   "hall": true,
+   "name": "Workshop",
+   "min": [4, 4],
+   "max": 2,
+   "props": [
+     {"p": ["workbench", "w_workbench"], "at": "back", "n": 1, "station": "workbench", "name": "Workbench"},
+     {"p": "w_toolbox", "at": "wall", "n": [1, 2]},
+     {"p": "shelf", "at": "wall", "n": [1, 2], "c": "pool_tools", "c_hi": "pool_components", "cch": 0.6, "names": ["Parts shelf"]},
+     {"p": "machine_press", "at": "wall", "n": 1, "ch": 0.6},
+     {"p": "scrap_pile", "at": "wall", "n": [0, 2]},
+     {"p": "barrel", "at": "corner", "n": [0, 2]},
+     {"p": ["w_crate_wood", "w_crate_wood", "crate", "crate_large", "w_crate_broken"], "at": "wall", "n": [0, 2]}
+    ],
+   "say": ["A workshop. Half a repair lies on the bench, waiting for a part."]
+  },
+  "cells": {
+   "name": "Holding cells",
+   "min": [5, 4],
+   "max": 1,
+   "wall": "brick",
+   "props": [
+     {"p": "bed", "at": "rows", "n": 6, "off": 0, "step": 3, "gap": 2, "axis": "x"},
+     {"p": "toilet", "at": "wall", "n": [1, 3]},
+     {"p": "bone_pile", "at": "any", "n": [1, 3]},
+     {"p": "desk", "at": "wall", "n": 1, "c": "desk", "ch": 0.6},
+     {"p": "bone_pile", "at": "wall", "n": 1, "name": "Old bones", "text": ["A skeleton sits against the wall with its knees drawn up. Scratched into the plaster beside it are tally marks in groups of five. They stop at four hundred and twelve.", "Bones in the rags of a uniform. One hand still holds a tin cup. Under the cot somebody has scratched: THEY SAID THREE DAYS."]}
+    ],
+   "say": ["Cells. The doors were taken off their hinges long ago. It did not help whoever was inside."]
+  },
+  "lab": {
+   "hall": true,
+   "name": "Laboratory",
+   "min": [5, 4],
+   "max": 2,
+   "floor": "tiles_clinic",
+   "light": "lab",
+   "props": [
+     {"p": "specimen_tank", "at": "back", "n": [2, 4], "name": "Culture tank", "desc": "Lit fluid, and in it something pale that turns slowly."},
+     {"p": "desk_terminal", "at": "wall", "n": 1, "name": "Lab terminal", "desc": "A results table. Every row ends in the word INCONCLUSIVE."},
+     {"p": "operating_table", "at": "center", "n": 1, "ch": 0.6},
+     {"p": "medical_cabinet", "at": "wall", "n": 1, "c": "lab", "lock": [0, 0]},
+     {"p": "shelf", "at": "wall", "n": [1, 2], "c": "pool_chemicals", "cch": 0.6, "names": ["Reagent shelf"]},
+     {"p": "sink", "at": "wall", "n": 1},
+     {"p": "w_flightcase", "at": "wall", "n": 1, "ch": 0.5},
+     {"p": "iv_stand", "at": "center", "n": 1, "ch": 0.4}
+    ],
+   "say": ["Glassware, most of it whole. Somebody labelled every bottle and then stopped labelling.", "A laboratory. The air tastes faintly of vinegar."]
+  },
+  "cryo": {
+   "name": "Cold room",
+   "min": [5, 4],
+   "max": 1,
+   "min_danger": 2,
+   "floor": "metal_plate",
+   "light": "blue",
+   "props": [
+     {"p": ["cryo_pod", "cryo_pod", "cryo_pod_open"], "at": "rows", "n": 8, "off": 1, "step": 3, "gap": 1, "axis": "x", "name": "Sleep pod", "desc": "Frost on the inside of the glass. A shape under it, very still."},
+     {"p": "console", "at": "back", "n": 1, "name": "Pod monitor", "desc": "Eleven of twelve lamps are red."},
+     {"p": "server_rack", "at": "wall", "n": [1, 2]},
+     {"p": "medical_cabinet", "at": "wall", "n": 1, "c": "pool_meds_rare", "lock": [30, 40]}
+    ],
+   "say": ["It is colder here. The pods hum on one note, like people breathing in their sleep."]
+  },
+  "server": {
+   "name": "Machine room",
+   "min": [4, 4],
+   "max": 1,
+   "floor": "metal_grate",
+   "light": "blue",
+   "props": [
+     {"p": "server_rack", "at": "rows", "n": 12, "off": 1, "step": 2, "gap": 0, "inset": 1},
+     {"p": "console", "at": "back", "n": 1, "name": "Operator desk"},
+     {"p": "w_flightcase", "at": "wall", "n": 1, "ch": 0.6},
+     {"p": "fuse_box", "at": "wall", "n": 1}
+    ],
+   "say": ["Cabinets of relays tick over in the dark, still counting something."]
+  },
+  "pump": {
+   "hall": true,
+   "name": "Pump room",
+   "min": [5, 4],
+   "max": 2,
+   "floor": "metal_plate",
+   "props": [
+     {"p": "pipe_cluster", "at": "rows", "n": 4, "off": 1, "step": 4, "gap": 2, "name": "Pump set", "desc": "Stopped in mid-stroke."},
+     {"p": "water_tank", "at": "mid", "n": 1, "ch": 0.5},
+     {"p": "valve_wheel", "at": "wall", "n": [1, 3], "name": "Valve", "desc": "Rusted open."},
+     {"p": "water_pump", "at": "wall", "n": 1},
+     {"p": "w_toolbox", "at": "wall", "n": 1},
+     {"p": "barrel", "at": "corner", "n": [1, 2]},
+     {"p": "water_puddle", "at": "any", "n": [2, 4]}
+    ],
+   "say": ["Pumps the size of carts. Water still drips somewhere behind them."]
+  },
+  "cistern": {
+   "name": "Cistern",
+   "min": [7, 6],
+   "max": 2,
+   "big": true,
+   "pool": "water",
+   "floor": "concrete_cracked",
+   "fill": 0.12,
+   "props": [
+     {"p": "valve_wheel", "at": "wall", "n": [1, 2], "name": "Sluice wheel"},
+     {"p": "pipe_cluster", "at": "wall", "n": [1, 2]},
+     {"p": "barrel", "at": "corner", "n": [1, 2]},
+     {"p": "w_crate_broken", "at": "wall", "n": 1, "ch": 0.5}
+    ],
+   "say": ["Black water in a basin, a walkway around it. The surface does not move, and then it does."]
+  },
+  "sludge": {
+   "name": "Settling tank",
+   "min": [6, 6],
+   "max": 1,
+   "min_danger": 2,
+   "pool": "toxic",
+   "floor": "concrete_cracked",
+   "fill": 0.12,
+   "light": "sick",
+   "props": [
+     {"p": "barrel_toxic", "at": "wall", "n": [2, 4]},
+     {"p": "pipe_cluster", "at": "wall", "n": 1},
+     {"p": "valve_wheel", "at": "wall", "n": 1},
+     {"p": "w_warning_light", "at": "wall", "n": 1, "on": true}
+    ],
+   "say": ["The basin glows a little. You would rather it did not."]
+  },
+  "squat": {
+   "name": "Squatters' den",
+   "min": [4, 4],
+   "max": 1,
+   "where": "side",
+   "props": [
+     {"p": "bed", "at": "back", "n": [1, 2]},
+     {"p": "w_barrel_stove", "at": "center", "n": 1, "on": true},
+     {"p": "sack_pile", "at": "wall", "n": [1, 2], "c": "wl_cache", "names": ["Bundle"]},
+     {"p": "w_crate_bottles", "at": "wall", "n": 1},
+     {"p": "w_lantern", "at": "wall", "n": 1, "on": true},
+     {"p": "cooking_pot", "at": "wall", "n": 1, "ch": 0.5, "station": "campfire"},
+     {"p": "bone_pile", "at": "any", "n": [0, 2]}
+    ],
+   "say": ["Somebody lived down here. Blankets, a stove made from a barrel, a calendar scratched into the wall."]
+  },
+  "platform": {
+   "name": "Platform",
+   "min": [6, 4],
+   "max": 2,
+   "big": true,
+   "where": "main",
+   "fill": 0.2,
+   "props": [
+     {"p": "bench", "at": "rows", "n": 8, "off": 2, "step": 4, "gap": 3, "axis": "auto"},
+     {"p": "notice_board", "at": "back", "n": 1, "name": "Timetable", "text": ["DEPARTURES. Every line ends in the same word, set in white letters that have yellowed: SUSPENDED."]},
+     {"p": "wall_clock_post", "at": "back", "n": [1, 2], "name": "Station clock", "desc": "Both hands hang at six."},
+     {"p": ["w_vending", "w_newsbox"], "at": "wall", "n": [1, 2]},
+     {"p": "sign_post", "at": "wall", "n": 1, "ch": 0.5},
+     {"p": ["w_crate_wood", "w_crate_wood", "crate", "crate_large", "w_crate_broken"], "at": "wall", "n": [0, 3]},
+     {"p": "w_phonebooth", "at": "wall", "n": 1, "ch": 0.4}
+    ],
+   "say": ["A platform. The rails run off into the dark in both directions and nothing comes along them."]
+  },
+  "ticket": {
+   "name": "Ticket hall",
+   "min": [5, 4],
+   "max": 1,
+   "props": [
+     {"p": "counter", "at": "back", "n": [2, 3], "name": "Ticket counter", "desc": "The blind is down."},
+     {"p": "printer_terminal", "at": "wall", "n": [1, 2], "name": "Ticket machine", "desc": "EXACT FARE ONLY."},
+     {"p": "bench", "at": "center", "n": [1, 2]},
+     {"p": "w_newsbox", "at": "wall", "n": 1},
+     {"p": "w_vending", "at": "wall", "n": 1},
+     {"p": "safe", "at": "corner", "n": 1, "ch": 0.4, "c": "pool_coins", "lock": [30, 40]}
+    ],
+   "say": ["Turnstiles, a ticket window. A sign asks travellers to keep their documents ready."]
+  },
+  "depot": {
+   "name": "Depot",
+   "min": [6, 5],
+   "max": 2,
+   "big": true,
+   "fill": 0.4,
+   "props": [
+     {"p": "cargo_container", "at": "center", "n": 1, "ch": 0.5},
+     {"p": ["crate_large", "w_crate_wood"], "at": "rows", "n": 8, "off": 1, "step": 3, "gap": 1},
+     {"p": "barrel", "at": "corner", "n": [2, 4]},
+     {"p": "w_toolbox", "at": "wall", "n": 1},
+     {"p": "w_floodlight", "at": "corner", "n": 1, "ch": 0.6},
+     {"p": "w_flightcase", "at": "wall", "n": 1, "ch": 0.5},
+     {"p": "scrap_pile", "at": "wall", "n": [1, 2]}
+    ],
+   "say": ["A depot. Goods that were never collected, stacked by people who expected to come back on Monday."]
+  },
+  "assembly": {
+   "name": "Shop floor",
+   "min": [7, 5],
+   "max": 2,
+   "big": true,
+   "fill": 0.3,
+   "light": "amber",
+   "props": [
+     {"p": "conveyor", "at": "rows", "n": 6, "off": 2, "step": 4, "gap": 1, "axis": "auto"},
+     {"p": "machine_press", "at": "wall", "n": [2, 4]},
+     {"p": "crate_large", "at": "wall", "n": [1, 3]},
+     {"p": "w_floodlight", "at": "corner", "n": 1, "ch": 0.6},
+     {"p": "scrap_pile", "at": "wall", "n": [1, 2]},
+     {"p": "w_toolbox", "at": "wall", "n": 1},
+     {"p": "barrel", "at": "corner", "n": [1, 3]}
+    ],
+   "say": ["The line stopped with work still on it. Every station has a half-made thing waiting."]
+  },
+  "foundry": {
+   "name": "Foundry",
+   "min": [5, 5],
+   "max": 1,
+   "floor": "metal_grate",
+   "light": "torch",
+   "props": [
+     {"p": "fire_barrel", "at": "center", "n": [1, 2], "name": "Slag pot", "desc": "Still warm. Something keeps it warm."},
+     {"p": "machine_press", "at": "back", "n": [1, 2]},
+     {"p": "pipe_cluster", "at": "wall", "n": [1, 2]},
+     {"p": "scrap_pile", "at": "wall", "n": [1, 3]},
+     {"p": "barrel", "at": "corner", "n": [1, 3]},
+     {"p": "w_toolbox", "at": "wall", "n": 1}
+    ],
+   "say": ["Heat comes off the floor. Nobody should be feeding these fires, and somebody is."]
+  },
+  "tomb": {
+   "hall": true,
+   "name": "Tomb",
+   "min": [4, 4],
+   "max": 3,
+   "props": [
+     {"p": "grave_marker", "at": "rows", "n": 8, "off": 1, "step": 2, "gap": 1, "axis": "auto", "solid": true},
+     {"p": "statue_broken", "at": "mid", "n": 1, "ch": 0.4},
+     {"p": "w_chest_locked", "at": "back", "n": 1, "ch": 0.5, "name": "Burial chest"},
+     {"p": "bone_pile", "at": "any", "n": [1, 3]},
+     {"p": "w_lantern", "at": "wall", "n": 1, "ch": 0.6, "on": true},
+     {"p": "corpse_bag", "at": "wall", "n": [0, 2]}
+    ],
+   "say": ["Names cut in stone, then names cut in wood, then names in chalk. Then no names.", "The newest graves are the shallowest."]
+  },
+  "ossuary": {
+   "hall": true,
+   "name": "Ossuary",
+   "min": [4, 4],
+   "max": 2,
+   "fill": 0.3,
+   "props": [
+     {"p": "shelf_empty", "at": "rows", "n": 8, "off": 1, "step": 3, "name": "Bone shelf", "desc": "Skulls, sorted by size. Somebody dusted them."},
+     {"p": "bone_pile", "at": "any", "n": [4, 8]},
+     {"p": "sack_pile", "at": "wall", "n": [1, 2], "c": "corpse_civilian", "names": ["Burial bundle"]},
+     {"p": "w_lantern", "at": "wall", "n": 1, "ch": 0.5, "on": true}
+    ],
+   "say": ["Bones stacked like firewood, long bones to the left. It was done with care."]
+  },
+  "chapel": {
+   "name": "Chapel",
+   "min": [5, 5],
+   "max": 1,
+   "big": true,
+   "where": "main",
+   "floor": "carpet_red",
+   "light": "warm",
+   "fill": 0.26,
+   "props": [
+     {"p": "bench", "at": "rows", "n": 8, "off": 3, "step": 2, "gap": 1, "inset": 1, "axis": "x"},
+     {"p": "table", "at": "back", "n": 1, "name": "Altar", "c": "pool_valuables"},
+     {"p": "statue_broken", "at": "corner", "n": 1, "ch": 0.6},
+     {"p": "w_lantern", "at": "wall", "n": [1, 2], "on": true},
+     {"p": "notice_board", "at": "wall", "n": 1, "ch": 0.4, "name": "Hymn board", "text": ["The numbers of three hymns, and under them in pencil: WE SANG THEM ALL. THEN WE SANG THEM AGAIN."]}
+    ],
+   "say": ["Pews, an altar. Wax has run down the stone and set like a frozen stream."]
+  },
+  "shrine": {
+   "name": "Shrine",
+   "min": [3, 3],
+   "max": 1,
+   "where": "dead",
+   "small": true,
+   "light": "torch",
+   "enemy": 0.5,
+   "props": [
+     {"p": "statue_broken", "at": "mid", "n": 1},
+     {"p": "w_lantern", "at": "wall", "n": [1, 2], "on": true},
+     {"p": "sack_pile", "at": "wall", "n": 1, "c": "pool_valuables", "names": ["Offerings"]},
+     {"p": "bone_pile", "at": "any", "n": [1, 2]},
+     {"p": "grave_marker", "at": "wall", "n": [0, 2]}
+    ],
+   "say": ["Somebody still comes here. The lamp oil is fresh and the offerings are not dusty."]
+  },
+  "embalming": {
+   "name": "Preparation room",
+   "min": [4, 4],
+   "max": 1,
+   "floor": "tiles_dark",
+   "props": [
+     {"p": "operating_table", "at": "center", "n": 1, "name": "Slab"},
+     {"p": "shelf", "at": "wall", "n": [1, 2], "c": "pool_chemicals", "cch": 0.5, "names": ["Jar shelf"]},
+     {"p": "sink", "at": "wall", "n": 1},
+     {"p": "corpse_bag", "at": "wall", "n": [1, 3]},
+     {"p": "medical_cabinet", "at": "wall", "n": 1, "c": "medicine_cabinet", "ch": 0.6}
+    ],
+   "say": ["A slab with a gutter around it. The jars on the shelf are labelled in a fine, patient hand."]
+  },
+  "secret": {
+   "rich": true,
+   "name": "Hidden room",
+   "min": [3, 3],
+   "small": true,
+   "enemy": 0.0,
+   "fill": 0.3,
+   "props": [
+     {"p": ["w_trunk_duffel", "w_chest_locked"], "at": "back", "n": 1, "cache": true},
+     {"p": "w_flightcase", "at": "wall", "n": 1, "ch": 0.6},
+     {"p": "w_ammo_box", "at": "wall", "n": 1, "ch": 0.6},
+     {"p": "w_medkit_box", "at": "wall", "n": 1, "ch": 0.5},
+     {"p": "bed", "at": "wall", "n": 1, "ch": 0.5},
+     {"p": "w_lantern", "at": "wall", "n": 1, "light_off": true, "name": "Cold lantern", "desc": "Burnt dry a long time ago."},
+     {"p": "bone_pile", "at": "wall", "n": 1, "name": "Old bones", "text": ["Whoever walled themselves in here had food for a month and a pistol with one round. The pistol is gone. The round was not wasted on anyone else.", "A skeleton on a cot, hands folded. On the wall above it, scratched small and neat: I HEARD THEM CALL THE NUMBERS. I DID NOT ANSWER TO MINE.", "Bones under a blanket. Beside them a ledger, every page ruled and every line filled with the same sentence: THEY WILL HAVE STOPPED LOOKING BY NOW."]}
+    ],
+   "say": ["Nobody has breathed this air in a very long time. Somebody shut themselves in here on purpose."]
+  },
+  "hollow": {
+   "rich": true,
+   "name": "Hidden hollow",
+   "small": true,
+   "enemy": 0.0,
+   "fill": 0.3,
+   "props": [
+     {"p": ["w_trunk_duffel", "w_chest_locked"], "at": "wall", "n": 1, "cache": true},
+     {"p": "sack_pile", "at": "wall", "n": 1, "c": "wl_cache_good", "names": ["Oilcloth bundle"]},
+     {"p": "w_ammo_box", "at": "wall", "n": 1, "ch": 0.5},
+     {"p": "w_lantern", "at": "wall", "n": 1, "light_off": true, "name": "Cold lantern", "desc": "Burnt dry a long time ago."},
+     {"p": "bone_pile", "at": "wall", "n": 1, "name": "Old bones", "text": ["Somebody crawled in here, pulled the rocks in after them and waited for it to be over. In a way it was.", "A skeleton sits against the rock with a pack between its knees. It stacked the stones from the inside."]}
+    ],
+   "say": ["The air is stale and very still. Nothing has come in here since the stones were stacked."]
+  },
+  "cavern": {
+   "name": "Cavern",
+   "max": 9,
+   "fill": 0.2,
+   "props": [
+     {"p": ["rock_small", "rock_small", "rubble_pile"], "at": "wall", "n": [1, 4]},
+     {"p": "rock_large", "at": "wall", "n": [0, 1]},
+     {"p": "mushroom_glow", "at": "wall", "n": [0, 3]},
+     {"p": "bone_pile", "at": "any", "n": [0, 2]},
+     {"p": "water_puddle", "at": "any", "n": [0, 2]},
+     {"p": "sack_pile", "at": "wall", "n": 1, "ch": 0.4, "c": "wl_cache", "names": ["Abandoned pack", "Rotten rucksack"]},
+     {"p": "w_crate_broken", "at": "wall", "n": 1, "ch": 0.3},
+     {"p": "bone_pile", "at": "wall", "n": 1, "ch": 0.3, "c": "corpse_civilian", "names": ["Remains"]}
+    ],
+   "say": ["The roof is lost in the dark. Water ticks somewhere, patient as a clock."]
+  },
+  "nest": {
+   "name": "Nest",
+   "max": 3,
+   "enemy": 1.7,
+   "fill": 0.2,
+   "props": [
+     {"p": "bone_pile", "at": "any", "n": [4, 8]},
+     {"p": "sack_pile", "at": "wall", "n": 1, "c": "corpse_civilian", "names": ["Gnawed satchel"]},
+     {"p": "blood_stain", "at": "any", "n": [1, 3]},
+     {"p": "rock_small", "at": "wall", "n": [0, 2]},
+     {"p": "bone_pile", "at": "wall", "n": 1, "ch": 0.6, "name": "Old bones", "text": ["A scavenger, by the boots. The pack was opened from the outside, by teeth."]}
+    ],
+   "say": ["It smells of wet fur and old meat. The floor is trodden smooth by a great many feet, none of them shod."]
+  },
+  "grotto": {
+   "name": "Fungus grotto",
+   "max": 2,
+   "light": "glow",
+   "lit_add": 0.6,
+   "fill": 0.25,
+   "props": [
+     {"p": "mushroom_glow", "at": "any", "n": [5, 9]},
+     {"p": ["w_mushrooms", "w_stump_fungus"], "at": "wall", "n": [1, 3]},
+     {"p": "water_puddle", "at": "any", "n": [1, 3]},
+     {"p": "rock_small", "at": "wall", "n": [0, 2]}
+    ],
+   "say": ["Pale light without a lamp. The mushrooms turn their caps a little as you pass, or the draught turns them."]
+  },
+  "camp": {
+   "name": "Old camp",
+   "max": 1,
+   "where": "dead",
+   "enemy": 0.4,
+   "fill": 0.3,
+   "props": [
+     {"p": "tent", "at": "center", "n": 1},
+     {"p": "campfire", "at": "center", "n": 1, "light_off": true, "name": "Cold fire", "desc": "Ash, and a tin can with the label burnt off."},
+     {"p": "w_crate_wood", "at": "wall", "n": [1, 2]},
+     {"p": "sack_pile", "at": "wall", "n": 1, "c": "wl_cache_good", "names": ["Bedroll and pack"]},
+     {"p": "w_lantern", "at": "wall", "n": 1, "on": true},
+     {"p": "w_crate_bottles", "at": "wall", "n": 1, "ch": 0.5}
+    ],
+   "say": ["Somebody camped here and meant to come back. The bedroll is still rolled."]
+  },
+  "ore": {
+   "name": "Ore chamber",
+   "max": 2,
+   "min_danger": 2,
+   "light": "sick",
+   "fill": 0.25,
+   "props": [
+     {"p": ["w_rock_uranium", "rock_large"], "at": "wall", "n": [1, 3]},
+     {"p": "rock_small", "at": "wall", "n": [1, 3]},
+     {"p": "rubble_pile", "at": "wall", "n": [1, 2]},
+     {"p": "w_toolbox", "at": "wall", "n": 1, "ch": 0.5},
+     {"p": "barrel_toxic", "at": "wall", "n": [0, 2]}
+    ],
+   "say": ["Yellow veins in the rock. Your teeth itch."],
+   "rad": 2
+  },
+  "gallery": {
+   "name": "Gallery",
+   "max": 5,
+   "fill": 0.25,
+   "props": [
+     {"p": ["w_crate_wood", "w_crate_wood", "crate", "crate_large", "w_crate_broken"], "at": "wall", "n": [1, 3]},
+     {"p": "lamp_floor", "at": "wall", "n": 1, "ch": 0.6},
+     {"p": "w_toolbox", "at": "wall", "n": 1, "ch": 0.5},
+     {"p": "barrel", "at": "wall", "n": [0, 2]},
+     {"p": "rubble_pile", "at": "wall", "n": [1, 2]},
+     {"p": "scrap_pile", "at": "wall", "n": [0, 1]}
+    ],
+   "say": ["Pit props hold the roof, most of them. The newest are a hundred years old."]
+  },
+  "oreface": {
+   "name": "Working face",
+   "max": 3,
+   "fill": 0.28,
+   "props": [
+     {"p": ["rubble_large", "rock_large"], "at": "wall", "n": [1, 2]},
+     {"p": "rubble_pile", "at": "wall", "n": [2, 4]},
+     {"p": "w_toolbox", "at": "wall", "n": 1},
+     {"p": "crate", "at": "wall", "n": [0, 2]},
+     {"p": "w_floodlight", "at": "wall", "n": 1, "ch": 0.4},
+     {"p": "bone_pile", "at": "wall", "n": 1, "ch": 0.4, "name": "Old bones", "text": ["A miner, lamp still on the helmet. The pick lies where the hands let go of it."]}
+    ],
+   "say": ["The seam ends here. So did the shift, by the look of the tools."]
+  },
+  "foreman": {
+   "name": "Foreman's hut",
+   "min": [4, 4],
+   "max": 1,
+   "built": true,
+   "wall": "wood",
+   "floor": "wood_planks",
+   "small": true,
+   "lit_add": 0.4,
+   "light": "warm",
+   "props": [
+     {"p": "desk", "at": "back", "n": 1, "c": "desk", "with": {"p": "chair"}},
+     {"p": "locker", "at": "wall", "n": 1, "c": "locker"},
+     {"p": "safe", "at": "corner", "n": 1, "ch": 0.5, "c": "safe", "lock": [30, 40]},
+     {"p": "w_lantern_t", "at": "wall", "n": 1, "on": true},
+     {"p": "notice_board", "at": "back", "n": 1, "name": "Shift board", "text": ["SHIFT BOARD. Forty tags, forty hooks. Thirty-one tags hang on the side marked UNDERGROUND."]}
+    ],
+   "say": ["A hut of planks built inside the rock. The kettle is still on the stove."]
+  },
+  "powder": {
+   "rich": true,
+   "name": "Powder store",
+   "min": [4, 4],
+   "max": 1,
+   "built": true,
+   "wall": "wood",
+   "floor": "wood_planks",
+   "where": "dead",
+   "vault": true,
+   "small": true,
+   "enemy": 0.2,
+   "props": [
+     {"p": "w_crate_wood", "at": "back", "n": [2, 3], "c": "pool_explosives", "names": ["Powder crate"]},
+     {"p": "barrel", "at": "wall", "n": [1, 3], "name": "Powder keg", "desc": "Damp, mostly."},
+     {"p": "w_ammo_box", "at": "wall", "n": 1},
+     {"p": "w_warning_post", "at": "wall", "n": 1, "ch": 0.5, "on": true}
+    ],
+   "say": ["NO NAKED FLAME, says the door, in letters a hand wide."]
+  }
+ }
+}

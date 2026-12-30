@@ -3,8 +3,9 @@ extends Node2D
 ## Renders one map (see docs/ARCHITECTURE.md for the JSON format) and runs exploration on it.
 ## Logical grid: hexes. Hex (c, r) lives in tile (c, r); odd rows are shifted half a tile.
 
-const FLOOR_ORDER := ["tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "metal_grate", "concrete", "concrete_cracked", "asphalt", "cobble",
-	"gravel", "rock", "sand", "dirt", "mud", "grass_dry", "ash", "rubble", "water", "toxic"]
+const FLOOR_ORDER := ["tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "metal_grate", "concrete", "concrete_cracked", "asphalt", "asphalt_overgrown", "cobble",
+	"gravel", "rock", "alpine_rock", "glass_ground", "salt_flat", "sand", "sand_wet", "dirt", "farmland", "mud", "swamp_mud", "grass_dry", "heather_ground", "leaf_litter", "forest_floor",
+	"orchard_grass", "grass_lush", "meadow", "moss", "snow", "ash", "rubble", "water", "toxic"]      # A15: biome grounds of tools/art_biome_floors.py (later = bleeds over earlier)
 const HARD := ["tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "metal_grate"]
 const STEP := {"metal_plate": "metal", "metal_grate": "metal", "concrete": "concrete", "concrete_cracked": "concrete", "asphalt": "concrete", "cobble": "concrete",
 	"tiles_clinic": "concrete", "tiles_dark": "concrete", "rock": "concrete", "wood_planks": "wood", "carpet_red": "wood"}
@@ -612,6 +613,7 @@ func store_state() -> void:
 # ---------------------------------------------------------------- pathing and sight
 func find_path(from: Vector2i, to: Vector2i, a: Actor = null, near := 0) -> Array:
 	## Path of hexes (without the start). near > 0: stop within that distance of `to`.
+	if ext.has("pathing"): return ext["pathing"].find_path(from, to, a, near)      # A14: terrain weights, one search for all targets, friends make way
 	if not inside(to) or not inside(from): return []
 	var disabled: Array = []
 	for o in actors:
@@ -719,6 +721,7 @@ func _update_ambient(instant := false) -> void:
 	else:
 		var am = def.get("ambient", [0.3, 0.32, 0.34])
 		col = Color(am[0], am[1], am[2])
+	if ext.has("ambient") and def.get("outdoor", true): col = ext["ambient"].grade(col)      # A15: tint and haze of the biome (data/biomes.json)
 	_modulate.color = col
 	for L in lights:
 		L["base"] = float(L["energy"]) * (1.0 if L["always"] or not def.get("outdoor", true) else nf)
@@ -738,6 +741,7 @@ func _apply_weather() -> void:
 	_weather_nodes.clear()
 	if not def.get("outdoor", true): return
 	var vs := Vector2(1700, 1000)
+	if ext.has("ambient") and ext["ambient"].weather_override(weather, vs): return      # A15: in a snow biome rain falls as snow
 	match weather:
 		"rain":
 			var img := Image.create(2, 22, false, Image.FORMAT_RGBA8); img.fill(Color(1, 1, 1, 1))
@@ -841,7 +845,7 @@ func _fade(n: CanvasItem, a: float) -> void:
 func _process(dt: float) -> void:
 	if player == null: return
 	if not cam_free:
-		cam.position = player.position + Vector2(0, -40)
+		cam.position = ext["pathing"].cam_target(dt) if ext.has("pathing") else player.position + Vector2(0, -40)      # A14: look-ahead, follows whoever acts in a fight
 	if _shake > 0.0:
 		_shake = maxf(0.0, _shake - dt * 14.0)
 		cam.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * _shake
@@ -862,17 +866,22 @@ func _process(dt: float) -> void:
 	_overlay.queue_redraw()
 
 func _explore_ai() -> void:
+	_ambient_bark()                          # A27
 	var party_hexes: Array = []
 	for a in actors:
 		if a.c.get("team", "") == "player" and not a.dead: party_hexes.append(a.hex)
 	for a in actors:
 		if a.dead or a == player: continue
 		if a.c.get("companion", false):
-			if hex_dist(a.hex, player.hex) > 3 and not a.moving:
+			if ext.has("companions"): ext["companions"].follow(a)      # A24: following, waiting, making way
+			elif hex_dist(a.hex, player.hex) > 3 and not a.moving:
 				a.speed = 5.2
 				a.walk(find_path(a.hex, player.hex, a, 2))
 			continue
 		if a.hostile_now and not a.c.get("asleep", false):
+			if ext.has("pathing"):                 # A14: sight, hearing by floor noise and the detection meter live in ext/pathing.gd
+				if ext["pathing"].detect(a, party_hexes): return
+				continue
 			var rng := float(Rules.sight(a.c)) * (0.75 if darkness() > 12 and not Rules.has_flag(a.c, "night_vision") else 1.0)
 			if player.sneaking: rng *= clampf(1.0 - Rules.skill(G.player, "stealth") / 130.0, 0.15, 1.0)
 			for ph in party_hexes:
@@ -897,7 +906,7 @@ func _on_player_step() -> void:
 	_update_cutaway()
 	mark_seen()
 	var ft: String = floor_type[ti(player.hex)] if inside(player.hex) else "dirt"
-	Audio.step(STEP.get(ft, "dirt"))
+	Audio.step(ext["pathing"].step_sound(ft) if ext.has("pathing") else STEP.get(ft, "dirt"))      # A14: step sound from data/floors.json
 	_check_triggers()
 
 func _check_triggers() -> void:
@@ -1014,6 +1023,7 @@ func hover_info() -> Dictionary:
 		return info
 	if hover_prop != null:
 		return {"name": hover_prop["def"].get("name", String(hover_prop["def"].get("prop", "door")).replace("_", " ").capitalize()), "kind": "prop"}
+	if ext.has("pathing"): return ext["pathing"].hover_info()      # A14: move cost in a fight, floor noise while sneaking
 	return {}
 
 func _examine() -> void:
@@ -1042,6 +1052,7 @@ func _click() -> void:
 		elif inside(hover_hex) and not is_blocked(hover_hex):
 			combat.player_move(hover_hex)
 		return
+	if ext.has("pathing") and ext["pathing"].click(): return      # A14: walk to a person or a thing and use it (retries), ground clicks, gait
 	if hover_actor != null:
 		var a := hover_actor
 		if a.dead:
@@ -1107,8 +1118,23 @@ func talk(a: Actor) -> void:
 	if dlg != "" and DB.dialogues.has(dlg):
 		G.request.emit("dialogue", {"id": dlg, "actor": a})
 	else:
-		var barks: Array = DB.actors.get(a.c.get("tpl", ""), {}).get("barks", ["..."])
-		a.bark(G.fmt(barks[randi() % barks.size()]))
+		var line: String = load("res://scripts/ui/windows/dialogue.gd").bark_line(a.c)      # A27: `barks` as texts or {if, text}
+		a.bark(line if line != "" else "...")
+
+# --- A27 barks: now and then somebody near the player says a line above the head (dialogue `barks`, else template `barks`)
+var _bark_cd := 6.0
+func _ambient_bark() -> void:
+	_bark_cd -= 0.3
+	if _bark_cd > 0.0 or player == null: return
+	_bark_cd = randf_range(8.0, 16.0)
+	var near: Array = []
+	for a in actors:
+		if a == player or a.dead or a.hostile_now or a.c.get("companion", false) or a.c.get("asleep", false) or a.c.get("defeated", false): continue
+		if hex_dist(a.hex, player.hex) <= 6 and los(a.hex, player.hex): near.append(a)
+	if near.is_empty(): return
+	var who: Actor = near[randi() % near.size()]
+	var line: String = load("res://scripts/ui/windows/dialogue.gd").bark_line(who.c)
+	if line != "": who.bark(line)
 
 func _loot_actor(a: Actor) -> void:
 	for slot in a.c.get("eq", {}).keys():
@@ -1329,6 +1355,7 @@ func toggle_sneak() -> void:
 
 func reach_hexes(a: Actor, ap: int) -> Dictionary:
 	## hex -> AP cost for all hexes the actor can walk to with the given action points.
+	if ext.has("pathing"): return ext["pathing"].reach_hexes(a, ap)      # A14: terrain costs, cached between frames
 	var cost := Rules.move_cost(a.c)
 	var out := {a.hex: 0}
 	var q: Array = [a.hex]
@@ -1398,7 +1425,7 @@ class _Overlay extends Node2D:
 					if hx == map.player.hex: continue
 					draw_colored_polygon(hex_poly(hx), Color(0.3, 1.0, 0.45, 0.07))
 					outline(hx, Color(0.35, 1.0, 0.5, 0.42), 1.2)
-				if map._path_preview.size() > 0:
+				if map._path_preview.size() > 0 and not map.ext.has("pathing"):      # A14: ext/pathing.gd draws the path with its AP cost
 					var cost := Rules.move_cost(G.player)
 					var i := 0
 					for hx in map._path_preview:

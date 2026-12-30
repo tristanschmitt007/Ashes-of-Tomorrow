@@ -20,6 +20,7 @@ var hostile_now := false
 var aware := false                     # has noticed the player (AI)
 var speed := 4.4
 var sneaking := false
+var pace := 1.0                        # A14: speed factor of the running step (floor, gait), set by ext/pathing.gd
 var home := Vector2i.ZERO
 var wander_t := 0.0
 var bark_t := 0.0
@@ -94,6 +95,7 @@ func _mk(sheet: String, anchor: Vector2) -> Sprite2D:
 	s.offset = -anchor * k
 	s.scale = Vector2(1.0 / k, 1.0 / k)
 	s.set_meta("k", k)
+	s.modulate = Color(1.24, 1.21, 1.16)      # figures are lifted a little against the ground so that they read at a glance
 	add_child(s)
 	_layers.append(s)
 	return s
@@ -134,7 +136,7 @@ func _process(dt: float) -> void:
 			_on_done = Callable()
 			if cb0.is_valid(): cb0.call()
 		if moving:
-			_mt += dt * speed
+			_mt += dt * speed * pace      # A14
 			if _mt >= 1.0:
 				position = _to; moving = false; step_done.emit(); _next_step()
 			else: position = _from.lerp(_to, _mt)
@@ -155,7 +157,7 @@ func _process(dt: float) -> void:
 			if cb.is_valid(): cb.call()
 	_set_frame(int(a[0]) + fi)
 	if moving:
-		_mt += dt * speed * (0.55 if sneaking else 1.0)
+		_mt += dt * speed * pace * (0.55 if sneaking else 1.0)      # A14: pace
 		if _mt >= 1.0:
 			position = _to
 			moving = false
@@ -177,6 +179,8 @@ func _next_step() -> void:
 	if dead: return
 	while path.size() > 0:
 		var n: Vector2i = path[0]
+		var px = map.ext.get("pathing")                 # A14: friends make way (swap places), keyed doors open on the way
+		if px != null: px.before_step(self, n)
 		if map.actor_at(n) != null and map.actor_at(n) != self:
 			path = []
 			break
@@ -185,6 +189,7 @@ func _next_step() -> void:
 			break
 		path.pop_front()
 		map.move_actor(self, n)
+		pace = px.pace(self, n) if px != null else 1.0     # A14: floor and gait
 		_from = position
 		_to = MapView.hex_pos(n)
 		_mt = 0.0
@@ -200,6 +205,21 @@ func _next_step() -> void:
 		if _anim == "walk" and not _lock:
 			_anim = "idle"; _t = 0.0
 		call_deferred("emit_signal", "arrived")
+
+func shift_to(h: Vector2i) -> void:
+	## A14: one visible step onto a hex the map has already given to this actor (somebody swapped places with it).
+	path = []
+	_from = position
+	_to = MapView.hex_pos(h)
+	_mt = 0.0
+	pace = 1.0
+	if speed < 3.0: speed = 4.4
+	moving = true
+	var d := MapView.hex_center(h) - MapView.s2w(_from)
+	if d.length() > 0.01:
+		facing = posmod(int(round(atan2(d.y, d.x) / (PI / 4.0))), 8)
+	if _anim != "walk" and not _lock:
+		_anim = "walk"; _t = 0.0
 
 func teleport(h: Vector2i) -> void:
 	map.move_actor(self, h)

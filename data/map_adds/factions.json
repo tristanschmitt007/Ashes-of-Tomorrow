@@ -1,0 +1,441 @@
+{
+ "eisenheim": {
+  "actors": [
+   {
+    "tpl": "fa_dir_raabe",
+    "id": "fa_dir_raabe",
+    "x": 55,
+    "y": 30,
+    "if": "day() >= 2 or visited('kreuzweg')",
+    "on_death": [
+     "set_flag('fa_raabe_dead')",
+     "quest_fail('fa_dir_entry', 'Sergeant Raabe is dead. Nobody is left to enter my name.')"
+    ]
+   },
+   {
+    "tpl": "fa_dir_trooper",
+    "id": "fa_dir_trooper",
+    "x": 55,
+    "y": 28,
+    "if": "day() >= 2 or visited('kreuzweg')"
+   },
+   {
+    "tpl": "fa_fc_brahm",
+    "id": "fa_fc_brahm",
+    "x": 35,
+    "y": 22,
+    "if": "day() >= 2 or visited('kreuzweg')",
+    "on_death": [
+     "set_flag('fa_brahm_dead')",
+     "quest_fail('fa_fc_entry', 'Factor Brahm is dead. The letter will never be made out.')"
+    ]
+   },
+   {
+    "tpl": "fa_fc_guard",
+    "id": "fa_fc_guard",
+    "x": 37,
+    "y": 22,
+    "if": "day() >= 2 or visited('kreuzweg')"
+   },
+   {
+    "tpl": "fa_ash_kilian",
+    "id": "fa_ash_kilian",
+    "x": 55,
+    "y": 19,
+    "if": "day() >= 2 or visited('kreuzweg')",
+    "on_death": [
+     "set_flag('fa_kilian_dead')",
+     "quest_fail('fa_ash_entry', 'Brother Kilian is dead. Nobody is left to ask me the three questions.')"
+    ]
+   },
+   {
+    "tpl": "fa_sk_volz",
+    "id": "fa_sk_volz",
+    "x": 46,
+    "y": 44,
+    "if": "day() >= 2 or visited('kreuzweg')",
+    "on_death": [
+     "set_flag('fa_volz_dead')",
+     "quest_fail('fa_sk_entry', 'Brake Volz is dead. Nobody is left to paint the crown.')"
+    ]
+   },
+   {
+    "tpl": "fa_sk_hand",
+    "id": "fa_sk_hand",
+    "x": 49,
+    "y": 45,
+    "if": "day() >= 2 or visited('kreuzweg')"
+   }
+  ],
+  "props": [
+   {
+    "prop": "table",
+    "id": "fa_dir_table",
+    "x": 54,
+    "y": 29,
+    "if": "day() >= 2 or visited('kreuzweg')",
+    "name": "Census table",
+    "desc": "A folding table of Directorate issue. A ledger squared to its edge, three inkwells in a row, and a stack of forms held down by a stone that has been entered in the inventory."
+   },
+   {
+    "prop": "banner_directorate",
+    "id": "fa_dir_banner",
+    "x": 53,
+    "y": 29,
+    "if": "day() >= 2 or visited('kreuzweg')",
+    "name": "Census pennant",
+    "desc": "Grey, with the counting eagle. Somebody has chalked a number on its pole: 0418."
+   },
+   {
+    "prop": "w_ammo_box",
+    "id": "fa_stampbox",
+    "x": 55,
+    "y": 31,
+    "if": "day() >= 2 or visited('kreuzweg')",
+    "container": null,
+    "name": "Stamp box",
+    "desc": "A flat steel box with the counting eagle on the lid, on the ground a boot's length behind the sergeant's heel.",
+    "req": "quest('fa_sk_entry') == 20",
+    "req_fail": "A flat steel box with the counting eagle on the lid. Ink pads, spare nibs, and the Census hand stamp in its felt bed. None of it is yours.",
+    "once": true,
+    "used_text": "Ink pads and spare nibs. The felt bed is empty.",
+    "use": [
+     "say('You lift the lid. The hand stamp comes out of its felt bed without a sound.', 'quest')",
+     "fac_steal('directorate', 'fa_census_stamp')"
+    ]
+   },
+   {
+    "prop": "sign_post",
+    "id": "fa_stake1",
+    "x": 48,
+    "y": 21,
+    "if": "day() >= 2 or visited('kreuzweg')",
+    "name": "Survey stake",
+    "desc": "A tarred stake with a numbered tin tag: DEPOT LOT 7. Twelve paces of string run from it to the next.",
+    "req": "quest('fa_roots_entry') == 20",
+    "req_fail": "A Directorate survey stake, tarred and numbered: DEPOT LOT 7. Twelve paces of string run from it to the next. It is no business of yours. Yet.",
+    "use": [
+     "add_num('fa_roots_stakes', 1)",
+     "say('You work the stake loose and lay it flat in the weeds.', 'quest')",
+     "fac_crime('directorate', 'trespass', true)",
+     "set_prop('fa_stake1', 'removed', true)"
+    ]
+   },
+   {
+    "prop": "sign_post",
+    "id": "fa_stake2",
+    "x": 51,
+    "y": 22,
+    "if": "day() >= 2 or visited('kreuzweg')",
+    "name": "Survey stake",
+    "desc": "A tarred stake with a numbered tin tag: DEPOT LOT 7. Twelve paces of string run from it to the next.",
+    "req": "quest('fa_roots_entry') == 20",
+    "req_fail": "A Directorate survey stake, tarred and numbered: DEPOT LOT 7. Twelve paces of string run from it to the next. It is no business of yours. Yet.",
+    "use": [
+     "add_num('fa_roots_stakes', 1)",
+     "say('You work the stake loose and lay it flat in the weeds.', 'quest')",
+     "fac_crime('directorate', 'trespass', true)",
+     "set_prop('fa_stake2', 'removed', true)"
+    ]
+   },
+   {
+    "prop": "overgrowth_cracks_a",
+    "id": "fa_plot1",
+    "x": 49,
+    "y": 19,
+    "solid": false,
+    "name": "Broken ground",
+    "desc": "Broken ground under the pump house fence. Somebody dug here once and never put it right.",
+    "req": "quest('fa_roots_entry') == 10 and has_item('fa_seedling')",
+    "req_fail": "Broken ground under the pump house fence. Somebody dug here once and never put it right.",
+    "once": true,
+    "used_text": "A black alder, a finger long, heeled in. It looks as if it means to stay.",
+    "state_sprite": "tree_sapling",
+    "use": [
+     "take('fa_seedling')",
+     "add_num('fa_roots_planted', 1)",
+     "say('You make a hole with two fingers and heel the alder in. Roots down, green up.', 'quest')"
+    ]
+   },
+   {
+    "prop": "overgrowth_cracks_a",
+    "id": "fa_plot2",
+    "x": 40,
+    "y": 23,
+    "solid": false,
+    "name": "Broken ground",
+    "desc": "Broken ground where the market cobbles give out. Somebody dug here once and never put it right.",
+    "req": "quest('fa_roots_entry') == 10 and has_item('fa_seedling')",
+    "req_fail": "Broken ground where the market cobbles give out. Somebody dug here once and never put it right.",
+    "once": true,
+    "used_text": "A black alder, a finger long, heeled in. It looks as if it means to stay.",
+    "state_sprite": "tree_sapling",
+    "use": [
+     "take('fa_seedling')",
+     "add_num('fa_roots_planted', 1)",
+     "say('You make a hole with two fingers and heel the alder in. Roots down, green up.', 'quest')"
+    ]
+   },
+   {
+    "prop": "overgrowth_cracks_a",
+    "id": "fa_plot3",
+    "x": 55,
+    "y": 22,
+    "solid": false,
+    "name": "Broken ground",
+    "desc": "Broken ground inside the gate, where the watch used to stand. Somebody dug here once and never put it right.",
+    "req": "quest('fa_roots_entry') == 10 and has_item('fa_seedling')",
+    "req_fail": "Broken ground inside the gate, where the watch used to stand. Somebody dug here once and never put it right.",
+    "once": true,
+    "used_text": "A black alder, a finger long, heeled in. It looks as if it means to stay.",
+    "state_sprite": "tree_sapling",
+    "use": [
+     "take('fa_seedling')",
+     "add_num('fa_roots_planted', 1)",
+     "say('You make a hole with two fingers and heel the alder in. Roots down, green up.', 'quest')"
+    ]
+   },
+   {
+    "prop": "banner_freecities",
+    "id": "fa_fc_banner",
+    "x": 37,
+    "y": 21,
+    "if": "day() >= 2 or visited('kreuzweg')",
+    "name": "House pennant",
+    "desc": "River blue, with the seven-barred ledger of Dreistrom. It has been hung perfectly straight."
+   },
+   {
+    "prop": "w_trunk_duffel",
+    "id": "fa_fc_chest",
+    "x": 33,
+    "y": 22,
+    "if": "day() >= 2 or visited('kreuzweg')",
+    "name": "Factor's sample chest",
+    "owner": "free_cities",
+    "desc": "A travelling chest with a brass lock and a wax seal across the lid. The seal is the lock she trusts.",
+    "container": {
+     "items": [
+      [
+       "coin",
+       [
+        25,
+        45
+       ]
+      ],
+      [
+       "val_amber",
+       1
+      ],
+      [
+       "cloth",
+       2
+      ]
+     ],
+     "lock": 45
+    }
+   },
+   {
+    "prop": "w_toolbox",
+    "id": "fa_sk_tools",
+    "x": 49,
+    "y": 44,
+    "if": "day() >= 2 or visited('kreuzweg')",
+    "name": "Volz's tool roll",
+    "owner": "scrap_kings",
+    "desc": "Oiled canvas and good steel, laid out in the order he reaches for them.",
+    "container": {
+     "items": [
+      [
+       "tool_kit",
+       1
+      ],
+      [
+       "scrap_metal",
+       4
+      ],
+      [
+       "lockpick",
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "prop": "w_lantern",
+    "id": "fa_ash_lantern",
+    "x": 54,
+    "y": 19,
+    "if": "day() >= 2 or visited('kreuzweg')",
+    "name": "Pilgrim's lantern",
+    "text": "A tin lantern with a stub of tallow. He does not need it to see by. He lights it so that people coming up the path will know somebody is there, and not be frightened."
+   }
+  ],
+  "triggers": [
+   {
+    "id": "fa_t_notice",
+    "x": 34,
+    "y": 32,
+    "w": 4,
+    "h": 1,
+    "if": "quest('fa_dir_entry') == 10 and has_item('fa_notice')",
+    "do": [
+     "take('fa_notice')",
+     "set_flag('fa_dir_posted')",
+     "say('You pin the Notice of Count to the board, between the patrol rota and a lost glove. Four pins. It tells everyone in Eisenheim to present themselves. Nobody will.', 'quest')"
+    ]
+   },
+   {
+    "id": "fa_t_notice_n",
+    "x": 34,
+    "y": 30,
+    "w": 4,
+    "h": 1,
+    "if": "quest('fa_dir_entry') == 10 and has_item('fa_notice')",
+    "do": [
+     "take('fa_notice')",
+     "set_flag('fa_dir_posted')",
+     "say('You pin the Notice of Count to the board, between the patrol rota and a lost glove. Four pins. It tells everyone in Eisenheim to present themselves. Nobody will.', 'quest')"
+    ]
+   },
+   {
+    "id": "fa_t_clock",
+    "x": 37,
+    "y": 23,
+    "w": 3,
+    "h": 3,
+    "if": "quest('fa_arc_entry') == 10 and not flag('fa_arc_clock')",
+    "do": [
+     "set_flag('fa_arc_clock')",
+     "say('You stand directly beneath the standing clock and read it as you were told: 03:17 and no seconds. You write it on the back of your hand.', 'quest')"
+    ]
+   },
+   {
+    "id": "fa_t_plate",
+    "x": 51,
+    "y": 17,
+    "w": 3,
+    "h": 1,
+    "if": "quest('fa_arc_entry') == 10 and has_item('fa_archive_paper')",
+    "do": [
+     "take('fa_archive_paper')",
+     "give('fa_rubbing')",
+     "say('There is a cast plate beside the pump house door, under sixty years of paint. You lay the paper flat and rub with the side of the charcoal. Letters come up like something surfacing.', 'quest')"
+    ]
+   },
+   {
+    "id": "fa_t_val_well",
+    "x": 25,
+    "y": 29,
+    "w": 4,
+    "h": 4,
+    "if": "quest('fa_fc_entry') == 10",
+    "do": [
+     "add_num('fa_fc_valued', 1)",
+     "say('The well. You look at it the way she asked, as if you owned it. Good stone, sweet water, a windlass your grandfather mended twice. You have no idea what it is worth.', 'quest')"
+    ]
+   },
+   {
+    "id": "fa_t_val_shop",
+    "x": 51,
+    "y": 40,
+    "w": 2,
+    "h": 3,
+    "if": "quest('fa_fc_entry') == 10",
+    "do": [
+     "add_num('fa_fc_valued', 1)",
+     "say('The workshop. Tools on the bench, a job half finished in the vice. You find you are looking at the door, in case somebody comes out of it.', 'quest')"
+    ]
+   },
+   {
+    "id": "fa_t_val_pump",
+    "x": 51,
+    "y": 17,
+    "w": 3,
+    "h": 2,
+    "if": "quest('fa_fc_entry') == 10",
+    "do": [
+     "add_num('fa_fc_valued', 1)",
+     "say('The pump house. Padlocked, sealed, silent. You stand in front of it for longer than you meant to.', 'quest')"
+    ]
+   }
+  ]
+ },
+ "kreuzweg": {
+  "actors": [
+   {
+    "tpl": "fa_arc_halm",
+    "id": "fa_arc_halm",
+    "x": 39,
+    "y": 28,
+    "on_death": [
+     "set_flag('fa_halm_dead')",
+     "quest_fail('fa_arc_entry', 'Reader Halm is dead. The card will never be written.')"
+    ]
+   },
+   {
+    "tpl": "fa_roots_soltau",
+    "id": "fa_roots_soltau",
+    "x": 21,
+    "y": 35,
+    "on_death": [
+     "set_flag('fa_soltau_dead')",
+     "quest_fail('fa_roots_entry', 'Planter Soltau is dead. The leaf went into the ground with her.')"
+    ]
+   }
+  ],
+  "props": [
+   {
+    "prop": "footlocker",
+    "id": "fa_arc_case",
+    "x": 40,
+    "y": 28,
+    "name": "Instrument case",
+    "text": "Brass corners, three locks, and a paper label in a small exact hand:\n\nPROPERTY OF THE ARCHIVE. DO NOT TOUCH.\n\nBelow it, smaller: This includes leaning."
+   },
+   {
+    "prop": "w_crate_wood",
+    "id": "fa_roots_crate",
+    "x": 20,
+    "y": 35,
+    "name": "Seed crate",
+    "owner": "roots",
+    "desc": "Wet moss, paper twists of seed with a leaf drawn on each, and a row of finger-long alders waiting their turn.",
+    "container": {
+     "items": [
+      [
+       "herb_woundwort",
+       3
+      ],
+      [
+       "tea_nettle",
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "prop": "tree_sapling",
+    "id": "fa_roots_sapling",
+    "x": 22,
+    "y": 35,
+    "solid": false,
+    "name": "Young alder",
+    "desc": "Planted this week, without asking anybody. It has already decided to stay."
+   }
+  ],
+  "triggers": [
+   {
+    "id": "fa_t_cinder",
+    "x": 53,
+    "y": 11,
+    "w": 5,
+    "h": 4,
+    "if": "quest('fa_ash_entry') == 10 and not has_item('fa_cinder_ash')",
+    "do": [
+     "give('fa_cinder_ash')",
+     "say('You kneel at the edge of the Cinder and take a measure of ash with your own hand, and knot it into a twist of cloth. It is warm, or you imagine it.', 'quest')"
+    ]
+   }
+  ]
+ }
+}

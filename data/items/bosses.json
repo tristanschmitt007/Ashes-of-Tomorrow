@@ -1,0 +1,138 @@
+{
+ "bs_estop_key": {
+  "name": "Emergency Stop Key",
+  "type": "quest",
+  "icon": "key",
+  "weight": 0,
+  "value": 0,
+  "desc": "A red-handled key on a chain, stamped POURING FLOOR. NOT TO BE REMOVED FROM THE SUPERVISOR. Somebody removed it."
+ },
+ "bs_work_order": {
+  "name": "Work Order, Stamped",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "A Morgenrot works form with every box filled in and a countersignature stamp in the corner. To a certain kind of machine this is the only thing in the world that is real.",
+  "text": "ANLAGE MORGENROT - WORKS ORDER\n\nUnit: FOREMAN\nOrder: STAND DOWN PENDING INSPECTION\nShift: ALL\nIssued by: (stamped)\nCountersigned: (stamped)\n\nOrders without countersignature are void."
+ },
+ "bs_shift_roster": {
+  "name": "Shift Roster, Amended",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "A duty roster for the pouring floor. In the column for today somebody has typed, with great care and the right typewriter, RELIEF SUPERVISOR, and a name that is yours."
+ },
+ "bs_supervisor_tape": {
+  "name": "Recording: Supervisor Kral",
+  "type": "quest",
+  "icon": "holotape",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "A dictation spool from the works office. A tired man reads out the end-of-shift call, twice, because the first time he coughed.",
+  "text": "\"Kral, supervisor, pouring floor. Shift ends. All units to cradle. I say again: shift ends.\"\n\nA pause, a cough.\n\n\"Shift ends. God. Shift ends.\""
+ },
+ "bs_chair_signet": {
+  "name": "Chairman's Signet",
+  "type": "misc",
+  "icon": "misc",
+  "weight": 0.05,
+  "value": 420,
+  "desc": "A heavy gold ring with the seal of an office that no longer has a country. Worn smooth on the inside by one finger for fifty years and by nothing for a hundred and twenty-four."
+ },
+ "bs_agenda": {
+  "name": "Order Paper, Amended",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "The order paper of the last session, 6 November 2073, with one item added at the foot in a careful copy of the clerk's hand.",
+  "text": "ORDER PAPER - CLOSED SESSION\n\n1. Report of the Continuity Office\n2. Allocation of places\n3. Any other business\n4. (added) THAT THIS HOUSE DO NOW ADJOURN"
+ },
+ "bs_cradle_graft": {
+  "name": "Cradle Graft",
+  "type": "med",
+  "icon": "chemicals",
+  "weight": 0.3,
+  "value": 260,
+  "desc": "A fist of warm pale tissue in a jar of its own fluid. Laid on a wound it takes hold and becomes whatever is missing. Clinics would pay a great deal for it and ask nothing.",
+  "use": {
+   "heal": 60,
+   "medical": true,
+   "cure": [
+    "bleeding",
+    "deep_wound"
+   ],
+   "sfx": "heal"
+  }
+ },
+ "bs_brood_scent": {
+  "name": "Brood Scent",
+  "type": "quest",
+  "icon": "chemicals",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "A stoppered flask of something rendered from a lurker gland. It smells of warm stone and milk. Worn on the skin it tells everything in the Cradle that you were born there."
+ },
+ "bs_countersign": {
+  "name": "Stahl's Countersign",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "A signals flimsy with eleven groups of five letters in a hard upright hand, and a date in 2073. It is the last valid countersignature of the old state.",
+  "text": "SOUTHERN LINE - COMMAND - DAILY COUNTERSIGN\n\nKLMRO  VESTA  UHNDE  ...\n\nValid until relieved."
+ },
+ "bs_k1_order": {
+  "name": "Form K-1, Order of Relief",
+  "type": "quest",
+  "icon": "certificate",
+  "weight": 0,
+  "value": 0,
+  "desc": "One sheet, federal grey. It relieves an officer of a command. It is issued by the last federal office still working, which is a machine, and is none the less lawful for that.",
+  "text": "FORM K-1 - ORDER OF RELIEF\n\nTo: Gen. A. STAHL, commanding, Southern Line\n\n1. You are relieved of your command with effect from receipt.\n2. You have held. This is recorded.\n3. You will stand your garrison down.\n\nBy order. Continuity Office."
+ },
+ "bs_k1_forged": {
+  "name": "Form K-1, Doubtful",
+  "type": "quest",
+  "icon": "certificate",
+  "weight": 0,
+  "value": 0,
+  "desc": "An order of relief on almost the right paper. The serial is one digit short. A man who has read orders for a hundred and fifty years may notice. He may also be tired."
+ },
+ "bs_petition": {
+  "name": "Petition of the Unfiled",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "A registration strip as long as your arm, printed by the field unit in the Kantorei. No names, there was no room. A count, a date, and one typed line.",
+  "text": "FIELD REGISTRATION UNIT 4 (EAST)\n\nREGISTERED: 41,880\nSTORED: 0\n\nWE REQUEST A SHELF.\nWE WILL BE QUIET."
+ },
+ "bs_relay_core": {
+  "name": "Relay Core",
+  "type": "quest",
+  "icon": "radio",
+  "weight": 2.0,
+  "value": 0,
+  "desc": "A buffer core from the Spiegelgrund relay, the size of a loaf, cold to the touch. It was built to hold one transmission between stations. It is empty, and seems to know it."
+ },
+ "bs_relay_core_full": {
+  "name": "Relay Core (Entry 11,401)",
+  "type": "quest",
+  "icon": "radio",
+  "weight": 2.0,
+  "value": 0,
+  "desc": "The core is warm now, and gives off a light you can see with your eyes shut. One of one. Somebody at the receiving station has been waiting for this for a hundred and twenty-four years."
+ },
+ "bs_slate": {
+  "name": "The Surveyor's Slate",
+  "type": "misc",
+  "icon": "misc",
+  "weight": 0.6,
+  "value": 5,
+  "desc": "A tablet of something that is not stone. One face is covered in strokes in fives, column after column, far too many. The last group has four. You do not like to think about whose turn the fifth is.",
+  "text": "Strokes in fives. You begin to count them, and stop, because the count does not stay the same."
+ }
+}

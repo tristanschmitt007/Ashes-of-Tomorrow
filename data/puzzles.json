@@ -1,0 +1,303 @@
+{
+  "_gen": {
+    "themes": {
+      "bunker": ["keypad", "terminal", "power", "gas", "sequence", "plates"],
+      "lab": ["terminal", "keypad", "gas", "power", "plates"],
+      "factory": ["power", "sequence", "plates", "keypad", "gas"],
+      "metro": ["power", "keypad", "flood", "sequence", "terminal"],
+      "sewer": ["flood", "sequence", "plates", "keypad"],
+      "mine": ["plates", "gas", "sequence", "keypad", "power"],
+      "cave": ["plates", "flood", "keypad"],
+      "crypt": ["plates", "sequence", "keypad", "gas"]
+    },
+    "texts": {
+      "label": ["Store", "Side room", "Annex"],
+      "label_bunker": ["Magazine", "Store", "Signal room", "Records cage"],
+      "label_lab": ["Sample store", "Cold room", "Clean room", "Reagent cage"],
+      "label_factory": ["Tool crib", "Pattern store", "Wages cage", "Foreman's store"],
+      "label_metro": ["Service bay", "Relay room", "Lost property", "Ticket vault"],
+      "label_sewer": ["Overflow chamber", "Screen room", "Inspector's hut", "Side culvert"],
+      "label_mine": ["Powder store", "Side drift", "Shot-firer's cage", "Lamp room"],
+      "label_cave": ["Side chamber", "Low gallery", "Back hollow"],
+      "label_crypt": ["Side chapel", "Ossuary", "Sacristy", "Founder's niche"],
+      "note_keypad": ["{label}: the code is {code}."],
+      "clue_keypad": [
+        "A strip of card, soft with damp:\n\n'{label}. {code}. Do not write this down.'\n\nSomebody wrote it down.",
+        "Scratched into the paint at knee height, where a tired man would sit:\n\n{label}  {code}",
+        "A page torn from a duty book. Most of it is rain. One line has survived:\n\n'{label}: {code}. Changed again. Tell the night shift.'"
+      ],
+      "note_terminal": ["{label}: you have the service password for its controller."],
+      "clue_terminal": [
+        "A service tag wired to a pipe:\n\n'{label} controller. Password changed again. It is on the back of this tag.'\n\nIt is.",
+        "A maintenance slip, folded small. The password for the {label} controller, and under it, in another hand:\n\n'Stop asking me.'"
+      ],
+      "clue_sequence": [
+        "Fitter's chalk, half rubbed out by a shoulder:\n\n{label}: {order}.",
+        "A job card in a cracked sleeve:\n\n{label}: {order}.\n\nSigned with two initials and a date nobody is left to care about."
+      ],
+      "gate_keypad": ["Ten worn keys beside the frame. The door is waiting for a number."],
+      "gate_terminal": ["The bolt is held by a controller in the frame. Its service port is open."],
+      "gate_sequence": ["The bolts are held by line pressure. Somewhere near, wheels have to be turned in the right order."],
+      "gate_power": ["Door magnets, and no current to tell them to let go."],
+      "gate_plates": ["A bar holds the door. It lifts only while the plates in the floor are down."],
+      "solved_keypad": ["A green bar on the keypad. Bolts draw back inside the frame."],
+      "solved_terminal": ["The controller lets go of the bolt. It sounds relieved, which it cannot be."],
+      "solved_sequence": ["The last one goes over. Pressure runs out of the line and the bolts fall back."],
+      "solved_power": ["The door magnets get their current and let go with a flat clack."],
+      "solved_plates": ["Both plates are down. The bar lifts out of the door and latches up."],
+      "solved_gas": ["A fan you cannot see runs up. The yellow thins slowly, like a bad mood."],
+      "solved_flood": ["Somewhere below, a drain takes the water. It goes down the walls a hand at a time and leaves a black line where it stood."],
+      "box_sequence": ["A steel box bolted to the floor. Its lid is held by a ram on a pressure line; the line runs off to the wheels on the wall."],
+      "box_power": ["A steel box bolted to the floor. Its lid is held by a magnet, and the magnet by a cable that runs off towards a standby set."],
+      "box_plates": ["A steel box bolted to the floor. A bar across the lid runs down through the floor, towards the plates."],
+      "solved_box": ["Somewhere inside the strongbox a bolt draws back. The lid comes up a finger's width."],
+      "seq_wrong": ["{part} kicks back like a mule. Air in the line. Everything you had set lets go again."],
+      "cache_name": ["Strongbox", "Paymaster's box", "Courier case"]
+    },
+    "ways": {
+      "door": [
+        {"id": "pick", "group": "lock", "label": "Leave the puzzle alone and work on the bolt itself", "skill": ["lockpicking", 40, 10], "item": "lockpick", "time": 10,
+          "text": "Under all the cleverness there is a bolt, and the bolt has a lock like any other. It gives."},
+        {"id": "pry", "group": "force", "label": "Put a bar in the frame and lean on it", "attr": ["STR", 6, 0.5], "item": "crowbar", "time": 10, "sfx": "hit_metal",
+          "text": "The frame was built to keep out people with manners. It groans, bends, and lets you in."},
+        {"id": "blast", "group": "boom", "label": "Lay a charge on the hinge side", "skill": ["explosives", 25, 8], "take": {"dynamite": 1}, "sfx": "explosion",
+          "text": "You count, you stand round the corner, you open your mouth. The door is still there afterwards. It is just no longer attached."},
+        {"id": "rewire", "group": "tech", "label": "Open the frame box and feed the bolt directly", "skill": ["engineering", 35, 10], "item": "tool_kit", "time": 15, "sfx": "spark",
+          "text": "Two wires that were never meant to meet. The bolt draws back as if it had been asked nicely."}
+      ],
+      "cache": [
+        {"id": "pick", "group": "lock", "label": "Leave the keys alone and work on the bolt", "skill": ["lockpicking", 35, 8], "item": "lockpick", "time": 10,
+          "text": "The lid only throws a bolt, and the bolt is a lock like any other. It gives."},
+        {"id": "pry", "group": "force", "label": "Take the lid off at the hinges", "attr": ["STR", 7, 0.5], "item": "crowbar", "time": 15, "sfx": "hit_metal",
+          "text": "The hinges were the cheap part. They let go one after the other."},
+        {"id": "putty", "group": "boom", "label": "Blow the bolt with a thumb of putty", "skill": ["explosives", 30, 6], "take": {"blast_putty": 1}, "sfx": "explosion",
+          "text": "A flat crack, a smell of burnt almonds. The lid has stopped arguing."}
+      ],
+      "plates": [
+        {"id": "wedge", "group": "item", "label": "Wedge one plate down with a piece of scrap", "take": {"scrap_metal": 1}, "effect": "jam", "sfx": "hit_metal",
+          "text": "You kick a piece of scrap under the lip of the plate. It stays down, and will stay down longer than this place."},
+        {"id": "trip", "group": "tech", "label": "Trip the linkage under the sill by hand", "skill": ["engineering", 30, 8], "time": 10,
+          "text": "A rod, a bell crank, a spring. You pull what the plates would have pulled."},
+        {"id": "pick", "group": "lock", "label": "Work the bar up from the hinge side", "skill": ["lockpicking", 35, 8], "item": "lockpick", "time": 10,
+          "text": "The bar was made to resist a shoulder, not a patient wire."}
+      ],
+      "gas": [
+        {"id": "damper", "group": "force", "label": "Crank the roof damper open by hand", "attr": ["STR", 6, 0.5], "time": 15, "sfx": "hit_metal",
+          "text": "The crank has not moved in a lifetime. It moves now, a tooth at a time, and the yellow begins to climb out through the roof."},
+        {"id": "seal", "group": "tech", "label": "Find the leak and wrap it", "skill": ["engineering", 30, 8], "take": {"duct_tape": 1}, "time": 15,
+          "text": "A split flange, hissing like a kettle. Four turns of tape and a prayer. What is left in the room thins out by itself."},
+        {"id": "neutral", "group": "science", "label": "Break a filter cartridge open and let the charcoal do the work", "skill": ["science", 30, 8], "take": {"filter_cartridge": 1}, "time": 20,
+          "text": "You know what this gas is and what it would rather cling to. You scatter the charcoal and wait. It is not elegant. It works."}
+      ],
+      "flood": [
+        {"id": "grate", "group": "force", "label": "Lift the drain grate that the silt has sealed", "attr": ["STR", 7, 0.5], "item": "crowbar", "time": 15, "sfx": "water_splash",
+          "text": "The grate comes up with a noise like a boot leaving mud. The water finds the hole and begins to turn round it."},
+        {"id": "sluice", "group": "tech", "label": "Free the sluice gear with the right tools", "skill": ["engineering", 35, 8], "item": "tool_kit", "time": 20, "sfx": "water_splash",
+          "text": "Pins out, pawl back, half a turn against the rust. The gate lifts a hand's breadth, which is all the water was waiting for."},
+        {"id": "siphon", "group": "wits", "label": "Start a siphon over the sill with a length of hose and rope", "skill": ["survival", 30, 8], "item": "rope", "time": 30, "sfx": "water_splash",
+          "text": "It is slow, it is ugly, and it needs no machine. The level goes down while you sit and watch it."}
+      ]
+    },
+    "seq_names": {
+      "default": ["RED", "BLUE", "YELLOW", "WHITE"],
+      "bunker": ["INLET", "BYPASS", "RETURN", "VENT"],
+      "lab": ["COOLANT", "NITROGEN", "WASTE", "PURGE"],
+      "factory": ["STEAM", "CONDENSATE", "FEED", "BLOWDOWN"],
+      "metro": ["TRACTION", "SIGNAL", "AUXILIARY", "EARTH"],
+      "sewer": ["SLUICE", "SCOUR", "OVERFLOW", "BACKWASH"],
+      "mine": ["AIR", "WATER", "SUMP", "DUST"],
+      "cave": ["FIRST", "SECOND", "THIRD", "FOURTH"],
+      "crypt": ["FAITH", "HOPE", "CHARITY", "PATIENCE"]
+    },
+    "seq_prop": {"default": "valve_wheel", "metro": "lever_panel", "lab": "lever_panel", "crypt": "lever_panel"},
+    "seq_skill": {"default": "engineering", "lab": "science"},
+    "power_nodes": {
+      "default": ["LIGHTING", "SOCKETS"],
+      "lab": ["COLD STORE", "FUME HOODS"],
+      "factory": ["LINE SHAFT", "COMPRESSOR"],
+      "metro": ["SIGNALS", "PLATFORM LAMPS"],
+      "mine": ["HOIST BELLS", "LAMP ROOM"]
+    },
+    "clue_props": {
+      "default": [
+        ["crate", "Marked crate", "Somebody chalked a cross on it, the way people mark what they mean to come back for."],
+        ["footlocker", "Abandoned footlocker", "Left open, as if its owner had only gone to fetch something."],
+        ["locker", "Dented locker", "The door hangs on one hinge. Something is stuck to the inside of it."]
+      ],
+      "lab": [
+        ["printer_terminal", "Printer terminal", "The last page is still in the rollers."],
+        ["locker", "Staff locker", "A name strip, a mirror the size of a hand, a piece of paper."]
+      ],
+      "metro": [
+        ["printer_terminal", "Ticket printer", "It printed one last thing that was not a ticket."],
+        ["locker", "Staff locker", "A cap on the hook, a note under the cap."]
+      ],
+      "cave": [
+        ["bone_pile", "Old bones", "Whoever this was kept something in a tin against the ribs."],
+        ["crate", "Rotten crate", "Somebody camped here once and meant to come back."]
+      ],
+      "crypt": [
+        ["bone_pile", "Old bones", "The hand is closed round a scrap of paper. It gives it up without a struggle."],
+        ["crate", "Sexton's box", "Candle ends, a trowel, a book of sums."]
+      ]
+    },
+    "loot": {
+      "default": ["crate", "toolbox", "locker", "footlocker_military", "safe"],
+      "lab": ["medicine_cabinet", "lab", "lab", "pool_meds_rare", "safe"],
+      "bunker": ["locker", "footlocker_military", "footlocker_military", "pool_ammo_mil", "safe"],
+      "factory": ["toolbox", "toolbox", "pool_components", "pool_tools", "safe"]
+    },
+    "cache_prop": {"default": "footlocker", "cave": "crate", "mine": "crate", "sewer": "crate"}
+  },
+
+  "e2pz_power": {
+    "kind": "power",
+    "map": "e2_b1",
+    "name": "Standby set",
+    "cap": 2,
+    "goal": ["drain"],
+    "nodes": {
+      "charger": {"name": "BATTERY CHARGER", "load": 1, "on": true, "fuse": true},
+      "shop": {"name": "WORKSHOP SOCKETS", "load": 1, "on": true, "fuse": true},
+      "drain": {"name": "GALLERY DRAIN PUMP", "load": 2, "on": false, "fuse": false}
+    },
+    "fuses_name": "Standby fuse board",
+    "desc": "Three porcelain holders behind a hinged glass, one of them empty. A brass plate: STANDBY SET, RATED 2 UNITS. DO NOT EXCEED. Under it, in pencil: 'It means it.'",
+    "start_text": "The standby set turns over twice, catches, and settles into a small steady beat. Load {load} of {cap} units.",
+    "stop_text": "You shut the set down. The beat runs out and the hall is as quiet as you found it.",
+    "overload_text": "The set labours, its lamp goes brown, and the main breaker drops out with a bang. {load} units on a set rated for {cap}. The pencil was right.",
+    "solved_text": "The set takes the load and holds it. Behind the east wall a pump motor hums on its bearings, live and waiting to be told.",
+    "done_text": "The standby set is carrying the drain pump. You leave the board alone.",
+    "xp": 30,
+    "ways": [
+      {"id": "bridge", "at": "fuses", "label": "Bridge the empty holder with a twist of wire", "skill": ["engineering", 30], "take": {"wire": 1}, "effect": "fuse", "node": "drain", "sfx": "spark",
+        "text": "Three strands twisted and bent into the clips. No inspector will ever pass it, and no inspector will ever come."},
+      {"id": "cell", "at": "fuses", "label": "Feed the drain circuit from a power cell and leave the set out of it", "skill": ["science", 25], "take": {"power_cell": 1}, "sfx": "spark",
+        "text": "You clip the cell across the outgoing terminals. It will not last a week. It does not have to."}
+    ]
+  },
+
+  "e2pz_valves": {
+    "kind": "sequence",
+    "map": "e2_b1",
+    "name": "Gallery drain line",
+    "parts": {
+      "suction": {"name": "SUCTION"},
+      "priming": {"name": "PRIMING COCK"},
+      "discharge": {"name": "DISCHARGE"}
+    },
+    "order": ["suction", "priming", "discharge"],
+    "insight": {"skill": ["engineering", 35], "text": "You have primed pumps before. This line wants it one way and no other: {order}."},
+    "ok_text": "{part}: the wheel breaks free of its rust and turns to the stop. ({n} of {of})",
+    "wrong_text": "{part}: the line bangs like a struck rail and the wheel is torn out of your hands. Air in the pipe. Everything you had set must be closed and begun again.",
+    "fail_do": ["hurt(3)"],
+    "wrong_sfx": "hit_metal",
+    "solved_text": "DISCHARGE comes open the last half turn. The drain line stands full and quiet from the gallery to the outfall, waiting for a pump.",
+    "done_text": "The drain line is set. You leave the wheels alone.",
+    "clue_note": "Drain line of Gallery 1 (fitter's job card): suction first, then the priming cock, discharge last.",
+    "xp": 25
+  },
+
+  "e2pz_ctl": {
+    "kind": "terminal",
+    "map": "e2_b1",
+    "name": "Drain controller",
+    "dc": 30,
+    "seed": 317,
+    "needs": "e2pz_power",
+    "needs_text": "The screen is dead. The drain controller has no supply.",
+    "desc": "DRAIN CONTROLLER, GALLERY 1. INTERLOCK HELD BY REGISTRAR, 03:17. REASON GIVEN: QUIET REQUESTED FOR INTAKE.\nFour interlock relays, all latched. A watchdog counts every pulse on the service bus.",
+    "ok_text": "ALL RELAYS OPEN. INTERLOCK RELEASED. REMARK FIELD LEFT EMPTY.",
+    "login_text": "OVERRIDE WORD ACCEPTED. The controller greets the foreman by his number. He is not here to be greeted.",
+    "solved_text": "The interlock lets go. For the first time since 03:17, something in this works does what a person told it to.",
+    "done_text": "INTERLOCK RELEASED. The controller has nothing more to say about it.",
+    "clue_note": "Duty board in the foreman's office: the override word for the drain controller of Gallery 1 is DRYFEET.",
+    "lock_min": 10,
+    "xp": 35,
+    "ways": [
+      {"id": "jumper", "label": "Open the cabinet and jumper the interlock relays out", "skill": ["engineering", 40], "item": "tool_kit", "time": 15, "sfx": "spark",
+        "text": "Four relays, four short pieces of wire. The controller goes on believing it is in charge."}
+    ]
+  },
+
+  "e2pz_flood": {
+    "kind": "hazard",
+    "type": "flood",
+    "map": "e2_b1",
+    "name": "Drain control, Gallery 1",
+    "tiles": [[29, 3, 15, 16]],
+    "match": "water",
+    "dry_floor": "concrete_cracked",
+    "desc": "DRAIN CONTROL, GALLERY 1. A level gauge behind glass: 1.4 m over the basin floor. Three indicator flags, a service port, and a start button under a flap.",
+    "checks": [
+      {"label": "SUPPLY", "needs": "e2pz_power", "ok": "PRESENT", "no": "ABSENT    (standby set, south wall)"},
+      {"label": "LINE", "needs": "e2pz_valves", "ok": "SET", "no": "NOT SET   (three wheels, north wall)"},
+      {"label": "INTERLOCK", "needs": "e2pz_ctl", "ok": "RELEASED", "no": "HELD BY REGISTRAR"}
+    ],
+    "links": [{"puzzle": "e2pz_ctl", "label": "Open the service port of the interlock"}],
+    "action": "Start the drain pump",
+    "action_fail": "START REFUSED. Supply, line and interlock must all read ready.",
+    "solved_text": "Under the floor something begins to pull. The water in Gallery 1 goes down the walls a hand at a time and leaves a black line where it stood. What it covered is only wet concrete, and one steel box.",
+    "solved_sfx": "water_splash",
+    "done_text": "The gauge reads nothing over the basin floor. Gallery 1 is dry and can be walked.",
+    "parts": {
+      "hatch": {"name": "Scour hatch", "desc": "A hatch in the walkway over the scour pipe, held by four dogs rusted solid. By the sound under it, the pipe is wide enough to swallow the gallery. Nobody has opened it since the water came."}
+    },
+    "ways": [
+      {"id": "heave", "at": "hatch", "label": "Get a bar under the rim and heave", "attr": ["STR", 7], "item": "crowbar|e2_crowbar", "time": 10, "sfx": "hit_metal",
+        "text": "Two dogs shear, the other two think better of it. The hatch comes up and the gallery begins to empty through the floor with a long, rude noise."},
+      {"id": "dogs", "at": "hatch", "label": "Free the four dogs one by one", "skill": ["engineering", 45], "item": "tool_kit", "time": 20,
+        "text": "Penetrating oil, patience, the right spanner. The fourth dog lets go and the water does the rest of the work for you."},
+      {"id": "blast", "at": "hatch", "label": "Lay a charge on the hinge side", "skill": ["explosives", 30], "take": {"dynamite": 1}, "sfx": "explosion",
+        "text": "You go back through the gallery door and count. The bang is flat and wet. When you look again the hatch is gone and the water is following it."}
+    ],
+    "xp": 60
+  },
+
+  "e2pz_paybox": {
+    "kind": "keypad",
+    "map": "e2_b1",
+    "name": "Drowned strongbox",
+    "code": "1263",
+    "diag": ["computing", 30],
+    "desc": "A wages box, bolted to the basin floor since before the water. Stamped into the lid: WORKS PROPERTY. Ten brass keys, green with age, and still stiff under the thumb.",
+    "clue_note": "Wages box in Gallery 1 (duty board): 'Code as always: gallery, stair, pump sets, last stop of the lift. One figure each.'",
+    "opens": ["e2pz_box"],
+    "wrong_text": "REJECTED",
+    "lock_text": "The pad goes dark and ticks to itself. You wait it out on the wet concrete. ({min} minutes)",
+    "solved_text": "The bolts draw back with the sound of a throat being cleared. The lid comes up a finger's width.",
+    "done_text": "The box is open. It has waited long enough.",
+    "xp": 40,
+    "ways": [
+      {"id": "pick", "label": "Leave the keys alone and work on the bolt", "skill": ["lockpicking", 55], "item": "lockpick", "time": 10,
+        "text": "The pad only throws a bolt, and the bolt is a lock like any other. Wet, stiff, and in the end obliging."},
+      {"id": "pry", "label": "Take the lid off at the hinges", "attr": ["STR", 8], "item": "crowbar|e2_crowbar", "time": 15, "sfx": "hit_metal",
+        "text": "A century under water has done half the work. You do the other half."},
+      {"id": "putty", "label": "Blow the bolt with a thumb of putty", "skill": ["explosives", 35], "take": {"blast_putty": 1}, "sfx": "explosion",
+        "text": "A flat crack that the gallery repeats four times. The lid has stopped arguing."}
+    ]
+  },
+
+  "e2pz_crib": {
+    "kind": "plates",
+    "map": "e2_b1",
+    "name": "Parts crib",
+    "plates": ["a", "b"],
+    "need": 2,
+    "desc": "PARTS CRIB. TWO-MAN RULE: ONE DRAWS, ONE WITNESSES.\nThe door is held by a bar that lifts only while both treadles in the floor are down. The works trusted nobody alone with brass fittings.",
+    "opens": ["e2pz_crib_box"],
+    "lift_text": "You get your arms round the crate and lift. Bearing shells, by the weight. It can be carried as far as a treadle.",
+    "put_text": "You set the crate down on the treadle. It sinks a finger's width and stays down.",
+    "solved_text": "Both treadles are down. The bar lifts out of the crib door and latches up, as if two honest men were standing there.",
+    "done_text": "The bar is up. The crib is open to anybody, witnessed or not.",
+    "xp": 25,
+    "ways": [
+      {"id": "wedge", "label": "Wedge one treadle down with a piece of scrap", "take": {"scrap_metal": 1}, "effect": "jam", "sfx": "hit_metal",
+        "text": "You kick a piece of scrap under the lip of a treadle. It stays down, and will stay down longer than the works."},
+      {"id": "trip", "label": "Trip the linkage under the sill by hand", "skill": ["engineering", 35], "time": 10,
+        "text": "A rod, a bell crank, a spring. You pull what the second man would have stood on."},
+      {"id": "pick", "label": "Work the bar up from the hinge side", "skill": ["lockpicking", 40], "item": "lockpick", "time": 10,
+        "text": "The bar was made to resist a shoulder, not a patient wire."}
+    ]
+  }
+}

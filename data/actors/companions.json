@@ -1,0 +1,1209 @@
+{
+ "elias_reed": {
+  "name": "Elias Reed",
+  "sprite": "tp_elias",
+  "portrait": "elias_reed",
+  "level": 5,
+  "desc": "A long-rifle guard of the Dreistrom caravans, fifty, courteous, slow to speak. He looks at everything twice before he decides what it is.",
+  "attrs": {
+   "STR": 5,
+   "PER": 9,
+   "END": 5,
+   "CHA": 5,
+   "INT": 6,
+   "AGI": 6,
+   "LCK": 5,
+   "WIL": 7
+  },
+  "skills": {
+   "rifles": 88,
+   "pistols": 50,
+   "stealth": 45,
+   "survival": 62,
+   "melee": 38,
+   "unarmed": 35,
+   "medicine": 30
+  },
+  "eq": {
+   "weapon": "rifle_hunting",
+   "armor": "coat"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    30
+   ],
+   [
+    "knife",
+    1
+   ],
+   [
+    "bandage",
+    2
+   ],
+   [
+    "water_clean",
+    1
+   ]
+  ],
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "comp_elias",
+  "barks": [
+   "Mind the road."
+  ],
+  "comp": {
+   "short": "elias",
+   "quest": "comp_elias",
+   "home": [
+    "kreuzweg",
+    60,
+    29
+   ],
+   "home_name": "the east gate of Kreuzweg",
+   "order": "ranged",
+   "flee": 25,
+   "ability": "steady",
+   "ability_text": "Steady: when he has not taken a step in his turn he shoots better and goes for the head. He does not fire at all at what he cannot see clearly.",
+   "karma": 0.5,
+   "factions": {
+    "free_cities": 0.4,
+    "children_of_ash": 0.4,
+    "directorate": -0.2,
+    "scrap_kings": -0.4
+   },
+   "deeds": {
+    "mercy": 4,
+    "cruelty": -6,
+    "slaver": -40,
+    "mutant_kill": -25,
+    "mutant_help": 5,
+    "charity": 2,
+    "honour": 3,
+    "lie": -1,
+    "theft": -2
+   },
+   "opinions": {
+    "directorate": "They put a number on a man and then they can shoot the number. I have seen how much easier that makes it.",
+    "free_cities": "The Houses paid me by the road and never once by the shot. Say what you like about merchants; they never asked me to be eager.",
+    "children_of_ash": "The loud ones frighten me. The quiet ones took in people I would rather not have had to think about. I owe the quiet ones.",
+    "archive": "They would have written down what I did, very exactly, and shelved it. I do not know whether that would be better or worse.",
+    "scrap_kings": "Twenty-six years I kept their kind off the wagons. Some of them waved. You can respect a man and still range him.",
+    "roots": "They watch the tree line the way I watch a road. I never crossed one of their woods without feeling politely aimed at."
+   },
+   "seals": {
+    "seal_census": "Who is counted. Somebody counted a child as a beast, once, on a bounty sheet. I should like to know who holds the pen now.",
+    "seal_record": "What is written stays written. I have reason to wish that were not so. Carry it carefully.",
+    "seal_passage": "Who may pass. I have stood guard on gates all my life and never once owned the key. It is heavier than it looks, I expect."
+   },
+   "enter": {
+    "eisenheim": "No shutters banged shut when we came in. In a living town somebody always bangs a shutter.",
+    "rustpit": "Nine guns on the wall and two of them maintained. The two are the ones to watch.",
+    "bonefield": "Big people, long reach, no rifles to speak of. Stay at distance and be polite. I intend to do both.",
+    "e2_b1": "I do not like ceilings. You cannot see what a ceiling is thinking.",
+    "kreuzweg": "Home, near enough. The east gate stack has the best view in town. I left the crate where I like it.",
+    "bastion_halden": "Clear fields of fire for six hundred metres and every one of them measured. I would not care to be on the wrong end of this wall. I am not sure there is a right end."
+   },
+   "banter": [
+    "Wind from the west. It will carry sound toward us and away from whatever is ahead. I mention it.",
+    "I clean the rifle every evening. It does not need it. I do.",
+    "A caravan moves at the pace of its worst wheel. I have come to think the same of most things.",
+    "You walk a little ahead of your own eyes. Slow down a pace; let them catch up.",
+    "Fifty years old and I still check a ridge line before I check my boots.",
+    {
+     "if": "night()",
+     "text": "Dark is honest, at least. Nobody claims to see clearly in it."
+    },
+    {
+     "if": "hour() >= 17 and hour() < 21",
+     "text": "Failing light. I do not shoot in failing light. You will have to forgive me that."
+    },
+    {
+     "if": "visible_mut()",
+     "text": "Does it trouble you, the change? ...I ask so that I am never surprised by you at four hundred metres."
+    },
+    {
+     "if": "quest_done('comp_elias')",
+     "text": "A year on a roof. I find I am looking forward to knowing exactly what I am guarding."
+    }
+   ],
+   "pair": {
+    "mara_voss": [
+     [
+      "Doctor, in your experience, does it get lighter? What one has done.",
+      "No, Mr. Reed. One gets stronger, or one puts it down. I have not managed to put it down."
+     ]
+    ],
+    "ada_flint": [
+     [
+      "Miss Flint, that was my tobacco.",
+      "It was. Now it's a lesson. I charge less than most teachers."
+     ]
+    ],
+    "oren": [
+     [
+      "You write everything down, Mr. Oren. Even the parts a man would rather were lost?",
+      "Especially those, Mr. Reed. They are usually the only parts that are true."
+     ]
+    ],
+    "brass": [
+     [
+      "Good nose on him. He had the wind before I did.",
+      "(Brass looks at the rifle, then at Elias, and decides in favour of both.)"
+     ]
+    ],
+    "pip": [
+     [
+      "Unit, do you ever doubt an order?",
+      "An order is checked for a signature, citizen. Doubt is not on the form. This unit has begun to consider that an omission."
+     ]
+    ]
+   },
+   "lines": {
+    "start": [
+     "I have them. Take your time.",
+     "Stay low. I will count for us."
+    ],
+    "kill": [
+     "Clear.",
+     "I saw that one plainly."
+    ],
+    "no_shot": [
+     "No clear shot. I will not guess."
+    ],
+    "fall_back": [
+     "Falling back. Do not wait on me."
+    ],
+    "after": [
+     "Is everyone accounted for?"
+    ]
+   },
+   "react": [
+    {
+     "id": "purge",
+     "if": "flag('mutants_purged')",
+     "say": "You pointed them at people who were only strange. I told you my terms on the first day.",
+     "leave": "left"
+    },
+    {
+     "id": "quiet_ash",
+     "if": "rep('children_of_ash') >= 30",
+     "n": 4,
+     "say": "You have dealt fairly with the ash people. I notice these things."
+    }
+   ],
+   "endings": {
+    "empire": {
+     "max": 39,
+     "flag": "elias_reed_betrayed"
+    }
+   },
+   "leave_text": "Elias Reed slings his rifle. \"I said I would not say goodbye. I find I was right about that.\" He walks east and does not hurry.",
+   "warn_text": "Elias Reed has started walking a few paces further behind you than he needs to."
+  }
+ },
+ "pip": {
+  "name": "Pip",
+  "sprite": "tp_pip",
+  "portrait": "pip",
+  "level": 3,
+  "desc": "Unit P-1P of the Office for Parks, Inquiries and Permits: a small tracked service robot with an inspection lamp, a rubber stamp and a tray of paper. It believes the year is 2073.",
+  "attrs": {
+   "STR": 4,
+   "PER": 6,
+   "END": 7,
+   "CHA": 4,
+   "INT": 7,
+   "AGI": 4,
+   "LCK": 6,
+   "WIL": 10
+  },
+  "hp_max": 46,
+  "ap_max": 7,
+  "ac_base": 9,
+  "skills": {
+   "unarmed": 62,
+   "computing": 80,
+   "engineering": 70,
+   "science": 55,
+   "lockpicking": 50
+  },
+  "natural": {
+   "name": "Arc Probe",
+   "dmg": [
+    4,
+    9
+   ],
+   "ap": 3,
+   "skill": "unarmed",
+   "range": 1,
+   "dtype": "electric",
+   "sfx": "spark",
+   "status": "stunned",
+   "status_chance": 12,
+   "vs": {
+    "robot": 40
+   }
+  },
+  "mods": {
+   "carry": 45,
+   "dr_normal": 15,
+   "dt_normal": 1,
+   "dr_poison": 100,
+   "taken_pct_electric": 30
+  },
+  "flags": [
+   "mechanical",
+   "fearless",
+   "night_vision",
+   "immune_poisoned",
+   "immune_bleeding"
+  ],
+  "inv": [
+   [
+    "junk_forms",
+    3
+   ],
+   [
+    "junk_stamp",
+    1
+   ]
+  ],
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "robot",
+   "machine"
+  ],
+  "sfx": {
+   "hurt": "hit_metal",
+   "die": "spark"
+  },
+  "light": {
+   "color": "#ffe9b0",
+   "r": 2.6,
+   "e": 0.55
+  },
+  "dialogue": "comp_pip",
+  "barks": [
+   "Please do not lean on the vehicle."
+  ],
+  "comp": {
+   "short": "pip",
+   "quest": "comp_pip",
+   "home": [
+    "kreuzweg",
+    68,
+    37
+   ],
+   "home_name": "its post outside the east gate of Kreuzweg",
+   "order": "defensive",
+   "flee": 0,
+   "ability": "notice",
+   "no_gear": true,
+   "loyalty": 50,
+   "ability_text": "Official notice: once in a fight, at up to six paces. A machine stops for two turns and waits for confirmation that never comes; anyone else gets the inspection lamp in the eyes. Pip uses no weapons or armour, but its tray carries a great deal.",
+   "karma": 0.1,
+   "factions": {
+    "directorate": 0.3,
+    "archive": 0.2,
+    "scrap_kings": -0.5,
+    "roots": -0.2
+   },
+   "deeds": {
+    "theft": -3,
+    "honour": 3,
+    "lie": -2,
+    "machine_kind": 4,
+    "destroy_knowledge": -4,
+    "knowledge": 2,
+    "cruelty": -2,
+    "mercy": 1,
+    "charity": 1
+   },
+   "opinions": {
+    "directorate": "An administration with forms, queues and numbered doors. This unit approves of the stationery. It has noted that the forms have no box for objections.",
+    "free_cities": "A toll is a fee without a by-law. This unit has asked seven times to see the by-law. It has been offered a discount instead.",
+    "children_of_ash": "Open fires within municipal limits require Permit 12. None has been applied for. This unit has left a reminder on the cathedral door.",
+    "archive": "A lending library that does not lend. The opening hours are, however, displayed correctly. This unit respects that.",
+    "scrap_kings": "Removal of municipal property: 14,206 counts, mostly rails. This unit has the paperwork ready. It lacks only an address to serve it at.",
+    "roots": "Unmaintained verges. Trees in the carriageway. This unit was built to mow. It feels strongly, and is not certain it is permitted to."
+   },
+   "seals": {
+    "seal_census": "A Registrar seal, Census series. Genuine. This unit is required to salute it. This unit has no arm suitable for saluting and will hum respectfully instead.",
+    "seal_record": "Record series. With this, a document becomes true. This unit advises that it be kept away from anyone with a pen and an opinion.",
+    "seal_passage": "Passage series. All three. Citizen, you now outrank this unit, its office and its entire chain of command. Please do not park anywhere irregular."
+   },
+   "enter": {
+    "eisenheim": "Population on file: 3,412. Population observed: 1, and the citizen accompanying this unit. The discrepancy has been noted. It is a large note.",
+    "rustpit": "Unlicensed vehicle breaking. Unlicensed everything. This unit would need a second tray.",
+    "bonefield": "Livestock remains in a public space. Extensive. This unit will require the large form.",
+    "e2_b1": "Municipal waterworks, service level. This unit holds a valid maintenance pass for this door. It has not been asked for it in 124 years. It is glad to be here.",
+    "kreuzweg": "Junction 9. This unit's beat. One vehicle remains illegally parked. The matter is in hand.",
+    "bastion_halden": "A queue. Numbered doors. Forms in triplicate. Citizen, this unit may need a moment. It has not felt this at home since 2073.",
+    "stack_zero": "Silence is requested in the reading rooms. This unit will suppress the hum. It cannot promise anything about the tracks."
+   },
+   "banter": [
+    {
+     "if": "not flag('pip_repaired')",
+     "text": "This unit has been humming. It apologises. The hum is a fault and the fault is on file."
+    },
+    {
+     "if": "not flag('pip_repaired')",
+     "text": "Reminder: litter may be handed to this unit at any time. Nobody ever does. This unit keeps the tray empty in case."
+    },
+    {
+     "if": "not flag('pip_repaired')",
+     "text": "The office closes at five. This unit has been unable to find the office since 2073 and therefore remains on duty."
+    },
+    {
+     "if": "not flag('pip_repaired')",
+     "text": "Your stride is irregular, citizen. This unit has matched it. It was not easy."
+    },
+    {
+     "if": "not flag('pip_repaired')",
+     "text": "This unit is not frightened. It is, however, 124 years behind schedule, which is similar."
+    },
+    {
+     "if": "(night()) and not flag('pip_repaired')",
+     "text": "Lighting-up time. Inspection lamp on. Citizens are reminded that they are visible and need not be alarmed."
+    },
+    {
+     "if": "(state.get('weather', '') == 'rain') and not flag('pip_repaired')",
+     "text": "Precipitation. This unit is rated for it. The paperwork is not. Please walk on the side of the tray."
+    },
+    {
+     "if": "quest_done('comp_pip') and flag('pip_repaired')",
+     "text": "All matters in hand."
+    },
+    {
+     "if": "quest_done('comp_pip') and not flag('pip_repaired')",
+     "text": "This unit was humming again. It has decided the hum is not a fault. It is a filing system."
+    }
+   ],
+   "pair": {
+    "oren": [
+     [
+      "Citizen Oren, your height exceeds the standard for doorways by 21 centimetres. A variance can be applied for.",
+      "Thank you, Pip. I have been applying for one all my life."
+     ]
+    ],
+    "ada_flint": [
+     [
+      "Citizen Flint, the contents of your left pocket are municipal property.",
+      "Then the municipality should've nailed it down, sunshine."
+     ]
+    ],
+    "brass": [
+     [
+      "Dog licence: not on file. This unit will issue a provisional one. Name of animal?",
+      "(Brass sniffs the stamp, sneezes, and is licensed.)"
+     ]
+    ],
+    "elias_reed": [
+     [
+      "Citizen Reed, discharge of firearms within town limits is an offence.",
+      "I will bear it in mind, unit. Which town was this, when it had limits?"
+     ]
+    ],
+    "mara_voss": [
+     [
+      "Dr. Voss, your certificate to practise expired in 2075.",
+      "I was not born in 2075. ...Why am I arguing with it?"
+     ]
+    ]
+   },
+   "lines": {
+    "start": [
+     "Disturbance of the peace. This unit is recording.",
+     "Please remain calm and form a queue."
+    ],
+    "kill": [
+     "Matter closed.",
+     "That file may now be archived."
+    ],
+    "ability": [
+     "You are hereby served."
+    ],
+    "after": [
+     "Incident report complete. Eleven pages."
+    ]
+   },
+   "react": [
+    {
+     "id": "vigil",
+     "if": "quest('main_seals') >= 10 and not quest_done('main_seals') and not quest_done('comp_pip')",
+     "say": "The Registrar. This unit knows that letterhead. It outranks this unit. This unit would prefer its own matters to be in order before it is asked whose unit it is."
+    },
+    {
+     "id": "disputed",
+     "if": "quest_done('main_seals') and quest_done('comp_pip')",
+     "n": 5,
+     "say": "\"A municipal unit falls within the jurisdiction of this office.\" ...Jurisdiction disputed. This unit holds a prior secondment, and a permit."
+    },
+    {
+     "id": "claimed",
+     "if": "quest_done('main_seals') and not quest_done('comp_pip')",
+     "say": "\"A municipal unit falls within the jurisdiction of this office.\" ...Acknowledged. This unit regrets the inconvenience to the citizen.",
+     "leave": "betrayed"
+    }
+   ],
+   "leave_text": "Pip stamps a form, tears it off and hands it to you. SECONDMENT WITHDRAWN. It turns on its tracks and does not hum.",
+   "warn_text": "Pip has begun a file on you. It is getting thick."
+  }
+ },
+ "oren": {
+  "name": "Oren",
+  "sprite": "tp_oren",
+  "portrait": "oren",
+  "level": 6,
+  "desc": "An Ashborn, two metres fifteen, in a hide coat sewn with pockets and a notebook in every pocket. Polite in the way of people who are always the largest in the room.",
+  "attrs": {
+   "STR": 9,
+   "PER": 6,
+   "END": 8,
+   "CHA": 6,
+   "INT": 8,
+   "AGI": 4,
+   "LCK": 5,
+   "WIL": 7
+  },
+  "skills": {
+   "melee": 76,
+   "unarmed": 66,
+   "persuasion": 58,
+   "science": 45,
+   "survival": 55,
+   "medicine": 30
+  },
+  "eq": {
+   "weapon": "mace_gear",
+   "armor": "hide_armor"
+  },
+  "inv": [
+   [
+    "bandage",
+    2
+   ],
+   [
+    "meat_dried",
+    2
+   ],
+   [
+    "junk_forms",
+    1
+   ]
+  ],
+  "mods": {
+   "max_hp": 12
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "mutant"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "comp_oren",
+  "barks": [
+   "One moment. I am in the middle of a sentence."
+  ],
+  "comp": {
+   "short": "oren",
+   "quest": "comp_oren",
+   "home": [
+    "bonefield",
+    22,
+    12
+   ],
+   "home_name": "the Bonefield, by the chief's fire",
+   "order": "defensive",
+   "flee": 0,
+   "ability": "bulwark",
+   "ability_text": "Bulwark: while he stands next to you or another companion he takes a third of every blow meant for them, as long as he is not badly hurt himself.",
+   "karma": 0.4,
+   "factions": {
+    "archive": 0.3,
+    "directorate": -0.4,
+    "children_of_ash": 0.2,
+    "ashborn": 0.6
+   },
+   "deeds": {
+    "knowledge": 5,
+    "destroy_knowledge": -30,
+    "mercy": 3,
+    "cruelty": -5,
+    "mutant_kill": -8,
+    "mutant_help": 4,
+    "lie": -2,
+    "honour": 2,
+    "desecrate": -4
+   },
+   "opinions": {
+    "directorate": "They counted my people out. Form 9, 'certificate of unfitness'. I have read one. The grammar is excellent.",
+    "free_cities": "We pay the same toll and are seated at the back. I always thank them. It confuses them, and I get to see the whole room.",
+    "children_of_ash": "They call us blessed and do not ask what we call ourselves. Still, they are the only door in this country that opens before I knock.",
+    "archive": "They hold everything I need and would shelve me as a specimen. I have decided to love them anyway. It is a long siege.",
+    "scrap_kings": "They will sell you a history by weight. I bought two kilograms once. It was mostly timetables. The timetables were accurate.",
+    "roots": "They say the land remembers. I should like to interview it. So far it has declined to be quoted."
+   },
+   "seals": {
+    "seal_census": "The Census. 'Who is counted.' I can tell you who was not. I have the verses.",
+    "seal_record": "The Record. If I could hold that for one afternoon, with my book open... No. No. Take it away from me, please.",
+    "seal_passage": "The Passage. 'The door lied. We remember the hand.' And now the hand that holds the key is yours. I shall have to write this chapter very carefully."
+   },
+   "enter": {
+    "eisenheim": "So this is a town. The doors are smaller than I imagined. Everything is smaller than I imagined, except the silence.",
+    "kreuzweg": "Shops. I have read about shops. Would you object if I simply stood in one for a while?",
+    "rustpit": "The saga has a verse about men who live in dead machines. I had taken it for a metaphor.",
+    "e2_b1": "Shutter marks in the concrete, and the pour lines are clean. Whoever built this was proud of it. ...I believe I am related to them.",
+    "bonefield": "Home. Mind the third skull post; it leans, and nobody has dared tell the chief.",
+    "stack_zero": "So many books that they need a building to keep the weather off them. I had imagined it larger. I had also imagined being allowed in.",
+    "kingsyard": "A whole town on rails, and none of it going anywhere. I shall need a new notebook."
+   },
+   "banter": [
+    "I am noting that down. No, please, carry on as if I were not.",
+    "How do you spell your name? Histories go wrong at the names first.",
+    "People step off the path for me. I have never once asked them to. I should like, one day, to be bumped into.",
+    "The saga has four hundred verses and no dates. I am trying to add the dates without losing the verses.",
+    "When I was small I thought everyone had to stoop for doors, and that it was manners.",
+    {
+     "if": "night()",
+     "text": "I do my best thinking at night. Unfortunately I also do my loudest."
+    },
+    {
+     "if": "visible_mut()",
+     "text": "You carry the change openly. That is brave in the towns. Among my people it is merely Tuesday."
+    },
+    {
+     "if": "quest('comp_oren') >= 30",
+     "text": "Forty-one time-cards in my inside pocket. I keep touching them, like a man who cannot believe he has been paid."
+    },
+    {
+     "if": "num('seals') >= 1",
+     "text": "You realise that everything you do now is a primary source."
+    }
+   ],
+   "pair": {
+    "ada_flint": [
+     [
+      "Miss Flint, what does one of my notebooks fetch, at market?",
+      "Blank? Three tokens. Written in? Nothing, love. Sorry. ...Ask me again when you're famous."
+     ]
+    ],
+    "brass": [
+     [
+      "He does not flinch from me. Dogs usually take a moment.",
+      "(Brass leans against Oren's shin. It is like one hill meeting another.)"
+     ]
+    ],
+    "mara_voss": [
+     [
+      "Doctor, is it true the heart gives out early in my kind?",
+      "It is true that nobody has tried to stop it. Those are different sentences, Oren."
+     ]
+    ]
+   },
+   "lines": {
+    "start": [
+     "Behind me, if you please.",
+     "I do apologise for what happens next."
+    ],
+    "kill": [
+     "I shall have to write that down.",
+     "Forgive me."
+    ],
+    "hurt": [
+     "That will bruise in two colours."
+    ],
+    "after": [
+     "Let me note the names, if anyone knew them."
+    ]
+   },
+   "react": [
+    {
+     "id": "stacks",
+     "if": "flag('destroyed_archive')",
+     "say": "You burned a library. There is no verse for that. I will have to write one, and I will have to put your name in it.",
+     "leave": "left"
+    },
+    {
+     "id": "bonefield",
+     "if": "flag('bonefield_cleared') and not flag('bonefield_peace')",
+     "say": "You emptied the Bonefield without a word to me. Four hundred verses, and the last line is your name.",
+     "leave": "left"
+    },
+    {
+     "id": "peace",
+     "if": "flag('bonefield_peace')",
+     "n": 15,
+     "say": "A truce, written down, with both marks on it. I have the first document in the history of my people. You gave it to me."
+    },
+    {
+     "id": "hask",
+     "if": "flag('bf_hask_dead')",
+     "n": -10,
+     "say": "Hask is dead. He was not a gentle chief. He was mine for nineteen years. Give me a day before you ask me anything."
+    }
+   ],
+   "leave_text": "Oren closes the notebook and puts it in the pocket over his heart. \"I do not betray people. I record them. You will find it harder to bear.\" He goes, and the ground notices.",
+   "warn_text": "Oren has stopped asking you questions. He only writes now."
+  }
+ },
+ "brass": {
+  "name": "Brass",
+  "sprite": "tp_brass",
+  "portrait": "brass",
+  "level": 3,
+  "desc": "A big, calm dog of the old alpine rescue line, grey round the muzzle. A brass tag on his collar: a number and the word BRASS.",
+  "attrs": {
+   "STR": 6,
+   "PER": 9,
+   "END": 6,
+   "CHA": 5,
+   "INT": 3,
+   "AGI": 8,
+   "LCK": 6,
+   "WIL": 8
+  },
+  "hp_max": 42,
+  "ap_max": 9,
+  "ac_base": 8,
+  "skills": {
+   "unarmed": 80,
+   "stealth": 55,
+   "survival": 85
+  },
+  "natural": {
+   "name": "Bite",
+   "dmg": [
+    6,
+    12
+   ],
+   "ap": 3,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "dog_bark",
+   "status": "knockdown",
+   "status_chance": 22
+  },
+  "mods": {
+   "carry": -60,
+   "sight": 4,
+   "sequence": 4
+  },
+  "flags": [
+   "night_vision"
+  ],
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "animal"
+  ],
+  "sfx": {
+   "hurt": "dog_bark",
+   "die": "creature_die"
+  },
+  "dialogue": "comp_brass",
+  "barks": [
+   "(The dog watches you.)"
+  ],
+  "comp": {
+   "short": "brass",
+   "quest": "comp_brass",
+   "home": [
+    "eisenheim",
+    55,
+    20
+   ],
+   "home_name": "the pump house in Eisenheim",
+   "order": "aggressive",
+   "flee": 0,
+   "ability": "guard_dog",
+   "no_gear": true,
+   "never_leaves": true,
+   "loyalty": 60,
+   "left_home": [
+    "kreuzweg",
+    20,
+    53
+   ],
+   "ability_text": "Guard dog: he scents enemies long before you see them, through walls and in the dark, and tells you where. In a fight he goes for whoever is hurting the weakest of you, and his bite knocks people down. No weapons, no armour, and he carries little.",
+   "karma": 0.2,
+   "factions": {},
+   "deeds": {
+    "animal_cruelty": -15,
+    "mercy": 2,
+    "cruelty": -3,
+    "heal": 2,
+    "charity": 1
+   },
+   "opinions": {
+    "directorate": "(Brass sits very straight when the grey coats go by. Somebody trained him to. He does not seem to enjoy it.)",
+    "free_cities": "(Brass has been patted by eleven merchants today and has accepted food from nine. He considers the Free Cities well run.)",
+    "children_of_ash": "(Brass sneezes at the ash, at length, and then looks at you as if it were your fault.)",
+    "archive": "(Brass was not allowed inside. He lay across the door until they changed their minds about the weather.)",
+    "scrap_kings": "(Brass keeps himself between you and the men with the wrenches. He is polite about it. He is also in the way on purpose.)",
+    "roots": "(Brass walks more quietly among the trees. Something in the forest has spoken to him and he has answered.)"
+   },
+   "seals": {
+    "seal_census": "(Brass sniffs the disc once and backs away from it, hackles up. Then he sits on your foot.)",
+    "seal_record": "(Brass will not look at the seal. He looks at you instead, steadily, the way he looked at the rubble.)",
+    "seal_passage": "(Brass lies down between you and the three seals and puts his head on his paws. He does not sleep that night.)"
+   },
+   "enter": {
+    "eisenheim": "(Brass stops at the pump house fence and stares at the hatch. A low sound starts somewhere in his chest and does not finish.)",
+    "kreuzweg": "(Brass lifts his nose toward the well in the south-west corner of town, and looks at you, and waits.)",
+    "rustpit": "(Brass presses against your knee. There are too many smells here and most of them are old blood.)",
+    "e2_b1": "(Brass comes down the ladder in your arms, rigid with dignity. At the bottom he will not go first.)",
+    "bonefield": "(So many bones. Brass regards the Bonefield with the expression of a dog who has been told he may not.)",
+    "zeche_morgenstern": "(Brass stops at the pit head and will not go on until you do. Then he goes first.)"
+   },
+   "banter": [
+    "(Brass trots ahead, stops, looks back, and waits for you to catch up. He has done this forty times today.)",
+    "(Brass has found a stick. It is the wrong stick. He puts it down and looks for the right one.)",
+    "(Brass stops, one forepaw lifted, reading the wind. Then he lets it go. Nothing. This time.)",
+    "(Brass yawns hugely and leans on your leg.)",
+    "(Brass checks that everyone is still here. He counts by smell. The count comes out right.)",
+    {
+     "if": "night()",
+     "text": "(Brass's eyes catch the last of the light. He is wide awake. That makes one of you.)"
+    },
+    {
+     "if": "player['hp'] < 15",
+     "text": "(Brass noses at your hand and whines once, quietly. He has seen people fall down before.)"
+    },
+    {
+     "if": "flag('brass_whistle')",
+     "text": "(Brass's ears go up. Nobody blew the whistle. He remembers it anyway, and wags.)"
+    }
+   ],
+   "pair": {},
+   "lines": {
+    "start": [
+     "(Brass growls.)"
+    ],
+    "kill": [
+     "(Brass shakes himself.)"
+    ],
+    "after": [
+     "(Brass goes from one of you to the next, checking.)"
+    ]
+   },
+   "react": [
+    {
+     "id": "hatch",
+     "if": "quest('main_silence') >= 30",
+     "say": "(Brass will not come nearer the hatch than he must. He knows what a hole in the ground can do.)"
+    }
+   ],
+   "leave_text": "",
+   "warn_text": "Brass has stopped leaning on you. He still follows."
+  }
+ },
+ "ada_flint": {
+  "name": "Ada Flint",
+  "sprite": "tp_ada",
+  "portrait": "ada_flint",
+  "level": 4,
+  "desc": "A Rust Crown of the Scrap Kings until her second sold her. Quick, funny, honest about being dishonest. She counts everything, including favours.",
+  "attrs": {
+   "STR": 5,
+   "PER": 7,
+   "END": 5,
+   "CHA": 7,
+   "INT": 7,
+   "AGI": 9,
+   "LCK": 8,
+   "WIL": 5
+  },
+  "skills": {
+   "pistols": 72,
+   "melee": 64,
+   "unarmed": 50,
+   "stealth": 72,
+   "lockpicking": 82,
+   "pickpocket": 80,
+   "trading": 78,
+   "persuasion": 58
+  },
+  "eq": {
+   "weapon": "shiv",
+   "armor": "rags"
+  },
+  "inv": [],
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "comp_ada",
+  "barks": [
+   "Mind the padlock. It's the only honest thing here."
+  ],
+  "comp": {
+   "short": "ada",
+   "quest": "comp_ada",
+   "home": [
+    "kreuzweg",
+    26,
+    25
+   ],
+   "home_name": "the Slip Road inn in Kreuzweg",
+   "order": "aggressive",
+   "flee": 25,
+   "ability": "trick",
+   "also": [
+    "pockets"
+   ],
+   "ability_text": "Dirty trick: once in a fight she throws grit into the eyes of somebody within two paces. After a fight she has already been through the pockets of the dead, and gives you your half.",
+   "karma": 0.0,
+   "factions": {
+    "scrap_kings": 0.3,
+    "directorate": -0.7,
+    "free_cities": 0.2
+   },
+   "deeds": {
+    "greed": 2,
+    "honour": 4,
+    "theft": 1,
+    "charity": -1,
+    "slaver": -12,
+    "cruelty": -3,
+    "lie": 1,
+    "mercy": 1,
+    "cheat_ada": -40
+   },
+   "opinions": {
+    "directorate": "They'd give me a number and a bunk and call it mercy. I had a cage once. It was more honest about the bars.",
+    "free_cities": "Thieves with a ledger. Best kind: you always know what they took, it's itemised.",
+    "children_of_ash": "They want you to burn for free. I never do anything for free, and certainly not that.",
+    "archive": "All that paper and not one of them knows what any of it is worth. I could weep. I could also make an offer.",
+    "scrap_kings": "My people. They sold me for a chair. I'd have done the same, mind; I'd just have got a better chair.",
+    "roots": "Nothing to steal but seed, and the seed takes a year to pay out. Slowest job I ever walked away from."
+   },
+   "seals": {
+    "seal_census": "One. Black steel, brass core, weighs like a guilty conscience. I'm just holding it. I'm giving it back. Look, here it is, given back.",
+    "seal_record": "Two. You know what the Houses would pay for the pair? No, don't tell me, I already know. I'm trying not to.",
+    "seal_passage": "Three. I've counted them. Three. I'm going to sit over here, on my hands, and count something else for a bit."
+   },
+   "enter": {
+    "eisenheim": "Two hundred people gone and every door unlocked. That's not a mystery, that's a clearance sale. ...Sorry. Sorry. Your town.",
+    "kreuzweg": "Nadel's by the containers, pretending not to count the gate. He's the Kings' man here. If he asks, I'm dead; it's cheaper.",
+    "bonefield": "I sold these people a clock once. They'd no use for the time. They liked the tick.",
+    "e2_b1": "Copper pipe, brass valves, and nobody's been in for a century. I'm not taking anything. I'm only pricing it. It's a reflex.",
+    "rustpit": "If we must come back here, I'm walking in front. I want Krall to see who's holding the door this time.",
+    "kingsyard": "Smell that? Coal smoke, hot grease and somebody lying about a weight. I'm home. Keep a hand on your purse; I taught half of them.",
+    "bastion_halden": "Grey coats, straight lines, everything numbered. If I go quiet in here, it's because I'm counting exits."
+   },
+   "banter": [
+    "Forty-one steps since the last corner. I'm not counting, it just happens.",
+    "You've twelve tokens in your left pocket. Eleven. Sorry. Reflex. Here.",
+    "I never lie to a partner. I've lied to plenty of people who thought they were partners.",
+    "Rule one of the Line: what you can carry is yours. Rule two is you never can carry as much as you think.",
+    "Don't thank me. Owe me. It keeps better.",
+    {
+     "if": "night()",
+     "text": "Best hours for my old trade. Relax. I've retired. Mostly. From you, anyway."
+    },
+    {
+     "if": "money() >= 300",
+     "text": "You jingle. You shouldn't jingle. Wrap the tokens in a sock, for pity's sake."
+    },
+    {
+     "if": "money() < 15",
+     "text": "We're broke. I can tell by the way you walk. Want me to fix it? ...No. Fine. Honest poverty. Lovely."
+    },
+    {
+     "if": "quest_done('comp_ada')",
+     "text": "No chair, no cage, no debts but the one I chose. I keep checking my pockets for what's missing."
+    }
+   ],
+   "pair": {
+    "brass": [
+     [
+      "That dog's got a brass tag worth four tokens. ...I'm not going to. I'm only saying I noticed.",
+      "(Brass puts his chin on Ada's boot and looks up. She does not move the boot.)"
+     ]
+    ],
+    "mara_voss": [
+     [
+      "You've good hands, doctor. Ever think of a second trade?",
+      "I have a second trade. It is stopping people like you from bleeding to death."
+     ]
+    ]
+   },
+   "lines": {
+    "start": [
+     "Right. Who's got the purse?",
+     "Mind my good side. That's both of them."
+    ],
+    "kill": [
+     "Paid in full.",
+     "That's one off the books."
+    ],
+    "ability": [
+     "Nothing personal!"
+    ],
+    "fall_back": [
+     "I'm no good to you in pieces!"
+    ],
+    "after": [
+     "Hold on, hold on. Nobody move till I've counted."
+    ]
+   },
+   "react": [
+    {
+     "id": "seals_note",
+     "if": "has_item('seal_census') and has_item('seal_record') and has_item('seal_passage') and quest_done('comp_ada')",
+     "do": [
+      "show_text('A note in your pack', 'Counted them. Three. Still three. You are welcome.  A.')"
+     ]
+    },
+    {
+     "id": "seals_run",
+     "if": "has_item('seal_census') and has_item('seal_record') and has_item('seal_passage') and not quest_done('comp_ada') and night()",
+     "max": 25,
+     "do": [
+      "take('seal_passage')",
+      "set_flag('ada_took_seal')",
+      "show_text('A note in your pack', 'Nothing personal. That is the trouble.  A.')"
+     ],
+     "leave": "betrayed"
+    },
+    {
+     "id": "member_dir",
+     "if": "flag('member_directorate')",
+     "say": "You took the grey oath. They'll have you counting people into bunks inside a month. I'm not stopping to watch.",
+     "leave": "left"
+    },
+    {
+     "id": "rustpit",
+     "if": "flag('rustpit_cleared')",
+     "n": 6,
+     "say": "Rustpit's empty. I'd like to say I feel nothing. I feel about eleven tokens' worth of pleased."
+    }
+   ],
+   "leave_text": "Ada Flint is gone before you notice. Your purse has been counted, squared, and left exactly as it was. That is how you know she was angry.",
+   "warn_text": "Ada Flint has stopped telling you when she is robbing you."
+  }
+ },
+ "comp_lene": {
+  "name": "Lene Hauer",
+  "sprite": "tp_villager_f",
+  "portrait": "f_villager",
+  "level": 1,
+  "desc": "Fourteen or so, with a bucket slightly too big for her and her father's way of squinting at the weather.",
+  "attrs": {
+   "STR": 4,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 6,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 25,
+   "melee": 25
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "comp_lene",
+  "barks": [
+   "..."
+  ],
+  "scale": 0.9
+ },
+ "comp_brehm": {
+  "name": "Tilo Brehm",
+  "sprite": "tp_villager_m",
+  "portrait": "m_villager",
+  "level": 2,
+  "desc": "A thin man in a grey coat with the insignia picked off stitch by stitch. He mends boots and watches the gate.",
+  "attrs": {
+   "STR": 4,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 6,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 25,
+   "melee": 25
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "comp_brehm",
+  "barks": [
+   "..."
+  ]
+ },
+ "comp_marthe": {
+  "name": "Marthe Oswin",
+  "sprite": "tp_cultist",
+  "portrait": "f_cultist",
+  "level": 2,
+  "desc": "A pilgrim of the Quiet Ash with flour-grey hair and hands that have washed a great many people.",
+  "attrs": {
+   "STR": 4,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 6,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 25,
+   "melee": 25
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "comp_marthe",
+  "barks": [
+   "..."
+  ]
+ },
+ "comp_ward_sister": {
+  "name": "Ward Sister Kolb",
+  "sprite": "tp_soldier",
+  "portrait": "f_soldier",
+  "level": 4,
+  "desc": "Health Directorate, Lower Ward. Keys on her belt, a clipboard, and the face of someone who has stopped reading what she signs.",
+  "attrs": {
+   "STR": 4,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 6,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 25,
+   "melee": 25
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "comp_ward",
+  "barks": [
+   "..."
+  ]
+ },
+ "comp_door_reader": {
+  "name": "Door Reader Voigt",
+  "sprite": "tp_scientist",
+  "portrait": "m_scientist",
+  "level": 3,
+  "desc": "The Archive's Reader-at-the-Door: he decides who may go in and what may come out. So far the answers have been nobody and nothing.",
+  "attrs": {
+   "STR": 4,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 6,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 25,
+   "melee": 25
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "comp_reader",
+  "barks": [
+   "..."
+  ]
+ },
+ "comp_crown_herald": {
+  "name": "Herald of the Court",
+  "sprite": "tp_raider",
+  "portrait": "m_raider",
+  "level": 3,
+  "desc": "The herald of the Court of Crowns, with a coupling pin for a gavel and a boiler plate to bang it on.",
+  "attrs": {
+   "STR": 4,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 6,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 25,
+   "melee": 25
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "comp_herald",
+  "barks": [
+   "..."
+  ]
+ }
+}

@@ -65,7 +65,7 @@ func _validate(tag: String, def: Dictionary, enc: Dictionary) -> void:
 		if not man.has(pd.get("prop", "")): _fail(tag, "prop not in manifest: %s" % pd.get("prop", "")); continue
 		var size := _size(pd)
 		var sprite: String = pd["prop"] + ("_r" if int(pd.get("r", 0)) == 1 and man.has(pd["prop"] + "_r") else "")
-		if not ResourceLoader.exists("res://assets/props/%s.png" % sprite): _fail(tag, "prop texture not loadable: %s" % sprite)
+		if not ResourceLoader.exists("res://assets/props/%s.png" % sprite) and not FileAccess.file_exists("res://assets/props/%s.png" % sprite): _fail(tag, "prop texture not loadable: %s" % sprite)      # A15: fresh art is read from disk in development runs (DB.tex)
 		var solid: bool = pd.get("solid", not pd.get("flat", false))
 		if solid: solid_n += 1
 		for dy in size.y:

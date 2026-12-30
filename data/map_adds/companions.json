@@ -1,0 +1,195 @@
+{
+ "eisenheim": {
+  "actors": [
+   {
+    "tpl": "brass",
+    "id": "brass",
+    "x": 25,
+    "y": 57,
+    "face": 3
+   }
+  ],
+  "props": [
+   {
+    "prop": "w_mine_entrance",
+    "id": "a24_adit",
+    "x": 19,
+    "y": 54,
+    "name": "Fallen adit",
+    "text": "A trial drift of the old Morgenstern colliery. Twenty metres in, the roof has come down. The break is new; the timber is still yellow where it snapped."
+   },
+   {
+    "prop": "rubble_large",
+    "id": "a24_adit_rubble",
+    "x": 23,
+    "y": 55,
+    "name": "Roof fall",
+    "text": "Slabs the size of doors. One boot sole shows beneath them. The edges have been dug at by something without tools, until the claws gave out."
+   },
+   {
+    "prop": "sack_pile",
+    "id": "a24_adit_pack",
+    "x": 23,
+    "y": 54,
+    "name": "Prospector's pack",
+    "container": {
+     "items": [
+      [
+       "scrap_metal",
+       3
+      ],
+      [
+       "water_clean",
+       1
+      ],
+      [
+       "meat_dried",
+       2
+      ],
+      [
+       "coin",
+       [
+        6,
+        14
+       ]
+      ],
+      [
+       "junk_cup",
+       1
+      ]
+     ]
+    }
+   },
+   {
+    "prop": "w_lantern",
+    "id": "a24_adit_lantern",
+    "x": 25,
+    "y": 54,
+    "light": null,
+    "name": "Lantern",
+    "text": "Burned dry. Somebody meant to be back before dark."
+   },
+   {
+    "prop": "w_newsbox",
+    "id": "a24_letterbox",
+    "x": 53,
+    "y": 19,
+    "container": null,
+    "name": "Letterbox, Am Wasserwerk 2",
+    "req": "quest('comp_pip') == 20 and comp_here('pip')",
+    "req_fail": "A municipal letterbox, rusted shut at the hinge. The slot still works. Nothing has come through it in a long time.",
+    "once": true,
+    "used_text": "One order, delivered. The letterbox has nothing more to say.",
+    "use": [
+     "sfx('printer')",
+     "show_text('Am Wasserwerk 2', 'Pip rolls up to the letterbox and stops. \"The order is unsigned.\" The lamp turns to you. \"In the absence of the office, a citizen may sign as acting authority. The citizen is on file as deceased.\" THUMP. \"Acceptable. The deceased are impartial.\"\\n\\nYou sign. Pip posts the evacuation order through the slot, 45,267 days late, and then waits beside the box for one full minute, in case anybody comes to the door.\\n\\nNobody comes. \"Delivered,\" Pip says. It does not move for a while. \"This unit would like to report a fault.\"')",
+     "quest_set('comp_pip', 30)",
+     "loyalty('pip', 10)"
+    ]
+   }
+  ]
+ },
+ "kreuzweg": {
+  "actors": [
+   {
+    "tpl": "elias_reed",
+    "id": "elias_reed",
+    "x": 60,
+    "y": 29,
+    "face": 0
+   },
+   {
+    "tpl": "pip",
+    "id": "pip",
+    "x": 68,
+    "y": 37,
+    "face": 3
+   },
+   {
+    "tpl": "comp_lene",
+    "id": "comp_lene",
+    "x": 23,
+    "y": 53,
+    "face": 3
+   },
+   {
+    "tpl": "comp_brehm",
+    "id": "comp_brehm",
+    "x": 12,
+    "y": 28,
+    "face": 2,
+    "if": "quest('comp_mara') >= 20"
+   },
+   {
+    "tpl": "comp_marthe",
+    "id": "comp_marthe",
+    "x": 57,
+    "y": 17,
+    "face": 2,
+    "if": "quest('comp_elias') >= 20"
+   }
+  ],
+  "props": [
+   {
+    "prop": "sack_pile",
+    "id": "a24_crown_stash",
+    "x": 11,
+    "y": 21,
+    "name": "Sacks awaiting collection",
+    "req": "quest('comp_ada') == 20 and comp_here('ada_flint')",
+    "req_fail": "Feed sacks, stacked against the bunkhouse wall and chalked AWAITING COLLECTION. The chalk has been renewed more than once.",
+    "once": true,
+    "used_text": "A pile of sacks, and a hole under the fourth that somebody filled in again, out of habit.",
+    "use": [
+     "show_text('Awaiting collection', 'Ada counts the sacks under her breath, moves the fourth, and digs with both hands. What comes up is wrapped in a waxed coat: a ring gear the size of a dinner plate, every tooth filed to a point, worn bright on the inside by heads that no longer wear it.\\n\\nShe does not put it on. She tucks it under her arm like a loaf. \"Not a word. It is scrap. Very important scrap.\"')",
+     "set_flag('ada_crown')",
+     "quest_set('comp_ada', 30)",
+     "loyalty('ada_flint', 5)"
+    ]
+   }
+  ]
+ },
+ "rustpit": {
+  "actors": [
+   {
+    "tpl": "ada_flint",
+    "id": "ada_flint",
+    "x": 42,
+    "y": 19,
+    "face": 2
+   }
+  ]
+ },
+ "bonefield": {
+  "actors": [
+   {
+    "tpl": "oren",
+    "id": "oren",
+    "x": 22,
+    "y": 12,
+    "face": 2
+   }
+  ]
+ },
+ "e2_b1": {
+  "props": [
+   {
+    "prop": "footlocker",
+    "id": "a24_timecards",
+    "x": 24,
+    "y": 21,
+    "name": "Time-card box",
+    "req": "quest('comp_oren') == 20 and comp_here('oren')",
+    "req_fail": "A steel box of punched cards, rusted at the seam. Hours and numbers. You have no reason to break it open.",
+    "once": true,
+    "used_text": "The box is empty. Forty-one cards have gone into a pocket over somebody's heart.",
+    "use": [
+     "show_text('Time-card box', 'Oren opens the box with two fingers, the way other people open a watch. Forty-one cards. LABOUR DETACHMENT 7. POUR CREW, DOOR SECTION. No names: numbers, and beside each number a stamped letter M and the words NOT FOR ADMISSION.\\n\\nHe reads every one. Then he puts them in the pocket over his heart and says, very evenly: \"They knew on the first day. They printed it on the cards.\"')",
+     "quest_set('comp_oren', 30)",
+     "loyalty('oren', 8)",
+     "deed('knowledge')"
+    ]
+   }
+  ]
+ }
+}

@@ -146,8 +146,11 @@ def build(kind, w, h):
     im = Image.open(tmp).convert('RGBA'); im.save(os.path.join(OUT, name + '.png'))        # kept at SS: high resolution art
     return name, {'anchor': [-L_, -T_], 'size': [w, h], 's': SS}
 
-mp = os.path.join(OUT, 'manifest.json'); man = json.load(open(mp)) if os.path.exists(mp) else {}
+import fcntl
+mp = os.path.join(OUT, 'manifest.json')
 for a in sys.argv[1:]:
     kind, dims = a.rsplit('_', 1); w, h = [int(v) for v in dims.split('x')]
-    n, e = build(kind, w, h); man[n] = e; print('roof', n, e, flush=True)
-json.dump(man, open(mp, 'w'), indent=1)
+    n, e = build(kind, w, h); print('roof', n, e, flush=True)
+    with open(mp + '.lock', 'w') as lk:                      # several render jobs write this manifest at the same time
+        fcntl.flock(lk, fcntl.LOCK_EX); man = json.load(open(mp)) if os.path.exists(mp) else {}
+        man[n] = e; json.dump(man, open(mp, 'w'), indent=1)

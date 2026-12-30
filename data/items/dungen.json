@@ -1,0 +1,8 @@
+{
+ "dg_keycard_amber": {"name": "Amber Keycard", "type": "misc", "icon": "keycard", "weight": 0, "value": 5, "desc": "A staff card with an amber stripe, issued for one door on one level. The reader keeps it."},
+ "dg_keycard_red": {"name": "Red Keycard", "type": "misc", "icon": "keycard_red", "weight": 0, "value": 5, "desc": "A card with a red stripe and the words INNER SECTIONS. The reader keeps it."},
+ "dg_keycard_grey": {"name": "Grey Keycard", "type": "misc", "icon": "keycard", "weight": 0, "value": 5, "desc": "A scuffed grey card. STORES AND STRONGROOM, countersigned by somebody long dead."},
+ "dg_key_iron": {"name": "Iron Key", "type": "misc", "icon": "key", "weight": 0.1, "value": 4, "desc": "A heavy key on a loop of wire. It will open one door down here and then stay in the lock for good."},
+ "dg_key_brass": {"name": "Brass Key", "type": "misc", "icon": "key", "weight": 0.1, "value": 4, "desc": "Worn smooth by a hundred years of pockets. Whatever it opens is further in."},
+ "dg_key_bone": {"name": "Bone-handled Key", "type": "misc", "icon": "key", "weight": 0.1, "value": 6, "desc": "Somebody carved the grip from a knuckle. It fits a lock that somebody did not want opened."}
+}

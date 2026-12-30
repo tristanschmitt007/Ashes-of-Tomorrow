@@ -1,0 +1,76 @@
+{
+ "job_missing_m": {
+  "level": 1,
+  "attrs": {
+   "STR": 4,
+   "PER": 5,
+   "END": 4,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 4,
+   "LCK": 6,
+   "WIL": 6
+  },
+  "skills": {
+   "survival": 30
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "morale": 20,
+  "xp": 0,
+  "tags": [
+   "human"
+  ],
+  "dialogue": "job_missing",
+  "barks": [
+   "Not so loud. They come past at night.",
+   "You are real. Good. I had started to wonder.",
+   "Tell them I am coming."
+  ],
+  "desc": "Somebody who went out for salvage and stayed out too long. Thin, filthy, and very glad of a human voice that is not their own.",
+  "name": "Missing Man",
+  "sprite": "tp_villager_m",
+  "portrait": "m_villager",
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  }
+ },
+ "job_missing_f": {
+  "level": 1,
+  "attrs": {
+   "STR": 4,
+   "PER": 5,
+   "END": 4,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 4,
+   "LCK": 6,
+   "WIL": 6
+  },
+  "skills": {
+   "survival": 30
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "morale": 20,
+  "xp": 0,
+  "tags": [
+   "human"
+  ],
+  "dialogue": "job_missing",
+  "barks": [
+   "Not so loud. They come past at night.",
+   "You are real. Good. I had started to wonder.",
+   "Tell them I am coming."
+  ],
+  "desc": "Somebody who went out for salvage and stayed out too long. Thin, filthy, and very glad of a human voice that is not their own.",
+  "name": "Missing Woman",
+  "sprite": "tp_villager_f",
+  "portrait": "f_villager",
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  }
+ }
+}

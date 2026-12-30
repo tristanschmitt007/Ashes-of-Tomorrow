@@ -1,0 +1,443 @@
+{
+ "job_bounty": {
+  "name": "Bounty: {target_pl}",
+  "cat": "side",
+  "template": true,
+  "desc": "Template of the notice board bounty. Blanks in braces are filled in by scripts/systems/quests.gd when the job is generated.",
+  "job": {
+   "kind": "bounty",
+   "weight": 3,
+   "hours": 240,
+   "base": 15,
+   "per_head": [
+    0,
+    12,
+    22,
+    38,
+    60,
+    90
+   ],
+   "count": {
+    "1": [
+     4,
+     6
+    ],
+    "2": [
+     3,
+     5
+    ],
+    "3": [
+     3,
+     4
+    ],
+    "4": [
+     2,
+     3
+    ],
+    "5": [
+     2,
+     2
+    ]
+   },
+   "skip": [
+    "scavenger_desperate"
+   ],
+   "issuers": [
+    "the caravan yard",
+    "the night watch",
+    "the well wardens",
+    "a drover with half a herd left",
+    "the carters of the east road"
+   ],
+   "pitch": [
+    "PAID PER HEAD. {Issuer} will pay for {n} {target_pl} put down in the country around {board}: {pay} tokens for the lot, counted out here when it is done. Nobody will ask for ears. Word gets back by itself.",
+    "{n} {target_pl}. That is what it will take before anybody goes out again without an escort. {Issuer} has put up {pay} tokens. It does not matter where you find them, as long as there are fewer.",
+    "Taken by {target_pl} this month: two mules, one dog, and a boy's left hand. {Issuer} wants {n} of them dead and pays {pay} tokens. Bring nothing back. The offer stands for {days}."
+   ]
+  },
+  "stages": {
+   "10": {
+    "log": "I took a notice from the board in {board}: {issuer} pays {pay} tokens for {n} {target_pl} killed. They are out on the roads and in the country around, and sooner or later they find everybody. The offer stands for {days}.",
+    "obj": "Put down {n} {target_pl}, wherever you meet them"
+   },
+   "20": {
+    "log": "That makes {n}. The country around {board} is a little quieter, for a while. The money is waiting at the notice board.",
+    "obj": "Collect your pay at the notice board in {board}"
+   },
+   "100": {
+    "log": "I was paid {pay} tokens for {n} dead {target_pl}, and nobody asked how. By next month there will be a new notice.",
+    "done": true
+   },
+   "190": {
+    "log": "Too slow. The notice about the {target_pl} came down. Somebody else took the money, or nobody did.",
+    "failed": true
+   },
+   "191": {
+    "log": "I pinned the notice about the {target_pl} back on the board. Somebody with more time can have it.",
+    "failed": true
+   }
+  }
+ },
+ "job_delivery": {
+  "name": "Delivery to {place}",
+  "cat": "side",
+  "template": true,
+  "desc": "Template of the notice board delivery. The parcel is the item job_parcel; the job is done when the party reaches the destination with it.",
+  "job": {
+   "kind": "delivery",
+   "weight": 3,
+   "hours": 120,
+   "base": 30,
+   "per_km": 0.9,
+   "max_km": 320,
+   "types": [
+    "settlement",
+    "town"
+   ],
+   "skip": [
+    "eisenheim"
+   ],
+   "issuers": [
+    "the council clerk",
+    "the apothecary",
+    "a widow in the east row",
+    "the miller",
+    "the quartermaster",
+    "a trader who cannot spare the days"
+   ],
+   "cargo": [
+    "a sealed parcel",
+    "a bundle of letters tied with wire",
+    "a crate of valve seals",
+    "a sack of seed",
+    "a tin box that rattles",
+    "medicine wrapped in oilcloth"
+   ],
+   "pitch": [
+    "CARRIER WANTED. {cargo}, from {issuer} to {place}, {km} km. {pay} tokens on arrival, paid by the hand that receives it. It must be there within {days}. Do not open it.",
+    "To {place}: {cargo}. The last runner did not come back and sent no word, so the pay is now {pay} tokens. {Issuer} wants it there inside {days}."
+   ]
+  },
+  "stages": {
+   "10": {
+    "log": "In {board}, {issuer} gave me {cargo} for {place}, {km} km off. {pay} tokens when it is signed for, if I am there within {days}. I was told not to open it. I was also told what became of the last runner, which was nothing anybody could describe.",
+    "obj": "Carry the parcel to {place}"
+   },
+   "100": {
+    "log": "Delivered. In {place} they signed for it, counted out {pay} tokens and asked for news of {board}. I told them what I knew. It was not much, and they wrote it down anyway.",
+    "done": true
+   },
+   "190": {
+    "log": "The parcel for {place} is late, and a late parcel is worth nothing. Whatever was in it is somebody else's trouble now.",
+    "failed": true
+   },
+   "191": {
+    "log": "I gave up the errand to {place}. Somebody there is still waiting for what was in that parcel.",
+    "failed": true
+   }
+  }
+ },
+ "job_fetch": {
+  "name": "Wanted: {item}",
+  "cat": "side",
+  "template": true,
+  "desc": "Template of the notice board request for goods. The goods are handed in at the board that posted the notice.",
+  "job": {
+   "kind": "fetch",
+   "weight": 3,
+   "hours": 168,
+   "base": 20,
+   "markup": 1.5,
+   "issuers": [
+    "the pump crew",
+    "the apothecary",
+    "the smith",
+    "the council clerk",
+    "a tinker with more orders than parts",
+    "the kitchen of the inn"
+   ],
+   "items": [
+    [
+     "scrap_metal",
+     8,
+     14
+    ],
+    [
+     "cloth",
+     6,
+     12
+    ],
+    [
+     "wire",
+     6,
+     10
+    ],
+    [
+     "gears",
+     3,
+     6
+    ],
+    [
+     "electronics",
+     2,
+     4
+    ],
+    [
+     "herb_woundwort",
+     4,
+     8
+    ],
+    [
+     "herb_bitterroot",
+     3,
+     6
+    ],
+    [
+     "leather",
+     3,
+     6
+    ],
+    [
+     "bandage",
+     3,
+     5
+    ],
+    [
+     "battery",
+     2,
+     4
+    ],
+    [
+     "chem_sulfur",
+     2,
+     5
+    ],
+    [
+     "rope",
+     2,
+     4
+    ],
+    [
+     "filter_cartridge",
+     2,
+     3
+    ],
+    [
+     "meat_dried",
+     5,
+     9
+    ],
+    [
+     "water_clean",
+     4,
+     8
+    ],
+    [
+     "antibiotics",
+     1,
+     2
+    ],
+    [
+     "pelt_hound",
+     2,
+     4
+    ],
+    [
+     "machine_oil",
+     2,
+     4
+    ],
+    [
+     "duct_tape",
+     2,
+     4
+    ],
+    [
+     "canned_food",
+     4,
+     8
+    ]
+   ],
+   "pitch": [
+    "WANTED: {n} x {item}. {Issuer} pays {pay} tokens for the lot, which is more than they are worth and less than doing without. Bring them here within {days}.",
+    "{Issuer} needs {n} x {item} and has stopped pretending otherwise. {pay} tokens. Any condition that still works. {days}, then we manage some other way."
+   ]
+  },
+  "stages": {
+   "10": {
+    "log": "In {board}, {issuer} pays {pay} tokens for {n} x {item}, brought to the notice board within {days}. Where I get them is my business.",
+    "obj": "Bring {n} x {item} to the notice board in {board}"
+   },
+   "100": {
+    "log": "I handed over {n} x {item}. They were counted twice and the tokens once: {pay}.",
+    "done": true
+   },
+   "190": {
+    "log": "Nobody in {board} is waiting for {item} any more. They found some elsewhere, or learned to do without.",
+    "failed": true
+   },
+   "191": {
+    "log": "I gave the errand up. {Issuer} will have to find {item} some other way.",
+    "failed": true
+   }
+  }
+ },
+ "job_clear": {
+  "name": "Clearance: {place}",
+  "cat": "side",
+  "template": true,
+  "desc": "Template of the notice board clearance. Only places that can be entered are named; the count is taken when the player first walks in.",
+  "job": {
+   "kind": "clear",
+   "weight": 2,
+   "hours": 168,
+   "base": 60,
+   "per_danger": 55,
+   "max_km": 260,
+   "types": [
+    "ruin",
+    "dungeon",
+    "bunker",
+    "cave",
+    "facility",
+    "camp"
+   ],
+   "issuers": [
+    "the night watch",
+    "the council clerk",
+    "the caravan yard",
+    "three families from the south row"
+   ],
+   "pitch": [
+    "{place}, {km} km from here, is not empty. {Issuer} wants it empty. {pay} tokens to whoever walks in and sees to it within {days}. We will take your word for it, and then we will go and look.",
+    "CLEARANCE WORK. Whatever has moved into {place} has started coming this way at night. {Issuer} pays {pay} tokens to have it stopped where it sleeps. {days}, no longer."
+   ]
+  },
+  "stages": {
+   "10": {
+    "log": "In {board}, {issuer} pays {pay} tokens to have {place} cleared out, {km} km away. Whatever lives there now is to stop living there. I have {days}.",
+    "obj": "Clear out {place}"
+   },
+   "20": {
+    "log": "{place} is quiet. I did not count the dead twice. The money is waiting at the notice board in {board}.",
+    "obj": "Collect your pay at the notice board in {board}"
+   },
+   "100": {
+    "log": "I was paid {pay} tokens for {place}. Somebody will move in there by spring: settlers, if they are quick. If they are not, something else.",
+    "done": true
+   },
+   "190": {
+    "log": "I took too long over {place}. The notice is gone, and the place is as it was.",
+    "failed": true
+   },
+   "191": {
+    "log": "I gave {place} up. Whatever is in there can stay.",
+    "failed": true
+   }
+  }
+ },
+ "job_find": {
+  "name": "Missing: {person}",
+  "cat": "side",
+  "template": true,
+  "desc": "Template of the notice board search. The missing person (or what is left) is placed in the named location when the player first enters it.",
+  "job": {
+   "kind": "find",
+   "weight": 2,
+   "hours": 168,
+   "base": 50,
+   "per_danger": 30,
+   "max_km": 240,
+   "alive": 0.65,
+   "types": [
+    "ruin",
+    "landmark",
+    "cave",
+    "dungeon",
+    "bunker",
+    "facility",
+    "park",
+    "camp"
+   ],
+   "issuers": [
+    "a mother in the south row",
+    "a brother who cannot leave the forge",
+    "the well wardens",
+    "a wife who signs with a cross",
+    "the caravan yard"
+   ],
+   "first_m": [
+    "Anselm",
+    "Jost",
+    "Karl",
+    "Lutz",
+    "Matthes",
+    "Ruprecht",
+    "Veit",
+    "Emil",
+    "Konrad",
+    "Gerd"
+   ],
+   "first_f": [
+    "Agnes",
+    "Berta",
+    "Dorle",
+    "Frieda",
+    "Grete",
+    "Hanne",
+    "Lene",
+    "Mechthild",
+    "Wiebke",
+    "Sanne"
+   ],
+   "last": [
+    "Ahrens",
+    "Brinkmann",
+    "Dreyer",
+    "Falk",
+    "Gerling",
+    "Hollmann",
+    "Kessel",
+    "Lorenz",
+    "Mohr",
+    "Pohl",
+    "Reinke",
+    "Sattler",
+    "Thamm",
+    "Vogt",
+    "Wendt",
+    "Zoll"
+   ],
+   "pitch": [
+    "MISSING: {person}, last seen on the way to {place}, {km} km from here. {Issuer} pays {pay} tokens for {them}, or for certain word. Look within {days}. After that we will know anyway.",
+    "Has anybody seen {person}? {They} went to {place} for salvage and said three days. It has been nine. {pay} tokens from {issuer} to whoever finds {them}. Bring {them} home, or bring home what is true."
+   ]
+  },
+  "stages": {
+   "10": {
+    "log": "{person} went out to {place}, {km} km from {board}, and did not come back. {Issuer} pays {pay} tokens to whoever finds {them}, alive or otherwise, within {days}.",
+    "obj": "Look for {person} in {place}"
+   },
+   "20": {
+    "log": "I found {person} alive in {place}: hungry, lame and stubborn. {They} will make {their} own way home as soon as {they} can walk. I am to say that the stove should be kept lit. The money is waiting at the notice board in {board}.",
+    "obj": "Bring word to the notice board in {board}"
+   },
+   "30": {
+    "log": "I found what is left of {person} in {place}. I took the one thing somebody at home will know. They are waiting for word at the notice board in {board}, and this is the word.",
+    "obj": "Bring the keepsake to the notice board in {board}"
+   },
+   "100": {
+    "log": "I told them in {board} what I found in {place}. I was paid and thanked, in that order, and nobody asked me to stay.",
+    "done": true
+   },
+   "190": {
+    "log": "Too late for {person}. The notice has been taken down, and in {board} they have stopped saying the name.",
+    "failed": true
+   },
+   "191": {
+    "log": "I gave up the search for {person}. Somebody else may look. Probably nobody will.",
+    "failed": true
+   }
+  }
+ }
+}

@@ -1,0 +1,1535 @@
+{
+ "_doc": {
+  "loc": "location id whose lair this boss belongs to (generators read spec.boss = this template id)",
+  "see": "scripts/world/ext/boss.gd"
+ },
+ "boss_foreman": {
+  "loc": "kladivo_works",
+  "title": "Works overseer",
+  "static": true,
+  "music": "boss",
+  "intro": "Somewhere above you a siren winds up. The Foreman has found a fault on its floor, and the fault is you.",
+  "phases": [
+   {
+    "id": "day",
+    "name": "Day shift",
+    "hp": 100
+   },
+   {
+    "id": "overtime",
+    "name": "Overtime",
+    "hp": 60,
+    "say": "THE FOREMAN: OUTPUT IS BEHIND PLAN. OVERTIME IS AUTHORISED.",
+    "declare": "shift_change"
+   },
+   {
+    "id": "emergency",
+    "name": "Emergency running",
+    "hp": 25,
+    "per_turn": 2,
+    "say": "THE FOREMAN: SAFETY INTERLOCKS WITHDRAWN. The ladles begin to tip without waiting for the moulds."
+   }
+  ],
+  "abilities": [
+   {
+    "id": "crane_slam",
+    "name": "Crane slam",
+    "kind": "area",
+    "radius": 1,
+    "range": 14,
+    "indirect": true,
+    "dmg": [
+     22,
+     34
+    ],
+    "dtype": "blunt",
+    "status": "knockdown",
+    "status_chance": 50,
+    "cd": 2,
+    "w": 3,
+    "tell": "The hook arm swings out over {target} and hangs there, swaying. STAND CLEAR OF THE LOAD.",
+    "hit": "The hook comes down like a dropped lorry.",
+    "miss": "The hook buries itself in empty floor.",
+    "sfx": "door_blast",
+    "tell_sfx": "robot_servo"
+   },
+   {
+    "id": "slag_pour",
+    "name": "Slag pour",
+    "kind": "line",
+    "len": 9,
+    "range": 12,
+    "dmg": [
+     20,
+     30
+    ],
+    "dtype": "fire",
+    "status": "burning",
+    "status_chance": 60,
+    "cd": 3,
+    "w": 2,
+    "phases": [
+     "overtime",
+     "emergency"
+    ],
+    "tell": "A ladle tips on its trunnions. Slag will run down the channel toward {target}.",
+    "hit": "White slag pours across the floor.",
+    "miss": "The slag runs out and darkens, hissing.",
+    "color": "#ffb050"
+   },
+   {
+    "id": "shift_change",
+    "name": "Shift change",
+    "kind": "summon",
+    "tpl": "boss_shift_unit",
+    "n": 2,
+    "max": 3,
+    "cd": 5,
+    "w": 2,
+    "tell": "The shift siren sounds. In the cradles along the wall, works units are clocking on.",
+    "hit": "Shift units step out of their cradles."
+   },
+   {
+    "id": "maintenance",
+    "name": "Running repairs",
+    "kind": "heal",
+    "heal": 8,
+    "below": 60,
+    "when": "unseen",
+    "cd": 4,
+    "w": 4,
+    "tell": "With nobody in its sight the Foreman turns its torch on its own plating.",
+    "hit": "The Foreman welds itself whole again."
+   }
+  ],
+  "hazards": [
+   {
+    "id": "steam",
+    "name": "Steam vent",
+    "every": 3,
+    "first": 2,
+    "n": 2,
+    "radius": 1,
+    "range": 8,
+    "dmg": [
+     8,
+     14
+    ],
+    "dtype": "fire",
+    "tell": "Relief valves along the floor begin to chatter.",
+    "hit": "Steam vents across the pouring floor.",
+    "miss": "Steam roars up from the floor and drifts into the roof.",
+    "sfx": "spark"
+   }
+  ],
+  "states": [
+   {
+    "id": "breaker",
+    "if": "flag('kw_breaker_off')",
+    "say": "The crane rail goes dead. The hook arm hangs where it stopped and the ladles cool in their cradles.",
+    "no": [
+     "crane_slam",
+     "slag_pour",
+     "steam"
+    ],
+    "max_summons": 1,
+    "skip": 1
+   },
+   {
+    "id": "arc",
+    "if": "flag('kw_arc_shock')",
+    "say": "You put your hand on the rail and let go of everything you have. Every lamp on the Foreman lights at once.",
+    "hp_pct": -25,
+    "skip": 2
+   },
+   {
+    "id": "estop",
+    "if": "flag('kw_estop')",
+    "say": "EMERGENCY STOP. The key turns, the siren dies in its throat, and the red lamp under the cab goes out for the first time in a hundred and twenty-four years.",
+    "end": "disable",
+    "xp": 1700,
+    "helpers": {
+     "kill": true
+    }
+   },
+   {
+    "id": "stood_down",
+    "if": "flag('foreman_stood_down')",
+    "say": "THE FOREMAN: ORDER RECEIVED. COUNTERSIGNED. It folds its legs, lowers the hook to the floor and is still.",
+    "end": "yield",
+    "xp": 2200,
+    "helpers": {
+     "kill": true
+    }
+   }
+  ],
+  "approach": {
+   "dist": 9,
+   "dialogue": "boss_foreman"
+  },
+  "aggro": {
+   "dist": 5,
+   "if": "not flag('foreman_cleared')",
+   "say": "THE FOREMAN: UNAUTHORISED PERSON ON THE POURING FLOOR."
+  },
+  "fixtures": [
+   {
+    "id": "kw_breaker",
+    "prop": "fuse_box",
+    "name": "Crane rail breaker",
+    "desc": "CRANE RAIL. 600 V. ISOLATE BEFORE WORKING ON THE HOOK. The handle is wired shut with a lead seal.",
+    "once": true,
+    "used_text": "The crane rail is isolated.",
+    "req": "skill('engineering') >= 45 or has_item('tool_kit') or attr('STR') >= 8",
+    "req_fail": "The handle is sealed and stiff. With a tool kit, some engineering, or a strong arm it would come down.",
+    "use": [
+     "say('You break the seal and haul the handle down. Along the roof the crane rail spits once and goes dark.', 'good')",
+     "sfx('spark')",
+     "set_flag('kw_breaker_off')",
+     "xp(60)"
+    ]
+   },
+   {
+    "id": "kw_estop_post",
+    "prop": "lever_panel",
+    "name": "Emergency stop",
+    "desc": "A red mushroom button under a locked cage. KEY HELD BY SUPERVISOR.",
+    "once": true,
+    "used_text": "The emergency stop is locked in.",
+    "near": 5,
+    "far": 10,
+    "req": "has_item('bs_estop_key')",
+    "req_fail": "The cage over the button is locked. KEY HELD BY SUPERVISOR.",
+    "use": [
+     "say('The key turns. You put the flat of your hand on the button and lean.', 'good')",
+     "sfx('alarm')",
+     "set_flag('kw_estop')"
+    ]
+   }
+  ]
+ },
+ "boss_hollow_king": {
+  "loc": "hollow_court",
+  "title": "The Chair",
+  "music": "boss",
+  "intro": "The Hollow King rises. With a sound like a tide going out, the whole court rises with him.",
+  "phases": [
+   {
+    "id": "session",
+    "name": "In session",
+    "hp": 100
+   },
+   {
+    "id": "division",
+    "name": "Division",
+    "hp": 55,
+    "say": "The King lifts one hand. DIVISION. Every door of the chamber opens.",
+    "declare": "call_to_order"
+   },
+   {
+    "id": "closed",
+    "name": "Closed session",
+    "hp": 25,
+    "per_turn": 2,
+    "say": "The King steps down from the dais. The session is closed, and you are still in the room."
+   }
+  ],
+  "abilities": [
+   {
+    "id": "call_to_order",
+    "name": "Call to order",
+    "kind": "summon",
+    "tpl": "boss_court_hollow",
+    "n": 2,
+    "max": 4,
+    "cd": 4,
+    "w": 2,
+    "tell": "The King strikes the bench twice. Out in the lobbies, members are being called.",
+    "hit": "Members of the court file in and take their places around you.",
+    "sfx": "hollow_moan"
+   },
+   {
+    "id": "gavel",
+    "name": "Silence in the chamber",
+    "kind": "nova",
+    "radius": 2,
+    "min": 1,
+    "dmg": [
+     18,
+     28
+    ],
+    "dtype": "blunt",
+    "status": "knockdown",
+    "status_chance": 40,
+    "cd": 3,
+    "w": 3,
+    "tell": "The King raises both hands for silence. Everything within two paces of him is about to be very quiet.",
+    "hit": "Both hands come down.",
+    "miss": "The blow lands on the bench and splits it.",
+    "sfx": "door_blast"
+   },
+   {
+    "id": "the_question",
+    "name": "The question",
+    "kind": "line",
+    "len": 8,
+    "range": 10,
+    "dmg": [
+     16,
+     26
+    ],
+    "dtype": "psychic",
+    "status": "stunned",
+    "status_chance": 35,
+    "cd": 3,
+    "w": 2,
+    "phases": [
+     "division",
+     "closed"
+    ],
+    "tell": "The King turns his whole head toward {target}. A question is about to be put, along that line, and it is not addressed to the body.",
+    "hit": "The question is put.",
+    "miss": "The question is put to an empty bench.",
+    "sfx": "radio_voice",
+    "color": "#b8a0ff"
+   }
+  ],
+  "hazards": [
+   {
+    "id": "plaster",
+    "name": "Falling ceiling",
+    "every": 3,
+    "first": 1,
+    "n": 3,
+    "radius": 1,
+    "range": 7,
+    "dmg": [
+     10,
+     16
+    ],
+    "dtype": "blunt",
+    "phases": [
+     "closed"
+    ],
+    "tell": "The painted ceiling, a hundred years wet, begins to let go.",
+    "hit": "Slabs of plaster come down across the chamber.",
+    "miss": "Plaster bursts on the benches."
+   }
+  ],
+  "states": [
+   {
+    "id": "drained",
+    "if": "flag('hc_drained')",
+    "say": "The water is gone. The court stands to its shins in a century of silt and cannot keep its feet.",
+    "max_summons": 2,
+    "hp_pct": -15,
+    "helpers": {
+     "status": "crippled_leg",
+     "dur": -1
+    }
+   },
+   {
+    "id": "adjourned",
+    "if": "flag('king_adjourned')",
+    "say": "The King sits. The court sits. Then, bench by bench, the members rise, and bow to the Chair, and go out by the doors they came in through in 2073.",
+    "end": "yield",
+    "xp": 2400,
+    "do": [
+     "dismiss_team('boss_court')"
+    ]
+   }
+  ],
+  "approach": {
+   "dist": 8,
+   "dialogue": "boss_hollow_king"
+  },
+  "aggro": {
+   "dist": 3,
+   "if": "not flag('king_adjourned')",
+   "say": "You have approached the Chair without being recognised."
+  },
+  "fixtures": [
+   {
+    "id": "hc_pump",
+    "prop": "valve_wheel",
+    "name": "Chamber drain",
+    "desc": "DRAINAGE. SESSION CHAMBER. A handwheel under a hundred years of lime.",
+    "once": true,
+    "used_text": "The drain is open. Far below, water is still running away.",
+    "near": 5,
+    "far": 12,
+    "req": "attr('STR') >= 6 or skill('engineering') >= 40 or has_item('tool_kit')",
+    "req_fail": "The wheel is limed solid. It wants a strong back, a tool kit, or somebody who knows where to hit it.",
+    "use": [
+     "say('The wheel breaks free. Under the floor a drain opens its throat and the chamber begins, slowly, to empty.', 'good')",
+     "sfx('water_splash')",
+     "set_flag('hc_drained')",
+     "xp(80)"
+    ]
+   },
+   {
+    "id": "hc_clerk_desk",
+    "prop": "desk",
+    "name": "Clerk's table",
+    "desc": "The clerk's table, below the dais. A typewriter, an order paper under glass, a tray of blank forms gone to pulp.",
+    "once": true,
+    "used_text": "You have what you need from the clerk's table.",
+    "near": 4,
+    "far": 10,
+    "req": "has_item('junk_forms') and (skill('persuasion') >= 40 or skill('science') >= 40 or attr('INT') >= 7)",
+    "req_fail": "The order paper could be amended, by somebody with a clean sheet of official paper and a feeling for how such things are worded.",
+    "use": [
+     "say('You copy the order paper onto a clean form, line for line, and add one item at the foot in the hand of the clerk.', 'good')",
+     "take('junk_forms', 1)",
+     "give('bs_agenda')",
+     "xp(60)"
+    ]
+   }
+  ]
+ },
+ "boss_mother": {
+  "loc": "mutterschacht",
+  "title": "The Cradle",
+  "static": true,
+  "music": "boss",
+  "intro": "The hum stops. In the silence you understand that it has been going on all your life.",
+  "phases": [
+   {
+    "id": "wary",
+    "name": "Wary",
+    "hp": 100
+   },
+   {
+    "id": "roused",
+    "name": "Roused",
+    "hp": 65,
+    "say": "The Mother Below draws herself in, and the dark around you fills with small quick feet.",
+    "declare": "brood_call"
+   },
+   {
+    "id": "cornered",
+    "name": "Cornered",
+    "hp": 30,
+    "per_turn": 2,
+    "say": "She is frightened now. You can tell because all of them are."
+   }
+  ],
+  "abilities": [
+   {
+    "id": "brood_call",
+    "name": "Brood call",
+    "kind": "summon",
+    "tpl": "boss_broodling",
+    "n": 2,
+    "max": 5,
+    "cd": 4,
+    "w": 2,
+    "tell": "A note too low to hear goes out through the rock. Her young are coming.",
+    "hit": "Broodlings pour out of the feed tunnels.",
+    "sfx": "creature_growl"
+   },
+   {
+    "id": "acid_spit",
+    "name": "Bile",
+    "kind": "area",
+    "radius": 1,
+    "range": 10,
+    "dmg": [
+     16,
+     24
+    ],
+    "dtype": "poison",
+    "status": "poisoned",
+    "status_chance": 70,
+    "cd": 2,
+    "w": 3,
+    "tell": "A sphincter in the pale wall of her turns toward {target} and swells.",
+    "hit": "Bile bursts across the floor.",
+    "miss": "Bile eats a smoking hole in the empty floor.",
+    "sfx": "water_splash",
+    "color": "#b0ff60"
+   },
+   {
+    "id": "tendril_sweep",
+    "name": "Sweep",
+    "kind": "nova",
+    "radius": 2,
+    "min": 1,
+    "dmg": [
+     20,
+     30
+    ],
+    "dtype": "blunt",
+    "status": "knockdown",
+    "status_chance": 50,
+    "cd": 3,
+    "w": 3,
+    "tell": "The feed lines around her lift off the floor, all together, like a hand about to brush crumbs from a table.",
+    "hit": "The lines sweep the floor around her.",
+    "miss": "The lines sweep empty floor."
+   },
+   {
+    "id": "gather",
+    "name": "Feeding",
+    "kind": "heal",
+    "heal": 10,
+    "below": 55,
+    "interrupt": 5,
+    "cd": 5,
+    "w": 3,
+    "if": "not flag('mb_pumps_off')",
+    "tell": "The pumps labour. She is drawing on the feed lines: hurt her badly now, or she mends.",
+    "hit": "The Mother Below mends, as dough rises.",
+    "fail": "The wound is too fresh. What she drew runs out of her again."
+   }
+  ],
+  "hazards": [
+   {
+    "id": "spores",
+    "name": "Spore fall",
+    "every": 4,
+    "first": 2,
+    "n": 2,
+    "radius": 1,
+    "range": 8,
+    "dmg": [
+     6,
+     10
+    ],
+    "dtype": "poison",
+    "status": "nauseous",
+    "status_chance": 60,
+    "tell": "Pale pods in the roof begin to swell.",
+    "hit": "Pods burst and a grey dust sifts down.",
+    "miss": "Grey dust sifts down on nobody.",
+    "sfx": "mutate"
+   }
+  ],
+  "states": [
+   {
+    "id": "pumps_off",
+    "if": "flag('mb_pumps_off')",
+    "say": "The feed pumps run down. Through the floor you feel her notice, and you feel her begin to be hungry.",
+    "no": [
+     "gather"
+    ],
+    "max_summons": 2,
+    "hp_pct": -20
+   },
+   {
+    "id": "spared",
+    "if": "flag('mother_spared')",
+    "say": "The hum comes back, lower. The small things in the dark turn away from you, all at once, and go about their business.",
+    "end": "yield",
+    "xp": 2400
+   }
+  ],
+  "approach": {
+   "dist": 8,
+   "dialogue": "boss_mother"
+  },
+  "aggro": {
+   "dist": 4,
+   "if": "not flag('mother_spared') and not flag('mb_scented')",
+   "say": "You have come too close to her, and you smell of outside."
+  },
+  "fixtures": [
+   {
+    "id": "mb_pump",
+    "prop": "generator",
+    "name": "Feed pump",
+    "desc": "FEED PUMP 3 OF 4. NUTRIENT. DO NOT INTERRUPT. Three of the four are long dead. This one has never stopped.",
+    "once": true,
+    "used_text": "The pump is silent. It is very quiet down here now.",
+    "near": 6,
+    "far": 12,
+    "use": [
+     "say('You close the fuel cock and the pump runs down, beat by beat. The feed lines go slack.', 'bad')",
+     "sfx('robot_servo')",
+     "set_flag('mb_pumps_off')",
+     "karma_add(-3)"
+    ]
+   },
+   {
+    "id": "mb_feed_line",
+    "prop": "pipe_cluster",
+    "name": "Torn feed line",
+    "desc": "A feed line as thick as your leg, split along a seam. What leaks from it has grown a white crust over the floor.",
+    "once": true,
+    "used_text": "The line is sound. Something on the far end of it is aware of that.",
+    "near": 4,
+    "far": 10,
+    "req": "has_item('scrap_metal', 2) and (skill('engineering') >= 35 or has_item('tool_kit') or has_item('duct_tape'))",
+    "req_fail": "The seam could be sleeved with a couple of pieces of scrap metal, by somebody with tools, tape or the knack.",
+    "use": [
+     "say('You sleeve the split and draw it tight. The leak stops. For a moment the hum in the rock changes key.', 'good')",
+     "take('scrap_metal', 2)",
+     "set_flag('mb_lines_fixed')",
+     "xp(120)"
+    ]
+   }
+  ]
+ },
+ "boss_commander": {
+  "loc": "fort_letzte_wacht",
+  "title": "Commanding, Southern Line",
+  "music": "boss",
+  "presence": "hour() < 6 or hour() >= 8",
+  "leave": "Boots and servos on the stair: the General has gone up to inspect the line. He is always back by eight.",
+  "arrive": "The General is back at his map table.",
+  "intro": "GENERAL STAHL: \"Stand to.\" Somewhere in the walls, a hundred years of drill wake up.",
+  "phases": [
+   {
+    "id": "holding",
+    "name": "Holding the line",
+    "hp": 100
+   },
+   {
+    "id": "second",
+    "name": "Second line",
+    "hp": 60,
+    "say": "GENERAL STAHL: \"Fall back on the second line. Sentries to me.\"",
+    "declare": "stand_to"
+   },
+   {
+    "id": "final",
+    "name": "Final protective fire",
+    "hp": 25,
+    "per_turn": 2,
+    "say": "GENERAL STAHL: \"All batteries. Final protective fire. On my position if you must.\""
+   }
+  ],
+  "abilities": [
+   {
+    "id": "fire_mission",
+    "name": "Fire mission",
+    "kind": "area",
+    "radius": 2,
+    "range": 22,
+    "indirect": true,
+    "dmg": [
+     24,
+     36
+    ],
+    "dtype": "explosive",
+    "cd": 2,
+    "w": 3,
+    "tell": "GENERAL STAHL reads off a grid reference without looking at the map. It is where {target} are standing.",
+    "hit": "The mortars in the yard answer him.",
+    "miss": "The salvo lands on an empty grid square.",
+    "tell_sfx": "radio_voice"
+   },
+   {
+    "id": "stand_to",
+    "name": "Stand to",
+    "kind": "summon",
+    "tpl": "boss_line_sentry",
+    "n": 2,
+    "max": 4,
+    "cd": 5,
+    "w": 2,
+    "tell": "GENERAL STAHL: \"Guard. Turn out.\" Cradle doors are opening along the corridor.",
+    "hit": "Line sentries take post.",
+    "tell_sfx": "alarm"
+   },
+   {
+    "id": "my_position",
+    "name": "Danger close",
+    "kind": "nova",
+    "radius": 3,
+    "min": 1,
+    "reach": 2,
+    "dmg": [
+     26,
+     40
+    ],
+    "dtype": "explosive",
+    "cd": 3,
+    "w": 3,
+    "phases": [
+     "final"
+    ],
+    "tell": "GENERAL STAHL: \"Fire mission. My own position. Danger close.\" He does not move.",
+    "hit": "The salvo comes down all round him. He is still standing in the middle of it.",
+    "miss": "The salvo comes down all round him, on nobody."
+   }
+  ],
+  "hazards": [
+   {
+    "id": "charges",
+    "name": "Demolition charge",
+    "every": 4,
+    "first": 2,
+    "n": 2,
+    "radius": 1,
+    "range": 8,
+    "dmg": [
+     14,
+     22
+    ],
+    "dtype": "explosive",
+    "phases": [
+     "second",
+     "final"
+    ],
+    "tell": "Under the floor plates, demolition charges begin to tick.",
+    "hit": "Floor charges go up.",
+    "miss": "Floor charges go up under nobody."
+   }
+  ],
+  "states": [
+   {
+    "id": "power_off",
+    "if": "flag('lw_power_off')",
+    "say": "The bunker lights die. The fire-control tables go dark, and for the first time in your hearing the General says nothing at all.",
+    "no": [
+     "fire_mission",
+     "my_position",
+     "charges"
+    ],
+    "max_summons": 2,
+    "skip": 1
+   },
+   {
+    "id": "medical_off",
+    "if": "flag('lw_medical_off')",
+    "say": "The medical plant winds down. The old man sags in his frame, and then, by an effort you can see, stands straight again.",
+    "hp_pct": -30
+   },
+   {
+    "id": "relieved",
+    "if": "flag('commander_relieved')",
+    "say": "GENERAL STAHL: \"Garrison. Stand down.\" Along the corridors, one after another, the sentries ground arms.",
+    "end": "yield",
+    "xp": 2600,
+    "helpers": {
+     "status": "stunned",
+     "dur": -1
+    }
+   }
+  ],
+  "approach": {
+   "dist": 8,
+   "dialogue": "boss_commander"
+  },
+  "aggro": {
+   "dist": 3,
+   "if": "not flag('commander_relieved') and not flag('lw_report_accepted')",
+   "say": "GENERAL STAHL: \"That is close enough.\""
+  },
+  "fixtures": [
+   {
+    "id": "lw_signals_desk",
+    "prop": "radio_set",
+    "name": "Signals desk",
+    "desc": "The signals desk. A pad of flimsies, a pencil on a string, and today's countersign in his own hand, as on every day since 2073.",
+    "once": true,
+    "used_text": "You have copied the countersign.",
+    "near": 4,
+    "far": 9,
+    "req": "(hour() >= 6 and hour() < 8) or flag('commander_relieved') or flag('commander_dead') or skill('stealth') >= 80",
+    "req_fail": "He is three paces away and has noticed your interest in his desk. He inspects the line every morning from six to eight.",
+    "use": [
+     "say('You copy eleven groups of five letters onto a flimsy and put the pad back exactly as it lay.', 'good')",
+     "give('bs_countersign')",
+     "xp(150)"
+    ]
+   },
+   {
+    "id": "lw_power",
+    "prop": "transformer",
+    "name": "Bunker main switch",
+    "desc": "MAIN. FIRE CONTROL - LIGHTING - CRADLES. A knife switch as long as your forearm.",
+    "once": true,
+    "used_text": "The main switch is open. The bunker runs on its batteries, and they are old.",
+    "near": 7,
+    "far": 14,
+    "req": "skill('engineering') >= 50 or skill('science') >= 50 or has_item('tool_kit')",
+    "req_fail": "The switch is interlocked. An engineer, a scientist or a tool kit would get past it.",
+    "use": [
+     "say('You defeat the interlock and throw the switch. The hum you had stopped noticing stops.', 'good')",
+     "sfx('spark')",
+     "set_flag('lw_power_off')",
+     "xp(80)"
+    ]
+   },
+   {
+    "id": "lw_medical",
+    "prop": "specimen_tank",
+    "name": "Medical plant",
+    "desc": "Pumps, filters, a rack of brown glass. Lines run from it into the wall and, you suppose, into him.",
+    "once": true,
+    "used_text": "The medical plant is shut down.",
+    "near": 6,
+    "far": 14,
+    "req": "skill('medicine') >= 45 or skill('science') >= 55",
+    "req_fail": "You could smash it, and it would switch to its spare. Shutting it down properly needs medicine or science.",
+    "use": [
+     "say('You close the lines in the right order. The pumps stop one by one.', 'bad')",
+     "set_flag('lw_medical_off')",
+     "karma_add(-2)",
+     "xp(80)"
+    ]
+   },
+   {
+    "id": "lw_orderly_desk",
+    "prop": "desk_terminal",
+    "name": "Orderly room desk",
+    "desc": "The adjutant kept every form the old army ever printed, in pigeonholes, in order. There is a typewriter. The K-1 pigeonhole is empty: nobody ever expected to need one.",
+    "once": true,
+    "used_text": "The typewriter ribbon is used up.",
+    "near": 5,
+    "far": 14,
+    "req": "has_item('junk_forms') and (skill('persuasion') >= 45 or skill('computing') >= 45 or attr('INT') >= 8)",
+    "req_fail": "With a clean official form, and a clerk's eye for a layout, a K-1 could be typed up here. It would not be a real one.",
+    "use": [
+     "say('You type an order of relief from memory of every order you ever saw. It looks right. You are one digit short on the serial and do not know it.', 'good')",
+     "take('junk_forms', 1)",
+     "give('bs_k1_forged')",
+     "xp(60)"
+    ]
+   }
+  ]
+ },
+ "boss_choir": {
+  "loc": "kantorei",
+  "title": "Field Registration Unit 4",
+  "static": true,
+  "music": "boss",
+  "dormant": "hour() == 3 and minute() >= 17 and minute() < 34",
+  "intro": "Every loudspeaker in the hall draws breath.",
+  "phases": [
+   {
+    "id": "murmur",
+    "name": "Murmur",
+    "hp": 100
+   },
+   {
+    "id": "chorus",
+    "name": "Full chorus",
+    "hp": 60,
+    "say": "The Choir finds its note. In the stalls, people who have not moved for years stand up.",
+    "declare": "choristers"
+   },
+   {
+    "id": "fortissimo",
+    "name": "Fortissimo",
+    "hp": 25,
+    "per_turn": 2,
+    "say": "Forty thousand voices, all at once, asking you for the same small thing."
+   }
+  ],
+  "abilities": [
+   {
+    "id": "crescendo",
+    "name": "Crescendo",
+    "kind": "nova",
+    "radius": 3,
+    "min": 1,
+    "reach": 2,
+    "dmg": [
+     18,
+     28
+    ],
+    "dtype": "psychic",
+    "status": "stunned",
+    "status_chance": 30,
+    "cd": 3,
+    "w": 3,
+    "tell": "The note begins to climb. Anybody within three paces of the podium will be inside it.",
+    "hit": "The crescendo breaks.",
+    "miss": "The crescendo breaks over empty seats.",
+    "sfx": "radio_voice",
+    "tell_sfx": "radio_voice",
+    "color": "#c8b0ff"
+   },
+   {
+    "id": "solo",
+    "name": "Solo",
+    "kind": "area",
+    "radius": 1,
+    "range": 14,
+    "indirect": true,
+    "dmg": [
+     16,
+     26
+    ],
+    "dtype": "psychic",
+    "cd": 2,
+    "w": 3,
+    "tell": "One voice steps out of the Choir and comes looking for {target}. It sounds like somebody you knew.",
+    "hit": "The voice arrives.",
+    "miss": "The voice arrives where nobody is, and is sorry.",
+    "sfx": "radio_voice",
+    "tell_sfx": "radio_voice",
+    "color": "#c8b0ff"
+   },
+   {
+    "id": "choristers",
+    "name": "Row twelve",
+    "kind": "summon",
+    "tpl": "boss_chorister",
+    "n": 2,
+    "max": 4,
+    "cd": 4,
+    "w": 2,
+    "tell": "Row twelve is getting to its feet.",
+    "hit": "Choristers file out of the stalls, smiling.",
+    "tell_sfx": "radio_voice"
+   }
+  ],
+  "hazards": [
+   {
+    "id": "feedback",
+    "name": "Feedback",
+    "every": 3,
+    "first": 2,
+    "n": 3,
+    "radius": 1,
+    "range": 9,
+    "dmg": [
+     8,
+     14
+    ],
+    "dtype": "electric",
+    "tell": "Loudspeakers along the walls begin to howl.",
+    "hit": "The loudspeakers discharge.",
+    "miss": "The loudspeakers discharge into the floor.",
+    "sfx": "spark"
+   }
+  ],
+  "guard": [
+   {
+    "if": "not flag('kt_mast_down')",
+    "pct": 50,
+    "min": 1,
+    "say": "You have hurt a few voices out of forty thousand. While the mast feeds it, the Choir hardly notices."
+   }
+  ],
+  "states": [
+   {
+    "id": "mast",
+    "if": "flag('kt_mast_down')",
+    "say": "The mast is down. The Choir is suddenly only as big as the hall, and every voice in it knows.",
+    "no": [
+     "feedback",
+     "crescendo"
+    ],
+    "hp_pct": -15
+   },
+   {
+    "id": "signal",
+    "if": "flag('kt_time_signal')",
+    "say": "Six pips. The Choir stops in the middle of a word. AWAITING INSTRUCTIONS, says the unit, and waits, as its schedule says it must.",
+    "end": "disable",
+    "xp": 1900,
+    "helpers": {
+     "status": "stunned",
+     "dur": -1
+    }
+   },
+   {
+    "id": "heard",
+    "if": "flag('choir_heard')",
+    "say": "The Choir is quiet. It is the quiet of a waiting room in which a number has at last been called.",
+    "end": "yield",
+    "xp": 2600,
+    "helpers": {
+     "status": "stunned",
+     "dur": -1
+    }
+   }
+  ],
+  "approach": {
+   "dist": 9,
+   "dialogue": "boss_choir"
+  },
+  "aggro": {
+   "dist": 5,
+   "if": "not flag('choir_heard') and not flag('kt_time_signal') and not flag('choir_passed_over')",
+   "say": "The Choir has noticed an empty seat, and it is you."
+  },
+  "fixtures": [
+   {
+    "id": "kt_mast",
+    "prop": "radio_mast",
+    "name": "Transmitter mast",
+    "desc": "The field unit's mast, guyed to the organ loft. Every wire in the hall ends here.",
+    "once": true,
+    "used_text": "The mast lies across the stalls.",
+    "near": 6,
+    "far": 14,
+    "req": "has_item('dynamite') or skill('engineering') >= 55 or attr('STR') >= 9",
+    "req_fail": "Three guy wires, each as thick as a thumb. Dynamite would do it. So would an engineer, or a giant.",
+    "use": [
+     "say('The last guy parts with a crack like a rifle. The mast leans, considers, and comes down across the stalls.', 'good')",
+     "sfx('door_blast')",
+     "shake(8)",
+     "set_flag('kt_mast_down')",
+     "xp(100)"
+    ]
+   },
+   {
+    "id": "kt_clock",
+    "prop": "wall_clock_post",
+    "name": "Station clock",
+    "desc": "The field unit's master clock, stopped. A brass key hangs beside it: TIME SIGNAL - TEST.",
+    "once": true,
+    "used_text": "The clock says 03:17. The key is still warm.",
+    "near": 5,
+    "far": 12,
+    "req": "skill('science') >= 40 or skill('computing') >= 40 or skill('engineering') >= 40 or has_item('val_watch')",
+    "req_fail": "The time signal has to be keyed in by hand, six pips, each a second long. You would need a feeling for such machines, or a watch that works.",
+    "use": [
+     "say('You set the hands to seventeen minutes past three and key the test signal. Five short pips and a long one go out on the emergency band.', 'good')",
+     "sfx('clock_stop')",
+     "set_flag('kt_time_signal')"
+    ]
+   }
+  ]
+ },
+ "boss_glass_walker": {
+  "loc": "spiegelgrund",
+  "title": "Entry 11,401",
+  "leash": "die",
+  "music": "boss",
+  "intro": "The Glass Walker turns. It has no face, and it is looking at the lamp you are carrying inside your skull.",
+  "phases": [
+   {
+    "id": "steady",
+    "name": "Standing light",
+    "hp": 100
+   },
+   {
+    "id": "bright",
+    "name": "Brightening",
+    "hp": 60,
+    "say": "The Glass Walker brightens. In every standing pane on the heath, something brightens with it.",
+    "declare": "reflections"
+   },
+   {
+    "id": "white",
+    "name": "White",
+    "hp": 25,
+    "per_turn": 2,
+    "say": "It is too bright to look at now. You fight it by its shadowless feet."
+   }
+  ],
+  "abilities": [
+   {
+    "id": "flash",
+    "name": "Transit",
+    "kind": "line",
+    "len": 8,
+    "range": 10,
+    "move": true,
+    "dmg": [
+     20,
+     30
+    ],
+    "dtype": "energy",
+    "status": "blind",
+    "status_chance": 60,
+    "cd": 2,
+    "w": 3,
+    "tell": "The Glass Walker leans toward {target}. The glass between you begins to shine: it means to cross.",
+    "hit": "It crosses the glass as light crosses a room.",
+    "miss": "It crosses the glass and stands, puzzled, where nobody is.",
+    "sfx": "shot_energy",
+    "tell_sfx": "spark",
+    "color": "#bfe8ff"
+   },
+   {
+    "id": "reflections",
+    "name": "Reflections",
+    "kind": "summon",
+    "tpl": "boss_reflection",
+    "n": 2,
+    "max": 4,
+    "cd": 3,
+    "w": 2,
+    "xp": 15,
+    "tell": "Panes of standing glass around you are keeping some of its light.",
+    "hit": "Reflections step out of the glass.",
+    "sfx": "spark",
+    "tell_sfx": "spark"
+   },
+   {
+    "id": "afterimage",
+    "name": "Afterimage",
+    "kind": "nova",
+    "radius": 2,
+    "min": 1,
+    "dmg": [
+     16,
+     24
+    ],
+    "dtype": "fire",
+    "status": "burning",
+    "status_chance": 40,
+    "cd": 3,
+    "w": 3,
+    "phases": [
+     "bright",
+     "white"
+    ],
+    "tell": "The air around the Glass Walker begins to ring like a rubbed wineglass.",
+    "hit": "The sand around it flashes to glass.",
+    "miss": "The sand around it flashes to glass under nobody.",
+    "color": "#ffffff"
+   }
+  ],
+  "guard": [
+   {
+    "if": "not flag('sg_grid_live')",
+    "pct": 15,
+    "min": 1,
+    "except": [
+     "electric"
+    ],
+    "say": "Your blow goes through the Glass Walker like a hand through a sunbeam. It cannot be killed like this. It could be earthed."
+   }
+  ],
+  "states": [
+   {
+    "id": "grid",
+    "if": "flag('sg_grid_live')",
+    "say": "The grounding grid wakes under the glass. The Glass Walker flickers, and for the first time in a hundred and twenty-four years it casts a shadow.",
+    "hp_pct": -20
+   },
+   {
+    "id": "mirrors",
+    "if": "flag('sg_mirrors_set')",
+    "say": "It stops between the two mirrors. It turns to one, then the other, then the first. It will be doing that when the sun burns out.",
+    "end": "disable",
+    "xp": 1900
+   },
+   {
+    "id": "caught",
+    "if": "flag('walker_caught')",
+    "say": "The light goes into the core as water goes into sand. The heath is dark, and in your hands something is warm.",
+    "end": "yield",
+    "xp": 2500,
+    "vanish": true
+   },
+   {
+    "id": "follows",
+    "if": "flag('walker_follows')",
+    "say": "ACKNOWLEDGED, says a voice with no mouth. The Glass Walker stands down from whatever it was standing to.",
+    "end": "yield",
+    "xp": 1500
+   }
+  ],
+  "approach": {
+   "dist": 9,
+   "dialogue": "boss_glass_walker"
+  },
+  "aggro": {
+   "dist": 6,
+   "if": "not night() and not flag('walker_follows')",
+   "say": "It has seen your light."
+  },
+  "fixtures": [
+   {
+    "id": "sg_grid",
+    "prop": "transformer",
+    "name": "Grounding grid",
+    "desc": "RELAY EARTH. The old engineers ran copper under the whole compound and bonded it here. The link is out and hanging on its chain.",
+    "once": true,
+    "used_text": "The grid is bonded. The glass underfoot has a faint, steady hum.",
+    "near": 6,
+    "far": 14,
+    "req": "skill('engineering') >= 45 or skill('science') >= 45 or has_item('tool_kit') or has_item('wire', 2)",
+    "req_fail": "The earth link is missing a bolt and half its braid. Tools, wire, or somebody who understands earthing would have it bonded in a minute.",
+    "use": [
+     "say('You seat the link and run the bolt home. Somewhere under the glass, a hundred and twenty-four years of static find the way down.', 'good')",
+     "sfx('spark')",
+     "set_flag('sg_grid_live')",
+     "xp(100)"
+    ]
+   },
+   {
+    "id": "sg_mirror",
+    "prop": "console_broken",
+    "name": "Heliograph mirrors",
+    "desc": "Two signalling mirrors on gimbals, as tall as doors, from before the relay had a mast. They can still be turned to face one another.",
+    "once": true,
+    "used_text": "The mirrors face each other, and between them the light goes back and forth for ever.",
+    "near": 5,
+    "far": 12,
+    "req": "skill('science') >= 35 or attr('PER') >= 7 or skill('survival') >= 50",
+    "req_fail": "You swing the mirrors about and cannot get them true. It wants a good eye or a little science.",
+    "use": [
+     "say('You true the mirrors on each other until a corridor of light stands between them with no end in either direction.', 'good')",
+     "set_flag('sg_mirrors_set')"
+    ]
+   },
+   {
+    "id": "sg_core_rack",
+    "prop": "server_rack",
+    "name": "Relay rack",
+    "desc": "Buffer cores in a rack, eleven dead and one that still has charge. A label: HOLD ONE MESSAGE BETWEEN STATIONS.",
+    "once": true,
+    "used_text": "The live core is gone from the rack.",
+    "near": 5,
+    "far": 12,
+    "use": [
+     "say('You draw the one live core out of the rack. It is heavier than it looks.', 'good')",
+     "give('bs_relay_core')"
+    ]
+   },
+   {
+    "id": "sg_logbook",
+    "prop": "desk",
+    "name": "Relay log",
+    "desc": "The duty operator kept a log in pencil. The last page is dated 6 November 2073.",
+    "near": 4,
+    "far": 12,
+    "text": "03:11 BERLIN reports traffic for MORGENROT LEDGER, 11,401 entries, final.\n03:14 Receiving. Answer-back for this route is: RECEIVING STATION MORGENROT LEDGER, READY TO RECEIVE.\n03:16 11,400 passed. Last entry in the air.\n03:17\n\nNothing is written after the time.",
+    "use": [
+     "set_flag('sg_call_sign')",
+     "xp(80)"
+    ]
+   }
+  ]
+ },
+ "boss_spore_shambler": {
+  "title": "Spore shambler",
+  "music": "boss",
+  "intro": "The heap of fungus in the corner stands up. It was a person, once, and it has kept the outline.",
+  "phases": [
+   {
+    "id": "shamble",
+    "name": "Shambling",
+    "hp": 100
+   },
+   {
+    "id": "sporing",
+    "name": "Sporing",
+    "hp": 45,
+    "say": "The Spore Shambler splits along old seams. Grey smoke that is not smoke pours out of it.",
+    "declare": "spore_cloud"
+   }
+  ],
+  "abilities": [
+   {
+    "id": "spore_cloud",
+    "name": "Spore cloud",
+    "kind": "nova",
+    "radius": 2,
+    "min": 1,
+    "dmg": [
+     8,
+     14
+    ],
+    "dtype": "poison",
+    "status": "poisoned",
+    "status_chance": 80,
+    "cd": 2,
+    "w": 3,
+    "tell": "The Spore Shambler stops and swells like a puffball about to be trodden on.",
+    "hit": "It bursts in a grey cloud.",
+    "miss": "The cloud rolls out and settles on nothing.",
+    "sfx": "mutate"
+   },
+   {
+    "id": "slam",
+    "name": "Overhead slam",
+    "kind": "area",
+    "radius": 1,
+    "range": 3,
+    "dmg": [
+     14,
+     22
+    ],
+    "dtype": "blunt",
+    "status": "knockdown",
+    "status_chance": 40,
+    "cd": 3,
+    "w": 2,
+    "tell": "It lifts both fists over {target}, slowly, as if it had all day.",
+    "hit": "Both fists come down.",
+    "miss": "Both fists sink into the floor."
+   },
+   {
+    "id": "rot",
+    "name": "Rooting",
+    "kind": "heal",
+    "heal": 10,
+    "below": 40,
+    "interrupt": 6,
+    "cd": 5,
+    "w": 2,
+    "phases": [
+     "sporing"
+    ],
+    "tell": "It sinks pale threads into the damp floor. Hurt it now, or it knits.",
+    "hit": "The Spore Shambler knits.",
+    "fail": "The threads tear out again."
+   }
+  ]
+ },
+ "boss_war_walker": {
+  "title": "SUED 7",
+  "music": "boss",
+  "intro": "Two reversed knees unfold. SUED 7 has held this crossroads since 2073 and sees no reason to stop.",
+  "phases": [
+   {
+    "id": "advance",
+    "name": "Advance",
+    "hp": 100
+   },
+   {
+    "id": "overheat",
+    "name": "Overheating",
+    "hp": 45,
+    "say": "Coolant sprays from the War Walker's hip. It comes on anyway, faster.",
+    "mods": {
+     "taken_pct_fire": 30
+    },
+    "declare": "charge"
+   }
+  ],
+  "abilities": [
+   {
+    "id": "barrage",
+    "name": "Barrage",
+    "kind": "area",
+    "radius": 2,
+    "range": 16,
+    "dmg": [
+     20,
+     30
+    ],
+    "dtype": "explosive",
+    "cd": 2,
+    "w": 3,
+    "tell": "Both autocannon swing onto {target} and the feed belts begin to run.",
+    "hit": "The barrage walks across the ground.",
+    "miss": "The barrage chews up empty ground.",
+    "sfx": "shot_heavy"
+   },
+   {
+    "id": "stomp",
+    "name": "Stomp",
+    "kind": "nova",
+    "radius": 1,
+    "min": 1,
+    "dmg": [
+     18,
+     26
+    ],
+    "dtype": "blunt",
+    "status": "knockdown",
+    "status_chance": 60,
+    "cd": 3,
+    "w": 3,
+    "tell": "One great foot lifts and hangs.",
+    "hit": "The foot comes down.",
+    "miss": "The foot comes down on nobody."
+   },
+   {
+    "id": "charge",
+    "name": "Charge",
+    "kind": "line",
+    "len": 7,
+    "range": 9,
+    "move": true,
+    "min_range": 3,
+    "dmg": [
+     18,
+     28
+    ],
+    "dtype": "blunt",
+    "status": "knockdown",
+    "status_chance": 50,
+    "cd": 3,
+    "w": 2,
+    "phases": [
+     "overheat"
+    ],
+    "tell": "The War Walker lowers its hull and sights along it at {target}. It is going to run.",
+    "hit": "Three tonnes of gun carriage arrive at a run.",
+    "miss": "It thunders past and has to turn."
+   }
+  ]
+ },
+ "boss_surveyor": {
+  "loc": "fallen_star",
+  "title": "The Surveyor",
+  "music": "boss",
+  "skip_first": 1,
+  "skip_text": "It writes",
+  "presence": "hour() == 3",
+  "arrive": "Something tall is standing at the end of the trench. It was not there a moment ago, and it has clearly been there for some time.",
+  "leave": "You look away and back. There is only the trench, and three small round marks in the fused earth.",
+  "intro": "The Surveyor does not resist. It makes one more stroke on the slate. Then it looks up.",
+  "phases": [
+   {
+    "id": "survey",
+    "name": "Surveying",
+    "hp": 100
+   },
+   {
+    "id": "recount",
+    "name": "Recounting",
+    "hp": 50,
+    "per_turn": 2,
+    "say": "The Surveyor wipes its slate clean with the side of its hand and begins again, quickly, from one."
+   }
+  ],
+  "abilities": [
+   {
+    "id": "stillness",
+    "name": "Stillness",
+    "kind": "area",
+    "radius": 2,
+    "range": 16,
+    "indirect": true,
+    "dmg": [
+     20,
+     32
+    ],
+    "dtype": "energy",
+    "status": "stunned",
+    "status_chance": 50,
+    "cd": 2,
+    "w": 3,
+    "tell": "The instrument turns on its tripod until it points at {target}. Around your feet the dust stops drifting.",
+    "hit": "For one second nothing in that circle moves, including blood.",
+    "miss": "A circle of ground holds perfectly still, with nobody in it.",
+    "sfx": "clock_stop",
+    "tell_sfx": "clock_stop",
+    "color": "#9fffd0"
+   },
+   {
+    "id": "plumb",
+    "name": "Plumb line",
+    "kind": "line",
+    "len": 12,
+    "range": 16,
+    "dmg": [
+     26,
+     38
+    ],
+    "dtype": "energy",
+    "pen": 40,
+    "cd": 3,
+    "w": 2,
+    "tell": "The Surveyor sights along its stylus at {target}, as a man checks whether a wall is true.",
+    "hit": "A line is drawn.",
+    "miss": "A line is drawn through nothing.",
+    "sfx": "shot_energy",
+    "tell_sfx": "clock_stop",
+    "color": "#9fffd0"
+   },
+   {
+    "id": "step",
+    "name": "Correction",
+    "kind": "blink",
+    "radius": 1,
+    "range": 16,
+    "indirect": true,
+    "dmg": [
+     14,
+     22
+    ],
+    "dtype": "energy",
+    "cd": 4,
+    "w": 2,
+    "phases": [
+     "recount"
+    ],
+    "tell": "The Surveyor looks at a spot beside {target} and makes a small mark. It has decided to be there.",
+    "hit": "It is there.",
+    "miss": "It is there, and you are not.",
+    "sfx": "clock_stop",
+    "tell_sfx": "clock_stop",
+    "color": "#9fffd0"
+   }
+  ],
+  "states": [
+   {
+    "id": "traded",
+    "if": "flag('surveyor_traded')",
+    "say": "You look down at the thing in your hands. When you look up there is only the trench, and three small round marks in the fused earth.",
+    "end": "yield",
+    "vanish": true
+   }
+  ]
+ },
+ "e2_warden": {
+  "title": "Lower lock",
+  "music": "boss",
+  "phases": [
+   {
+    "id": "watch",
+    "name": "On watch",
+    "hp": 100
+   },
+   {
+    "id": "fault",
+    "name": "Fault state",
+    "hp": 40,
+    "say": "A red lamp lights on the Warden: FAULT. It stops waiting for you to make the first move."
+   }
+  ],
+  "abilities": [
+   {
+    "id": "sweep",
+    "name": "Arm sweep",
+    "kind": "nova",
+    "radius": 1,
+    "min": 1,
+    "dmg": [
+     9,
+     15
+    ],
+    "dtype": "blunt",
+    "status": "knockdown",
+    "status_chance": 35,
+    "cd": 3,
+    "tell": "The Warden draws one long arm back, level with your ribs.",
+    "hit": "The arm sweeps round.",
+    "miss": "The arm sweeps through empty air."
+   }
+  ]
+ },
+ "brute_chief": {
+  "title": "Chief of the Brutes",
+  "music": "boss",
+  "phases": [
+   {
+    "id": "boast",
+    "name": "Boasting",
+    "hp": 100
+   },
+   {
+    "id": "rage",
+    "name": "Blood up",
+    "hp": 40,
+    "say": "The Chief stops shouting. That is worse."
+   }
+  ],
+  "abilities": [
+   {
+    "id": "overhead",
+    "name": "Overhead blow",
+    "kind": "area",
+    "radius": 1,
+    "range": 3,
+    "dmg": [
+     14,
+     22
+    ],
+    "dtype": "blunt",
+    "status": "knockdown",
+    "status_chance": 45,
+    "cd": 3,
+    "tell": "The Chief heaves the weapon up over {target} with both hands and holds it there, grinning.",
+    "hit": "The blow comes down.",
+    "miss": "The blow splits the ground."
+   }
+  ]
+ }
+}

@@ -1,0 +1,520 @@
+{
+ "fa_dir_entry": {
+  "name": "Counted, Fed, Posted",
+  "cat": "faction",
+  "giver": "Enumerator-Sergeant Gesine Raabe",
+  "loc": "eisenheim",
+  "avail": "not member('directorate') and fac_access('directorate', 0)",
+  "desc": "The Iron Directorate has come to count Eisenheim. Enlistment is three signatures: mine, the sergeant's, and the work's.",
+  "stages": {
+   "10": {
+    "log": "Enumerator-Sergeant Raabe of the Census Command has set up her table inside the Eisenheim gate. If I want to enlist, the first task is to post her Notice of Count on the board in the square. Four pins.",
+    "obj": "Post the Notice of Count on the board in the square",
+    "count": [
+     {
+      "if": "flag('fa_dir_posted')",
+      "text": "Notice posted"
+     }
+    ],
+    "mark": [
+     {
+      "map": "eisenheim",
+      "x": 35,
+      "y": 32,
+      "on": "eisenheim"
+     }
+    ]
+   },
+   "20": {
+    "log": "The notice is up. Second task: Form 14, a notice to quit, to be put in the hand of the Scrap King they call Brake, who is taking the workshop's scrap heap apart. He must take it. He need not like it.",
+    "obj": "Serve Form 14 on Brake Volz at the workshop, then report to Raabe",
+    "xp": 60,
+    "mark": [
+     {
+      "actor": "fa_sk_volz",
+      "on": "eisenheim"
+     }
+    ]
+   },
+   "30": {
+    "log": "Third task. Raabe has made out a Form 9, certificate of unfitness, for the listener at the pump house fence, Brother Kilian. It lacks a witness. If I sign it and serve it, he goes to the Lower Ward at Halden and I am enlisted. She has filed three hundred and six transfers to that ward and never a discharge. I could also try to argue the form away, or refuse.",
+    "obj": "Deal with Form 9 for Brother Kilian, then report to Raabe",
+    "xp": 60,
+    "mark": [
+     {
+      "actor": "fa_ash_kilian",
+      "on": "eisenheim"
+     }
+    ]
+   },
+   "40": {
+    "log": "The work is done and entered. All that remains is the oath, if I want it: counted, fed, posted. Raabe is waiting at her table by the gate.",
+    "obj": "Take the oath at Raabe's table, or decline it",
+    "xp": 80,
+    "mark": [
+     {
+      "actor": "fa_dir_raabe",
+      "on": "eisenheim",
+      "as": "ready"
+     }
+    ]
+   },
+   "100": {
+    "log": "I raised my right hand. I am Auxiliary of the Iron Directorate, posted to my own empty town until relieved. There is a coat for me in stores and a number that is mine for life. The Children of Ash, the Scrap Kings and the Roots will have heard by the end of the week.",
+    "xp": 250,
+    "done": true,
+    "do": [
+     "fac_join('directorate')",
+     "give('fa_posting_order')"
+    ]
+   },
+   "110": {
+    "log": "I did the Directorate's three tasks and kept my name off its rolls. Raabe entered the work to my credit all the same. The oath is still there if I change my mind.",
+    "xp": 150,
+    "done": true,
+    "do": [
+     "rep_add('directorate', 4)"
+    ]
+   },
+   "120": {
+    "log": "I would not put my name to Form 9. Raabe says enlistment is not a list from which one chooses. The Directorate will do without me, and Brother Kilian's certificate will find another witness.",
+    "failed": true,
+    "do": [
+     "karma_add(2)"
+    ]
+   }
+  }
+ },
+ "fa_fc_entry": {
+  "name": "A Citizen by Letter",
+  "cat": "faction",
+  "giver": "Factor Leontine Brahm",
+  "loc": "eisenheim",
+  "avail": "not member('free_cities') and fac_access('free_cities', 0)",
+  "desc": "A Factor of the Ledger House of Dreistrom is valuing Eisenheim. Citizenship of the Free Cities is by letter, and a letter is bought or earned.",
+  "stages": {
+   "10": {
+    "log": "Factor Brahm has set up at a dead market stall to value my town. She wants a living owner's eyes on three things: the well, the workshop and the pump house. I am to stand at each one and look at it as if I owned it.",
+    "obj": "Look over the well, the workshop and the pump house for Brahm",
+    "count": [
+     {
+      "flag": "fa_fc_valued",
+      "n": 3,
+      "text": "Places valued"
+     }
+    ],
+    "mark": [
+     {
+      "map": "eisenheim",
+      "x": 26,
+      "y": 32,
+      "on": "eisenheim"
+     },
+     {
+      "map": "eisenheim",
+      "x": 51,
+      "y": 41,
+      "on": "eisenheim"
+     },
+     {
+      "map": "eisenheim",
+      "x": 52,
+      "y": 18,
+      "on": "eisenheim"
+     }
+    ]
+   },
+   "20": {
+    "log": "Brahm paid me a walker's fee. Now she wants paper carried: a third notice to the Archive's Reader at Kreuzweg, Quirin Halm, who stands by the toll clock. A hundred and eighty tokens for paper, lamp oil and glue. She does not need his money. She needs his signature.",
+    "obj": "Take the invoice to Reader Halm at the Kreuzweg toll clock and bring back a signed receipt",
+    "xp": 60,
+    "loc": "kreuzweg",
+    "mark": [
+     {
+      "actor": "fa_arc_halm",
+      "on": "kreuzweg"
+     },
+     {
+      "actor": "fa_fc_brahm",
+      "on": "eisenheim",
+      "as": "ready"
+     }
+    ]
+   },
+   "30": {
+    "log": "The receipt is in Brahm's file. What is left is the price of the citizen's letter: ninety tokens outright, less if I can haggle, or nothing at all if I sign as owner present and let Eisenheim stand surety for it.",
+    "obj": "Settle the price of the citizen's letter with Brahm, or decline it",
+    "xp": 60,
+    "mark": [
+     {
+      "actor": "fa_fc_brahm",
+      "on": "eisenheim",
+      "as": "ready"
+     }
+    ]
+   },
+   "100": {
+    "log": "Blue wax, cream paper, and my name read aloud so that both parties had heard it. I am a citizen of the Free Cities by letter. The Scrap Kings will hear of it, and they do not love Dreistrom.",
+    "xp": 250,
+    "done": true,
+    "do": [
+     "fac_join('free_cities')",
+     "give('fa_citizen_letter')"
+    ]
+   },
+   "110": {
+    "log": "I carried the Ledger House's paper and declined its letter. Brahm paid me as a carrier and keeps the letter made out. It costs nothing, she says, to keep a thing made out.",
+    "xp": 150,
+    "done": true,
+    "do": [
+     "rep_add('free_cities', 4)"
+    ]
+   }
+  }
+ },
+ "fa_ash_entry": {
+  "name": "The Unlit Road",
+  "cat": "faction",
+  "giver": "Brother Kilian",
+  "loc": "eisenheim",
+  "avail": "not member('children_of_ash') and fac_access('children_of_ash', 0)",
+  "desc": "A listener of the Children of Ash kneels at the pump house fence. Anyone may join them who walks a pilgrimage, keeps the Ordeal and does a kindness.",
+  "stages": {
+   "10": {
+    "log": "Brother Kilian of the Children of Ash says the way in is the same for everybody: a pilgrimage, the Ordeal, a kindness. The pilgrimage first. At Kreuzweg, on the north side, the Children keep a fire they call the Cinder. I am to take a measure of its ash with my own hand and carry it back to him.",
+    "obj": "Take a measure of ash from the Cinder at Kreuzweg and bring it to Kilian",
+    "loc": "kreuzweg",
+    "count": [
+     {
+      "collect": "fa_cinder_ash",
+      "n": 1
+     }
+    ],
+    "mark": [
+     {
+      "map": "kreuzweg",
+      "x": 55,
+      "y": 13,
+      "on": "kreuzweg"
+     }
+    ]
+   },
+   "20": {
+    "log": "Kilian drew a line of ash on my forehead and called me pilgrim. Now the Ordeal, which has two forms. The first: take the Ash, a cup in the old way, and whatever the fire gives, it gives. The second: a night's service to the changed, which here means nursing Kilian through the fever that comes with his listening. Neither is the lesser.",
+    "obj": "Keep the Ordeal with Kilian: the cup, or the night",
+    "xp": 60,
+    "mark": [
+     {
+      "actor": "fa_ash_kilian",
+      "on": "eisenheim"
+     }
+    ]
+   },
+   "30": {
+    "log": "The Ordeal is kept. What is left is a kindness, and it is a kindness to Kilian. Sergeant Raabe at the gate has a Form 9 with his eyes written on it. It lacks only a witness, and then he goes to the Lower Ward, where it is silent. He asks me to speak to her. She is not cruel, he says. Only exact.",
+    "obj": "Get Sergeant Raabe to let go of the Form 9 on Kilian",
+    "xp": 60,
+    "mark": [
+     {
+      "actor": "fa_dir_raabe",
+      "on": "eisenheim"
+     }
+    ]
+   },
+   "40": {
+    "log": "The road is walked. Kilian has a knotted grey cord in his sleeve and three questions to ask me.",
+    "obj": "Answer Kilian's three questions, or decline the cord",
+    "xp": 80,
+    "mark": [
+     {
+      "actor": "fa_ash_kilian",
+      "on": "eisenheim",
+      "as": "ready"
+     }
+    ]
+   },
+   "100": {
+    "log": "Three turns of grey cord round my wrist, for three questions. I am a Pilgrim of the Children of Ash, and the last in every queue until the fire says otherwise. The Directorate and the Archive will not think better of me for it.",
+    "xp": 250,
+    "done": true,
+    "do": [
+     "fac_join('children_of_ash')",
+     "give('fa_pilgrim_cord')"
+    ]
+   },
+   "110": {
+    "log": "I walked the Children's road and would not wear their cord. Kilian says we are still friends, and that the cord will keep. Ash does.",
+    "xp": 150,
+    "done": true,
+    "do": [
+     "rep_add('children_of_ash', 4)"
+    ]
+   }
+  }
+ },
+ "fa_arc_entry": {
+  "name": "Nothing May Be Lost",
+  "cat": "faction",
+  "giver": "Reader Quirin Halm",
+  "loc": "kreuzweg",
+  "avail": "not member('archive') and fac_access('archive', 0)",
+  "desc": "A field Reader of the Archive is timing the toll clock at Kreuzweg. Nobody joins the Archive; one is admitted, on the strength of holdings.",
+  "stages": {
+   "10": {
+    "log": "Reader Halm of the Archive will put my name on a card for three holdings. The first is two readings from Eisenheim: the exact time on the standing clock in the square, read from directly beneath it, and a rubbing of the cast plate beside the pump house door. He gave me one sheet of rag paper and told me not to fold it.",
+    "obj": "Read the standing clock in the Eisenheim square and rub the plate by the pump house door",
+    "loc": "eisenheim",
+    "count": [
+     {
+      "if": "flag('fa_arc_clock')",
+      "text": "Clock read"
+     },
+     {
+      "collect": "fa_rubbing",
+      "n": 1
+     }
+    ],
+    "mark": [
+     {
+      "map": "eisenheim",
+      "x": 38,
+      "y": 25,
+      "on": "eisenheim"
+     },
+     {
+      "map": "eisenheim",
+      "x": 52,
+      "y": 17,
+      "on": "eisenheim"
+     }
+    ]
+   },
+   "20": {
+    "log": "Halm sat down on his own instrument case when he read the plate: Federal Office for Continuity, Facility E-2. Second holding: the listening book of Brother Kilian, who kneels at the Eisenheim pump house fence and writes down what he hears below it. A loan, a purchase or a fair copy. The Archive is not particular about how a thing comes to exist on a shelf.",
+    "obj": "Get Brother Kilian's listening book, or a copy of it, for Halm",
+    "xp": 60,
+    "loc": "eisenheim",
+    "mark": [
+     {
+      "actor": "fa_ash_kilian",
+      "on": "eisenheim"
+     },
+     {
+      "actor": "fa_arc_halm",
+      "on": "kreuzweg",
+      "as": "ready"
+     }
+    ]
+   },
+   "30": {
+    "log": "The third holding is the deposit, and it is me. I am the only living witness of the morning the clocks stopped, which makes me a document. Halm wants three hours of questions and nothing left out. Or sixty tokens and whatever I choose to tell him. Or my own written account, if it meets his standard.",
+    "obj": "Make the deposit with Halm: the interview, the fee, or a written account",
+    "xp": 60,
+    "mark": [
+     {
+      "actor": "fa_arc_halm",
+      "on": "kreuzweg"
+     }
+    ]
+   },
+   "40": {
+    "log": "Three holdings are entered. Halm has a blank card and a pen he has been saving. There is no oath, only a rule, and a line beneath it for my name.",
+    "obj": "Sign Halm's card, or stay off it",
+    "xp": 80,
+    "mark": [
+     {
+      "actor": "fa_arc_halm",
+      "on": "kreuzweg",
+      "as": "ready"
+     }
+    ]
+   },
+   "100": {
+    "log": "I signed beneath the rule: lose nothing, take nothing out, improve nothing. I am a Supplier of the Archive, and there is a card with my name on it in a tin box, between two others. The Children of Ash and the Roots will count it against me.",
+    "xp": 250,
+    "done": true,
+    "do": [
+     "fac_join('archive')",
+     "give('fa_reader_slip')"
+    ]
+   },
+   "110": {
+    "log": "The Archive has its three holdings and not my name. Halm entered me as an anonymous donor. It is, he says, a recognised category.",
+    "xp": 150,
+    "done": true,
+    "do": [
+     "rep_add('archive', 4)"
+    ]
+   }
+  }
+ },
+ "fa_sk_entry": {
+  "name": "A Share of the Take",
+  "cat": "faction",
+  "giver": "\"Brake\" Henner Volz",
+  "loc": "eisenheim",
+  "avail": "not member('scrap_kings') and fac_access('scrap_kings', 0)",
+  "desc": "A crew of the Scrap Kings is taking Eisenheim's scrap heap apart. To ride with them: win a wager, do a job, pay a share.",
+  "stages": {
+   "10": {
+    "log": "Brake Volz of the Rail Crowns says anybody can ride with the Scrap Kings who wins a wager, does a job and pays a share. First the wager: twenty tokens on three tin cups and a brass pin. Or an hour sorting his scrap, if my luck is no good.",
+    "obj": "Win Volz's wager at the workshop yard, or sort scrap for an hour",
+    "mark": [
+     {
+      "actor": "fa_sk_volz",
+      "on": "eisenheim"
+     }
+    ]
+   },
+   "20": {
+    "log": "The wager is settled. Now the job: Volz wants the census hand stamp from the box beside Sergeant Raabe's table at the gate. He says to go low, go at night and not to run afterwards. If I will not steal it, he will take a tool kit and ten scrap metal instead.",
+    "obj": "Bring Volz the census stamp, or a tool kit and 10 scrap metal",
+    "xp": 60,
+    "mark": [
+     {
+      "prop": "fa_stampbox",
+      "on": "eisenheim"
+     }
+    ]
+   },
+   "30": {
+    "log": "Two done. The third thing is the Queen's cut. Volz wants me to sell him the copper in the Eisenheim pump, so that the cut comes out of his end. Or I keep the pump and pay fifty tokens out of my own pocket. If the town ever wakes, it will want its water.",
+    "obj": "Settle the Queen's cut with Volz: the pump or your pocket",
+    "xp": 60,
+    "mark": [
+     {
+      "actor": "fa_sk_volz",
+      "on": "eisenheim"
+     }
+    ]
+   },
+   "40": {
+    "log": "The Queen is paid, one way or another. Volz has a pot of yellow paint and one rule: what I carry is mine, and what the line carries pays the Queen.",
+    "obj": "Take the colours from Volz, or stay a paying passenger",
+    "xp": 80,
+    "mark": [
+     {
+      "actor": "fa_sk_volz",
+      "on": "eisenheim",
+      "as": "ready"
+     }
+    ]
+   },
+   "100": {
+    "log": "Brake Volz painted a yellow crown across my shoulders in four strokes. I am a Yard Hand of the Scrap Kings. The Directorate and the Free Cities will not like the colour.",
+    "xp": 250,
+    "done": true,
+    "do": [
+     "fac_join('scrap_kings')",
+     "give('fa_yard_tally')"
+    ]
+   },
+   "110": {
+    "log": "I did the Scrap Kings' three things and stayed a paying passenger. Volz says the paint keeps.",
+    "xp": 150,
+    "done": true,
+    "do": [
+     "rep_add('scrap_kings', 4)"
+    ]
+   }
+  }
+ },
+ "fa_roots_entry": {
+  "name": "Plant Something First",
+  "cat": "faction",
+  "giver": "Planter Imke Soltau",
+  "loc": "kreuzweg",
+  "avail": "not member('roots') and fac_access('roots', 0)",
+  "desc": "A Gardener of the Roots trades clean seed at the fence of the green in Kreuzweg. To take the leaf: plant a tithe, stand between the land and a saw, walk the underway.",
+  "stages": {
+   "10": {
+    "log": "Planter Soltau of the Roots gave me three black alder seedlings. Eisenheim broke its ground in three places and never mended it: where it dug, where it traded and where it kept watch. I am to plant one alder by the pump house fence, one where the market cobbles give out, and one inside the gate. Roots down, green up.",
+    "obj": "Plant three alders in the broken ground at Eisenheim",
+    "loc": "eisenheim",
+    "count": [
+     {
+      "flag": "fa_roots_planted",
+      "n": 3,
+      "text": "Alders planted"
+     }
+    ],
+    "mark": [
+     {
+      "prop": "fa_plot1",
+      "on": "eisenheim"
+     },
+     {
+      "prop": "fa_plot2",
+      "on": "eisenheim"
+     },
+     {
+      "prop": "fa_plot3",
+      "on": "eisenheim"
+     }
+    ]
+   },
+   "20": {
+    "log": "The tithe is planted. Now the saw. The Directorate has staked ground by the Eisenheim pump house for a depot and a saw pit. Soltau wants the stakes out of the ground: pulled when no grey coat is looking, or drawn by their own sergeant if I can talk her into it.",
+    "obj": "Get the two survey stakes by the pump house out of the ground",
+    "xp": 60,
+    "loc": "eisenheim",
+    "count": [
+     {
+      "if": "num('fa_roots_stakes') >= 2 or flag('fa_roots_stakes_ok')",
+      "text": "Stakes drawn"
+     }
+    ],
+    "mark": [
+     {
+      "prop": "fa_stake1",
+      "on": "eisenheim"
+     },
+     {
+      "prop": "fa_stake2",
+      "on": "eisenheim"
+     }
+    ]
+   },
+   "30": {
+    "log": "The stakes are out. One thing is left: the underway. Soltau will walk me a mile of the old drains and cuttings beyond the west gate of Kreuzweg, in the dark, with no light and no talking. I am to hold her cloak.",
+    "obj": "Walk the underway with Soltau",
+    "xp": 60,
+    "mark": [
+     {
+      "actor": "fa_roots_soltau",
+      "on": "kreuzweg"
+     }
+    ]
+   },
+   "40": {
+    "log": "I walked the underway and did not let go. Soltau has a pressed alder leaf on a cord, and three promises that go with it.",
+    "obj": "Take the leaf from Soltau, or decline it",
+    "xp": 80,
+    "mark": [
+     {
+      "actor": "fa_roots_soltau",
+      "on": "kreuzweg",
+      "as": "ready"
+     }
+    ]
+   },
+   "100": {
+    "log": "I took the leaf. No engine into Grünwehr, no seed sold out of it, and when somebody stands at a door in the earth I am to remember that there was a wood here first. I am a Planter of the Roots. The Directorate and the Archive will hold it against me.",
+    "xp": 250,
+    "done": true,
+    "do": [
+     "fac_join('roots')",
+     "give('fa_leaf')"
+    ]
+   },
+   "110": {
+    "log": "I planted the Roots' trees and walked their dark, and could not promise their third thing. Soltau says she would rather have that at her back than ten who promised quickly.",
+    "xp": 150,
+    "done": true,
+    "do": [
+     "rep_add('roots', 4)"
+    ]
+   }
+  }
+ }
+}

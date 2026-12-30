@@ -1,0 +1,576 @@
+{
+ "fa_dir_raabe": {
+  "name": "Enumerator-Sergeant Gesine Raabe",
+  "sprite": "tp_soldier",
+  "tint": "#8e97a6",
+  "portrait": "f_soldier",
+  "level": 6,
+  "attrs": {
+   "STR": 6,
+   "PER": 8,
+   "END": 6,
+   "CHA": 5,
+   "INT": 7,
+   "AGI": 6,
+   "LCK": 5,
+   "WIL": 8
+  },
+  "skills": {
+   "rifles": 75,
+   "pistols": 65,
+   "melee": 50,
+   "unarmed": 50,
+   "intimidation": 60
+  },
+  "eq": {
+   "weapon": "pistol_9mm",
+   "armor": "fa_dir_greatcoat"
+  },
+  "inv": [
+   [
+    "ammo_9mm",
+    24
+   ],
+   [
+    "bandage",
+    2
+   ],
+   [
+    "junk_forms",
+    6
+   ]
+  ],
+  "team": "directorate",
+  "faction": "directorate",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "fa_dir_raabe",
+  "greets": true,
+  "xp": 180,
+  "barter": {
+   "stock": "stock_weapons",
+   "money": [
+    90,
+    160
+   ],
+   "markup": 1.5,
+   "buys": [
+    "weapon",
+    "ammo",
+    "armor",
+    "med"
+   ],
+   "restock_days": 4
+  },
+  "desc": "A sergeant of the Census Command out of Bastion Halden. Grey greatcoat, a folding table, three kinds of ink. She has come to count a town and found nobody in it, and she is not a woman who leaves a column empty.",
+  "barks": [
+   "Name, settlement, ration number.",
+   "Two hundred and twelve on the roll. I count one."
+  ]
+ },
+ "fa_dir_trooper": {
+  "name": "Census Trooper",
+  "sprite": "tp_soldier",
+  "tint": "#9aa2ae",
+  "portrait": "m_soldier",
+  "level": 4,
+  "attrs": {
+   "STR": 6,
+   "PER": 7,
+   "END": 6,
+   "AGI": 6,
+   "WIL": 6
+  },
+  "skills": {
+   "rifles": 65,
+   "pistols": 50,
+   "melee": 45,
+   "unarmed": 45
+  },
+  "eq": {
+   "weapon": "rifle_hunting",
+   "armor": "fa_dir_greatcoat"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    15
+   ],
+   [
+    "coin",
+    [
+     4,
+     10
+    ]
+   ]
+  ],
+  "team": "directorate",
+  "faction": "directorate",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "xp": 110,
+  "desc": "The sergeant's escort. He watches the gate, the table and the stamp box in that order, and would rather be watching his own stove in Halden.",
+  "barks": [
+   "Speak to the Sergeant.",
+   "Nothing leaves this town until it has been counted.",
+   "Four days from Halden for an empty street. Write that down.",
+   "Do not lean on the table."
+  ]
+ },
+ "fa_fc_brahm": {
+  "name": "Factor Leontine Brahm",
+  "sprite": "tp_merchant",
+  "tint": "#b8c4d8",
+  "portrait": "f_merchant",
+  "level": 5,
+  "attrs": {
+   "STR": 4,
+   "PER": 7,
+   "END": 5,
+   "CHA": 8,
+   "INT": 8,
+   "AGI": 5,
+   "LCK": 6,
+   "WIL": 7
+  },
+  "skills": {
+   "trading": 85,
+   "persuasion": 70,
+   "pistols": 40,
+   "unarmed": 30
+  },
+  "eq": {
+   "armor": "fa_fc_livery"
+  },
+  "inv": [
+   [
+    "book_ledger",
+    1
+   ],
+   [
+    "junk_forms",
+    4
+   ]
+  ],
+  "team": "free_cities",
+  "faction": "free_cities",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "fa_fc_brahm",
+  "greets": true,
+  "xp": 120,
+  "barter": {
+   "stock": "stock_caravan",
+   "money": [
+    180,
+    320
+   ],
+   "markup": 1.35,
+   "buys": "all",
+   "restock_days": 3
+  },
+  "desc": "An assessor of the Ledger House of Dreistrom, in river blue with a brass clasp. She has set up at a dead market stall as if the market were merely late. A town without owners is, to her, an entry without a column, and she finds that untidy.",
+  "barks": [
+   "Everything has a price. Most things have two.",
+   "I am valuing. Do go on."
+  ]
+ },
+ "fa_fc_guard": {
+  "name": "Ledger Guard",
+  "sprite": "tp_soldier",
+  "tint": "#7f95b8",
+  "portrait": "m_soldier",
+  "level": 4,
+  "attrs": {
+   "STR": 7,
+   "PER": 6,
+   "END": 6,
+   "AGI": 6
+  },
+  "skills": {
+   "rifles": 55,
+   "pistols": 60,
+   "melee": 50,
+   "unarmed": 50
+  },
+  "eq": {
+   "weapon": "shotgun_sawn",
+   "armor": "leather_armor"
+  },
+  "inv": [
+   [
+    "ammo_shells",
+    12
+   ],
+   [
+    "coin",
+    [
+     6,
+     14
+    ]
+   ]
+  ],
+  "team": "free_cities",
+  "faction": "free_cities",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "xp": 100,
+  "desc": "Hired by the day in Kreuzweg to stand near the Factor and look expensive.",
+  "barks": [
+   "The Factor is valuing. Keep your hands off the samples.",
+   "Paid by the day. It has been a quiet day.",
+   "You live here? All of it? On your own?",
+   "She has priced the well twice already."
+  ]
+ },
+ "fa_ash_kilian": {
+  "name": "Brother Kilian",
+  "sprite": "tp_cultist",
+  "tint": "#c9c4b8",
+  "portrait": "m_cultist",
+  "level": 4,
+  "attrs": {
+   "STR": 4,
+   "PER": 9,
+   "END": 5,
+   "CHA": 6,
+   "INT": 6,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 9
+  },
+  "skills": {
+   "medicine": 60,
+   "persuasion": 55,
+   "melee": 30,
+   "survival": 50
+  },
+  "eq": {
+   "armor": "fa_ash_habit"
+  },
+  "inv": [
+   [
+    "bread",
+    1
+   ],
+   [
+    "bandage",
+    2
+   ]
+  ],
+  "team": "children_of_ash",
+  "faction": "children_of_ash",
+  "ai": "civilian",
+  "tags": [
+   "human",
+   "mutant"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "fa_ash_kilian",
+  "greets": true,
+  "xp": 90,
+  "barter": {
+   "stock": "stock_medic",
+   "money": [
+    20,
+    50
+   ],
+   "markup": 1.2,
+   "buys": [
+    "med",
+    "food",
+    "drink"
+   ],
+   "restock_days": 4
+  },
+  "desc": "A listener of the Children of Ash, come from the Cinder at Kreuzweg to kneel by the pump house fence. His eyes have no colour left in them at all. He holds his head a little on one side, the way people do near a wall when the neighbours are talking.",
+  "barks": [
+   "Listen. No, lower than that.",
+   "They are quiet now. It is not yet the third hour."
+  ]
+ },
+ "fa_arc_halm": {
+  "name": "Reader Quirin Halm",
+  "sprite": "tp_scientist",
+  "tint": "#c4c0b2",
+  "portrait": "m_scientist",
+  "level": 4,
+  "attrs": {
+   "STR": 4,
+   "PER": 7,
+   "END": 4,
+   "CHA": 4,
+   "INT": 9,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 6
+  },
+  "skills": {
+   "science": 80,
+   "computing": 65,
+   "medicine": 40,
+   "trading": 45,
+   "pistols": 30
+  },
+  "eq": {
+   "armor": "fa_arc_coat"
+  },
+  "inv": [
+   [
+    "junk_tape",
+    2
+   ],
+   [
+    "junk_spectacles",
+    1
+   ]
+  ],
+  "team": "archive",
+  "faction": "archive",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "fa_arc_halm",
+  "greets": true,
+  "xp": 90,
+  "desc": "A field Reader of the Archive, six weeks down from the Alps with a case of instruments. He has spent four days beside the toll clock with a stopwatch in each hand, and looks at people the way other men look at shelves: for the gap. He has nothing to sell. He would like to know what you have seen.",
+  "barks": [
+   "Interesting. Wrong, but interesting.",
+   "Do not touch the case."
+  ]
+ },
+ "fa_sk_volz": {
+  "name": "\"Brake\" Henner Volz",
+  "sprite": "tp_raider",
+  "tint": "#c8a878",
+  "portrait": "m_raider",
+  "level": 6,
+  "attrs": {
+   "STR": 8,
+   "PER": 6,
+   "END": 7,
+   "CHA": 7,
+   "INT": 6,
+   "AGI": 5,
+   "LCK": 7,
+   "WIL": 6
+  },
+  "skills": {
+   "melee": 75,
+   "pistols": 60,
+   "unarmed": 65,
+   "engineering": 70,
+   "trading": 60,
+   "intimidation": 55
+  },
+  "eq": {
+   "weapon": "wrench",
+   "armor": "fa_sk_colours"
+  },
+  "inv": [
+   [
+    "coin",
+    [
+     30,
+     60
+    ]
+   ],
+   [
+    "junk_cards",
+    1
+   ],
+   [
+    "tool_kit",
+    1
+   ]
+  ],
+  "team": "scrap_kings",
+  "faction": "scrap_kings",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "fa_sk_volz",
+  "greets": true,
+  "xp": 190,
+  "barter": {
+   "stock": "stock_scrap",
+   "money": [
+    70,
+    150
+   ],
+   "markup": 1.3,
+   "buys": "all",
+   "restock_days": 3
+  },
+  "desc": "A brakeman of the Rail Crowns with a salvage ticket nobody here signed. Broad, cheerful, a yellow crown across the back of his leather. He is taking the workshop's scrap heap apart with the tenderness of a man boning a fish.",
+  "barks": [
+   "It's not stolen. It's between owners.",
+   "By my axle, a customer."
+  ]
+ },
+ "fa_sk_hand": {
+  "name": "Yard Hand",
+  "sprite": "tp_raider",
+  "tint": "#b89868",
+  "portrait": "f_raider",
+  "level": 3,
+  "attrs": {
+   "STR": 6,
+   "PER": 6,
+   "END": 6,
+   "AGI": 7
+  },
+  "skills": {
+   "melee": 55,
+   "pistols": 45,
+   "unarmed": 50,
+   "engineering": 45
+  },
+  "eq": {
+   "weapon": "pipe",
+   "armor": "fa_sk_colours"
+  },
+  "inv": [
+   [
+    "scrap_metal",
+    [
+     2,
+     5
+    ]
+   ],
+   [
+    "coin",
+    [
+     2,
+     8
+    ]
+   ]
+  ],
+  "team": "scrap_kings",
+  "faction": "scrap_kings",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "xp": 80,
+  "desc": "One of Volz's crew, grease to the elbows, sorting Eisenheim's scrap heap into piles by what it will fetch.",
+  "barks": [
+   "Talk to Brake. I only carry.",
+   "Copper here, steel there, glass for the Queen.",
+   "Whole town of it, and nobody shouting at us. I do not like it.",
+   "Mind your feet. That pile is sorted."
+  ]
+ },
+ "fa_roots_soltau": {
+  "name": "Planter Imke Soltau",
+  "sprite": "tp_villager_f",
+  "tint": "#a8b890",
+  "portrait": "f_old",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 8,
+   "END": 7,
+   "CHA": 6,
+   "INT": 7,
+   "AGI": 6,
+   "LCK": 5,
+   "WIL": 8
+  },
+  "skills": {
+   "survival": 85,
+   "medicine": 60,
+   "melee": 55,
+   "stealth": 60,
+   "animals": 50
+  },
+  "eq": {
+   "weapon": "knife",
+   "armor": "fa_roots_cloak"
+  },
+  "inv": [
+   [
+    "herb_woundwort",
+    3
+   ],
+   [
+    "bread",
+    1
+   ]
+  ],
+  "team": "roots",
+  "faction": "roots",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "fa_roots_soltau",
+  "greets": true,
+  "xp": 110,
+  "barter": {
+   "stock": "wl_apothecary_stock",
+   "money": [
+    20,
+    50
+   ],
+   "markup": 1.25,
+   "buys": [
+    "food",
+    "drink",
+    "material",
+    "med"
+   ],
+   "restock_days": 3
+  },
+  "desc": "A Gardener of the Roots, sixty or so, in a cloak that looks as if it grew on her. She trades clean seed and remedies from a crate behind the fence, and has dug over a strip of Kreuzweg's waste ground without asking anybody. Soil under every nail.",
+  "barks": [
+   "Plant something before you ask me for anything.",
+   "You walk loud."
+  ]
+ }
+}

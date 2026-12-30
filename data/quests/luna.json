@@ -1,0 +1,15 @@
+{
+ "luna_ride": {"name": "Eleven In, Twelve Out", "cat": "side", "giver": "luna_wanda", "loc": "seebad_luna",
+   "desc": "The ghost train of Lunapark Seebad runs on its own at spring tide, and comes out with more passengers than went in. Henrik Kroll went in to find out why.",
+   "stages": {
+     "10": {"log": "Wanda Kroll sells the tickets at Lunapark Seebad. Her brother Henrik counted the passengers of the ghost train on the pier: eleven in, twelve out. Three nights ago he rode it himself to see where the twelfth gets on, and did not come out. The turnstile takes brass tokens and nothing else; Wanda gave me one. She says: do not run in there, do not shout, and do what the one with the striped sleeve tells you."},
+     "20": {"log": "Henrik is alive. He sits in car four at the place the operators call the Drop, where the floor has fallen into the sea: the drowned climb up the piles there at low water and take the empty seats. That is all the mystery there is. His safety bar is locked for as long as the tide drive turns, and the attendant turns on anybody who stands up. The drive is in the machine room at the end of the track.", "xp": 60},
+     "100": {"log": "I let the dead man's handle fall. The tide drive is stopped for good and the bars are up. Lunapark Seebad has no ride left that runs. Wanda should hear it from me.", "xp": 90},
+     "110": {"log": "I bolted Jannis Teek's governor onto the tide drive. The ghost train now makes one slow lap per tide and lets go of its passengers at the end of it. The drowned keep their turn, the living keep their brother. Wanda should hear it from me.", "xp": 120},
+     "120": {"log": "I unbolted the copper coil from the tide drive and took it. The ride is dead, the bars are up, and the lamps on the midway that Jannis had wired to it are out. Eleven kilos of pre-war copper. Wanda will want to know why her park went dark.", "xp": 60},
+     "200": {"log": "Wanda took the news standing up. The ghost train is stopped; the drowned still come up the beach at low water and queue for it, because nobody can tell them. She gave me the gun her mother kept under the counter.", "xp": 120, "done": true},
+     "210": {"log": "Wanda has put a second price on the board: GHOST TRAIN, ONE TOKEN, EXACT CHANGE ONLY. The park has paying customers again, for the first time in a century. She gave me the gun her mother kept under the counter, and said to come back at spring tide if I wanted to see something.", "xp": 160, "done": true},
+     "220": {"log": "Wanda knows where the coil went. She said nothing at all, pulled the shutter of the booth down, and left it down. I have the copper.", "xp": 30, "done": true},
+     "230": {"log": "I gave the coil back. Jannis says he can have it rewound and seated by midsummer, with a governor on it this time. Wanda sold me nothing and charged me nothing, which from her is a kind of forgiveness.", "xp": 110, "done": true}
+   }}
+}

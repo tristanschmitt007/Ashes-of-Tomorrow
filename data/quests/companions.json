@@ -2,60 +2,166 @@
  "comp_mara": {
   "name": "The Surgeon",
   "cat": "companion",
-  "desc": "Mara Voss travels with you.",
+  "giver": "Mara Voss",
+  "desc": "What Mara Voss signed, and what she refused to sign.",
   "stages": {
    "10": {
     "log": "Mara Voss, a former Directorate surgeon, has agreed to help me find the people of Eisenheim."
+   },
+   "20": {
+    "log": "Mara signed forty certificates of unfitness, Form 9, which sent altered people to the Lower Ward of Bastion Halden. She refused the forty-first, for a child, and walked out. She has never asked what became of the forty. Tilo Brehm, a ward clerk who deserted in the same month, mends boots in front of the Slip Road bunkhouse in Kreuzweg. He kept the register, and he will only read it to her face."
+   },
+   "30": {
+    "log": "Brehm's register: of Mara's forty, twenty-one died in the first year and nineteen are alive in the Lower Ward, studied and very quiet. The other beds were filled again. Ward Sister Kolb at Bastion Halden holds the keys and follows paper. Mara can revoke her own forms under Standing Order 9; Major Wieland, who signs for the ward, has never seen it. Or the page can simply burn. Mara will say which, if I ask her, and I do not think she wants to say it."
+   },
+   "100": {
+    "log": "Mara wrote her name forty times and revoked every Form 9 she ever signed. The Ward Sister found a paragraph that closed the rest. Forty people walked up the stairs of Bastion Halden into daylight.",
+    "xp": 600,
+    "done": true
+   },
+   "101": {
+    "log": "Major Wieland came below stairs for the first time and saw what he had been signing for. He opened the Lower Ward on his own authority. Mara did not say a word, and did not need to.",
+    "xp": 600,
+    "done": true
+   },
+   "102": {
+    "log": "The papers are ash. Nobody can prove what Mara Voss signed now, except Mara Voss. The Lower Ward is as it was.",
+    "xp": 250,
+    "done": true
    }
   }
  },
  "comp_elias": {
-  "name": "The Deserter",
+  "name": "The Long Shot",
   "cat": "companion",
-  "desc": "Elias Reed travels with you.",
+  "giver": "Elias Reed",
+  "loc": "kreuzweg",
+  "desc": "Why Elias Reed fires only at what he can see clearly.",
   "stages": {
    "10": {
-    "log": "Elias Reed, who walked away from the Iron Directorate, has thrown in with me. He has not said what he is walking away from."
+    "log": "Elias Reed, a long-rifle guard of the Dreistrom caravans, walks with me. His terms: he fires at nothing he cannot see clearly, at nobody for being strange to look at, and he will not travel with anyone who sells people."
+   },
+   "20": {
+    "log": "Three years ago Elias took a bounty on 'a beast that steals lambs' and shot a changed child at four hundred metres in failing light. Her people were driven out and taken in by the Quiet Ash. Pilgrims of the Quiet Ash camp by the grey tent in the north-east corner of Kreuzweg. He wants to stand in front of them, and cannot walk the last ten metres alone."
+   },
+   "100": {
+    "log": "The girl was called Ilka. Her aunt did not want his life. The Quiet Ash asked for a year of his rifle on the roof of their lazaret on the Cinder Road, when my road is ended. Elias said yes, and his hands were steady.",
+    "xp": 500,
+    "done": true
    }
   }
  },
  "comp_pip": {
-  "name": "Small Repairs",
+  "name": "Outstanding Matters",
   "cat": "companion",
-  "desc": "Pip travels with you.",
+  "giver": "Pip",
+  "loc": "eisenheim",
+  "desc": "A municipal unit has 124 years of undelivered post.",
   "stages": {
    "10": {
-    "log": "A maintenance robot that calls itself Pip is following me. It says it is looking for the rest of its shift."
+    "log": "Unit P-1P of the Office for Parks, Inquiries and Permits, called Pip, has seconded itself to my inquiry. It believes the year is 2073. It hums."
+   },
+   "20": {
+    "log": "Pip's tray holds 124 years of notices it could not deliver, and one it would not: the evacuation order for Am Wasserwerk in Eisenheim, dated 6 November 2073, 03:17. The signature line is empty, so the order was never valid, so it was never posted. The letterbox of Am Wasserwerk 2 stands at the gap in the pump house fence. Pip wants a witness."
+   },
+   "30": {
+    "log": "I signed as acting authority; I am on file as deceased, which Pip considers impartial. The order went through the slot 45,267 days late, and Pip waited a full minute in case anyone came to the door. It has since diagnosed its own fault: a relay that makes it weigh every matter twice. It can be replaced. I should talk to Pip."
+   },
+   "100": {
+    "log": "I replaced the relay. Pip is efficient now. It no longer hums, and it is never late.",
+    "xp": 400,
+    "done": true
+   },
+   "101": {
+    "log": "I left the fault where it was. Pip issued me Permit 1, 'to be accompanied', valid until further notice. The hum is back and slightly out of tune.",
+    "xp": 400,
+    "done": true
    }
   }
  },
  "comp_oren": {
-  "name": "The Quiet Giant",
+  "name": "The Missing Chapter",
   "cat": "companion",
-  "desc": "Oren travels with you.",
+  "giver": "Oren",
+  "loc": "bonefield",
+  "desc": "The Ashborn say they built the door and were shut out. Oren wants it in writing.",
   "stages": {
    "10": {
-    "log": "Oren of the Ashborn walks beside me now. He is slow to speak and I think there is something he wants to ask."
+    "log": "Oren, Rememberer of the Bonefield, walks with me, on loan from his chief. He is writing 'A History of the Aftermath' and asks how everything is spelled."
+   },
+   "20": {
+    "log": "The saga says the Ashborn poured the door of Morgenrot and were left on the cold side. Oren wants proof. Works that size kept time-cards on site: the site office on the first level below Eisenheim, east of the stair, is the place to start. He has never been underground."
+   },
+   "30": {
+    "log": "Forty-one time-cards of Labour Detachment 7, pour crew, door section. No names, only numbers, each stamped M and NOT FOR ADMISSION. They knew on the first day. The labour rolls at Stack Zero would turn the numbers into names, and the Archive does not admit the altered to its reading rooms."
+   },
+   "100": {
+    "log": "The statute said 'particulate'. Oren stooped under the lintel of Reading Room Two and came out nine hours later with eleven hundred names. He is the first of his people to read in the Archive.",
+    "xp": 600,
+    "done": true
+   },
+   "101": {
+    "log": "They would not let him in, so I read the labour rolls of Morgenrot aloud for nine hours and Oren wrote them down through a gap in the door. Detachment Seven is all there. They were all there.",
+    "xp": 500,
+    "done": true
    }
   }
  },
  "comp_brass": {
   "name": "Good Dog",
   "cat": "companion",
-  "desc": "Brass travels with you.",
+  "giver": "Brass",
+  "loc": "kreuzweg",
+  "desc": "A rescue dog, and the man he could not dig out.",
   "stages": {
    "10": {
-    "log": "A scarred old dog has decided that I belong to him. The tag on his collar says BRASS and a kennel number."
+    "log": "A big old dog was guarding a fallen adit south of Eisenheim's palisade. His prospector lies under the rock and has for days. The dog ate, looked at the rubble once more, and came with me. The tag on his collar says K-117 and BRASS."
+   },
+   "20": {
+    "log": "Scratched with a nail on the back of the tag: HAUER. KREUZWEG, BY THE WELL. Somebody there is waiting for a man who will not come, and for this dog."
+   },
+   "100": {
+    "log": "Jost Hauer's daughter Lene took Brass home. At the corner he looked back, once. He walks her to the well every morning now.",
+    "xp": 350,
+    "done": true
+   },
+   "101": {
+    "log": "Lene Hauer saw which side of me Brass walks on and let him go. I have her father's tin whistle and a promise to keep: both of us back at the well when it is done. He gets the fat, not the bone.",
+    "xp": 350,
+    "done": true
    }
   }
  },
  "comp_ada": {
-  "name": "Wires and Debts",
+  "name": "Old Crowns",
   "cat": "companion",
-  "desc": "Ada Flint travels with you.",
+  "giver": "Ada Flint",
+  "loc": "rustpit",
+  "desc": "Ada Flint was a Rust Crown of the Scrap Kings until her second sold her.",
   "stages": {
    "10": {
-    "log": "Ada Flint, a fixer of machines and of problems, has joined me. She owes somebody, and she has not said how much."
+    "log": "I let Ada Flint out of Krall's cage at Rustpit. She was a Rust Crown of the Scrap Kings until her second sold her to Red Gero Falk for her chair. Her terms: an honest half of whatever she lifts, and I do not sell her, cheat her, or join the Directorate."
+   },
+   "20": {
+    "log": "Ada's real crown, a ring gear with filed teeth, is buried in Kreuzweg under a pile of sacks against the north wall of the Slip Road bunkhouse. The man in her chair wears a copy. With the real one she can stand up in the Court of Crowns at Kingsyard. Nobody digs it up but her."
+   },
+   "30": {
+    "log": "Ada has her crown under her arm and will not let me carry it. Kingsyard next: the Court of Crowns. She can claim her chair, sell the claim, or melt the thing down in front of all seven. She changes her mind every night."
+   },
+   "100": {
+    "log": "Ada Flint sat in her chair for the space of one breath and got up again: a crown can be late. She is a Rust Crown once more, and she is finishing my road first.",
+    "xp": 550,
+    "done": true
+   },
+   "101": {
+    "log": "Ada sold her claim to the man who stole it, for four hundred tokens, in front of the whole Court. It was the first thing she ever sold that was hers.",
+    "xp": 550,
+    "done": true
+   },
+   "102": {
+    "log": "Ada melted her crown in the yard forge while seven Crowns watched. Nobody's, now. She asked me not to notice that she was shaking.",
+    "xp": 550,
+    "done": true
    }
   }
  }

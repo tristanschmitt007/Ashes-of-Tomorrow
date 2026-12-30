@@ -1,1 +1,546 @@
-{}
+{
+  "ironhide": {
+    "name": "Ironhide", "cat": "physical", "visible": true, "vis": 2, "instability": 14, "rad": 1.0,
+    "look": "Your skin has thickened into grey, overlapping plates.", "tint": "#bdb7ab",
+    "desc": "The skin thickens into plates the colour of old pavement. Knives skid. So do you, a little, every time you try to hurry.",
+    "good": "+25% physical resistance, rising with every stage",
+    "bad": "Every step costs 1 more action point",
+    "unlock": "Radiation, or a physical mutagen.",
+    "incompatible": ["hollow_bones"],
+    "levels": [
+      {"desc": "Hide. 25% physical resistance.", "mods": {"dr_normal": 25, "ap_move": 1}, "flags": ["ironhide"]},
+      {"desc": "Plates. 30% physical resistance, damage threshold 1.", "mods": {"dr_normal": 30, "dt_normal": 1, "ap_move": 1}, "flags": ["ironhide"]},
+      {"desc": "Carapace. 35% physical resistance, damage threshold 2.", "mods": {"dr_normal": 35, "dt_normal": 2, "ap_move": 1}, "flags": ["ironhide"]}
+    ],
+    "specs": [
+      {"id": "bulwark", "name": "Bulwark", "desc": "The plates fuse. +10% physical resistance, +2 damage threshold, you cannot be knocked down. Initiative -3.", "mods": {"dr_normal": 10, "dt_normal": 2, "sequence": -3}, "flags": ["immune_knockdown"]},
+      {"id": "supple_plate", "name": "Supple Plate", "desc": "The plates learn to slide over each other. The movement penalty is gone; physical resistance drops by 10%.", "mods": {"ap_move": -1, "dr_normal": -10}}
+    ],
+    "synergy": [
+      {"with": "siege_muscles", "name": "Living Bulwark", "desc": "Plate over muscle: +2 armour class, +1 damage threshold.", "mods": {"ac": 2, "dt_normal": 1}}
+    ],
+    "grow": {"turn": 1, "hit_taken_normal": 6, "hit_taken_blunt": 6},
+    "grow_text": "Grows when blades, bullets and clubs land on you."
+  },
+  "hollow_bones": {
+    "name": "Hollow Bones", "cat": "physical", "visible": false, "instability": 12, "rad": 1.0,
+    "desc": "Your bones have emptied themselves like a bird's. You weigh less than your coat suggests and you are first through every door. A club finds out the rest.",
+    "good": "+1 action point, 15% faster on foot, harder to hit",
+    "bad": "+30% blunt damage taken",
+    "unlock": "Radiation, or a physical mutagen.",
+    "incompatible": ["ironhide", "bone_bloom"],
+    "params": {"run_pct": 15},
+    "levels": [
+      {"desc": "Light frame. +1 action point, +2 armour class, you run 15% faster.", "mods": {"ap": 1, "ac": 2, "taken_pct_blunt": 30}},
+      {"desc": "Bird bones. +1 action point, +3 armour class, +2 initiative.", "mods": {"ap": 1, "ac": 3, "sequence": 2, "taken_pct_blunt": 30}},
+      {"desc": "Wind-boned. +2 action points, +4 armour class, +3 initiative.", "mods": {"ap": 2, "ac": 4, "sequence": 3, "taken_pct_blunt": 30}}
+    ],
+    "specs": [
+      {"id": "sprinter", "name": "Sprinter", "desc": "+2 action points in the first round and +2 initiative. Blunt damage hurts another 10% more.", "mods": {"ap_first_round": 2, "sequence": 2, "taken_pct_blunt": 10}},
+      {"id": "lattice", "name": "Reinforced Lattice", "desc": "Struts grow across the hollows. The blunt penalty falls to +10%, and +1 armour class.", "mods": {"taken_pct_blunt": -20, "ac": 1}}
+    ],
+    "synergy": [
+      {"with": "tendon_coil", "name": "Grasshopper", "desc": "Light bones on wound springs: leap 1 hex farther, +1 armour class.", "mods": {"ac": 1}}
+    ],
+    "grow": {"turn": 2},
+    "grow_text": "Grows with every round you spend in a fight."
+  },
+  "tendon_coil": {
+    "name": "Tendon Coil", "cat": "physical", "visible": false, "instability": 12, "rad": 1.0,
+    "desc": "The tendons behind your knees have wound themselves into springs. You can clear a collapsed stair or a parked car from standing. Your lungs were not consulted.",
+    "good": "Leap over gaps and obstacles",
+    "bad": "Winded for two rounds after every leap (-2 action points), and it tires you",
+    "unlock": "Radiation, or a physical mutagen.",
+    "incompatible": [],
+    "params": {"jump_range": [3, 4, 5], "winded": 2, "fatigue": 3},
+    "ability": {"name": "Leap", "desc": "Jump to a free hex in reach, over anything lower than a wall.", "ap": 3, "cd": [3, 3, 2], "target": "hex", "range": "jump_range", "combat": "any"},
+    "levels": [
+      {"desc": "Leap up to 3 hexes.", "mods": {}},
+      {"desc": "Leap up to 4 hexes. +1 armour class.", "mods": {"ac": 1}},
+      {"desc": "Leap up to 5 hexes, ready again a round sooner. +1 armour class.", "mods": {"ac": 1}}
+    ],
+    "specs": [
+      {"id": "pouncer", "name": "Pouncer", "desc": "Land next to an enemy and your next melee blow this turn deals 50% more damage.", "params": {"pounce_pct": 50}},
+      {"id": "long_leap", "name": "Long Leap", "desc": "+2 hexes of range. Hops of 3 hexes or less no longer wind you.", "params": {"jump_range": 2, "free_hop": 3}}
+    ],
+    "synergy": [
+      {"with": "hollow_bones", "name": "Grasshopper", "desc": "Light bones on wound springs: leap 1 hex farther.", "params": {"jump_range": 1}}
+    ],
+    "grow": {"use": 14, "turn": 1},
+    "grow_text": "Grows with every leap."
+  },
+  "siege_muscles": {
+    "name": "Siege Muscles", "cat": "physical", "visible": true, "vis": 1, "instability": 13, "rad": 1.0,
+    "look": "Your shoulders and forearms are swollen with corded muscle.",
+    "desc": "Muscle laid on muscle until your sleeves gave up. You can carry a door, or the man behind it. Fine work is another matter: your hands shake with strength they have no use for.",
+    "good": "+40% carry capacity, harder melee blows",
+    "bad": "Aimed attacks cost 1 more action point",
+    "unlock": "Radiation, or a physical mutagen.",
+    "incompatible": [],
+    "levels": [
+      {"desc": "+40% carry capacity, +2 melee damage.", "mods": {"carry_pct": 40, "melee_dmg": 2, "ap_aimed": 1}},
+      {"desc": "+50% carry capacity, +3 melee damage.", "mods": {"carry_pct": 50, "melee_dmg": 3, "ap_aimed": 1}},
+      {"desc": "+60% carry capacity, +4 melee damage, Strength +1.", "mods": {"carry_pct": 60, "melee_dmg": 4, "attr_STR": 1, "ap_aimed": 1}}
+    ],
+    "specs": [
+      {"id": "pack_mule", "name": "Pack Mule", "desc": "Another +30% carry capacity. You stop noticing weight.", "mods": {"carry_pct": 30}},
+      {"id": "breaker", "name": "Breaker", "desc": "+3 melee damage and 15% more damage with melee weapons and fists.", "mods": {"melee_dmg": 3, "dmg_pct_melee": 15, "dmg_pct_unarmed": 15}}
+    ],
+    "synergy": [],
+    "grow": {"turn": 1, "hit_dealt_melee": 4},
+    "grow_text": "Grows with every melee blow you land."
+  },
+  "nightglass_eyes": {
+    "name": "Nightglass Eyes", "cat": "sensory", "visible": true, "vis": 2, "instability": 12, "rad": 1.0,
+    "look": "Your eyes are black from lid to lid and throw back lamplight.",
+    "desc": "The pupils opened one night and never closed. Darkness is now a kind of grey afternoon. Real afternoons are the problem.",
+    "good": "See in darkness: no aiming penalty in the dark, longer sight, your own night light",
+    "bad": "Worse aim in bright daylight (-12 to hit)",
+    "unlock": "Radiation, or a sensory mutagen.",
+    "incompatible": ["sunskin"],
+    "levels": [
+      {"desc": "Darkness no longer spoils your aim. +2 sight.", "mods": {"sight": 2, "bright_penalty": 12}, "flags": ["night_vision"]},
+      {"desc": "+3 sight.", "mods": {"sight": 3, "bright_penalty": 12}, "flags": ["night_vision"]},
+      {"desc": "+4 sight, +3% critical chance. Daylight hurts a little less.", "mods": {"sight": 4, "crit": 3, "bright_penalty": 10}, "flags": ["night_vision"]}
+    ],
+    "specs": [
+      {"id": "owl", "name": "Owl", "desc": "+3 sight and +3% critical chance. Daylight costs another 6 points of aim.", "mods": {"sight": 3, "crit": 3, "bright_penalty": 6}},
+      {"id": "shutter_lids", "name": "Shutter Lids", "desc": "A second lid that closes against glare. The daylight penalty shrinks by 8.", "mods": {"bright_penalty": -8}}
+    ],
+    "synergy": [],
+    "grow": {"turn": 1, "turn_dark": 3, "hour_dark": 2},
+    "grow_text": "Grows in the dark: fighting at night, hours spent underground."
+  },
+  "echo_sense": {
+    "name": "Echo Sense", "cat": "sensory", "visible": false, "instability": 14, "rad": 1.0,
+    "desc": "A click at the back of the throat, too high for anyone else, and the room answers. Walls become rumours. Unfortunately everything with ears now knows exactly where the click came from.",
+    "good": "Pulse: sense every creature nearby, through walls and roofs; sensed enemies are easier to hit",
+    "bad": "The pulse reveals you to everything it finds",
+    "unlock": "Radiation, or a sensory mutagen.",
+    "incompatible": [],
+    "params": {"pulse_radius": [8, 11, 14], "pulse_rounds": [3, 3, 4], "reveal_rounds": 2},
+    "ability": {"name": "Pulse", "desc": "Marks every creature in range for a few rounds. Everything hostile in range learns where you are.", "ap": 2, "cd": 4, "target": "self", "combat": "any"},
+    "levels": [
+      {"desc": "Pulse reaches 8 hexes. +1 initiative.", "mods": {"sequence": 1}},
+      {"desc": "Pulse reaches 11 hexes. +2 initiative.", "mods": {"sequence": 2}},
+      {"desc": "Pulse reaches 14 hexes and lingers a round longer. +3 initiative, +1 armour class.", "mods": {"sequence": 3, "ac": 1}}
+    ],
+    "specs": [
+      {"id": "bat", "name": "Bat", "desc": "+4 hexes of reach and the marks last a round longer.", "params": {"pulse_radius": 4, "pulse_rounds": 1}},
+      {"id": "whisper_pulse", "name": "Whisper Pulse", "desc": "A pulse nobody else can feel: it no longer reveals you. Its reach shrinks by 3 hexes.", "params": {"pulse_radius": -3, "silent": 1}}
+    ],
+    "synergy": [
+      {"with": "nightglass_eyes", "name": "Bat Country", "desc": "Eyes and ears agree about the dark: +2 sight, the pulse reaches 2 hexes farther.", "mods": {"sight": 2}, "params": {"pulse_radius": 2}}
+    ],
+    "grow": {"use": 10, "turn": 1},
+    "grow_text": "Grows with every pulse that finds something."
+  },
+  "scent_reader": {
+    "name": "Scent Reader", "cat": "sensory", "visible": false, "instability": 12, "rad": 1.0,
+    "desc": "Blood has a colour now, and fear has a direction. You can follow a wounded thing through three walls and a lie. Smoke and ash turn it all into shouting.",
+    "good": "Hunt the wounded: +15% damage against bleeding or badly hurt targets. Read the Air finds the living, the hurt and the dead",
+    "bad": "Nose-blind in ash, storm and fire: Perception -2, -5 to hit, no bonus, no reading",
+    "unlock": "Radiation, or a sensory mutagen.",
+    "incompatible": [],
+    "params": {"wounded_dmg_pct": [15, 20, 25], "read_radius": [12, 16, 20], "read_rounds": 5},
+    "ability": {"name": "Read the Air", "desc": "Finds every living creature and every body worth searching in range, and marks the wounded. Silent.", "ap": 2, "cd": 5, "target": "self", "combat": "any"},
+    "levels": [
+      {"desc": "+15% damage against the wounded. Survival +10.", "mods": {"skill_survival": 10}},
+      {"desc": "+20% damage against the wounded. Survival +15.", "mods": {"skill_survival": 15}},
+      {"desc": "+25% damage against the wounded. Survival +20, +2% critical chance.", "mods": {"skill_survival": 20, "crit": 2}}
+    ],
+    "specs": [
+      {"id": "bloodhound", "name": "Bloodhound", "desc": "Another +10% damage against the wounded and +3% critical chance.", "mods": {"crit": 3}, "params": {"wounded_dmg_pct": 10}},
+      {"id": "forager", "name": "Forager", "desc": "You smell what is worth taking. Survival +15 and better luck with loot.", "mods": {"skill_survival": 15, "loot_luck": 4}}
+    ],
+    "synergy": [
+      {"with": "future_twitch", "name": "Patient Predator", "desc": "You know where it hurts and when it will move: +4% critical chance.", "mods": {"crit": 4}}
+    ],
+    "grow": {"use": 8, "special": 5, "turn": 1},
+    "grow_text": "Grows when you hurt the already wounded, and when you read the air."
+  },
+  "future_twitch": {
+    "name": "Future Twitch", "cat": "sensory", "visible": false, "instability": 15, "rad": 0.7,
+    "desc": "Half a second of the next moment leaks back into this one. You flinch from blows nobody has thrown yet. The flinching costs you: you start every fight already tired of it.",
+    "good": "You see the first enemy's move before it happens: the first attack against you in every fight misses. Foresee an enemy to dodge its next attack too",
+    "bad": "2 fewer action points in the first round of every fight",
+    "unlock": "Radiation, or a sensory mutagen.",
+    "incompatible": [],
+    "params": {"dodges": [1, 1, 2], "riposte": 0},
+    "ability": {"name": "Foresee", "desc": "Read one enemy's next move. Its next attack against you misses.", "ap": 2, "cd": 5, "target": "actor", "range": 24, "combat": "only"},
+    "levels": [
+      {"desc": "The first attack against you in a fight misses.", "mods": {"ap_first_round": -2}},
+      {"desc": "As before, and +1 armour class.", "mods": {"ap_first_round": -2, "ac": 1}},
+      {"desc": "The first two attacks miss. +2 armour class, and you lose only 1 action point in the first round.", "mods": {"ap_first_round": -1, "ac": 2}}
+    ],
+    "specs": [
+      {"id": "riposte", "name": "Riposte", "desc": "After you slip a foreseen attack, your next attack against that enemy gets +25 to hit.", "params": {"riposte": 25}},
+      {"id": "long_sight", "name": "Long Sight", "desc": "You learn to wait for the moment instead of flinching at it: +1 action point in the first round, +4 initiative.", "mods": {"ap_first_round": 1, "sequence": 4}}
+    ],
+    "synergy": [],
+    "grow": {"special": 12, "use": 8, "turn": 1},
+    "grow_text": "Grows with every attack you saw coming."
+  },
+  "gill_lungs": {
+    "name": "Gill Lungs", "cat": "survival", "visible": true, "vis": 1, "instability": 12, "rad": 1.0,
+    "look": "Three pale slits open and close along each side of your neck.",
+    "desc": "Slits along the neck that open in water and itch in dust. The flooded places of the old world are corridors to you now. Dry heat is a hand around your throat.",
+    "good": "Breathe underwater: Dive from one shore to another through any water in reach",
+    "bad": "Dry heat: under a clear midday sky, away from water, you lose 1 action point and thirst 40% faster",
+    "unlock": "Radiation, or a survival mutagen.",
+    "incompatible": [],
+    "params": {"dive_range": [6, 9, 12]},
+    "ability": {"name": "Dive", "desc": "Standing at the water's edge: swim under the surface to any free shore hex the water reaches.", "ap": 3, "cd": 2, "target": "hex", "range": "dive_range", "combat": "any"},
+    "levels": [
+      {"desc": "Dive through up to 6 hexes of water.", "mods": {}},
+      {"desc": "Dive through up to 9 hexes of water. Survival +5.", "mods": {"skill_survival": 5}},
+      {"desc": "Dive through up to 12 hexes of water. Survival +10.", "mods": {"skill_survival": 10}}
+    ],
+    "specs": [
+      {"id": "deep_diver", "name": "Deep Diver", "desc": "+6 hexes of water, and outside a fight you surface unseen: you come up sneaking.", "params": {"dive_range": 6, "dive_sneak": 1}},
+      {"id": "moist_skin", "name": "Moist Skin", "desc": "Your skin holds water. Dry heat no longer troubles you unless you are already thirsty.", "params": {"dry_immune": 1}}
+    ],
+    "synergy": [
+      {"with": "filter_blood", "name": "Brackish", "desc": "You can live on water nothing else would touch: thirst grows 20% slower, +5% poison resistance.", "mods": {"thirst_pct": -20, "dr_poison": 5}}
+    ],
+    "grow": {"use": 12, "special": 2, "hour": 1},
+    "grow_text": "Grows with every dive and every hex swum."
+  },
+  "filter_blood": {
+    "name": "Filter Blood", "cat": "survival", "visible": false, "instability": 11, "rad": 1.0,
+    "desc": "A second liver, or something doing the work of one, strains everything you take in. Venom, bad water, spoiled meat: all of it comes out as a mild headache. So does most medicine.",
+    "good": "+70% poison resistance",
+    "bad": "Medicine heals 30% less",
+    "unlock": "Radiation, or a survival mutagen.",
+    "incompatible": [],
+    "levels": [
+      {"desc": "+70% poison resistance.", "mods": {"dr_poison": 70, "med_pct": -30}},
+      {"desc": "+80% poison resistance, +10 radiation resistance.", "mods": {"dr_poison": 80, "rad_resist": 10, "med_pct": -30}},
+      {"desc": "+85% poison resistance, +15 radiation resistance. You cannot be poisoned at all.", "mods": {"dr_poison": 85, "rad_resist": 15, "med_pct": -30}, "flags": ["immune_poisoned"]}
+    ],
+    "specs": [
+      {"id": "purifier", "name": "Purifier", "desc": "Nothing you swallow can turn your stomach or your blood: immune to poison and nausea, +10 radiation resistance.", "mods": {"rad_resist": 10}, "flags": ["immune_poisoned", "immune_nauseous"]},
+      {"id": "selective_filter", "name": "Selective Filter", "desc": "The filter learns to let medicine through. The penalty falls to 10%.", "mods": {"med_pct": 20}}
+    ],
+    "synergy": [],
+    "grow": {"special": 8, "hit_taken_poison": 8, "hour": 1},
+    "grow_text": "Grows when poison is in you, and slowly with time."
+  },
+  "sunskin": {
+    "name": "Sunskin", "cat": "survival", "visible": true, "vis": 2, "instability": 13, "rad": 1.0,
+    "look": "Your skin has a green cast, darker where the sun reaches it.", "tint": "#cfe6b6",
+    "desc": "Something in your skin has learned the old trick of leaves. Stand in the sun and the small wounds close while you watch. Coherent light is another matter: a laser treats you like dry grass.",
+    "good": "Regenerate in sunlight, in and out of combat",
+    "bad": "+30% energy damage taken",
+    "unlock": "Radiation, or a survival mutagen.",
+    "incompatible": ["nightglass_eyes"],
+    "params": {"sun_turn_pct": [3, 4, 5], "sun_hour": [5, 7, 9], "dim_light": 0},
+    "levels": [
+      {"desc": "In sunlight: 3% health per combat round, 5 health per hour.", "mods": {"taken_pct_energy": 30}},
+      {"desc": "In sunlight: 4% per round, 7 per hour. Hunger grows 10% slower.", "mods": {"taken_pct_energy": 30, "hunger_pct": -10}},
+      {"desc": "In sunlight: 5% per round, 9 per hour. Hunger grows 20% slower.", "mods": {"taken_pct_energy": 30, "hunger_pct": -20}}
+    ],
+    "specs": [
+      {"id": "canopy", "name": "Canopy", "desc": "Cloud, fog and lamplight feed you too, at half strength. Hunger grows another 15% slower.", "mods": {"hunger_pct": -15}, "params": {"dim_light": 1}},
+      {"id": "mirror_skin", "name": "Mirror Skin", "desc": "The green takes on a sheen. The energy penalty falls to +10%.", "mods": {"taken_pct_energy": -20}}
+    ],
+    "synergy": [
+      {"with": "rapid_knit", "name": "Green Wound", "desc": "Two kinds of healing in one skin: +2 regeneration.", "mods": {"regen": 2}}
+    ],
+    "grow": {"special": 3, "hour_sun": 2},
+    "grow_text": "Grows whenever the sun closes a wound, and with hours spent under it."
+  },
+  "cold_heart": {
+    "name": "Cold Heart", "cat": "survival", "visible": false, "instability": 11, "rad": 1.0,
+    "desc": "Your heart beats forty times a minute and your blood runs a few degrees under the living. Frost is weather that happens to other people. Fire has noticed, and takes it personally.",
+    "good": "Immune to cold; from the second stage, steadier hands",
+    "bad": "+30% fire damage taken",
+    "unlock": "Radiation, or a survival mutagen.",
+    "incompatible": ["rapid_knit"],
+    "params": {"cold_immune": 1},
+    "levels": [
+      {"desc": "Cold cannot hurt you.", "mods": {"dr_cold": 85, "taken_pct_fire": 30}},
+      {"desc": "A slow pulse steadies the hand: aimed attacks lose 10% of their penalty.", "mods": {"dr_cold": 85, "aim_pct": 10, "taken_pct_fire": 30}},
+      {"desc": "Aimed attacks lose 15% of their penalty. Hunger grows 15% slower.", "mods": {"dr_cold": 85, "aim_pct": 15, "hunger_pct": -15, "taken_pct_fire": 30}}
+    ],
+    "specs": [
+      {"id": "winter_blood", "name": "Winter Blood", "desc": "Cold flesh bruises less: +5% resistance to everything. Fire hurts another 10% more.", "mods": {"dr_all": 5, "taken_pct_fire": 10}},
+      {"id": "banked_embers", "name": "Banked Embers", "desc": "You keep a little warmth in reserve. The fire penalty falls to +10%.", "mods": {"taken_pct_fire": -20}}
+    ],
+    "synergy": [
+      {"with": "quiet_mind", "name": "Glacier", "desc": "Nothing in you hurries: +2 initiative, +2% critical chance.", "mods": {"sequence": 2, "crit": 2}}
+    ],
+    "grow": {"special": 10, "hour_night": 2, "turn": 1},
+    "grow_text": "Grows with cold shrugged off, and with nights spent under the open sky."
+  },
+  "rapid_knit": {
+    "name": "Rapid Knit", "cat": "regeneration", "visible": false, "instability": 14, "rad": 1.0,
+    "desc": "Cuts close while you are still swearing at them. The flesh is in such a hurry to mend that it never quite finishes building: there is less of you than there used to be.",
+    "good": "Regain 5% of your health every combat round",
+    "bad": "-15% maximum health",
+    "unlock": "Radiation, or a regeneration mutagen.",
+    "incompatible": ["cold_heart"],
+    "params": {"knit_pct": [5, 6, 8], "surge": 0},
+    "levels": [
+      {"desc": "5% health per combat round, +1 regeneration.", "mods": {"max_hp_pct": -15, "regen": 1}, "flags": ["rapid_knit"]},
+      {"desc": "6% health per combat round, +2 regeneration.", "mods": {"max_hp_pct": -15, "regen": 2}, "flags": ["rapid_knit"]},
+      {"desc": "8% health per combat round, +3 regeneration.", "mods": {"max_hp_pct": -15, "regen": 3}, "flags": ["rapid_knit"]}
+    ],
+    "specs": [
+      {"id": "surge", "name": "Surge", "desc": "Below a quarter of your health the knitting doubles.", "params": {"surge": 1}},
+      {"id": "dense_tissue", "name": "Dense Tissue", "desc": "The flesh learns to finish what it starts. The health penalty falls to 8%.", "mods": {"max_hp_pct": 7}}
+    ],
+    "synergy": [],
+    "grow": {"special": 4, "turn": 1},
+    "grow_text": "Grows every round in which it closes a wound."
+  },
+  "spare_heart": {
+    "name": "Spare Heart", "cat": "regeneration", "visible": false, "instability": 15, "rad": 0.8,
+    "desc": "A second heart sits low on the right, idle, waiting for the first to fail. When it does, the spare takes over without ceremony. Keeping two hearts in step makes you slow to start.",
+    "good": "Survive one lethal hit per rest",
+    "bad": "Initiative -4",
+    "unlock": "Radiation, or a regeneration mutagen.",
+    "incompatible": [],
+    "params": {"revive_pct": [20, 30, 40], "charges": 1, "purge": [0, 0, 1]},
+    "levels": [
+      {"desc": "One lethal hit per rest leaves you standing at 20% health.", "mods": {"sequence": -4}, "flags": ["spare_heart"]},
+      {"desc": "You come back at 30% health. +4 maximum health.", "mods": {"sequence": -4, "max_hp": 4}, "flags": ["spare_heart"]},
+      {"desc": "You come back at 40% health, and the new pulse flushes bleeding and poison. +8 maximum health, initiative -3.", "mods": {"sequence": -3, "max_hp": 8}, "flags": ["spare_heart"]}
+    ],
+    "specs": [
+      {"id": "twin_engine", "name": "Twin Engine", "desc": "Both hearts can fail once each: two saves per rest. Initiative drops by another 2.", "mods": {"sequence": -2}, "params": {"charges": 1}},
+      {"id": "calm_beat", "name": "Calm Beat", "desc": "The hearts fall into step. The initiative penalty is gone.", "mods": {"sequence": 3}}
+    ],
+    "synergy": [
+      {"with": "rapid_knit", "name": "Stubborn Flesh", "desc": "A body that refuses on two counts: +5% maximum health, +1 regeneration.", "mods": {"max_hp_pct": 5, "regen": 1}}
+    ],
+    "grow": {"special": 80, "rest": 10, "turn": 1},
+    "grow_text": "Grows most when it saves your life; a little with every rest and every round fought."
+  },
+  "scar_memory": {
+    "name": "Scar Memory", "cat": "regeneration", "visible": true, "vis": 1, "instability": 12, "rad": 1.0,
+    "look": "Your scars are thick and pale and cover you like a map.",
+    "desc": "Your body keeps a ledger. Whatever hurt you last, it has already prepared for: burned skin comes back fire-proof, a bullet wound comes back hard. It can only hold one grudge at a time.",
+    "good": "-30% damage from the kind of damage that hit you last",
+    "bad": "+12% damage from every other kind",
+    "unlock": "Radiation, or a regeneration mutagen.",
+    "incompatible": [],
+    "params": {"adapt_pct": [30, 35, 45], "other_pct": [12, 12, 10], "memory": 1},
+    "levels": [
+      {"desc": "-30% from the last damage type, +12% from the others.", "flags": ["scar_memory"]},
+      {"desc": "-35% from the last damage type, +12% from the others.", "flags": ["scar_memory"]},
+      {"desc": "-45% from the last damage type, +10% from the others.", "flags": ["scar_memory"]}
+    ],
+    "specs": [
+      {"id": "deep_scars", "name": "Deep Scars", "desc": "The ledger grows a second column: the last two kinds of damage are both remembered.", "params": {"memory": 1}},
+      {"id": "thick_callus", "name": "Thick Callus", "desc": "No more penalty against the other kinds. The adaptation itself is 10 points weaker.", "params": {"other_pct": -12, "adapt_pct": -10}}
+    ],
+    "synergy": [
+      {"with": "bone_bloom", "name": "Old Wounds", "desc": "Scar over new bone: +1 damage threshold.", "mods": {"dt_normal": 1}}
+    ],
+    "grow": {"special": 5, "hit_taken": 1},
+    "grow_text": "Grows every time a remembered kind of damage hits you again."
+  },
+  "bone_bloom": {
+    "name": "Bone Bloom", "cat": "regeneration", "visible": true, "vis": 2, "instability": 13, "rad": 1.0,
+    "look": "Pale ridges of new bone stand out along your forearms and collar.",
+    "desc": "Break a limb and the bone flowers: white growth knits the fracture overnight, sometimes in seconds. The extra bone has to go somewhere. Straps do not sit right and packs ride badly.",
+    "good": "Once per rest a crippling limb injury simply does not take; a rest mends one crippled limb",
+    "bad": "-20% carry capacity",
+    "unlock": "Radiation, or a regeneration mutagen.",
+    "incompatible": ["hollow_bones"],
+    "params": {"charges": [1, 2, 2], "thorns": 0},
+    "levels": [
+      {"desc": "One crippling injury per rest is shrugged off.", "mods": {"carry_pct": -20}, "flags": ["bone_bloom"]},
+      {"desc": "Two per rest.", "mods": {"carry_pct": -20}, "flags": ["bone_bloom"]},
+      {"desc": "Two per rest, and +1 damage threshold.", "mods": {"carry_pct": -20, "dt_normal": 1}, "flags": ["bone_bloom"]}
+    ],
+    "specs": [
+      {"id": "antler_guard", "name": "Antler Guard", "desc": "The growths come to points. Whoever strikes you in melee is cut for 2 to 4 damage.", "params": {"thorns": 3}},
+      {"id": "light_frame", "name": "Light Frame", "desc": "The bloom thins into a lattice. The carry penalty is halved.", "mods": {"carry_pct": 10}}
+    ],
+    "synergy": [],
+    "grow": {"special": 30, "hit_taken_blunt": 3, "rest": 6, "turn": 1},
+    "grow_text": "Grows when it saves a limb, when clubs land on you, and with rest."
+  },
+  "arc_nerves": {
+    "name": "Arc Nerves", "cat": "bioelectric", "visible": false, "instability": 15, "rad": 1.0,
+    "desc": "Your nerves carry more current than they were built for, and you have learned to let it out through the fingertips. Circuits die of it. So, a little, do you whenever lightning comes the other way.",
+    "good": "Arc: knock out a machine for two rounds, or shock the living",
+    "bad": "+30% electric damage taken",
+    "unlock": "Radiation, or a bioelectric mutagen.",
+    "incompatible": [],
+    "params": {"arc_range": [4, 5, 6], "arc_stun": [2, 2, 3], "arc_dmg": [5, 7, 9], "overload": 0},
+    "ability": {"name": "Arc", "desc": "A machine in reach is switched off for some rounds. A living target takes electric damage. Some devices react to it.", "ap": 4, "cd": 4, "target": "any", "range": "arc_range", "combat": "any"},
+    "levels": [
+      {"desc": "Reach 4 hexes. Machines are out for 2 rounds.", "mods": {"taken_pct_electric": 30}},
+      {"desc": "Reach 5 hexes. +10% damage against machines.", "mods": {"taken_pct_electric": 30, "dmg_vs_machine": 10}},
+      {"desc": "Reach 6 hexes. Machines are out for 3 rounds. +15% damage against machines.", "mods": {"taken_pct_electric": 30, "dmg_vs_machine": 15}}
+    ],
+    "specs": [
+      {"id": "overload", "name": "Overload", "desc": "A machine you switch off also burns: three times the arc's damage.", "params": {"overload": 1}},
+      {"id": "grounded", "name": "Grounded", "desc": "You learn to let lightning through instead of keeping it. The electric penalty falls to +10%.", "mods": {"taken_pct_electric": -20}}
+    ],
+    "synergy": [
+      {"with": "living_battery", "name": "Closed Circuit", "desc": "What you spend comes back around: the arc hits for 4 more.", "params": {"arc_dmg": 4}},
+      {"with": "static_veil", "name": "Storm Front", "desc": "+15% damage against machines.", "mods": {"dmg_vs_machine": 15}}
+    ],
+    "grow": {"use": 12, "turn": 1},
+    "grow_text": "Grows with every arc you throw."
+  },
+  "static_veil": {
+    "name": "Static Veil", "cat": "bioelectric", "visible": false, "instability": 12, "rad": 1.0,
+    "desc": "A faint field crawls over your skin. Lenses fog when you pass; sensors report weather. Your own equipment suffers the same static, and it does not care whose side it is on.",
+    "good": "Machines see you at 60% of their range and aim 10 points worse at you",
+    "bad": "-15 Energy Weapons and Computing, and machines on your side aim worse too",
+    "unlock": "Radiation, or a bioelectric mutagen.",
+    "incompatible": ["living_battery"],
+    "params": {"machine_sight_pct": [40, 50, 60], "machine_aim": [10, 15, 20], "ally_aim": 10, "dead_zone": 0},
+    "levels": [
+      {"desc": "Machines lose 40% of their sight against you and 10 points of aim.", "mods": {"skill_energy": -15, "skill_computing": -15}},
+      {"desc": "Machines lose 50% of their sight and 15 points of aim.", "mods": {"skill_energy": -15, "skill_computing": -15}},
+      {"desc": "Machines lose 60% of their sight and 20 points of aim.", "mods": {"skill_energy": -15, "skill_computing": -15}}
+    ],
+    "specs": [
+      {"id": "dead_zone", "name": "Dead Zone", "desc": "A hostile machine that starts its turn within 2 hexes of you loses 2 action points.", "params": {"dead_zone": 2}},
+      {"id": "tuned_field", "name": "Tuned Field", "desc": "You learn where the field ends. The penalties to Energy Weapons and Computing fall to -5.", "mods": {"skill_energy": 10, "skill_computing": 10}}
+    ],
+    "synergy": [],
+    "grow": {"special": 4, "turn": 1},
+    "grow_text": "Grows whenever a machine tries to find you and fails."
+  },
+  "living_battery": {
+    "name": "Living Battery", "cat": "bioelectric", "visible": false, "instability": 14, "rad": 1.0,
+    "desc": "You can push current out through your palms: enough to wake a dead cell or run a starving machine. The current is yours. You feel every amp of it leave.",
+    "good": "Charge: refill an energy weapon without cells, revive spent power cells, power dead devices",
+    "bad": "Every charge costs health, and you burn food 20% faster",
+    "unlock": "Radiation, or a bioelectric mutagen.",
+    "incompatible": ["static_veil"],
+    "params": {"hp_per_round": [0.5, 0.4, 0.3], "cell_hp": [8, 7, 6], "device_hp": [10, 8, 6], "cost_mult": 1.0, "capacitor": 0},
+    "ability": {"name": "Charge", "desc": "Powers the dead device you stand next to, else refills your energy weapon, else revives a spent power cell. Paid in health.", "ap": 2, "cd": 2, "target": "self", "combat": "any"},
+    "levels": [
+      {"desc": "One health for every two rounds charged.", "mods": {"hunger_pct": 20}},
+      {"desc": "Cheaper charges. Energy Weapons +5.", "mods": {"hunger_pct": 20, "skill_energy": 5}},
+      {"desc": "Cheaper again. Energy Weapons +10.", "mods": {"hunger_pct": 20, "skill_energy": 10}}
+    ],
+    "specs": [
+      {"id": "capacitor", "name": "Capacitor", "desc": "You keep a little back. After a Charge your next attack deals 30% more damage.", "params": {"capacitor": 30}},
+      {"id": "trickle", "name": "Trickle", "desc": "A thinner current does the same work: every charge costs 40% less health.", "params": {"cost_mult": -0.4}}
+    ],
+    "synergy": [
+      {"with": "arc_nerves", "name": "Closed Circuit", "desc": "What you spend comes back around: charges cost 20% less health.", "params": {"cost_mult": -0.2}}
+    ],
+    "grow": {"use": 12},
+    "grow_text": "Grows with every charge you give away."
+  },
+  "magnetic_grip": {
+    "name": "Magnetic Grip", "cat": "bioelectric", "visible": false, "instability": 13, "rad": 1.0,
+    "desc": "Iron leans toward your open hand. With effort it comes: a pistol out of a fist, the lid off a locker across the room. Iron does not discriminate. Shrapnel finds you as readily as you find it.",
+    "good": "Pull: tear the weapon out of an enemy's hands at range, or loot a container or a body from afar",
+    "bad": "+30% explosive damage taken; metal traps hit a quarter harder",
+    "unlock": "Radiation, or a bioelectric mutagen.",
+    "incompatible": [],
+    "params": {"pull_range": [5, 6, 7], "pull_chance": [55, 65, 75]},
+    "ability": {"name": "Pull", "desc": "An armed enemy in reach may lose its weapon (it lands at your feet). A container or a body in reach is searched from where you stand.", "ap": 3, "cd": 3, "target": "any", "range": "pull_range", "combat": "any"},
+    "levels": [
+      {"desc": "Reach 5 hexes.", "mods": {"taken_pct_explosive": 30, "trap_dmg_pct": 25}},
+      {"desc": "Reach 6 hexes, a surer grip. Lockpicking +5.", "mods": {"taken_pct_explosive": 30, "trap_dmg_pct": 25, "skill_lockpicking": 5}},
+      {"desc": "Reach 7 hexes, a surer grip still. Lockpicking +10.", "mods": {"taken_pct_explosive": 30, "trap_dmg_pct": 25, "skill_lockpicking": 10}}
+    ],
+    "specs": [
+      {"id": "lodestone", "name": "Lodestone", "desc": "+2 hexes of reach and a 15% better chance to disarm.", "params": {"pull_range": 2, "pull_chance": 15}},
+      {"id": "iron_field", "name": "Iron Field", "desc": "Bullets drag in the air around you: +8% physical resistance.", "mods": {"dr_normal": 8}}
+    ],
+    "synergy": [],
+    "grow": {"use": 12, "turn": 1},
+    "grow_text": "Grows with every pull."
+  },
+  "choir_link": {
+    "name": "Choir Link", "cat": "mental", "visible": false, "instability": 15, "rad": 0.5,
+    "desc": "There is a sound under the world that the changed animals make to each other, and you have begun to hear the words in it. You can answer. The door that lets you speak does not close: whatever shouts into minds finds yours wide open.",
+    "good": "Address: calm a hostile beast or mutant so that it leaves the fight",
+    "bad": "+40% psychic damage taken",
+    "unlock": "Rarely from radiation; a mental mutagen.",
+    "incompatible": [],
+    "params": {"choir_range": [6, 7, 8], "choir_chance": [45, 55, 65], "shepherd": 0, "chorus": 0},
+    "ability": {"name": "Address", "desc": "Speak to a beast or mutant creature in reach. If it listens, it stops being your enemy.", "ap": 3, "cd": 3, "target": "actor", "range": "choir_range", "combat": "any"},
+    "levels": [
+      {"desc": "Reach 6 hexes. Animal Handling +10.", "mods": {"taken_pct_psychic": 40, "skill_animals": 10}},
+      {"desc": "Reach 7 hexes, a better chance. Animal Handling +15.", "mods": {"taken_pct_psychic": 40, "skill_animals": 15}},
+      {"desc": "Reach 8 hexes, a better chance still. Animal Handling +20.", "mods": {"taken_pct_psychic": 40, "skill_animals": 20}}
+    ],
+    "specs": [
+      {"id": "shepherd", "name": "Shepherd", "desc": "A creature you calm in a fight takes your side until the fight is over.", "params": {"shepherd": 1}},
+      {"id": "chorus", "name": "Chorus", "desc": "The word spreads: packmates of the same kind within 3 hexes may calm down with it.", "params": {"chorus": 3}}
+    ],
+    "synergy": [
+      {"with": "quiet_mind", "name": "Conductor", "desc": "You speak into the choir without letting it in: the psychic penalty falls by 20 points, +10% chance to calm.", "mods": {"taken_pct_psychic": -20}, "params": {"choir_chance": 10}}
+    ],
+    "grow": {"use": 15, "turn": 1},
+    "grow_text": "Grows whenever a creature listens to you."
+  },
+  "borrowed_voice": {
+    "name": "Borrowed Voice", "cat": "mental", "visible": false, "instability": 12, "rad": 0.5,
+    "desc": "Your throat remembers every voice that has spoken to you and can give any of them back, with the cough and the accent. People open doors for a voice they know. When they find out whose mouth it came from, they do not forgive it.",
+    "good": "Imitate anyone you have spoken with: their people take you for one of their own, and you talk better (Persuasion +15)",
+    "bad": "If you are found out: -30 reputation with them, and that voice is burned for good",
+    "unlock": "Rarely from radiation; a mental mutagen.",
+    "incompatible": [],
+    "params": {"voice_minutes": [30, 45, 60], "voice_risk": [10, 8, 6], "voice_rep": [-30, -30, -25], "voice_cd": 120, "voice_risk_mult": 1.0, "ventriloquist": 0},
+    "ability": {"name": "Imitate", "desc": "Choose one of the voices you have heard and wear it for a while. Not in combat.", "ap": 0, "cd": 0, "target": "self", "combat": "never"},
+    "levels": [
+      {"desc": "A voice holds for 30 minutes. Persuasion +5.", "mods": {"skill_persuasion": 5}},
+      {"desc": "A voice holds for 45 minutes and is harder to see through. Persuasion +8.", "mods": {"skill_persuasion": 8}},
+      {"desc": "A voice holds for an hour. Persuasion +10, Trading +5.", "mods": {"skill_persuasion": 10, "skill_trading": 5}}
+    ],
+    "specs": [
+      {"id": "mimic", "name": "Mimic", "desc": "You borrow the walk with the voice: it lasts 30 minutes longer and is half as likely to be seen through.", "params": {"voice_minutes": 30, "voice_risk_mult": -0.5}},
+      {"id": "ventriloquist", "name": "Ventriloquist", "desc": "In a fight you can throw a voice at a human enemy: it turns to answer and loses its next turn.", "params": {"ventriloquist": 1}}
+    ],
+    "synergy": [],
+    "grow": {"use": 10, "special": 3},
+    "grow_text": "Grows with every voice worn, and with every ten minutes it holds."
+  },
+  "shared_pain": {
+    "name": "Shared Pain", "cat": "mental", "visible": false, "instability": 13, "rad": 0.5,
+    "desc": "When someone who walks with you is hurt, part of the hurt arrives in you instead, as if it had always been addressed there. They live longer. Armour is no use: the pain does not come through the skin.",
+    "good": "You take 30% of all damage dealt to your companions",
+    "bad": "That damage ignores your armour",
+    "unlock": "Rarely from radiation; a mental mutagen.",
+    "incompatible": ["quiet_mind"],
+    "params": {"share_pct": [30, 40, 50], "share_cut": 0, "return_pct": 0},
+    "levels": [
+      {"desc": "You take 30% of your companions' damage.", "flags": ["shared_pain"]},
+      {"desc": "You take 40%. +5 maximum health.", "mods": {"max_hp": 5}, "flags": ["shared_pain"]},
+      {"desc": "You take 50%. +10 maximum health.", "mods": {"max_hp": 10}, "flags": ["shared_pain"]}
+    ],
+    "specs": [
+      {"id": "martyr", "name": "Martyr", "desc": "You learn to hold the pain at arm's length: what reaches you is cut by a quarter.", "params": {"share_cut": 25}},
+      {"id": "two_way_street", "name": "Two-Way Street", "desc": "The road runs both ways: 20% of every heavy blow against you (10 or more) passes to the nearest companion.", "params": {"return_pct": 20}}
+    ],
+    "synergy": [],
+    "grow": {"special": 4, "turn": 1},
+    "grow_text": "Grows every time you take a blow meant for a companion."
+  },
+  "quiet_mind": {
+    "name": "Quiet Mind", "cat": "mental", "visible": false, "instability": 6, "rad": 0.5,
+    "desc": "Somewhere behind your eyes a door has shut. Fear knocks and gets no answer; neither do flattery, sermons, or the things that whisper in the deep places. The people who travel with you find the silence hard to love.",
+    "good": "+40% psychic resistance, Willpower +1, steadier mutations (+8 stability)",
+    "bad": "Charisma -1; your companions' loyalty grows half as fast",
+    "unlock": "Rarely from radiation; a mental mutagen.",
+    "incompatible": ["shared_pain"],
+    "params": {"loyalty_gain_pct": 50},
+    "levels": [
+      {"desc": "+40% psychic resistance, Willpower +1, +8 stability.", "mods": {"dr_psychic": 40, "attr_WIL": 1, "attr_CHA": -1, "stability": 8}, "flags": ["fearless"]},
+      {"desc": "+50% psychic resistance, +10 stability.", "mods": {"dr_psychic": 50, "attr_WIL": 1, "attr_CHA": -1, "stability": 10}, "flags": ["fearless"]},
+      {"desc": "+60% psychic resistance, +12 stability.", "mods": {"dr_psychic": 60, "attr_WIL": 1, "attr_CHA": -1, "stability": 12}, "flags": ["fearless"]}
+    ],
+    "specs": [
+      {"id": "still_water", "name": "Still Water", "desc": "Nothing moves in there at all: +10 stability, +15% psychic resistance.", "mods": {"stability": 10, "dr_psychic": 15}},
+      {"id": "warm_silence", "name": "Warm Silence", "desc": "The silence learns to listen. No Charisma loss, and loyalty grows at its normal pace again.", "mods": {"attr_CHA": 1}, "params": {"loyalty_gain_pct": 50}}
+    ],
+    "synergy": [],
+    "grow": {"hit_taken_psychic": 10, "hour": 1, "turn": 1},
+    "grow_text": "Grows slowly with time, faster when something tries to get into your head."
+  }
+}

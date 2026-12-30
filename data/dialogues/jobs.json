@@ -1,0 +1,93 @@
+{
+ "job_missing": {
+  "start": [
+   {
+    "if": "job_stage() >= 20",
+    "to": "after"
+   },
+   {
+    "to": "found"
+   }
+  ],
+  "nodes": {
+   "found": {
+    "text": "(Somebody sits against the wall with one boot off and an ankle the colour of a plum. The eyes take a long moment to decide that you are real.) You are not one of them. You walk wrong for one of them. Did somebody send you?",
+    "options": [
+     {
+      "text": "There is a notice with your name on it. People at home are paying to know where you are.",
+      "to": "told"
+     },
+     {
+      "text": "Can you walk?",
+      "to": "walk"
+     },
+     {
+      "text": "Bad place to sit. What happened?",
+      "to": "story"
+     }
+    ]
+   },
+   "story": {
+    "text": "I came for copper. Found some, too. Then the floor found me. I have been counting the days by the light through that crack, and I may have counted some of them twice.",
+    "options": [
+     {
+      "text": "There is a notice with your name on it at home.",
+      "to": "told"
+     },
+     {
+      "text": "Can you walk?",
+      "to": "walk"
+     }
+    ]
+   },
+   "walk": {
+    "text": "Tomorrow. Maybe the day after. I splinted it with a chair leg. It is not the ankle that kept me here, it is what comes past at night. If somebody knows where I am, I can wait it out.",
+    "options": [
+     {
+      "text": "Then I will tell them where you are. Stay off that foot.",
+      "to": "told"
+     }
+    ]
+   },
+   "told": {
+    "text": "A notice. (A dry laugh that turns into a cough.) They wrote me on a board. Tell them I am alive, I am sorry, and I am not paying anybody back for the notice. I will start home when the foot lets me. Go on. You have done your part.",
+    "do": [
+     "job_event('found')"
+    ],
+    "options": [
+     {
+      "text": "I will tell them. Keep quiet at night.",
+      "to": "end"
+     },
+     {
+      "text": "Take this water. It is a long way home.",
+      "to": "gift",
+      "if": "has_item('water_clean')",
+      "do": [
+       "take('water_clean', 1)",
+       "karma_add(2)"
+      ]
+     }
+    ]
+   },
+   "gift": {
+    "text": "(Both hands close round the bottle.) I will remember the face. I am no good with names.",
+    "options": [
+     {
+      "text": "Good luck.",
+      "to": "end"
+     }
+    ]
+   },
+   "after": {
+    "text": "Still here. Still alive. The foot is better, or I have stopped listening to it. Tell them I am coming.",
+    "options": [
+     {
+      "text": "I will.",
+      "to": "end"
+     }
+    ]
+   }
+  }
+ }
+}

@@ -11,11 +11,21 @@ extends RefCounted
 const W := 44
 const H := 44
 const FLOORS := ["dirt", "grass_dry", "mud", "ash", "sand", "rubble", "rock", "gravel", "asphalt", "concrete", "concrete_cracked", "tiles_clinic",
-	"tiles_dark", "metal_plate", "metal_grate", "wood_planks", "carpet_red", "cobble", "water", "toxic"]
+	"tiles_dark", "metal_plate", "metal_grate", "wood_planks", "carpet_red", "cobble", "water", "toxic",
+	"grass_lush", "meadow", "forest_floor", "moss", "swamp_mud", "sand_wet", "salt_flat", "heather_ground", "glass_ground", "alpine_rock", "snow",
+	"orchard_grass", "farmland", "asphalt_overgrown", "leaf_litter"]      # A15: the biome grounds; any other floor id of data/biomes.json gets a key letter too
 const WALLS := ["concrete", "brick", "scrap", "plaster", "bunker", "wood", "rock"]
 const WALL_CH := "CBSPKWR"
 const FLAT := ["water_puddle", "blood_stain", "crater", "bridge_plank"]
 const NON_SOLID := ["water_puddle", "blood_stain", "crater", "bridge_plank", "grass_tuft", "mushroom_glow", "bush_dry", "bone_pile", "corpse_bag", "grave_marker"]
+## A15: wrecks stand beside the old road, never out in the scatter. Decals only lie on floors that suit them (prefix of the prop id).
+const WRECKS := ["car_wreck", "truck_wreck", "t_car"]
+const WRECK_KINDS := ["w_wreck_wagon_green", "w_wreck_sedan", "w_wreck_burnt", "w_wreck_wagon_red", "w_wreck_van_yellow", "w_wreck_flipped", "car_wreck", "truck_wreck"]
+const DECAL_ON := {
+	"overgrowth_cracks": ["asphalt", "asphalt_overgrown", "concrete", "concrete_cracked", "cobble", "dirt", "ash", "gravel", "salt_flat", "glass_ground", "alpine_rock", "rock"],
+	"overgrowth_ivy": ["asphalt", "asphalt_overgrown", "concrete", "concrete_cracked", "cobble", "rubble", "gravel", "dirt", "forest_floor", "leaf_litter"],
+	"overgrowth_moss": ["asphalt", "asphalt_overgrown", "concrete", "concrete_cracked", "cobble", "rubble", "gravel", "rock", "alpine_rock", "dirt", "mud", "swamp_mud", "sand_wet", "forest_floor", "leaf_litter"],
+	"overgrowth_leaves": ["orchard_grass", "meadow", "grass_lush", "dirt", "farmland", "leaf_litter", "asphalt_overgrown", "grass_dry"]}
 const LIGHTS := {
 	"campfire": {"color": "#ff9a4a", "r": 7, "e": 1.1, "flicker": 0.35, "z": 0.4, "always": true},
 	"fire_barrel": {"color": "#ff9a4a", "r": 6, "e": 1.0, "flicker": 0.35, "z": 1.0, "always": true},
@@ -54,7 +64,10 @@ const BIOMES := {
 		"junk": {"rock_small": 4, "crater": 4, "bone_pile": 3, "barrel_toxic": 1.5, "car_wreck": 1.5, "truck_wreck": 0.6, "rubble_pile": 3, "tank_trap": 1, "grave_marker": 0.8}},
 	"orchard": {"ground": ["grass_dry", "dirt", "mud", "grass_dry"], "pool": "", "pool_at": 1.0, "track": "dirt", "veg_n": 40, "junk_n": 14, "rows": true,
 		"veg": {"grass_tuft": 10, "bush_dry": 5},
-		"junk": {"rock_small": 3, "fence_wood": 3, "crate": 0.7, "bone_pile": 0.6, "sack_pile": 0.5}}}
+		"junk": {"rock_small": 3, "fence_wood": 3, "crate": 0.7, "bone_pile": 0.6, "sack_pile": 0.5}},
+	"overgrown": {"ground": ["asphalt", "grass_dry", "concrete_cracked", "rubble"], "pool": "", "pool_at": 1.0, "track": "asphalt_overgrown", "veg_n": 60, "junk_n": 22,
+		"veg": {"bush_dry": 6, "grass_tuft": 10, "tree_dead": 1},
+		"junk": {"rubble_pile": 4, "car_wreck": 4, "scrap_pile": 1.5, "sign_post": 0.6, "w_streetlamp_broken": 1, "barricade": 0.5, "w_newsbox": 0.3, "tank_trap": 0.4}}}
 
 # ---------------------------------------------------------------- hex helpers (same grid as MapView)
 static func neighbors(hx: Vector2i) -> Array:
@@ -145,7 +158,8 @@ static func _build(rng_seed: int, region_id: String, enc: Dictionary, bare: bool
 	var biome_id: String = enc.get("biome", region.get("biome", "wasteland"))
 	if not BIOMES.has(biome_id): biome_id = "wasteland"
 	var B: Dictionary = BIOMES[biome_id]
-	var ground: Array = region["ground"] if region.has("ground") and not enc.has("biome") else B["ground"]
+	var BD: Dictionary = biome_data(region_id, enc)             # A15: nature comes from data/biomes.json (ground, water, trees, bushes, rocks, decals)
+	var ground: Array = BD["ground"]
 	var man: Dictionary = DB.manifests["props"]
 	var kind: String = enc.get("kind", "hostile")
 
@@ -201,28 +215,36 @@ static func _build(rng_seed: int, region_id: String, enc: Dictionary, bare: bool
 			if _inside(t) and hex_dist(t, focus) <= 2: keep[t] = true
 
 	# --- ground
+	# The first floor of the biome is the base. Every further floor comes as noise patches whose area follows its weight
+	# (the threshold is the matching quantile of the noise over the map), big patches first, specks last.
 	var fl: Array = []
 	for y in H:
 		var row: Array = []
-		for x in W:
-			var a: float = noise[0].get_noise_2d(x, y)
-			var b: float = noise[1].get_noise_2d(x, y)
-			var ft: String = ground[0]
-			if a > 0.2: ft = ground[1]
-			elif a < -0.3: ft = ground[2]
-			if b > 0.5 and ground.size() > 3: ft = ground[3]
-			if not bare and String(B["pool"]) != "" and not keep.has(Vector2i(x, y)) and noise[2].get_noise_2d(x, y) > float(B["pool_at"]): ft = B["pool"]
-			row.append(ft)
+		for x in W: row.append(String(ground[0][0]))
 		fl.append(row)
-	var track: String = B["track"]
+	var total_w := 0.0
+	for g in ground: total_w += float(g[1])
+	for gi in range(1, ground.size()):
+		var nz: FastNoiseLite = noise[0] if gi <= 2 else (noise[3] if gi == 3 else noise[1])
+		var th := _quantile(nz, 137.0 * gi, -91.0 * gi, float(ground[gi][1]) / maxf(total_w, 0.001))
+		for y in H:
+			for x in W:
+				if nz.get_noise_2d(x + 137.0 * gi, y - 91.0 * gi) > th: fl[y][x] = String(ground[gi][0])
+	var pool: String = "" if bare else String(BD.get("water", ""))
+	if pool != "" and float(BD.get("water_density", 0.0)) > 0.0:
+		var pth := _quantile(noise[2], 0.0, 0.0, float(BD["water_density"]))
+		for y in H:
+			for x in W:
+				if not keep.has(Vector2i(x, y)) and noise[2].get_noise_2d(x, y) > pth: fl[y][x] = pool
+	var track: String = B["track"] if ["asphalt", "asphalt_overgrown"].has(String(B["track"])) else String(BD.get("path", B["track"]))
 	for t in road:                                  # a worn double track with gaps
 		for o in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1)]:
 			var q: Vector2i = t + o
 			if not _inside(q) or String(fl[q.y][q.x]) == "water": continue
 			if o == Vector2i(0, 0) or rng.randf() < 0.7: fl[q.y][q.x] = track
-	if biome_id == "swamp" or biome_id == "coast":
-		for t in paths:
-			if rng.randf() < 0.6: fl[t.y][t.x] = "dirt" if biome_id == "swamp" else "gravel"
+	var footpath := String(BD.get("path", "dirt"))
+	for t in paths:                                 # footpaths: trodden ground in the biome's path floor, with gaps
+		if String(fl[t.y][t.x]) != "water" and String(fl[t.y][t.x]) != track and rng.randf() < 0.62: fl[t.y][t.x] = footpath
 
 	var blocked := PackedByteArray()
 	blocked.resize(W * H); blocked.fill(0)
@@ -232,7 +254,7 @@ static func _build(rng_seed: int, region_id: String, enc: Dictionary, bare: bool
 			if String(fl[y][x]) == "water": blocked[y * W + x] = 1
 
 	var props: Array = []
-	var ctx := {"props": props, "blocked": blocked, "used": used, "keep": keep, "fl": fl, "man": man, "n": 0, "tex": {}}
+	var ctx := {"props": props, "blocked": blocked, "used": used, "keep": keep, "fl": fl, "man": man, "n": 0, "tex": {}, "trees": {}}
 
 	# --- focus point: something to stand around
 	var has_actors: bool = (enc.get("actors", []) as Array).size() > 0
@@ -280,26 +302,34 @@ static func _build(rng_seed: int, region_id: String, enc: Dictionary, bare: bool
 
 	# --- scatter
 	if not bare:
-		if B.get("rows", false):                     # orchard: fruit trees planted in rows
+		# A15: trees, bushes, rocks and decals of the biome. Trees gather in groves (noise) and keep one tile between trunks.
+		var area := float((W - 2) * (H - 2))
+		var trees: Dictionary = _table(ctx, BD.get("trees", []))
+		var n_trees := int(float(BD.get("tree_density", 0.0)) * area)
+		if BD.get("tree_rows", false) and not trees.is_empty():      # orchard: fruit trees planted in rows, with gaps where one died
 			var ox := rng.randi_range(2, 4)
 			var oy := rng.randi_range(2, 4)
 			for y in range(oy, H - 2, 4):
 				for x in range(ox, W - 2, 3):
-					if rng.randf() < 0.8: _put(ctx, "tree_dead" if rng.randf() < 0.6 else "tree_dead_b", x, y, 0, {"tint": "#d8907a"})
+					if rng.randf() < 0.72 and n_trees > 0 and _put(ctx, _pick(rng, trees), x, y, 0, {"tint": _leaf_tint(rng)}):
+						ctx["trees"][Vector2i(x, y)] = true
+						n_trees -= 1
+			n_trees = maxi(n_trees, 0) / 3
+		if trees.is_empty() and DB.biomes.is_empty():                 # no data/biomes.json: the old built-in vegetation
+			_scatter(ctx, rng, noise[3], _table(ctx, _pairs(B["veg"])), int(B["veg_n"]), 0.15, false)
+		_scatter(ctx, rng, noise[3], trees, n_trees, 0.12, true)
+		_scatter(ctx, rng, noise[3], _table(ctx, BD.get("bushes", [])), int(float(BD.get("bush_density", 0.0)) * area), 0.30, false)
+		_scatter(ctx, rng, null, _table(ctx, BD.get("rocks", [])), int(float(BD.get("rock_density", 0.0)) * area), 0.0, false)
+		_scatter(ctx, rng, null, _table(ctx, BD.get("decals", [])), int(float(BD.get("decal_density", 0.0)) * area), 0.0, false)
 		var placed := 0
 		var tries := 0
-		while placed < int(B["veg_n"]) and tries < int(B["veg_n"]) * 30:
+		var junk_n := int(B["junk_n"]) * (2 if DB.biomes.is_empty() else 1) / 2      # rocks come from the biome now
+		while placed < junk_n and tries < junk_n * 30:
 			tries += 1
-			var x := rng.randi_range(1, W - 2)
-			var y := rng.randi_range(1, H - 2)
-			var dens := clampf((float(noise[3].get_noise_2d(x, y)) + 0.15) * 2.2, 0.04, 1.0)
-			if rng.randf() > dens: continue
-			if _put(ctx, _pick(rng, B["veg"]), x, y, 0): placed += 1
-		placed = 0
-		tries = 0
-		while placed < int(B["junk_n"]) and tries < int(B["junk_n"]) * 30:
-			tries += 1
-			if _put(ctx, _pick(rng, B["junk"]), rng.randi_range(1, W - 3), rng.randi_range(1, H - 3), rng.randi() % 2): placed += 1
+			var jp := _pick(rng, B["junk"])
+			if WRECKS.has(jp):
+				if _put_wreck(ctx, rng, road, spawn): placed += 1
+			elif _put(ctx, jp, rng.randi_range(1, W - 3), rng.randi_range(1, H - 3), rng.randi() % 2): placed += 1
 
 	# --- reachability: the spawn must reach all four edges and the focus
 	blocked = ctx["blocked"]
@@ -359,9 +389,14 @@ static func _build(rng_seed: int, region_id: String, enc: Dictionary, bare: bool
 	var floor_key := {}
 	var wall_key := {}
 	var code := {}
-	for i in FLOORS.size():
-		floor_key[letters[i]] = FLOORS[i]
-		code[FLOORS[i]] = letters[i]
+	letters += "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
+	var all_floors: Array = FLOORS.duplicate()
+	for y in H:
+		for x in W:
+			if not all_floors.has(String(fl[y][x])): all_floors.append(String(fl[y][x]))
+	for i in mini(all_floors.size(), letters.length()):
+		floor_key[letters[i]] = all_floors[i]
+		code[all_floors[i]] = letters[i]
 	for i in WALLS.size(): wall_key[WALL_CH[i]] = WALLS[i]
 	var rows: Array = []
 	var wrows: Array = []
@@ -370,7 +405,8 @@ static func _build(rng_seed: int, region_id: String, enc: Dictionary, bare: bool
 		for x in W: s += String(code.get(String(fl[y][x]), "a"))
 		rows.append(s)
 		wrows.append(".".repeat(W))
-	var weather: Array = region.get("weather", ["overcast", "overcast", "clear", "ash", "fog", "rain"])
+	var weather: Array = region.get("weather", BD.get("weather", ["overcast", "overcast", "clear", "ash", "fog", "rain"]))
+	if enc.has("biome") and BD.has("weather"): weather = BD["weather"]      # a place with its own biome has that biome's weather
 	return {"ok": ok, "id": "wild_%d" % (rng_seed & 0x7fffffff), "name": String(enc.get("title", "Wilderness")), "w": W, "h": H, "outdoor": true, "music": "wasteland", "amb": "wind",
 		"region": region_id, "weather": weather.duplicate(), "spawn_face": [2, 4, 6, 0][edge], "generated": true, "seed": rng_seed, "biome": biome_id,
 		"kind": kind, "focus": [focus.x, focus.y], "campfire": fire, "missing_actors": missing,
@@ -393,10 +429,15 @@ static func _put(ctx: Dictionary, prop: String, x: int, y: int, r: int, extra :=
 	# a sprite that is listed but not imported yet would break MapView: leave such props out until they are ready
 	var sprite := prop + "_r" if r == 1 else prop
 	var tex: Dictionary = ctx["tex"]
-	if not tex.has(sprite): tex[sprite] = ResourceLoader.exists("res://assets/props/%s.png" % sprite)
+	if not tex.has(sprite): tex[sprite] = ResourceLoader.exists("res://assets/props/%s.png" % sprite) or FileAccess.file_exists("res://assets/props/%s.png" % sprite)      # A15: DB.tex reads fresh art from disk in development runs
 	if not tex[sprite]: return false
 	var size := prop_size(prop, r)
-	var solid := not NON_SOLID.has(prop)
+	var dflt: Dictionary = DB.props.get(prop, {})                   # data/props.json: decals are flat, reeds and ferns can be walked through
+	var flat: bool = FLAT.has(prop) or dflt.get("flat", false)
+	var solid: bool = not NON_SOLID.has(prop) and not flat and dflt.get("solid", true)
+	if flat:
+		for pre in DECAL_ON:
+			if prop.begins_with(pre) and _inside(Vector2i(x, y)) and not (DECAL_ON[pre] as Array).has(String(ctx["fl"][y][x])): return false
 	for dy in size.y:
 		for dx in size.x:
 			var t := Vector2i(x + dx, y + dy)
@@ -406,7 +447,7 @@ static func _put(ctx: Dictionary, prop: String, x: int, y: int, r: int, extra :=
 	ctx["n"] = int(ctx["n"]) + 1
 	var pd := {"id": "g%d" % int(ctx["n"]), "prop": prop, "x": x, "y": y}
 	if r == 1: pd["r"] = 1
-	if FLAT.has(prop): pd["flat"] = true
+	if flat: pd["flat"] = true
 	if not solid: pd["solid"] = false
 	if LIGHTS.has(prop): pd["light"] = (LIGHTS[prop] as Dictionary).duplicate()
 	pd.merge(extra, true)
@@ -427,5 +468,105 @@ static func _put_near(ctx: Dictionary, rng: RandomNumberGenerator, prop: String,
 		var d := rng.randf_range(rmin, rmax)
 		var x := c.x + int(round(cos(a) * d)) - size.x / 2
 		var y := c.y + int(round(sin(a) * d)) - size.y / 2
+		if _put(ctx, prop, x, y, r): return true
+	return false
+
+# ---------------------------------------------------------------- A15: biomes (data/biomes.json)
+static func biome_data(region_id: String, enc: Dictionary = {}) -> Dictionary:
+	## The biome entry for a region (or the encounter's own `biome`) with `id` added. A region may override any biome key in
+	## data/regions.json (ground, trees, tree_density, bushes, tint ...): the Ash Plains are plains under a layer of ash.
+	## `ground` is always returned as [[floor, weight]..]; the older region form [base, high, low, specks] is converted.
+	var region: Dictionary = DB.regions.get(region_id, {})
+	var bid: String = enc.get("biome", region.get("biome", "wasteland"))
+	if not DB.biomes.has(bid) and not BIOMES.has(bid): bid = "wasteland"
+	var bd: Dictionary = (DB.biomes.get(bid, {}) as Dictionary).duplicate(true)
+	bd["id"] = bid
+	if not enc.has("biome"):
+		for k in ["ground", "path", "water", "water_density", "flora", "trees", "tree_density", "tree_rows", "bushes", "bush_density", "rocks", "rock_density",
+				"decals", "decal_density", "tint", "fog", "snow", "particles", "night_particles"]:
+			if region.has(k): bd[k] = region[k]
+	var g: Array = bd.get("ground", [])
+	if g.is_empty(): g = BIOMES.get(bid, BIOMES["wasteland"])["ground"]
+	if g[0] is String:
+		var wts := [50, 22, 18, 10]
+		var conv: Array = []
+		for i in g.size():
+			var found := false
+			for c in conv:
+				if c[0] == g[i]:
+					c[1] += wts[mini(i, 3)]
+					found = true
+			if not found: conv.append([g[i], wts[mini(i, 3)]])
+		g = conv
+	bd["ground"] = g
+	return bd
+
+static func _quantile(nz: FastNoiseLite, ox: float, oy: float, share: float) -> float:
+	## The noise value that the top `share` of all map tiles lie above.
+	var vals := PackedFloat32Array()
+	vals.resize(W * H)
+	for y in H:
+		for x in W: vals[y * W + x] = nz.get_noise_2d(x + ox, y + oy)
+	vals.sort()
+	return vals[clampi(int((1.0 - clampf(share, 0.0, 0.95)) * W * H), 0, W * H - 1)]
+
+static func _pairs(d: Dictionary) -> Array:
+	var out: Array = []
+	for k in d: out.append([k, d[k]])
+	return out
+
+static func _table(ctx: Dictionary, pairs: Array) -> Dictionary:
+	## [[prop, weight]..] -> {prop: weight} with the props that exist in the manifest.
+	var tb := {}
+	for e in pairs:
+		if (ctx["man"] as Dictionary).has(String(e[0])): tb[String(e[0])] = float(e[1])
+	return tb
+
+static func _leaf_tint(rng: RandomNumberGenerator) -> String:
+	## A slightly different brightness and warmth for every tree, so a grove is not a row of copies.
+	var v := rng.randf_range(0.9, 1.0)
+	return "#" + Color(v, v * rng.randf_range(0.97, 1.0), v * rng.randf_range(0.9, 1.0)).to_html(false)
+
+static func _scatter(ctx: Dictionary, rng: RandomNumberGenerator, nz, table: Dictionary, n: int, bias: float, spaced: bool) -> int:
+	## Places n props from a weighted table on random free tiles. With a noise they gather in groves; `spaced` (trees)
+	## keeps the eight tiles around every trunk free of other trunks and gives each tree its own tint.
+	if table.is_empty() or n <= 0: return 0
+	var placed := 0
+	var tries := 0
+	while placed < n and tries < n * 30:
+		tries += 1
+		var x := rng.randi_range(1, W - 2)
+		var y := rng.randi_range(1, H - 2)
+		if nz != null:
+			var dens := clampf((float(nz.get_noise_2d(x, y)) + bias) * 2.2, 0.04, 1.0)
+			if rng.randf() > dens: continue
+		if spaced:
+			var near := false
+			for dy in [-1, 0, 1]:
+				for dx in [-1, 0, 1]:
+					if (ctx["trees"] as Dictionary).has(Vector2i(x + dx, y + dy)): near = true
+			if near: continue
+		var prop := _pick(rng, table)
+		var extra := {}
+		if spaced: extra["tint"] = _leaf_tint(rng)
+		if _put(ctx, prop, x, y, 0, extra):
+			placed += 1
+			if spaced: ctx["trees"][Vector2i(x, y)] = true
+	return placed
+
+static func _put_wreck(ctx: Dictionary, rng: RandomNumberGenerator, road: Array, spawn: Vector2i) -> bool:
+	## A wreck stands where it was left: on the verge of the old road, away from the spawn.
+	var kinds: Array = []
+	for k in WRECK_KINDS:
+		if (ctx["man"] as Dictionary).has(k): kinds.append(k)
+	if kinds.is_empty() or road.is_empty(): return false
+	for attempt in 16:
+		var k: Vector2i = road[rng.randi() % road.size()]
+		if hex_dist(k, spawn) < 7: continue
+		var prop: String = kinds[rng.randi() % kinds.size()]
+		var r := rng.randi() % 2
+		var size := prop_size(prop, r)
+		var x := k.x + rng.randi_range(-size.x - 1, 2)
+		var y := k.y + rng.randi_range(-size.y - 1, 2)
 		if _put(ctx, prop, x, y, r): return true
 	return false

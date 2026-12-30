@@ -1,0 +1,370 @@
+{
+ "about": "Rumours and local talk, read by G.rumour(), G.has_rumour() and the placeholders {rumour}, {about}, {hazard}, {rule} of the dialogue window (scripts/core/game.gd block A27, scripts/ui/windows/dialogue.gd). regions.<id>.rumours: {id, text, loc?: location id marked on the world map, if?, do?}; a rumour is told once (flag rum_<id>). any: told in every region. factions.<id>.rule: how residents describe who rules them ('' = nobody). none: said when nothing is left to tell. Check with tools/dialogue_lint.py.",
+ "regions": {
+  "iron_basin": {
+   "about": [
+    "Slag, soot and palisades. The furnaces went cold before my grandmother was born and we are still sweeping up after them.",
+    "The Directorate calls the Basin pacified. That means the hounds wait until dark and the checkpoints do not.",
+    "Out here you measure a road in shifts and a neighbour in rations. Both run short."],
+   "hazard": [
+    "Ash hounds after dark. They take the slowest one, so do not be the slowest one.",
+    "Mind the ground over the old galleries. A sinkhole gives no warning and keeps what it takes.",
+    "Checkpoints with quotas to fill. Have your answers ready before they have their questions."],
+   "rumours": [
+    {"id": "ib_halden", "loc": "bastion_halden", "text": "Bastion Halden is cut into a slag mountain west of here and painted the colour of rain. Every ration book in the Basin is stamped there. They count you at the gate, and then they keep counting."},
+    {"id": "ib_furnace", "loc": "hochofen_drei", "text": "Blast Furnace Three is warm again. Slag beetles. The Directorate pays by the mandible, and the beetles pay nothing at all for the people they get."},
+    {"id": "ib_shelter", "loc": "schutzraum_sieben", "text": "There is a shelter under an old school yard, Shelter Seven. The wheel on the door was welded shut from outside. Somebody wanted very badly for it to stay closed, and it has."},
+    {"id": "ib_signal", "loc": "stellwerk_nord", "text": "Scavengers leave chalk marks for each other at Signal Box North. Lately every mark is the same: a clock face, hands at seventeen past three."},
+    {"id": "ib_gallows", "loc": "galgenhalde", "text": "Climb Gallows Heap on a clear day and you can see four palisades. The Directorate hangs its deserters up there so that the four palisades can see them back."},
+    {"id": "ib_zeche", "loc": "zeche_morgenstern", "text": "At Zeche Morgenstern the winding gear turns when the wind is right. The cage goes down empty. It does not always come up clean."},
+    {"id": "ib_rustpit", "loc": "rustpit", "text": "Rustpit is a scrapyard walled with crushed cars, south-east of Eisenheim. Pay the toll at the gate and they rob you politely. Refuse and they rob you somewhere quieter."},
+    {"id": "ib_bonefield", "loc": "bonefield", "text": "The Brutes keep their fires at the Bonefield, among the cattle bones. They call themselves Ashborn. They will talk before they hit, if you talk short."},
+    {"id": "ib_roadhouse", "loc": "roadhouse", "text": "There is a roadhouse on the old motorway, half a day east of Eisenheim: the Last Litre. Petrol pumps under a canopy, all gone to green, and a diner with the lights still on. Everybody eats the stew. Nobody asks what the noise under the garage is."}]
+  },
+  "drowned_coast": {
+   "about": [
+    "The sea took the old shore in one night and has been back for more every winter. We build on what it has not noticed yet.",
+    "Fog comes in with the tide. It does not always go out with it.",
+    "Spires and crane arms standing in the shallows. You learn to steer by them. You try not to think what they are standing on."],
+   "hazard": [
+    "Spring tides close the causeways faster than you can run them. Count the posts and know the hour.",
+    "A light on the sandbars at night is not a harbour. It is the wreckers, and they are hoping you are tired.",
+    "Rotten piers. Test every plank with a stick, and do not trust the stick."],
+   "rumours": [
+    {"id": "dc_wrackhafen", "loc": "wrackhafen", "text": "Wrackhafen is built out of beached hulls, with a freighter for a town hall. They will sell you anything there except the tide tables. Those you earn."},
+    {"id": "dc_neuwerk", "loc": "neuwerk_mound", "text": "Neuwerk Mound is an island twice a day. The causeway posts are numbered, so that when somebody drowns they can say where."},
+    {"id": "dc_luna", "loc": "seebad_luna", "text": "There is a funfair on a pier up the coast, Lunapark Seebad. At spring tide the ghost train runs by itself. A boy counted the cars. More came out than went in."},
+    {"id": "dc_light", "loc": "red_sand_light", "text": "Red Sand Light is lit every night, far out on the flats. Nobody in Wrackhafen will admit to climbing the stairs. Somebody does."},
+    {"id": "dc_brandan", "loc": "sankt_brandan", "text": "At low ebb the bells of Sankt Brandan ring under the water. The fishermen row the long way round and do not discuss it."},
+    {"id": "dc_nordstern", "loc": "platform_nordstern", "text": "The rig that ran aground in the storm of eighty-one, Platform Nordstern. The flare has never gone out. Lurkers nest in the legs, but there is good steel up top and diesel under it."},
+    {"id": "dc_seeteufel", "loc": "bunker_seeteufel", "text": "Bunker Seeteufel is a submarine pen, flooded to the second gallery. Knock on the hull in the basin and something knocks back. The same number of knocks. Every time."},
+    {"id": "dc_wreckers", "loc": "wreckers_cove", "text": "The gang at Wreckers' Cove lure boats onto the bars and sell the cargo back to the widows. They call it salvage. The widows call it other things."},
+    {"id": "dc_poseidon", "loc": "poseidon_yard", "text": "Poseidon Yard has a half-built hull on the slip and welding machines that have waited a hundred years for steel. Bring them some and they may go back to work. Or object."},
+    {"id": "dc_tide", "loc": "tide_station_elf", "text": "Tide Gauge Eleven still draws the sea on a roll of paper. The line has gone up for a hundred years. Somebody wrote a question mark on the last page, and I would like to know who."}]
+  },
+  "glass_heath": {
+   "about": [
+    "Three warheads in one minute, and the heath ran like wax. Now the heather grows back purple between the panes, and it grows wrong.",
+    "On a clear day the whole plain flashes. Like somebody signalling. Nobody has worked out who to.",
+    "Glass and heather and a ring road you could shave in. We cut it, we sell it, we count our fingers."],
+   "hazard": [
+    "Glass under the sand. Good boots or no feet, and wrap the dog's paws.",
+    "Do not cross at noon without smoked lenses. The glare takes your eyes for a day and the Shardrunners take the rest.",
+    "If you see yourself walking between the panes, that is not a reflection. Turn round. Walk. Do not run. It likes running."],
+   "rumours": [
+    {"id": "gh_heidekrug", "loc": "heidekrug", "text": "Heidekrug is the inn at the only crossroads on the heath. Neutral ground since before the innkeeper's mother. Weapons on the hooks, feuds on the doorstep."},
+    {"id": "gh_glashuette", "loc": "glashuette", "text": "The cutters at Glashütte make the sharpest knives in the north out of the green glass. Count their fingers before you ask the price. It tells you how good the knife is."},
+    {"id": "gh_glasdorf", "loc": "glasdorf", "text": "Glasdorf was fused in the middle of a working day. Cart, dog, a woman at the well with her hand up. People go to look. I went once. I do not need to go twice."},
+    {"id": "gh_halt", "loc": "heath_halt", "text": "A troop train has stood at Heath Halt for a hundred and twenty-four years. Carriages locked from the inside, windows painted over. Nobody has opened it. Nobody has heard it knock, either, and I am not sure which is worse."},
+    {"id": "gh_crater", "loc": "crater_one", "text": "Crater One is a lake of green glass, smooth enough to skate on. The ash pilgrims leave teeth along the rim. Their own, I hope."},
+    {"id": "gh_mast", "loc": "mast_heidefunk", "text": "The numbers woman broadcasts from Mast Heidefunk. Groups of five, round the clock. Once a night she reads a time instead: three, one, seven."},
+    {"id": "gh_k3", "loc": "post_k3", "text": "Observation Post K-3 faced the craters when they were made. The instruments are still printing. The same second, over and over, on paper nobody feeds them."},
+    {"id": "gh_institut", "loc": "institut_lichtung", "text": "Institut Lichtung ground lenses the size of cartwheels. Not for photographs. The Archive wants what is in there, and so do people with worse manners."},
+    {"id": "gh_shard", "loc": "shardrunner_camp", "text": "The Shardrunners armour themselves in glass plate and move at noon, inside the glare. You hear them before you see them. They chime."},
+    {"id": "gh_mirror", "loc": "spiegelgrund", "text": "Ground zero is the Mirror Field: sheets of glass standing taller than a man. Something made of light walks there. Go on a night with no moon, or do not go."}]
+  },
+  "berlin_hollows": {
+   "about": [
+    "The capital did not burn. It emptied. Stand on an avenue at night and you can hear the subway breathe.",
+    "Biggest city there ever was, and the quietest. The ones who stayed in it stopped being anyone.",
+    "Ministries, tower blocks and water in every tunnel. Everything worth having is still here. So is everybody who had it."],
+   "hazard": [
+    "Hollows by the hundred. They are slow and they are patient and they hold doors for each other.",
+    "A facade comes down without a sound, until the sound. Walk in the middle of the street.",
+    "Some of the old gates still ask for papers. Have some. Any. They are particular about stamps, not about truth."],
+   "rumours": [
+    {"id": "bh_ostkreuz", "loc": "ostkreuz", "text": "Ostkreuz market sits up on the rail junction. The ladders come up at dusk. Buy your tunnel map there, and look whose name is signed on it: that is the last one who came back."},
+    {"id": "bh_tiergarten", "loc": "tiergarten_enclave", "text": "Farmers hold the old central park behind a wall of city buses. Potatoes on the parade lawn. They do not go out after the streetlights fail, and neither should you."},
+    {"id": "bh_zoll", "loc": "zollbruecke", "text": "One bridge into the centre still stands, Zollbrücke. The gang on it charges by the head and by the limb. They have never lost the bridge. They have never crossed it either."},
+    {"id": "bh_tower", "loc": "tower_rows", "text": "Forty identical blocks, ten thousand windows. Every night one window is lit. Never the same one twice. Somebody keeps a list, and somebody else pays for copies."},
+    {"id": "bh_klinikum", "loc": "klinikum_nord", "text": "Klinikum Nord. Eleven floors, the pharmacy sealed and whole. The wards are full of patients who never checked out, and they still keep visiting hours."},
+    {"id": "bh_u8", "loc": "line_u8", "text": "Line U8 is nine stations of black water. It comes out under the old government quarter, where the Hollows stand in rows. A back door, for anyone who can hold their breath that long."},
+    {"id": "bh_stump", "loc": "the_stump", "text": "The television tower broke off at the shaft. The silver ball lies in the square like a moon that fell, and people live in it. They are friendlier than you would expect of people in a ball."},
+    {"id": "bh_wunderland", "loc": "wunderland_spree", "text": "There is a park gone to woods by the river, Wunderland. When the wind is in the east the big wheel turns. The Hollows ride the swan boats. Two by two, in perfect silence."},
+    {"id": "bh_ministry", "loc": "ministry_shelter_nine", "text": "Ministry Shelter Nine is stacked with forms for the end of the world, in triplicate. Some are filled in already. With the names of people who are still walking about."},
+    {"id": "bh_court", "loc": "hollow_court", "text": "Under the government quarter the Hollows gather by the thousand and stand in rows. People call it the Hollow Court. Whatever sits in the ticket hall taught them to queue."}]
+  },
+  "elbe_march": {
+   "about": [
+    "The river forgot where its bed was and lay down on the meadows. We live on what it leaves and pay toll to whoever has the next bridge.",
+    "Wet rope and peat smoke. You stop smelling it after a year. Your clothes never do.",
+    "Ferrymen, reed cutters, eel and mud. Nothing here is in a hurry except the floods."],
+   "hazard": [
+    "Bog holes. If the ground shines, go round. If the ground bubbles, go round faster.",
+    "River fever in the warm months. Boil it, or drink beer, or drink boiled beer.",
+    "Tuskers in the reed beds. They remember fences and they hate whoever built them, which these days means you."],
+   "rumours": [
+    {"id": "em_faehrhaus", "loc": "faehrhaus", "text": "Fährhaus is strung along a ferry chain as thick as your thigh. The guild kept the crossing open through three floods and two sieges. You will find all five on the bill."},
+    {"id": "em_reetdorf", "loc": "reetdorf", "text": "Reetdorf sits on mounds, thatched to the ground. When the river comes up they move upstairs and carry on. Good people. Damp."},
+    {"id": "em_torfstich", "loc": "torfstich", "text": "The peat diggers at Torfstich say the bog gives things back. Boots. Rifles. Last spring a man with a wristwatch that was still running."},
+    {"id": "em_bridge", "loc": "hanging_bridge", "text": "The Hanging Bridge stuck half open, and a gang lives in the counterweight tower. The toll is whatever you have on you. Jumping is free."},
+    {"id": "em_kloster", "loc": "kloster_marienfliess", "text": "Kloster Marienfließ stands knee deep in the flood plain. They carried the library up the bell tower a book at a time. The last monk went up after it and has not come down in years."},
+    {"id": "em_lock", "loc": "lock_nine", "text": "Lock Nine has a graveyard of barges on both sides, and under the gates the machine rooms are dry. Lit. Swept. Recently. Nobody who lives round here did the sweeping."},
+    {"id": "em_silo", "loc": "siloturm", "text": "They paint the flood marks up the side of the Siloturm with the year beside each. Go and look at the top one. It has next year on it."},
+    {"id": "em_stromtal", "loc": "kraftwerk_stromtal", "text": "Kraftwerk Stromtal has two cooling towers and one reactor, asleep. One lamp is lit in the control room. It says STANDBY. It has said STANDBY since before there was a Directorate."},
+    {"id": "em_eibenhof", "loc": "moorlabor_eibenhof", "text": "The tuskers came out of Moorlabor Eibenhof. Somebody there wanted a pig that could live on anything. They got it. The fences are still standing, and the pigs remember which side they were on."},
+    {"id": "em_wasserstand", "loc": "bunker_wasserstand", "text": "There is a dyke warden's shelter under the embankment, half full of river. The rations float. The sealed orders are on the top shelf, dry, and nobody has had the nerve."}]
+  },
+  "salt_kingdoms": {
+   "about": [
+    "A dozen kings on a dozen shafts, each with a miner's lamp for a crown. Salt keeps meat, meat keeps armies. Nobody here is ever quite at peace.",
+    "You can see the white heaps a day before you reach them. By then you are already squinting, and you never really stop.",
+    "Everybody here is owed back pay by somebody with a crown. It is what we have instead of a flag."],
+   "hazard": [
+    "Press gangs. If a stranger offers you seven years of steady work, look for the door first.",
+    "Salt blindness on the white flats. Cover your eyes, or lead a mule that knows the way.",
+    "Brine sinkholes. The crust looks like road. It is not road."],
+   "rumours": [
+    {"id": "sk_salzthron", "loc": "salzthron", "text": "The biggest of the salt kings sits at Salzthron, and his throne is a miner's cage. Petitioners go in it. They are lowered a little for every lie. Bring a short petition."},
+    {"id": "sk_siedehaus", "loc": "siedehaus", "text": "At Siedehaus they boil brine over fires that never go out. You sign for seven years and the contract is written in salt. Do not cry on it."},
+    {"id": "sk_weisshalde", "loc": "weisshalde", "text": "Weißhalde lies under a spoil heap that glares like snow. Everyone squints, everyone coughs, everyone is owed back pay. They will share their soup and their grievances."},
+    {"id": "sk_press", "loc": "pressgang_lot", "text": "Slavers keep a stockade called Pressgang Lot and sell to the shafts. They like travellers. Nobody comes looking for a traveller, and travellers bring their own boots."},
+    {"id": "sk_kursaal", "loc": "kursaal_bad_sole", "text": "Bad Sole was a spa. White colonnades, a tower crusted with a century of salt. The orchestra pit is full of brine and the instruments are still in it. On a windy day it hums."},
+    {"id": "sk_gruben", "loc": "grubenbahnhof", "text": "The mine railways of three kingdoms meet in the dark at a station called Tiefe Sohle. No king admits to owning it. All three keep it guarded. Work that out."},
+    {"id": "sk_depot", "loc": "depot_salzstock", "text": "Before the war they filled a salt dome with paintings, seed, tinned meat, and a card index of who was meant to get them. Depot Salzstock. I am told none of the names are ours."},
+    {"id": "sk_conveyor", "loc": "long_conveyor", "text": "Border quarrels are settled on the Long Conveyor. Single combat, three kilometres up, with the belt running. It keeps the wars short."},
+    {"id": "sk_kali", "loc": "kaliwerk_glueckauf", "text": "Kaliwerk Glückauf is still worked down to the fourth gallery. Below that the lamps burn blue and the shift bell rings for crews nobody sent."},
+    {"id": "sk_mutter", "loc": "mutterschacht", "text": "The deepest shaft is sealed with a grate. Every new moon the kings send livestock down and call it tribute. Whatever lives at the bottom calls the kings children."}]
+  },
+  "black_forest": {
+   "about": [
+    "The forest came back faster and darker than anyone planned. Noon looks like dusk under the firs. The Roots say the trees remember who cut them.",
+    "A path that was there yesterday is not promised today. We blaze the trees. The trees heal over.",
+    "Resin, charcoal, game and good water. Everything a body needs, and all of it belongs to the wood. We borrow."],
+   "hazard": [
+    "Ash bears. If you see one, it has been watching you for some time. Back away and leave it your lunch.",
+    "A yellow haze between the trunks is spores. Cloth over your mouth, and walk across the wind.",
+    "The Roots dig pits for people who cut green wood. They mark them, for those who know how to look. Learn how to look."],
+   "rumours": [
+    {"id": "sw_gruenwehr", "loc": "gruenwehr", "text": "Grünwehr is up in the firs, on platforms, and no path leads to it twice. If the Roots want you there you will find it. If they do not, you will find the pits."},
+    {"id": "sw_kuckuck", "loc": "kuckucksnest", "text": "In Kuckucksnest every clock is set to a different hour. On purpose. They say a town that agrees on the time can be taken all at once. I used to laugh at that."},
+    {"id": "sw_harz", "loc": "harzhuette", "text": "The tappers at Harzhütte cut their clearing fresh every spring, because every spring it has closed. They trade with the Roots. They are a little afraid of them. Sensible people."},
+    {"id": "sw_blade", "loc": "blade_camp", "text": "Raiders took the old sawmill and log for the Rhine markets. Blade Camp. The Roots have promised to return every one of them to the soil. The Roots keep promises."},
+    {"id": "sw_kurhotel", "loc": "kurhotel_waldfrieden", "text": "Kurhotel Waldfrieden has a fir growing through the ballroom roof. The guest book is open on the desk. The last entry is in fresh ink, and the handwriting is lovely."},
+    {"id": "sw_dome", "loc": "mycelium_dome", "text": "There is a valley roofed over with fungus the size of cathedrals. The air is thick and sweet. People who stay the night come out agreeing with each other. About everything."},
+    {"id": "sw_hochwacht", "loc": "bunker_hochwacht", "text": "On the highest summit the radar dish of Bunker Hochwacht still turns. Once a minute. It is following something, and it has been following it for a very long time."},
+    {"id": "sw_hexen", "loc": "hexenstein", "text": "Compasses spin at the Hexenstein. The Roots bury their dead there, each under a sapling, and the ring of oaks is a little wider every year."},
+    {"id": "sw_tannicht", "loc": "station_tannicht", "text": "Station Tannicht bred trees to grow in ten years instead of a hundred. Nobody told the trees when to stop. That is the whole forest, in one sentence."},
+    {"id": "sw_baeren", "loc": "baerenschlucht", "text": "The ash bears winter in Bärenschlucht, among wet rock and old bones. The Roots forbid hunting there. That has never stopped anyone poor enough."}]
+  },
+  "rhine_republics": {
+   "about": [
+    "Seven river towns, seven councils, one ledger. The roads are swept and the tolls are high, and you may have anything you like except credit.",
+    "Vineyards on the slopes again. Men with rifles between the rows. That is what peace looks like when it is run at a profit.",
+    "It is civilised here. People settle things by contract. When the contract fails they settle it by duel, by appointment."],
+   "hazard": [
+    "Read what you sign. More people here have been ruined by a clause than by a bullet.",
+    "River pirates below the bends. They are cheerful about it, which does not help.",
+    "Never dispute a toll with the man collecting it. Dispute it with his council, in writing, and pay him anyway."],
+   "rumours": [
+    {"id": "rr_dreistrom", "loc": "dreistrom", "text": "Dreistrom is where three rivers and every trade road meet. The council sits in a bank vault. They say there is nothing in the world those people would not sell by the square metre."},
+    {"id": "rr_zollburg", "loc": "zollburg", "text": "Every keel on the river stops at Zollburg, the castle on the rock in midstream. There are chains across the channel in case a keel is forgetful."},
+    {"id": "rr_bruecke", "loc": "brueckenmarkt", "text": "Brückenmarkt fills six lanes of a motorway bridge. The rich keep their stalls at the middle of the span. Bad debtors leave by the railing."},
+    {"id": "rr_weinsberg", "loc": "weinsberg", "text": "At Weinsberg the terraces are so steep that they lower the harvest on ropes. The vintners shoot very well and drink very little. Do not bet against them at either."},
+    {"id": "rr_sandbank", "loc": "sandbank_kings", "text": "River pirates live on a grounded excursion steamer, deck chairs and all. The Sandbank Kings. They hold a ball every time they take a barge. People have asked to be invited."},
+    {"id": "rr_gereon", "loc": "altstadt_sankt_gereon", "text": "The old quarter of Sankt Gereon: two cathedral stumps and a rose window lying in the nave. The Free Cities auction salvage rights by the street. Bring a lawyer and a crowbar."},
+    {"id": "rr_merkur", "loc": "druckhaus_merkur", "text": "Druckhaus Merkur still has an edition on the presses, dated the day of the war. Under it is the vault of a bank that is, as a matter of law, still open."},
+    {"id": "rr_batterie", "loc": "felsenbatterie", "text": "There is a gun battery tunnelled into the cliff above the bend. The guns turn to follow every boat. So far that is all they do. The bargemen wave. It seems polite."},
+    {"id": "rr_maerchen", "loc": "maerchenwald", "text": "There is a fairy tale park in the hills, Märchenwald. Press the button and the mechanical figures tell you their story. Lately some of the stories have new endings."},
+    {"id": "rr_chemie", "loc": "chemiepark_rheinau", "text": "Chemiepark Rheinau is six square kilometres of pipe and coloured ponds. The Free Cities would pay a fortune for one working vat. The vats have tenants."}]
+  },
+  "bavarian_dead_zone": {
+   "about": [
+    "Nothing was aimed at us. We were downwind, that is all. Grey meadows, cow bells in empty barns, and counters that never stop.",
+    "Here you learn to read a counter before you learn letters. A child knows three kinds of tick.",
+    "Somewhere in the Zone an army is still holding its line. Nobody told it to stop. We keep out of its way and it keeps the raiders out of ours."],
+   "hazard": [
+    "Watch the needle, not the scenery. The prettiest meadows are the hot ones.",
+    "Green wind from the south means a storm off the reactor. Lead roof, shut door, and count to a thousand twice.",
+    "Anything with a lens and a serial number still thinks there is a war. Do not wave at it."],
+   "rumours": [
+    {"id": "dz_bleiberg", "loc": "bleiberg", "text": "Bleiberg is roofed in lead sheet from end to end. Visitors are welcome for exactly as long as the needle allows. They will tell you when your welcome is used up. Listen to them."},
+    {"id": "dz_corbin", "loc": "kloster_sankt_corbin", "text": "The brothers at Sankt Corbin brew the only safe drink in the Zone: three metres of charcoal and one of prayer. Confession and antirad at the same window."},
+    {"id": "dz_deserters", "loc": "deserters_hollow", "text": "Men who finally walked away from the fort are hiding in a quarry, Deserters' Hollow. They know the passwords. They are ashamed. Both are for sale."},
+    {"id": "dz_weisse", "loc": "weisse_stadt", "text": "The White City is bleached like bone. In the beer halls the tables are laid for thousands. Nobody has touched a stein in a hundred years. Do not be the first."},
+    {"id": "dz_depot", "loc": "depot_gruenwald", "text": "The drones at Depot Grünwald were told to keep looters out. They have kept everybody out for a century. The army included."},
+    {"id": "dz_fort", "loc": "fort_letzte_wacht", "text": "Fort Letzte Wacht never got the order to stand down. The commander still holds his briefing every morning. The war he describes has been over for a hundred and twenty-four years."},
+    {"id": "dz_silo", "loc": "silofeld_heuboden", "text": "There are missile tubes under the hay barns at Heuboden. Five are empty. The sixth has a little lamp on it, and the lamp is green."},
+    {"id": "dz_fair", "loc": "volksfest_ewigkeit", "text": "The fair was in full swing when the sirens went. The big wheel stopped with the gondolas full. They are still full. The music starts by itself at dusk."},
+    {"id": "dz_reaktor", "loc": "reaktor_isental", "text": "Every storm in the south starts at Reaktor Isental, under the cracked white dome. They say the fuel pool is the blue of a summer sky. They say it from a long way off."},
+    {"id": "dz_caves", "loc": "humming_caves", "text": "Miners go into the Humming Caves for the crystal. They come out humming, or they do not come out. The crystal fetches a great deal. It would have to."}]
+  },
+  "alpine_vaults": {
+   "about": [
+    "The rich and the careful dug into these mountains before the war. Some of their doors have never opened. The Archive counts them like beads.",
+    "The passes are shut nine months of the year. The other three they are merely unforgiving.",
+    "Up here nobody asks what you did in the valley. They ask whether you can carry, and whether you snore."],
+   "hazard": [
+    "Avalanche weather is any weather. Cross the chutes early, one at a time, and do not shout to each other.",
+    "A blast door in a cliff with a working gun above it is not abandoned. It is waiting.",
+    "The cold takes the careless in an hour. If you stop feeling cold, that is not good news."],
+   "rumours": [
+    {"id": "av_stack", "loc": "stack_zero", "text": "Stack Zero is the Archive's deepest vault, a library under a kilometre of granite. You may read there, if they let you in. You may not breathe on anything."},
+    {"id": "av_gotthelf", "loc": "sankt_gotthelf", "text": "The guides of Sankt Gotthelf sell the route over the mountains one day at a time. Pay for all the days. The ones who paid for half are still up there."},
+    {"id": "av_hut", "loc": "lawinenhuette", "text": "By old custom nobody is turned away from Lawinenhütte in bad weather. And nobody there asks what you did in the valley. It makes for quiet suppers."},
+    {"id": "av_notch", "loc": "smugglers_notch", "text": "Scrap King runners camp in a cleft under the pass. Guns north, vault goods south. They do not ask what is in the crates. Neither should you."},
+    {"id": "av_tunnel", "loc": "basistunnel_sued", "text": "The only road south is thirty kilometres of rail tunnel under the main ridge. An express is stopped at the midpoint. Its doors are open. I should feel better if they were shut."},
+    {"id": "av_bank", "loc": "nummernbank_zwoelf", "text": "Tresor Zwölf was a bank for numbered accounts and nameless owners. Gold, deeds, and in one corridor of boxes something that ticks."},
+    {"id": "av_edelweiss", "loc": "tresor_edelweiss", "text": "The very rich bought places in Tresor Edelweiß by the square metre. The door opened once from the inside, sixty years back. Somebody looked out. Then it was pulled shut again."},
+    {"id": "av_stern", "loc": "sternwarte_hohenlicht", "text": "The Archive left the observatory at Hohenlicht in a hurry. The last page of the log records a new star in the east, falling slowly. And then turning."},
+    {"id": "av_dam", "loc": "talsperre_kaltwasser", "text": "The turbines at Kaltwasser have never stopped. Whoever holds the control room lights three valleys. And can drown them, which comes up in negotiations."},
+    {"id": "av_throat", "loc": "blue_throat", "text": "A whole supply convoy is frozen into the walls of the Blue Throat, drivers at the wheel. The ice gives back a truck a year. This year's is due."}]
+  },
+  "bohemian_ring": {
+   "about": [
+    "Wooded hills round a plain of dead factories. Only they are not dead. Somebody told the machines to keep producing, and nobody has told them to stop.",
+    "At night we sit on the ridge and watch the furnace glow in the valley. Then we count what walks out of it.",
+    "Good beer, good glass, and a valley you do not go down into. A person can live a long time on two out of three."],
+   "hazard": [
+    "If it has a number stencilled on it and it is moving, get off the road. They do not chase. They also do not swerve.",
+    "Do not drink below the works. The river runs three colours and none of them is water.",
+    "The old border forts sit behind minefields. The maps are locked away. The mines have not forgotten a thing."],
+   "rumours": [
+    {"id": "br_hradek", "loc": "hradek", "text": "Hrádek is the castle town on the ridge. A council of brewers and an arcaded square. From the walls you can watch the factories change shifts without a single worker."},
+    {"id": "br_pivovar", "loc": "pivovar_tri_klice", "text": "At the Three Keys Brewery beer is money and the cellar is the bank. The brewmaster has never been robbed twice by the same people."},
+    {"id": "br_sklarna", "loc": "sklarna", "text": "Every window in Sklárna is a masterpiece and every chimney leans. Lenses for the Archive, bottles for the rest of us."},
+    {"id": "br_zbojnik", "loc": "zbojnik_camp", "text": "The Zbojník bandits rob the machine convoys and give nothing to the poor. They fight the factories because the factories never run out of loot."},
+    {"id": "br_sidliste", "loc": "sidliste_jih", "text": "The machines are taking Sídliště Jih apart for scrap. One flat a night, from the top floors down. There are still families on the ground floor. They have done the sum."},
+    {"id": "br_hala", "loc": "montazni_hala_sedm", "text": "Assembly Hall Seven turns out a combat drone every eleven hours. Nobody ordered them. Nobody collects them. They do not wait in the yard for long."},
+    {"id": "br_pevnost", "loc": "pevnost_hranicar", "text": "The border forts of Hraničář are joined by tunnels. The minefield maps are locked in the last one. You see the difficulty."},
+    {"id": "br_lazne", "loc": "lazne_svata_voda", "text": "The springs at Svatá Voda steam in five colours and one of them heals. The locals will tell you which, for a price. They are right about half the time."},
+    {"id": "br_kladivo", "loc": "kladivo_works", "text": "Kladivo Works is the size of a town and still pouring steel for an order nobody remembers. Its Foreman walks the gantries on four legs. It does not care for idleness."},
+    {"id": "br_dul", "loc": "dul_hlubina", "text": "Prisoners sank the uranium mine at Hlubina and left their tools in the galleries. The ore is rich. The ghosts, I am told, are very well organised."}]
+  },
+  "amber_railway": {
+   "about": [
+    "One line of track from the sea to the mountains, and the Scrap Kings own every sleeper. Amber, guns and people ride it. In that order of value.",
+    "Away from the rails the steppe belongs to whoever is fastest. On the rails it belongs to whoever printed the timetable.",
+    "Everything here is for sale except the rails. The rails are for rent."],
+   "hazard": [
+    "Do not walk the track bed. The trains do not stop, and the people who rob trains do not ask whether you are one.",
+    "A dust storm takes the skin off a mule. When the horizon goes brown, get behind a wagon and stay there.",
+    "Wild flowers along the old border mean mines. Prettiest field you ever saw. Admire it from the road."],
+   "rumours": [
+    {"id": "ar_kingsyard", "loc": "kingsyard", "text": "The Scrap Kings hold court at Kingsyard, in a palace welded out of locomotives. Everything that moves on the line pays there. So does everything that stops."},
+    {"id": "ar_wagen", "loc": "wagenstadt", "text": "Wagenstadt is four hundred wagons on a tangle of sidings. Twice a year they couple the whole town up and haul it somewhere safer, market square and all."},
+    {"id": "ar_grube", "loc": "bernsteingrube", "text": "The diggers at Bernsteingrube are yellow to the elbows. Now and then a piece of amber comes up with something in it that is not an insect. They sell those quietly."},
+    {"id": "ar_dust", "loc": "dust_riders_kraal", "text": "The Dust Riders camp in a ring of overturned coal wagons. They hunt trains the way wolves hunt elk. They keep the horns."},
+    {"id": "ar_ostwall", "loc": "zollfort_ostwall", "text": "Zollfort Ostwall sits across the main line. Trains that pay are waved through. Trains that do not are added to the fort. It is quite a large fort now."},
+    {"id": "ar_ostbahnhof", "loc": "ostbahnhof_vergessen", "text": "There is a grand terminus buried to the high windows in dust. The departure board still turns over. All it ever lists is arrivals."},
+    {"id": "ar_round", "loc": "roundhouse_thirteen", "text": "Roundhouse Thirteen has thirteen stalls and one tenant: an armoured war engine with its boiler still warm. The Kings will crown whoever wakes it. Several have tried. It is choosy."},
+    {"id": "ar_wolfsfeld", "loc": "stellung_wolfsfeld", "text": "The casemates at Wolfsfeld sit behind a minefield gone to flowers. The garrison's last letters home are stacked in the orderly room. Stamped. Never sent."},
+    {"id": "ar_arrow", "loc": "amber_arrow_wreck", "text": "The Amber Arrow came off the rails at full speed. A kilometre of wreck. The strongbox car was never found, which is why people keep selling maps to it."},
+    {"id": "ar_schwarzbach", "loc": "kraftwerk_schwarzbach", "text": "The Kings have lost three crews trying to restart the power station at Schwarzbach. The fourth crew is hiring. The pay is excellent. Think about why."}]
+  },
+  "sunken_lowlands": {
+   "about": [
+    "The dykes broke the first winter and the land went back to the sea a field at a time. We stayed. We learned to live like herons: still, patient and armed.",
+    "Brackish channels, windmill stumps, roofs just above the waterline. You need a punt, a pole and a long memory for where the streets were.",
+    "Everything out here is kept dry by somebody's grandfather's promise. We keep the promises. It is that or swim."],
+   "hazard": [
+    "Quick mud. If your pole goes in and does not come back, do not go after it.",
+    "Leeches in the brine, as long as your hand. Salt them off. Do not pull.",
+    "Drowned streets just under the surface will open a boat like a tin. Keep to the marked channels, and ask who did the marking."],
+   "rumours": [
+    {"id": "sl_dijkfort", "loc": "dijkfort_zeven", "text": "Dijkfort Zeven stands on the last sound dyke, the only town out here that has never flooded. Patient people, well armed. Bad at forgiving."},
+    {"id": "sl_drijf", "loc": "drijfmarkt", "text": "Drijfmarkt is two hundred houseboats that tie up wherever the fishing is good. Ask the way and three people will point in three directions. All three were right this morning."},
+    {"id": "sl_molen", "loc": "molenwacht", "text": "Five windmills keep Molenwacht dry, and five families are sworn to them. If a mill stops, the bell rings and everybody pumps. Guests included."},
+    {"id": "sl_leech", "loc": "mud_leech_gang", "text": "The Mud Leeches move by punt and strike at slack water. They take the cargo, the boat, and the planks of the jetty. Thorough people."},
+    {"id": "sl_ribs", "loc": "glass_ribs", "text": "A kilometre of greenhouse frames stands in the water like something beached. The Glass Ribs. Inside, the tomatoes have gone on for a hundred years without anyone. They have got ideas."},
+    {"id": "sl_reus", "loc": "pompstation_de_reus", "text": "De Reus, the Giant. A steam pump with a flywheel three storeys high. It has stood still for a century, and the lurkers under the floor like it that way."},
+    {"id": "sl_put", "loc": "put_twaalf", "text": "The gas well at Put Twaalf sinks a hand's breadth a year. The flare lights the marsh at night. Things gather to it. Moths. Other things."},
+    {"id": "sl_waterlinie", "loc": "bunker_waterlinie", "text": "Bunker Waterlinie was built to be surrounded by water. Now it is full of it. The lower casemates are for divers, or for people who do not need air."},
+    {"id": "sl_kerk", "loc": "verdronken_kerk", "text": "Boats moor at the clock face of the drowned church. The weathercock is used for target practice and has never once been hit. People are starting to take it personally."},
+    {"id": "sl_kering", "loc": "stormkering_noord", "text": "The storm barrier at Noord has gates the size of churches, stuck half shut. The machine halls are dry. The control desk is showing a countdown. Nobody can tell me to what."}]
+  },
+  "red_orchard": {
+   "about": [
+    "Mile after mile of fruit trees in rows, and nobody living planted one of them. Every apple is red to the core. It is sweet. That is what worries people.",
+    "In autumn the whole valley smells of cider and iron. You get used to the cider.",
+    "We are generous here. Travellers find that suspicious, and I cannot honestly say they are wrong."],
+   "hazard": [
+    "Eat what you brought. The red fruit is the best thing you will ever taste, and after a month of it you will not be quite who came.",
+    "Wasps the size of a fist. If you hear a sound like a saw in the trees, lie down in the grass and be a log.",
+    "Tuskers come for the windfall and get drunk on it. A drunk boar is a boar with no doubts."],
+   "rumours": [
+    {"id": "ro_apfelhain", "loc": "apfelhain", "text": "In Apfelhain a stranger eats free for three days. Long tables, good cider. On the fourth day they ask you how you feel. Have an answer ready."},
+    {"id": "ro_most", "loc": "mostkeller", "text": "Mostkeller is dug into the loess. They live down among the barrels and come up for the harvest. Pale, cheerful, never altogether sober. I have known worse neighbours."},
+    {"id": "ro_immen", "loc": "immenhof", "text": "The keepers at Immenhof farm a wasp the size of a fist for its red honey. They go to work in chain mail and swear the stings are good for you."},
+    {"id": "ro_kelter", "loc": "kelterhof", "text": "The sect at Kelterhof eats nothing but the red fruit. They welcome every traveller. Nobody has ever left their table hungry. Or left."},
+    {"id": "ro_blutbuche", "loc": "gut_blutbuche", "text": "There is a manor in the middle of the rows, Gut Blutbuche. Every portrait has the eyes scratched out. The table is laid. The fruit in the bowl is fresh."},
+    {"id": "ro_hahn", "loc": "brennerei_roter_hahn", "text": "The stills at the Roter Hahn have cooked by themselves for decades. The fumes will have you drunk at the door. One spark in there and they would see it three valleys off."},
+    {"id": "ro_demeter", "loc": "saatgutbunker_demeter", "text": "Saatgutbunker Demeter holds seed of every crop the old world grew. Clean. Unchanged. The Roots would kill to plant it. Other people would kill so that nobody does."},
+    {"id": "ro_hopfen", "loc": "hopfenturm", "text": "Go up the Hopfenturm. From the top the rows run dead straight to every horizon. Then remember that nobody alive planted one tree of it, and come down again."},
+    {"id": "ro_kolleg", "loc": "agrarkolleg_rotenfels", "text": "The red strain was grafted at the old college at Rotenfels. The trial plots have had a century to mark their own work. They have passed themselves, with distinction."},
+    {"id": "ro_cellar", "loc": "root_cellar", "text": "Under the oldest tree in the valley the roots broke into the storage cellars and kept going. A maze. The wasps nest where the roots drink."}]
+  },
+  "ash_plains": {
+   "about": [
+    "The lignite pits caught fire in the war and have smouldered ever since. Grey drifts to the horizon, and the cathedral's smoke standing over all of it.",
+    "The Children walk it barefoot and call the fallout a sacrament. The rest of us wear boots and keep our opinions in them.",
+    "You can see the Cinder Cathedral from every horizon. That is rather the point of it."],
+   "hazard": [
+    "The drifts swallow carts. Probe ahead with a pole, and if the pole comes back warm, go round.",
+    "Where the ground smokes, the seam is burning underneath. It will hold a man. It will not hold him twice.",
+    "Pilgrims will offer you communion. Say thank you, say you have eaten, and keep walking."],
+   "rumours": [
+    {"id": "ap_aschendom", "loc": "aschendom", "text": "Aschendom, the Cinder Cathedral, stands on the rim of a burning pit. Clinker and excavator steel. They keep a relic on the altar and kiss it with blistered lips."},
+    {"id": "ap_pilger", "loc": "pilgerrast", "text": "Pilgerrast is a hostel on the pilgrim road. Believers and unbelievers pay the same. The innkeeper has heard every conversion story going and marks them out of ten."},
+    {"id": "ap_glut", "loc": "glutdorf", "text": "At Glutdorf the faithful farm fungus in warm ash. The harvest is good and the children are born changed. They count both as blessings. They may be right about one."},
+    {"id": "ap_unburnt", "loc": "camp_unburnt", "text": "Runaways from the Children are hiding in a drift somewhere, with stolen relics and clean skin. The cathedral pays for their return. It pays more for their silence."},
+    {"id": "ap_versch", "loc": "die_verschuettete", "text": "Die Verschüttete was a mining town. The ash buried it to the eaves. You go in by the attic windows and climb down into streets that have not seen the sky since the war."},
+    {"id": "ap_brikett", "loc": "brikettfabrik_eintracht", "text": "The presses at the Eintracht works still stamp the word UNITY, shift after shift, into nothing. Somebody is keeping the boilers fed. Nobody will say who."},
+    {"id": "ap_pits", "loc": "communion_pits", "text": "Initiates are lowered into the Communion Pits to be remade. Most come up changed. The ones who do not come up are still down there. Still devout."},
+    {"id": "ap_bell", "loc": "bell_excavator", "text": "The Children hung a bell in every bucket of the great excavator. Two hundred metres of it. The wind does the ringing. On a bad night you can hear it in your teeth."},
+    {"id": "ap_russheim", "loc": "kraftwerk_russheim", "text": "A splinter sect preaches in the turbine hall at Rußheim that the fire should be put out. The cathedral would like them quiet. It has not said how quiet."},
+    {"id": "ap_glutsohle", "loc": "tagebau_glutsohle", "text": "Tagebau Glutsohle has burned since the war, terraced like an arena. Below the fire line the galleries are cool. That is where the Children send people who doubt."}]
+  },
+  "silent_district": {
+   "about": [
+    "The burnt corner of every map. Sound does not carry here. A shot falls flat. A shout stops a few steps off.",
+    "The birds gave up on this place long ago. So did the wrecks: look at the roads. Not one car on them.",
+    "People come here for answers. Some come back. They are very polite, the ones who come back."],
+   "hazard": [
+    "If you feel singing in your teeth, put wax in your ears and walk west. Do not hum along. Above all, do not hum along.",
+    "No radio works here. If yours starts to, switch it off and bury it.",
+    "Company is the danger. A traveller who agrees with everything you say went too far in. Wish him well and sleep somewhere else."],
+   "rumours": [
+    {"id": "sd_fluestern", "loc": "fluestern", "text": "In Flüstern nobody has spoken aloud in three generations. They trade by sign. The first thing they will sell you is wax for your ears, and you should buy it."},
+    {"id": "sd_still", "loc": "stillwacht", "text": "The Archive keeps a post in a lead-lined tram depot, Stillwacht. Volunteers, forty days each. Anybody who asks to stay longer is sent home the same hour."},
+    {"id": "sd_brand", "loc": "brandstadt", "text": "Brandstadt burnt so evenly that the streets look ruled in charcoal. Nothing was looted. Nobody who went in could think of a single thing they wanted."},
+    {"id": "sd_endhalt", "loc": "station_endhalt", "text": "The eastern line ends at a buffer in the ash, Station Endhalt. The waiting room is full. It has been full for a century. Nobody in it is impatient."},
+    {"id": "sd_ohne", "loc": "bunker_ohneklang", "text": "Forty families sealed themselves into Bunker Ohneklang to get away from the singing. They padded the walls with mattresses. From the inside. The mattresses are scratched through."},
+    {"id": "sd_road", "loc": "clean_road", "text": "Twenty kilometres of motorway without one wreck. The cars are parked along the shoulder, doors shut, keys in. As if everybody got out in the same moment and walked east."},
+    {"id": "sd_erdohr", "loc": "horchposten_erdohr", "text": "At the listening station they turned the dishes round, one by one, to point at the ground. The tapes are still running. They are not blank."},
+    {"id": "sd_resonanz", "loc": "institut_resonanz", "text": "There was an institute that tried to teach a hundred minds to think as one. The experiment succeeded. That is the trouble. It has not ended."},
+    {"id": "sd_kantorei", "loc": "kantorei", "text": "The Kantorei is a concert hall with every door open and every seat taken. They have held one chord for a hundred years, and they are always short of voices. It falls silent at seventeen past three. Cross then."}]
+  }
+ },
+ "any": [
+  {"id": "any_quiet_town", "text": "They say a whole palisade town went quiet in one night, out in the Iron Basin. No fire, no raid. The doors were open and the soup was still on the tables."},
+  {"id": "any_ration_book", "text": "Do not let the Directorate stamp a ration book for you unless you mean to be counted. Once you are in their book, you are in somebody's."},
+  {"id": "any_numbers", "text": "There is a woman on the radio reading numbers. Five at a time, all day. My cousin listened for a week, and now he sets his watch by her."},
+  {"id": "any_discs", "if": "num('seals') >= 1", "text": "Word on the road is that somebody is collecting old steel discs with brass in the middle. Three exist. The people who own one have started sleeping badly."},
+  {"id": "any_polite", "text": "Travellers who cross the burnt corner of the map come back polite. That is all that is wrong with them. Polite, and nobody home."},
+  {"id": "any_door_lied", "text": "The Brutes say a door lied to their grandfathers. Ask one about it, if you have an evening to spare and do not mind the ending."},
+  {"id": "any_red_fruit", "text": "Never eat an apple that is red all the way through. Sweetest thing you will ever taste. You will want another, and that is the trouble."},
+  {"id": "any_queue", "text": "A Hollow will queue. Put up a rope and a sign and they stand in line until they fall over. I saw it done once. I could not laugh."},
+  {"id": "any_paper", "text": "The Archive buys paper. Any paper, if it is old and nobody has read it to death. They pay better than the Free Cities and smile less."},
+  {"id": "any_timetable", "text": "The Scrap Kings will rent you anything on rails. Read the timetable before you sign. The fines are where they make their money."},
+  {"id": "any_green_wood", "text": "If you cut green wood in the Black Forest, plant something first. The Roots notice. I do not know how. They notice."},
+  {"id": "any_green_wind", "text": "When the wind comes green from the south, get under a roof with a door. That is a storm off the Dead Zone, and it ticks."},
+  {"id": "any_own_voice", "if": "quest('main_silence') >= 30", "text": "A pedlar swore his radio spoke to him in his own voice. Just the once. He sold the radio the same day, at a loss, and he is not a man who sells at a loss."}],
+ "factions": {
+  "": {"rule": ["Nobody runs this place but the people in it. That is slower, and nobody gets shot over a form.", "We answer to ourselves and to the weather. The weather is the stricter of the two."]},
+  "directorate": {"rule": ["The Directorate counts us, feeds us and posts us. Nobody starves. Nobody does anything else without a form, either.", "Order is the only mercy. It says so on the wall, in letters a metre high, so it must be so."]},
+  "free_cities": {"rule": ["The Free Cities run it, which means a council runs it, which means the ledger does. Pay your toll and they will defend your right to complain.", "Everything here is a contract. I like that. A contract is the one law both sides picked."]},
+  "children_of_ash": {"rule": ["The Children keep this place. They pity the unlit and feed us last, but they do feed us.", "The fire asked everything of them and they call it a fair exchange. They are kind about it. That is the unsettling part."]},
+  "archive": {"rule": ["The Archive holds this ground. They do not take sides, they take notes. We are, I think, a footnote.", "The archivists pay on time and look straight through you. You get used to being catalogued."]},
+  "scrap_kings": {"rule": ["The Kings own it. What you can carry is yours and what you can hold is your kingdom. The rest is theirs, and they rent it out.", "A Crown takes a share of everything and mends whatever breaks. It is not justice. It is maintenance."]},
+  "roots": {"rule": ["The Roots keep this ground, or the wood does and they speak for it. Plant before you ask, and walk quietly.", "We live lightly here. It is the Roots' word and their rule. You can tell the ones who did not by the saplings growing over them."]},
+  "ashborn": {"rule": ["The Ashborn hold this place. They remember every wrong done to them, in order. Try not to be added to the list."]},
+  "salt_kings": {"rule": ["A salt king rules here: a man with a lamp on his head and a great many people owed wages. It is steady, I will say that."]},
+  "ferrymen": {"rule": ["The Ferrymen's guild runs the crossing and the crossing runs us. Fair enough. It has stayed open."]},
+  "heron_folk": {"rule": ["The Heron Folk keep these channels. Still, patient and armed. We follow their marks and they let us."]},
+  "orchard_keepers": {"rule": ["The Keepers tend the rows and the rest of us tend the Keepers. Nobody goes hungry. Mind what you are fed."]},
+  "ridge_watch": {"rule": ["The Ridge Watch holds the heights and counts what walks out of the valley. We pay them in beer, and it is cheap at the price."]},
+  "line_south": {"rule": ["Line Command still holds here. Do what the loudspeakers say and nothing shoots."]}
+ },
+ "none": ["Nothing you have not heard already. It has been a quiet week. I do not trust quiet weeks.", "I have told you all I know. Anything more I would have to make up, and you would not be getting your money's worth.", "No news. Around here that is the best kind."]
+}
