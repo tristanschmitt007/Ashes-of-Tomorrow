@@ -5,6 +5,9 @@ extends Node
 signal changed
 signal turn_started(actor)
 signal ended
+signal started
+signal hit(att, tgt, res)            # after a hit was applied (res: the roll result with final dmg)
+signal killed(tgt, att)
 
 var map: MapView
 var active := false
@@ -23,6 +26,8 @@ var _unaware: Array = []                # actors caught unaware when the player 
 var focus_running := false              # a FOCUS queue is being fired
 var _no_focus := false                  # the hit being applied builds no Focus charge (it was paid for with it)
 
+var ai_hooks := {}                      # brain name -> Callable(combat, actor, tok): awaited instead of the stock AI turn when it returns true (actor def key "brain")
+var dmg_hooks: Array = []               # Callables (att, tgt, dmg, res, weapon) -> int, may change the damage of a hit before it lands
 var turn_limit := 20.0                  # watchdog: no AI turn may take longer than this many seconds
 const FOCUS_MAX := 100                  # Focus charge needed for one DECISIVE shot
 const FOCUS_HIT := 15                   # charge for every hit the player lands
@@ -112,6 +117,7 @@ func start(initiator: Actor = null, by_player := false) -> void:
 	Audio.push_music("boss" if _has_boss() else "combat")
 	if map.player.sneaking and not by_player: map.toggle_sneak()
 	idx = -1
+	started.emit()
 	changed.emit()
 	_next()
 
@@ -609,6 +615,9 @@ func _blast(att: Actor, center: Vector2i, w: Dictionary) -> void:
 
 func _apply_hit(att, tgt: Actor, res: Dictionary, part: String, w: Dictionary) -> void:
 	var dmg: int = G.difficulty_damage(int(res["dmg"]), tgt.c)    # settings: combat difficulty
+	for dh in dmg_hooks:
+		if dh.is_valid(): dmg = int(dh.call(att, tgt, dmg, res, w))
+	res["dmg"] = dmg
 	var tc: Dictionary = tgt.c
 	# mutation hooks
 	if tgt.c.get("companion", false) and Rules.has_flag(G.player, "shared_pain") and not map.player.dead:
@@ -658,6 +667,7 @@ func _apply_hit(att, tgt: Actor, res: Dictionary, part: String, w: Dictionary) -
 		if hs != "" and randf() < 0.5: Audio.sfx(hs, 0.1, -4.0)
 		_morale(tgt, att)
 	tgt.refresh_bar()
+	hit.emit(att, tgt, res)
 
 func _raw_damage(tgt: Actor, dmg: int, source: String, att) -> void:
 	tgt.c["hp"] = int(tgt.c["hp"]) - dmg
@@ -695,6 +705,7 @@ func kill(tgt: Actor, att) -> void:
 	var tc: Dictionary = tgt.c
 	tc["hp"] = 0
 	tgt.die()
+	killed.emit(tgt, att)
 	if map.occ.get(tgt.hex) == tgt: map.occ.erase(tgt.hex)
 	var ds: String = tc.get("sfx", {}).get("die", "")
 	if ds != "": Audio.sfx(ds, 0.08)
@@ -880,6 +891,10 @@ func _ai_turn(a: Actor, tok := -1) -> void:
 	if c.get("ai_state", "") == "flee":
 		await _ai_flee(a, tok)
 		return
+	var brain := String(c.get("brain", a.def.get("brain", "")))
+	if brain != "" and ai_hooks.has(brain) and (ai_hooks[brain] as Callable).is_valid():
+		if await ai_hooks[brain].call(self, a, tok): return
+		if _stale(a, tok): return
 	var foes := enemies_of(a)
 	if foes.is_empty(): return
 	if c.get("ai", "") == "civilian" or (not a.hostile_now and not _is_party(a) and c.get("ai", "") != "guard"):

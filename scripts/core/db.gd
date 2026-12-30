@@ -24,18 +24,36 @@ var statuses := {}
 var endings := {}
 var events := {}
 var vehicles := {}
-var manifests := {"chars": {}, "props": {}, "walls": {}, "roofs": {}}
+var props := {}          # data/props.json: default behaviour per prop sprite (light, container, station, name)
+var biomes := {}         # data/biomes.json
+var sites := {}          # data/sites*.json: templates that turn a world location into a map
+var bosses := {}         # data/bosses.json
+var puzzles := {}        # data/puzzles.json
+var manifests := {"chars": {}, "props": {}, "walls": {}, "roofs": {}, "flora": {}}
 var _maps := {}
+var map_adds := {}       # data/map_adds/*.json, see map()
 var _tex := {}
 
 const CATS := ["skills", "attrs", "traits", "backgrounds", "perks", "mutations", "items", "affixes", "actors", "loot",
-	"dialogues", "quests", "factions", "locations", "regions", "encounters", "recipes", "lore", "statuses", "endings", "events", "vehicles"]
+	"dialogues", "quests", "factions", "locations", "regions", "encounters", "recipes", "lore", "statuses", "endings", "events", "vehicles", "props", "biomes", "sites", "bosses", "puzzles"]
 
 func _ready() -> void:
 	for c in CATS:
 		set(c, _load_cat(c))
 	for m in manifests:
 		manifests[m] = read_json("res://assets/%s/manifest.json" % m, {})
+	var ad := "res://data/map_adds"
+	if DirAccess.dir_exists_absolute(ad):
+		var files := Array(DirAccess.get_files_at(ad))
+		files.sort()
+		for f in files:
+			if not f.ends_with(".json"): continue
+			var d = read_json(ad + "/" + f)
+			if not (d is Dictionary): continue
+			for mid in d:
+				if not map_adds.has(mid): map_adds[mid] = {}
+				for k in d[mid]:
+					if d[mid][k] is Array: map_adds[mid][k] = (map_adds[mid].get(k, []) as Array) + (d[mid][k] as Array)
 	for id in items:
 		items[id]["id"] = id
 	for id in actors:
@@ -69,7 +87,13 @@ func _load_cat(cat: String) -> Dictionary:
 
 func map(id: String) -> Dictionary:
 	if not _maps.has(id):
-		_maps[id] = read_json("res://data/maps/%s.json" % id, {})
+		var d: Dictionary = read_json("res://data/maps/%s.json" % id, {})
+		# data/map_adds/*.json: {map_id: {actors: [], props: [], triggers: [], zones: []}} is appended to a hand-made map,
+		# so content can be placed on an existing map without touching the file of its author
+		var adds: Dictionary = map_adds.get(id, {})
+		for k in adds:
+			if adds[k] is Array: d[k] = (d.get(k, []) as Array) + (adds[k] as Array)
+		_maps[id] = d
 	return _maps[id]
 
 func has_map(id: String) -> bool:
@@ -83,6 +107,16 @@ func tex(path: String) -> Texture2D:
 	if not ResourceLoader.exists(p) and p.ends_with(".png"): p = p.trim_suffix(".png") + ".webp"      # high resolution sheets are stored as WebP
 	if ResourceLoader.exists(p):
 		t = load(p)
+	elif OS.has_feature("editor") or not OS.has_feature("template"):
+		# development run: art that was written after the last import pass is read straight from disk
+		for ext in [".png", ".webp"]:
+			var fp := ProjectSettings.globalize_path("res://assets/" + path.get_basename() + ext)
+			if FileAccess.file_exists(fp):
+				var img := Image.load_from_file(fp)
+				if img != null:
+					img.generate_mipmaps()
+					t = ImageTexture.create_from_image(img)
+					break
 	_tex[path] = t
 	return t
 

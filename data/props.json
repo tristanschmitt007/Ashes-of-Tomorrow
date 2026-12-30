@@ -1,0 +1,315 @@
+{
+ "_doc": {
+  "doc": "Default behaviour per prop sprite (key = sprite name without _r). A map prop may override any key. Keys: name, look, solid, see_through, light{color,r,e,flicker,z,always}, container{loot,lock}, station (craft_at id)."
+ },
+ "w_fence_cardoor": {
+  "name": "Scrap fence",
+  "see_through": true
+ },
+ "w_trunk_duffel": {
+  "name": "Army trunk",
+  "container": {
+   "loot": "footlocker_military"
+  }
+ },
+ "w_barrel_stove": {
+  "name": "Barrel stove",
+  "light": {
+   "color": "#ff9a4a",
+   "r": 4.5,
+   "e": 0.9,
+   "flicker": 0.25,
+   "z": 0.8
+  },
+  "station": "campfire"
+ },
+ "w_workbench": {
+  "name": "Workbench",
+  "station": "workbench"
+ },
+ "w_cactus": {
+  "name": "Thorn cactus"
+ },
+ "w_agave": {
+  "name": "Bell agave",
+  "solid": false
+ },
+ "w_jukebox": {
+  "name": "Jukebox",
+  "look": "The glass is cracked. One record is still in the arm."
+ },
+ "w_newsbox": {
+  "name": "Newspaper box",
+  "container": {
+   "loot": "pool_books"
+  }
+ },
+ "w_phonebooth": {
+  "name": "Phone booth",
+  "look": "The receiver hangs on its cord. No dial tone, only a slow tick."
+ },
+ "w_fridge": {
+  "name": "Refrigerator",
+  "container": {
+   "loot": "kitchen"
+  }
+ },
+ "w_wreck_wagon_green": {
+  "name": "Car wreck"
+ },
+ "w_wreck_flipped": {
+  "name": "Overturned wreck"
+ },
+ "w_wreck_van_yellow": {
+  "name": "Delivery van wreck",
+  "container": {
+   "loot": "crate"
+  }
+ },
+ "w_wreck_burnt": {
+  "name": "Burnt-out wreck"
+ },
+ "w_wreck_sedan": {
+  "name": "Sedan wreck",
+  "container": {
+   "loot": "pool_junk"
+  }
+ },
+ "w_wreck_wagon_red": {
+  "name": "Car wreck"
+ },
+ "w_tow_truck": {
+  "name": "Tow truck wreck",
+  "container": {
+   "loot": "toolbox"
+  }
+ },
+ "w_camper_bus": {
+  "name": "Camper bus wreck",
+  "container": {
+   "loot": "kitchen"
+  }
+ },
+ "w_watertower": {
+  "name": "Water tower"
+ },
+ "w_purifier": {
+  "name": "Water purifier"
+ },
+ "w_well": {
+  "name": "Well"
+ },
+ "w_windpump": {
+  "name": "Wind pump"
+ },
+ "w_rock_uranium": {
+  "name": "Ore rock",
+  "light": {
+   "color": "#b6e84a",
+   "r": 3.0,
+   "e": 0.45,
+   "z": 0.8,
+   "always": true
+  },
+  "look": "Yellow veins. Your teeth itch when you stand close."
+ },
+ "w_rock_sandstone": {
+  "name": "Sandstone outcrop"
+ },
+ "w_cattle_skeleton": {
+  "name": "Cattle skeleton",
+  "solid": false
+ },
+ "w_toxic_barrels": {
+  "name": "Leaking barrels",
+  "light": {
+   "color": "#9fe63a",
+   "r": 2.5,
+   "e": 0.4,
+   "z": 0.4,
+   "always": true
+  }
+ },
+ "w_bunker_door": {
+  "name": "Bunker entrance"
+ },
+ "w_mine_entrance": {
+  "name": "Mine entrance"
+ },
+ "w_ground_hatch": {
+  "name": "Ground hatch"
+ },
+ "w_tunnel_stairs": {
+  "name": "Tunnel stairs"
+ },
+ "w_mushrooms": {
+  "name": "Mushrooms",
+  "solid": false
+ },
+ "w_rosette": {
+  "name": "Flowering rosette",
+  "solid": false
+ },
+ "w_stump_fungus": {
+  "name": "Fungus stump"
+ },
+ "w_spikefruit": {
+  "name": "Spikefruit plant",
+  "solid": false
+ },
+ "w_generator": {
+  "name": "Generator"
+ },
+ "w_crate_wood": {
+  "name": "Wooden crate",
+  "container": {
+   "loot": "crate"
+  }
+ },
+ "w_crate_bottles": {
+  "name": "Bottle crate",
+  "container": {
+   "loot": "pool_drink"
+  }
+ },
+ "w_chest_locked": {
+  "name": "Padlocked chest",
+  "container": {
+   "loot": "safe",
+   "lock": 55
+  }
+ },
+ "w_crate_broken": {
+  "name": "Broken crate",
+  "container": {
+   "loot": "pool_junk"
+  }
+ },
+ "w_ammo_box": {
+  "name": "Ammunition box",
+  "container": {
+   "loot": "pool_ammo"
+  }
+ },
+ "w_medkit_box": {
+  "name": "First aid box",
+  "container": {
+   "loot": "medicine_cabinet"
+  },
+  "solid": false
+ },
+ "w_toolbox": {
+  "name": "Toolbox",
+  "container": {
+   "loot": "toolbox"
+  },
+  "solid": false
+ },
+ "w_flightcase": {
+  "name": "Flight case",
+  "container": {
+   "loot": "pool_components",
+   "lock": 35
+  }
+ },
+ "w_lantern": {
+  "name": "Oil lantern",
+  "solid": false,
+  "light": {
+   "color": "#ffb060",
+   "r": 4.0,
+   "e": 0.9,
+   "flicker": 0.12,
+   "z": 0.3
+  }
+ },
+ "w_lantern_t": {
+  "name": "Oil lantern",
+  "solid": false,
+  "light": {
+   "color": "#ffb060",
+   "r": 4.5,
+   "e": 0.95,
+   "flicker": 0.12,
+   "z": 1.0
+  }
+ },
+ "w_floodlight": {
+  "name": "Work light",
+  "light": {
+   "color": "#e8f0ff",
+   "r": 8.0,
+   "e": 1.25,
+   "z": 1.5
+  }
+ },
+ "w_desk_lamp": {
+  "name": "Desk lamp",
+  "solid": false,
+  "light": {
+   "color": "#ffc880",
+   "r": 3.5,
+   "e": 0.9,
+   "z": 1.1
+  }
+ },
+ "w_warning_light": {
+  "name": "Warning light",
+  "solid": false,
+  "light": {
+   "color": "#ff3828",
+   "r": 4.0,
+   "e": 0.9,
+   "flicker": 0.5,
+   "z": 0.35
+  }
+ },
+ "w_streetlamp": {
+  "name": "Street lamp",
+  "see_through": true,
+  "light": {
+   "color": "#ffe2a8",
+   "r": 8.5,
+   "e": 1.15,
+   "z": 4.4
+  }
+ },
+ "w_pole_lamp": {
+  "name": "Pole lamp",
+  "see_through": true,
+  "light": {
+   "color": "#ffb860",
+   "r": 7.5,
+   "e": 1.05,
+   "flicker": 0.06,
+   "z": 4.0
+  }
+ },
+ "w_streetlamp_broken": {
+  "name": "Broken street lamp",
+  "see_through": true
+ },
+ "w_warning_post": {
+  "name": "Warning post",
+  "see_through": true,
+  "light": {
+   "color": "#ff8a2a",
+   "r": 4.5,
+   "e": 0.9,
+   "flicker": 0.4,
+   "z": 1.6
+  }
+ },
+ "workbench": {
+  "station": "workbench"
+ },
+ "cooking_pot": {
+  "station": "campfire"
+ },
+ "stove": {
+  "station": "campfire"
+ },
+ "campfire": {
+  "station": "campfire"
+ }
+}

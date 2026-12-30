@@ -115,6 +115,7 @@ func load_map(map_id: String, spawn := "default") -> void:
 	_build_astar()
 	_spawn_actors(saved, spawn)
 	_load_seen(saved)
+	_load_ext()
 	var first: bool = not saved.get("visited", false)
 	if not G.state["maps"].has(map_id): G.state["maps"][map_id] = {}
 	G.state["maps"][map_id]["visited"] = true
@@ -133,6 +134,22 @@ func load_map(map_id: String, spawn := "default") -> void:
 	if not G.request.is_connected(_on_request): G.request.connect(_on_request)
 	if not G.time_passed.is_connected(_on_time): G.time_passed.connect(_on_time)
 	_check_triggers()
+
+## Map extensions: every script res://scripts/world/ext/<name>.gd (extends Node) is added as a child named <name>
+## after the map is built and gets attach(map) called. Order as listed. A missing file is skipped.
+const EXT := ["flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks"]
+var ext := {}
+func _load_ext() -> void:
+	for n in EXT:
+		var p := "res://scripts/world/ext/%s.gd" % n
+		if not ResourceLoader.exists(p): continue
+		var scr = load(p)
+		if scr == null: continue
+		var node: Node = scr.new()
+		node.name = n
+		add_child(node)
+		ext[n] = node
+		if node.has_method("attach"): node.attach(self)
 
 func _exit_tree() -> void:
 	if G.request.is_connected(_on_request): G.request.disconnect(_on_request)
@@ -340,6 +357,14 @@ func _build_props(saved: Dictionary) -> void:
 
 func _add_prop(pd: Dictionary) -> void:
 	var man: Dictionary = DB.manifests["props"]
+	var dflt: Dictionary = DB.props.get(String(pd.get("prop", "")), {})      # data/props.json: lamps shine, crates hold loot
+	for dk in dflt:
+		if not pd.has(dk): pd[dk] = dflt[dk].duplicate(true) if dflt[dk] is Dictionary else dflt[dk]
+	for dk in ["light", "container", "station", "look"]:
+		if pd.has(dk) and pd[dk] == null: pd.erase(dk)                      # a map can switch a default off with null
+	if not _interactive(pd):
+		if pd.has("station"): pd["use"] = "craft_at('%s')" % pd["station"]
+		elif pd.has("look"): pd["text"] = pd["look"]
 	var name := _prop_sprite_name(pd)
 	var me: Dictionary = man.get(name, {})
 	var size := Vector2i(1, 1)

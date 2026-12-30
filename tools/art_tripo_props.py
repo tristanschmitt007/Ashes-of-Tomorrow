@@ -4,7 +4,8 @@ prop:      python art_tripo_props.py <glb> <id> --foot W H --size S [--yaw deg] 
            -> assets/props/<id>.png, manifest entry {anchor (footprint centre), size:[W,H], height}
 building:  python art_tripo_props.py <glb> <id> --foot W H --height M --roof [--yaw deg] [--inset m]
            -> assets/roofs/<id>_WxH.png, manifest entry {anchor (footprint corner 0,0), size}; the model is stretched to the footprint.
---size S scales uniformly so the longest horizontal side is S metres.
+--size S scales uniformly so the longest horizontal side is S metres. --long S: longest side on any axis is S metres.
+--auto takes the footprint from the scaled bounding box (use with --yaw 45 for models that follow a 3/4 view picture).
 """
 import bpy, sys, os, math, json
 from mathutils import Vector, Matrix
@@ -20,7 +21,7 @@ def opt(name, n=1, default=None):
     return default
 FW, FH = [int(v) for v in opt('--foot', 2, ['1', '1'])]
 YAW = float(opt('--yaw', 1, 0)); ROOF = bool(opt('--roof', 0, False)); SIZE = opt('--size'); HEIGHT = opt('--height'); DZ = float(opt('--z', 1, 0)); INSET = float(opt('--inset', 1, 0.0))
-TEST = bool(opt('--test', 0, False))
+TEST = bool(opt('--test', 0, False)); AUTO = bool(opt('--auto', 0, False)); LONG = opt('--long')
 PX = 67.882; SS = 2
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -44,6 +45,9 @@ if ROOF:
     sx = (FW - 2 * INSET) / d.x; sy = (FH - 2 * INSET) / d.y; sz = float(HEIGHT) / d.z
 else:
     s = float(SIZE) / max(d.x, d.y) if SIZE else (float(HEIGHT) / d.z if HEIGHT else 1.0); sx = sy = sz = s
+    if LONG: sx = sy = sz = s = float(LONG) / max(d.x, d.y, d.z)        # --long S: longest side of the model (any axis) is S metres
+    if AUTO:                                                             # --auto: footprint from the scaled bounding box
+        FW = max(1, int(math.ceil(d.x * s - 0.45))); FH = max(1, int(math.ceil(d.y * s - 0.45)))
 # scale in world axes (after yaw): wrap in another empty
 outer = bpy.data.objects.new('outer', None); sc.collection.objects.link(outer); root.parent = outer
 outer.scale = (sx, sy, sz); bpy.context.view_layer.update()
