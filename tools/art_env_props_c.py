@@ -384,3 +384,12 @@ def _blast(S, op):
 def blast_door_big_closed(S): _blast(S, False)
 @prop(3, 1)
 def blast_door_big_open(S): _blast(S, True)
+
+@prop(1, 1, rot=False, shadow=False)
+def pump_island(S):
+    """One metre of a filling-station island: a raised concrete slab with a kerb worn round. Laid flat in a row under
+    the pumps (m.prop("pump_island", x, y, flat=True, solid=False)), so pumps never stand loose on the road."""
+    c = matte('#8a877b', .32, 5, stains=.55, rough=.92, stain='#3b342a'); k = matte('#9a9482', .3, 7, stains=.35, rough=.9)
+    S.box(0, 0, 0, 1.0, 1.0, .11, c, bevel=.03, dent=.004)
+    for x, y, sx, sy in ((0, -.47, .98, .06), (0, .47, .98, .06), (-.47, 0, .06, .98), (.47, 0, .06, .98)): S.box(x, y, .0, sx, sy, .13, k, bevel=.018, dent=.003)
+    for i in range(5): S.rock(S.r.uniform(-.35, .35), S.r.uniform(-.35, .35), .11, .03, .03, .008, matte('#5f5b50'), 1, .2, False)

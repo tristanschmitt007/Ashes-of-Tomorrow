@@ -16,6 +16,7 @@ extends RefCounted
 
 const MapGen = preload("res://scripts/systems/mapgen.gd")
 const Buildings = preload("res://scripts/systems/buildings.gd")      # A40: Tristan's 3D building shells (data/buildings.json)
+const Placement = preload("res://scripts/systems/placement.gd")      # A40: placement rules for generated places
 const DUNGEN := "res://scripts/systems/dungen.gd"
 const WALL_CH := {"concrete": "C", "brick": "B", "scrap": "S", "plaster": "P", "bunker": "K", "wood": "W", "rock": "R"}
 const GENS := ["village", "town", "camp", "ruin", "landmark", "park", "facility", "entrance", "farm"]
@@ -153,6 +154,15 @@ static func build(loc_id: String) -> Dictionary:
 		def["id"] = map_id(loc_id)
 		def["loc"] = loc_id
 		last_attempt = attempt
+		# placement rules (scripts/systems/placement.gd): no tree against a house wall or in front of a sign, benches and
+		# lamps where they make sense. If carrying a bench somewhere cuts a way off, only the plants are tidied.
+		var before: Array = (def.get("props", []) as Array).duplicate(true)
+		var fine := check(def).is_empty()
+		Placement.tidy(def, false, true, func() -> bool: return not fine or check(def).is_empty())
+		if fine and not check(def).is_empty():
+			def["props"] = before
+			Placement.tidy(def, false, false)
+		def["tidy"] = true
 		if check(def).is_empty(): return def
 	return def
 

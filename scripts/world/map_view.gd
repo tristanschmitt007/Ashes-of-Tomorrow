@@ -3,6 +3,7 @@ extends Node2D
 ## Renders one map (see docs/ARCHITECTURE.md for the JSON format) and runs exploration on it.
 ## Logical grid: hexes. Hex (c, r) lives in tile (c, r); odd rows are shifted half a tile.
 
+const Facing = preload("res://scripts/systems/facing.gd")
 const FLOOR_ORDER := ["tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "metal_grate", "concrete", "concrete_cracked", "asphalt", "asphalt_overgrown", "cobble",
 	"gravel", "rock", "alpine_rock", "glass_ground", "salt_flat", "sand", "sand_wet", "dirt", "farmland", "mud", "swamp_mud", "grass_dry", "heather_ground", "leaf_litter", "forest_floor",
 	"orchard_grass", "grass_lush", "meadow", "moss", "snow", "ash", "rubble", "water", "toxic"]      # A15: biome grounds of tools/art_biome_floors.py (later = bleeds over earlier)
@@ -97,6 +98,20 @@ func can_step(a: Actor, hx: Vector2i) -> bool:
 	return o == null or o == a
 
 # ---------------------------------------------------------------- loading
+func _tidy_stored() -> void:
+	## A generated place that an older save built before the placement rules existed gets them now, once. Plants that
+	## break a rule are marked removed and nothing changes its place in the list, so every crate and door keeps the state
+	## the save has for it. If carrying a bench or a lamp somewhere would cut a way off, only the plants are tidied.
+	var Placement = load("res://scripts/systems/placement.gd")
+	var Sites = load("res://scripts/systems/sites.gd")
+	var before: Array = (def.get("props", []) as Array).duplicate(true)
+	var bad: int = (Sites.check(def) as Array).size()
+	Placement.tidy(def, true, true, func() -> bool: return (Sites.check(def) as Array).size() <= bad)
+	if (Sites.check(def) as Array).size() > bad:
+		def["props"] = before
+		Placement.tidy(def, true, false)
+	def["tidy"] = true
+
 func load_map(map_id: String, spawn := "default") -> void:
 	id = map_id
 	var saved: Dictionary = G.state["maps"].get(map_id, {})
@@ -104,6 +119,7 @@ func load_map(map_id: String, spawn := "default") -> void:
 	if def.is_empty():
 		push_error("Map not found: " + map_id)
 		return
+	if saved.has("def") and not bool(def.get("tidy", false)): _tidy_stored()
 	w = int(def["w"]); h = int(def["h"])
 	G.mapview = self
 	G.state["map"] = map_id
@@ -151,7 +167,7 @@ func _a39_prefetch(saved: Dictionary) -> void:
 	var pm: Dictionary = DB.manifests["props"]
 	for pd in def.get("props", []):
 		var n := String(pd.get("prop", ""))
-		if n != "" and not (pd.has("if") and not G.eval(pd["if"])): want["props/%s.png" % ((n + "_r") if int(pd.get("r", 0)) == 1 and pm.has(n + "_r") else n)] = true
+		if n != "" and not (pd.has("if") and not G.eval(pd["if"])): want["props/%s.png" % _prop_sprite_name(pd)] = true
 	for zd in def.get("zones", []):
 		if zd.has("roof"): want["roofs/%s_%dx%d.png" % [zd["roof"], int(zd["w"]), int(zd["h"])]] = true
 	var sa: Dictionary = saved.get("actors", {})
@@ -246,7 +262,10 @@ func _build_floor() -> void:
 			var ft: String = floor_type[y * w + x]
 			if ft == "": continue
 			_quad(base, ft, x, y, [1.0, 1.0, 1.0, 1.0])
-			# soft neighbours of higher priority bleed onto this tile
+			# soft neighbours of higher priority bleed onto this tile. Laid floors (boards, tiles, plate) keep a clean edge:
+			# only under a wall does the ground outside run up to the wall, and the ground under a wall never creeps into
+			# the room beside it.
+			if HARD.has(ft) and _wall_mat(x, y) == "": continue
 			var seen := {}
 			for dy in [-1, 0, 1]:
 				for dx in [-1, 0, 1]:
@@ -255,7 +274,7 @@ func _build_floor() -> void:
 					var ny: int = y + dy
 					if nx < 0 or ny < 0 or nx >= w or ny >= h: continue
 					var nt: String = floor_type[ny * w + nx]
-					if nt == "" or nt == ft or seen.has(nt) or HARD.has(nt): continue
+					if nt == "" or nt == ft or seen.has(nt) or HARD.has(nt) or _wall_mat(nx, ny) != "": continue
 					if int(prio.get(nt, 0)) <= int(prio.get(ft, 0)): continue
 					seen[nt] = true
 					var a := [0.0, 0.0, 0.0, 0.0]
@@ -265,7 +284,7 @@ func _build_floor() -> void:
 						for q in [[-1, -1], [0, -1], [-1, 0], [0, 0]]:
 							var tx: int = cx + q[0]
 							var ty: int = cy + q[1]
-							if tx >= 0 and ty >= 0 and tx < w and ty < h and floor_type[ty * w + tx] == nt: a[k] = 1.0
+							if tx >= 0 and ty >= 0 and tx < w and ty < h and floor_type[ty * w + tx] == nt and _wall_mat(tx, ty) == "": a[k] = 1.0
 					_quad(over, nt, x, y, a)
 	for pass_d in [base, over]:
 		for ft in FLOOR_ORDER:
@@ -359,6 +378,10 @@ func _prop_sprite_name(pd: Dictionary) -> String:
 		return "door_%s_%s%s" % [d.get("type", "wood"), "open" if d.get("open", false) else "closed", "_r" if along_y else ""]
 	var n: String = pd.get("prop", "")
 	if pd.has("state_sprite") and pd.get("used", false): n = pd["state_sprite"]
+	elif Facing.base(n) != "":
+		# furniture with a front shows it to the room: its back goes to the wall it stands at (scripts/systems/facing.gd)
+		var fb := Facing.base(n)
+		return Facing.pick(fb, 1 if fb != n else int(pd.get("r", 0)), int(pd["x"]), int(pd["y"]), man, func(tx: int, ty: int) -> bool: return _wall_mat(tx, ty) != "", String(pd.get("face", "")))
 	if int(pd.get("r", 0)) == 1 and man.has(n + "_r"): n += "_r"
 	return n
 
@@ -409,6 +432,10 @@ func _add_prop(pd: Dictionary) -> void:
 		else:
 			var k := float(me.get("s", 1))
 			var tl := w2s(x + size.x * 0.5, y + size.y * 0.5) - Vector2(me["anchor"][0], me["anchor"][1])
+			if Facing.base(String(pd.get("prop", ""))) != "" and not (pd.has("state_sprite") and pd.get("used", false)):
+				# a cupboard stands against its wall, not in the middle of its tile with a gap behind it
+				var push: Vector2 = Facing.push(Facing.base(String(pd["prop"])), name, x, y, man, func(tx: int, ty: int) -> bool: return _wall_mat(tx, ty) != "")
+				tl += w2s(push.x, push.y)
 			var node := _make_sprite(tex, tl, x, y, size.x, size.y, flat, float(pd.get("zb", 0.0)), k)
 			if pd.has("tint"): node.modulate = Color(pd["tint"])
 			p["node"] = node

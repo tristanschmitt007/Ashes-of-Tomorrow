@@ -80,12 +80,16 @@ def surface():
     m.patches("concrete_cracked", 12, 1, 2, only=["asphalt"])
     m.patches(GRASS, 9, 1.5, 3.5, rect=(40, 7, 17, 12), only=["asphalt", WEEDY])   # the lot is nearly gone
     m.patches(GRASS, 5, 1, 2, rect=(46, 29, 6, 13), only=["asphalt", WEEDY])
-    m.fill(11, 34, 4, 6, "concrete"); m.fill(34, 33, 1, 5, "concrete")        # under the canopy; the lorry island
+    m.fill(31, 31, 7, 9, "asphalt")                                           # swept asphalt round the lorry island: weeds do not swallow the pumps
+    m.fill(11, 34, 4, 6, "concrete"); m.fill(33, 32, 3, 7, "concrete")        # under the canopy; the lorry island, three wide with a kerb's width either side of the pumps
+    m.fill(28, 19, 1, 8, "gravel")                                            # the strip in front of the shop's porch counter belongs to the yard
     for x in range(W):                                                        # roads and paths stay free of scatter
         for y in range(44, 50): m.keep.add((x, y))
     for x in range(3, 53):
         for y in range(21, 44):
             if m.fl[y][x] in ROAD or m.fl[y][x] == "concrete": m.keep.add((x, y))
+    for x in range(31, 38):                                                   # nor does scrub grow on the swept ring
+        for y in range(31, 40): m.keep.add((x, y))
     m.road([(13, 17), (37, 17)], "gravel", 2)                                 # the court: from the diner door along the motel doors
     m.road([(13, 18), (13, 27)], "gravel", 2)                                 # service lane between diner and kitchen garden, down to the forecourt
     m.fill(29, 18, 7, 10, "gravel")                                           # the yard between shop and garage, up to the court
@@ -161,6 +165,9 @@ def surface():
     # the lorry island out on the forecourt: the old pumps
     m.prop("w_gas_pump", 34, 34, name="Diesel pump", desc="The lorry island. The hose was cut off short a lifetime ago and is holding up somebody's trousers.")
     m.prop("w_gas_pump", 34, 36, name="Diesel pump", desc="HGV ONLY. The counter stopped at 311.4 litres, and the lorry that took them is lying on the carriageway.")
+    for y in range(32, 39): m.prop("pump_island", 34, y, flat=True, solid=False, name="Lorry island")      # a raised kerb the length of the island
+    lamp(m, "w_streetlamp", 34, 32, name="Island lamp")                       # the island has its own lamp at the head and a drum at the foot
+    m.prop("barrel", 34, 38, name="Sand drum", desc="FIRE SAND. Filled in 2071 and never needed, which is the best thing a sand drum can say.")
 
     # ---------------------------------------------------------------- the station shop (shell tb_shop: a room and a counter under the porch)
     SH = buildings.stamp(m, "tb_shop", 20, 19, zid="rh_shop", name="Station shop", door={"open": True, "name": "Shop door"},
@@ -202,7 +209,7 @@ def surface():
     m.prop(P("w_wreck_van_yellow", "car_wreck"), 48, 30, name="Delivery van", desc="Booked in for a clutch. The docket under the wiper says: READY THURSDAY.")
     m.prop("barrel", 46, 28); m.prop("barrel", 47, 28)
     m.prop("scrap_pile", 33, 20, name="Scrap", desc="Axles, a bonnet, half a gearbox. Henk says he knows where everything is.")
-    m.prop("bench", 30, 26, solid=False, name="Bench")
+    m.prop("bench", 21, 27, solid=False, name="Bench", desc="Against the shop wall, beside the door. Whoever waits for Lotte to find the right fan belt waits here.")
     for (ox, oy, w, h) in ((4, 10, 8, 14), (4, 26, 13, 16), (20, 19, 9, 9), (36, 21, 10, 7)):      # nothing grows right in front of an open interior
         for j in range(oy - 1, oy + h + 3):
             for i in range(ox - 1, ox + w + 3):
@@ -240,19 +247,19 @@ def surface():
     m.light(34, 13, "#ffc070", 4, .8, .05, **{"if": POWER})
     # the court in front of the rooms
     lamp(m, "w_pole_lamp", 26, 17, name="Court lamp")
-    m.prop("barrel", 27, 15, name="Rain barrel"); m.prop("bench", 21, 17, solid=False); m.prop("bench", 33, 17, solid=False)
-    m.prop("sign_motel", 28, 30, name="Motel sign", desc="MOTEL, and an arrow up the lane. Under it on a shingle: BEDS 12. NO HOUNDS. NO PROPHETS. ASK IN THE DINER.")
+    m.prop("barrel", 27, 15, name="Rain barrel"); m.prop("bench", 21, 16, solid=False); m.prop("bench", 31, 16, solid=False)      # under the room windows, between the doors
+    m.prop("sign_motel", 28, 27, name="Motel sign", desc="MOTEL, and an arrow up the lane. Under it on a shingle: BEDS 12. NO HOUNDS. NO PROPHETS. ASK IN THE DINER.")
     # ---------------------------------------------------------------- the kitchen garden and the well
     m.yard(14, 19, 5, 6, gaps=[(16, 19)])
     m.prop("sack_pile", 15, 20); m.prop("crate", 17, 20, name="Seed crate"); m.prop("barrel", 15, 23, name="Water butt")
-    m.prop("sign_post", 18, 18, name="Board", desc="KEEP OUT OF THE BEANS. THIS MEANS HOUNDS, TUSKERS AND TESSEN.")
+    m.prop("sign_post", 15, 25, name="Board", desc="KEEP OUT OF THE BEANS. THIS MEANS HOUNDS, TUSKERS AND TESSEN.")
     m.prop("well", 15, 12, name="Station well", desc="Sunk by the first Sauer when the mains went. Sweet water; the birches have found it too.",
            use=[say("You drink. Cold, with a taste of leaves."), "quench(100)", "sfx('drink')"])
     # ---------------------------------------------------------------- forecourt and verge
     m.prop("sign_gas", 28, 42, name="Station sign", desc="GAS, in enamel, and under it a board repainted by hand in many coats: THE LAST LITRE. FOOD. BEDS. NO FUEL SINCE 2073. ASK ANYWAY.")
     for x in (16, 31): lamp(m, "w_streetlamp", x, 42, name="Forecourt lamp")
     m.prop("w_streetlamp_broken", 37, 41, name="Broken lamp", desc="A birch has grown up through the bracket and wears the lamp head like a hat.")
-    m.prop(P("tree_birch_green", "tree_dead"), 36, 42); m.prop(P("tree_birch_green", "tree_dead"), 29, 43); m.prop(P("bush_sloe_green", "bush_dry"), 12, 42); m.prop(P("bush_rosehip_green", "bush_dry"), 33, 42)
+    m.prop(P("tree_birch_green", "tree_dead"), 36, 42); m.prop(P("bush_rosehip_green", "bush_dry"), 33, 42)
     m.prop("w_warning_post", 17, 43, light=None, name="Marker post"); m.prop("w_warning_post", 38, 43, light=None, name="Marker post")
     # the collector's corner of the forecourt: two machines that run, which is its own kind of threat
     m.prop("motorcycle", 20, 38, id="rh_bike1", name="Rustpit motorcycle", desc="Welded from three others. A car door is wired to the frame as a shield, and on the door, in red lead: TOLL.", **{"if": "not flag('rh_tax_gone')"})
@@ -263,7 +270,7 @@ def surface():
     m.prop("w_wreck_wagon_green", 46, 44, 1, name="Estate car", desc="Bonnet up, facing the slip road. Forty metres short of the pumps.")
     m.prop(P("w_wreck_sedan", "t_car"), 52, 48, name="Sedan", desc="Doors open on both sides. They got out and walked.")
     m.prop("truck_wreck", 15, 49, name="Lorry", desc="A fuel tanker, split along the seam. Whatever it carried went into the ground a century ago and the grass there still will not grow.")
-    m.prop(P("tree_birch_green", "tree_dead"), 31, 45)                        # through the overturned wreck
+    m.prop(P("tree_sapling", "tree_dead"), 31, 45)                            # through the overturned wreck: a sapling, low enough to leave the station sign in view
     # ---------------------------------------------------------------- the back lot: the old car park, and who lives in it now
     m.fence(39, 6, 57, 6, "fence_chain"); m.fence(57, 7, 57, 19, "fence_chain", gaps=[(57, 12), (57, 13)])
     m.fence(39, 7, 39, 19, "fence_chain", gaps=[(39, 15), (39, 16), (39, 17)])   # the breach on the garden side
@@ -273,8 +280,8 @@ def surface():
     m.prop("crate", 47, 13, id="rh_den", name="Trough", dialogue="rh_den", solid=True)
     m.prop("w_wreck_flipped", 54, 13, name="Wreck"); m.prop("w_wreck_burnt", 50, 16, name="Wreck")
     m.prop("sign_post", 38, 18, name="Sign", desc="GUEST PARKING. Somebody has added, in charcoal: HER PARKING.")
-    for x, y in ((42, 8), (55, 8), (42, 13), (53, 12), (47, 17)): m.prop(BIRCH[(x + y) % 3], x, y)
-    for x, y in ((48, 17), (54, 8), (41, 11), (56, 17)): m.prop(BUSH[(x + y) % len(BUSH)], x, y)
+    for x, y in ((42, 8), (55, 8), (42, 13), (53, 12), (47, 17)): m.prop(BIRCH[(x + y) % 3], x, y, lint=False)      # the car park is going back to wood: these grow through the asphalt on purpose
+    for x, y in ((48, 17), (54, 8), (41, 11), (56, 17)): m.prop(BUSH[(x + y) % len(BUSH)], x, y, lint=False)
     # ---------------------------------------------------------------- green: woods at the edges, birches through the asphalt, scrub in every joint
     for x, y in ((2, 30), (17, 31), (47, 30), (45, 38), (37, 19), (16, 10), (38, 9), (48, 42), (2, 22), (52, 36)):
         if m.free(x, y): m.prop(BIRCH[(x * 3 + y) % 3], x, y)

@@ -497,7 +497,7 @@ def stamp(m, id, ox, oy, layout=None, name=None, door=None, zone=None, ground=No
             m.keep.add((mx, my))
             if c in "#_DdGg":
                 ix0 = min(ix0, x); iy0 = min(iy0, y); ix1 = max(ix1, x); iy1 = max(iy1, y)
-            if c == "#": m.wl[my][mx] = d["mat"]
+            if c == "#": m.wl[my][mx] = d["mat"]; m.fl[my][mx] = d["floor"]      # the house floor runs under its walls
             elif c in "_dgG": m.fl[my][mx] = d["floor"]; m.wl[my][mx] = ""
             elif c in ",x-|P" and d.get("porch"): m.fl[my][mx] = d["porch"]
             elif c in ".:" and ground: m.fl[my][mx] = ground

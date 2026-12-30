@@ -118,8 +118,8 @@
    },
    {
     "prop": "sign_post",
-    "x": 6,
-    "y": 36,
+    "x": 3,
+    "y": 37,
     "id": "mq_post_notice",
     "name": "Notice",
     "if": "not flag('mq_post_gone')",

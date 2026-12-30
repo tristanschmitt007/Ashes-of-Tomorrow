@@ -8,6 +8,7 @@ extends RefCounted
 ## Every map gets its own id ("wild_<seed>"): MapView.store_state() of the map being left writes into G.state["maps"][its id],
 ## so two consecutive encounters must never share an id. prepare() takes care of that and drops stale wilderness maps.
 
+const Placement = preload("res://scripts/systems/placement.gd")
 const W := 44
 const H := 44
 const FLOORS := ["dirt", "grass_dry", "mud", "ash", "sand", "rubble", "rock", "gravel", "asphalt", "concrete", "concrete_cracked", "tiles_clinic",
@@ -149,6 +150,8 @@ static func wilderness(rng_seed: int, region_id: String, enc: Dictionary) -> Dic
 	var def := _build(rng_seed, region_id, enc, false)
 	if not def.get("ok", false): def = _build(rng_seed, region_id, enc, true)     # bare fallback: no solid scatter, no ponds
 	def.erase("ok")
+	Placement.tidy(def, false, false)      # no tree on the trail or in front of a signpost (plants only: nothing moves)
+	def["tidy"] = true
 	return def
 
 static func _build(rng_seed: int, region_id: String, enc: Dictionary, bare: bool) -> Dictionary:

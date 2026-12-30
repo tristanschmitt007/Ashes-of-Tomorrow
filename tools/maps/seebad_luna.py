@@ -127,7 +127,7 @@ m.scatter(["reed_clump"], 26, rect=(0, 8, 72, 4), floors=("sand_wet",), solid=Fa
 m.scatter(["rock_small", "bone_pile"], 7, rect=(0, 9, 72, 5), floors=("sand", "sand_wet"))
 
 # ---------------------------------------------------------------- promenade
-for x in (6, 12, 18, 49, 54): m.prop("bench", x, 14, name="Promenade bench", desc="It faces the sea. Everything here does, in the end.")
+for x in (6, 12, 18, 49, 54): m.prop("bench", x, 14, name="Promenade bench", desc="It faces the sea. Everything here does, in the end.", lint=False)      # a row along the sea edge of the promenade, on purpose
 for x in (9, 16, 23, 48, 53): m.prop("lamp_post", x, 16)
 m.prop("w_streetlamp_broken", 66, 14, name="Fallen lamp")
 m.prop("w_vending", 21, 14); m.prop("w_newsbox", 22, 14); m.prop("w_phonebooth", 23, 14)
@@ -160,7 +160,7 @@ STALLS = [(18, "Candy floss", "A drum, a pedal and a paper cone gone grey. One o
 for y, name, desc in STALLS:
     m.container("t_stall", 32, y, loot="luna_stall", name=name, desc=desc)
 for y in (19, 27, 37, 44): m.prop("w_streetlamp", 38, y)
-m.prop("bench_r", 38, 24, name="Bench"); m.prop("bench_r", 38, 34, name="Bench"); m.prop("bench_r", 38, 41, name="Bench")
+for y in (24, 34, 41): m.prop("bench_r", 38, y, name="Bench", lint=False)      # between the avenue lamps, facing the stalls across the way
 for y in (20, 25, 30, 35, 40, 45, 49): m.light(36, y, "#ffd27a", 4.5, .85, .1, 3.2, **DARK)   # the string of lamps over the midway
 
 # ---------------------------------------------------------------- cross lane, east: cafe and the gallery
@@ -170,8 +170,8 @@ m.container("w_fridge", 49, 26, name="Ice chest", desc="Packed with wet sand and
 m.prop("stove", 48, 26, name="Smoking stove")
 m.prop("table_round", 44, 28); m.prop("chair", 43, 28); m.prop("chair_r", 45, 28)
 m.prop("table_round", 48, 28); m.prop("chair", 47, 28); m.prop("chair_r", 49, 28)
-m.container("shelf", 43, 29, loot="kitchen", name="Shelf")
-m.prop("w_jukebox", 49, 29)
+m.container("shelf", 49, 29, loot="kitchen", name="Shelf")      # an open rack can stand at a near wall; the jukebox has one painted side and takes the far one
+m.prop("w_jukebox", 43, 29)
 m.prop("lamp_floor", 47, 26)
 m.prop("t_stall_r", 53, 29, id="luna_gallery", name="Ten Ducks", dialogue="luna_gallery",
        desc="A shooting gallery. Ten tin ducks on a chain, and a rifle the colour of a fire engine chained to the counter.")
@@ -181,11 +181,11 @@ m.prop("w_pole_lamp", 61, 29); m.prop("sign_post", 52, 30, name="Sign", desc="TE
 # ---------------------------------------------------------------- cross lane, west: staff house and the squatters' yard
 m.building("luna_staff", 4, 25, 7, 6, "brick", "wood_planks", "flat_concrete", "Staff house", doors=[(7, 30, "wood")])
 m.prop("bed", 5, 26, name="Wanda's bed"); m.prop("bed", 8, 26, name="Henrik's bed", desc="Made. It has been made for three days.")
-m.container("locker", 5, 28, loot="locker", name="Locker")
+m.container("locker", 7, 26, loot="locker", name="Locker")      # between the beds, doors to the room
 m.container("footlocker", 5, 29, items=[["luna_ride_token", 2], ["coin", [6, 14]]], loot="luna_till", lock=35, name="Cash box", desc="The season's takings.",
             use=["karma_add(-2)", "say('This is the money of twelve people who own nothing else.', 'dim')"])
-m.prop("w_workbench_r", 8, 29, name="Jannis's bench")
-m.prop("stove_r", 9, 28, name="Stove"); m.prop("lamp_floor", 9, 27)
+m.prop("w_workbench", 5, 27, name="Jannis's bench")      # against the far wall: its picture has one side only
+m.prop("stove", 9, 28, 1, name="Stove"); m.prop("lamp_floor", 9, 27)
 m.prop("lamp_post", 11, 30)
 m.yard(4, 37, 11, 11, "fence_wood", name="Yard fence")
 m.prop("w_camper_bus", 5, 38, name="Camper bus", desc="Three families sleep in it. It has curtains, a chimney and a window box.")

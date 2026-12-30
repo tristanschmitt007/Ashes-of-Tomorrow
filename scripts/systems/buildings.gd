@@ -100,7 +100,9 @@ static func stamp(id: String, ox: int, oy: int, opts := {}) -> Dictionary:
 			if "#_DdGg".contains(c):
 				lo = Vector2i(mini(lo.x, x), mini(lo.y, y))
 				hi = Vector2i(maxi(hi.x, x), maxi(hi.y, y))
-			if c == "#": res["walls"].append([t.x, t.y, mat])
+			if c == "#":
+				res["walls"].append([t.x, t.y, mat])
+				res["floors"].append([t.x, t.y, floor])      # the house floor runs under its walls: no strip of grass along the inside of a wall
 			elif "_DdGg".contains(c): res["floors"].append([t.x, t.y, floor])
 			elif ",x-|P".contains(c):
 				if porch != "": res["floors"].append([t.x, t.y, porch])

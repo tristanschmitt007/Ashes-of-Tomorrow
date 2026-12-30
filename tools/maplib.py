@@ -28,7 +28,8 @@ class Map:
         self.spawns = {}
         self.meta = dict(outdoor=True, music="wasteland", amb="wind"); self.meta.update(meta)
         self._n = 0
-        self.rng = random.Random(hash(id) & 0xffff)
+        import zlib
+        self.rng = random.Random(zlib.crc32(id.encode()) & 0xffff)      # not hash(id): Python salts string hashes per run, and the same script then scattered a different wood every time
         self.keep = set()            # tiles that scatter() must leave free (roads, door fronts)
 
     # ---------------- floors
@@ -149,7 +150,7 @@ class Map:
                     if not self.inside(i, j) or self.wl[j][i] or (i, j) in self.keep or (i, j) in occ or self.fl[j][i] in ("water", ""): ok = False
                     elif floors is not None and self.fl[j][i] not in floors: ok = False
             if ok:
-                out.append(self.prop(pr, x, y, r, **kw))
+                out.append(self.prop(pr, x, y, r, **kw)); out[-1]["_sc"] = True
                 for j in range(sh):
                     for i in range(sw): occ.add((x + i, y + j))
         return out
@@ -233,7 +234,53 @@ class Map:
         ids = [p["id"] for p in self.props]
         if len(ids) != len(set(ids)): print("  ! duplicate prop ids"); ok = False
         return ok
+    def _dict(self):
+        fk = {f: "abcdefghijklmnopqrstuvwxyz"[i] for i, f in enumerate(FLOORS)}; wk = {m: "CBSPKWR"[i] for i, m in enumerate(WALLS)}
+        d = dict(id=self.id, w=self.w, h=self.h, outdoor=self.meta.get("outdoor", True), floor_key={v: k for k, v in fk.items()}, wall_key={v: k for k, v in wk.items()},
+                 floor=["".join(fk.get(f, " ") if f else " " for f in row) for row in self.fl], walls=["".join(wk[m] if m else "." for m in row) for row in self.wl],
+                 zones=self.zones, props=self.props)
+        return d
+    def tidy(self):
+        """Placement rules (tools/placement.py). Scattered plants that break one are taken away: nothing random may grow against
+        a house wall, block a path or hide a sign. What somebody placed on purpose is only reported."""
+        import placement
+        gone = 0; left = []
+        for _ in range(4):
+            left = []; drop = []
+            for f, src in placement.culprits(self._dict()):
+                if src is not None and (src.get("_sc") or f[0] == "sign_covered" and placement.is_plant(src.get("prop", "")) and src.get("_sc")) and f[0] in ("plant_at_wall", "plant_on_road", "sign_covered", "plant_indoors"):
+                    if not any(src is q for q in drop): drop.append(src)
+                else: left.append(f)
+            if not drop: break
+            self.props = [p for p in self.props if not any(p is q for q in drop)]; gone += len(drop)
+        if gone: print("  placement: %d scattered plants taken away (at a wall, on a path or in front of a sign)" % gone)
+        for f in left: print("  ~ placement %-14s %3d,%-3d %-18s %s" % f)
+        return left
+    def _stable_ids(self):
+        """A saved game knows a prop by its id, and the automatic ones (p12) are just the order of creation: one bench
+        added early in a script would hand every later crate, door and bed the saved state of its neighbour. So a prop
+        that is still the same thing on the same tile keeps the id it had when the map was last written, and only new
+        or moved props get new numbers, above all the old ones."""
+        import re
+        auto = re.compile(r"^p\d+$"); pool = {}; top = 0
+        key = lambda p: (p.get("prop") or "door:" + str((p.get("door") or {}).get("type", "")), p.get("x"), p.get("y"))
+        try: old = json.load(open(os.path.join(ROOT, "data", "maps", self.id + ".json"))).get("props", [])
+        except (OSError, ValueError): old = []
+        for p in old:
+            i = str(p.get("id", ""))
+            if auto.match(i): top = max(top, int(i[1:])); pool.setdefault(key(p), []).append(i)
+        if not old: return
+        fresh = []
+        for p in self.props:
+            if not auto.match(str(p.get("id", ""))): continue
+            q = pool.get(key(p))
+            if q: p["id"] = q.pop(0)
+            else: fresh.append(p)
+        for p in fresh: top += 1; p["id"] = "p%d" % top
     def save(self):
+        if self.meta.get("outdoor", True): self.tidy()
+        for p in self.props: p.pop("_sc", None)
+        self._stable_ids()
         fk = {}; rows = []
         letters = "abcdefghijklmnopqrstuvwxyz"
         for f in FLOORS: fk[f] = letters[FLOORS.index(f)]

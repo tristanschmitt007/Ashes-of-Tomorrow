@@ -415,5 +415,6 @@
  "g_rubble_ivy": {"name": "Overgrown rubble", "see_through": true, "desc": "A heap of broken wall under ivy. In ten more years nobody will know it was a house."},
  "g_vending": {"name": "Vending machine", "container": {"loot": "pool_drink"}, "desc": "A red vending machine with its front levered open. Somebody restocks it, or somebody forgot to empty it."},
  "g_terminal": {"name": "Terminal", "light": {"color": "#5aff8a", "r": 2.5, "e": 0.5, "flicker": 0.12, "z": 1.2, "always": true}, "look": "A terminal on an iron pedestal. The tube is cracked across, and under the crack a green cursor is still waiting for an answer."},
- "g_gas_pump": {"name": "Fuel pump", "see_through": true, "look": "A fuel pump with two sight glasses, both dry. The price on the dial is in a money nobody has."}
+ "g_gas_pump": {"name": "Fuel pump", "see_through": true, "look": "A fuel pump with two sight glasses, both dry. The price on the dial is in a money nobody has."},
+ "pump_island": {"name": "Pump island", "solid": false, "see_through": true, "look": "A raised kerb of poured concrete, a hand high. Forty years of tyres have rounded its corners."}
 }

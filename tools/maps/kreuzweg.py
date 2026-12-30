@@ -57,7 +57,7 @@ m.prop("sandbags_r", 5, 29); m.prop("sandbags_r", 5, 34); m.prop("fire_barrel", 
 m.prop("banner_freecities", 6, 35, name="Trade banner", desc="The scales and river of the Free Cities. Under it a painted board: TOLL 5 TOKENS A HEAD. ANIMALS HALF. LIES DOUBLE.")
 m.prop("sign_post", 4, 35, name="Sign", desc="KREUZWEG. Market every day the clock says so. No shooting inside the barriers.")
 m.prop("tank_trap", 3, 29); m.prop("tank_trap", 2, 35)
-m.prop("sandbags_r", 64, 29); m.prop("sandbags_r", 64, 34); m.prop("fire_barrel", 63, 35); m.prop("lamp_post", 59, 29); m.prop("lamp_post", 59, 35)
+m.prop("sandbags_r", 64, 29); m.prop("sandbags_r", 64, 34); m.prop("fire_barrel", 63, 35); m.prop("lamp_post", 59, 29); m.prop("lamp_post", 60, 35)
 m.prop("sandbags", 32, 58); m.prop("sandbags", 37, 58); m.prop("fire_barrel", 38, 57); m.prop("lamp_post", 32, 52); m.prop("lamp_post", 38, 51)
 m.prop("t_car_r", 66, 36, name="Wreck", desc="Stripped to the shell generations ago. Somebody grows onions in the engine bay.")
 m.prop("truck_wreck", 12, 2, name="Wreck"); m.prop("t_car", 22, 59, name="Wreck", desc="A family car on the slip road, pointing away from the city. They nearly made it.")
@@ -78,7 +78,7 @@ m.prop("table", 29, 36, id="kw_recruit_table", name="Recruiting table", desc="A 
 m.prop("banner_directorate", 28, 36, name="Directorate pennant", desc="Black and iron grey. ORDER REMEMBERS.", **{"if": "not flag('kw_stahl_gone')"})
 m.prop("banner_directorate", 9, 30, id="kw_banner_dir", name="Directorate banner", desc="It went up over the west gate the morning after the muster.", **{"if": "flag('kw_town_directorate')"})
 m.prop("banner_ash", 33, 29, id="kw_banner_ash", name="Ash banner", desc="The cinder-and-hand of the Children. Somebody has hung paper prayers on the pole.", **{"if": "flag('kw_town_ash')"})
-m.prop("bench", 30, 34, solid=False); m.prop("bench_r", 38, 26, solid=False); m.prop("barrel", 42, 35); m.prop("crate", 31, 36); m.prop("bench", 28, 29, solid=False); m.prop("barrel", 31, 28)
+m.prop("bench", 30, 34, solid=False); m.prop("bench_r", 38, 26, solid=False); m.prop("barrel", 42, 35); m.prop("crate", 31, 36); m.prop("bench", 26, 28, solid=False); m.prop("barrel", 31, 28)      # the bench stands against the inn wall, beside the door
 m.prop("market_stall_b", 40, 39, name="Empty stall", desc="Reserved for the Eisenheim turnip sellers. Their chalk mark is three weeks old.")
 
 # ---------------------------------------------------------------- north-west: homes, inn, bunkhouse
@@ -176,8 +176,8 @@ m.prop("truck_wreck", 44, 40, name="Wagon", desc="A truck chassis with the engin
 m.prop("truck_wreck_r", 57, 39, name="Wagon", desc="Up on blocks. One axle is missing."); m.prop("tent", 44, 43); m.prop("tent_r", 49, 43)
 m.prop("campfire", 52, 44); m.prop("cooking_pot", 53, 45); m.prop("bench", 50, 42, solid=False); m.prop("motorcycle", 54, 40, name="Motorcycle", desc="A courier bike. The tank is dry and the owner is in the Slip Road explaining why.")
 m.container("crate_large", 55, 43, items=[["meat_dried", 2], ["water_clean", 2], ["cloth", 2]], name="Caravan stores", desc="Stencilled HAAS. The lid is not nailed; teamsters trust each other, or say they do.", use=THEFT)
-m.prop("crate", 56, 45); m.prop("sack_pile", 55, 45); m.prop("barrel", 43, 42); m.prop("barrel", 47, 45); m.prop("lamp_post", 48, 39); m.prop("lamp_post", 54, 46)
-m.prop("sign_post", 52, 35, name="Yard sign", desc="HAAS & DAUGHTER. FREIGHT, PASSAGE, LETTERS. Eisenheim run: Tuesdays. Someone has chalked a question mark after 'Tuesdays'.")
+m.prop("crate", 56, 45); m.prop("sack_pile", 55, 45); m.prop("barrel", 43, 42); m.prop("barrel", 47, 45); m.prop("lamp_post", 51, 39); m.prop("lamp_post", 54, 45)      # yard lamps stand clear of the lorry and the containers
+m.prop("sign_post", 50, 36, name="Yard sign", desc="HAAS & DAUGHTER. FREIGHT, PASSAGE, LETTERS. Eisenheim run: Tuesdays. Someone has chalked a question mark after 'Tuesdays'.")
 # the back alley: behind the container row, open to the south ramp; the strip under the south wall is dead ground
 for x in (40, 47, 54): m.prop("cargo_container", x, 47, name="Container", desc="Rust, and under the rust a shipping line that stopped existing on the same afternoon as everything else.")
 m.prop("fire_barrel", 51, 51, name="Fire barrel", desc="Nadel's office heating.")

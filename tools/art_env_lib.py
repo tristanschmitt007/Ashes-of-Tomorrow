@@ -532,9 +532,13 @@ def flame(S, x, y, z, h, r, n=7):
             t = k/6; P.append((px+sw*math.sin(t*5)*t-(px-x)*t*.6, py+sw*math.cos(t*4)*t-(py-y)*t*.6, z+hh*t)); R.append(max(.002, r*.42*((.62+1.6*t-2.22*t*t) if t < .97 else .01)))
         S.limb(P, R, b if i % 3 == 0 else a, 8)
 
-def render_prop(name, turn=False):
+def render_prop(name, turn=False, back=False):
+    """turn: the picture <name>_r (a quarter turn). back: the same piece seen from behind (<name>_back, <name>_r_back), for
+    furniture that stands against one of the two near walls and has to face the room, away from the camera."""
     d = REG[name]; S = Scene(sum(map(ord, name))); d['f'](S); w, h = d['size']
-    if turn: S.group(0, rot=(0, 0, math.pi/2)); w, h = h, w
+    ang = (math.pi/2 if turn else 0) + (math.pi if back else 0)
+    if ang: S.group(0, rot=(0, 0, ang))
+    if turn: w, h = h, w
     bd, hi = S.bounds()
     ex = []
     if d['hole']:
@@ -549,5 +553,5 @@ def render_prop(name, turn=False):
         m = _mats.get('shadow') or _mats.setdefault('shadow', shadow_mat()); o = S.mesh([(-6, -6, .0), (6, -6, .0), (6, 6, .0), (-6, 6, .0)], [(0, 1, 2, 3)], m); only_camera(o)
         q = 26; bd = (min(bd[0], -20)-q, bd[1], max(bd[2], 20)+q, bd[3]+q)
     a, anc = render(bd); a[a[..., 3] < 3] = 0; a, anc = crop(a, anc); S.clear()
-    Image.fromarray(a).save(f'{ROOT}/assets/props/{name}{"_r" if turn else ""}.png')
+    Image.fromarray(a).save(f'{ROOT}/assets/props/{name}{"_r" if turn else ""}{"_back" if back else ""}.png')
     return man_entry(anc, size=[w, h], height=round(max(hi, 0), 2))

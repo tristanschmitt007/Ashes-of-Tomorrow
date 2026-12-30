@@ -49,8 +49,11 @@ m.prop("t_stall_r", 26, 20, name="Market stall", desc="Turnips, laid out for the
 m.prop("t_stall_r", 34, 20, name="Market stall", desc="Candles, lamp oil, a tray of buttons. The cash tin is open and full.")
 m.container("crate", 25, 20, items=[["canned_food", 2], ["water_clean", 1]], name="Market crate")
 m.prop("crate_large", 25, 19); m.prop("sack_pile", 33, 20); m.prop("barrel", 33, 21)
-m.prop("bench", 29, 30); m.prop("bench", 32, 30)       # facing the tower, either side of the way south
-m.prop("notice_board", 35, 31, name="Notice board", text="NOTICES\n\n- Night patrol this week: {name}. Report to the gate at dusk.\n- Clinic hours unchanged. Dr. Hallas asks again that NOBODY drink from the east cistern.\n- The pump house is closed until the Council decides about the noise below. Do not go down. This means you, Jonas.\n- The pump house key hangs behind the bar of the Anvil, as always. Whoever takes it signs for it.\n- Harvest dance postponed.")      # A38 fix: says where the key is
+m.prop("bench", 26, 32); m.prop("bench", 28, 30, 1)    # at the well: one along its south side, one at its east side
+m.fl[28][35] = "dirt"; m.fl[30][23] = "dirt"           # the square's trees stand in their own beds, one with a bench under it
+m.fill(52, 38, 2, 2, "dirt")                           # the foot of Okafor's mast
+m.prop("bench", 34, 29)
+m.prop("notice_board", 30, 29, name="Notice board", text="NOTICES\n\n- Night patrol this week: {name}. Report to the gate at dusk.\n- Clinic hours unchanged. Dr. Hallas asks again that NOBODY drink from the east cistern.\n- The pump house is closed until the Council decides about the noise below. Do not go down. This means you, Jonas.\n- The pump house key hangs behind the bar of the Anvil, as always. Whoever takes it signs for it.\n- Harvest dance postponed.")      # A38 fix: says where the key is
 m.prop("wall_clock_post", 38, 24, name="Standing clock", desc="A standing clock from before the war. Stopped. 03:17.")
 # the cooking fire of the Anvil, on its forecourt
 m.prop("campfire", 13, 21); m.prop("cooking_pot", 14, 21, name="Stew pot", desc="Stew, still warm. Someone was stirring it.")
@@ -127,9 +130,9 @@ m.prop("tent", 24, 44, name="Field tent", desc="Hoes, a seed drill, a water bott
 # Lindqvist house: rain barrel and firewood by the wall
 m.prop("barrel", 43, 38); m.prop("crate", 43, 39)
 # Okafor house: the radio mast he built
-m.prop("radio_mast", 51, 29, name="Radio mast", desc="Okafor's mast, guyed with fence wire. He said he could hear Halden on a clear night.")
+m.prop("radio_mast", 52, 38, name="Radio mast", desc="Okafor's mast, guyed with fence wire. He said he could hear Halden on a clear night.", lint=False)      # in his yard, off the road
 # workshop yard: scrap, the truck nobody could fix, the wind pump
-m.prop("generator", 51, 39, name="Generator", desc="Still running. The fuel gauge reads a quarter.")
+m.prop("generator", 51, 42, name="Generator", desc="Still running. The fuel gauge reads a quarter.")      # against the workshop wall, by its door
 m.prop("truck_wreck", 44, 46, name="Truck", desc="The workshop's eternal project. The bonnet is up. The tools are still laid out on the wing.")
 m.prop("scrap_pile", 44, 44); m.prop("scrap_pile", 47, 44); m.prop("barrel", 51, 44); m.prop("barrel", 52, 44); m.prop("crate_large", 51, 46)
 m.prop("windmill_small", 54, 45); m.prop("cargo_container", 36, 48, name="Store container", desc="The winter store. Padlocked, and the padlock is where it should be.")
@@ -142,9 +145,11 @@ m.row("grave_marker", 34, 4, 2, 0, 2, name="Grave", desc="A cross made of pipe. 
 m.prop("grave_marker", 40, 4, name="Fresh grave", desc="The earth is fresh. The plate says only: 03:17.")
 m.row("grave_marker", 42, 4, 2, 0, 1, name="Grave", desc="A cross made of pipe. The name plate is too weathered to read.")
 # trees people left standing: by the well, along the lanes, one in every yard
-for x, y in ((35, 28), (23, 30), (11, 25), (19, 33), (44, 21), (48, 30), (40, 45), (56, 47), (9, 9), (25, 9), (36, 9), (47, 9), (56, 9), (9, 36), (34, 36)):
+for x, y in ((35, 28), (23, 30), (11, 25), (20, 31), (44, 21), (47, 31), (40, 45), (56, 47), (9, 9), (25, 9), (36, 9), (47, 9), (56, 9), (9, 36), (34, 36)):
     if m.free(x, y): m.prop("tree_dead" if (x + y) % 3 else "tree_pine_sick", x, y)
 # the wild edge outside the wall: dead wood, stone, scrub
+for x in range(47, 55):                                # the hounds' clearing in the north wood, and the way out of it, stay open
+    for y in range(1, 9): m.keep.add((x, y))
 m.scatter(["tree_dead", "tree_dead_b", "tree_pine_sick"], 30, (0, 0, 66, 7), floors=SOIL); m.scatter(["tree_dead", "tree_dead_b", "tree_pine_sick"], 26, (0, 53, 66, 7), floors=SOIL)
 m.scatter(["tree_dead", "tree_dead_b"], 16, (0, 7, 7, 46), floors=SOIL); m.scatter(["tree_dead", "tree_pine_sick"], 14, (59, 7, 7, 46), floors=SOIL)
 for rect in ((0, 0, 66, 7), (0, 53, 66, 7), (0, 7, 7, 46), (59, 7, 7, 46)):
@@ -159,4 +164,6 @@ m.actor("mutant_hound", 49, 3, id="hound1", wander=2); m.actor("mutant_hound", 5
 # ---------------------------------------------------------------- ways in and out
 m.spawn("default", 56, 27); m.spawn("from_world", 62, 27); m.spawn("south", 31, 56); m.spawn("from_hatch", 52, 15)
 m.exit(65, 24, 1, 8, "world", name="East road"); m.exit(29, 59, 6, 1, "world", name="South road")
+import buildings
+buildings.orient_map(m, quiet=True)      # furniture turns its back to the wall it stands at
 m.save()
