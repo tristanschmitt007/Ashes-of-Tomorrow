@@ -336,7 +336,7 @@ func test_map() -> void:
 	for name in m.def["spawns"]:
 		var sp: Array = m.def["spawns"][name]
 		ok(not m.is_blocked(Vector2i(int(sp[0]), int(sp[1]))), "spawn is free: " + str(name))
-	for door in [Vector2i(9, 30), Vector2i(23, 27), Vector2i(32, 27), Vector2i(20, 15)]:
+	for door in [Vector2i(10, 17), Vector2i(10, 39), Vector2i(24, 26), Vector2i(45, 25), Vector2i(20, 15)]:
 		ok(m.find_path(m.player.hex, door, m.player, 1).size() > 0, "player can walk to the door at %s" % str(door))
 	# the motel doors: Room 1 is open to walk in, Room 3 is locked
 	ok(m.find_path(m.player.hex, Vector2i(20, 13), m.player, 0).size() > 0, "Room 1 can be entered")
@@ -366,7 +366,7 @@ func test_map() -> void:
 	ok(stage("sq_dead_line") == 30, "stepping into the vault sets stage 30")
 	m.interact(m.props["rh_ladder_up"])
 	await settle("roadhouse")
-	ok(m.player.hex == Vector2i(33, 24), "the ladder comes up beside the pit")
+	ok(m.player.hex == Vector2i(40, 24), "the ladder comes up beside the pit")
 
 func _prop_by_sprite(sprite: String) -> String:
 	for pid in m.props:

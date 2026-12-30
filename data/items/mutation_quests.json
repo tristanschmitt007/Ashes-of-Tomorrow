@@ -1,0 +1,112 @@
+{
+ "mq_ash_draught": {
+  "name": "Jar of Ash Draught",
+  "type": "mutagen",
+  "icon": "mutagen",
+  "weight": 0.6,
+  "value": 140,
+  "rarity": "rare",
+  "fixed": true,
+  "desc": "A clay jar stoppered with wax, from the Ash-Mother of the Bonefield: what the Ashborn give their children at twelve, to make them more. It smells of pine tar, marrow and a struck match. One dose. It builds muscle everywhere and the heart last. Old small ones die of it.",
+  "use": {
+   "do": [
+    "mut_offer('siege_muscles', 'mq_ash_draught')"
+   ],
+   "sfx": "drink"
+  }
+ },
+ "mq_case_key": {
+  "name": "Specimen Case Key",
+  "type": "quest",
+  "icon": "key",
+  "weight": 0,
+  "value": 0,
+  "desc": "A small steel key on a loop of surgical thread, warm from somebody's collar. It fits the iced case behind Correction Post 7."
+ },
+ "mq_eye_ledger": {
+  "name": "Specimen Ledger, Post 7",
+  "type": "quest",
+  "icon": "book",
+  "weight": 0,
+  "value": 0,
+  "desc": "A grey ledger of the Health Directorate, ruled in four columns and kept in a round, clear hand. It was packed in the ice with what it lists.",
+  "text": "HEALTH DIRECTORATE - CORRECTION POST 7 - SPECIMEN LEDGER\n\nNo. / sex, age / grade / disposition\n\n1. f, 34. B. Halden, iced.\n2. m, 9. A. Halden, iced.\n3. m, 41. C. Incinerated.\n4. f, 12. A. Halden, iced.\n(...)\n31. f, 6. A. Halden, iced.\n32. THOMA, J., m, 10. -\n\nGrade A: juvenile, layer intact. Grade B: adult. Grade C: damaged in removal.\n\nSTANDING INSTRUCTION, Director of Health: grade A material to the Lower Ward within 48 hours, for the Night Picket Trial. Grafts attempted: 6. Holding: 2. Recipients commended in orders.\n\nPencilled at the foot of the page, in the same round hand: 'The donor is issued a ration book. The recipient is issued a commendation. I have asked for this to be explained to me.' The line has been ruled through, once, neatly.",
+  "read_do": [
+   "set_flag('mq_know_ice')",
+   "quest_advance('mq_corrective', 20)",
+   "lore('mq_l_form9')"
+  ]
+ },
+ "mq_clinic_pad": {
+  "name": "Sheet of Clinic Letter Paper",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "A sheet from Dr. Hallas's pad, headed EISENHEIM CLINIC in the doctor's own stencil, with the Council's round stamp already on it. Hallas stamped them a dozen at a time on quiet afternoons."
+ },
+ "mq_grey_canteen": {
+  "name": "Canteen of Grey Water",
+  "type": "mutagen",
+  "icon": "mutation_sample",
+  "weight": 0.8,
+  "value": 120,
+  "rarity": "rare",
+  "fixed": true,
+  "desc": "A dented Directorate canteen, full. The water is from the flooded school cellar at Wittenmoor on the Elbe March. It is grey, it does not go stale, and the soldier who carried it could neither drink it again nor pour it away. One swallow is enough. It is said to open the neck.",
+  "use": {
+   "do": [
+    "mut_offer('gill_lungs', 'mq_grey_canteen')"
+   ],
+   "sfx": "drink"
+  }
+ },
+ "mq_marrow_bottle": {
+  "name": "Saint's Marrow",
+  "type": "drink",
+  "icon": "water_dirty",
+  "weight": 0.4,
+  "value": 3,
+  "desc": "A black bottle with a paper label, hand-lettered: SAINT'S MARROW - THE ASH MADE GENTLE - closes wounds, quiets the change. It smells of soot and ditch. Held near a counter, it ticks.",
+  "use": {
+   "water": 6,
+   "rad": 14,
+   "do": [
+    "say('It tastes of soot and pennies. Nothing closes.', 'bad')"
+   ],
+   "sfx": "drink"
+  }
+ },
+ "mq_barrel_dregs": {
+  "name": "Horn of First Marrow",
+  "type": "mutagen",
+  "icon": "mutagen",
+  "weight": 0.2,
+  "value": 150,
+  "rarity": "rare",
+  "fixed": true,
+  "desc": "A stoppered cow horn holding a finger of thick grey water: the last of the glowing barrel at the Shrine of the Second Breath, kept forty years in the lid of a preacher's cash box. Whatever it did to him at nineteen, it has had time to think since.",
+  "use": {
+   "do": [
+    "mut_offer('rapid_knit', 'mq_barrel_dregs')"
+   ],
+   "sfx": "drink"
+  }
+ },
+ "mq_listening_cup": {
+  "name": "Cup of Listening",
+  "type": "mutagen",
+  "icon": "mutagen",
+  "weight": 0.3,
+  "value": 160,
+  "rarity": "rare",
+  "fixed": true,
+  "desc": "A stoppered horn cup from the Cinder Road, sealed with grey wax: ash of the seam fire in water from under Aschendom. The Kindled hold a pilgrim's nose for it. The brother who carried this one never did. Whoever drinks is asked a question, and may say no.",
+  "use": {
+   "do": [
+    "mut_offer('choir_link', 'mq_listening_cup')"
+   ],
+   "sfx": "drink"
+  }
+ }
+}

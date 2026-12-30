@@ -431,6 +431,7 @@ static func _wipe_check(tc: Dictionary, loc: String, map) -> void:
 	var sf: Dictionary = SITE_FLAGS.get(loc, {})
 	if not sf.is_empty():
 		G.set_flag(String(sf["flag"]))
+		if loc == "bonefield": G.set_flag("mutants_purged")      # A38 fix: the epilogue flag was read but set nowhere; the Ashborn camp is the mutated community of the Basin
 		if String(sf.get("drop", "")) != "" and truthy(G.flag(String(sf["drop"]))): G.set_flag(String(sf["drop"]), false)
 		G.say(String(sf.get("say", "")), "quest")
 	var lf := String(DB.locations.get(loc, {}).get("faction", ""))
@@ -1149,8 +1150,16 @@ static func _census(map) -> int:
 	var n := 0
 	for a in map.actors:
 		if a == map.player or a.dead or a.c.get("companion", false): continue
+		if a.c.get("surrendered", false) or a.c.get("unconscious", false): continue      # A38 fix: who gave up is put down; the job used to wait for his death
 		if not NO_TEAM.has(String(a.c.get("team", "neutral"))): n += 1
 	return n
+
+static func on_combat_end(map) -> void:
+	## A38 fix: called by the quest map extension when a fight is over. The last one of a place may throw down the
+	## weapon instead of dying; no kill followed, so nothing looked at the clearance job again and it stayed open
+	## until the player killed somebody who had surrendered.
+	if map == null or sys()["jobs"].is_empty(): return
+	_jobs_on_kill({}, loc_of_map(String(map.id)), map)
 
 static func _leads_on(map) -> bool:
 	## Does this map lead to another map (not just back to the world)?

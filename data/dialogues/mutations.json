@@ -1,0 +1,4121 @@
+{
+ "mq_aust": {
+  "name": "Henning Aust",
+  "portrait": "m_old",
+  "start": [
+   {
+    "if": "quest('mq_dead_weight') == 0",
+    "to": "first"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": [
+     {
+      "if": "has_mut('siege_muscles') or has_mut('ironhide')",
+      "text": "An old man sits on the running board of a dead cattle lorry, a little short of where the Ashborn sentries stand. Beside him: a handcart, an ox harness folded as carefully as a flag, and a clay jar stoppered with wax, which he holds in both hands as people hold a hot drink.\n\nHe looks at you for longer than is polite: at the shoulders, the hands, the skin.\n\n\"You're one that it took on,\" he says. \"And still small enough to talk to. Good. I've a question nobody here will answer.\" He turns the jar a quarter turn. \"Henning Aust. Nine hectares on the Halden road. I'd stand, but I'm saving it.\""
+     },
+     "An old man sits on the running board of a dead cattle lorry, a little short of where the Ashborn sentries stand. Beside him: a handcart, an ox harness folded as carefully as a flag, and a clay jar stoppered with wax, which he holds in both hands as people hold a hot drink.\n\nHe looks you over without getting up.\n\n\"You're going in there,\" he says. \"People your size do. I've watched. They come out again, mostly.\" He turns the jar a quarter turn. \"Henning Aust. Nine hectares on the Halden road. I'd stand, but I'm saving it.\""
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "story",
+      "any": true
+     }
+    ]
+   },
+   "story": {
+    "text": "\"The ox lay down in the furrow in March,\" Aust says. \"Halfway along. She looked at me as if I had said something unreasonable, and that was that.\"\n\nHe nods at the harness.\n\n\"An ox is three hundred tokens. I have eleven, and a wife, and a grandson of six who thinks a plough is a toy. So I walked here. These people pull tree trunks. I saw one carry a lorry door under his arm like a newspaper.\" He lifts the jar. \"This is what they give their children at twelve. The one with the wristwatches took my wedding ring for it. Thirty-four years on the finger; it came off easier than I expected.\"\n\nThe wax is unbroken.\n\n\"Then the old one with the bird bones sent word by him: old small ones die of it. He might have mentioned that before the ring.\" He looks up. \"I have sat here two days. I'd as soon not drink it alone, and I'd as soon somebody told Gundel if it goes the other way. Would you sit a while?\"",
+    "do": [
+     "quest_set('mq_dead_weight', 10)",
+     "lore('mq_l_draught')"
+    ],
+    "options": [
+     {
+      "text": "[Consider it.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('mq_dead_weight') == 20",
+      "text": "Aust has not moved. He looks east, over the bone rows, toward the pen, and then at you, and raises his eyebrows."
+     },
+     "Aust turns the jar in his hands: a quarter turn, and back."
+    ],
+    "options": [
+     {
+      "text": "Tell me about the farm.",
+      "to": "farm",
+      "if": "not quest_done('mq_dead_weight')",
+      "once": true
+     },
+     {
+      "text": "OLD MAN. YOU BREATHE LIKE RUNNING. BUT YOU SIT.",
+      "to": "breath",
+      "if": "not flag('mq_aust_heart')",
+      "dumb": true
+     },
+     {
+      "text": "Give me your wrist. I want to count something.",
+      "to": "heart",
+      "if": "not flag('mq_aust_heart')",
+      "skill": [
+       "medicine",
+       40
+      ],
+      "fail": "heart_fail"
+     },
+     {
+      "text": "You are short of breath. And you have been sitting the whole time.",
+      "to": "breath",
+      "if": "not flag('mq_aust_heart')",
+      "attr": [
+       "PER",
+       6
+      ]
+     },
+     {
+      "text": "Look at my arms, Aust. I took something like it. Ask me what it cost.",
+      "to": "mine",
+      "if": "has_mut('siege_muscles') and not flag('mq_aust_warned')"
+     },
+     {
+      "text": "The Ash-Mother is right. With that heart it kills you.",
+      "to": "truth",
+      "if": "flag('mq_aust_heart') and not flag('mq_aust_told')"
+     },
+     {
+      "text": "The Ashborn keep tuskers. A sow can pull a plough.",
+      "to": "pig",
+      "if": "quest('mq_dead_weight') == 10",
+      "any": true,
+      "dumb_text": "WHY NOT PIG? ASHBORN HAVE BIG PIGS. PIG PULL."
+     },
+     {
+      "text": "Brakka will part with a sow. She is called Grit, and she is yours.",
+      "to": "sow",
+      "if": "quest('mq_dead_weight') == 30",
+      "any": true,
+      "dumb_text": "PIG IS YOURS. PIG NAME GRIT. NO HIT PIG."
+     },
+     {
+      "text": "Sell me the jar. Sixty tokens is a start on an ox.",
+      "to": "sold",
+      "if": "quest('mq_dead_weight') < 30",
+      "cost": 60,
+      "any": true,
+      "dumb_text": "I BUY JAR. SIXTY COINS."
+     },
+     {
+      "text": "Let me smell that. ...Pine pitch and lamp oil. He sold you wagon grease.",
+      "to": "lied",
+      "if": "quest('mq_dead_weight') < 30",
+      "skill": [
+       "persuasion",
+       45
+      ],
+      "tag": "LIE",
+      "fail": "lie_fail"
+     },
+     {
+      "text": "Drink it, then. I'll sit with you.",
+      "to": "drink",
+      "if": "quest('mq_dead_weight') < 30",
+      "any": true,
+      "dumb_text": "YOU DRINK. I SIT HERE."
+     },
+     {
+      "text": "Not yet. Stay where you are.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "WAIT HERE, OLD MAN."
+     }
+    ]
+   },
+   "farm": {
+    "text": "\"Wheat on the top six, when it takes. Turnips in the wet corner; turnips will grow in a ditch. Gundel keeps hens.\" He counts it off on the jar with one thumb. \"Our Dirk went for a soldier at Halden and came back in a letter. His boy is with us. Everyone on the Halden road is sorry about the ox. Nobody on the Halden road has an ox to lend in ploughing week, because it is ploughing week for them too.\"\n\nHe shrugs.\n\n\"If the top six are not turned by May, we eat the hens. Then we eat the seed. I have done the sums every way there is, and they all come out at this jar.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "heart": {
+    "text": "You take his wrist. He lets you, with the patience of a man who has held a great many animals still for the knife.\n\nThe pulse is there, and then it is not, and then it comes twice to make up. You count a full minute. It does that four times.\n\n\"Well?\" says Aust.\n\nA draught that builds muscle builds it everywhere, and the heart last. The Ashborn give it to children because a child's heart can run on ahead of the rest. His would be asked to drive twice the meat with a valve that already misses its step.\n\n\"I've a horse-dealer's opinion of doctors,\" says Aust. \"But you counted. Nobody ever counted before.\"",
+    "do": [
+     "set_flag('mq_aust_heart')"
+    ],
+    "options": [
+     {
+      "text": "[Let go of his wrist.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "heart_fail": {
+    "text": "You take his wrist and count, and lose count, and start again. It feels like a pulse. They all feel like a pulse.\n\n\"You don't know either,\" says Aust, not unkindly. \"That's all right. Nor does the fellow with the watches.\"",
+    "options": [
+     {
+      "text": "[Let go of his wrist.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "breath": {
+    "text": "Aust opens his mouth to deny it, and shuts it, and you both listen to him breathe. There is a small catch at the top of each breath, like a cart wheel going over the same stone.\n\n\"Since the winter,\" he admits. \"Gundel says it is the dust. I say it is Gundel.\" He looks down at the jar. \"You think it's the pump and not the bellows.\"\n\nYou think a man who cannot sit still without losing his wind should not be asking his heart to carry a second man.",
+    "do": [
+     "set_flag('mq_aust_heart')"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "mine": {
+    "text": "He looks at your shoulders, and then, properly, at your hands.\n\n\"Tell me straight, then, as one neighbour over a fence. Did it hurt, what did it cost, and would you do it at fifty-eight?\"\n\nYou tell him straight. The first night is like being taken apart by somebody in no hurry. Your heart ran like a threshing machine for a week. Doors are narrower now, and people stand further off. And you were not fifty-eight.\n\n\"No,\" says Aust. \"No, you weren't.\" He is quiet. \"Further off. I had not thought about further off. Gundel is not a woman who stands further off.\"",
+    "do": [
+     "set_flag('mq_aust_warned')"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "truth": {
+    "text": "You say it plainly. He listens plainly.\n\n\"So it is not a matter of courage,\" says Aust after a while. \"I had thought it was courage, and that I was short of it. That's something.\" He sets the jar down on the running board, between you, where either of you could reach it. \"But the top six are still not turned. You have told me what I can't do. I knew a vet like that.\"",
+    "do": [
+     "set_flag('mq_aust_told')"
+    ],
+    "options": [
+     {
+      "text": "[Think.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "pig": {
+    "text": "\"They haul their bone sledges with tuskers,\" you say. \"There is a pen of them east of the convoy.\"\n\nAust looks at you as the ox looked at him.\n\n\"A pig. In a yoke.\"\n\n\"A sow the weight of your ox, with shoulders like a church door.\"\n\n\"...She'd root up every furrow she cut.\" But he has stopped turning the jar. \"My grandfather ploughed with a cow and a daughter. I suppose a pig is no worse than a daughter.\" He settles his back against the lorry. \"I can't go in there. They look at me and laugh, and I can't tell whether it is the friendly kind. You ask. I have eleven tokens and the harness, and I'll not be cheated twice in one week.\"",
+    "do": [
+     "quest_set('mq_dead_weight', 20)"
+    ],
+    "options": [
+     {
+      "text": "I'll ask.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "I GO ASK PIG LADY."
+     }
+    ]
+   },
+   "sow": {
+    "text": "Aust hears all of it. Then he gets up, which takes a while, and looks east over the bone rows to where something the size of a hay wagon is being walked up and down on a rope by a woman two heads taller than he is.\n\n\"That's her?\"\n\n\"That's Grit.\"\n\n\"She favours the off hind.\"\n\n\"So I'm told.\"\n\n\"So did the ox.\" He folds the harness over his arm. It wants letting out a hand's width at the collar, he says, and he is already working out where. Then he remembers the jar, and holds it out to you with the wax unbroken. The pale band shows on his ring finger.\n\n\"I'll not carry that home. Gundel would ask what it cost. You will know somebody who should not have it either. Pour it on the road, for all of me.\"",
+    "options": [
+     {
+      "text": "[Take the jar.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('mq_ash_draught', 1)",
+       "quest_set('mq_dead_weight', 120)"
+      ]
+     },
+     {
+      "text": "[Pour it out on the road.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('mq_jar_poured')",
+       "karma_add(1)",
+       "quest_set('mq_dead_weight', 120)"
+      ]
+     }
+    ]
+   },
+   "sold": {
+    "text": "Aust looks at the coins for a long time.\n\n\"That's a fifth of an ox,\" he says. \"The front fifth, if I'm let choose.\" But he takes them, and counts them into the harness pouch one at a time, like seed. \"It is a hired team for ploughing week, if anybody has one over, and a word with Haas about a mule on tick. It is not this.\" He holds out the jar. \"I think I knew the first day that I wasn't going to. A man likes to sit beside a thing for a while before he admits it.\"\n\nHe gets up, which takes a while, and takes the handcart by the shafts.\n\n\"If you drink it, do it lying down.\"",
+    "options": [
+     {
+      "text": "[Take the jar.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('mq_ash_draught', 1)",
+       "set_flag('mq_aust_paid')",
+       "quest_set('mq_dead_weight', 130)"
+      ]
+     }
+    ]
+   },
+   "lied": {
+    "text": "You take the jar, break the wax with your thumb, smell it, and make a face that you do not entirely have to invent.\n\n\"Pitch. Lamp oil. Soot, for the colour.\" You hold it under his nose. \"That is wagon grease, Aust.\"\n\nThe old man smells it. He has never smelled the draught before. Neither have you. He sits very still.\n\n\"Thirty-four years,\" he says at last, \"for wagon grease.\" He does not ask for it back. He gets up, which takes a while. \"I'd sooner it had killed me. Don't tell it on the Halden road. I have to sell turnips to those people.\"\n\nHe takes the cart by the shafts and goes south. He does not look at the camp, or at you.",
+    "options": [
+     {
+      "text": "[Keep the jar.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('mq_ash_draught', 1)",
+       "set_flag('mq_aust_lied')",
+       "karma_add(-2)",
+       "deed('lie')",
+       "quest_set('mq_dead_weight', 130)"
+      ]
+     }
+    ]
+   },
+   "lie_fail": {
+    "text": "\"Pitch,\" says Aust. \"I have tarred a roof every autumn since I could climb. That is not pitch.\" He takes the jar back out of your hands, gently. \"You want it for yourself. That's all right. Say so, and name a price.\"",
+    "options": [
+     {
+      "text": "[Start again.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "drink": {
+    "text": "\"Good,\" says Aust. \"Good.\" He does not break the wax yet. \"Sit there, then. Out of the wind.\"\n\nHe gets his thumbnail under the seal, and looks at you once more, in case you have thought of anything.",
+    "options": [
+     {
+      "text": "Not like that. Lie down. A third now, and the rest when I say.",
+      "to": "lived",
+      "if": "flag('mq_aust_heart')",
+      "skill": [
+       "medicine",
+       55
+      ]
+     },
+     {
+      "text": "Mara. Will you watch his heart?",
+      "to": "lived_mara",
+      "if": "comp_here('mara_voss')"
+     },
+     {
+      "text": "[Sit with him.]",
+      "to": "died",
+      "any": true,
+      "dumb_text": "[SIT WITH OLD MAN.]"
+     },
+     {
+      "text": "Wait. Put the wax back.",
+      "to": "hub",
+      "any": true,
+      "dumb_text": "NO. WAIT."
+     }
+    ]
+   },
+   "died": {
+    "text": "He drinks it in three swallows, makes the face of a man who has been sold bad beer, and sets the jar down neatly on the running board.\n\nFor a quarter of an hour nothing happens, and he tells you about the nine hectares: the wet corner, the stones that come up every spring like a crop.\n\nThen his colour rises. He flexes one hand and laughs out loud. He stands, takes the handcart by its axle and lifts it over his head, harness and all, and holds it there: an old man, delighted with himself, against a white sky.\n\n\"Gundel,\" he says, \"will have a fit.\"\n\nHe puts the cart down very carefully. He sits. He says: \"Oh.\" He lays his hand flat on his chest, like a man checking a pocket.\n\nThat is all. It takes less time than the ox did.\n\nUp at the stones the sentries have stopped talking. One of them touches a closed fist to his own chest, once.",
+    "options": [
+     {
+      "text": "[Put his coat over him.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('mq_dead_weight', 100)"
+      ]
+     }
+    ]
+   },
+   "lived": {
+    "text": "You make him lie in the cart bed with the harness under his head, and you break the wax yourself.\n\nA third. Then your fingers on his neck, counting, while his colour climbs and the sweat comes. When the pulse begins to stumble you make him wait, and he waits, grey and furious, gripping the cart rail until the wood creaks. Then it creaks louder. Then a piece of it comes away in his hand, and he looks at it with great interest.\n\nThe second third at noon. The last at dusk, when his heart has worked out what is being asked of it.\n\nBy dark Henning Aust is sitting up. His shirt has split along both shoulder seams. He is ravenous, and he is weeping, and he says the draught is doing both.\n\n\"Thirty-four years I was a middling sort of man.\" He closes his hand round the cart shaft, gently, as round a child's wrist. \"I shall have to be careful with the cups.\"",
+    "options": [
+     {
+      "text": "[Help him into the shafts.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "add_time(9)",
+       "quest_set('mq_dead_weight', 110)"
+      ]
+     }
+    ]
+   },
+   "lived_mara": {
+    "text": "Mara has his wrist before you have finished asking. She listens at his chest with her ear, for want of anything better, and her mouth goes thin.\n\n\"A valve. I have seen men with this heart carry a pack for twenty years, and I have seen them die on a staircase.\" She looks at the jar, then at you. \"I do not put this in people. I have spent two years not putting this in people.\"\n\n\"Nobody is putting it in me, Doctor,\" says Aust. \"I'm drinking it. I would only like not to die of it.\"\n\nA long moment.\n\n\"A third at a time,\" says Mara. \"Flat on your back. You do exactly as I say, or I walk.\"\n\nIt takes until dark. She does not let go of his pulse once. When it is over Henning Aust is sitting up in a shirt split down both shoulders, ravenous and weeping, and Mara is washing her hands in the dust as if there were water in it.\n\n\"He chose,\" she says to nobody. \"That is the whole difference. Write that down somewhere.\"",
+    "options": [
+     {
+      "text": "[Help him into the shafts.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "add_time(9)",
+       "quest_set('mq_dead_weight', 110)"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "mq_brakka": {
+  "name": "Brakka",
+  "portrait": "brute",
+  "start": [
+   {
+    "if": "quest('mq_dead_weight') == 20",
+    "to": "ask"
+   },
+   {
+    "if": "quest('mq_dead_weight') == 30",
+    "to": "wait"
+   },
+   {
+    "to": "idle"
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "text": [
+     {
+      "if": "flag('mq_aust_tusker')",
+      "text": "(The tusk-herd is scratching a young boar with her length of rib. There is a gap at the rail where the old sow used to stand.)\n\nGrit pulls for the old small one now. The runts say I sold a grandmother. I say a grandmother who works is not sold. She is lent to the dirt."
+     },
+     {
+      "if": "flag('mq_aust_dead')",
+      "text": "(The tusk-herd looks at you, and then south, toward the lorry, and then at you again.)\n\nThe old small one drank. We heard the cart come down. Big arms, small drum. The drum breaks. You sat with him. That is something. It is not much."
+     },
+     "(A woman of the Ashborn, two heads taller than you, leans on the pen rail and scratches a tusker behind the ear with a length of cattle rib. She looks at you once, to see whether you are food for them, and decides that you are not.)\n\nPen. Mine. They bite small ones. Not from hunger. From interest."
+    ],
+    "options": [
+     {
+      "text": "What are they for?",
+      "to": "for",
+      "any": true,
+      "dumb_text": "BIG PIGS! WHAT PIGS DO?"
+     },
+     {
+      "text": "I'll keep my hands in.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "BYE, PIG LADY."
+     }
+    ]
+   },
+   "for": {
+    "text": "Pull. Carry. Dig. Eat what we will not. When old, feed us. A tusker is the only thing on this road that wastes nothing. (She raps the nearest one on the skull with the rib. It leans into it.) This is Grit. Grit pulls the bone sledge. Grit is old and slow and cleverer than the runts.",
+    "options": [
+     {
+      "text": "I'll leave you to them.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "BYE, GRIT."
+     }
+    ]
+   },
+   "ask": {
+    "text": "(The tusk-herd hears the whole of it: the old man, the ox, the furrow, the jar. Her face does not change. The sow beside her goes on eating something that crunches.)\n\nThe old small one on the lorry. We watched. Two days he holds the Ash-Mother's cup and does not drink. Lugg said: afraid. I said: no, counting. (She taps her temple with the rib.) Why does he want what the runts get?\n\n...To pull. Hah. (It is a real laugh, and the sentries look round.) He walks two days to be made an ox. Give him an ox. Grit is old. Grit pulls. What do you put in my hand for Grit?",
+    "options": [
+     {
+      "text": "Sixty tokens. In your hand.",
+      "to": "paid",
+      "cost": 60
+     },
+     {
+      "text": "Walk her for me first. ...That is not age. That is a splinter in the cleft of the off hind.",
+      "to": "vet",
+      "skill": [
+       "animals",
+       40
+      ],
+      "fail": "vet_fail"
+     },
+     {
+      "text": "Drum went down in the ring of stones, and I was the one standing. Ask the ring what I am owed.",
+      "to": "respect",
+      "if": "flag('bf_respect')"
+     },
+     {
+      "text": "Nothing in your hand today. A cart of turnips at the south stones every autumn, for as long as she lives.",
+      "to": "tithe",
+      "skill": [
+       "persuasion",
+       45
+      ],
+      "fail": "tithe_fail"
+     },
+     {
+      "text": "OLD MAN SAD. PIG STRONG. PIG GO WITH OLD MAN. OLD MAN BRING TURNIPS.",
+      "to": "plain",
+      "dumb": true
+     },
+     {
+      "text": "I have to think about it.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "I THINK. THINK IS SLOW."
+     }
+    ]
+   },
+   "ask2": {
+    "text": "(She waits. So does the sow.)\n\nA thing in my hand. For Grit.",
+    "options": [
+     {
+      "text": "Sixty tokens. In your hand.",
+      "to": "paid",
+      "cost": 60
+     },
+     {
+      "text": "Walk her for me first. ...That is not age. That is a splinter in the cleft of the off hind.",
+      "to": "vet",
+      "skill": [
+       "animals",
+       40
+      ],
+      "fail": "vet_fail"
+     },
+     {
+      "text": "Drum went down in the ring of stones, and I was the one standing. Ask the ring what I am owed.",
+      "to": "respect",
+      "if": "flag('bf_respect')"
+     },
+     {
+      "text": "Nothing in your hand today. A cart of turnips at the south stones every autumn, for as long as she lives.",
+      "to": "tithe",
+      "skill": [
+       "persuasion",
+       45
+      ],
+      "fail": "tithe_fail"
+     },
+     {
+      "text": "OLD MAN SAD. PIG STRONG. PIG GO WITH OLD MAN. OLD MAN BRING TURNIPS.",
+      "to": "plain",
+      "dumb": true
+     },
+     {
+      "text": "I have to think about it.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "I THINK. THINK IS SLOW."
+     }
+    ]
+   },
+   "paid": {
+    "text": "(She weighs them in her palm rather than counting, and is satisfied.)\n\nSixty small-people coins for an old sow. Nokk will be sick. (She loops a rope through the ring in Grit's nose and puts the end in your hand. The sow looks at you. You have been looked at more kindly by sentries.) Tell the old one: she pulls for mash, not for the stick. Hit her and she sits down. Then he has no ox, and a pig sitting on his plough.",
+    "do": [
+     "set_flag('mq_sow_ok')",
+     "quest_set('mq_dead_weight', 30)"
+    ],
+    "options": [
+     {
+      "text": "Mash, not the stick.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "vet": {
+    "text": "(You get the sow's hind leg up between your knees, which is like lifting a gatepost that resents it, and dig a splinter of rib as long as your finger out of the cleft. Grit screams once, like a brake, and then puts the foot down flat for the first time in a season.)\n\n(The tusk-herd watches the sow walk a circle. Sound.)\n\nHm. A small one with pig hands. (She puts the rope in yours.) I take no coin from one who mends my beast. Take her. Tell the old one: mash, not the stick. Hit her and she sits down.",
+    "do": [
+     "set_flag('mq_sow_ok')",
+     "quest_set('mq_dead_weight', 30)"
+    ],
+    "options": [
+     {
+      "text": "I'll tell him.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "vet_fail": {
+    "text": "(You walk round the sow, looking wise. The sow walks round you, looking wiser. At the second circuit she leans on you, and you sit down in something.)\n\n(Brakka does not laugh. The sentries do.)\n\nPut a thing in my hand, small one. Not your hands on my pig.",
+    "options": [
+     {
+      "text": "[Get up.]",
+      "to": "ask2",
+      "any": true
+     }
+    ]
+   },
+   "respect": {
+    "text": "(She looks you over again, as she did the first time, and arrives at a different answer.)\n\nThe ring says. I was there. Drum is my sister's son, and he needed it. (She loops the rope through Grit's nose ring and puts the end in your hand.) Take her. Mash, not the stick.",
+    "do": [
+     "set_flag('mq_sow_ok')",
+     "quest_set('mq_dead_weight', 30)"
+    ],
+    "options": [
+     {
+      "text": "Mash, not the stick.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "tithe": {
+    "text": "(She thinks about turnips for some time.)\n\nTurnips keep. Coin does not feed a sow. Every autumn, at the south stones, until Grit is bones. If the cart does not come, I come. (She puts the rope in your hand and closes your fingers round it with her own, which is like being shut in a door, gently.) Tell him that part twice.",
+    "do": [
+     "set_flag('mq_sow_ok')",
+     "quest_set('mq_dead_weight', 30)",
+     "set_flag('mq_turnip_tithe')"
+    ],
+    "options": [
+     {
+      "text": "I'll tell him twice.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "tithe_fail": {
+    "text": "Promises. Small ones are rich in promises. The door was a promise. (She goes back to scratching the sow.) Put a thing in my hand.",
+    "options": [
+     {
+      "text": "[Think again.]",
+      "to": "ask2",
+      "any": true
+     }
+    ]
+   },
+   "plain": {
+    "text": "(The tusk-herd looks at you for a long moment. Then she looks over at the sentries, to see whether they heard it too.)\n\nThat is how Ashborn ask. No sideways. No small-people rope in the words. (She loops a rope through the sow's nose ring and puts the end in your hand.) Turnips. At the south stones. In the cold moon. I will know your face again. It is an easy face.",
+    "do": [
+     "set_flag('mq_sow_ok')",
+     "quest_set('mq_dead_weight', 30)",
+     "set_flag('mq_turnip_tithe')"
+    ],
+    "options": [
+     {
+      "text": "GOOD PIG. COME, PIG.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "Grit waits. The old one waits. Only you walk about. (She jerks her chin south, toward the lorry.)",
+    "options": [
+     {
+      "text": "I'm going.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "mq_ricarda": {
+  "name": "Ricarda Thoma",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "not flag('mq_met_ricarda')",
+    "to": "first"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A woman sits on the bench outside the grey tent with a boy of ten or so pressed against her side. Her hands are black to the wrist with something that will never wash out. The boy wears a man's hat pulled down to his nose, at midday.\n\nShe has seen you look at the hat.\n\n\"He is next but two,\" she says, as if you had asked. \"Tomorrow, first light. Children before noon.\" Then, because you are still standing there: \"Ricarda Thoma. Charcoal. We burn in the birch cuts north of the junction. You'll have bought from us, if you have bought at all. People do. They don't look up while they do it.\"",
+    "do": [
+     "set_flag('mq_met_ricarda')"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "why",
+      "any": true
+     }
+    ]
+   },
+   "why": {
+    "text": "\"His eyes.\" She lifts the hat brim with one finger. The boy looks at you. From lid to lid his eyes are black, and where the daylight catches them something at the back throws it straight out again, green-gold, like a cat on a wall.\n\nHe pulls the hat down himself.\n\n\"Eleven of us on the Dusk Row have them. My mother had them. The kilns want watching at night, so it suited. It does not suit the census.\" She says the next part as if reading it. \"A visible deviation is Form 9. Form 9 draws no ration book. No book: no flour in a short winter, no school, no doctor, and a seat at the back of everything. The Stabsarzt takes the bright part out. Then Jonte has a book, and so have I, and he sits where he likes.\"\n\nThe boy says, into her sleeve: \"I don't want to sit anywhere.\"",
+    "do": [
+     "set_flag('mq_know_row')",
+     "quest_set('mq_corrective', 10)"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": "Ricarda keeps one hand on the boy's shoulder. She has the look of a woman holding a place in a queue.",
+    "options": [
+     {
+      "text": "What does the surgeon take out, exactly?",
+      "to": "what",
+      "once": true
+     },
+     {
+      "text": "What does Jonte want?",
+      "to": "boy",
+      "once": true
+     },
+     {
+      "text": "BOY SEES IN DARK. THAT IS GOOD THING. WHY CUT OUT GOOD THING?",
+      "to": "home_plain",
+      "dumb": true,
+      "if": "quest('mq_corrective') < 100"
+     },
+     {
+      "text": "Here is your short winter. Sixty tokens. Take him home.",
+      "to": "home_coin",
+      "if": "quest('mq_corrective') < 100",
+      "cost": 60
+     },
+     {
+      "text": "A ration book is a line on a list at Halden. They will not stop at one boy from the Row.",
+      "to": "home_talk",
+      "if": "quest('mq_corrective') < 100",
+      "skill": [
+       "persuasion",
+       50
+      ],
+      "fail": "talk_fail"
+     },
+     {
+      "text": "[Let her see your eyes.] I work. I eat. Nobody corrected me.",
+      "to": "home_eyes",
+      "if": "quest('mq_corrective') < 100 and has_mut('nightglass_eyes')"
+     },
+     {
+      "text": "[Show her the ledger.] Thirty-one pairs, packed in ice. Read the last page.",
+      "to": "home_ledger",
+      "if": "quest('mq_corrective') < 100 and has_item('mq_eye_ledger')"
+     },
+     {
+      "text": "He will eat this winter. That is not nothing. Go through with it.",
+      "to": "go_on",
+      "if": "quest('mq_corrective') < 100",
+      "any": true,
+      "dumb_text": "BOY NEEDS BREAD. LET DOCTOR DO IT."
+     },
+     {
+      "text": "I'll come back.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "I GO NOW."
+     }
+    ]
+   },
+   "what": {
+    "text": "\"The bright layer at the back. And the lens, because he says it has grown round the wrong way.\" She has made the surgeon say it twice; you can tell. \"He'll see daylight after. Not well. Like through the bottom of a milk bottle, the orderly said, when the Stabsarzt wasn't by. And at night, nothing. Like you people.\"\n\nShe looks at the tent flap.\n\n\"I can't picture nothing. I have tried. I shut my eyes and it is still not nothing.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "boy": {
+    "text": "\"He is ten. He wants a dog and to stay up.\" Her hand tightens on the boy's shoulder. \"Ask him, if you like. He'll tell you he finds the goats. He does find the goats. I can't feed him on goats he has found.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "talk_fail": {
+    "text": "\"They know where the Row is,\" says Ricarda. \"They have always known. We sell them charcoal.\" She is not angry; she has been through this with herself. \"A list that feeds him is a better list than none. Say something I have not said to myself at three in the morning.\"",
+    "options": [
+     {
+      "text": "[Think again.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "home_plain": {
+    "text": "Ricarda opens her mouth to explain about the census and the flour, and finds she cannot make it come out in an order that answers you.\n\n\"Because,\" she says. \"Because they...\"\n\nThe boy has pushed his hat back. He is looking up at her and waiting too.\n\n\"Jonte. Do you want the doctor to do it?\"\n\n\"No.\"\n\n\"Why didn't you say?\"\n\n\"You didn't ask. You said I was next but two.\"",
+    "goto": "home"
+   },
+   "home_coin": {
+    "text": "She looks at the coins and then at you, to see what is being bought.\n\n\"It is not sixty tokens,\" she says. \"It is this winter. There is one after.\" But her hand has already closed. \"After that he's eleven, and can swing a billet axe, and I shall think again. A winter is a long time to keep your eyes.\"",
+    "goto": "home"
+   },
+   "home_talk": {
+    "text": "You say it flatly: a ration book is a card in a drawer at Halden, and the drawer has a clerk. This year the clerk sends a tent. A list of eleven with one ticked off is a list of ten still to do.\n\nRicarda listens to the end.\n\n\"I thought I was buying him out of it,\" she says slowly. \"I was writing the rest of us in.\"",
+    "goto": "home"
+   },
+   "home_eyes": {
+    "text": "You look at her, in the full light, and let it catch.\n\nRicarda Thoma has seen that flash every day of her life, in her mother's face, her brother's, her own in a bucket of water. She has never once seen it on somebody walking in off the west road with a pack and a weapon and nobody's hand on their shoulder.\n\n\"And they sell to you,\" she says. \"At the stalls. To your face.\"\n\n\"They look up, too.\"\n\nThe boy has turned right round on the bench.",
+    "goto": "home"
+   },
+   "home_ledger": {
+    "text": "She cannot read much. She can read numbers, and the word Halden, thirty-one times, and she can read the last line with her finger: THOMA, J., m, 10, and then a dash where the grade will go.\n\n\"Iced,\" she says. \"Like fish.\"\n\nYou read her the standing instruction. You read her the pencilled line at the foot.\n\n\"A commendation.\" Her voice is quite level. \"Some lance corporal walks his rounds with my mother's eyes in his head and gets a commendation, and Jonte gets a grey card and a stick to feel the road with.\"",
+    "goto": "home"
+   },
+   "home": {
+    "text": "Ricarda looks at the tent for a long moment: the square knot in the flap, the grey banner, the neat table with its covered tray.\n\nThen she stands, and the boy stands with her as if they were one animal.\n\n\"Next but two,\" she says. \"Let them be next but one.\" She takes his hat off, in broad daylight, in front of the gate guard and the orderly and the whole west road, and puts it on her own head. The boy screws his eyes shut against the noon and then, slowly, opens them.\n\n\"If it is a short winter I shall think of you,\" she says. \"I don't know yet what I'll think.\"\n\nThey go north along the wall, not hurrying. The orderly makes a mark on his list.",
+    "options": [
+     {
+      "text": "[Watch them go.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('mq_corrective', 110)"
+      ]
+     }
+    ]
+   },
+   "go_on": {
+    "text": "\"Yes,\" says Ricarda. \"That is what I say to myself. Then I say it again.\" She lets out a breath she seems to have been holding since the birch cuts. \"He holds still better for a stranger. He thinks he has to be brave in front of them. Will you stay until first light?\"",
+    "options": [
+     {
+      "text": "[Stay until first light.]",
+      "to": "corrected",
+      "any": true,
+      "do": [
+       "quest_set('mq_corrective', 100)"
+      ]
+     },
+     {
+      "text": "Let me think again.",
+      "to": "hub",
+      "any": true,
+      "dumb_text": "WAIT. I THINK MORE."
+     }
+    ]
+   },
+   "corrected": {
+    "text": "First light. The orderly ties back the tent flap. Dr. Ilgner washes his hands for exactly as long as he always does.\n\nJonte walks in by himself, which is the worst part, and climbs on to the table without being lifted. He looks at the lamp, and then at the last of the dark in the corners of the tent, where he can see everything and you can see nothing. He looks at it for as long as they let him.\n\n\"Count back from ten,\" says the Stabsarzt.\n\n\"I can count from a hundred.\"\n\n\"Then do.\"\n\nHe gets to eighty-eight.\n\nIt takes forty minutes. When the boy is carried out his face is half bandage, and Ricarda has a ration book in each hand: grey card, stamped, still warm from the press. She keeps turning them over to make sure there are two.\n\nThe orderly carries a small steel box round to the case behind the tent, and turns the key.",
+    "do": [
+     "wait_until(6)",
+     "add_time(1)"
+    ],
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "mq_jonte": {
+  "name": "Jonte Thoma",
+  "portrait": "m_villager",
+  "start": "start",
+  "nodes": {
+   "start": {
+    "text": "The boy does not lift the hat. He tips his head back instead, so as to look at you from under the brim, and you get the green-gold flash again.\n\n\"You've got day eyes,\" he says. It is not rude. It is how you might say: you've got a limp.",
+    "options": [
+     {
+      "text": "What is the dark like, for you?",
+      "to": "dark",
+      "once": true
+     },
+     {
+      "text": "YOU SEE IN DARK? I FALL IN HOLES IN DARK.",
+      "to": "holes",
+      "dumb": true
+     },
+     {
+      "text": "Do you want the doctor to change them?",
+      "to": "want",
+      "any": true,
+      "dumb_text": "YOU WANT DOCTOR FIX EYES?"
+     },
+     {
+      "text": "[Crouch, and look at him properly.]",
+      "to": "same",
+      "if": "has_mut('nightglass_eyes')",
+      "once": true
+     },
+     {
+      "text": "Keep your hat on.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "NICE HAT."
+     }
+    ]
+   },
+   "dark": {
+    "text": "\"It isn't dark. That's only what you call it.\" He thinks. \"It's like day with the colour let out. Everything is still there. The kilns have colour, at night, and stars, and people's faces a bit. Lamps hurt.\" A pause. \"When the goats get out, I find them. Uncle Bero can't. He walks into the pond.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "start",
+      "any": true
+     }
+    ]
+   },
+   "holes": {
+    "text": "For the first time the boy laughs. \"Everybody does. You all walk like this.\" He holds both arms out in front of him and pats the air. \"I could hold your sleeve. At night. If you wanted to go somewhere.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "start",
+      "any": true
+     }
+    ]
+   },
+   "want": {
+    "text": "He looks at his mother's hand on his shoulder, not at her face.\n\n\"Mama wants the book.\" Then, very low: \"He has a box that hums. He looked in my eyes with a light and counted them. He said: two. He wrote it down. Then he counted them again.\" He pulls the hat lower. \"I'd see the goats in the day. I suppose. If they got out in the day.\"",
+    "do": [
+     "set_flag('mq_jonte_asked')"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "start",
+      "any": true
+     }
+    ]
+   },
+   "same": {
+    "text": "You crouch and look at him, and he looks at you, and for a moment the two of you throw the same piece of daylight back and forth.\n\nThe hat comes off. He has forgotten he was holding it on.\n\n\"You're grown,\" he says. \"You're grown up, and you've still got them.\" He turns round on the bench. \"Mama. Mama, look. They don't fall out.\"",
+    "options": [
+     {
+      "text": "[Stand up.]",
+      "to": "start",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "mq_ilgner": {
+  "name": "Stabsarzt Dr. Ilgner",
+  "portrait": "m_scientist",
+  "start": [
+   {
+    "if": "quest('mq_corrective') == 130",
+    "to": "partner"
+   },
+   {
+    "if": "quest_done('mq_corrective')",
+    "to": "done"
+   },
+   {
+    "if": "not flag('mq_met_ilgner')",
+    "to": "first"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": [
+     {
+      "if": "has_mut('nightglass_eyes')",
+      "text": "A grey tent with its flap tied back in a square knot. Inside: a table under a white sheet, a tray under a second sheet, a lamp with a reflector. The man at the basin washes his hands by the clock.\n\nHe looks at your eyes. He does not flinch and he does not stare; he looks at them as a joiner looks at another man's dovetail.\n\n\"Bilateral. Fully expressed. Late onset, or you were very well hidden.\" He dries each finger separately. \"Stabsarzt Dr. Ilgner, Health Directorate, Correction Post Seven. You have not come to be corrected. People who come for that stand at the corner of the wall for a day first. But the offer is open, and I am told my hands are good.\""
+     },
+     {
+      "if": "visible_mut()",
+      "text": "A grey tent with its flap tied back in a square knot. Inside: a table under a white sheet, a tray under a second sheet, a lamp with a reflector. The man at the basin washes his hands by the clock.\n\nHe takes in what shows on you in one look, and files it.\n\n\"Not ocular. Not my post's business, then, though I could give you the address of the post whose business it is.\" He dries each finger separately. \"Stabsarzt Dr. Ilgner, Health Directorate, Correction Post Seven. What can I do for you?\""
+     },
+     "A grey tent with its flap tied back in a square knot. Inside: a table under a white sheet, a tray under a second sheet, a lamp with a reflector. The man at the basin washes his hands by the clock, and dries each finger separately.\n\n\"Stabsarzt Dr. Ilgner, Health Directorate, Correction Post Seven.\" He does not offer the hand. \"You are not a patient. You walked straight up to the tent. Patients stand at the corner of the wall for a day first. What can I do for you?\""
+    ],
+    "do": [
+     "set_flag('mq_met_ilgner')",
+     "quest_set('mq_corrective', 10)"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": "Dr. Ilgner waits. He has the stillness of a man who is paid to hold a knife steady.",
+    "options": [
+     {
+      "text": "What do you correct here?",
+      "to": "what",
+      "once": true,
+      "any": true,
+      "dumb_text": "WHAT YOU DO IN TENT?"
+     },
+     {
+      "text": "A third of his sight. You blind a child by two thirds and write 'corrected'.",
+      "to": "blind",
+      "once": true
+     },
+     {
+      "text": "Where do the parts go, afterwards?",
+      "to": "waste",
+      "if": "not flag('mq_know_ice')"
+     },
+     {
+      "text": "BOX BEHIND TENT IS COLD. WHY COLD? YOU KEEP THE EYES?",
+      "to": "ice",
+      "dumb": true,
+      "if": "not flag('mq_know_ice')"
+     },
+     {
+      "text": "[Read the ledger aloud, to the bench and the corner of the wall.]",
+      "to": "expose",
+      "if": "quest('mq_corrective') < 100 and flag('mq_know_ice') and not flag('mq_thoma_gone') and has_item('mq_eye_ledger')",
+      "any": true,
+      "dumb_text": "[READ BOOK OUT LOUD. SLOW. EVERY NUMBER.]"
+     },
+     {
+      "text": "[Raise your voice.] Thoma! Come and hear where your son's eyes are going.",
+      "to": "expose",
+      "if": "quest('mq_corrective') < 100 and flag('mq_know_ice') and not flag('mq_thoma_gone') and not has_item('mq_eye_ledger')",
+      "skill": [
+       "persuasion",
+       45
+      ],
+      "fail": "expose_fail"
+     },
+     {
+      "text": "There are eleven of them north of the junction. They call it the Dusk Row.",
+      "to": "row",
+      "if": "quest('mq_corrective') < 100 and flag('mq_know_row')",
+      "any": true,
+      "dumb_text": "MANY MORE DARK-EYES. NORTH. I KNOW WHERE."
+     },
+     {
+      "text": "Could you cut something out of me?",
+      "to": "self",
+      "if": "mut_count() > 0",
+      "any": true,
+      "dumb_text": "CAN YOU FIX ME TOO?"
+     },
+     {
+      "text": "I am a member of the Directorate. Your case key, Stabsarzt. Call it an inspection.",
+      "to": "inspect",
+      "if": "member('directorate') and not has_item('mq_case_key') and not has_item('mq_eye_ledger')"
+     },
+     {
+      "text": "I have an unregistered child here. No number. She was never counted.",
+      "to": "mette",
+      "if": "flag('mq_mette_along') and quest('mq_night_light') == 20",
+      "tag": "CRUEL"
+     },
+     {
+      "text": "Nothing. Carry on.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "BYE, DOCTOR."
+     }
+    ]
+   },
+   "what": {
+    "text": "\"Deviations of the eye, at this post. The reflecting layer behind the retina, and the lens that has grown to serve it. Both come out. The patient keeps useful day sight; I put it at a third.\" He is exact about the third. \"In exchange the patient ceases to be a deviation. Form 9 is withdrawn. A ration book is issued. Nobody starves in the Directorate.\"\n\nHe glances at the list on the orderly's knee.\n\n\"Tomorrow, first light: Thoma, J., ten years, bilateral.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "blind": {
+    "text": "\"I write what the form has a box for.\" He is not angry. \"Consider what else I am offered. Form 9 and the Lower Ward: for a boy of ten, for life. I have walked the Lower Ward. I prefer my tent.\" He folds the towel in three. \"I did not write the law that makes his eyes a matter for the census. I am the part of it that hurts least. Somebody has to be that part, and it had better be somebody who can cut.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "waste": {
+    "text": "\"Clinical waste is incinerated,\" says Dr. Ilgner.\n\nBehind the tent, the orderly is tipping a bucket of grey ice from the Slip Road's cellar into a steel case.",
+    "options": [
+     {
+      "text": "Your orderly ices that case twice a day. Nobody ices ash.",
+      "to": "ice",
+      "attr": [
+       "PER",
+       7
+      ]
+     },
+     {
+      "text": "A tapetum is dead in an hour unless it is chilled. You have a chilled case, Stabsarzt.",
+      "to": "ice",
+      "skill": [
+       "medicine",
+       50
+      ]
+     },
+     {
+      "text": "I see.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "ice": {
+    "text": "For the first time he takes longer than the question needs.\n\n\"The Health Directorate holds that what has grown can be understood,\" says Ilgner. \"Understood, and reproduced under supervision. A picket who can see at night without a lamp is worth eight who cannot. The material goes to Halden, graded, on ice. Six grafts have been attempted. Two are holding.\"\n\nHe meets your eye.\n\n\"Yes. I know how it sounds. The same eye that is Form 9 in a charcoal burner's son is a commendation in a sentry. The difference is a signature. In the Directorate the difference is always a signature. It is all in my ledger; I keep it properly. Nobody has ever asked to read it.\"",
+    "do": [
+     "set_flag('mq_know_ice')",
+     "quest_advance('mq_corrective', 20)"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "inspect": {
+    "text": "He looks at you for the space of one breath, deciding whether an inspector would look like this. Then he decides that it is not his decision.\n\n\"The key is on its nail. The ledger is in the lid of the case, in the ice. You will find it in order.\" A pause. \"There is a pencilled line on the last page. I ruled it through. I should be obliged if the inspection noted that I ruled it through.\"",
+    "do": [
+     "give('mq_case_key', 1)"
+    ],
+    "options": [
+     {
+      "text": "[Take the key.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "expose_fail": {
+    "text": "You raise your voice, and the west road hears most of it. Ricarda Thoma hears all of it.\n\nShe does not get up.\n\n\"They can have them,\" she says, across the trampled grass. \"They can make soup of them. He needs the book more than he needs to know where his eyes went.\" And to the boy: \"Sit still.\"\n\nThe families at the corner of the wall look at their feet. Nobody leaves. It is only something a stranger said.\n\n\"You will want it in writing,\" says Dr. Ilgner quietly. \"People do.\"",
+    "options": [
+     {
+      "text": "[Lower your voice.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "expose": {
+    "text": [
+     {
+      "if": "has_item('mq_eye_ledger')",
+      "text": "You do not shout. You read.\n\nNumber, sex, age, grade, disposition. One: female, thirty-four, B, Halden, iced. Two: male, nine, A, Halden, iced. By the fourth entry Ricarda Thoma is on her feet. By the twelfth the families from the corner of the wall have come close enough to hear, holding their children by the collar.\n\nYou read the standing instruction. You read: grafts attempted, six; holding, two; recipients commended in orders. You read the pencilled line.\n\nDr. Ilgner does not try to stop you. When you have finished he says, to nobody in particular: \"It is accurate.\"\n\nThe bench is empty. By noon the corner of the wall is empty too. The orderly looks at a list with no names left on it, and then begins, without being told, to pull the tent pegs.\n\n\"No patients, no post,\" he says. \"That's regulations.\""
+     },
+     "You say it loudly and you say it plainly, and this time you have the surgeon's own words to say it with: graded, iced, six grafts, two holding. You point at the case.\n\nRicarda Thoma is on her feet. The families from the corner of the wall have come close enough to hear, holding their children by the collar. Somebody asks the orderly if it is true. The orderly looks at the Stabsarzt.\n\n\"It is accurate,\" says Dr. Ilgner.\n\nThe bench is empty. By noon the corner of the wall is empty too. The orderly looks at a list with no names left on it, and then begins, without being told, to pull the tent pegs.\n\n\"No patients, no post,\" he says. \"That's regulations.\""
+    ],
+    "options": [
+     {
+      "text": "[Give the surgeon his ledger back.]",
+      "to": "end",
+      "if": "has_item('mq_eye_ledger')",
+      "any": true,
+      "do": [
+       "take('mq_eye_ledger', 1)",
+       "quest_set('mq_corrective', 120)"
+      ]
+     },
+     {
+      "text": "[Keep the ledger. Somebody at Halden should read it too.]",
+      "to": "end",
+      "if": "has_item('mq_eye_ledger')",
+      "any": true,
+      "do": [
+       "set_flag('mq_ledger_kept')",
+       "quest_set('mq_corrective', 120)"
+      ]
+     },
+     {
+      "text": "[Leave him to his packing.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('mq_corrective', 120)"
+      ]
+     }
+    ]
+   },
+   "row": {
+    "text": "Dr. Ilgner picks up his pen. He does not look pleased. He looks like a man who has been handed a larger job.\n\n\"Location?\" And, when you hesitate: \"The Health Directorate pays a finder's fee of eight tokens for each deviation brought to correction. Eleven: eighty-eight tokens, payable on report. I am obliged to tell you that a section does not ask twice, and does not issue hats.\"\n\nOn the bench, twenty paces off, Ricarda Thoma is watching your mouth.",
+    "options": [
+     {
+      "text": "[Tell him where the birch cuts are.]",
+      "to": "purge",
+      "any": true
+     },
+     {
+      "text": "No. Forget that I spoke.",
+      "to": "hub",
+      "any": true,
+      "dumb_text": "NO. I FORGOT WHERE."
+     }
+    ]
+   },
+   "purge": {
+    "text": "You tell him: the old motorway cutting, the birch cuts, the kilns you can smell from the road. He writes it in a round, clear hand, and blots it.\n\n\"Pruss. Signal Halden for a section. Eleven, mixed ages.\"\n\nRicarda Thoma has not heard the words. She has seen your hand point north.\n\nShe does not run. She pulls the hat down over her son's eyes with both hands and holds it there.\n\nIlgner counts eighty-eight tokens on to the white sheet in stacks of eight, and squares the stacks with the side of his finger.\n\n\"You will be told this was a cruel thing,\" he says. \"It was a lawful one. I find I can no longer tell the two apart, which may be why they sent me to a tent.\"",
+    "options": [
+     {
+      "text": "[Take the money.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('mq_corrective', 130)"
+      ]
+     }
+    ]
+   },
+   "self": {
+    "text": "He looks you over, front and back, without touching.\n\n\"This post is equipped for eyes. Anything else I can only cut, and a field cut is a field cut: two hours, and you will not enjoy the week after. No charge beyond the dressings.\" He turns back the sheet on the table. \"A ration book is issued. You will be on the list at Halden by the end of the month. People forget that part, and then they are surprised.\"",
+    "options": [
+     {
+      "text": "[Lie down on the table.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "mut_clinic(0.1)"
+      ]
+     },
+     {
+      "text": "Not today.",
+      "to": "hub",
+      "any": true,
+      "dumb_text": "NO. I KEEP ME."
+     }
+    ]
+   },
+   "partner": {
+    "text": "\"The section arrived on the third day,\" says Dr. Ilgner. He does not look up from the basin. \"Eleven located. Nine corrected. Two resisted correction.\" He dries each finger separately. \"Your fee was paid. I do not think we have further business.\"",
+    "options": [
+     {
+      "text": "[Leave.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "done": {
+    "text": [
+     {
+      "if": "flag('mq_jonte_corrected')",
+      "text": "\"Thoma, J. Uneventful. He counted from a hundred, and reached eighty-eight.\" Dr. Ilgner dries each finger separately. \"He asked me afterwards whether it was still dark in the corners. I said that I did not know. It was the truth.\""
+     },
+     "\"One fewer on the list.\" Dr. Ilgner glances at the empty bench. \"I do not pursue. It is a post, not a patrol. If she changes her mind, I am here until the thirtieth.\""
+    ],
+    "options": [
+     {
+      "text": "Could you cut something out of me?",
+      "to": "self",
+      "if": "mut_count() > 0",
+      "any": true,
+      "dumb_text": "CAN YOU FIX ME TOO?"
+     },
+     {
+      "text": "I have an unregistered child here. No number. She was never counted.",
+      "to": "mette",
+      "if": "flag('mq_mette_along') and quest('mq_night_light') == 20",
+      "tag": "CRUEL"
+     },
+     {
+      "text": "[Leave.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "mette": {
+    "text": "Dr. Ilgner looks over his spectacles at the hooded shape behind you, and sighs, and reaches for a Form 9.\n\n\"Name. Age. Deviation. Mittens off, please.\"\n\nMette looks at you. You nod. She takes off one mitten.\n\nThe lamp on the folding table stands up in its glass. The orderly's counter, on its hook, gives one click and stops, with its needle against the pin.\n\nDr. Ilgner puts the Form 9 down again, very gently, as a man puts down a cup he has decided not to drink from.\n\n\"Pruss. Turn the lamp down. Right down.\" He looks at the child for some time in her own light. \"No. Not corrective. Nobody is going to correct this.\" He is already writing, on quite another kind of paper. \"A rider to Halden, tonight. The Lower Ward. For the personal attention of.\"\n\nHe remembers you.\n\n\"The finder's fee for an unregistered minor is ten. I am authorised to say sixty, and that you were never here.\"",
+    "options": [
+     {
+      "text": "[Take the sixty.]",
+      "to": "mette_sold"
+     },
+     {
+      "text": "No. Mitten on, Mette. We are leaving. And you saw a girl with a lantern, Doctor.",
+      "to": "mette_back",
+      "skill": [
+       "intimidation",
+       40
+      ],
+      "fail": "mette_stuck"
+     },
+     {
+      "text": "[Pick her up and walk.]",
+      "to": "mette_back",
+      "attr": [
+       "STR",
+       6
+      ],
+      "fail": "mette_stuck"
+     }
+    ]
+   },
+   "mette_sold": {
+    "text": "Pruss writes out a ration book. Under NAME he puts WEAVER, M. Under NUMBER, for the first time in her life, he puts a number.\n\nMette holds it in both mittens. Nobody has ever given her a book.\n\n\"Is this so Mama can find me?\"\n\n\"It is so that everybody can,\" says Dr. Ilgner, not unkindly. He is a correct man.\n\nShe is still looking back at you when the orderly lets down the flap of the tent. After that there is only the light, coming through the canvas, in the shape of a child.",
+    "options": [
+     {
+      "text": "[Count the money.]",
+      "to": "end",
+      "do": [
+       "set_flag('mq_mette_along', false)",
+       "quest_set('mq_night_light', 130)"
+      ]
+     }
+    ]
+   },
+   "mette_back": {
+    "text": "Dr. Ilgner weighs it: a rider to Halden, against a stranger at arm's length with a hand on a child's shoulder and nothing to lose.\n\n\"A girl with a lantern,\" he agrees, at last. \"Pruss, you saw a lantern.\"\n\n\"Sir.\"\n\nHe goes on looking after her, all the same, until you are through the gate. He is a man who has seen the one interesting thing of his career, and has been told that it was a lantern.",
+    "options": [
+     {
+      "text": "[Go. Quickly.]",
+      "to": "end",
+      "do": [
+       "set_flag('mq_ilgner_saw')"
+      ]
+     }
+    ]
+   },
+   "mette_stuck": {
+    "text": "Pruss is between you and the road before you have turned. He is not rough about it. He is simply there, as a gatepost is there.\n\n\"The child is the property of the Count as of this minute,\" says Dr. Ilgner. \"You may have the sixty or you may have nothing. I recommend the sixty. She will be fed. She will, I assure you, be extremely well looked after.\"",
+    "options": [
+     {
+      "text": "[Take the sixty.]",
+      "to": "mette_sold"
+     },
+     {
+      "text": "[Draw.]",
+      "to": "end",
+      "tag": "ATTACK",
+      "do": [
+       "set_hostile('mq_post')",
+       "start_combat('mq_post')"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "mq_pruss": {
+  "name": "Orderly Pruss",
+  "portrait": "m_soldier",
+  "start": "start",
+  "nodes": {
+   "start": {
+    "text": "The orderly sits on an upturned bucket by the tent ropes, sharpening a pencil with a scalpel. He has a list on his knee: names, ages, a column of ticks.\n\n\"Post's open sunrise to noon. Children before noon. If you're not on the list, you're in the way.\"",
+    "options": [
+     {
+      "text": "How many has he done?",
+      "to": "count",
+      "once": true,
+      "any": true,
+      "dumb_text": "HOW MANY EYES?"
+     },
+     {
+      "text": "What is in the case behind the tent?",
+      "to": "case",
+      "if": "not has_item('mq_case_key') and not has_item('mq_eye_ledger')",
+      "any": true,
+      "dumb_text": "WHAT IN COLD BOX?"
+     },
+     {
+      "text": "I'm in the way, then.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "BYE."
+     }
+    ]
+   },
+   "count": {
+    "text": "\"Thirty-one. Thirty-two tomorrow, the Thoma boy.\" He blows the shavings off the scalpel. \"He's good, mind. I have held for butchers. He hums: not a tune, the one note. The little ones go off counting, and when they wake there is a book in their mother's hand, and she kisses his. Then they get round the corner of the wall.\"\n\nHe tests the pencil point on his thumb.\n\n\"I don't go round the corner of the wall.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "start",
+      "any": true
+     }
+    ]
+   },
+   "case": {
+    "text": [
+     {
+      "if": "attr('INT') <= 3",
+      "text": "The orderly looks at you for a while. You look back. You are in no hurry; you never are.\n\n\"...Eyes, mate,\" he says at last, quietly. \"It's eyes. They go to Halden, on ice, for the sentries. Don't say I said.\" He seems lighter for it. \"There's a book in the lid that says how many. Key's on me. Forty tokens and it could be on a nail instead, while he washes.\""
+     },
+     "\"Dressings.\"\n\nYou both look at the steel case. Meltwater is running out of one corner of it into the grass.\n\n\"Iced dressings,\" says the orderly. He turns the pencil over. \"I am owed sixteen months' back pay. They send it in ration stamps drawn on a depot that burned down. The Stabsarzt washes for four minutes before a procedure and four after. I only mention it.\""
+    ],
+    "do": [
+     "set_flag('mq_pruss_hint')"
+    ],
+    "options": [
+     {
+      "text": "Forty tokens. And the key was on its nail.",
+      "to": "key",
+      "cost": 40,
+      "any": true,
+      "dumb_text": "FORTY COINS. KEY ON NAIL."
+     },
+     {
+      "text": "A man who holds children down for a living. Give me the key.",
+      "to": "key_hard",
+      "skill": [
+       "intimidation",
+       45
+      ],
+      "fail": "key_fail"
+     },
+     {
+      "text": "Keep your dressings.",
+      "to": "start",
+      "any": true,
+      "dumb_text": "NO."
+     }
+    ]
+   },
+   "key": {
+    "text": "He looks at the coins, and at the tent, and at the coins.\n\n\"That's the first pay I have had since the spring before last.\" He unhooks a small key from inside his collar and hangs it, with some ceremony, on a nail in the tent pole. Then he turns his bucket to face the road. \"I never had it. You never asked. There is a ledger in the lid. Put it back in the ice when you're done, or he'll know, and then I am the one on the table.\"",
+    "options": [
+     {
+      "text": "[Take the key off the nail.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('mq_case_key', 1)"
+      ]
+     }
+    ]
+   },
+   "key_hard": {
+    "text": "His face does not change, but the scalpel stops moving.\n\n\"I hold them still so that he cuts once,\" says the orderly. \"You think on that before you say it again.\" Then he unhooks a small key from inside his collar and drops it in the grass between your boots. \"Go on. Read it. I have wanted somebody to read it since number four. Just don't say who.\"",
+    "options": [
+     {
+      "text": "[Pick up the key.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('mq_case_key', 1)"
+      ]
+     }
+    ]
+   },
+   "key_fail": {
+    "text": "\"I have been shouted at by surgeons,\" says the orderly, \"with a man's leg in my hands. You will have to do better than that.\" He goes back to his pencil.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "start",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "mq_brock": {
+  "name": "Lance Corporal Brock",
+  "portrait": "m_soldier",
+  "start": [
+   {
+    "if": "quest_failed('mq_fit')",
+    "to": "late"
+   },
+   {
+    "if": "quest('mq_fit') >= 10",
+    "to": "hub"
+   },
+   {
+    "if": "has_mut('gill_lungs')",
+    "to": "first_kin"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": [
+     {
+      "if": "night()",
+      "text": "The soldier at the well has his scarf off.\n\nHe has it in the bucket, in both hands, wringing it under the water as a woman wrings a shirt, and his head is tipped back. In the lamplight you see what the scarf is for: three pale slits down each side of his neck, opening and closing by themselves, like something asleep.\n\nHe hears your boot on the cobbles. He does not reach for the rifle. He stands with the wet scarf in his fist and waits to find out what kind of person you are."
+     },
+     "A Directorate soldier stands his post at the well, rifle slung, in the stance of a man who could hold it all day. He wears his issue scarf wound high and tight, which is regulation in winter. It is not winter. The scarf is dark with water, and a slow drip has marked the cobbles between his boots.\n\n\"Well's under census seal, citizen. Draw what you need and move along.\" Then, as you are plainly local: \"Lance Corporal Brock, escort to Enumerator-Sergeant Raabe. I volunteered for the water picket.\""
+    ],
+    "options": [
+     {
+      "text": "[Say nothing. Wait.]",
+      "to": "tell",
+      "if": "night()",
+      "any": true
+     },
+     {
+      "text": "Your scarf is dripping, Lance Corporal. It has not rained for a week.",
+      "to": "caught",
+      "if": "not night()",
+      "attr": [
+       "PER",
+       6
+      ]
+     },
+     {
+      "text": "You are breathing through your collar. I can hear it from here.",
+      "to": "caught",
+      "if": "not night()",
+      "skill": [
+       "medicine",
+       35
+      ]
+     },
+     {
+      "text": "WHY SCARF WET?",
+      "to": "caught_plain",
+      "dumb": true,
+      "if": "not night()"
+     },
+     {
+      "text": "Why the scarf? It's warm out.",
+      "to": "deflect",
+      "if": "not night()",
+      "once": true
+     },
+     {
+      "text": "I'll draw my water.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "I GET WATER."
+     }
+    ]
+   },
+   "deflect": {
+    "text": "\"Throat,\" says Brock. \"The dust in this basin.\" He turns to the well, draws a bucket, drinks none of it, and wets the scarf again with two fingers, the way a priest might. \"Move along, citizen.\"\n\nPeople say the well is quiet at night, when the sergeant sleeps.",
+    "options": [
+     {
+      "text": "[Move along.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "first_kin": {
+    "text": "A Directorate soldier stands his post at the well, rifle slung, scarf wound high and dark with water.\n\n\"Well's under census seal, cit...\"\n\nHe has seen your neck. He goes on looking at it, and something goes out of his shoulders that has been held there for a long time.\n\n\"You walk about with them open,\" he says. \"In daylight.\" He checks the square, the gate, the sergeant's table at the far end. Then he hooks two fingers into the wet scarf and pulls it down an inch.\n\nThree pale slits each side, opening and closing by themselves.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "tell",
+      "any": true
+     }
+    ]
+   },
+   "caught": {
+    "text": "His hand goes to the scarf before he can stop it.\n\nHe looks down the square to the sergeant's table at the gate. He looks at you. He is on post; there is nowhere else to have this conversation. So he has it with the well.\n\n\"Keep your voice where it is,\" says Lance Corporal Brock, and pulls the scarf down an inch.\n\nThree pale slits each side, opening and closing by themselves, like something asleep.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "tell",
+      "any": true
+     }
+    ]
+   },
+   "caught_plain": {
+    "text": "He starts to say: throat, the dust. He looks at your face, which is waiting for an answer and will go on waiting for it with perfect good will until dark.\n\n\"...Because I'm thirsty there,\" says Lance Corporal Brock.\n\nIt is the first true thing he has said about it to anybody. He seems surprised how little it weighs. He glances down the square at the sergeant's table, and pulls the scarf down an inch to show you: three pale slits each side, opening and closing by themselves.",
+    "options": [
+     {
+      "text": "[LOOK.]",
+      "to": "tell",
+      "any": true
+     }
+    ]
+   },
+   "tell": {
+    "text": "\"Elbe March. Flood duty, last spring. Nine hours in the water with a rope round a school roof. We had forty-one off it.\" He says the number as other men say their rank. \"A week after, my neck itched. A month after, this.\n\n\"They close if they dry. Then they crack, and I cough red and can't get my wind. So I keep them wet, and volunteer for every well and washhouse in the command, and the sergeant thinks I'm keen.\"\n\nThe scarf goes back up.\n\n\"Fitness muster at Halden in three days. Stripped to the waist, arms up, turn about. That is Form 9. Nine years, and I'd be a patient in the Lower Ward with a number where my rank was.\" He looks at you sidelong. \"You're from here. The clinic will have gut and a curved needle. I can't reach to do it myself. Six stitches a side. I have seen it done on a horse.\"",
+    "do": [
+     "quest_set('mq_fit', 10)",
+     "lore('mq_l_muster')"
+    ],
+    "options": [
+     {
+      "text": "[Consider it.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('mq_fit') == 20",
+      "text": "Brock stands his post. \"Form shelf, in the clinic,\" he says, without moving his lips much. \"If the doctor stamped them ahead, they'll be stamped.\""
+     },
+     "Brock stands his post. Every so often two fingers go to the bucket and then to the scarf. He does not seem to know he is doing it."
+    ],
+    "options": [
+     {
+      "text": "They are not wounds. Sew them and what is shut in will rot. Then you breathe through nothing.",
+      "to": "truth",
+      "if": "not flag('mq_brock_truth')",
+      "skill": [
+       "medicine",
+       40
+      ]
+     },
+     {
+      "text": "Tell me about the nine years.",
+      "to": "service",
+      "once": true
+     },
+     {
+      "text": "WHY NOT GO WHERE WATER IS? SEA IS BIG WATER. FISH NECK LIKE SEA.",
+      "to": "away_plain",
+      "dumb": true
+     },
+     {
+      "text": "Bite on your belt. Six stitches a side.",
+      "to": "sew",
+      "if": "quest('mq_fit') < 100",
+      "skill": [
+       "medicine",
+       30
+      ],
+      "fail": "sew_bad",
+      "any": true,
+      "dumb_text": "I SEW. I SEW SACKS GOOD."
+     },
+     {
+      "text": "A surgeon's certificate would do it. Scars; collar to be worn closed. Nobody strips a man with a certificate.",
+      "to": "paper",
+      "if": "quest('mq_fit') == 10",
+      "any": true,
+      "dumb_text": "DOCTOR PAPER SAY: NECK IS OK. THEN NOBODY LOOK."
+     },
+     {
+      "text": "[Write the certificate.]",
+      "to": "write",
+      "if": "quest('mq_fit') == 30 and has_item('mq_clinic_pad')",
+      "any": true,
+      "dumb_text": "[WRITE ON DOCTOR PAPER.]"
+     },
+     {
+      "text": "Take the scarf off for good, Brock. There is a whole sea north of here.",
+      "to": "away",
+      "if": "quest('mq_fit') < 100",
+      "skill": [
+       "persuasion",
+       50
+      ],
+      "fail": "away_fail"
+     },
+     {
+      "text": "[Pull your own collar down.] I walk about with mine open. In daylight. Nobody has filled in a form.",
+      "to": "away",
+      "if": "quest('mq_fit') < 100 and has_mut('gill_lungs')"
+     },
+     {
+      "text": "Sergeant Raabe ought to know what is guarding her well.",
+      "to": "report",
+      "if": "quest('mq_fit') < 100 and alive('fa_dir_raabe')",
+      "any": true,
+      "dumb_text": "I TELL SERGEANT LADY."
+     },
+     {
+      "text": "Hold your post. I'll be back before muster.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "STAY. I COME BACK."
+     }
+    ]
+   },
+   "service": {
+    "text": "\"I was eleven. The winter after the Cinder war. My people were dead in a root cellar and I was eating bark; I can tell you which trees.\" He does not dress it up. \"A census truck came through. A sergeant got down, wrote my name on a card, and gave me a tin of meat. That was the whole of it. A card and a tin.\"\n\nHe looks at the sergeant's table, where Raabe is ruling a line.\n\n\"People say the Directorate counts you like stock. Well. Nobody else counted me at all. I'd not desert it. I would sooner be sewn.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "truth": {
+    "text": "You tell him what a slit is that opens and closes by itself: not a wound, a mouth. Stitch a mouth shut and it does not heal. It fills.\n\n\"How long?\"\n\nA week before it stinks. Two before the fever. After that it is a surgeon or a shovel.\n\n\"Muster is in three days.\" He has done the sum already; you watch him do it again. \"So I'd be through muster, and have eleven days to find somebody with a knife to open them again, on the quiet, every year.\" A short breath that is nearly a laugh. \"It's a plan. It is a bad plan. I've carried out worse on orders.\"",
+    "do": [
+     "set_flag('mq_brock_truth')"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "sew": {
+    "text": "He sits on the well kerb with his belt between his teeth and his rifle across his knees, in plain sight of the whole square, because a man having a boil seen to is nothing to look at.\n\nSix stitches a side. Each slit flinches from the needle, like an eyelid. He does not make a sound. Once his boot heel drums on the cobbles and he stops it with the other foot.\n\nWhen it is done his neck is a soldier's neck with two neat red seams, and he breathes, carefully, through his mouth, as he must have done for the first thirty years.\n\n\"Tight work,\" says Lance Corporal Brock. He counts thirty tokens into your hand from his pay book: a month. \"If anybody asks, it was a boil.\"\n\nHe winds the scarf back on from habit. It is dry by evening, for the first time since the Elbe.",
+    "options": [
+     {
+      "text": "[Clean the needle.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "add_time(1)",
+       "quest_set('mq_fit', 100)"
+      ]
+     }
+    ]
+   },
+   "sew_bad": {
+    "text": "He sits on the well kerb with his belt between his teeth.\n\nYou have mended sacks. This is not a sack. The slits flinch from the needle like eyelids, and twice you go through the same place, and the gut is too thick, and by the fourth stitch your hands are red to the wrist and his boot heel is drumming on the cobbles.\n\nIt holds. It is the ugliest seam you have ever made, and it holds.\n\n\"That will pass for a wound,\" says Brock, grey in the face, when he can speak. \"A wound nobody asks about.\" He counts thirty tokens into your hand. \"If anybody asks, it was wire.\"",
+    "options": [
+     {
+      "text": "[Wash your hands in the bucket.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "add_time(1)",
+       "set_flag('mq_brock_botched')",
+       "quest_set('mq_fit', 100)"
+      ]
+     }
+    ]
+   },
+   "paper": {
+    "text": "Brock thinks about it as a soldier thinks: where it would fail.\n\n\"A muster sergeant has two hundred men to pass before the soup. He sees a doctor's stamp, he ticks, he shouts 'next'. He doesn't want to be the man who asked.\" A pause. \"It would have to be a real stamp. On real paper. Our own medical officer is four days behind us with the wagon.\"\n\nHe looks across the square at the clinic.\n\n\"Yours kept forms. They all keep forms.\"",
+    "options": [
+     {
+      "text": "I'll look on the form shelf.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('mq_fit', 20)"
+      ]
+     }
+    ]
+   },
+   "write": {
+    "text": "You lay the sheet on the well kerb. EISENHEIM CLINIC, in Dr. Hallas's stencil; the Council's round stamp, a little faded.\n\nIt needs four lines in a doctor's hand, and a signature that a tired sergeant will not look at twice.",
+    "options": [
+     {
+      "text": "[Write it as a doctor would.]",
+      "to": "chit",
+      "skill": [
+       "medicine",
+       35
+      ]
+     },
+     {
+      "text": "[Write it as a clerk would, and smudge the signature.]",
+      "to": "chit",
+      "skill": [
+       "persuasion",
+       45
+      ],
+      "tag": "LIE"
+     },
+     {
+      "text": "Mara. You were a surgeon-captain. Sign this.",
+      "to": "chit_mara",
+      "if": "comp_here('mara_voss')",
+      "any": true,
+      "dumb_text": "MARA. YOU DOCTOR. YOU WRITE."
+     },
+     {
+      "text": "[WRITE: NECK IS FINE. SIGNED, DOCTOR.]",
+      "to": "chit_plain",
+      "dumb": true
+     },
+     {
+      "text": "Not yet.",
+      "to": "hub",
+      "any": true,
+      "dumb_text": "NOT NOW."
+     }
+    ]
+   },
+   "chit": {
+    "text": "'Keloid scarring of the neck, bilateral, following chemical burn. Not infectious. Collar to be worn closed. Exempt from stripping at muster under Health Directive 14.'\n\nYou have no idea whether there is a Health Directive 14. Neither will the muster sergeant.\n\nBrock reads it twice. He folds it into his pay book the way other men fold in a photograph.\n\n\"That is a year,\" he says. \"You've written me a year.\" He unhooks a dented canteen from his belt and holds it out. \"From the school cellar at Wittenmoor. I drew it the day after, I don't know why. It is grey and it doesn't go off. I can't carry it through muster and I can't pour it out. Don't drink it unless you mean it.\"",
+    "options": [
+     {
+      "text": "[Take the canteen.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "deed('lie', 0.5)",
+       "quest_set('mq_fit', 110)"
+      ]
+     }
+    ]
+   },
+   "chit_mara": {
+    "text": "Mara reads the stencilled heading, and then looks for a long time at the soldier's scarf.\n\n\"I have signed forty-one forms about necks like yours,\" she says. \"Forty the wrong way.\" She takes the pen. \"'Keloid scarring, bilateral, chemical burn. Collar to be worn closed. Exempt from stripping.' M. Voss, Surgeon-Captain.\" She does not write 'retired'. \"They struck me off the roll. They will not have struck me off the muster sergeant's memory; I failed half his recruits for flat feet.\"\n\nBrock folds it into his pay book the way other men fold in a photograph. Then he unhooks a dented canteen from his belt and holds it out to you.\n\n\"From the school cellar at Wittenmoor. It is grey and it doesn't go off. I can't carry it through muster and I can't pour it out. Don't drink it unless you mean it.\"",
+    "options": [
+     {
+      "text": "[Take the canteen.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "loyalty('mara_voss', 4)",
+       "quest_set('mq_fit', 110)"
+      ]
+     }
+    ]
+   },
+   "chit_plain": {
+    "text": "You write it in capitals, with your tongue between your teeth, and hold it up.\n\nBrock reads it. Something happens to his mouth.\n\n\"That is the kindest thing anybody has written about me,\" he says, \"and they would have us both in the Ward by supper.\" He gives the sheet back, gently. \"Doctor has a C in it. Keep the paper. Find somebody with joined-up writing, or think of something else.\"",
+    "options": [
+     {
+      "text": "[KEEP PAPER.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "away_fail": {
+    "text": "\"Desert.\" He says it quietly; it is not a word to say loudly near a sergeant. \"I was a card and a tin of meat. Everything I am since, they issued.\" The two fingers go to the bucket and the scarf. \"I know what you're offering. I can't hear it yet. Offer me something I can do in uniform.\"",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "away_plain": {
+    "text": "Brock begins to explain about oaths, and the roll, and what a muster is.\n\nHe stops.\n\n\"Nine years,\" he says slowly, \"and that is the first order anybody has given me that made sense.\"",
+    "goto": "away"
+   },
+   "away": {
+    "text": "He stands for a while with his hand on the well rope.\n\n\"I got forty-one people off a roof, and it gave me this for it,\" says Brock. \"I have been ashamed of the wrong thing.\"\n\nHe unslings the rifle and leans it against the kerb, muzzle up, as if for inspection. \"That is on the sergeant's books, not mine.\" The pay book he keeps. The scarf he unwinds, three turns, and for the first time in a year lets the slits take the air.\n\n\"Where does a man go, with a neck like this?\"",
+    "options": [
+     {
+      "text": "North, to the coast. Lunapark Seebad. Fisher people, and they ask nothing.",
+      "to": "gone",
+      "any": true,
+      "dumb_text": "GO NORTH. BIG WATER. FISH PEOPLE NICE.",
+      "do": [
+       "set_flag('mq_brock_coast')"
+      ]
+     },
+     {
+      "text": "Fifty paces from here. Brother Kilian, at the pump house fence. The Children of Ash will call that neck a blessing.",
+      "to": "gone",
+      "if": "alive('fa_ash_kilian')",
+      "do": [
+       "set_flag('mq_brock_ash')",
+       "rep_add('children_of_ash', 4)"
+      ]
+     },
+     {
+      "text": "Anywhere there is a river and no census.",
+      "to": "gone",
+      "any": true,
+      "dumb_text": "GO WHERE RIVER IS."
+     }
+    ]
+   },
+   "gone": {
+    "text": [
+     {
+      "if": "flag('mq_brock_ash')",
+      "text": "\"Ash-eaters.\" He nearly smiles. \"I fought them at fifteen. They sang at us.\" He looks across at the pump house fence, where a man in grey is kneeling with his head on one side. \"Well. They will have a bucket.\"\n\nHe unhooks a dented canteen from his belt and puts it in your hands.\n\n\"School cellar at Wittenmoor. It is grey and it doesn't go off. Don't drink it unless you mean it.\" He salutes: you, or the well. Then he walks across the square with his neck bare, past the sergeant's table, at the regulation pace, and nobody looks up, because nobody looks at a soldier walking."
+     },
+     "\"Water and no census.\" He tries the idea like a boot. \"It will do to start.\"\n\nHe unhooks a dented canteen from his belt and puts it in your hands.\n\n\"School cellar at Wittenmoor. It is grey and it doesn't go off. Don't drink it unless you mean it.\" He salutes: you, or the well. Then he walks out by the south gate with his neck bare, at the regulation pace, and nobody at the sergeant's table looks up, because nobody looks at a soldier walking."
+    ],
+    "options": [
+     {
+      "text": "[Watch him go.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('mq_fit', 130)"
+      ]
+     }
+    ]
+   },
+   "report": {
+    "text": "\"You'd walk fifty paces and say it.\" He does not reach for the rifle. It does not seem to cross his mind. \"...Then let me say it. A man who reports himself goes to the Ward with his rank on the door. It's little enough. I would be obliged.\"",
+    "options": [
+     {
+      "text": "[Walk to the sergeant's table yourself.]",
+      "to": "raabe",
+      "any": true,
+      "do": [
+       "set_flag('mq_brock_sold')"
+      ]
+     },
+     {
+      "text": "Report yourself, then. I'll stand by.",
+      "to": "self",
+      "any": true,
+      "dumb_text": "YOU TELL HER. I STAND HERE."
+     },
+     {
+      "text": "No. Forget it. Stay at your post.",
+      "to": "hub",
+      "any": true,
+      "dumb_text": "NO. I SAY NOTHING."
+     }
+    ]
+   },
+   "raabe": {
+    "text": "Sergeant Raabe hears you out with her pen held level above the page.\n\n\"Brock.\" She does not raise her voice. It carries the length of the square. \"Scarf.\"\n\nHe takes it off. It takes a while; it is wet, and wound three times.\n\nRaabe looks for exactly as long as the form requires.\n\n\"Form 9. Certificate of unfitness. Nine years' clean conduct will be noted on the transfer.\" She writes it, in three kinds of ink. \"You are not under arrest, Lance Corporal. You are under consideration. Trooper: his rifle.\"\n\nTo you she counts out forty tokens in scrip, flat on the table, one at a time.\n\n\"Finder's fee. The Directorate thanks you for a correct report.\" She does not look as though it does.",
+    "speaker": "Enumerator-Sergeant Raabe",
+    "portrait": "f_soldier",
+    "options": [
+     {
+      "text": "[Take the scrip.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('coin', 40)",
+       "quest_set('mq_fit', 120)"
+      ]
+     }
+    ]
+   },
+   "self": {
+    "text": "He walks the fifty paces at the regulation pace and comes to attention in front of the folding table.\n\n\"Lance Corporal Brock, E., reporting a deviation, Sergeant. His own.\"\n\nHe takes off the scarf. It takes a while.\n\nRaabe looks for exactly as long as the form requires. Then, for a moment longer, she looks at his face.\n\n\"Self-reported,\" she says, and writes it. \"That goes at the top. Form 9. Nine years' clean conduct. You will keep your rank on the ward door, Brock; I shall see to the wording.\" She caps the pen. \"You are not under arrest. You are under consideration. Trooper: his rifle.\"\n\nNobody offers you anything. You were only standing there.",
+    "speaker": "Enumerator-Sergeant Raabe",
+    "portrait": "f_soldier",
+    "options": [
+     {
+      "text": "[Stand there.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('mq_fit', 120)"
+      ]
+     }
+    ]
+   },
+   "late": {
+    "text": "Another soldier has the well picket: a boy with a dry collar, bored already.\n\n\"Brock? Went up to Halden for the muster.\" He scratches his neck. \"Didn't come back. They say he's under consideration.\"",
+    "speaker": "Census Trooper",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "mq_quent": {
+  "name": "Brother Balthasar",
+  "portrait": "m_cultist",
+  "start": [
+   {
+    "if": "quest('mq_saints_marrow') == 110",
+    "to": "partner_again"
+   },
+   {
+    "if": "not flag('mq_met_quent')",
+    "to": "first"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": [
+     {
+      "if": "visible_mut()",
+      "text": "A handcart with a striped awning stands on the hard shoulder of the motorway. A man in a pilgrim's grey robe is up on its tailboard, so that the carters can see his hand.\n\nHe has just cut it. A thimble of something black from a bottle, poured into the palm. The fist closed. Seven counted aloud, slowly, the carters counting with him. The fist opened.\n\nA pink line. Not a drop.\n\nHis eye finds you, and lights.\n\n\"And here, friends, comes one the fire kissed hard! Look, and do not stare.\" Then lower, to you, as one tradesman to another: \"No offence, pilgrim. You are the best advertisement I have had all week. The Ash came to you like a boot. Out of my bottle it comes like a hand. Brother Balthasar, of the Cinder Road.\""
+     },
+     "A handcart with a striped awning stands on the hard shoulder of the motorway. A man in a pilgrim's grey robe is up on its tailboard, so that the carters can see his hand.\n\nHe has just cut it. A thimble of something black from a bottle, poured into the palm. The fist closed. Seven counted aloud, slowly, the carters counting with him. The fist opened.\n\nA pink line. Not a drop.\n\n\"Saint's Marrow, friends. The Ash made gentle. The fire asked everything of us; here is a little of what it gave back. Twelve tokens, and the bottle is yours to keep.\"\n\nHis eye finds you, as a stallholder's eye finds a new coat.\n\n\"Brother Balthasar, of the Cinder Road. You have the look of somebody who gets cut for a living.\""
+    ],
+    "do": [
+     "set_flag('mq_met_quent')",
+     "quest_set('mq_saints_marrow', 10)",
+     "lore('mq_l_marrow')"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('mq_saints_marrow') == 20",
+      "text": "Balthasar Quent sits on his own tailboard with his left hand open on his knee, looking at it."
+     },
+     "Brother Balthasar wipes his knife on his sleeve and waits, smiling, with the patience of a man who has a barrel and all day."
+    ],
+    "options": [
+     {
+      "text": "What is in it?",
+      "to": "what",
+      "once": true,
+      "any": true,
+      "dumb_text": "WHAT IN BOTTLE?"
+     },
+     {
+      "text": "One bottle.",
+      "to": "bought",
+      "cost": 12,
+      "any": true,
+      "dumb_text": "I BUY ONE."
+     },
+     {
+      "text": "[Hold a bottle up to the light, and smell the cork.]",
+      "to": "known",
+      "if": "not flag('mq_marrow_known')",
+      "skill": [
+       "science",
+       40
+      ],
+      "fail": "known_fail"
+     },
+     {
+      "text": "[Hold your counter against the barrel.]",
+      "to": "known_tick",
+      "if": "not flag('mq_marrow_known') and has_item('geiger_counter')"
+     },
+     {
+      "text": "CUT HAND AGAIN. NO BOTTLE. I COUNT SEVEN.",
+      "to": "proof_plain",
+      "dumb": true,
+      "if": "quest('mq_saints_marrow') < 20"
+     },
+     {
+      "text": "Do it again, Brother. Without the bottle.",
+      "to": "proof",
+      "if": "quest('mq_saints_marrow') < 20",
+      "skill": [
+       "persuasion",
+       40
+      ],
+      "fail": "dare_fail"
+     },
+     {
+      "text": "[Take his knife, and cut your own palm. No bottle.] Count for me.",
+      "to": "proof_mine",
+      "if": "quest('mq_saints_marrow') < 20 and has_mut('rapid_knit')"
+     },
+     {
+      "text": "Pack the cart. If I meet one of these bottles at the next lay-by, you drink the barrel.",
+      "to": "run_off",
+      "if": "quest('mq_saints_marrow') < 100",
+      "skill": [
+       "intimidation",
+       45
+      ],
+      "fail": "run_fail",
+      "tag": "THREAT"
+     },
+     {
+      "text": "[Kick the cart over.]",
+      "to": "end",
+      "if": "quest('mq_saints_marrow') < 100",
+      "tag": "ATTACK",
+      "do": [
+       "set_hostile('mq_quent')",
+       "start_combat('mq_quent')"
+      ]
+     },
+     {
+      "text": "Pull the bung. All of it, into the ditch. And the carter with the leg gets her money back.",
+      "to": "stopped",
+      "if": "quest('mq_saints_marrow') == 20",
+      "any": true,
+      "dumb_text": "POUR IT OUT. GIVE LEG LADY HER COINS."
+     },
+     {
+      "text": "Keep the awning up. Nobody else has to know. I take a third.",
+      "to": "partner",
+      "if": "quest('mq_saints_marrow') == 20"
+     },
+     {
+      "text": "A man whose flesh closes is a sermon. The Children of Ash would give you a pulpit that needs no bottles.",
+      "to": "ash",
+      "if": "quest('mq_saints_marrow') == 20"
+     },
+     {
+      "text": "Good trade to you.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "BYE, BOTTLE MAN."
+     }
+    ]
+   },
+   "what": {
+    "text": "\"Marrow of the saints, rendered at the Shrine of the Second Breath, on the Ash Plains, where I lay dying at nineteen and got up again.\" He has said it ten thousand times and it is still warm. \"One barrel, friend. The same barrel. It has been topped up along the way, with reverence, as a loaf is raised from a pinch of the last. The virtue is in the pinch.\"\n\nHe lowers his voice, generously.\n\n\"You pour it on the wound and you drink what is left. It works from the inside first. If it burns, that is the grace going in. And no knives after. A knife lets it out.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "bought": {
+    "text": "He wraps the bottle in a twist of straw as though it were an egg, and takes your twelve tokens as though they were nothing.\n\n\"On the wound, and the rest down the throat. And faith, pilgrim. It will not work on a man who is counting his change.\"",
+    "do": [
+     "give('mq_marrow_bottle', 1)"
+    ],
+    "options": [
+     {
+      "text": "[Pocket it.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "known": {
+    "text": "Against the light the stuff is not black. It is grey, with soot let down in it for colour and a skin of tallow to make it cling. Ditch water; you can smell the ditch. And under the ditch something else, that sets your teeth on edge and leaves a taste of pennies at the back of the throat.\n\nGlow-barrel dregs. A trace. Enough to do a wound no good at all, and a drinker slow harm.\n\nIt does not close cuts. Nothing in it could close a cut.\n\nSo something else does.",
+    "do": [
+     "set_flag('mq_marrow_known')"
+    ],
+    "options": [
+     {
+      "text": "[Put the bottle down.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "known_fail": {
+    "text": "It is black. It smells of soot. You hold it to the light and learn that it is a black bottle.\n\n\"Looking is free,\" says Brother Balthasar kindly.",
+    "options": [
+     {
+      "text": "[Put the bottle down.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "known_tick": {
+    "text": "You hold the counter to the little barrel under the awning. It does not rattle. It ticks: slow, patient, like a clock in the next room.\n\n\"The saints,\" says Brother Balthasar, \"have always been warm.\"\n\nA trace of something from a glow barrel, in forty years of ditch. Enough to do a wound no good and a drinker slow harm. Nothing in it could close a cut. So something else does.",
+    "do": [
+     "set_flag('mq_marrow_known')"
+    ],
+    "options": [
+     {
+      "text": "[Put the counter away.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "dare_fail": {
+    "text": "\"Without the Marrow?\" He spreads his arms to the carters. \"The pilgrim asks me to tempt the saints for his amusement. The saints, friend, are not a fairground.\"\n\nThe carters laugh with him. One of them tells you to buy a bottle or move on.",
+    "options": [
+     {
+      "text": "[Let it go.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "proof_plain": {
+    "text": "\"The simple shall confound the wise!\" cries Brother Balthasar, delighted, to the back row. \"Friends, this good soul wants to count seven. Shall we let him count seven? Count with him, now. Loudly. He may need the help.\"",
+    "goto": "proof"
+   },
+   "proof_mine": {
+    "text": "You take the knife out of his fingers before he has thought to close them, and draw it across the heel of your own hand, in front of the carters. No bottle. You make a fist.\n\nSomebody at the back starts counting from habit. At seven you open it.\n\nA pink line. Not a drop.\n\nThe carters look at your hand, and at the corked bottle on the tailboard, and at the preacher.\n\n\"That,\" says Brother Balthasar, and has to begin again. \"That is not... you have had the Marrow before. At another cart.\"\n\nYou give him back his knife, handle first.\n\n\"Then you do it,\" you say. \"Without.\"",
+    "goto": "proof"
+   },
+   "proof": {
+    "text": "He is a showman, and there is a crowd; he cannot refuse with a dozen carters watching. He makes a speech of it. He holds up the bottle so that everybody can see the cork, sets it down on the tailboard, and draws the knife across the heel of his hand, deeper than before, for the back row.\n\nNo bottle. He closes the fist. The carters count.\n\nFive. Six. Seven.\n\nHe opens it with a flourish that dies halfway.\n\nA pink line. Not a drop.\n\nBalthasar Quent looks at his hand for a long time. He turns it over, as if the wound might have gone round the back. The crowd, which is not stupid, has gone quiet. Somebody at the rear sets a black bottle down on the asphalt, carefully, and walks away from it.\n\n\"Forty years,\" he says. It is not the preaching voice. It is a smaller one, with an accent in it from somewhere poor. \"I have not cut myself without it in forty years. Why would I? I had the Marrow.\"",
+    "do": [
+     "set_flag('mq_quent_knows')",
+     "set_flag('mq_marrow_known')",
+     "quest_set('mq_saints_marrow', 20)"
+    ],
+    "options": [
+     {
+      "text": "[Wait.]",
+      "to": "after",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": "\"I drank from the barrel at the Second Breath at nineteen, coughing blood. It was a real barrel. It glowed. I lived; and after that, I closed.\" He sits down on his own tailboard. \"I thought it was the water. I have topped that barrel up from ditches for forty years and said the words over it, and it was never the water. It was me. It's in me.\"\n\nHe looks up.\n\n\"Do you know what that makes the bottles?\"\n\n\"Ditch water.\"\n\n\"At twelve tokens,\" says Quent.",
+    "options": [
+     {
+      "text": "Pull the bung. All of it, into the ditch. And the carter with the leg gets her money back.",
+      "to": "stopped",
+      "if": "quest('mq_saints_marrow') == 20",
+      "any": true,
+      "dumb_text": "POUR IT OUT. GIVE LEG LADY HER COINS."
+     },
+     {
+      "text": "Keep the awning up. Nobody else has to know. I take a third.",
+      "to": "partner",
+      "if": "quest('mq_saints_marrow') == 20"
+     },
+     {
+      "text": "A man whose flesh closes is a sermon. The Children of Ash would give you a pulpit that needs no bottles.",
+      "to": "ash",
+      "if": "quest('mq_saints_marrow') == 20"
+     },
+     {
+      "text": "Sit with it a while. I'll be back.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "YOU THINK. I COME BACK."
+     }
+    ]
+   },
+   "stopped": {
+    "text": "He draws the bung of the little barrel himself, and you both watch forty years run into the ditch. It takes less than a minute.\n\nThen he counts thirty-six tokens out of the cash box, carries them over to the woman on the crate, and says something that makes her hit him, weakly, on the arm, and then take the money.\n\nWhen he comes back he has the look of a man who has put down something heavy and does not know what to do with his hands.\n\n\"There is a finger of the first barrel left. The real one. I never sold that; I kept it in the lid, as a relic.\" A small stoppered horn. \"It is what did it to me, or I think so; I have been wrong about a good deal. I'll not want it. I am it. You have it, or bury it.\"",
+    "options": [
+     {
+      "text": "[Take the horn.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('mq_barrel_dregs', 1)",
+       "quest_set('mq_saints_marrow', 100)"
+      ]
+     },
+     {
+      "text": "[Leave him the horn.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('mq_saints_marrow', 100)"
+      ]
+     }
+    ]
+   },
+   "partner": {
+    "text": "He is himself again in a breath. It is alarming how fast.\n\n\"A third.\" The stallholder's eye. \"A third of the takings, paid at whatever lay-by we meet, and you never count to seven in my hearing again.\" He opens the cash box and counts out forty-five tokens, wetting his thumb. \"For what it is worth, pilgrim: I believed every word until a quarter of an hour ago. That was the part that sold. I shall have to learn to do it cold.\"\n\nHe stands up on the tailboard. The preaching voice comes out of him whole, like a coat off a peg.\n\n\"Friends! A little accident, a little wonder...\"",
+    "options": [
+     {
+      "text": "[Take the money.]",
+      "to": "end",
+      "do": [
+       "quest_set('mq_saints_marrow', 110)"
+      ]
+     }
+    ]
+   },
+   "partner_again": {
+    "text": "\"Partner.\" Brother Balthasar does not stop smiling for the carters. Out of the side of his mouth: \"Nothing for you today. A slow week; people have started counting.\" He holds a bottle up to the light. \"Do you know, I cut myself shaving this morning, and watched it close, and felt nothing at all? Forty years it was a miracle.\"",
+    "options": [
+     {
+      "text": "[Leave him to it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ash": {
+    "text": "He turns it over as he turned his hand over.\n\n\"They would want me to say it was the fire.\"\n\n\"It was a barrel that glowed.\"\n\n\"...It was, wasn't it.\" He begins, slowly, to unpin the striped awning. \"Forty years I have told people the Ash could be made gentle. And all that time it had been gentle to me, once, for nothing, and I charged the rest of you for the news.\"\n\nHe leaves the bottles where they stand. He leaves the cash box open on the tailboard, and nods at the woman on the crate.\n\n\"See that she gets hers out of that. I am going to the Cinder with empty hands. I'm told it is the only way they let you in.\"",
+    "options": [
+     {
+      "text": "[Watch him go east.]",
+      "to": "end",
+      "do": [
+       "quest_set('mq_saints_marrow', 130)"
+      ]
+     }
+    ]
+   },
+   "run_off": {
+    "text": "You say it quietly, from close up, with your hand on the awning pole.\n\nThe preaching voice begins a sentence about persecution and the saints. You lean on the pole. Something in the cart shifts and clinks.\n\n\"...The next lay-by,\" says Brother Balthasar, in a much smaller voice. \"East or west?\"\n\n\"Neither.\"\n\nHe packs in four minutes. He has done it before. The carters watch him go down the motorway, and then look at you, and none of the looks is grateful. A woman on a crate, with her leg stuck out in front of her, is crying with rage.\n\n\"He was the only one who did anything for it,\" she says. \"What have you got in a bottle?\"",
+    "options": [
+     {
+      "text": "[Say nothing.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('mq_saints_marrow', 120)"
+      ]
+     }
+    ]
+   },
+   "run_fail": {
+    "text": "\"Friends,\" says Brother Balthasar, without taking his eyes off you, \"I am being threatened.\"\n\nA dozen carters turn round. Several are holding wheel spanners; carters generally are.\n\n\"It happens in every town,\" he tells them sadly. \"There is always one who would rather you stayed hurt.\"",
+    "options": [
+     {
+      "text": "[Step back.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "mq_marga": {
+  "name": "Marga Kiesel",
+  "portrait": "f_raider",
+  "start": [
+   {
+    "if": "flag('mq_marga_done')",
+    "to": "mended"
+   },
+   {
+    "if": "flag('mq_marga_yes')",
+    "to": "yes"
+   },
+   {
+    "if": "not flag('mq_marga_seen')",
+    "to": "first"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A woman sits on an upturned crate on the hard shoulder with one leg stuck out stiffly in front of her, the trouser slit to the knee. Three empty black bottles lie beside her, and she has a fourth, half full, in her fist.\n\nYou can smell the leg from where you stand. It is the sweet smell.\n\n\"Marga Kiesel. Second wagon for Haas, till the tongue swung round on the Halden grade and laid my shin open.\" She tips a little of the black stuff into her palm and pats it on the bandage, with care, like basting a joint. \"Nine days. Brother Balthasar says it works from the inside first. He says the heat is the grace going in.\"",
+    "do": [
+     "set_flag('mq_marga_seen')",
+     "quest_set('mq_saints_marrow', 10)"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": "Marga shifts the leg with both hands, an inch, and breathes out through her teeth.",
+    "options": [
+     {
+      "text": "Let me see the leg.",
+      "to": "leg",
+      "once": true,
+      "any": true,
+      "dumb_text": "SHOW LEG."
+     },
+     {
+      "text": "LEG SMELLS BAD. BAD SMELL IS BAD. LEG NEEDS DOCTOR. NOT BOTTLE.",
+      "to": "yes_plain",
+      "dumb": true
+     },
+     {
+      "text": "He cut himself without the bottle, and it closed all the same. It was never the bottle, Marga.",
+      "to": "yes_proof",
+      "if": "flag('mq_quent_knows')"
+     },
+     {
+      "text": "That is not grace going in. That is the leg going. A week, and it is the knee.",
+      "to": "yes_talk",
+      "skill": [
+       "persuasion",
+       45
+      ],
+      "fail": "no"
+     },
+     {
+      "text": "Rest it.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "BYE, LEG LADY."
+     }
+    ]
+   },
+   "leg": {
+    "text": "She unwinds the bandage herself. She will not let you touch it.\n\nThe shin is open to the length of your hand. The edges have gone grey and then black, and from the black two red lines have started up toward the knee like roads on a map. The whole of it shines with soot and tallow.\n\n\"He said no knives,\" says Marga. \"A knife lets it out. I had the money for the doctor at Kreuzweg. I thought: three bottles is cheaper, and I keep my place on the wagon.\" She winds it up again. \"It will turn tomorrow. It has been going to turn tomorrow since Thursday.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "no": {
+    "text": "\"You're not a doctor,\" says Marga. \"He's not a doctor either, but he cut his hand open in front of me and it shut. What have you cut?\"",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "yes_plain": {
+    "text": "Marga looks at you. She has been lied to for nine days by a man with a beautiful voice, and has paid for it. You have no voice to speak of, and you want nothing.\n\nShe smells her own leg, properly, for the first time.\n\n\"Oh, God,\" she says quietly. \"It does. Doesn't it.\"",
+    "goto": "yes"
+   },
+   "yes_proof": {
+    "text": "\"I saw,\" says Marga. \"I was counting.\" She looks at the bottle in her fist, and then throws it, hard, at the striped awning. It falls short. \"Thirty-six tokens. I poured ditch into my own leg, and said thank you.\"",
+    "goto": "yes"
+   },
+   "yes_talk": {
+    "text": "You do not raise your voice. You show her where the red lines were when she unwound it, and where they will be by the end of the week, and which joint is next.\n\nShe listens as carters listen to a wheelwright.\n\n\"I knew,\" she says. \"Since Thursday. I'd paid, you see. You don't like to think you paid for that.\"",
+    "goto": "yes"
+   },
+   "yes": {
+    "text": "\"Then it wants cutting,\" says Marga Kiesel. \"Whoever. You. I'm past caring. Only do it before I think of a reason.\"",
+    "do": [
+     "set_flag('mq_marga_yes')"
+    ],
+    "options": [
+     {
+      "text": "[Open it, wash it out, pack it clean.]",
+      "to": "treated",
+      "skill": [
+       "medicine",
+       45
+      ]
+     },
+     {
+      "text": "Mara. Her leg.",
+      "to": "treated_mara",
+      "if": "comp_here('mara_voss')",
+      "any": true,
+      "dumb_text": "MARA. FIX LEG."
+     },
+     {
+      "text": "Dr. Falk, at Kreuzweg, half a day east. Here is a place on the next cart, and her fee.",
+      "to": "sent",
+      "cost": 30,
+      "any": true,
+      "dumb_text": "HERE COINS. GO TO DOCTOR LADY IN KREUZWEG."
+     },
+     {
+      "text": "You have your thirty-six tokens back. Dr. Falk, at Kreuzweg. Go today.",
+      "to": "sent",
+      "if": "flag('mq_marga_refund')",
+      "any": true,
+      "dumb_text": "YOU HAVE COINS NOW. GO TO DOCTOR."
+     },
+     {
+      "text": "I can't do it myself. I'll find a way.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "I COME BACK."
+     }
+    ]
+   },
+   "treated": {
+    "text": "You boil the knife on the forecourt, in a pan begged from the diner, and you do it there on the hard shoulder, with two carters holding her shoulders.\n\nIt is as bad underneath as it looked. You take the black back to where it bleeds. You wash out forty years of ditch, and pack it, and bind it dry.\n\nMarga does not faint, which would have been easier for everybody.\n\n\"It hurts different,\" she says afterwards, grey to the lips. \"It hurt like something eating. Now it hurts like something mending.\" She gets her hand on your sleeve. \"I'll walk on that. Tell Haas I'll walk on it by the month's end, and I want my place.\"",
+    "options": [
+     {
+      "text": "[Wash your hands.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "add_time(2)",
+       "set_flag('mq_marga_done')",
+       "set_flag('mq_marga_treated')",
+       "karma_add(2)",
+       "deed('heal')",
+       "xp(120)"
+      ]
+     }
+    ]
+   },
+   "treated_mara": {
+    "text": "Mara is kneeling at the leg before you have finished the sentence. She smells it, once, and her face does not change at all, which is worse than if it had.\n\n\"Pan. Fire. Two people to hold her.\" She is already rolling her sleeves. \"Who dressed this with lamp black? No, don't tell me. There is always one.\"\n\nIt takes her twenty minutes. She takes the black back to where it bleeds, washes it, packs it, binds it dry, and gives Marga a list of orders in the tone she must once have used on colonels.\n\n\"You keep the leg,\" she says at the end. \"Another three days and I'd have been asking which you wanted to keep, the leg or the rest.\"",
+    "options": [
+     {
+      "text": "[Help Mara wash.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "add_time(1)",
+       "set_flag('mq_marga_done')",
+       "set_flag('mq_marga_treated')",
+       "karma_add(2)",
+       "deed('heal')",
+       "xp(100)"
+      ]
+     }
+    ]
+   },
+   "sent": {
+    "text": "A Haas wagon is watering at the pumps. Two carters make a chair of their hands and lift her up on the tailgate among the salt sacks, leg first.\n\n\"Falk,\" says Marga. \"The one who left the Archive with a crate of their instruments. They say she is quick.\" She looks back once at the striped awning, or where it stood. \"If I keep it, I'll owe you a leg. I never owed anybody a leg before.\"\n\nThe wagon pulls out east.",
+    "options": [
+     {
+      "text": "[Watch it go.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('mq_marga_done')",
+       "set_flag('mq_marga_sent')",
+       "karma_add(2)",
+       "deed('charity')",
+       "xp(100)",
+       "actor_leave('roadhouse', 'mq_marga')"
+      ]
+     }
+    ]
+   },
+   "mended": {
+    "text": "Marga Kiesel sits with the leg up on the crate, bound clean and dry. The black bottles are gone.\n\n\"Mending,\" she says. \"It itches like sin. That's how you know.\"",
+    "options": [
+     {
+      "text": "Keep it dry.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "GOOD LEG."
+     }
+    ]
+   }
+  }
+ },
+ "mq_mette": {
+  "name": "Mette",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "flag('mq_mette_oster')",
+    "to": "at_oster"
+   },
+   {
+    "if": "flag('mq_mette_cinder')",
+    "to": "at_cinder"
+   },
+   {
+    "if": "flag('mq_mette_stays')",
+    "to": "stayed"
+   },
+   {
+    "if": "not flag('mq_met_mette')",
+    "to": "first"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "stayed": {
+    "text": "There is a pile of washing under the Weavers' table. It is breathing.\n\n\"I'm being dark,\" it whispers. \"Go away. You're spoiling it.\"",
+    "options": [
+     {
+      "text": "[Go away.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "at_oster": {
+    "text": "Mette sits on the small stool by the drying rack with her mittens off, lighting the end candle with a look and blowing it out again.\n\n\"I'm allowed,\" she says quickly. \"Aunt Alma says it saves matches. I have to say Aunt.\" She lights it again. \"Did you tell my house where I am?\"",
+    "options": [
+     {
+      "text": "I left word.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "I TOLD YOUR HOUSE."
+     }
+    ]
+   },
+   "at_cinder": {
+    "text": [
+     {
+      "if": "flag('mq_mette_school')",
+      "text": "Mette has a slate on her knees and her tongue between her teeth. She is hardly shining at all.\n\n\"M, E, T, T, E,\" she tells you. \"That's me. It counts now. Sister says anything you can write counts.\""
+     },
+     "Mette stands very straight in the swept ring beside the fire, in new grey wool, giving light. She has been told not to fidget.\n\n\"I'm not to be dark any more,\" she whispers, without moving her head. \"It's the other way round here. It's harder. Soup doesn't work.\""
+    ],
+    "options": [
+     {
+      "text": "[Leave her to it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "first": {
+    "text": [
+     {
+      "if": "(has_mut('living_battery') or has_mut('arc_nerves') or has_mut('static_veil') or has_mut('magnetic_grip'))",
+      "text": "The Weaver house is as they left it, down to the mugs. But the lamp on the table lights as you come in, and nobody has touched it.\n\nUnder the table sits a girl of about six in a woollen hood, with her knees drawn up and her mittened hands pressed flat under her arms. Light leaks out of her at the wrists and the collar, pale, like the sky an hour before morning.\n\nThe hair stands up along your own arm. Something in you has recognised something in her, as two dogs do.\n\nShe feels it too. Her eyes go round.\n\n\"You've got it,\" she whispers. \"Mama said nobody else had it.\""
+     },
+     {
+      "if": "visible_mut()",
+      "text": "The Weaver house is as they left it, down to the mugs. But the lamp on the table lights as you come in, and nobody has touched it.\n\nUnder the table sits a girl of about six in a woollen hood, with her knees drawn up and her mittened hands pressed flat under her arms. Light leaks out of her at the wrists and the collar, pale, like the sky an hour before morning.\n\nShe looks at you: at all of you, at what the wasteland has done.\n\n\"Are you not to be seen, too?\" she says. It is the first friendly thing anybody has said about it."
+     },
+     "The Weaver house is as they left it, down to the mugs. But the lamp on the table lights as you come in, and nobody has touched it.\n\nUnder the table sits a girl of about six in a woollen hood, with her knees drawn up and her mittened hands pressed flat under her arms. Light leaks out of her at the wrists and the collar, pale, like the sky an hour before morning.\n\nYou have lived in Eisenheim all your life. There are three Weaver children. You have never seen this one.\n\n\"You are not seeing me,\" she says quickly. \"I am not to be seen. So you are not.\""
+    ],
+    "do": [
+     "set_flag('mq_met_mette')",
+     "quest_set('mq_night_light', 10)",
+     "lore('mq_l_cradle')"
+    ],
+    "options": [
+     {
+      "text": "[Crouch down.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "num('mq_mette_fed') >= 1",
+      "text": "Mette has come out from under the table as far as the edge of it. She watches your hands, in case there is more."
+     },
+     "Mette watches you from under the table. When you move, the light in her sleeves jumps."
+    ],
+    "options": [
+     {
+      "text": "Who are you?",
+      "to": "who",
+      "once": true,
+      "any": true,
+      "dumb_text": "WHO ARE YOU, LITTLE LAMP?"
+     },
+     {
+      "text": "Where did your family go?",
+      "to": "night",
+      "once": true,
+      "any": true,
+      "dumb_text": "WHERE IS YOUR MAMA?"
+     },
+     {
+      "text": "Why do you shine?",
+      "to": "shine",
+      "once": true,
+      "any": true,
+      "dumb_text": "WHY YOU SHINE?"
+     },
+     {
+      "text": "[Take off your glove. Hold out your hand, an inch from hers.]",
+      "to": "kin",
+      "if": "(has_mut('living_battery') or has_mut('arc_nerves') or has_mut('static_veil') or has_mut('magnetic_grip')) and not flag('mq_mette_trust')",
+      "once": true,
+      "any": true
+     },
+     {
+      "text": "[Show her the harvest photograph.]",
+      "to": "photo",
+      "if": "has_item('photo_family') and not flag('mq_mette_trust')",
+      "once": true,
+      "any": true
+     },
+     {
+      "text": "[Wrap her hands and wrists in cloth, under the mittens.]",
+      "to": "wrapped",
+      "if": "has_item('cloth') and not flag('mq_mette_wrapped')",
+      "any": true,
+      "do": [
+       "take('cloth', 1)"
+      ]
+     },
+     {
+      "text": "[Give her the black bread.]",
+      "to": "fed",
+      "if": "has_item('bread')",
+      "any": true,
+      "do": [
+       "take('bread', 1)",
+       "add_num('mq_mette_fed', 1)"
+      ]
+     },
+     {
+      "text": "[Give her a tin.]",
+      "to": "fed",
+      "if": "has_item('canned_food')",
+      "any": true,
+      "do": [
+       "take('canned_food', 1)",
+       "add_num('mq_mette_fed', 1)"
+      ]
+     },
+     {
+      "text": "[Give her the soup.]",
+      "to": "fed",
+      "if": "has_item('soup')",
+      "any": true,
+      "do": [
+       "take('soup', 1)",
+       "add_num('mq_mette_fed', 1)"
+      ]
+     },
+     {
+      "text": "[Give her dried meat.]",
+      "to": "fed",
+      "if": "has_item('meat_dried')",
+      "any": true,
+      "do": [
+       "take('meat_dried', 1)",
+       "add_num('mq_mette_fed', 1)"
+      ]
+     },
+     {
+      "text": "[Give her hardtack.]",
+      "to": "fed",
+      "if": "has_item('hardtack')",
+      "any": true,
+      "do": [
+       "take('hardtack', 1)",
+       "add_num('mq_mette_fed', 1)"
+      ]
+     },
+     {
+      "text": "[Give her the tinned peaches.]",
+      "to": "fed",
+      "if": "has_item('canned_peaches')",
+      "any": true,
+      "do": [
+       "take('canned_peaches', 1)",
+       "add_num('mq_mette_fed', 1)"
+      ]
+     },
+     {
+      "text": "[Give her trail cake.]",
+      "to": "fed",
+      "if": "has_item('trail_cake')",
+      "any": true,
+      "do": [
+       "take('trail_cake', 1)",
+       "add_num('mq_mette_fed', 1)"
+      ]
+     },
+     {
+      "text": "[Give her kraut.]",
+      "to": "fed",
+      "if": "has_item('kraut')",
+      "any": true,
+      "do": [
+       "take('kraut', 1)",
+       "add_num('mq_mette_fed', 1)"
+      ]
+     },
+     {
+      "text": "I LOOK AFTER YOU. COME. HOLD MY COAT.",
+      "to": "come_plain",
+      "dumb": true,
+      "if": "not flag('mq_mette_trust')"
+     },
+     {
+      "text": "They are not coming back before the light, Mette. Come with me.",
+      "to": "come",
+      "if": "not flag('mq_mette_trust')",
+      "skill": [
+       "persuasion",
+       35
+      ],
+      "fail": "come_fail"
+     },
+     {
+      "text": "Come with me. I'll find you a house with people in it.",
+      "to": "come_yes",
+      "if": "flag('mq_mette_trust')",
+      "any": true,
+      "dumb_text": "COME. HOLD MY COAT."
+     },
+     {
+      "text": "Stay here, then, as she told you. You have food. Be dark when anybody walks by.",
+      "to": "stays",
+      "if": "num('mq_mette_fed') >= 3",
+      "any": true,
+      "dumb_text": "YOU STAY. YOU HAVE FOOD. BE DARK."
+     },
+     {
+      "text": "I'll come back.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "I COME BACK."
+     }
+    ]
+   },
+   "who": {
+    "text": "\"Mette.\" Then, because she has been taught it as a rule: \"I'm not anybody. There's Anton and Rosa and Fritz. Then there's me, but that doesn't count. I live up the ladder.\"\n\nShe points at the ceiling. There is a hatch you had always taken for the Weavers' apple loft.\n\n\"When I came out, the cot at the doctor's went dark. Mama says it hummed and then it stopped, and it was a week before it would do anybody else. Dr. Hallas wrote that I was born asleep. So there's no ration for me. Papa cuts his in half.\" She considers. \"Cut.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "night": {
+    "text": "\"The radio said the names. It hasn't worked since before I was born, but it said them. Papa's and Mama's and Anton's and Rosa's and Fritz's. It said them nicely, like a teacher.\"\n\nShe is drawing on the floor with a mittened finger: a square, and people.\n\n\"It didn't say mine. It doesn't know mine. They all got up. They weren't asleep and they weren't awake. Mama stopped at the ladder. She said: stay, Mette, we'll be back before the light. Then she took Fritz's hand and they went to the pump house with everyone. All holding hands. I watched through the crack.\"\n\nThe drawing on the table is hers. The door in the ground is coloured black.\n\n\"I have one bread a day. I've lost how many days.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "shine": {
+    "text": "\"I don't do it. It does it.\" She pulls a mitten down an inch. The wrist beneath is an ordinary child's wrist, lit from the inside like a hand held over a torch. \"It's worse when I'm frightened. Mama says think of soup. It goes down if I think of soup.\"\n\nShe thinks of soup. The light sinks to almost nothing.\n\nThen the dead radio on the Weavers' shelf says, quite clearly, a single crackling syllable, and she jumps, and is bright again.\n\n\"That happens too,\" says Mette.",
+    "options": [
+     {
+      "text": "[Look closer. Count her pulse against the flicker.]",
+      "to": "known",
+      "skill": [
+       "medicine",
+       35
+      ],
+      "fail": "known_fail",
+      "once": true
+     },
+     {
+      "text": "[Hold the dead radio near her. Listen.]",
+      "to": "known",
+      "skill": [
+       "science",
+       35
+      ],
+      "fail": "known_fail",
+      "once": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "known": {
+    "text": "It is not sickness and it is not the glow of the craters. It is current. She makes it as other children make noise: more than she needs, all the time, and most when her heart is going fast.\n\nIt does her no harm at all. It lights a wick at a hand's width and it would stop a counter dead. A registration cradle would have burnt out its reader on her in the first second.\n\nThat is why the cot went dark. And that is why the voice that read Eisenheim's names had no name for her. It had never seen her. Nothing with a wire in it ever has.\n\nShe needs wool over the wrists, and a house where a light under the door surprises nobody. And she must be kept away from anything that counts.",
+    "do": [
+     "set_flag('mq_mette_known')",
+     "xp(60)",
+     "deed('knowledge')"
+    ],
+    "options": [
+     {
+      "text": "[Sit back.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "known_fail": {
+    "text": "You look for a long time. She is a child who glows. You have no better word for it than hers: it does it.",
+    "options": [
+     {
+      "text": "[Sit back.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "kin": {
+    "text": "You hold your bare hand an inch from her mitten.\n\nSomething small and blue jumps the gap, from you to her or from her to you, with a tick like a fingernail on glass. It does not hurt. Mette shrieks, and then laughs: a rusty, astonished noise, out of practice.\n\n\"Do it again!\"\n\nYou do it again.\n\n\"Does your Mama know?\" she asks. \"Did the cot go dark for you?\" And without waiting for an answer she crawls out from under the table, because clearly you are a kind of cousin.",
+    "do": [
+     "set_flag('mq_mette_trust')"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "photo": {
+    "text": "She takes the photograph in both mittens and holds it close to her own wrist to see by.\n\n\"That's Anton. That's Rosa. That's Fritz, he moved, he's blurry. That's Mama.\" A mitten rests on the picture and stays there. \"That's you. You're looking the wrong way.\"\n\nShe looks for a while longer at the front row, where there is a gap between Rosa and Fritz the width of one small child.\n\n\"I was up the ladder,\" she explains. \"I heard the music.\"\n\nShe gives it back carefully, by the edges, and comes out from under the table.",
+    "do": [
+     "set_flag('mq_mette_trust')"
+    ],
+    "options": [
+     {
+      "text": "[Put the photograph away.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "wrapped": {
+    "text": "You tear the cloth in strips and wind it round her wrists and the backs of her hands, under the mittens, and round her throat under the hood, like bandaging something that is not hurt.\n\nShe holds very still. When you have done, she is a small dim shape in a dark room, and only her face shows, faintly, like a clock.\n\n\"Mama does the wrists,\" she says. \"She doesn't do the neck. That's clever.\"",
+    "do": [
+     "set_flag('mq_mette_wrapped')"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "fed": {
+    "text": [
+     {
+      "if": "num('mq_mette_fed') >= 3",
+      "text": "She does not eat this one. She carries it up the ladder, and you hear a tin lid. When she comes down she is nearly dark with satisfaction.\n\n\"That's for when they're back,\" she says. \"Fritz will be hungry. Fritz is always hungry.\""
+     },
+     "She eats it the way small animals eat: fast, sideways, watching you. Halfway through she remembers something, stops, and says \"Thank you\" with her mouth full.\n\nThe light in her sleeves settles, and goes the colour of milk."
+    ],
+    "do": [
+     "set_flag('mq_mette_trust')"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "come_plain": {
+    "text": "Mette studies you. You talk like Fritz, and Fritz is four, and Fritz has never once told her a thing that was not so.\n\n\"All right,\" she says.",
+    "goto": "come_yes",
+    "do": [
+     "set_flag('mq_mette_trust')"
+    ]
+   },
+   "come": {
+    "text": "You do not tell her where they went. You tell her that it has been more than one light already, and that the bread has run out, and that her mother would rather find a note on the table than a child under it.\n\nShe thinks about that with her whole face.\n\n\"We have to leave the note,\" she says.",
+    "goto": "come_yes",
+    "do": [
+     "set_flag('mq_mette_trust')"
+    ]
+   },
+   "come_fail": {
+    "text": "\"Mama said stay.\" She backs further under the table, and brightens until the whole room has shadows. \"You're not Mama. You're the one who looks the wrong way in the picture.\"",
+    "options": [
+     {
+      "text": "[Leave it for now.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "come_yes": {
+    "text": "She cannot write. You write it, on the back of her drawing, and she tells you what to put:\n\nMAMA. I AM WITH THE ONE FROM THE PICTURE. I WAS DARK THE WHOLE TIME. METTE.\n\nShe puts it on the table under a mug, and pulls her hood down to her eyebrows, and takes hold of the back of your coat with one mitten.\n\n\"I've never been past the well,\" says Mette. \"Is it far, past the well?\"",
+    "options": [
+     {
+      "text": "[Go, with Mette holding your coat.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('mq_mette_along')",
+       "set_flag('mq_mette_left')",
+       "quest_set('mq_night_light', 20)",
+       "remove_actor('mq_mette')",
+       "say('Mette walks close behind you, hood up, one mitten on your coat.', 'quest')"
+      ]
+     },
+     {
+      "text": "Not yet. Wait here a little longer.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "NOT YET. WAIT."
+     }
+    ]
+   },
+   "stays": {
+    "text": "\"I know how,\" says Mette, with some scorn. \"I think of soup.\"\n\nShe shows you. She goes dark, by stages, like a lamp being turned down by a careful hand; in the end there is only a small breathing shape under the table. A patrol could stand in the doorway and see a pile of washing.\n\nThen the radio crackles, and she flares, and says a word Anton must have taught her.\n\n\"Mostly,\" she says.\n\nAt the door you look back. The window of the Weaver house is dark. It stays dark all the time you are looking.",
+    "options": [
+     {
+      "text": "[Close the door quietly.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('mq_night_light', 100)"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "mq_nest": {
+  "name": "Weaver house",
+  "portrait": "computer",
+  "start": [
+   {
+    "if": "flag('mq_mette_along')",
+    "to": "home"
+   },
+   {
+    "if": "flag('mq_met_mette')",
+    "to": "known"
+   },
+   {
+    "to": "hint"
+   }
+  ],
+  "nodes": {
+   "hint": {
+    "text": "Under the Weavers' bunk somebody has made a nest of blankets, with a crust in it and a pencil stub. It is much too small for Anton and too tidy for Fritz.\n\nThere is a ladder to the apple loft. There is a hand-print in the dust on the third rung, about the size of a plum.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "known": {
+    "text": "Mette's nest: blankets, a pencil stub, a tin with a lid. She has drawn on the underside of the bunk, where nobody sitting on it would ever look. Stick people, holding hands.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "home": {
+    "text": "Mette lets go of your coat. She goes straight to the nest under the bunk, checks the tin, checks the note under the mug, which nobody has moved, and sits down in the blankets with her back to the wall.\n\nShe looks up at you. In her own house she hardly shines at all.\n\n\"Are we waiting here now?\"",
+    "options": [
+     {
+      "text": "Yes. Here. I'll leave you what I can.",
+      "to": "home_stay",
+      "any": true,
+      "dumb_text": "YES. YOU WAIT HERE."
+     },
+     {
+      "text": "No. Only looking. Come on.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "NO. COME."
+     }
+    ]
+   },
+   "home_stay": {
+    "text": "She nods, as if that had been the plan from the start and the walk past the well a kind of outing.\n\n\"I'll be dark,\" she says. \"I'm good at it now. Watch.\"\n\nShe crawls in under the bunk, into the blankets, and goes out like a lamp. You cannot see her at all. That is the idea.\n\nAt the door you look back. The window of the Weaver house is dark, and stays dark.",
+    "options": [
+     {
+      "text": "[Close the door quietly.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('mq_mette_along', false)",
+       "set_flag('mq_mette_left', false)",
+       "set_flag('gone_mq_mette', false)",
+       "quest_set('mq_night_light', 100)"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "mq_oster": {
+  "name": "Alma Oster",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "flag('mq_mette_oster')",
+    "to": "after"
+   },
+   {
+    "if": "not flag('mq_met_oster')",
+    "to": "first"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A rack of tallow dips hangs drying outside the house, and a broad woman with her sleeves rolled is working down it with a knife, trimming the drips.\n\n\"Oster. Candles. Tallow six a token, wax if you can afford to be seen.\" She does not look up. \"If it's a fire you want that never goes out, that's the Sisters, up at the Cinder, and they'll want you to kneel for it.\"",
+    "do": [
+     "set_flag('mq_met_oster')"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "flag('mq_mette_along')",
+      "text": "Alma Oster has stopped trimming. She is looking past you, at the small hooded shape holding on to the back of your coat, and at the faint light under the hood."
+     },
+     "Alma Oster trims a drip, weighs it in her hand, and drops it in the pot to be melted again."
+    ],
+    "options": [
+     {
+      "text": "A big house, for one.",
+      "to": "house",
+      "once": true,
+      "any": true,
+      "dumb_text": "BIG HOUSE. ONLY YOU?"
+     },
+     {
+      "text": "Six dips.",
+      "to": "bought",
+      "cost": 1,
+      "any": true,
+      "dumb_text": "I BUY CANDLES."
+     },
+     {
+      "text": "This is Mette. She has nobody. And she shines.",
+      "to": "ask",
+      "if": "flag('mq_mette_along')",
+      "any": true,
+      "dumb_text": "THIS IS METTE. NO MAMA. SHE SHINES. YOU HAVE BIG HOUSE."
+     },
+     {
+      "text": "Good light to you.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "BYE, CANDLE LADY."
+     }
+    ]
+   },
+   "house": {
+    "text": "\"Built for five. Oster, me, two boys and a girl.\" The knife goes on working. \"Oster went with a Haas wagon and a Haas wagon came back. The boys are in Dreistrom, learning to be too good for tallow. Lotte had the fever, the winter before last.\"\n\nShe trims a drip.\n\n\"I make light for a living. You'd think the house would be less dark.\"",
+    "do": [
+     "set_flag('mq_oster_house')"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "bought": {
+    "text": "She cuts six dips off the rack by their wicks and knots them together.\n\n\"Keep them out of your pocket. They take the shape of whatever you are.\"",
+    "do": [
+     "say('You pocket six tallow dips. They will not last the week.', 'loot')"
+    ],
+    "options": [
+     {
+      "text": "[Take them.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "ask": {
+    "text": "Alma Oster puts down the knife. She wipes her hands on her apron for longer than they need.\n\nThen she crouches, with a noise from both knees, and looks under the hood.\n\nMette, who has been told all her life to be dark, tries. It does not work. She is frightened, and so she is as bright as a lantern.\n\n\"Well,\" says the chandler, after a while. \"I've been undersold.\"\n\nShe looks up at you, and she is not smiling.\n\n\"There's a soldier in this town who gives sweets to children and writes down which ones take them. There's a Provost with a census. What do I say she is?\"",
+    "options": [
+     {
+      "text": "Your niece from the Lowlands. Fever took the parents. She burnt her hands, so the mittens stay on.",
+      "to": "take_lie",
+      "skill": [
+       "persuasion",
+       40
+      ],
+      "fail": "take_thin"
+     },
+     {
+      "text": "SHE IS YOURS NOW. YOU SAY: MINE.",
+      "to": "take_plain",
+      "dumb": true
+     },
+     {
+      "text": "A chandler's house is the one house where nobody wonders at a light under the door. Wool on her wrists. Keep her from counters and radios; they go dead near her, and somebody will ask why.",
+      "to": "take_known",
+      "if": "flag('mq_mette_known')"
+     },
+     {
+      "text": "Here is forty for her keep. Say whatever a clerk says for forty.",
+      "to": "take_paid",
+      "cost": 40
+     },
+     {
+      "text": "I don't know. I only know she can't stay where she was.",
+      "to": "take_thin",
+      "any": true,
+      "dumb_text": "I DON'T KNOW."
+     },
+     {
+      "text": "Not yet. I want to think.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "NOT YET."
+     }
+    ]
+   },
+   "take_lie": {
+    "text": "\"My sister's girl.\" Alma tries it in her mouth. \"Hanne's. From Tiefwasser. Hanne always was careless.\" She nods slowly. \"I never had a sister. But nobody here knows that except Weiss, and Weiss owes me for a winter of candles.\"",
+    "goto": "take",
+    "do": [
+     "set_flag('mq_mette_papers')"
+    ]
+   },
+   "take_plain": {
+    "text": "Alma Oster looks at you for a moment as people look at the slow, and then for another moment, differently.\n\n\"...Yes,\" she says. \"That's what I say, isn't it. I've said it three times before and nobody asked me for a paper.\"",
+    "goto": "take",
+    "do": [
+     "set_flag('mq_mette_papers')"
+    ]
+   },
+   "take_known": {
+    "text": "She listens as a tradeswoman listens to the terms of a delivery, and repeats it back: wool on the wrists, no counters, no radios, not the pump after dark.\n\n\"And think of soup,\" says Mette, from under the hood.\n\n\"And think of soup,\" Alma agrees gravely. \"We'll have it as well, shall we. Thinking is thin.\"",
+    "goto": "take",
+    "do": [
+     "set_flag('mq_mette_papers')"
+    ]
+   },
+   "take_paid": {
+    "text": "She looks at the forty tokens in your hand, and takes them, and puts them in her apron without counting.\n\n\"That's for the clerk. Not for me.\" Flatly. \"I'd not want her thinking she was bought.\"",
+    "goto": "take",
+    "do": [
+     "set_flag('mq_mette_papers')"
+    ]
+   },
+   "take_thin": {
+    "text": "\"No. Nor do I.\" She gets up, with the noise from both knees. \"I'll think of something by Thursday. Census is Thursdays. Till then she's a draught under my door.\"",
+    "goto": "take"
+   },
+   "take": {
+    "text": "She holds out a hand, tallow and all. Mette looks at it, and at you, and at the rack of candles, forty little flames' worth, hanging in a row.\n\n\"Are those all yours?\"\n\n\"Every one.\"\n\n\"I could do those,\" says Mette. \"I can do one from here.\" She points a mitten at the end dip, frowning. The wick smokes, and catches.\n\nAlma Oster sits down on her own doorstep, rather suddenly.\n\n\"God in heaven,\" she says. \"And I've been paying for matches.\"\n\nMette lets go of your coat.\n\n\"Will Mama know where to look?\"",
+    "options": [
+     {
+      "text": "I'll leave word at the Weaver house.",
+      "to": "taken",
+      "any": true,
+      "dumb_text": "I TELL YOUR HOUSE."
+     }
+    ]
+   },
+   "taken": {
+    "text": "Alma Oster gets up off the step. She takes the mitten in her tallowy hand, and the two of them go in, and the door shuts.\n\nA moment later there is a light under it. In a chandler's house, nobody will look twice.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('mq_mette_along', false)",
+       "quest_set('mq_night_light', 110)"
+      ]
+     }
+    ]
+   },
+   "after": {
+    "text": [
+     {
+      "if": "flag('mq_mette_papers')",
+      "text": "Alma Oster is trimming dips. There is a second, smaller stool by the rack now, and somebody has been at the end candles: six of them are lit, in broad day, for no reason.\n\n\"My niece,\" says Alma loudly, for the street. Then, lower: \"She sleeps. Right through. I'd forgotten the noise a house makes with a child asleep in it.\""
+     },
+     "Alma Oster is trimming dips. There is a second, smaller stool by the rack now.\n\n\"Thursday came,\" she says. \"I told the clerk she was a draught. He wrote down 'one dependant, female' and charged me a token. So that's what she is.\""
+    ],
+    "options": [
+     {
+      "text": "Look after each other.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "GOOD. BYE, CANDLE LADY."
+     }
+    ]
+   }
+  }
+ },
+ "mq_agathe": {
+  "name": "Sister Agathe",
+  "portrait": "f_cultist",
+  "start": [
+   {
+    "if": "flag('mq_mette_cinder')",
+    "to": "after"
+   },
+   {
+    "if": "not flag('mq_met_agathe')",
+    "to": "first"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": [
+     {
+      "if": "visible_mut()",
+      "text": "A tall sister with coal dust to the wrists is feeding the Cinder, a lump at a time, without looking at it and without blinking. She does not blink at all.\n\nShe turns her whole head to look at you, like an owl, and something in the tired face eases.\n\n\"Kindled, and walking about with it uncovered. Good. Sister Agathe. I keep the fire. Sister Vesna keeps the people; you will want her, if it is talk you came for.\""
+     },
+     "A tall sister with coal dust to the wrists is feeding the Cinder, a lump at a time, without looking at it and without blinking. She does not blink at all.\n\nShe turns her whole head to look at you, like an owl.\n\n\"Sister Agathe. I keep the fire. It has not been out since we came to Kreuzweg. Sister Vesna keeps the people; you will want her, if it is talk you came for.\""
+    ],
+    "do": [
+     "set_flag('mq_met_agathe')"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "flag('mq_mette_along')",
+      "text": "Sister Agathe has put down the coal scuttle. Her unclosing eyes are on the small hooded shape behind you, and on the light that comes through the wool.\n\nShe has gone quite still. One of the pilgrims has noticed, and then another."
+     },
+     "Sister Agathe weighs a lump of coal in her hand, decides against it, and chooses a smaller one."
+    ],
+    "options": [
+     {
+      "text": "What is the second ring of stones for?",
+      "to": "ring",
+      "once": true,
+      "any": true,
+      "dumb_text": "WHY EMPTY STONES?"
+     },
+     {
+      "text": "Your eyes.",
+      "to": "eyes",
+      "once": true,
+      "any": true,
+      "dumb_text": "YOU NO BLINK."
+     },
+     {
+      "text": "This is Mette. She shines, and she has nowhere to do it.",
+      "to": "ask",
+      "if": "flag('mq_mette_along')",
+      "any": true,
+      "dumb_text": "THIS IS METTE. SHE SHINES. NO HOME."
+     },
+     {
+      "text": "Keep it burning.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "BYE, FIRE SISTER."
+     }
+    ]
+   },
+   "ring": {
+    "text": "Beside the Cinder there is a second ring of stones, the same size as the first. It is swept clean. There is nothing in it, not even ash.\n\n\"Every fire of ours on the road has one. The first ring is for the fire we feed. The second is for the light that needs no feeding.\" She says it as one says a thing learnt by heart long ago. \"The Kindled say it will be sent. The Quiet say it is there to remind us that we do not have everything.\"\n\nShe puts the small lump on the fire.\n\n\"I say it is a ring of stones. I have swept it every morning for nine years, and put nothing in it.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "eyes": {
+    "text": "\"They stopped closing the year I took the grey. I sleep with a cloth over them.\" Without self-pity. \"It is a small gift. It is useful to somebody who watches a fire at night, and to nobody else on earth. The Ash has a sense of proportion, whatever Father Lohe says.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "ask": {
+    "text": "Sister Agathe kneels. It takes her some time; she is tall.\n\n\"Will you show me, child? You need not.\"\n\nMette looks at you. Then she takes off one mitten, for the first time since the Weaver house.\n\nThe hand lights the sister's face from underneath: a cold clear light, like morning, beside the orange of the fire.\n\nAround the Cinder, one after another, the pilgrims are getting down on their knees in the ash.\n\n\"Nobody has ever knelt to you before, I think,\" says Agathe quietly. \"It is not as pleasant as it looks. But nobody here will ever tell you to be dark.\" She turns her whole head to you. \"We would keep her. You know what she would be, here.\"",
+    "options": [
+     {
+      "text": "A child. She sleeps in a bed, not in a ring of stones. She learns her letters. And she may leave when she is grown.",
+      "to": "terms",
+      "skill": [
+       "persuasion",
+       45
+      ],
+      "fail": "terms_fail"
+     },
+     {
+      "text": "SHE IS LITTLE GIRL. NOT LAMP. BED. SOUP. PLAY.",
+      "to": "terms_plain",
+      "dumb": true
+     },
+     {
+      "text": "I walk the ash myself, Sister. I ask it as one of yours: a child first.",
+      "to": "terms",
+      "if": "member('children_of_ash')"
+     },
+     {
+      "text": "A light that needs no feeding. Take her.",
+      "to": "given",
+      "any": true,
+      "dumb_text": "YES. SHE IS YOUR LIGHT."
+     },
+     {
+      "text": "No. Put your mitten on, Mette. We are going.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "NO. COME, METTE."
+     }
+    ]
+   },
+   "terms": {
+    "text": "\"You are bargaining with a fire-keeper for the conditions of a miracle.\" The tired face does something that, in a person who could blink, would be a wink. \"Good. Somebody should.\"\n\nShe counts on sooty fingers.\n\n\"A bed, in my tent; I do not sleep much, as you see. Letters; I will teach her myself, I was a schoolmistress before the grey. The ring at dusk, for the length of the office and no longer. And at fourteen she is asked, and if she says no, the pilgrims may kneel to an empty ring again. They have had the practice.\"\n\nShe holds out her hand to seal it. Then she remembers the coal, and wipes it first.",
+    "goto": "given",
+    "do": [
+     "set_flag('mq_mette_school')"
+    ]
+   },
+   "terms_plain": {
+    "text": "Sister Agathe turns her whole head and regards you for a long moment.\n\n\"The Shepherd would say the fire speaks through the simple.\" Drily. \"I say you are simply right. Bed. Soup. Play. I shall write it over my tent.\"",
+    "goto": "given",
+    "do": [
+     "set_flag('mq_mette_school')"
+    ]
+   },
+   "terms_fail": {
+    "text": "\"She will be loved,\" says Sister Agathe. \"Do not ask me for more than that. I keep the fire. I do not keep the pilgrims, and I do not keep the Kindled, and they have waited for this longer than I have swept for it.\"",
+    "options": [
+     {
+      "text": "Then take her, and love her.",
+      "to": "given",
+      "any": true,
+      "dumb_text": "THEN TAKE HER."
+     },
+     {
+      "text": "No. Put your mitten on, Mette. We are going.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "NO. COME, METTE."
+     }
+    ]
+   },
+   "given": {
+    "text": [
+     {
+      "if": "flag('mq_mette_school')",
+      "text": "Mette looks at the fire, and at the kneeling pilgrims, and at the empty ring.\n\n\"Do I have to be bright all the time?\"\n\n\"At dusk,\" says Agathe. \"For as long as a hymn. The rest of the day you may be whatever you like.\"\n\n\"I like soup,\" says Mette, and goes quite dim with contentment, and a pilgrim at the back says \"Oh,\" in a disappointed voice, and is glared at by a fire-keeper who cannot blink.\n\nSister Agathe takes her by the mitten toward the pilgrim tent, to find her something grey that fits.\n\n\"Will Mama know where to look?\" says Mette, over her shoulder."
+     },
+     "Mette looks at the fire, and at the kneeling pilgrims, and at the empty ring.\n\n\"Do I have to be bright all the time?\"\n\nNobody answers her. A pilgrim has begun to sing. Sister Agathe lifts her, mittens and all, and sets her down in the swept ring, where nine years of sweeping have left room; and the child, who is frightened, shines as she has never shone, cold and clear, and for a moment the Cinder itself looks dim beside her.\n\nIt is the most beautiful thing you have seen since Eisenheim.\n\nWhen the hymn is over, two sisters carry her to the pilgrim tent, to be put in grey.\n\n\"Will Mama know where to look?\" says Mette, over a shoulder."
+    ],
+    "options": [
+     {
+      "text": "Everybody will know where to look.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "YES. EVERYBODY SEES YOU NOW.",
+      "do": [
+       "set_flag('mq_mette_along', false)",
+       "quest_set('mq_night_light', 120)"
+      ]
+     }
+    ]
+   },
+   "after": {
+    "text": [
+     {
+      "if": "flag('mq_mette_school')",
+      "text": "There is a slate propped against the coal barrel, with METTE written on it nine times in a row, and each one better than the last.\n\n\"The Kindled have complained to Father Lohe that their miracle keeps school hours,\" says Sister Agathe. She feeds the fire a lump. \"I have kept one light for nine years. I can keep two.\""
+     },
+     "The second ring of stones is not empty. A small figure stands in it, hooded in new grey, giving a clear pale light, and the pilgrims come up one at a time to look.\n\nSister Agathe is feeding a fire that nobody is watching any more.\n\n\"They have her there from dusk until the last one has gone,\" she says, not turning her head. \"I have said she is a child. They say yes, Sister, and bring her a stool to stand on.\""
+    ],
+    "options": [
+     {
+      "text": "Keep her burning.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "BYE, FIRE SISTER."
+     }
+    ]
+   }
+  }
+ },
+ "mq_severin": {
+  "name": "Brother Severin",
+  "portrait": "m_cultist",
+  "start": [
+   {
+    "if": "not flag('mq_met_severin')",
+    "to": "first"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": [
+     {
+      "if": "visible_mut()",
+      "text": "Outside the park fence, where Wanda Kroll's writ does not run and nobody charges admission, a pilgrim brother has lit a driftwood fire in an old oil drum and planted a grey banner in the sand.\n\nHe looks up, and sees what the wasteland has done to you, and his whole face opens.\n\n\"Kindled! And walking the coast with it uncovered. Sit, sit. Brother Severin, of the Cinder Road.\" He moves his bundle to make room. \"You'll know what it is to carry a thing by yourself, then. I am here for one who has been carrying hers quite alone.\""
+     },
+     "Outside the park fence, where Wanda Kroll's writ does not run and nobody charges admission, a pilgrim brother has lit a driftwood fire in an old oil drum and planted a grey banner in the sand.\n\nHe is fifty, soft-spoken, with a scarf wound high about his throat.\n\n\"Sit, friend. The fire is free; it always was. Brother Severin, of the Cinder Road.\" He looks you over, kindly. \"Unlit, I think? No shame. The Ash comes to each in its hour. I am here for one it has come to already, and who has been carrying it quite alone.\""
+    ],
+    "do": [
+     "set_flag('mq_met_severin')",
+     "quest_set('mq_listening', 10)"
+    ],
+    "options": [
+     {
+      "text": "[Sit down.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "flag('mq_voice_known')",
+      "text": "Brother Severin feeds the fire a plank with a ghost train's lettering on it. He does not trouble with the pleasant voice any more. The one underneath is hoarse, and tired, and from somewhere far inland."
+     },
+     "Brother Severin feeds the fire a plank with a ghost train's lettering on it, and waits for you, pleasantly."
+    ],
+    "options": [
+     {
+      "text": "What do you want with the girl?",
+      "to": "girl",
+      "once": true,
+      "any": true,
+      "dumb_text": "WHY YOU WANT GIRL?"
+     },
+     {
+      "text": "What's in the cup?",
+      "to": "cup",
+      "once": true,
+      "any": true,
+      "dumb_text": "WHAT IN CUP?"
+     },
+     {
+      "text": "YOU TALK LIKE ME NOW. BEFORE YOU TALKED LIKE YOU. STOP IT.",
+      "to": "caught_plain",
+      "dumb": true,
+      "if": "not flag('mq_voice_known')"
+     },
+     {
+      "text": "A minute ago you had a deeper voice. Now you have mine.",
+      "to": "caught",
+      "if": "not flag('mq_voice_known')",
+      "attr": [
+       "PER",
+       6
+      ],
+      "fail": "caught_fail"
+     },
+     {
+      "text": "[Answer him in his own voice.]",
+      "to": "caught_kin",
+      "if": "not flag('mq_voice_known') and has_mut('borrowed_voice')"
+     },
+     {
+      "text": "Maren Bruns never once called her husband Hauke. The voice did. And her daughter has her voice exactly; everybody says so.",
+      "to": "caught",
+      "if": "not flag('mq_voice_known') and flag('mq_hauke_name') and flag('mq_gesa_doubt')"
+     },
+     {
+      "text": "Why her mother's voice?",
+      "to": "why",
+      "if": "flag('mq_voice_known')",
+      "once": true,
+      "any": true,
+      "dumb_text": "WHY YOU DO MAMA VOICE?"
+     },
+     {
+      "text": "Where does a man learn to do that?",
+      "to": "screen",
+      "if": "flag('mq_voice_known') and not flag('mq_lohe_known')",
+      "skill": [
+       "persuasion",
+       40
+      ],
+      "fail": "screen_fail"
+     },
+     {
+      "text": "WHO TAUGHT YOU THE VOICES?",
+      "to": "screen",
+      "dumb": true,
+      "if": "flag('mq_voice_known') and not flag('mq_lohe_known')"
+     },
+     {
+      "text": "You will tell them yourself, both of them. Then you write to Sister Wenna Kohl, and the girl goes to the Quiet Ash. Not with you.",
+      "to": "wenna",
+      "if": "quest('mq_listening') == 20",
+      "skill": [
+       "persuasion",
+       45
+      ],
+      "fail": "wenna_fail"
+     },
+     {
+      "text": "I walk the Cinder Road myself, Brother. Tell them the truth, and write to Sister Wenna. I ask it as one of yours.",
+      "to": "wenna",
+      "if": "quest('mq_listening') == 20 and member('children_of_ash')"
+     },
+     {
+      "text": "Tell them, and write to Sister Wenna. Or I tell every pilgrim on this coast who answers when the Shepherd asks.",
+      "to": "wenna",
+      "if": "quest('mq_listening') == 20 and flag('mq_lohe_known')",
+      "tag": "THREAT"
+     },
+     {
+      "text": "YOU SAY SORRY TO NET MAN. YOU SEND GIRL TO KIND SISTER. NOT SHOUTING ONES.",
+      "to": "wenna",
+      "dumb": true,
+      "if": "quest('mq_listening') == 20"
+     },
+     {
+      "text": "Nine years of answers. Go back and say it at the pit, where they can all hear. In your own voice.",
+      "to": "confess",
+      "if": "quest('mq_listening') == 20 and flag('mq_lohe_known')",
+      "skill": [
+       "persuasion",
+       55
+      ],
+      "fail": "confess_fail"
+     },
+     {
+      "text": "[Quiet Mind] Your voice does nothing to me, Brother. Listen to mine. Go back, and say it at the pit.",
+      "to": "confess",
+      "if": "quest('mq_listening') == 20 and flag('mq_lohe_known') and has_mut('quiet_mind')"
+     },
+     {
+      "text": "[Knock the cup into the fire, and draw.]",
+      "to": "end",
+      "if": "quest('mq_listening') < 100",
+      "tag": "ATTACK",
+      "do": [
+       "set_hostile('mq_severin')",
+       "start_combat('mq_severin')"
+      ]
+     },
+     {
+      "text": "Keep your fire.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "BYE, FIRE MAN."
+     }
+    ]
+   },
+   "girl": {
+    "text": "\"Gesa. The net-mender's girl.\" He nods at the figure on the fish box. \"She hears. At low water she hears the poor drowned things in the queue, all forty, saying their one sentence. And under that, further off, she hears the singing. She thinks she is losing her mind. Her village thinks so too, and keeps its children in.\"\n\nHe turns the plank in the fire.\n\n\"At Aschendom there are four hundred who hear it. Nobody there will tell her to put her hands over her ears. She will sleep in a dormitory of people who wake at the same moment, for the same reason, and say: yes, I heard it too. Do you know what that is worth to a child of seventeen? I do. I was one.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "cup": {
+    "text": "He shows it to you without letting go of it: a horn cup, stoppered, sealed with grey wax.\n\n\"Ash of the seam fire, in water from under the cathedral. The Kindled give it at the Ordeal.\" A small dry pause. \"The Kindled hold your nose. I never have. A gift you have to pour down somebody is not a gift, whatever the Shepherd's young men say.\"\n\n\"And the girl?\"\n\n\"The girl needs no cup. She is lit already. This is for the road, in case I meet somebody who asks three times.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "caught_fail": {
+    "text": "There is something about the way he talks. You cannot put your finger on it. He is very easy to listen to; it is like listening to somebody you have known for years.",
+    "options": [
+     {
+      "text": "[Let it go.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "caught_plain": {
+    "text": "Brother Severin begins to say something soothing, in a slow, flat, friendly voice with short words in it.\n\nHe hears himself. He stops.\n\nNobody has ever caught him at it in the first minute before. The clever ones are listening to what he says.",
+    "goto": "caught"
+   },
+   "caught_kin": {
+    "text": "You say it back to him: \"The fire is free, friend. It always was.\" His voice, his breath before 'friend', the little catch on 'always'.\n\nBrother Severin goes the colour of his banner.\n\n\"Ah,\" he says, in a voice that is nobody's. \"There are two of us on this beach. I did wonder what the Ash would send me, for the wall.\"",
+    "goto": "caught"
+   },
+   "caught": {
+    "text": "He unwinds the scarf. The throat under it is an ordinary throat, a little thick, as though it had more in it than most.\n\n\"It gives them back,\" says Brother Severin. \"Every voice that has ever spoken to me. With the cough and the accent. I do not try; it happens as you fall into step with somebody on a road.\"\n\nAnd then, without any change in his face, a girl's voice comes out of him, Gesa's exactly, and grows older as you listen: slower, lower, a little worn, a woman of forty with a lifetime of salt wind in her chest.\n\n\"Let her go, Hauke. Let her go where they sing.\"\n\nHe winds the scarf back on.\n\n\"Everyone tells her she has her mother's voice. So I knew what the mother's was. The father needed leave to do what was right. I gave him leave.\"",
+    "do": [
+     "set_flag('mq_voice_known')",
+     "quest_set('mq_listening', 20)",
+     "lore('mq_l_voices')"
+    ],
+    "options": [
+     {
+      "text": "[Say nothing for a while.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "why": {
+    "text": "\"Because he would have kept her.\" Simply. \"Out of love. In a shed, at the edge of a dead funfair, with her hands over her ears, until she walked into the tide one low water to make it stop. I have buried two like that. You do not forget the second.\"\n\nHe looks at the fire.\n\n\"What she hears is real. The four hundred are real. She will be happier. I told one lie, at a wall, at night, and it was a kind one. I painted a door on a real room. Tell me where the sin is, and I will carry it. I am carrying worse.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "screen_fail": {
+    "text": "\"On the road,\" says Brother Severin. \"One falls into step.\" The pleasant voice is back, and it has closed like a door.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "screen": {
+    "text": "He is silent so long that the plank burns through.\n\n\"Behind a screen,\" he says. \"At Aschendom. There is a carved screen behind the reliquary, and on feast nights the Ashen Shepherd stands before the pit and asks the fire what it wants of us. And the fire answers. A great soft voice, from everywhere. Four hundred hearers go down on their faces.\"\n\nHe touches the scarf.\n\n\"Nine years, I was the fire. Father Ignaz hears nothing. He never has. No voice, no singing, not a whisper; he has no more of the Ash in him than a loaf of bread. He is the best man I know, and he is deaf as a post, and he found a novice with a trick throat and put him behind a screen. When I began to mind, he sent me out on the roads, where I could do good.\"\n\nHe looks across the fire at the girl with her hands over her ears.\n\n\"She really hears it. That is the joke. I have spent my life bringing the real thing home to a man who has to have it acted for him.\"",
+    "do": [
+     "set_flag('mq_lohe_known')",
+     "xp(80)"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "wenna_fail": {
+    "text": "\"Sister Wenna.\" He shakes his head. \"She would take her, yes. And teach her to shut it out. The Quiet Ash would have every hearer in the world sitting with folded hands. The girl was given ears.\"\n\nHe is not angry. He is a man defending the only good thing he believes he does.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "wenna": {
+    "text": "Brother Severin looks at you for some time. Then he looks at the girl.\n\n\"Wenna Kohl would ask her three times,\" he says slowly. \"And take no for an answer twice. I had forgotten that was how it was done.\"\n\nHe gets up. He walks to the fish box and crouches, and you see him say it to her in the hoarse voice, the inland one: all of it, the wall, the night. You see her take her hands down from her ears to hear him. Then he goes in at the gate, past Wanda Kroll, who makes him pay, and says it again to a big man with a net.\n\nHauke Bruns does not hit him. It is a near thing. You can see it being a near thing from the car park.\n\nWhen Severin comes back, he has a pencil and the fly-leaf of his own breviary.\n\n\"To Sister Wenna Kohl, at the lazaret. 'This one hears, and has not been asked.' She will know my hand. She will also know what it costs me to send her one.\" He folds it small. \"The father is going with her. He says a lazaret must have nets, or something that wants mending.\"",
+    "options": [
+     {
+      "text": "[Watch them pack.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('mq_listening', 120)"
+      ]
+     }
+    ]
+   },
+   "confess_fail": {
+    "text": "\"They would burn me,\" says Brother Severin. \"Not the Shepherd. He would weep, and forgive me. The young men would burn me, to keep the fire's voice from having had a throat.\" He pulls the scarf higher. \"I am not brave. You have mistaken a man who can sound like anybody for a man who can be anybody.\"",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "confess": {
+    "text": "He does not answer at once. He practises it instead, under his breath, and you hear the voices go by one after another as he hunts for the right one: a great soft voice from everywhere, an old man's, a girl's, yours.\n\nIn the end he says it in the hoarse one from far inland, which is the only one he has that nobody ever asked for.\n\n\"I was the fire. For nine years. He hears nothing.\"\n\nHe listens to it.\n\n\"It sounds very small. It will sound smaller at the pit.\" He tips the drum over with his foot and kicks sand on the embers. \"The Kindled will go east after a louder prophet. Wenna will be left holding four hundred people who really hear, and a Shepherd who does not. She may be the only one alive who can do it.\"\n\nHe takes down the banner and rolls it.\n\n\"Tell the girl I am sorry about the wall. Tell her the singing is real. It was the only true thing I had, and I used it for bait.\"",
+    "options": [
+     {
+      "text": "[Watch him go up the Cinder Road.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('mq_listening', 130)"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "mq_gesa": {
+  "name": "Gesa Bruns",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "quest('mq_listening') == 110 or quest('mq_listening') >= 130",
+    "to": "stayed"
+   },
+   {
+    "if": "not flag('mq_met_gesa')",
+    "to": "first"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": [
+     {
+      "if": "has_mut('choir_link')",
+      "text": "A girl of seventeen sits on an upturned fish box at the edge of the firelight, with a bundle at her feet and both hands over her ears.\n\nUnder the wind and the surf there is the other sound, the one you have had since the change: far off, like singing in a neighbour's house. It is louder here. It is louder near her.\n\nShe takes her hands down and stares at you.\n\n\"You're in it,\" she says. \"I can hear you in it. Like somebody humming along.\""
+     },
+     "A girl of seventeen sits on an upturned fish box at the edge of the firelight, with a bundle at her feet and both hands over her ears. It does not seem to help.\n\n\"It's low water soon,\" she says, too loudly, as people speak who are talking over something. \"They start before the tide turns. One at a time, please. Keep your arms inside. Forty of them, all saying it at once, and none of them saying it to anybody.\"\n\nShe takes her hands down.\n\n\"Gesa. I'm the one that's wrong in the head. Did they tell you at the gate?\""
+    ],
+    "do": [
+     "set_flag('mq_met_gesa')",
+     "quest_set('mq_listening', 10)"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": "Gesa watches the tide line. Every so often she flinches at nothing.",
+    "options": [
+     {
+      "text": "What do you hear?",
+      "to": "hear",
+      "once": true,
+      "any": true,
+      "dumb_text": "WHAT YOU HEAR?"
+     },
+     {
+      "text": "Your father heard your mother speak.",
+      "to": "mother",
+      "once": true,
+      "any": true,
+      "dumb_text": "YOUR PAPA HEARD YOUR MAMA."
+     },
+     {
+      "text": "VOICES IN HEAD? I HAVE NONE. IS VERY QUIET IN HERE. SORRY.",
+      "to": "quiet_plain",
+      "dumb": true,
+      "once": true
+     },
+     {
+      "text": "[Hum with it. Let her hear that you hear.]",
+      "to": "kin",
+      "if": "has_mut('choir_link') and not flag('mq_gesa_taught')",
+      "once": true
+     },
+     {
+      "text": "[Show her the door behind the eyes, and how it shuts.]",
+      "to": "taught",
+      "if": "has_mut('quiet_mind') and not flag('mq_gesa_taught')",
+      "once": true
+     },
+     {
+      "text": "It was Brother Severin your father heard, through the wall. He can give back any voice. He took yours and made it older.",
+      "to": "told",
+      "if": "flag('mq_voice_known') and not flag('mq_gesa_told') and quest('mq_listening') < 100",
+      "any": true,
+      "dumb_text": "FIRE MAN DID YOUR MAMA'S VOICE. WITH HIS THROAT. I SAW."
+     },
+     {
+      "text": "You know what he did now. The singing is real all the same. Go, if you want it.",
+      "to": "goes",
+      "if": "flag('mq_gesa_told') and quest('mq_listening') < 100",
+      "any": true,
+      "dumb_text": "HE LIED. BUT SINGING IS TRUE. YOU GO IF YOU WANT."
+     },
+     {
+      "text": "If it stops the noise, go with him.",
+      "to": "goes_blind",
+      "if": "not flag('mq_gesa_told') and quest('mq_listening') < 100",
+      "any": true,
+      "dumb_text": "GO WITH FIRE MAN. THEN NOT ALONE."
+     },
+     {
+      "text": "Mind the tide.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "BYE, GESA."
+     }
+    ]
+   },
+   "hear": {
+    "text": "\"The queue. You've seen them, up by the ghost train? They came out of the sea.\" She says it as you might speak of the neighbours. \"They've each got about one sentence left, and they say it over and over, and I get all forty. Is this the queue. Exact change. Mind the gap. It's not frightening. It's like living over a station.\"\n\nShe picks at the fish box.\n\n\"And then under that there's the other thing. A long way inland. Like singing two valleys off, when the wind's right. That one's not saying anything to nobody. That one's saying something to everybody, and I can't make out the words, and I think if I could I'd be all right.\"\n\n\"Brother Severin says they can make out the words, at Aschendom.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "mother": {
+    "text": "Gesa is quiet for a moment.\n\n\"That's what he says. Through the shed wall. 'Let her go where they sing.'\" She does the voice, and it is uncanny: it is her own, and it is also plainly somebody else's, older, with salt in it. \"Everybody says I've got her voice. I can't hear it myself.\"\n\nShe looks at the sea.\n\n\"Only it's funny. I listen to the queue every low water. Four years. I'm listening for her. I know every one of the forty, and she's not there; I'd know.\" She frowns. \"So if she could talk, why would she talk to him? He can't hear a thing. I'm the one who can hear.\"",
+    "do": [
+     "set_flag('mq_gesa_doubt')"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "quiet_plain": {
+    "text": "Gesa looks at you with an envy so pure that it is nearly love.\n\n\"Nothing? Not a thing?\" She shakes her head slowly. \"It must be like a house with all the family out. I'd give anything.\"\n\nThen she laughs, for the first time, and puts a hand over her mouth, as though it might be counted against her.",
+    "options": [
+     {
+      "text": "[Smile.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "kin": {
+    "text": "You do not say anything. You hum, a little flat, the long line that is always there under the surf.\n\nGesa's mouth opens. She joins it, a third above, without deciding to. For a few breaths there are two people on a cold beach singing along with something a long way inland, and neither of them is mad.\n\n\"How do you stand it?\" she whispers.\n\n\"You stop trying to answer everything. Most of it isn't for you.\"\n\nShe thinks about that. Her hands, for once, are in her lap.",
+    "do": [
+     "set_flag('mq_gesa_taught')",
+     "xp(60)",
+     "deed('mutant_help')"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "taught": {
+    "text": "It is not a thing that can be said. You show her as you would show somebody a knot: slowly, twice, with your own. Behind the eyes. There. Not a wall. A door, and you are the one with the hand on it.\n\nShe cannot shut it. She can push it to, for the length of a held breath, and in that breath the forty voices of the queue go faint, like a station heard from the next street.\n\nShe lets the breath go and they come back. But she is looking at you as a prisoner looks at somebody who has shown him where the key hangs.\n\n\"Again,\" says Gesa.",
+    "do": [
+     "set_flag('mq_gesa_taught')",
+     "xp(60)",
+     "deed('mutant_help')"
+    ],
+    "options": [
+     {
+      "text": "[Show her again.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "told": {
+    "text": "She does not cry out. She nods, slowly, several times.\n\n\"I knew it wasn't her. I'd have heard her.\" Her hands have come away from her ears altogether. \"He used my voice. On my father.\" A pause. \"He must have listened to me ever so carefully.\"\n\nShe looks across at the fire, and the man beside it.\n\n\"Nobody's listened to me carefully before. Isn't that a rotten thing to find out about somebody, both at once.\"",
+    "do": [
+     "set_flag('mq_gesa_told')"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "goes": {
+    "text": "\"I do want it.\" She picks up the bundle. \"I want to wake up in the night and have somebody in the next bed say, yes, I heard it too. I don't care who fetched me there. I'll tell Father myself what it was at the wall. He ought to have it from me.\"\n\nShe goes in at the gate. She is gone some time. When she comes out, Hauke Bruns is with her, carrying the bundle, and he walks her as far as the fire and no further.\n\nHe does not look at the brother. He looks at you, since somebody told her and it was not the pilgrim.\n\nBrother Severin, shouldering his banner, presses something into your hand as he passes: a horn cup, sealed with grey wax.\n\n\"For the one who would not let her go deceived,\" he says. \"I had not the courage.\"",
+    "options": [
+     {
+      "text": "[Watch them go east.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "karma_add(1)",
+       "deed('honour')",
+       "quest_set('mq_listening', 100)"
+      ]
+     }
+    ]
+   },
+   "goes_blind": {
+    "text": "\"That's what Mother said.\" Gesa picks up the bundle, and for the first time since you came she looks seventeen, and not seventy. \"Father will be all right. He's got the nets.\"\n\nBrother Severin is already rolling his banner. As he passes, he presses something into your hand: a horn cup, sealed with grey wax.\n\n\"For a friend of the road,\" he says, in a voice very like your own.\n\nAt the park fence stands a big man with a bone needle in his fist. He stays there until they are out of sight.",
+    "options": [
+     {
+      "text": "[Watch them go east.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('mq_gesa_blind')",
+       "quest_set('mq_listening', 100)"
+      ]
+     },
+     {
+      "text": "Wait. Not yet.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "WAIT. NOT YET."
+     }
+    ]
+   },
+   "stayed": {
+    "text": [
+     {
+      "if": "flag('mq_gesa_taught')",
+      "text": "Gesa is sitting on the fish box, facing the sea, with her hands in her lap. Her lips move a little. She is humming along with something, or holding a door to; you cannot tell which.\n\n\"Low water at four,\" she says. \"I'm going to sit through it. All forty. I've decided they're neighbours.\""
+     },
+     "Gesa is sitting on the fish box where the pilgrim's fire was. The oil drum is cold, and her hands are over her ears.\n\n\"He lied,\" she says. \"I know he lied. He was still the only one who ever said: yes, that's real.\""
+    ],
+    "options": [
+     {
+      "text": "Mind the tide.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "BYE, GESA."
+     }
+    ]
+   }
+  }
+ },
+ "mq_hauke": {
+  "name": "Hauke Bruns",
+  "portrait": "m_old",
+  "start": [
+   {
+    "if": "quest('mq_listening') == 105 or (quest('mq_listening') == 100 and flag('mq_gesa_blind'))",
+    "to": "gone"
+   },
+   {
+    "if": "quest('mq_listening') == 100",
+    "to": "gone_told"
+   },
+   {
+    "if": "quest('mq_listening') >= 110",
+    "to": "after"
+   },
+   {
+    "if": "not flag('mq_hauke_voice')",
+    "to": "first"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A big man sits against the wall of a shuttered stall with a net over his knees and a bone needle in his fist. He has not made a stitch since you came through the gate.\n\n\"You're from inland.\" It is not a question. \"You'll have seen pilgrims, then, and such. Tell me a thing. Can the dead talk through a plank wall?\"\n\nHe does not wait.\n\n\"Hauke Bruns. I mend the nets. Three nights back I was in the shed, and my wife spoke to me from the other side of the boards, plain as you. Maren. 'Let her go, Hauke. Let her go where they sing.' Maren's been in the sea four years, come the spring tide.\"\n\nThe needle turns over and over in his fingers.\n\n\"There's a brother at the fence wants to take my girl to his cathedral. I'd have said no. I'd have said it with a gaff. But if her mother wants it... Either the dead have an opinion, or somebody's a liar in a way I never heard of. I don't know how you find out a thing like that. I mend nets.\"",
+    "do": [
+     "set_flag('mq_hauke_voice')",
+     "quest_set('mq_listening', 10)"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": "Hauke Bruns finds his place in the net, and loses it again.",
+    "options": [
+     {
+      "text": "Tell me exactly what she said.",
+      "to": "said",
+      "once": true,
+      "any": true,
+      "dumb_text": "WHAT DID VOICE SAY? SAY IT SLOW."
+     },
+     {
+      "text": "What is wrong with Gesa?",
+      "to": "girl",
+      "once": true,
+      "any": true,
+      "dumb_text": "WHAT IS WRONG WITH GIRL?"
+     },
+     {
+      "text": "It was the pilgrim, Hauke. His throat gives back any voice. He took Gesa's and made it older.",
+      "to": "truth",
+      "if": "flag('mq_voice_known') and quest('mq_listening') < 100",
+      "any": true,
+      "dumb_text": "FIRE MAN DID THE VOICE. WITH HIS THROAT. NOT MAMA."
+     },
+     {
+      "text": "I'll find out.",
+      "to": "end",
+      "any": true,
+      "dumb_text": "I FIND OUT."
+     }
+    ]
+   },
+   "said": {
+    "text": "\"'Let her go, Hauke. Let her go where they sing.'\" He says it flat, like a man reading a notice. \"Her voice. I'd know it in a gale. Gesa's got it, to the life; it's hard, some mornings, hearing her call the hens.\"\n\nHe frowns at the net.\n\n\"One thing. Twenty-two years, Maren never called me Hauke. Not at the altar, even. 'Lump,' she said. 'You great lump.' I asked her once what my name was and she had to think.\" He shakes his head. \"I suppose the dead are more formal.\"",
+    "do": [
+     "set_flag('mq_hauke_name')"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "girl": {
+    "text": "\"She hears things. Since the winter she turned sixteen. The ones in the queue, mostly, at low water.\" He jerks his head toward the pier. \"The women keep their children in when Gesa walks by. Nobody's unkind. They just keep their children in.\"\n\nThe needle stops.\n\n\"Her mother went the same way, the last year. Listening. Then one low water she walked out to see who was calling. I have looked at every one of them that came up the beach since. Every one. I look at their shoes first.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "truth": {
+    "text": "Hauke Bruns hears you out. He puts the bone needle down on the net, carefully, in the place where he stopped.\n\n\"'Hauke,'\" he says. \"She'd never have said Hauke.\"\n\nHe stands up. It takes a while; there is a good deal of him. He takes the net knife off its nail.",
+    "options": [
+     {
+      "text": "Run him off. Don't kill him. Gesa is watching.",
+      "to": "run",
+      "any": true,
+      "dumb_text": "CHASE HIM. NO KILLING. GIRL IS LOOKING."
+     },
+     {
+      "text": "Wait. Sit down. Let me deal with him.",
+      "to": "wait",
+      "any": true,
+      "dumb_text": "WAIT. SIT. I DO IT."
+     }
+    ]
+   },
+   "wait": {
+    "text": "He stands there with the knife, breathing.\n\n\"Till low water,\" says Hauke Bruns. \"Then I deal with him myself.\" He sits. He does not pick up the needle.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('mq_hauke_told')"
+      ]
+     }
+    ]
+   },
+   "run": {
+    "text": "He goes out through the gate without paying, and Wanda Kroll, for once in her life, says nothing about it.\n\nBrother Severin sees him coming across the car park: a big slow man with a net knife, not hurrying. The brother is a judge of voices. He does not wait to hear this one. He leaves the fire, the banner and the bundle, and is on the coast road before Hauke has reached the fence.\n\nHauke stands at the drum for a while. Then he pulls up the grey banner, breaks the pole across his knee, and puts both halves in the fire.\n\nGesa has not moved from the fish box.\n\n\"He was the only one who believed me,\" she says.\n\n\"I believe you,\" says her father. \"I just can't hear it, girl. I'm sorry. I never could hear a thing.\"\n\nLater he finds you, with a string of tins and what is in his purse.",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('mq_listening', 110)"
+      ]
+     }
+    ]
+   },
+   "gone": {
+    "text": "The stall wall has a net hung on it, and a big man is mending the same mesh he was mending before.\n\n\"She went,\" says Hauke Bruns. \"Maren wanted it.\" He draws the twine tight. \"I listen at the shed wall, nights. She's not said anything more. I thought she might say if I did right.\"",
+    "options": [
+     {
+      "text": "It was the pilgrim's voice, Hauke. Not hers.",
+      "to": "gone_truth",
+      "if": "flag('mq_voice_known')",
+      "any": true,
+      "dumb_text": "IT WAS FIRE MAN'S VOICE. NOT MAMA."
+     },
+     {
+      "text": "[Leave him to it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "gone_truth": {
+    "text": "The needle stops.\n\nHe does not get up. There is nobody at the fence to get up for; the fire has been cold for days.\n\n\"You knew that,\" says Hauke Bruns at last, \"and you let her walk.\"\n\nHe goes back to the net. He does not speak to you again.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "karma_add(-1)"
+      ]
+     }
+    ]
+   },
+   "gone_told": {
+    "text": "\"She told me herself,\" says Hauke Bruns. \"What it was at the wall. And then she went anyway, and I carried her bundle.\" He draws the twine tight. \"I'd sooner that than the other. A man can let a girl go. He can't be tricked out of her.\"",
+    "options": [
+     {
+      "text": "[Leave him to it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": [
+     {
+      "if": "quest('mq_listening') == 140",
+      "text": "Hauke Bruns is mending. He looks up at you, and then toward the car park, and then at his net.\n\n\"She saw that,\" he says. \"She heard it and all. Whatever it is she hears.\""
+     },
+     "Hauke Bruns is mending, and making stitches. There is a second box set against the stall wall beside him.\n\n\"She sits with me at low water now,\" he says. \"I can't hear it. But I can sit.\""
+    ],
+    "options": [
+     {
+      "text": "[Leave him to it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ }
+}

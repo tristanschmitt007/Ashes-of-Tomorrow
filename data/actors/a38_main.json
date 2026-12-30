@@ -1,0 +1,115 @@
+{
+ "a38_brenner": {
+  "level": 6,
+  "attrs": {
+   "STR": 5,
+   "PER": 6,
+   "END": 5,
+   "CHA": 6,
+   "INT": 7,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 8
+  },
+  "skills": {
+   "unarmed": 30,
+   "melee": 30
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "xp": 0,
+  "name": "Colonel Edda Brenner",
+  "sprite": "tp_soldier",
+  "tint": "#8e97a6",
+  "portrait": "f_soldier",
+  "faction": "directorate",
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "a38_brenner",
+  "desc": "Director of Census of the Iron Directorate. Grey gloves, a ledger, a pencil. She counts whoever comes through the gate, and you have the feeling she has already counted you leaving.",
+  "barks": [
+   "One.",
+   "Stand where I can count you."
+  ]
+ },
+ "a38_lenz": {
+  "level": 6,
+  "attrs": {
+   "STR": 5,
+   "PER": 6,
+   "END": 5,
+   "CHA": 6,
+   "INT": 7,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 8
+  },
+  "skills": {
+   "unarmed": 30,
+   "melee": 30
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "xp": 0,
+  "name": "Redactor-Prime Tobias Lenz",
+  "sprite": "tp_scientist",
+  "tint": "#c4c0b2",
+  "portrait": "m_scientist",
+  "faction": "archive",
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "a38_lenz",
+  "desc": "The Archive's Redactor-Prime: thin, exact, pleasant. He smiles a little too soon, like somebody working from a description of smiling.",
+  "barks": [
+   "We keep a card on you."
+  ]
+ },
+ "a38_kohl": {
+  "level": 6,
+  "attrs": {
+   "STR": 5,
+   "PER": 6,
+   "END": 5,
+   "CHA": 6,
+   "INT": 7,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 8
+  },
+  "skills": {
+   "unarmed": 30,
+   "melee": 30
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "xp": 0,
+  "name": "Sister Wenna Kohl",
+  "sprite": "tp_cultist",
+  "tint": "#c9c4b8",
+  "portrait": "f_old",
+  "faction": "children_of_ash",
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "a38_kohl",
+  "desc": "A small grey woman with her sleeves rolled, keeper of the lazaret under the wall of Aschendom. She looks at your feet before she looks at your face.",
+  "barks": [
+   "Mind the buckets.",
+   "Turn him, don't lift him."
+  ]
+ }
+}

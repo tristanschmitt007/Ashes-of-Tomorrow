@@ -43,33 +43,59 @@ func _keys(rows: Array) -> String:
 	return out
 
 func _controls() -> String:
+	## Every key and mouse action the game reads (A40: collected from the input handlers of game_screen.gd,
+	## world/ext/pathing.gd, world/ext/survival.gd, systems/mutations.gd and the windows). Keep it in step with them.
 	var t := _h("MOUSE")
 	t += _keys([
 		["Left click", "Walk there. On a person: talk. On a door, crate, switch: use it."],
 		["", "On a body: search it. On an enemy: attack."],
+		["Hold left button", "Keep walking towards the cursor."],
+		["Shift + left click", "Make this one move at the other pace: walk if you run, run if you walk."],
 		["Right click", "Look at whatever is under the cursor."],
 		["Mouse wheel", "Zoom in and out."],
-		["Middle button drag", "Move the camera.  Home brings it back to you."]])
+		["Middle button drag", "Move the camera."],
+		["Arrow keys", "Move the camera.  Home brings it back to you."]])
 	t += "\n" + _h("ACTIONS")
 	t += _keys([
+		["W", "Walk or run. Walking is slower and quieter."],
+		["S", "Sneak on or off (not during a fight)."],
 		["A", "Attack mode: the next click attacks anyone, hostile or not."],
 		["V or Q", "FOCUS: aimed shots at the target under the cursor."],
 		["R", "Reload the weapon in your hands."],
 		["X", "Swap between your two weapons."],
-		["S", "Sneak on or off (not during a fight)."],
 		["N", "Non-lethal blows on or off (melee and unarmed only)."],
+		["1 to 9", "Use the ability with that number on the ability bar."],
+		["", "If it needs a target: left click picks it, right click or Esc calls it off."],
 		["Space or Enter", "End your turn in a fight."]])
 	t += "\n" + _h("SCREENS")
 	t += _keys([
 		["I   C   M", "Inventory.  Character.  Mutations."],
 		["J   P   K", "Journal.  Companions.  Crafting."],
+		["T   H", "Rest and wait.  Medical: wounds and treatment."],
 		["Tab", "Map of the area."],
 		["Esc", "Menu, or close the open window."]])
+	t += "\n" + _h("INSIDE THE SCREENS")
+	t += _keys([
+		["Talking", "1 to 9 and 0 pick an answer. Up and Down choose, Enter or Space confirms"],
+		["", "(or shows the whole text at once). Page Up, Page Down, Home, End scroll."],
+		["", "Esc says goodbye where that is possible."],
+		["FOCUS", "1 to 6 add a body part. Backspace takes the last one back. D marks the"],
+		["", "last one as the decisive shot. Enter attacks. V or Q closes."],
+		["Inventory", "Double click uses or wears a thing, or takes off what you wear."],
+		["", "Right click opens its menu. Drag things onto slots or onto companions."],
+		["Barter", "Click moves one. Shift + click moves ten. Right click moves all."],
+		["Character", "Shift + click on a skill button moves five points at once."],
+		["Journal", "1 to 6 switch the tabs. J closes. Up and Down walk the faction list."],
+		["Map of the area", "Wheel or + and - zoom. Drag moves it. Home centres on you. Tab closes."],
+		["World map", "Click travels. Wheel zooms. Drag with any button moves the map."],
+		["", "Esc stops the journey, or takes you back into the place you stand at."],
+		["Terminals, keypads", "A to G pick a line of a terminal. Digits, Backspace and Enter work a keypad."]])
 	t += "\n" + _h("GAME")
 	t += _keys([
 		["F5", "Quicksave (not during a fight)."],
 		["F9", "Load the quicksave."],
-		["F12", "Save a screenshot."]])
+		["F12", "Save a screenshot."],
+		["Esc", "During the ending: skip it."]])
 	return t
 
 func _rules() -> String:

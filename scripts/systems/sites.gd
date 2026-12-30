@@ -15,9 +15,10 @@ extends RefCounted
 ## exit, door, entrance, actor and container.
 
 const MapGen = preload("res://scripts/systems/mapgen.gd")
+const Buildings = preload("res://scripts/systems/buildings.gd")      # A40: Tristan's 3D building shells (data/buildings.json)
 const DUNGEN := "res://scripts/systems/dungen.gd"
 const WALL_CH := {"concrete": "C", "brick": "B", "scrap": "S", "plaster": "P", "bunker": "K", "wood": "W", "rock": "R"}
-const GENS := ["village", "town", "camp", "ruin", "landmark", "park", "facility", "entrance"]
+const GENS := ["village", "town", "camp", "ruin", "landmark", "park", "facility", "entrance", "farm"]
 static var last_attempt := 0        # which try build() accepted last (0 = first; 2 = the bare fallback layout)
 
 # ================================================================ public API
@@ -30,6 +31,9 @@ static func conf(loc_id: String) -> Dictionary:
 	var loc := loc_def(loc_id)
 	var out: Dictionary = (DB.sites.get("types", {}).get(String(loc.get("type", "")), {}) as Dictionary).duplicate()
 	for k in loc: out[k] = loc[k]
+	var place = DB.sites.get("places", {}).get(loc_id)          # A40: per-place settings kept in data/sites.json, e.g. {"gen": "farm"}
+	if place is Dictionary:
+		for k in place: out[k] = place[k]
 	if loc.get("site") is Dictionary:
 		for k in loc["site"]: out[k] = loc["site"][k]
 	return out
@@ -143,6 +147,7 @@ static func build(loc_id: String) -> Dictionary:
 			"park": def = _gen_park(loc_id, c, attempt, bare)
 			"facility": def = _gen_facility(loc_id, c, attempt, bare)
 			"entrance": def = _gen_entrance(loc_id, c, attempt, bare)
+			"farm": def = _gen_farm(loc_id, c, attempt)
 			_: return {}
 		if def.is_empty(): continue
 		def["id"] = map_id(loc_id)
@@ -583,6 +588,52 @@ class B extends RefCounted:
 				used[t] = true
 				if sol: hard[t] = true
 		return pd
+	func raw(pd: Dictionary) -> void:
+		## A40: a prop exactly where the caller says, keep tiles or not (doors, railings and furniture of a building shell).
+		props.append(pd)
+		var t0 := Vector2i(int(pd["x"]), int(pd["y"]))
+		if pd.has("door"):
+			if inb(t0.x, t0.y): wl[t0.y * w + t0.x] = ""
+			for o in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]: keep[t0 + o] = true
+			used[t0] = true
+			return
+		var nm := String(pd.get("prop", ""))
+		var sol := bool(pd.get("solid", false))
+		var s := Vector2i(1, 1)
+		if nm != "":
+			if int(pd.get("r", 0)) == 1 and not man.has(nm + "_r"): pd.erase("r")
+			if LIGHTS.has(nm) and not pd.has("light"): pd["light"] = (LIGHTS[nm] as Dictionary).duplicate()
+			if FLAT.has(nm): pd["flat"] = true
+			sol = is_solid(nm, pd)
+			if not sol and not pd.has("solid") and not FLAT.has(nm) and not DB.props.get(nm, {}).has("solid"): pd["solid"] = false
+			s = size(nm, int(pd.get("r", 0)))
+		for dy in s.y:
+			for dx in s.x:
+				var t := t0 + Vector2i(dx, dy)
+				used[t] = true
+				if sol and not pd.has("zb"): hard[t] = true
+	func stamp(st: Dictionary) -> void:
+		## A40: walls, floors, doors and zones of a building shell (Buildings.stamp()); nothing else may stand on its footprint.
+		for e in st["floors"]:
+			if not inb(int(e[0]), int(e[1])): continue
+			setf(int(e[0]), int(e[1]), String(e[2]), true)
+			wl[int(e[1]) * w + int(e[0])] = ""
+		for e in st["walls"]:
+			if inb(int(e[0]), int(e[1])): wl[int(e[1]) * w + int(e[0])] = String(e[2])
+		for pd in st["props"]: raw(pd)
+		for z in st["zones"]: zones.append(z)
+		var r: Rect2i = st["rect"]
+		keep_rect(r.position.x, r.position.y, r.size.x, r.size.y)
+	func rect_free(r: Rect2i, pad := 0) -> bool:
+		## True when nothing stands in the rectangle (grown by pad) and it lies inside the map.
+		for y in range(r.position.y - pad, r.end.y + pad):
+			for x in range(r.position.x - pad, r.end.x + pad):
+				var t := Vector2i(x, y)
+				if x < margin + 1 or y < margin + 1 or x >= w - margin - 1 or y >= h - margin - 1: return false
+				if String(wl[y * w + x]) != "" or used.has(t): return false
+				var ft := String(fl[y * w + x])
+				if ft == "" or ft == "water" or ft == "toxic": return false
+		return true
 	func unput(pd: Dictionary) -> void:
 		## Takes back a prop placed by put().
 		props.erase(pd)
@@ -759,6 +810,10 @@ class B extends RefCounted:
 				{"x": 0, "y": 1, "w": 1, "h": h - 2, "to": "world"}, {"x": w - 1, "y": 1, "w": 1, "h": h - 2, "to": "world"}],
 			"spawns": spawns, "triggers": triggers}, true)
 		if triggers.is_empty(): def.erase("triggers")
+		for z in zones:                                  # A40: building shells need their map extension (scripts/world/ext/shells.gd)
+			if String(z.get("roof", "")).begins_with("tb_"):
+				Buildings.hook(def)
+				break
 		return def
 
 # ================================================================ shared pieces of the generators
@@ -873,8 +928,29 @@ static func _meta(c: Dictionary, bio: Dictionary, extra := {}) -> Dictionary:
 	m.merge(extra, true)
 	return m
 
-static func _shell(b: B, st: Dictionary, role: String, side: String, max_w: int, max_h: int) -> Dictionary:
+static func _tb_pick(b: B, role: String, side: String, max_w: int, max_h: int, want := "") -> Dictionary:
+	## A40: one of the 3D building shells of data/buildings.json for this lot, or {}. want: "" = by the chance of the role in
+	## data/sites.json "tb", "tb" = any that fits, or a building id. A shell is furnished by one of its own layouts.
+	## In a row facing south only shells with a south door are used: their step lies one row further south, on the street,
+	## and three tiles east of them stay open so that the next roof does not hide the porch.
+	var tbc: Dictionary = DB.sites.get("tb", {})
+	var chance := float(tbc.get("chance", {}).get(role, 0.0))
+	if want == "" and (chance <= 0.0 or b.rng.randf() >= chance): return {}
+	var lay := String(tbc.get("roles", {}).get(role, role))
+	var clear := 3 if side == "s" else 0
+	var cand: Array = []
+	for id in Buildings.for_role(lay, side, max_w - clear, max_h + (2 if side == "s" else 0)):
+		if want == "" or want == "tb" or want == id: cand.append(id)
+	if cand.is_empty(): return {}
+	var id := String(cand[b.rng.randi() % cand.size()])
+	var d: Dictionary = Buildings.db()[id]
+	return {"tb": id, "roof": id, "lay": lay, "w": int(d["size"][0]) + clear, "h": int(d["size"][1]) - (1 if side == "s" else 0), "door": 0, "mat": String(d.get("mat", "brick"))}
+
+static func _shell(b: B, st: Dictionary, role: String, side: String, max_w: int, max_h: int, want_tb := "") -> Dictionary:
 	## Chooses a building exterior for a role whose door is on the wanted side ("s" or "e") and that fits the lot.
+	if bool(st.get("tb", true)) or want_tb != "":
+		var tb := _tb_pick(b, role, side, max_w, max_h, want_tb)
+		if not tb.is_empty(): return tb
 	var shells: Dictionary = DB.sites["shells"]
 	var roofs: Dictionary = DB.manifests["roofs"]
 	var want: Array = []
@@ -915,6 +991,12 @@ static func _shell(b: B, st: Dictionary, role: String, side: String, max_w: int,
 
 static func _building(b: B, x: int, y: int, sh: Dictionary, side: String, role: String, name: String, door_opts := {}) -> Dictionary:
 	## Walls, floor, roof zone and door of one building. Returns {rect, door, inward, role, name}.
+	if sh.has("tb"):                                 # A40: a 3D shell; its plan says where walls and doors are
+		var stp: Dictionary = Buildings.stamp(String(sh["tb"]), x, y, {"role": String(sh.get("lay", role)), "name": name, "door": door_opts,
+			"zid": "z%d" % (b.zones.size() + 1), "furnish": false, "ground": String(sh.get("ground", ""))})
+		b.stamp(stp)
+		return {"rect": stp["rect"], "door": stp["door"], "inward": stp["inward"], "role": role, "name": name, "tb": String(sh["tb"]),
+			"lay": String(stp["layout"]), "out": stp["out"], "keeper": stp["keeper"], "free": stp["free"], "inner": stp["inner"]}
 	var bw := int(sh["w"])
 	var bh := int(sh["h"])
 	var room: Dictionary = DB.sites["rooms"].get(role, {})
@@ -955,6 +1037,12 @@ static func _inner_ok(b: B, r: Rect2i, from: Vector2i) -> bool:
 static func _furnish(b: B, info: Dictionary, danger := 1, scale := 1.0) -> Dictionary:
 	## Furniture of data/sites.json "rooms" along the walls of a building. Returns info with "keeper" (tile for the
 	## person who works here) and "free" (a quiet tile inside, e.g. where a resident sleeps).
+	if info.has("tb"):                               # A40: a 3D shell brings its own furniture (data/buildings.json layouts)
+		var r0: Rect2i = info["rect"]
+		for pd in Buildings.furniture(String(info["tb"]), r0.position.x, r0.position.y, {"layout": String(info["lay"]), "rng": b.rng, "scale": scale, "danger": danger}):
+			b.raw(pd)
+		b.keep_rect(r0.position.x, r0.position.y, r0.size.x, r0.size.y)
+		return info
 	var r: Rect2i = info["rect"]
 	var inner := Rect2i(r.position + Vector2i(1, 1), r.size - Vector2i(2, 2))
 	var d: Vector2i = info["door"]
@@ -974,7 +1062,7 @@ static func _furnish(b: B, info: Dictionary, danger := 1, scale := 1.0) -> Dicti
 			elif k == "lock":
 				if extra.has("container"): extra["container"]["lock"] = int(o["lock"]) + 5 * (danger - 1)
 				else: extra["container"] = {"lock": int(o["lock"]) + 5 * (danger - 1)}
-			elif k != "opt" and k != "n": extra[k] = o[k]
+			elif k != "opt" and k != "n" and k != "flip": extra[k] = o[k]
 		if extra.has("container") and not (extra["container"] as Dictionary).has("loot"):
 			var dl = DB.props.get(nm, {}).get("container", {}).get("loot", "")
 			if String(dl) != "": extra["container"]["loot"] = dl
@@ -1016,6 +1104,12 @@ static func _furnish(b: B, info: Dictionary, danger := 1, scale := 1.0) -> Dicti
 		else:
 			for ch in side:
 				var rr := 0 if ch == "n" or ch == "s" else 1
+				# A40: furniture pictures have a front (data/props.json "front"). "x": the plain picture faces +x, so it
+				# belongs to the wall on the small-x side and the r picture to the wall on the small-y side: the opposite
+				# of the old props. "y": the plain picture faces +y and the r picture shows the back: only for n and s.
+				var front := String(DB.props.get(nm, {}).get("front", ""))
+				if front == "y" and (ch == "w" or ch == "e"): continue
+				if bool(o.get("flip", front == "x")): rr = 1 - rr
 				var s := b.size(nm, rr)
 				var cand: Array = []
 				if ch == "n" or ch == "s":
@@ -1238,10 +1332,10 @@ static func _row_s(b: B, st: Dictionary, roles: Array, x_from: int, x_to: int, s
 	var picks: Array = []
 	var x := x_from
 	for role in roles:
-		var rn := String(role).get_slice(":", 0)
-		var sh := _shell(b, st, rn, "s", x_to - x + 1, max_h)
+		var rn := String(role).get_slice("@", 0).get_slice(":", 0)
+		var sh := _shell(b, st, rn, "s", x_to - x + 1, max_h, String(role).get_slice("@", 1) if String(role).find("@") > 0 else "")
 		if sh.is_empty(): continue
-		picks.append([String(role), sh])
+		picks.append([String(role).get_slice("@", 0), sh])
 		x += int(sh["w"]) + 1
 	if picks.is_empty(): return
 	var slack := maxi(0, x_to - x + 2)
@@ -1253,7 +1347,8 @@ static func _row_s(b: B, st: Dictionary, roles: Array, x_from: int, x_to: int, s
 		var sh: Dictionary = pk[1]
 		var info := _building(b, x, south_y - int(sh["h"]) + 1, sh, "s", rn, _lot_name(b, st, rn), _door_opts(b, rn, danger))
 		info["tag"] = role
-		for yy in range(south_y + 1, street_y): b.setf(int(info["door"].x), yy, String(st["street"]), true)
+		var po: Vector2i = info.get("out", Vector2i(int(info["door"].x), south_y + 1))      # a 3D shell says where its step ends
+		for yy in range(po.y, street_y): b.setf(po.x, yy, String(st["street"]), true)
 		out.append(info)
 		x += int(sh["w"]) + 1 + pad
 
@@ -1262,10 +1357,10 @@ static func _col_e(b: B, st: Dictionary, roles: Array, east_x: int, y_from: int,
 	var picks: Array = []
 	var y := y_from
 	for role in roles:
-		var rn := String(role).get_slice(":", 0)
-		var sh := _shell(b, st, rn, "e", max_w, y_to - y + 1)
+		var rn := String(role).get_slice("@", 0).get_slice(":", 0)
+		var sh := _shell(b, st, rn, "e", max_w, y_to - y + 1, String(role).get_slice("@", 1) if String(role).find("@") > 0 else "")
 		if sh.is_empty(): continue
-		picks.append([String(role), sh])
+		picks.append([String(role).get_slice("@", 0), sh])
 		y += int(sh["h"]) + 1
 	if picks.is_empty(): return
 	var slack := maxi(0, y_to - y + 2)
@@ -1277,7 +1372,7 @@ static func _col_e(b: B, st: Dictionary, roles: Array, east_x: int, y_from: int,
 		var sh: Dictionary = pk[1]
 		var info := _building(b, east_x - int(sh["w"]) + 1, y, sh, "e", rn, _lot_name(b, st, rn), _door_opts(b, rn, danger))
 		info["tag"] = role
-		for xx in range(east_x + 1, street_x): b.setf(xx, int(info["door"].y), String(st["street"]), true)
+		for xx in range(east_x + 1, street_x): b.setf(xx, int(info.get("out", info["door"]).y), String(st["street"]), true)
 		out.append(info)
 		y += int(sh["h"]) + 1 + pad
 
@@ -1333,6 +1428,18 @@ static func _gen_settlement(loc_id: String, c: Dictionary, town: bool, attempt: 
 	b.put("gate_big_open", cx - 1, Y1, 0, {"solid": false, "name": "South gate"}, true)
 	if town: b.put("gate_big_open", X0, cy - 1, 1, {"solid": false, "name": "West gate"}, true)
 
+	# --- A40: 3D building shells mixed in. The lot on the cross street gets one of the sets of data/sites.json "tb"
+	# (a farmhouse, a garage, in a town the old filling station, a diner, a blockhouse, the works); the clinic may be
+	# the long infirmary that faces the square; a shop in a row may be the trading post with its porch.
+	var tbc: Dictionary = DB.sites.get("tb", {})
+	var col_roles: Array = ["house", "house", "house"] if town else ["house", "house"]
+	var col_sets: Array = tbc.get("town_column" if town else "village_column", [])
+	if not col_sets.is_empty() and not bare: col_roles = (col_sets[b.rng.randi() % col_sets.size()] as Array).duplicate()
+	var col_work := false
+	for cr in col_roles:
+		if String(cr).begins_with("workshop"): col_work = true
+	var clinic_tb := {} if bare else _tb_pick(b, "clinic", "e", cx - 9 - X0, 7)
+
 	# --- buildings: every door opens south or east onto a street
 	var lots: Array = []
 	var inn := _shell(b, st, "inn", "s", 9, 7)
@@ -1359,16 +1466,20 @@ static func _gen_settlement(loc_id: String, c: Dictionary, town: bool, attempt: 
 			lots.append(hi)
 		_row_s(b, st, ["house", "store", "house"], X0 + 2, hall_x - 2, base - 10, 7, base - 9, lots, danger)
 		_row_s(b, st, [extra_role if extra_role != "" else "barracks", "house", "house"], hall_x + int(hall.get("w", 7)) + 1, X1 - 2, base - 10, 7, base - 9, lots, danger)
-		_row_s(b, st, ["house", "clinic"], X0 + 2, cx - 9, base + 9, 6, cy - 1, lots, danger)
-		_row_s(b, st, ["workshop", "house"], cx + 9, X1 - 2, base + 9, 6, cy - 1, lots, danger)
-		_col_e(b, st, ["house", "house", "house"], cx - 3, cy + 3, Y1 - 2, 9, cx - 1, lots, danger)
+		if clinic_tb.is_empty(): _row_s(b, st, ["house", "clinic"], X0 + 2, cx - 9, base + 9, 6, cy - 1, lots, danger)
+		else:
+			_col_e(b, st, ["clinic@" + String(clinic_tb["tb"])], cx - 9, base + 3, base + 9, 12, cx - 7, lots, danger)
+			_row_s(b, st, ["house"], X0 + 2, cx - 9 - int(clinic_tb["w"]) - 1, base + 9, 6, cy - 1, lots, danger)
+		_row_s(b, st, ["store" if col_work else "workshop", "house"], cx + 9, X1 - 2, base + 9, 6, cy - 1, lots, danger)
+		_col_e(b, st, col_roles, cx - 3, cy + 3, Y1 - 2, 20, cx - 1, lots, danger)
 	else:
 		if n_homes < 3: left = ["shop"]
 		_row_s(b, st, left, X0 + 2, inn_x - 2, base, 7, base + 1, lots, danger)
 		_row_s(b, st, right, inn_x + int(inn.get("w", 7)) + 1, X1 - 2, base, 7, base + 1, lots, danger)
-		_row_s(b, st, ["clinic"] if n_homes < 3 else ["clinic", "house"], X0 + 2, cx - 9, base + 9, 6, cy - 1, lots, danger)
-		_row_s(b, st, ["workshop"], cx + 9, X1 - 2, base + 9, 6, cy - 1, lots, danger)
-		_col_e(b, st, ["house", "house"], cx - 3, cy + 3, Y1 - 2, 9, cx - 1, lots, danger)
+		if clinic_tb.is_empty(): _row_s(b, st, ["clinic"] if n_homes < 3 else ["clinic", "house"], X0 + 2, cx - 9, base + 9, 6, cy - 1, lots, danger)
+		else: _col_e(b, st, ["clinic@" + String(clinic_tb["tb"])], cx - 9, base + 3, base + 9, 12, cx - 7, lots, danger)
+		_row_s(b, st, ["store" if col_work else "workshop"], cx + 9, X1 - 2, base + 9, 6, cy - 1, lots, danger)
+		_col_e(b, st, col_roles, cx - 3, cy + 3, Y1 - 2, 10, cx - 1, lots, danger)
 
 	# --- the square: well, job board, market, benches, lamps at the corners
 	b.put(["w_well", "well"], cx - 1, base + 5, 0, {"name": "Well", "use": ["quench(100)", "sfx('drink')"]}, true)
@@ -1489,6 +1600,15 @@ static func _gen_settlement(loc_id: String, c: Dictionary, town: bool, attempt: 
 	b.prune(Vector2i(W - 3, cy))
 	return b.to_def(_meta(c, bio, {"spawn_face": 4, "music": "settlement", "amb": "town_day"}))
 
+static func _tb_at(b: B, id: String, x: int, y: int, role: String, name := "", door_opts := {}, lay := "") -> Dictionary:
+	## A40: the 3D building shell `id` with its footprint corner at (x, y), not yet furnished; {} when its picture is missing.
+	if not Buildings.has(id): return {}
+	if lay == "": lay = String(DB.sites.get("tb", {}).get("roles", {}).get(role, role))
+	if name == "": name = String(Buildings.db()[id].get("name", "House"))
+	var info := _building(b, x, y, {"tb": id, "lay": lay}, String(Buildings.db()[id].get("side", "e")), role, name, door_opts)
+	info["tag"] = role
+	return info
+
 static func _night(homes: Array, i: int) -> Array:
 	## Where a resident sleeps: the quiet tile of one of the houses.
 	if homes.is_empty(): return []
@@ -1540,7 +1660,134 @@ static func _gen_camp(loc_id: String, c: Dictionary, attempt: int) -> Dictionary
 			b.put("barricade" if absf(dir.y) > absf(dir.x) else "sandbags", int(q.x), int(q.y), 0 if absf(dir.y) > absf(dir.x) else 1)
 		if String(c.get("faction", "")) != "": _banner(b, c, _style(c), focus.x - 2, focus.y - 2)
 		_note(b, c, focus.x + 3, focus.y + 3, ["w_trunk_duffel", "footlocker"], "Camp chest")
+		# A40: where there is room at the edge of the camp somebody has towed a caravan, or nailed a shack together (3D shells)
+		var huts: Array = DB.sites.get("tb", {}).get("camp", [])
+		var hid := String(huts[b.rng.randi() % huts.size()]) if not huts.is_empty() else ""
+		if Buildings.has(hid):
+			var hs: Array = Buildings.db()[hid]["size"]
+			for o in [Vector2i(-12, -4), Vector2i(-11, 4), Vector2i(4, -12), Vector2i(-5, 8), Vector2i(8, 5), Vector2i(-13, -9), Vector2i(8, -9), Vector2i(-3, 10)]:
+				var hr := Rect2i(focus + o, Vector2i(int(hs[0]), int(hs[1])))
+				if not b.rect_free(hr, 1): continue
+				var hut := _tb_at(b, hid, hr.position.x, hr.position.y, "hut", "", {"open": b.rng.randf() < 0.5})
+				if not hut.is_empty(): _furnish(b, hut, danger, 1.0)
+				break
 	return b.to_def(meta)
+
+# ================================================================ farms (A40)
+static func _gen_farm(loc_id: String, c: Dictionary, attempt: int) -> Dictionary:
+	## A fenced farmstead made of the 3D building shells: a gate with two towers, farmhouse, barn, trading post, greenhouse
+	## and the hands' quarters around a yard with the well, fields behind. It counts as a settlement: people who sleep
+	## in its houses, two traders, guards, a job board.
+	var W := 56
+	var H := 52
+	var s := _start(loc_id, c, W, H, attempt)
+	var b: B = s["b"]
+	var bio: Dictionary = s["bio"]
+	var st := _style(c)
+	var danger := clampi(int(c.get("danger", 1)), 1, 5)
+	var team := String(c.get("faction", ""))
+	if team == "": team = "s_" + loc_id
+	var bare := attempt >= 2
+	var X0 := 6
+	var Y0 := 6
+	var X1 := 46                                  # the fence line with the gate
+	var Y1 := H - 7
+	var cy := 24                                  # the track through the gate: rows cy and cy + 1
+	var street := String(st["street"])
+	var path := String(bio["path"])
+	var fence := String(st.get("fence", "fence_wood"))
+	var tbc: Dictionary = DB.sites.get("tb", {}).get("farm", {})
+	var lots: Array = []
+	var homes: Array = []
+	# the yard and the track
+	b.fill(19, 18, 21, 14, path, true)
+	b.road([Vector2i(19, cy), Vector2i(W - 1, cy)], street, 2)
+	# the gate: its two towers stand in the fence line
+	var gate := _tb_at(b, String(tbc.get("gate", "tb_campgate")), X1 - 2, cy - 6, "gate", String(c.get("name", "Farm")) + " gate")
+	var gaps := {}
+	if gate.is_empty():
+		gaps[Vector2i(X1, cy)] = true; gaps[Vector2i(X1, cy + 1)] = true
+	else:
+		for yy in range(cy - 6, cy + 8): gaps[Vector2i(X1, yy)] = true
+	b.yard(X0, Y0, X1 - X0 + 1, Y1 - Y0 + 1, fence, gaps)
+	# the farmhouse on the west side of the yard, its door towards it
+	var houses: Array = tbc.get("house", ["tb_farm_porch", "tb_ranch", "tb_farm"])
+	var hid := String(houses[b.rng.randi() % houses.size()])
+	if Buildings.has(hid):
+		var hw := int(Buildings.db()[hid]["size"][0])
+		var house := _tb_at(b, hid, 18 - hw, cy - 5, "house", "%s farmhouse" % _name(b, st, false).get_slice(" ", 1))
+		for xx in range(int(house["out"].x), 19): b.setf(xx, int(house["out"].y), path, true)
+		lots.append(house); homes.append(house)
+	# barn, trading post and greenhouse along the north side
+	var barn := _tb_at(b, String(tbc.get("barn", "tb_barn")), 8, 8, "store", "Barn", {"open": true})
+	if not barn.is_empty():
+		for xx in range(int(barn["out"].x), 24): b.setf(xx, int(barn["out"].y), path, true)
+		for yy in range(int(barn["out"].y), 18): b.setf(23, yy, path, true)
+		lots.append(barn)
+	var shop := _tb_at(b, String(tbc.get("shop", "tb_shop")), 25, 8, "shop", "Farm store", {"open": true})
+	if not shop.is_empty():
+		b.setf(int(shop["out"].x), int(shop["out"].y), path, true)
+		lots.append(shop)
+	var green := _tb_at(b, String(tbc.get("greenhouse", "tb_greenhouse")), 38, 8, "greenhouse", "Greenhouse", {"open": true})
+	if not green.is_empty():
+		b.setf(int(green["out"].x), int(green["out"].y), path, true)
+		lots.append(green)
+	# the hands' quarters in the south-west: a caravan, a shack, a container, on a lane of their own
+	b.road([Vector2i(12, 32), Vector2i(28, 32)], path, 1)
+	b.setf(28, 31, path, true)
+	var qx := 9
+	for qid in tbc.get("quarters", ["tb_caravan", "tb_shack", "tb_container"]):
+		if not Buildings.has(String(qid)): continue
+		var qs: Array = Buildings.db()[String(qid)]["size"]
+		var q := _tb_at(b, String(qid), qx, 34, "hut", "", {})
+		var qo: Vector2i = q["out"]
+		if String(Buildings.db()[String(qid)].get("side", "e")) == "s":
+			for xx in range(qo.x, qx + int(qs[0]) + 2): b.setf(xx, qo.y, path, true)
+			for yy in range(32, qo.y + 1): b.setf(qx + int(qs[0]) + 1, yy, path, true)
+		else:
+			for yy in range(32, qo.y + 1):
+				b.setf(qo.x, yy, path, true)
+				b.setf(qo.x + 1, yy, path, true)
+		lots.append(q); homes.append(q)
+		qx += int(qs[0]) + 4
+	# fields in the south-east, a gate towards the yard
+	var crop: Array = c.get("crop", ["w_spikefruit", "w_rosette", "bush_dry"])
+	var fr := Rect2i(31, 34, 15, 11)
+	var fg := Vector2i(36, 34)
+	_field(b, st, fr, fg, crop)
+	for yy in range(32, 34): b.setf(fg.x, yy, path, true)
+	b.put(["w_windpump", "windmill_small"], fr.end.x - 3, fr.position.y + 1)
+	b.put("sack_pile", fr.position.x + 1, fr.position.y + 1)
+	# the yard: well, job board, benches, lamps, what a farm leaves standing about
+	b.put(["w_well", "well"], 28, 20, 0, {"name": "Well", "use": ["quench(100)", "sfx('drink')"]}, true)
+	b.put("notice_board", 34, 22, 0, {"name": "Job board", "use": "window('jobs')"}, true)
+	_banner(b, c, st, 37, 22)
+	b.put("bench", 25, 29, 0, {}, true); b.put("bench", 33, 19, 0, {}, true)
+	for lp in [Vector2i(20, 19), Vector2i(38, 19), Vector2i(20, 30), Vector2i(38, 29), Vector2i(X1 - 2, cy - 2), Vector2i(X1 - 2, cy + 3)]:
+		b.put(st.get("lamp", ["w_pole_lamp", "lamp_post"]), lp.x, lp.y, 0, {}, true)
+	b.put("sack_pile", 24, 15); b.put("crate_large", 24, 16); b.put("barrel", 22, 16); b.put(["w_barrel_stove", "fire_barrel"], 36, 28, 0, {}, true)
+	b.put("sandbags", X1 + 4, cy - 3, 1); b.put("sandbags", X1 + 4, cy + 3, 1)
+	b.put("sign_post", X1 + 6, cy + 2, 0, {"name": String(c.get("name", "Sign"))})
+	if not bare:
+		_wild(b, bio, Rect2i(X0 - 1, Y0 - 1, X1 - X0 + 3, Y1 - Y0 + 3))
+		for i in 9:                                       # fruit and shade trees inside the fence
+			var tx := b.rng.randi_range(X0 + 2, X1 - 2)
+			var ty := b.rng.randi_range(Y0 + 2, Y1 - 2)
+			if b.soil.has(b.f(tx, ty)): b.put(b.pick(bio["trees"]), tx, ty)
+	# furniture and people
+	for info in lots: _furnish(b, info, danger, 0.0 if bare else 1.0)
+	if not shop.is_empty(): _person(b, "merchant", shop["keeper"], st, team, {"face": 0})
+	if not barn.is_empty(): _person(b, "tinker", Vector2i(int(barn["out"].x) + 1, int(barn["out"].y) + 1), st, team, {"face": 0, "night": _night(homes, 1)})
+	_person(b, "elder", Vector2i(21, cy - 2), st, team, {"wander": 2, "night": _night(homes, 0)})
+	_person(b, "guard", Vector2i(X1 - 2, cy - 1), st, team, {"face": 0})
+	_person(b, "guard", Vector2i(X1 - 2, cy + 2), st, team, {"face": 0})
+	_person(b, "watch", Vector2i(30, 30), st, team, {"wander": 4})
+	for i in 3: _person(b, "farmer", Vector2i(fr.position.x + 3 + 4 * i, fr.position.y + 3 + i), st, team, {"wander": 3, "night": _night(homes, i)})
+	for i in 3: _person(b, "settler", Vector2i(24 + 5 * i, 22 + 3 * i), st, team, {"wander": 3, "night": _night(homes, i + 1)})
+	_person(b, "scavenger", Vector2i(32, 27), st, team, {"wander": 1})
+	b.spawns["default"] = [W - 3, cy]
+	b.prune(Vector2i(W - 3, cy))
+	return b.to_def(_meta(c, bio, {"spawn_face": 4, "music": "settlement", "amb": "town_day"}))
 
 # ================================================================ ruins
 static func _ruin_lot(b: B, x: int, y: int, bw: int, bh: int, side: String, role: String, roofed: bool, danger: int, bare: bool) -> Dictionary:
@@ -1549,6 +1796,7 @@ static func _ruin_lot(b: B, x: int, y: int, bw: int, bh: int, side: String, role
 	var sh := {}
 	if roofed:
 		st = st.duplicate()
+		st["tb"] = false
 		st["homes"] = ["gable_rust", "flat_concrete", "gable_tile"]
 		sh = _shell(b, st, "house", side, bw, bh)
 	if sh.is_empty():
@@ -1613,9 +1861,27 @@ static func _gen_ruin(loc_id: String, c: Dictionary, attempt: int, bare: bool) -
 		k += 1
 	# the lot south-east of the crossing: a car park with what never drove away, and a house that fell down
 	var px := cx + 5
-	b.fill(px, cy + 5, W - 5 - px, 8, asph)
+	# A40: at its east end stands the largest ruin of the place, one of the 3D shells: a filling station, a diner, a blockhouse, a works
+	var big := {}
+	var rset: Array = (DB.sites.get("tb", {}).get("ruin", []) as Array).duplicate()
+	var r0 := b.rng.randi() % maxi(1, rset.size())
+	for i in rset.size():
+		if bare or not big.is_empty(): break
+		var pick: Array = rset[(i + r0) % rset.size()]
+		var rid := String(pick[0])
+		if not Buildings.has(rid): continue
+		var rs: Array = Buildings.db()[rid]["size"]
+		var rx := W - 6 - int(rs[0])
+		if rx < cx + 4 or cy + 5 + int(rs[1]) > H - 3: continue
+		b.fill(rx - 1, cy + 4, int(rs[0]) + 4, int(rs[1]) + 2, asph)
+		big = _tb_at(b, rid, rx, cy + 5, String(Buildings.layout(rid, String(pick[1])).get("role", "ruin_store")), "", {"open": b.rng.randf() < 0.6}, String(pick[1]))
+		for yy in range(cy + 4, int(big["out"].y) + 1): b.setf(int(big["out"].x), yy, walk, true)
+		_furnish(b, big, danger, 1.0)
+		lots.append(big)
+	var park_end := W - 5 if big.is_empty() else int(big["rect"].position.x) - 2
+	if park_end - px >= 4: b.fill(px, cy + 5, park_end - px, 8, asph)
 	var bay := px + 1
-	while bay + 2 <= W - 6:
+	while bay + 2 <= park_end - 1:
 		if b.rng.randf() < 0.6: _wreck(b, bay, cy + 6, false, false)
 		bay += 4
 	b.put("t_ruin", px + 2, cy + 15, 0, {"name": "Collapsed house"})
@@ -1633,7 +1899,7 @@ static func _gen_ruin(loc_id: String, c: Dictionary, attempt: int, bare: bool) -
 	b.put(["sign_stop", "sign_post"], cx + 2, cy + 3, 0, {"name": String(c.get("name", "Sign"))})
 	# who is here now
 	var foes := _foes(c, b.rng, 2 + danger / 2)
-	var spots: Array = [Vector2i(W / 3, cy), Vector2i(px + 6, cy + 11), Vector2i(8, cy + 1)]
+	var spots: Array = [Vector2i(W / 3, cy), Vector2i(px + 6, cy + 11) if big.is_empty() else Vector2i(int(big["out"].x) + 1, int(big["out"].y)), Vector2i(8, cy + 1)]
 	for info in lots: spots.append(info["free"])
 	for i in foes.size():
 		var at: Vector2i = spots[i] if i < 3 else spots[3 + (i * 2) % maxi(1, spots.size() - 3)]

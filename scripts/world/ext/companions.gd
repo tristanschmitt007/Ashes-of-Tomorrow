@@ -45,7 +45,12 @@ const LOYALTY_WORDS := [[15, "about to leave"], [35, "strained"], [65, "steady"]
 const SCENES := [
 	{"loc": "bastion_halden", "id": "comp_ward_sister", "tpl": "comp_ward_sister", "if": "quest('comp_mara') >= 30 and not quest_done('comp_mara')"},
 	{"loc": "stack_zero", "id": "comp_door_reader", "tpl": "comp_door_reader", "if": "quest('comp_oren') >= 20 and not quest_done('comp_oren')"},
-	{"loc": "kingsyard", "id": "comp_crown_herald", "tpl": "comp_crown_herald", "if": "quest('comp_ada') >= 20 or flag('ada_flint_betrayed')"}]
+	{"loc": "kingsyard", "id": "comp_crown_herald", "tpl": "comp_crown_herald", "if": "quest('comp_ada') >= 20 or flag('ada_flint_betrayed')"},
+	# A38 fix: the holders of the three Registrar Seals. Before this nobody in the game could hand over a seal, so
+	# Three Seals could not be finished (dialogues data/dialogues/a38_main.json, see docs/QA_REPORT.md).
+	{"loc": "bastion_halden", "id": "a38_brenner", "tpl": "a38_brenner", "if": "true"},
+	{"loc": "stack_zero", "id": "a38_lenz", "tpl": "a38_lenz", "if": "true"},
+	{"loc": "aschendom", "id": "a38_kohl", "tpl": "a38_kohl", "if": "true"}]
 
 const MARA := {
 	"short": "mara", "quest": "comp_mara", "home": ["eisenheim", 47, 17], "home_name": "the clinic in Eisenheim",

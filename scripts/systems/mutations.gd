@@ -21,6 +21,8 @@ extends Control
 ##             "self"|"hex"|"actor"|"any", range: n | "<param key>", combat: "any"|"only"|"never"}
 ##   grow: {event: xp}  growth through use, see EVENTS.   stages: [100, 300] cumulative xp for stage 2 and 3 (default)
 ##   grow_text: sentence shown in the window
+##   offer: sentence logged when the mutation is offered (A09).   notice: {fear, awe} what people of a faction's
+##   settlement do when they see it; logged once per day and place on arrival, see notice_text() (A09, visible ones)
 ## Player state  G.player["muts"][id] = {lvl 1..3, active, spec, xp, cd, lock (game minute until which it cannot be
 ##   woken), used (Spare Heart / Bone Bloom charges spent since the last rest), scars [dtypes], dodges, foreseen,
 ##   riposte, acc}.   Other player keys: voices [{id, name, team}], voice {...} (the voice worn now), mut_clock,
@@ -419,6 +421,19 @@ static func reaction(faction: String) -> int:
 	var w := mini(3, visible_weight(G.player))
 	if w <= 0: return 0
 	return int(DB.factions.get(faction, {}).get("mut_attitude", -1)) * w * 5
+
+static func notice_text(faction: String) -> String:
+	## A09: what the people of a faction do when they see the player's most visible mutation (data key "notice":
+	## {fear, awe}). "" when nothing shows or nobody there has an opinion.
+	var r := reaction(faction)
+	if r == 0: return ""
+	var best := ""; var bw := 0
+	for id in G.player.get("muts", {}):
+		var md: Dictionary = mdef(id)
+		if not has(G.player, id) or not md.get("visible", false) or not (md.get("notice") is Dictionary): continue
+		if int(md.get("vis", 1)) > bw:
+			bw = int(md.get("vis", 1)); best = id
+	return String(mdef(best)["notice"].get("awe" if r > 0 else "fear", "")) if best != "" else ""
 
 static func look_text(c: Dictionary) -> String:
 	var out: Array = []
@@ -1549,6 +1564,20 @@ func bind(m) -> void:
 	_sig = "-"
 	_on_changed()
 	_night_light.call_deferred()
+	_notice.call_deferred()
+
+var _noticed := {}                   # A09: location -> day on which the locals last remarked on what shows
+
+func _notice() -> void:
+	## A09: once per day and place, the people of a faction's settlement react to a visible mutation.
+	if not _map_ok() or G.player.is_empty(): return
+	var loc := String(G.state.get("map", ""))
+	var f := String(map.def.get("faction", DB.locations.get(loc, {}).get("faction", "")))
+	if f == "" or not DB.factions.has(f) or int(_noticed.get(loc, 0)) == G.day(): return
+	var t := notice_text(f)
+	if t == "": return
+	_noticed[loc] = G.day()
+	G.say(t, "mut")
 
 func _map_ok() -> bool:
 	return map != null and is_instance_valid(map) and not map.is_queued_for_deletion() and map.player != null
@@ -1596,6 +1625,8 @@ func _process(_dt: float) -> void:
 		var back := String(arg.get("refund", "")) if arg is Dictionary else ""
 		if back != "" and DB.items.has(back): G.add_item(G.player, G.make_item(back, 1))
 		return
+	var feel := String(DB.mutations[id].get("offer", ""))                 # A09: how the change announces itself
+	if feel != "": G.say(feel, "mut")
 	hud.gs.open_window("mutation_offer", arg)
 
 func _night_light() -> void:

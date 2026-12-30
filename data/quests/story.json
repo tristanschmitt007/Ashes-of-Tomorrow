@@ -40,6 +40,8 @@
  "main_second_door": {"name": "The Second Door", "cat": "main", "loc": "eisenheim",
   "desc": "Behind the First Door lies the Registry, and at its far end a second door. The voice on the radio begged me not to let them open it.",
   "stages": {
-   "10": {"log": "The First Door stands open. Cold air comes out of it, and a sound like a great many people breathing slowly. Somewhere in there are two hundred and eleven sleepers, a voice that is mine, and a second door that someone has already tried to open. VIGIL informs me that a hearing has been waiting for its last witness, and that I am expected."}
+   "10": {"log": "The First Door stands open. Cold air comes out of it, and a sound like a great many people breathing slowly. Somewhere in there are two hundred and eleven sleepers, a voice that is mine, and a second door that someone has already tried to open. VIGIL informs me that a hearing has been waiting for its last witness, and that I am expected."},
+   "20": {"log": "Cold Hall A, the Voice Room, and at the end an office door painted green. Behind it are twelve empty chairs and a thirteenth with a brass plate: PRESIDING. I hold three seals, so the chair is mine. The Committee wants one signature. Whatever I decide here, VIGIL will carry out, and it will not comment.", "xp": 300, "obj": "Hear the argument in the Session Hall, or decide."},
+   "100": {"log": "I decided.", "done": true}
   }}
 }

@@ -296,3 +296,110 @@ Encounter maps are entered with `G.goto_map(MapGen.prepare(seed, region_id, enc)
 
 **Tests:** `tools/run_tests.sh [names]` runs the validator and every `tests/t_*.gd`; a test passes when it prints its own
 `... OK` line and no `SCRIPT ERROR` appears. A test script that fails to load now quits with an error instead of hanging.
+
+## 11. Additions of the third and fourth wave (binding)
+
+Written from the headers of the scripts. Where this section and a script header disagree, the header is right.
+
+**Map extensions.** `MapView._load_ext()` loads `scripts/world/ext/<name>.gd` for every name in `MapView.EXT`, adds it as a
+child node and calls `attach(map)`. Reach one with `G.mapview.ext["<name>"]`. MapView, Actor and Combat only carry
+one-line hooks for them. `shells` is not in `EXT`: a map starts it itself (`"on_enter": ["shells()"]`).
+
+| Extension | Author | What it does |
+|---|---|---|
+| `flora` | A02 | vegetation layer from the biome: chunks of 8x8 tiles, low cover as one mesh per chunk, wind shader. Setting `flora` 0/1/2. Map keys `flora` (false or a list), `flora_density` |
+| `ambient` | A15 | biome tint, haze, particles, fireflies, snow; trees in front of the player fade |
+| `pathing` | A14 | A* with terrain weights (`data/floors.json`: move, ap, noise, soil), path preview with AP, run and walk, walking to a thing and using it, swapping places, noise and the detection meter |
+| `survival` | A10 | hazard zones (map key `hazards`, or zone keys `rad`, `heat`, `cold`, `toxic`, `dust`), the keys T and H |
+| `puzzles` | A19 | props that are parts of a puzzle (`data/puzzles.json`), flood and gas |
+| `events` | A20 | traps (prop key `trap`) and dungeon events at run time (`data/dungeon_events.json`) |
+| `companions` | A24 | party behaviour, orders, loyalty, personal quests |
+| `boss` | A25 | boss phases, specials announced one turn ahead, arena hazards, boss bar (`data/bosses.json`) |
+| `sitelife` | A16 | generated places: builds the next level down, marks the place visited, sends residents home at night |
+| `questmarks` | A28 | markers over quest givers and targets, notice boards as job boards, reports kills to the quest rules |
+| `shells` | A40 | building shells: see below |
+
+**Rule modules** (`scripts/systems/`, static functions, loaded with `preload`): `mutations.gd` (A08, `G.Mut`),
+`survival.gd` (A10, `G.sv()`), `sites.gd` (A16), `dungen.gd` (A17), `puzzles.gd` (A19), `dungeon_events.gd` (A20),
+`quests.gd` (A28, `G.quests()`), `factions.gd` (A29, `G.fac_sys()`), `buildings.gd` (A40), `mapgen.gd`, `travel.gd`.
+`DB` loads the new categories `props`, `biomes`, `sites`, `bosses`, `puzzles` like every other one.
+
+**Script API added to `scripts/core/game.gd`** (conditions and effects for data; each block is commented there):
+
+| Area | Conditions | Effects |
+|---|---|---|
+| Dialogue (A27) | `talks()`, `days_since_talk()`, `voice(n)`, `here_region()`, `in_region(id)`, `npc_faction()`, `npc_rep()`, `npc_standing()`, `npc_member()`, `mut_view()`, `npc_flag(key)`, `npc_num(key)`, `can_trade()`, `eq_cond(slot)`, `hp_pct()`, `has_rumour(scope)` | `npc_set(key, v)`, `npc_rep_add(n)`, `rumour(scope)` |
+| Bosses (A25) | `minute()` | `wait_until(hour)`, `dismiss_team(team)` |
+| Factions (A29) | `fac_standing(f)`, `fac_rank(f)`, `fac_bounty(f)`, `fac_cost(f, broker)`, `fac_pardon_cost(f)`, `fac_access(f, lvl)`, `fac_disguised(f)`, `fac_seen(f)`, `fac_due(f)`, `fac_issue_due(f)`, `fac_price(buying)`, `fac_cut_ok(f)` | `fac_join(f)`, `fac_leave(f)`, `fac_crime(f, kind, seen_only)`, `fac_steal(f, item, n)`, `fac_pay(f, broker)`, `fac_cut(f, pct)`, `fac_pardon(f)`, `fac_clear(f)`, `fac_stipend(f)`, `fac_issue(f)`, `fac_meet(f, leader)`, `fac_tell(f)`, `fac_quote(skip)` |
+| Quests (A28) | `quest_tracked()`, `quest_active(id)`, `quest_failed(id)`, `quest_count(id, key)`, `quest_hours_left(id)`, `job_stage()` | `quest_track(id)`, `quest_fail(id, text)`, `quest_deadline(id, hours, late_stage)`, `reward(tier, faction, item)`, `job_event(what)` |
+| Survival (A10) | `sick(disease)`, `injured()`, `need(name)`, `rad()`, `dependent()` | `rest_at(kind)`, `clinic(price_mult)`, `injure(part)`, `sicken(disease, pct)`, `treat_all()` |
+| Dungeon events (A20) | `dun(key)` | `dun_set(key, v)`, `dun_event(kind, arg)`, `dun_reward(tier, theme, into_container)` |
+| Companions (A24) | `comp_here(id)`, `comp_known(id)`, `comp_waiting(id)`, `loyalty(id)` | `comp_wait(id, on)`, `comp_order(id, order)`, `comp_leave(id, how)`, `deed(kind, weight)` |
+| Sites (A16) | `site_level()`, `site_loc()` | `enter_site(loc_id, level)`, `read_lore(id)` |
+| Puzzles (A19) | `puzzle_gate(id)` (as `door.req`), `puzzle_solved(id)`, flag `pz_<id>` | `puzzle(id, part)` |
+| Mutations (A08, A37) | `mut_stage(id)`, `mut_spec(id)`, `stability()`, `mut_tier()`, `mut_reaction(faction)`, `voice_team(team)`, `voice_of(actor_id)` | `mutate(id)`, `mutagen(cat)`, `mut_grow(id, n)`, `mut_remove(id)`, `mut_clinic(price_mult)`, `mut_offer(id, refund)` |
+| QA (A37, A38) | `jobs_done()` | `actor_leave(map_id, actor_id)` |
+| Performance (A39) | `perf_level(key)` for the settings `tex_quality`, `lights`, `particles` | |
+| Buildings (A40) | | `shells()` |
+
+Standing levels of `fac_standing`: -2 Hunted, -1 Distrusted, 0 Neutral, 1 Accepted, 2 Trusted, 3 Honoured, 4 Exalted.
+Data keys of the factions: item `faction` (a uniform), prop `owner` (taking from that container in view is theft),
+actor `faction`, `greets`. Quest stage keys `obj`, `count`, `next`, `hours`, `late`, `mark`, `loc` are explained at the top
+of `quests.gd`. A quest with `"template": true` is a job template: `quests.gd` copies it for the notice board.
+
+**Generated places** (`scripts/systems/sites.gd`, `data/sites.json`). `Sites.conf(loc_id)` merges, later wins: the
+generator of the location type (`types`), the location's own keys, `places[loc_id]` of sites.json, the location's `site`
+block. `Sites.build(loc_id)` returns a map definition; generators (`gen`): village, town, camp, ruin, landmark, park,
+facility, entrance, farm. `Sites.prepare(loc_id)` stores it and the first level below; `Sites.check(def)` lists what the
+spawn cannot reach. `rooms` in sites.json furnish a building by role: `[prop | [alternatives], side, {options}]`,
+side = walls to try (`n w e s`), `c` centre, `t` beside the previous piece, `on` on top of it, `bar` a counter with
+the keeper behind it. Dungeon levels come from `scripts/systems/dungen.gd` (`build(spec)`, `validate(def, strict)`).
+
+**Additions to hand-made maps.** `data/map_adds/*.json`: `{map id: {actors: [], props: [], triggers: [], zones: []}}` is
+appended to `data/maps/<id>.json` when `DB.map()` reads it. Only lists are merged, so a file has no `_doc` key at the
+top level. Use it for content on a map of another author. The validator checks the result as one map.
+
+**Prop defaults** (`data/props.json`, key = sprite name without `_r`). `MapView._add_prop` and the Sites builder copy
+every key a map prop does not set itself: `name`, `desc`, `look` (click text of a thing that does nothing else), `solid`,
+`see_through`, `light`, `container {loot, lock}`, `station`, `front`. A map switches a default off with `null`
+(`"container": null`).
+
+**Furniture facing.** The furniture `f_*` has two pictures, plain and `"r": 1`. `front` in props.json says which way
+they look: `"x"`: the plain picture faces +x (screen right-down) and belongs to the wall on the small-x side, the
+turned one faces +y (left-down) and belongs to the wall on the small-y side. `"y"` (`f_desk_metal`, `f_locker_green`):
+the plain picture faces +y and the turned one shows the back. Furniture with a front stands only at the two far walls
+of a room. `Sites._furnish`, `tools/buildings.py` (`orient`, `orient_map`) and the validator read the key;
+`tests/t_buildings.gd` checks every generated place, the roadhouse, Eisenheim and Kreuzweg.
+
+**Building shells** (A40: `assets/roofs/tb_*`, `tools/buildings.py` -> `data/buildings.json`, `scripts/systems/buildings.gd`,
+`scripts/world/ext/shells.gd`). A shell is the rendered outside of a whole building: its footprint is the bounding box
+of the model, so porches and canopies lie inside it. The `plan` names every tile of the footprint:
+
+| Letter | Tile |
+|---|---|
+| `#` | wall |
+| `_` | floor inside |
+| `D` / `d` | outer door / inner door |
+| `G` / `g` | open gap in an outer / inner wall |
+| `,` | porch or steps: walkable, the shell fades here |
+| `:` | open ground under a canopy: the shell fades here |
+| `.` | open ground inside the footprint: the shell stays closed |
+| `x` | blocked: the building's `block` prop stands there (default `barrel`) |
+| `-` / `\|` | railing along x / along y |
+| `P` | a thing of the `legend` (the fuel pumps of the station) |
+
+A building has `side` (`e` or `s`: where the main door is), `out` (the tile in front of the door outside the footprint,
+where a path has to end), `layouts` (`{id, role, keeper, free, props}`: furniture per Sites role) and `base` (the lowest
+opaque pixel row per 12 px column, for depth sorting). On the map a building is two zones: `<id>_shell` (the footprint,
+carries `roof`) and `<id>` (the rooms, the zone the player is "in"). The extension hides walls, props and people of the
+interior while the shell is closed; people on `,` and `:` tiles and in front of the building stay visible, which is why
+shopkeepers of a shell stand outside at the porch counter. API: `Buildings.ids()`, `for_role(role, side, max_w, max_h)`,
+`stamp(id, x, y, opts)`, `furniture(id, x, y, opts)`, `apply(def, stamp)`; extension `count()`, `is_open(zone_id)`,
+`shell_at(tile)`; map scripts use `buildings.stamp(m, id, x, y, ...)` of `tools/buildings.py`. Where shells stand in
+generated places is the `tb` block of sites.json: `chance` per role, `village_column` and `town_column` (sets of lots
+written `role[:keeper][@tb | @<shell id>]`), `camp`, `ruin` (`[shell, layout]`), `farm`.
+
+**Tools and tests.** `tools/validate_data.py` has the category `sites` (sites.json, buildings.json, furniture facing) and
+reads `data/map_adds`. `tools/shot.sh out.png --site=<location id>` photographs a generated place;
+`godot -- --test=shot_buildings --b=<shell id>` one shell on an empty lot. `tests/t_buildings.gd` prints which shell
+stands where. `start_windows.bat` starts the game on Windows (imports the assets on the first start).

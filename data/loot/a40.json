@@ -1,0 +1,8 @@
+{
+ "bush_berries": {"rolls": 1, "items": [["berries_wild", 6, [1, 3]], ["berries_wild", 2, [3, 5]], ["", 2]]},
+ "wardrobe": {"rolls": [1, 3], "items": [["cloth", 5, [1, 3]], ["rags", 3], ["junk_boots", 3], ["jacket", 1.5], ["coat", 1.5], ["cap", 1.5], ["scarf", 1.5], ["overalls", 1], ["sewing_kit", 1], ["@pool_coins_small", 1.5], ["@pool_valuables", 0.4], ["", 4]]},
+ "pantry": {"rolls": [1, 3], "items": [["@pool_food", 8], ["@pool_drink", 3], ["junk_cup", 2], ["junk_cutlery", 2], ["bottle_empty", 2, [1, 2]], ["cooking_pot", 1], ["junk_soap", 1], ["herb_woundwort", 1], ["", 4]]},
+ "sideboard": {"rolls": [1, 3], "items": [["@pool_junk", 5], ["junk_cutlery", 3], ["junk_cards", 2], ["cloth", 2], ["@pool_books", 2], ["@pool_coins_small", 2], ["junk_cigarettes", 1.5], ["schnapps_plum", 1], ["@pool_valuables", 0.5], ["", 4]]},
+ "tool_cabinet": {"rolls": [1, 3], "items": [["@pool_materials", 6], ["@pool_tools", 4], ["machine_oil", 3], ["duct_tape", 3], ["wire", 2, [1, 2]], ["wrench", 1], ["ammo_nail", 1, [6, 18]], ["@pool_components", 2], ["", 3]]},
+ "trolley_med": {"rolls": [1, 2], "items": [["bandage", 6, [1, 2]], ["@pool_meds", 5], ["cloth", 2], ["carbolic_wash", 1.5], ["splint", 1.5], ["chem_solvent", 1], ["@pool_meds_rare", 0.6], ["", 3]]}
+}

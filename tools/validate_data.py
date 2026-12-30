@@ -4,13 +4,17 @@
     ~/tools/venv/bin/python tools/validate_data.py [--only cat[,cat]] [--quiet] [--by-file]
 
 Loads every category exactly like scripts/core/db.gd (data/<cat>.json first, then data/<cat>/*.json
-sorted by name, merged by id, later files win) and cross-checks all references.
+sorted by name, merged by id, later files win) and cross-checks all references. data/map_adds/*.json is
+appended to the hand-made maps the way DB.map() does it, so added people, props and triggers are checked as part
+of their map. Category "sites" checks data/sites.json (templates of generated places), data/buildings.json
+(building shells) and the furniture facing of data/props.json. Quests with "template": true (job templates,
+filled in by scripts/systems/quests.gd) are not asked for quest_set() calls.
 Exit code 1 when there is at least one ERROR; warnings never fail. See docs/TESTING.md.
 """
 import argparse, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CATEGORIES = ["json", "dupes", "items", "actors", "assets", "dialogues", "quests", "maps", "locations", "mods", "scripts"]
+CATEGORIES = ["json", "dupes", "items", "actors", "assets", "dialogues", "quests", "maps", "sites", "locations", "mods", "scripts"]
 DTYPES = ["normal", "blunt", "fire", "energy", "electric", "poison", "psychic", "cold", "explosive"]
 CANON_FACTIONS = ["directorate", "free_cities", "children_of_ash", "archive", "scrap_kings", "roots"]
 WEATHER = ["clear", "overcast", "rain", "fog", "ash", "radstorm"]
@@ -25,7 +29,7 @@ TEXT_KEYS = {"text", "desc", "log", "name", "title", "req_fail", "used_text", "e
 BUILTINS = set("abs absf absi min max mini maxi minf maxf clamp clampi clampf floor ceil round int float str bool sign pow sqrt "
                "randi randf randi_range randf_range snapped lerp fmod posmod is_nan typeof len String Vector2 Vector2i Color Array Dictionary".split())
 # flags written by engine code rather than by data
-ENGINE_FLAG_PREFIXES = ("dlg_", "chk_", "read_", "dead_", "gone_", "member_")
+ENGINE_FLAG_PREFIXES = ("dlg_", "chk_", "read_", "dead_", "gone_", "member_", "pz_")      # pz_<id>: a solved puzzle (scripts/systems/puzzles.gd)
 
 findings = []          # (level, cat, file, id, msg)
 
@@ -142,6 +146,38 @@ def load_all():
                 db.map_file[f[:-5]] = rel(p)
             elif ok:
                 err("json", rel(p), "-", "a map file must be an object")
+    # data/map_adds/*.json: {map id: {actors: [], props: [], triggers: [], zones: []}}, appended like DB.map() does
+    db.map_adds = {}       # map id -> [files]
+    adir = os.path.join(data_dir, "map_adds")
+    if os.path.isdir(adir):
+        for f in sorted(os.listdir(adir)):
+            if not f.endswith(".json"):
+                continue
+            p = os.path.join(adir, f)
+            d, ok = parse_json(p)
+            if not ok:
+                continue
+            if not isinstance(d, dict):
+                err("json", rel(p), "-", "a map_adds file must be an object {map id: {actors, props, triggers, zones}}; db.gd ignores this file")
+                continue
+            for mid, add in d.items():
+                if not isinstance(add, dict):
+                    err("json", rel(p), str(mid), "map_adds entry must be an object of lists (db.gd would stumble over a %s here)" % type(add).__name__)
+                    continue
+                if mid not in db.maps:
+                    err("maps", rel(p), str(mid), "map_adds for map '%s', which has no file data/maps/%s.json (only hand-made maps take additions)" % (mid, mid))
+                    continue
+                for k, arr in add.items():
+                    if not isinstance(arr, list):
+                        warn("json", rel(p), "%s.%s" % (mid, k), "not a list: db.gd ignores it")
+                        continue
+                    if k not in ("actors", "props", "triggers", "zones", "exits", "hazards"):
+                        warn("maps", rel(p), "%s.%s" % (mid, k), "unusual key for map_adds (expected actors, props, triggers, zones)")
+                    db.maps[mid][k] = A(db.maps[mid].get(k)) + arr
+                if rel(p) not in db.map_adds.setdefault(mid, []):
+                    db.map_adds[mid].append(rel(p))
+        for mid, files in db.map_adds.items():
+            db.map_file[mid] += " (+ %s)" % ", ".join(files)
     db.start = {}
     sp = os.path.join(data_dir, "start.json")
     if os.path.isfile(sp):
@@ -803,6 +839,8 @@ def check_quests(db, exprs):
         if d.get("loc") not in (None, "") and d.get("loc") not in db.locations:
             warn("quests", f, q, "loc '%s' is not a location id" % d.get("loc"))
         in_code = re.search(r"quest_set\(\s*\"%s\"" % re.escape(q), scripts_txt) is not None
+        if d.get("template"):            # a job template: quests.gd copies it and sets the stages of the copy itself
+            in_code = True
         ending = False
         for s, sd in stages.items():
             if not str(s).isdigit():
@@ -976,8 +1014,8 @@ def check_maps(db, exprs):
                 err("maps", f, who, "state_sprite '%s' is not in assets/props/manifest.json" % p["state_sprite"])
             if "to" in p:
                 target(f, who, p["to"], "prop 'to'")
-            if "container" in p and not isinstance(p["container"], dict):
-                err("maps", f, who, "'container' must be an object")
+            if p.get("container") is not None and not isinstance(p["container"], dict):      # null switches a default of data/props.json off
+                err("maps", f, who, "'container' must be an object (or null to switch the default of data/props.json off)")
         for z in A(m.get("zones")):
             if isinstance(z, dict) and z.get("roof"):
                 rn = "%s_%sx%s" % (z["roof"], z.get("w"), z.get("h"))
@@ -1067,6 +1105,230 @@ def check_maps(db, exprs):
     for mid in db.maps:
         if mid not in used_maps and ('"%s"' % mid) not in scripts_txt:
             warn("maps", db.map_file[mid], mid, "no location, exit, prop or goto_map() leads to this map")
+
+
+def check_sites(db, exprs):
+    """data/sites.json (templates of scripts/systems/sites.gd), data/buildings.json (building shells, generated by
+    tools/buildings.py) and the "front" key of furniture in data/props.json."""
+    S = D(getattr(db, "sites", {}))
+    f = "data/sites.json"
+    props_man, roofs_man, walls_man = manifest("props"), manifest("roofs"), manifest("walls")
+    floors = asset_ids("floors", ".png") | asset_ids("floors", ".webp")
+    wall_mats = {re.sub(r"_\d+_.*$", "", k) for k in walls_man}
+    loot = D(getattr(db, "loot", {}))
+    props_def = D(getattr(db, "props", {}))
+    try:
+        gens = re.findall(r'"(\w+)"', re.search(r"const GENS := \[(.*?)\]", read(os.path.join(ROOT, "scripts/systems/sites.gd")), re.S).group(1))
+    except Exception:
+        gens = []
+    try:
+        B = D(json.loads(read(os.path.join(ROOT, "data/buildings.json"))))
+    except Exception:
+        B = {}
+    B = {k: v for k, v in B.items() if isinstance(v, dict) and "plan" in v}
+
+    def has_prop(names):
+        return [n for n in ([names] if isinstance(names, str) else A(names)) if n in props_man]
+
+    # ---- types, places
+    for k, d in D(S.get("types")).items():
+        if gens and D(d).get("gen") not in gens:
+            err("sites", f, "types.%s" % k, "gen '%s' is not a generator of sites.gd (%s)" % (D(d).get("gen"), ", ".join(gens)))
+        if k not in LOC_TYPES:
+            warn("sites", f, "types.%s" % k, "'%s' is not a location type" % k)
+    for k, d in D(S.get("places")).items():
+        if k.startswith("_"):
+            continue
+        if k not in db.locations:
+            err("sites", f, "places.%s" % k, "'%s' is not a location id" % k)
+        if gens and "gen" in D(d) and D(d)["gen"] not in gens:
+            err("sites", f, "places.%s" % k, "gen '%s' is not a generator of sites.gd (%s)" % (D(d)["gen"], ", ".join(gens)))
+    # ---- rooms
+    for role, room in D(S.get("rooms")).items():
+        room = D(room)
+        if room.get("floor") and room["floor"] not in floors:
+            err("sites", f, "rooms.%s" % role, "floor '%s' is not available in assets/floors" % room["floor"])
+        if room.get("keeper") and room["keeper"] not in D(S.get("people")):
+            err("sites", f, "rooms.%s" % role, "keeper '%s' is not in people" % room["keeper"])
+        for n, it in enumerate(A(room.get("items"))):
+            if not isinstance(it, list) or len(it) < 2:
+                err("sites", f, "rooms.%s" % role, "items[%d] must be [prop | [alternatives], side, {options}]" % n)
+                continue
+            ok = has_prop(it[0])
+            if not ok:
+                err("sites", f, "rooms.%s" % role, "items[%d]: no sprite in assets/props for %s" % (n, it[0]))
+                continue
+            side, o = str(it[1]), D(it[2] if len(it) > 2 else {})
+            if side not in ("c", "t", "on", "bar") and (side == "" or any(c not in "nwes" for c in side)):
+                err("sites", f, "rooms.%s" % role, "items[%d] %s: side '%s' must be walls out of n w e s, or c, t, on, bar" % (n, ok[0], side))
+            if "c" in o and o["c"] not in loot:
+                err("sites", f, "rooms.%s" % role, "items[%d] %s: unknown loot table '%s'" % (n, ok[0], o["c"]))
+            front = D(props_def.get(ok[0])).get("front", "")
+            if front and side not in ("c", "t", "on", "bar") and not ok[0].startswith("f_table"):
+                if front == "y" and all(c in "we" for c in side):
+                    err("sites", f, "rooms.%s" % role, "items[%d] %s shows only its back at the walls '%s' (front 'y': use n)" % (n, ok[0], side))
+                elif any(c in "es" for c in side):
+                    warn("sites", f, "rooms.%s" % role, "items[%d] %s has a front and would turn its back to the viewer at a near wall ('%s')" % (n, ok[0], side))
+    # ---- people, crews, themes, features, lore, styles
+    for role, d in D(S.get("people")).items():
+        d = D(d)
+        for k in ("m", "f"):
+            for tpl in A(d.get(k)):
+                if tpl not in db.actors:
+                    err("sites", f, "people.%s" % role, "unknown actor template '%s'" % tpl)
+        if d.get("dialogue") and d["dialogue"] not in db.dialogues:
+            err("sites", f, "people.%s" % role, "unknown dialogue '%s'" % d["dialogue"])
+        st = D(d.get("barter")).get("stock")
+        if isinstance(st, str) and st not in loot:
+            err("sites", f, "people.%s" % role, "barter stock '%s' is not a loot table" % st)
+    for k, d in D(S.get("crews")).items():
+        d = D(d)
+        who = [a[0] for a in A(d.get("actors")) if isinstance(a, list) and a] + ([d["boss"]] if d.get("boss") else [])
+        if isinstance(d.get("extra"), list) and d["extra"]:
+            who.append(d["extra"][0])
+        for tpl in who:
+            if tpl not in db.actors:
+                err("sites", f, "crews.%s" % k, "unknown actor template '%s'" % tpl)
+    for k, d in D(S.get("themes")).items():
+        d = D(d)
+        if d.get("entrance") and d["entrance"] not in props_man:
+            err("sites", f, "themes.%s" % k, "entrance prop '%s' has no sprite" % d["entrance"])
+        for tpl in A(d.get("enemies")):
+            if tpl not in db.actors:
+                err("sites", f, "themes.%s" % k, "unknown actor template '%s'" % tpl)
+    for k, d in D(S.get("features")).items():
+        for n, pr in enumerate(A(D(d).get("props"))):
+            if isinstance(pr, list) and pr and not has_prop(pr[0]):
+                err("sites", f, "features.%s" % k, "props[%d]: no sprite in assets/props for %s" % (n, pr[0]))
+    for k, ids in D(S.get("lore")).items():
+        for lid in A(ids):
+            if lid not in D(getattr(db, "lore", {})):
+                err("sites", f, "lore.%s" % k, "unknown lore id '%s'" % lid)
+    shells = D(S.get("shells"))
+    for k, d in shells.items():
+        d = D(d)
+        sizes = A(d.get("sizes")) or [[d.get("w"), d.get("h")]]
+        if not any(("%s_%sx%s" % (k, s[0], s[1])) in roofs_man for s in sizes if isinstance(s, list) and len(s) == 2):
+            err("sites", f, "shells.%s" % k, "no roof picture %s_<w>x<h> in assets/roofs for the sizes %s" % (k, sizes))
+        if d.get("mat") and d["mat"] not in wall_mats:
+            err("sites", f, "shells.%s" % k, "wall material '%s' is not available in assets/walls" % d["mat"])
+    for k, d in D(S.get("styles")).items():
+        d = D(d)
+        for key in ("wall", "work_mat"):
+            if d.get(key) and d[key] not in wall_mats:
+                err("sites", f, "styles.%s" % k, "%s '%s' is not available in assets/walls" % (key, d[key]))
+        for key in ("street", "square"):
+            if d.get(key) and d[key] not in floors:
+                err("sites", f, "styles.%s" % k, "%s '%s' is not available in assets/floors" % (key, d[key]))
+        for key in ("homes", "public", "work"):
+            for r in ([d[key]] if isinstance(d.get(key), str) else A(d.get(key))):
+                if r not in shells:
+                    err("sites", f, "styles.%s" % k, "%s: roof '%s' is not in shells" % (key, r))
+        for key in ("guard", "folk_m", "folk_f"):
+            for tpl in A(d.get(key)):
+                if tpl not in db.actors:
+                    err("sites", f, "styles.%s" % k, "%s: unknown actor template '%s'" % (key, tpl))
+        if d.get("names") and d["names"] not in D(S.get("names")):
+            err("sites", f, "styles.%s" % k, "names '%s' is not in names" % d["names"])
+    # ---- tb: where the building shells stand
+    tb = D(S.get("tb"))
+    def shell(who, sid, layout=None):
+        if sid not in B:
+            err("sites", f, who, "building shell '%s' is not in data/buildings.json" % sid)
+        elif layout is not None and layout not in [D(l).get("id") for l in A(B[sid].get("layouts"))]:
+            err("sites", f, who, "building shell '%s' has no layout '%s'" % (sid, layout))
+    for key in ("village_column", "town_column"):
+        for n, col in enumerate(A(tb.get(key))):
+            for spec in A(col):
+                m = re.match(r"^(\w+)(?::(\w+))?(?:@(\w+))?$", str(spec))
+                if not m:
+                    err("sites", f, "tb.%s[%d]" % (key, n), "'%s' must read role[:keeper][@tb | @<shell id>]" % spec)
+                    continue
+                if m.group(1) not in D(S.get("rooms")):
+                    err("sites", f, "tb.%s[%d]" % (key, n), "'%s': role '%s' is not in rooms" % (spec, m.group(1)))
+                if m.group(3) and m.group(3) != "tb":
+                    shell("tb.%s[%d]" % (key, n), m.group(3))
+    for sid in A(tb.get("camp")):
+        shell("tb.camp", sid)
+    for pair in A(tb.get("ruin")):
+        if isinstance(pair, list) and len(pair) == 2:
+            shell("tb.ruin", pair[0], pair[1])
+        else:
+            err("sites", f, "tb.ruin", "entries must be [shell id, layout id]")
+    for k, v in D(tb.get("farm")).items():
+        for sid in ([v] if isinstance(v, str) else A(v)):
+            shell("tb.farm.%s" % k, sid)
+    for role, ch in D(tb.get("chance")).items():
+        if role not in D(S.get("rooms")):
+            warn("sites", f, "tb.chance", "role '%s' is not in rooms" % role)
+    # ---- data/buildings.json
+    bf = "data/buildings.json"
+    for bid, d in B.items():
+        size = A(d.get("size"))
+        plan = A(d.get("plan"))
+        if len(size) != 2 or len(plan) != size[1] or any(not isinstance(r, str) or len(r) != size[0] for r in plan):
+            err("sites", bf, bid, "plan must be %s rows of %s characters" % (size[1:] or "?", size[:1] or "?"))
+            continue
+        if d.get("roof") not in roofs_man:
+            err("sites", bf, bid, "roof picture '%s' is not in assets/roofs/manifest.json" % d.get("roof"))
+        if d.get("mat") not in wall_mats:
+            err("sites", bf, bid, "wall material '%s' is not available in assets/walls" % d.get("mat"))
+        for key in ("floor", "porch"):
+            if d.get(key) and d[key] not in floors:
+                err("sites", bf, bid, "%s '%s' is not available in assets/floors" % (key, d[key]))
+        if d.get("block") and d["block"] not in props_man:
+            err("sites", bf, bid, "block prop '%s' has no sprite" % d["block"])
+        for lay in A(d.get("layouts")):
+            lay = D(lay)
+            who = "%s/%s" % (bid, lay.get("id"))
+            for n, pr in enumerate(A(lay.get("props"))):
+                if not isinstance(pr, list) or len(pr) < 3:
+                    err("sites", bf, who, "props[%d] must be [prop | [alternatives], x, y, r, {extra}]" % n)
+                    continue
+                ok = has_prop(pr[0])
+                if not ok:
+                    err("sites", bf, who, "props[%d]: no sprite in assets/props for %s" % (n, pr[0]))
+                    continue
+                x, y = int(pr[1]), int(pr[2])
+                if not (0 <= x < size[0] and 0 <= y < size[1]) or plan[y][x] not in "_,:":
+                    err("sites", bf, who, "props[%d] %s at (%d, %d) does not stand on floor, porch or canopy ground" % (n, ok[0], x, y))
+                ex = D(pr[4] if len(pr) > 4 else {})
+                if "c" in ex and ex["c"] not in loot:
+                    err("sites", bf, who, "props[%d] %s: unknown loot table '%s'" % (n, ok[0], ex["c"]))
+                front = D(props_def.get(ok[0])).get("front", "")
+                r = int(pr[3]) if len(pr) > 3 else 0
+                if front and not ok[0].startswith("f_table") and 0 < x and 0 < y:
+                    west, north = plan[y][x - 1] == "#", plan[y - 1][x] == "#"
+                    faces = ("x" if r == 0 else "y") if front == "x" else ("y" if r == 0 else "back")
+                    if faces == "back" or (faces == "x" and north and not west) or (faces == "y" and west and not north):
+                        warn("sites", bf, who, "props[%d] %s at (%d, %d) r %d does not stand with its back to its wall (run tools/buildings.py)" % (n, ok[0], x, y, r))
+    # ---- furniture facing
+    for pid, d in props_def.items():
+        if isinstance(d, dict) and "front" in d:
+            if d["front"] not in ("x", "y"):
+                err("sites", db.src["props"].get(pid, "data/props.json"), pid, "front must be 'x' or 'y'")
+            elif (pid + "_r") not in props_man:
+                warn("sites", db.src["props"].get(pid, "data/props.json"), pid, "has a front but no turned picture %s_r" % pid)
+    for mid, m in db.maps.items():
+        wl = A(m.get("walls"))
+        def is_wall(x, y):
+            return 0 <= y < len(wl) and isinstance(wl[y], str) and 0 <= x < len(wl[y]) and wl[y][x] not in (".", " ")
+        for pr in A(m.get("props")):
+            if not isinstance(pr, dict) or "prop" not in pr or "x" not in pr:
+                continue
+            front = D(props_def.get(pr["prop"])).get("front", "")
+            if not front or str(pr["prop"]).startswith("f_table"):
+                continue
+            r = 1 if int(pr.get("r", 0) or 0) == 1 else 0
+            size = D(props_man.get(prop_sprite(pr, props_man))).get("size", [1, 1])
+            x, y = int(pr["x"]), int(pr["y"])
+            west = all(is_wall(x - 1, y + j) for j in range(int(size[1])))
+            north = all(is_wall(x + i, y - 1) for i in range(int(size[0])))
+            west_any = any(is_wall(x - 1, y + j) for j in range(int(size[1])))
+            north_any = any(is_wall(x + i, y - 1) for i in range(int(size[0])))
+            faces = ("x" if r == 0 else "y") if front == "x" else ("y" if r == 0 else "back")
+            if faces == "back" or (faces == "x" and north and not west_any) or (faces == "y" and west and not north_any):
+                warn("sites", db.map_file[mid], pr.get("id", pr["prop"]), "%s at (%d, %d) r %d does not stand with its back to its wall (front '%s')" % (pr["prop"], x, y, r, front))
 
 
 def check_locations(db, exprs):
@@ -1314,7 +1576,7 @@ def check_scripts(db, exprs):
 
 
 CHECKS = [("items", check_items), ("actors", check_actors), ("assets", check_assets), ("dialogues", check_dialogues), ("quests", check_quests),
-          ("maps", check_maps), ("locations", check_locations), ("mods", check_mods), ("scripts", check_scripts)]
+          ("maps", check_maps), ("sites", check_sites), ("locations", check_locations), ("mods", check_mods), ("scripts", check_scripts)]
 
 
 def main():

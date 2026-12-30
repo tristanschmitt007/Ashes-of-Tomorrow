@@ -787,6 +787,12 @@
       "to": "p_permit"
      },
      {
+      "text": "Can you issue a works order? Stand-down for maintenance, stamped and countersigned.",
+      "if": "not flag('a38_pip_order') and not has_item('bs_work_order') and not flag('foreman_stood_down')",
+      "any": true,
+      "to": "a38_order"
+     },
+     {
       "text": "How do we fight? Show me your orders.",
       "do": [
        "window('companions')"
@@ -857,6 +863,21 @@
       "do": [
        "loyalty('pip', 2)"
       ],
+      "to": "party"
+     }
+    ]
+   },
+   "a38_order": {
+    "text": "\"Issuing authority: Municipal Works. Form W-4, stand-down for maintenance.\" Something inside Pip whirs for longer than usual. THUMP. A second arm you had not noticed comes round from behind. THUMP. \"Countersigned. This unit has issued four thousand and six notices and no work orders. This unit finds that it is pleased to be asked.\"",
+    "do": [
+     "set_flag('a38_pip_order')",
+     "give('bs_work_order')",
+     "loyalty('pip', 3)"
+    ],
+    "options": [
+     {
+      "text": "[Take the form.]",
+      "any": true,
       "to": "party"
      }
     ]

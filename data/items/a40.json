@@ -1,0 +1,3 @@
+{
+ "berries_wild": {"name": "Wild Berries", "type": "food", "icon": "mushroom", "weight": 0.1, "value": 3, "desc": "Small, dark and sour. The birds eat them and the birds are still here, which is the only test anybody has.", "use": {"food": 8, "water": 4, "sfx": "eat"}}
+}

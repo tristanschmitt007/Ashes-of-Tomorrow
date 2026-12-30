@@ -318,6 +318,7 @@
      {"text": "Let me see your supplies.", "dumb_text": "ME BUY BANDAGE.", "if": "can_trade()", "to": "barter"},
      {"text": "What goes round, in these parts?", "dumb_text": "WHAT MAKE PEOPLE SICK HERE?", "to": "sickness"},
      {"text": "Do you treat the changed?", "dumb_text": "YOU FIX CHANGED PEOPLE?", "to": "changed"},
+     {"text": "I want one of my changes cut out.", "dumb_text": "CUT CHANGE OUT OF ME.", "if": "player.get('muts', {}).size() > 0", "to": "cut"},
      {"text": "What do your patients talk about?", "dumb_text": "TELL ME STORY.", "to": "rumour"},
      {"text": "Colleague to colleague: what are you short of?", "dumb_text": "ME DOCTOR TOO.", "once": true, "skill": ["medicine", 40], "fail": "shop_no", "to": "shop"},
      {"text": "How do you keep a clinic going out here?", "dumb_text": "HOW YOU DO THIS?", "to": "clinic"},
@@ -338,7 +339,12 @@
      {"text": "Grim.", "dumb_text": "OTHER THING.", "to": "hub"},
      {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
    "changed": {"text": [{"if": "npc_faction() == 'directorate'", "text": "\"Officially I refer them to the Lower Ward. Unofficially my referral forms keep getting wet.\" A level look. \"A body is a body. I did not swear my oath to a census.\""}, {"if": "npc_faction() == 'children_of_ash'", "text": "\"Here the change is not an illness. So I set their bones and keep my opinions. But a body that changes too fast burns itself out, blessing or no blessing. That part they do not put in the hymns.\""}, {"if": "visible_mut()", "text": "\"I am treating one now, am I not?\" No smile, but no flinch either. \"A body is a body. Yours has more opinions than most. I can work with opinions.\""}, {"text": "\"A body is a body. Some have extra opinions. I have set a broken arm with two elbows; it healed as well as any. Better. There was more to work with.\""}], "options": [
+     {"text": "And if somebody wanted a change taken out again?", "dumb_text": "YOU CUT CHANGE OUT?", "to": "cut"},
      {"text": "Good to know.", "dumb_text": "OTHER THING.", "to": "hub"},
+     {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
+   "cut": {"text": [{"if": "npc_faction() == 'children_of_ash'", "text": "\"Not here.\" The doctor does not lower their voice, which is how you know who is listening. \"To the Ashen that is not surgery, it is desecration. They are wrong about the word and right about the knife. Ask a doctor in another town.\""}, {"if": "player.get('muts', {}).size() == 0", "text": "\"It can be done. Two hours on the table, a week of feeling robbed, and it does not grow back.\" A glance over you, brief and professional. \"You have nothing I would need to cut. Keep it that way, or do not. I see both kinds.\""}, {"text": "\"I can. It is the worst work I do.\" The doctor washes both hands before saying more, as if it had already begun. \"Two hours on the table, a week of feeling robbed, and it does not grow back. A hundred and fifty tokens, and a hundred more for every stage it has dug itself in. Let me look, and I will tell you what yours would cost.\""}], "options": [
+     {"text": "Look, then.", "dumb_text": "LOOK AT MY CHANGES.", "if": "npc_faction() != 'children_of_ash' and player.get('muts', {}).size() > 0", "do": ["mut_clinic()"], "to": "end"},
+     {"text": "Not today.", "dumb_text": "OTHER THING.", "to": "hub"},
      {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
    "rumour": {"text": "\"People will say anything while you are stitching them. It takes their mind off the needle.\" A thread is bitten through. \"{rumour}\"", "do": ["rumour()"], "options": [
      {"text": "What else do they say?", "dumb_text": "MORE STORY.", "if": "has_rumour()", "to": "rumour"},

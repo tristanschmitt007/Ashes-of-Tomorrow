@@ -1,0 +1,774 @@
+{
+ "mq_aust": {
+  "name": "Henning Aust",
+  "sprite": "tp_villager_m",
+  "tint": "#b9ad98",
+  "portrait": "m_old",
+  "level": 1,
+  "hp_max": 16,
+  "attrs": {
+   "STR": 4,
+   "PER": 5,
+   "END": 3,
+   "CHA": 5,
+   "INT": 6,
+   "AGI": 3,
+   "LCK": 5,
+   "WIL": 7
+  },
+  "skills": {
+   "survival": 55,
+   "animals": 60,
+   "melee": 20
+  },
+  "inv": [
+   [
+    "coin",
+    11
+   ]
+  ],
+  "team": "neutral",
+  "ai": "civilian",
+  "morale": 20,
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "mq_aust",
+  "xp": 0,
+  "desc": "A farmer of fifty-eight or so in a coat that was his father's, sitting on the running board of a dead cattle lorry with a clay jar held in both hands. He breathes as if he were counting.",
+  "barks": [
+   "Nine hectares. And the stones come up every spring like a crop.",
+   "I'm saving my legs.",
+   "She lay down in the furrow in March."
+  ]
+ },
+ "mq_brakka": {
+  "name": "Brakka",
+  "sprite": "tp_brute",
+  "scale": 0.97,
+  "tint": "#c9b8a2",
+  "portrait": "brute",
+  "level": 6,
+  "attrs": {
+   "STR": 9,
+   "PER": 5,
+   "END": 9,
+   "CHA": 4,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 6
+  },
+  "skills": {
+   "melee": 70,
+   "unarmed": 65,
+   "animals": 85,
+   "survival": 60
+  },
+  "eq": {
+   "weapon": "club_nail"
+  },
+  "team": "bonefield",
+  "ai": "guard",
+  "tags": [
+   "mutant"
+  ],
+  "dialogue": "mq_brakka",
+  "xp": 160,
+  "desc": "The clan's tusk-herd: an Ashborn woman two heads taller than you, with a length of cattle rib in her fist that she uses for scratching sows and for pointing.",
+  "barks": [
+   "They bite small ones. From interest.",
+   "Mash, not the stick.",
+   "Grit is old. Grit is cleverer than the runts."
+  ]
+ },
+ "mq_ilgner": {
+  "name": "Stabsarzt Dr. Ilgner",
+  "sprite": "tp_scientist",
+  "tint": "#aeb4bd",
+  "portrait": "m_scientist",
+  "level": 5,
+  "faction": "directorate",
+  "attrs": {
+   "STR": 5,
+   "PER": 7,
+   "END": 5,
+   "CHA": 5,
+   "INT": 8,
+   "AGI": 6,
+   "LCK": 5,
+   "WIL": 7
+  },
+  "skills": {
+   "medicine": 95,
+   "science": 70,
+   "pistols": 40,
+   "persuasion": 50
+  },
+  "eq": {
+   "weapon": "pistol_9mm"
+  },
+  "inv": [
+   [
+    "ammo_9mm",
+    6
+   ],
+   [
+    "coin",
+    [
+     30,
+     50
+    ]
+   ],
+   [
+    "surgeon_kit",
+    1
+   ]
+  ],
+  "team": "mq_post",
+  "ai": "civilian",
+  "morale": 40,
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "mq_ilgner",
+  "xp": 120,
+  "desc": "A staff surgeon of the Health Directorate: grey coat over a white one, sleeves rolled exactly twice. He washes his hands by the clock and dries each finger separately.",
+  "barks": [
+   "Children before noon.",
+   "Count back from ten.",
+   "It is a post, not a patrol."
+  ]
+ },
+ "mq_pruss": {
+  "name": "Orderly Pruss",
+  "sprite": "tp_soldier",
+  "tint": "#9aa1ab",
+  "portrait": "m_soldier",
+  "level": 4,
+  "faction": "directorate",
+  "attrs": {
+   "STR": 7,
+   "PER": 5,
+   "END": 7,
+   "CHA": 5,
+   "INT": 4,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "pistols": 55,
+   "unarmed": 60,
+   "medicine": 35,
+   "melee": 50
+  },
+  "eq": {
+   "weapon": "pistol_9mm",
+   "armor": "leather_armor"
+  },
+  "inv": [
+   [
+    "ammo_9mm",
+    8
+   ],
+   [
+    "coin",
+    [
+     2,
+     9
+    ]
+   ]
+  ],
+  "team": "mq_post",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "mq_pruss",
+  "xp": 110,
+  "desc": "A medical orderly with a butcher's forearms, sitting on an upturned bucket by the tent ropes. He sharpens a pencil with a scalpel and keeps the list.",
+  "barks": [
+   "If you're not on the list, you're in the way.",
+   "Sixteen months' back pay.",
+   "I don't go round the corner of the wall."
+  ]
+ },
+ "mq_ricarda": {
+  "name": "Ricarda Thoma",
+  "sprite": "tp_villager_f",
+  "tint": "#8f8a86",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 7,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 7
+  },
+  "skills": {
+   "survival": 60,
+   "melee": 30
+  },
+  "inv": [
+   [
+    "coin",
+    [
+     1,
+     5
+    ]
+   ]
+  ],
+  "team": "neutral",
+  "ai": "civilian",
+  "morale": 25,
+  "tags": [
+   "human",
+   "mutant"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "mq_ricarda",
+  "xp": 0,
+  "desc": "A charcoal burner from the birch cuts north of the junction, black to the wrists with something that will never wash out. She sits very straight on the bench outside the grey tent, as people sit in an office.",
+  "barks": [
+   "Next but two.",
+   "A book each. Grey card, stamped.",
+   "People buy our charcoal. They don't look up."
+  ]
+ },
+ "mq_jonte": {
+  "name": "Jonte Thoma",
+  "sprite": "tp_villager_m",
+  "scale": 0.74,
+  "tint": "#8f8a86",
+  "portrait": "m_villager",
+  "level": 1,
+  "hp_max": 8,
+  "attrs": {
+   "STR": 2,
+   "PER": 9,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 7,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "stealth": 50,
+   "animals": 40
+  },
+  "inv": [],
+  "team": "neutral",
+  "ai": "civilian",
+  "morale": 10,
+  "tags": [
+   "human",
+   "mutant"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "mq_jonte",
+  "xp": 0,
+  "desc": "A boy of ten in a man's hat pulled down to his nose, at midday. When he tips his head back to look at you, something at the back of his eyes throws the daylight straight out again, green-gold.",
+  "barks": [
+   "Lamps hurt.",
+   "I can count from a hundred.",
+   "When the goats get out, I find them."
+  ]
+ },
+ "mq_brock": {
+  "name": "Lance Corporal Brock",
+  "sprite": "tp_soldier",
+  "tint": "#9aa3b0",
+  "portrait": "m_soldier",
+  "level": 5,
+  "faction": "directorate",
+  "attrs": {
+   "STR": 7,
+   "PER": 6,
+   "END": 8,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 6,
+   "LCK": 5,
+   "WIL": 7
+  },
+  "skills": {
+   "rifles": 70,
+   "pistols": 50,
+   "unarmed": 55,
+   "survival": 60
+  },
+  "eq": {
+   "weapon": "rifle_hunting",
+   "armor": "leather_armor"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    6
+   ],
+   [
+    "coin",
+    [
+     8,
+     20
+    ]
+   ],
+   [
+    "water_clean",
+    2
+   ]
+  ],
+  "team": "directorate",
+  "ai": "guard",
+  "tags": [
+   "human",
+   "mutant"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "mq_brock",
+  "xp": 140,
+  "desc": "A lance corporal of the census escort, standing his post at the well as if he could hold it all day. He wears his issue scarf wound high and tight. It is dark with water, and a slow drip has marked the cobbles between his boots.",
+  "barks": [
+   "Well's under census seal, citizen.",
+   "I volunteered for the water picket.",
+   "Nobody starves in the Directorate."
+  ]
+ },
+ "mq_quent": {
+  "name": "Brother Balthasar",
+  "sprite": "tp_cultist",
+  "tint": "#c9c2b4",
+  "portrait": "m_cultist",
+  "level": 3,
+  "hp_max": 34,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 7,
+   "CHA": 9,
+   "INT": 6,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 6
+  },
+  "skills": {
+   "persuasion": 85,
+   "trading": 70,
+   "melee": 35,
+   "survival": 50
+  },
+  "eq": {
+   "weapon": "knife"
+  },
+  "inv": [
+   [
+    "coin",
+    [
+     40,
+     70
+    ]
+   ],
+   [
+    "mq_marrow_bottle",
+    3
+   ]
+  ],
+  "team": "mq_quent",
+  "ai": "civilian",
+  "morale": 15,
+  "tags": [
+   "human",
+   "mutant"
+  ],
+  "mods": {
+   "regen": 3
+  },
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "mq_quent",
+  "xp": 60,
+  "desc": "A man of sixty in a pilgrim's grey robe, standing on the tailboard of a handcart with a striped awning. He has a preacher's voice, a stallholder's eye, and a left palm crossed with more thin white lines than anybody could count.",
+  "barks": [
+   "Saint's Marrow, friends! The Ash made gentle.",
+   "Count with me. One. Two.",
+   "Twelve tokens, and the bottle is yours to keep.",
+   "The fire asked everything of us. Here is a little of what it gave back."
+  ]
+ },
+ "mq_marga": {
+  "name": "Marga Kiesel",
+  "sprite": "tp_villager_f",
+  "tint": "#b3a48f",
+  "portrait": "f_raider",
+  "level": 3,
+  "attrs": {
+   "STR": 7,
+   "PER": 5,
+   "END": 7,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 7
+  },
+  "skills": {
+   "melee": 50,
+   "survival": 50,
+   "animals": 55
+  },
+  "eq": {
+   "weapon": "knife"
+  },
+  "inv": [
+   [
+    "coin",
+    [
+     0,
+     3
+    ]
+   ]
+  ],
+  "team": "neutral",
+  "ai": "civilian",
+  "morale": 30,
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "mq_marga",
+  "xp": 0,
+  "desc": "A carter on an upturned crate with one leg stuck out stiffly in front of her and the trouser slit to the knee. Three empty black bottles lie beside her. You can smell the leg from the road.",
+  "barks": [
+   "It works from the inside first.",
+   "The heat is the grace going in.",
+   "Nine days. It'll turn tomorrow."
+  ]
+ },
+ "mq_mette": {
+  "name": "Mette",
+  "sprite": "tp_villager_f",
+  "scale": 0.62,
+  "tint": "#cfe4f2",
+  "portrait": "f_villager",
+  "level": 1,
+  "hp_max": 6,
+  "attrs": {
+   "STR": 2,
+   "PER": 5,
+   "END": 3,
+   "CHA": 6,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 7
+  },
+  "skills": {
+   "stealth": 70
+  },
+  "inv": [],
+  "team": "neutral",
+  "ai": "civilian",
+  "morale": 0,
+  "tags": [
+   "human",
+   "mutant",
+   "child"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "mq_mette",
+  "xp": 0,
+  "light": {
+   "color": "#9fd8ff",
+   "r": 3.5,
+   "e": 0.9,
+   "flicker": 0.05
+  },
+  "desc": "A girl of about six in a woollen hood, with mittens on indoors. Where the wool is thin, light comes through it, the colour of a winter morning. You have lived in Eisenheim all your life and you have never seen her before.",
+  "barks": [
+   "You are not seeing me.",
+   "Mama said before the light.",
+   "I am being dark. Look."
+  ]
+ },
+ "mq_oster": {
+  "name": "Alma Oster",
+  "sprite": "tp_villager_f",
+  "tint": "#d8c9a8",
+  "portrait": "f_old",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 6,
+   "INT": 6,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 7
+  },
+  "skills": {
+   "trading": 55,
+   "persuasion": 40,
+   "medicine": 30
+  },
+  "inv": [
+   [
+    "coin",
+    [
+     6,
+     20
+    ]
+   ]
+  ],
+  "team": "kreuzweg",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "mq_oster",
+  "xp": 0,
+  "desc": "Kreuzweg's chandler, a broad woman of fifty with tallow to the elbows and scorch marks on her apron. She dips candles outside her own front door, since the house was built for more people than live in it.",
+  "barks": [
+   "Tallow, six a token. Wax, if you can afford to be seen.",
+   "Mind the rack.",
+   "Every house in this town goes dark by my leave."
+  ]
+ },
+ "mq_agathe": {
+  "name": "Sister Agathe",
+  "sprite": "tp_cultist",
+  "tint": "#c9c4b8",
+  "portrait": "f_cultist",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 6,
+   "END": 5,
+   "CHA": 7,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 8
+  },
+  "skills": {
+   "persuasion": 60,
+   "medicine": 35
+  },
+  "inv": [
+   [
+    "coin",
+    [
+     2,
+     9
+    ]
+   ]
+  ],
+  "team": "kreuzweg",
+  "faction": "children_of_ash",
+  "ai": "civilian",
+  "tags": [
+   "human",
+   "mutant"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "mq_agathe",
+  "xp": 0,
+  "desc": "Keeper of the Cinder at Kreuzweg: a tall, tired sister with coal dust to the wrists. She has fed the fire every hour of every night since the Children came here. Her eyes do not close, and have not in years; she turns her whole head to look at you, like an owl.",
+  "barks": [
+   "It eats a barrel a week.",
+   "The fire does not ask to be kept. We keep it anyway.",
+   "Mind the ring. It is swept."
+  ]
+ },
+ "mq_severin": {
+  "name": "Brother Severin",
+  "sprite": "tp_cultist",
+  "tint": "#b9b2a6",
+  "portrait": "m_cultist",
+  "level": 5,
+  "hp_max": 46,
+  "faction": "children_of_ash",
+  "attrs": {
+   "STR": 5,
+   "PER": 7,
+   "END": 5,
+   "CHA": 8,
+   "INT": 7,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 6
+  },
+  "skills": {
+   "persuasion": 90,
+   "melee": 45,
+   "survival": 55,
+   "medicine": 30
+  },
+  "eq": {
+   "weapon": "knife"
+  },
+  "inv": [
+   [
+    "coin",
+    [
+     10,
+     30
+    ]
+   ],
+   [
+    "mq_listening_cup",
+    1
+   ]
+  ],
+  "team": "mq_severin",
+  "ai": "civilian",
+  "morale": 35,
+  "tags": [
+   "human",
+   "mutant"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "mq_severin",
+  "xp": 90,
+  "desc": "A pilgrim brother of fifty with a grey scarf wound high about his throat, sitting by a fire drum outside the park fence. He has a pleasant voice. After a minute you notice that it is not always the same pleasant voice.",
+  "barks": [
+   "The fire is free, friend. It always was.",
+   "Low water in the morning. Then the road.",
+   "Nobody sings alone at Aschendom."
+  ]
+ },
+ "mq_gesa": {
+  "name": "Gesa Bruns",
+  "sprite": "tp_villager_f",
+  "tint": "#a9b7b9",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 8,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 6,
+   "LCK": 5,
+   "WIL": 4
+  },
+  "skills": {
+   "survival": 45,
+   "stealth": 30
+  },
+  "inv": [],
+  "team": "luna",
+  "ai": "civilian",
+  "morale": 10,
+  "tags": [
+   "human",
+   "mutant"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "mq_gesa",
+  "xp": 0,
+  "desc": "A beachcomber's daughter of seventeen on an upturned fish box at the edge of the pilgrim's firelight, with a packed bundle at her feet and both hands pressed over her ears. It does not seem to help.",
+  "barks": [
+   "One at a time, please. That's all they say. One at a time.",
+   "It's low water soon.",
+   "He says there are four hundred who hear it."
+  ]
+ },
+ "mq_hauke": {
+  "name": "Hauke Bruns",
+  "sprite": "tp_villager_m",
+  "tint": "#9c9a8c",
+  "portrait": "m_old",
+  "level": 3,
+  "attrs": {
+   "STR": 7,
+   "PER": 5,
+   "END": 7,
+   "CHA": 5,
+   "INT": 4,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 6
+  },
+  "skills": {
+   "melee": 50,
+   "survival": 60
+  },
+  "eq": {
+   "weapon": "knife"
+  },
+  "inv": [
+   [
+    "canned_fish",
+    1
+   ]
+  ],
+  "team": "luna",
+  "ai": "civilian",
+  "morale": 40,
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "mq_hauke",
+  "xp": 0,
+  "desc": "A net-mender of the park, big and slow, with a bone needle in his fist and forty fathoms of net over his knees. He has stopped at the same mesh three times while you watched.",
+  "barks": [
+   "Four years, come the spring tide.",
+   "It was her voice. I'd know it in a gale.",
+   "I mend nets. I don't know about the rest."
+  ]
+ }
+}

@@ -23,6 +23,7 @@ func attach(m) -> void:
 	map = m
 	_upgrade_boards()
 	if map.combat != null and not map.combat.killed.is_connected(_on_killed): map.combat.killed.connect(_on_killed)
+	if map.combat != null and not map.combat.ended.is_connected(_on_fight_over): map.combat.ended.connect(_on_fight_over)      # A38 fix
 	G.changed.connect(_mark_dirty)
 	G.quest_changed.connect(_on_quest_changed)
 	_layer = CanvasLayer.new()
@@ -43,6 +44,11 @@ func _on_quest_changed(_id) -> void:
 
 func _on_killed(tgt, att) -> void:
 	Quests.on_kill(tgt, att, map)
+	_dirty = true
+
+func _on_fight_over() -> void:
+	# A38 fix: a clearance job is looked at again when the last one surrendered instead of dying
+	Quests.on_combat_end(map)
 	_dirty = true
 
 func _upgrade_boards() -> void:

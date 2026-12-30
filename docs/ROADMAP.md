@@ -1,0 +1,132 @@
+# Ashes of Tomorrow: roadmap and honest status
+
+The owner's brief asks for a roadmap that stays with the project. This is it: the seven phases of `docs/BRIEF.md`,
+and for each one what is done, what is partly done and what is open. Version 0.4, end of the fourth development wave.
+
+How to read it:
+
+- **Done** means: it is in the game and an automated test exercises it (`tools/run_tests.sh`, 38 suites in `tests/`).
+  It does not mean that a person has played it. Where a person or a screenshot has looked at something, it says so.
+- **Partial** means: it works in a narrower way than the brief asks for. The limit is named.
+- **Open** means: it is not in the game. Nothing in the game may pretend otherwise.
+
+Three limits stand over everything below:
+
+1. Nobody has played the game by hand from the first minute to an ending. Wave 4 added a bot that drives the real
+   screens along the main chain (`tests/t_playthrough.gd`) and a test that presses every button
+   (`tests/t_ui_buttons.gd`). What they found and what is still broken belongs in `docs/QA_REPORT.md`, which the QA
+   agent of wave 4 writes; this roadmap was written before that report and does not repeat its results.
+2. The build machine has no graphics card. Everything about frame rate was measured with a software renderer
+   (`docs/PERFORMANCE.md`, section "what was never measured on a GPU").
+3. Generated places and dungeon levels (151 places, 176 levels) are checked by reachability tests, not walked one by one.
+
+## Phase 1: core foundation
+
+| Item | Status | Notes |
+|---|---|---|
+| Main menu, settings, save and load | Done | quicksave, autosave on entering a place, twelve named slots; no saving in a fight |
+| Character creation | Done | eight attributes, traits, tagged skills, backgrounds |
+| Movement and camera | Done | click to walk, run, walk and sneak, terrain costs, path preview, zoom, free camera |
+| Inventory, equipment, barter, crafting | Done | 488 items, 119 recipes, random perks on rare finds |
+| Combat | Done | turns on a hex grid, action points, aimed shots, the FOCUS mode, non-lethal blows |
+| Interaction | Done | doors, locks, containers, terminals, keypads, look-at texts |
+| Help | Done | the help window lists every key the code reads (collected from the input handlers in wave 4) |
+| Starting on Windows | Partial | `start_windows.bat` is written and was not run: the build machine has no Windows |
+
+## Phase 2: playable first region
+
+| Item | Status | Notes |
+|---|---|---|
+| Eisenheim, the opening (03:17, the clinic, the radio) | Done | hand-made map, tested by `t_story` |
+| Kreuzweg, the trading town, with three linked quests | Done | `t_kreuzweg` |
+| Dialogue with skill checks, merchants, rumours | Done | 131 dialogues, 16 generic ones for generated people |
+| First companion (Mara Voss) | Done | |
+| World map with free travel and random encounters | Done | |
+| Side content of the region | Done | Rustpit, Bonefield, the roadhouse "The Last Litre" (rebuilt in wave 4 from the four 3D buildings), eight side quests |
+| Played by a person | Open | see limit 1 |
+
+## Phase 3: mutations
+
+| Item | Status | Notes |
+|---|---|---|
+| 24 mutations in six categories, stages, two final forms, stability, synergies | Done | rules in `scripts/systems/mutations.gd`, content and tables in `docs/MUTATIONS.md` |
+| Ability bar, mutation screen, offers that can be refused | Done | |
+| What people make of visible mutations | Done | faction standing and dialogue react |
+| Six mutation quests | Done in wave 4 by another agent | `tests/t_mutation_quests.gd`; this file does not vouch for their result |
+| Gill Lungs | Partial | crosses water only through the Dive ability; water tiles stay unwalkable (`docs/MUTATIONS.md`) |
+| Static Veil | Partial | works against machines in a fight; not against every camera and tripwire (`docs/MUTATIONS.md`) |
+
+## Phase 4: dungeons
+
+| Item | Status | Notes |
+|---|---|---|
+| First three-floor dungeon (hatch E-2 below Eisenheim) with a puzzle chain | Done | `t_e2`, `t_puzzles` |
+| Dungeon generator | Done | eight themes, 47 kinds of room, a level below every generated place that has one |
+| Puzzles | Done | power routing, valves, keypads, a terminal game, pressure plates, flooding and gas |
+| Traps and dungeon events | Done | |
+| Bosses | Partial | eleven are defined with phases and announced attacks; four have hand-made lairs, the others are placed by the generators. Ground markers of boss attacks were never looked at in a picture |
+| Alternative routes for different builds | Partial | locks, hacking, talking and sneaking exist everywhere; routes that need a jump or a dive exist only where a generator happens to place them |
+| Patrols | Open | the generator writes patrol waypoints, nothing walks them |
+
+## Phase 5: world expansion
+
+| Item | Status | Notes |
+|---|---|---|
+| 16 regions, 161 locations, every one can be entered | Done | 10 places have hand-made maps (14 map files with their lower levels); 151 places are generated when first visited |
+| Eleven biomes with their own ground, plants, weather and light | Done | wave 4 added the 3D trees, bushes and ground plants to the plant lists |
+| Enterable buildings | Done | every building of a generated place has a door and a furnished interior. Wave 4: the sixteen 3D building shells stand in generated villages, towns, farms, camps and ruins and at the roadhouse, mixed with the older roofs; sixteen pieces of 3D furniture furnish them. Each shell was looked at in a screenshot from outside and inside |
+| Farmsteads | Done | three farms are built entirely from the 3D shells (generator `farm`) |
+| Six factions: standing, ranks, crimes, bounties, disguise, an entry quest line each | Done | ranks give pay, issue and a discount only; factions have no stock tables of their own |
+| Survival and medicine | Done | hunger, thirst, fatigue, radiation, injuries, diseases, rest; for the player only, companions do not hunger |
+| Six companions with orders, loyalty and personal quests | Done | three of the personal quests end in generated places; only one of those was entered in a test |
+| Job boards | Partial | five kinds of job; clearance jobs only for places of one map |
+| Economy | Partial | prices, restocking merchants, scarce ammunition are in; the balance is a first pass (`docs/BALANCE.md`, `docs/QA_REPORT.md`) |
+| Vehicles | Open | five vehicles are defined in the data and the travel rules know fuel; none can be obtained |
+| Caravans, trains, boats | Open | |
+| Swimming | Open | water cannot be entered |
+
+## Phase 6: full game
+
+| Item | Status | Notes |
+|---|---|---|
+| Main quest to the First Door and the three seals | Partial | the stages and the seals exist; the chain was driven by the wave 4 bot, not by a person |
+| Nine endings | Partial | all nine exist with their epilogue slides; not every path to an ending was played, and some epilogue flags are set by nothing (`docs/QA_REPORT.md`) |
+| 160 authored locations | Partial | 161 exist, 14 maps are authored by hand, the rest is generated from templates |
+| 32 settlements | Partial | 45 settlements and towns exist; three are hand-made (Eisenheim, Kreuzweg, the roadhouse) |
+| 48 dungeons | Partial | 49 dungeon, bunker and cave locations exist; hand-made are the three floors of E-2, three boss lairs and the cellar of the roadhouse, the rest is generated |
+| Faction headquarters with leaders and inner conflicts | Partial | the entry quest lines exist; the headquarters are generated towns, not authored places |
+| The Echo, the Second Door | Partial | written in `docs/STORY.md`; see the QA report for how far a run gets |
+
+## Phase 7: polish
+
+| Item | Status | Notes |
+|---|---|---|
+| Load times and memory | Done | wave 4, `docs/PERFORMANCE.md`: no hand-made map over two seconds on the build machine |
+| Frame rate on a real graphics card | Open | never measured |
+| Quality settings | Done | vegetation, texture detail, lights, particles |
+| Balance of weapons, prices, ammunition, mutations | Partial | simulated, not play-tested |
+| Sound and music | Partial | the ids the game plays exist; no pass on mixing |
+| Portraits | Partial | some bosses share the radio portrait |
+| Translation | Open | the game is English only, by decision |
+
+## Known loose ends of the building work (wave 4)
+
+- While a shell is closed, nobody on its porch can be seen; this is why the shopkeepers of shell shops stand outside.
+- Stepping under a canopy or onto a porch opens the whole building.
+- A tree or an older house can stand close in front of an opened shell and cover part of its interior.
+- Raider and nomad camps get a caravan, shack or container only where the generator finds free ground (4 of 15 now).
+- The greenhouse interior is sparse.
+- The 3D trees and bushes (`g_*`) do not turn transparent when the player walks behind them, because
+  `scripts/world/ext/ambient.gd` knows trees by the name prefixes `tree_`, `bush_`, `sign_`, `reed_` (`FADE_PREFIX`).
+  Adding `"g_"` there is a one-line change in a file of another author. For the same reason the vegetation layer
+  (`flora.gd`) does not thin itself out around them.
+- `start_windows.bat` needs CRLF line ends on Windows; the repository's `.gitattributes` forces LF for all text files.
+  The file is written without labels so that it should also run with LF, but that was not tried on a Windows machine.
+
+## What comes next, in this order
+
+1. A person plays the first two hours and the list in `docs/QA_REPORT.md` is worked off.
+2. Frame rate on a graphics card; then decide about texture compression.
+3. Vehicles: one obtainable motorcycle with fuel, before any other vehicle.
+4. Authored headquarters for the six factions, starting with the two closest to Eisenheim.
+5. Patrols that walk their waypoints; water that can be swum with Gill Lungs.

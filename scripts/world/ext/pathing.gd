@@ -626,6 +626,10 @@ func _advance() -> void:
 	var path: Array = []
 	if int(goal["tries"]) <= 5:
 		path = find_path(p.hex, goal["actor"].hex, p, int(goal["rng"])) if goal["kind"] == "actor" else path_to_prop(goal["prop"], p)
+		# A38 fix: two hexes from somebody but with a wall in between, the search above answers "already there" (empty)
+		# and the click ended in "You cannot reach that." Walk next to them instead.
+		if path.is_empty() and goal["kind"] == "actor" and int(goal["rng"]) > 1 and MapView.hex_dist(p.hex, goal["actor"].hex) > 1:
+			path = find_path(p.hex, goal["actor"].hex, p, 1)
 	if path.is_empty():
 		goal = {}
 		G.say("You cannot reach that.")

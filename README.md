@@ -4,32 +4,74 @@ Isometric post-apocalyptic RPG (Godot 4, GDScript). Central Europe, 2197. Every 
 
 ## Run it
 
-1. Install or unpack **Godot 4.8 stable** (standard build, not .NET).
-2. Open `project.godot` with Godot (first start imports all assets, this takes one to two minutes), then press F5.
-   Command line: `Godot_v4.8-stable_win64.exe --path <this folder>`
+You need **Godot 4.8 stable** (the standard build, not .NET). It is free: https://godotengine.org/download
+
+- **Windows:** put the Godot program (for example `Godot_v4.8-stable_win64.exe`) into this folder, or have it in the
+  PATH, and start `start_windows.bat`. The first start prepares the pictures and sounds, which takes one to two
+  minutes. If no Godot is found, the file says in plain words what to do. (The file was written on a Linux build
+  machine and has not been run on Windows yet.)
+- **Any system:** open `project.godot` with Godot (the first start imports all assets), then press F5.
+  Command line: `godot --path <this folder>`
 
 ## Controls
 
-Left click: walk, talk, use, attack. Right click: examine. Mouse wheel: zoom. Middle mouse: move the camera.
-`I` inventory, `C` character, `J` journal, `K` crafting, `Tab` local map, `A` attack mode, `V` or `Q` FOCUS (aimed fire),
-`S` sneak, `R` reload, `X` switch weapon, `Space` end turn, `F5` quick save, `F9` quick load, `F12` screenshot, `Esc` menu.
+The help window in the game (menu, HELP) lists everything; this is the same list in short.
+
+| Input | What it does |
+|---|---|
+| Left click | walk there; talk to a person; use a door, crate or switch; search a body; attack an enemy |
+| Hold left button | keep walking towards the cursor |
+| Shift + left click | this one move at the other pace (walk if you run, run if you walk) |
+| Right click | look at what is under the cursor |
+| Mouse wheel | zoom |
+| Middle button drag, arrow keys | move the camera; `Home` brings it back |
+| `W` | walk or run |
+| `S` | sneak on or off |
+| `A` | attack mode: the next click attacks anyone |
+| `V` or `Q` | FOCUS: aimed shots at the target under the cursor |
+| `R`, `X` | reload; swap between your two weapons |
+| `N` | non-lethal blows on or off |
+| `1` to `9` | use an ability of the ability bar (mutations) |
+| `Space` or `Enter` | end your turn in a fight |
+| `I`, `C`, `M` | inventory, character, mutations |
+| `J`, `P`, `K` | journal, companions, crafting |
+| `T`, `H` | rest and wait; medical |
+| `Tab` | map of the area |
+| `Esc` | menu, or close the open window |
+| `F5`, `F9`, `F12` | quicksave, load the quicksave, screenshot |
+
+In conversations `1` to `9` and `0` pick an answer. In the inventory a double click uses or wears a thing and a right
+click opens its menu. At a trader Shift + click moves ten and a right click moves all.
 The game window scales to the screen; switch to fullscreen in the settings for the sharpest picture.
 
 ## Honest status (build 0.4, work in progress)
 
-In the game and covered by automated tests (`tools/run_tests.sh`, 33 suites, all passing on the build machine):
-character creation, character sheet with level-up and 68 perks, inventory, barter, crafting, 83 weapons and 38
-armours with random perks on rare finds, turn-based combat with aimed shots and the FOCUS mode, save and load,
-settings, journal with quest tracking, local map, the world map with free travel and random encounters.
-New in 0.4: every one of the 161 world locations can be entered (10 hand-made maps, 151 generated ones, 176
-generated dungeon levels below them), eleven biomes with their own ground, plants, trees and weather, a vegetation
-layer that moves in the wind, 24 mutations, survival and medicine (needs, radiation, injuries, diseases, rest), six
-companions with orders and personal quests, eleven bosses with announced special attacks and peaceful ways out,
-environmental puzzles, traps and dungeon events, a job board, faction standing with six entry quest lines, eight
-side quests, the overgrown roadhouse "The Last Litre", the amusement park Lunapark Seebad, the alien crash site.
+The full picture, phase by phase, is in `docs/ROADMAP.md`. In short:
 
-Honest limits: generated places and dungeon levels are checked by reachability tests, not played by hand one by one.
-Nobody has played the game from the first minute to an ending yet. Balance of ammunition, prices and mutations is a
-first pass. Vehicles cannot be obtained yet. Water cannot be swum. Companions do not feel hunger. The main quest
-runs to the First Door and the seals; the nine endings exist, the path to each has not been played through.
-Frame rate was measured only with a software renderer on the build machine, not on a graphics card.
+In the game and covered by automated tests (`tools/run_tests.sh`, 38 suites): character creation, character sheet
+with level-up and 68 perks, inventory, barter, crafting, weapons and armour with random perks on rare finds,
+turn-based combat with aimed shots and the FOCUS mode, save and load, settings, journal with quest tracking, the map
+of the area, the world map with free travel and random encounters. Every one of the 161 world locations can be
+entered (10 with hand-made maps, 151 generated, with generated dungeon levels below them). Eleven biomes with their own
+ground, plants and weather, a vegetation layer that moves in the wind, 24 mutations, survival and medicine, six
+companions, eleven bosses, environmental puzzles, traps and dungeon events, job boards, six factions with standing and
+entry quest lines, side quests, the roadhouse "The Last Litre", the amusement park Lunapark Seebad, the alien crash site.
+
+New in the fourth wave: sixteen 3D building shells that can be entered (filling station, diner, garage, shop, farm
+houses, barn, greenhouse, infirmary, brick block, camp gate, factory ruin, shack, caravan, container) stand in
+generated villages, towns, farmsteads, camps and ruins and at the roadhouse, furnished with sixteen pieces of 3D
+furniture that can be searched; 3D trees, bushes and ground plants grow in the biomes; six mutation quests; a bot
+that plays the main chain and one that presses every button (`docs/QA_REPORT.md`); load times and memory were cut
+(`docs/PERFORMANCE.md`); the help window lists every key.
+
+Honest limits:
+
+- Nobody has played the game by hand from the first minute to an ending. The bots are not a player.
+- Generated places and dungeon levels are checked by reachability tests, not walked one by one.
+- Frame rate was measured only with a software renderer on the build machine, never on a graphics card.
+- Balance of ammunition, prices and mutations is simulated, not play-tested.
+- Vehicles cannot be obtained. Water cannot be swum. Companions do not feel hunger. Patrols do not walk.
+- The main quest runs to the First Door and the seals; the nine endings exist, but not every path to one was played.
+- `start_windows.bat` has not been run on a Windows machine.
+- When a building shell is closed, people on its porch are hidden; a tree can stand in front of an opened interior.
+- The new 3D trees do not yet turn transparent when you walk behind them (the painted ones do).

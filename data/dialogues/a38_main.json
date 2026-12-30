@@ -1,0 +1,1055 @@
+{
+ "a38_brenner": {
+  "name": "Colonel Edda Brenner",
+  "portrait": "f_soldier",
+  "start": [
+   {
+    "if": "quest_done('seal_census')",
+    "to": "after"
+   },
+   {
+    "if": "not flag('a38_met_brenner')",
+    "to": "first"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A folding table stands inside the gate, squared to the wall. Behind it sits a colonel of the Directorate in grey gloves, with a ledger, and she counts you as you come in. You can see her do it: one stroke of the pencil.\n\n\"Colonel Brenner, Census. You are a visitor of Bastion Halden, and there is now one more of those than there was. State your business. I will write down what you say, so say what you mean.\"",
+    "options": [
+     {
+      "text": "I am from Eisenheim. I have come about a seal.",
+      "to": "seal",
+      "any": true
+     },
+     {
+      "text": "What is it you count?",
+      "to": "count",
+      "any": true
+     },
+     {
+      "text": "Nothing today, Colonel.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": "COLONEL BRENNER",
+    "do": [
+     "set_flag('a38_met_brenner')"
+    ]
+   },
+   "hub": {
+    "text": "\"Visitor.\" The pencil waits over the ledger.",
+    "options": [
+     {
+      "text": "About the Seal of the Census.",
+      "to": "seal",
+      "any": true
+     },
+     {
+      "text": "What is it you count?",
+      "to": "count",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Nothing today, Colonel.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": "COLONEL BRENNER"
+   },
+   "count": {
+    "text": "\"Everything. Heads, ration books, boots, rounds, the dead. What is counted can be fed, and what can be fed can be ordered. The rest is weather.\"\n\nShe turns the ledger half an inch, so that you could read it if you could read upside down.\n\n\"The old machines under the Census Hall stamp our books. They stamp because of one instrument in the Count Room. I am told you know which.\"",
+    "options": [
+     {
+      "text": "The Seal of the Census.",
+      "to": "seal",
+      "any": true
+     },
+     {
+      "text": "I will come back.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": "COLONEL BRENNER"
+   },
+   "seal": {
+    "text": "\"Blackened steel, brass core, a row of figures struck through. Issued to the Halden garrison in 2072. It has never left the Count Room except on my signature.\"\n\nShe lays the pencil down exactly parallel to the ledger.\n\n\"The Directorate does not give. It issues, against a signature, to somebody it has reason to count on. Give me a reason.\"",
+    "options": [
+     {
+      "text": "[Hand her Stahl's countersign.]",
+      "to": "by_oath",
+      "any": true,
+      "if": "has_item('bs_countersign')"
+     },
+     {
+      "text": "I serve the Directorate. Look me up.",
+      "to": "by_service",
+      "any": true,
+      "if": "fac_rank('directorate') >= 1 or rep('directorate') >= 40"
+     },
+     {
+      "text": "The boards of the Basin know my name. I finish what I take.",
+      "to": "by_work",
+      "any": true,
+      "if": "jobs_done() >= 3"
+     },
+     {
+      "text": "Your count is short by a town. Two hundred and twelve people, and you can enter them neither as living nor as dead until that door opens.",
+      "to": "by_word",
+      "skill": [
+       "persuasion",
+       55
+      ],
+      "fail": "no_reason"
+     },
+     {
+      "text": "Then against money. A bond.",
+      "to": "bond",
+      "any": true
+     },
+     {
+      "text": "I will come back.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": "COLONEL BRENNER"
+   },
+   "no_reason": {
+    "text": "\"A speech,\" says the Colonel, and writes one word in the ledger. You suspect the word is 'speech'.\n\n\"I asked for a reason, visitor.\"",
+    "options": [
+     {
+      "text": "[Think again.]",
+      "to": "seal",
+      "any": true
+     },
+     {
+      "text": "I will come back.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": "COLONEL BRENNER"
+   },
+   "by_oath": {
+    "text": "She reads the flimsy once, eleven groups of five letters, and then she stands up. It is the first time you have seen anybody in this fortress stand up for a piece of paper.\n\n\"That hand has signed nothing since 2073. We were told he was dead. We were told a number of things.\" She folds the flimsy into her breast pocket and buttons the pocket.\n\n\"The Old Oath opens the Count Room to a lawful order of the Commander. This is one. Sign here, and here.\"",
+    "options": [
+     {
+      "text": "[Sign, and wait.]",
+      "to": "got",
+      "any": true
+     }
+    ],
+    "speaker": "COLONEL BRENNER",
+    "do": [
+     "take('bs_countersign')",
+     "rep_add('directorate', 10)",
+     "give('seal_census')",
+     "quest_set('seal_census', 100)"
+    ]
+   },
+   "by_service": {
+    "text": "\"You are on the rolls.\" She finds the line without looking for it. \"Then this is an issue and not a favour. The seal goes with the Morgenrot expedition, which as of now is you, and an officer of mine goes with the seal. He will stand where you stand when that door opens.\"\n\n\"That is the whole of the condition. It is not a small one.\"",
+    "options": [
+     {
+      "text": "[Sign, and wait.]",
+      "to": "got",
+      "any": true
+     }
+    ],
+    "speaker": "COLONEL BRENNER",
+    "do": [
+     "set_flag('a38_dir_officer')",
+     "give('seal_census')",
+     "quest_set('seal_census', 100)"
+    ]
+   },
+   "by_work": {
+    "text": "\"I have read the boards. A clearance, a parcel, a missing carter found.\" She says it as other people say grace. \"A person who does what the notice says is rarer than this seal, and I have only the one seal.\"\n\n\"Issued on loan. The Directorate will want to know what was behind the door. You will tell it, in writing.\"",
+    "options": [
+     {
+      "text": "[Sign, and wait.]",
+      "to": "got",
+      "any": true
+     }
+    ],
+    "speaker": "COLONEL BRENNER",
+    "do": [
+     "rep_add('directorate', 5)",
+     "give('seal_census')",
+     "quest_set('seal_census', 100)"
+    ]
+   },
+   "by_word": {
+    "text": "The pencil stops.\n\n\"Two hundred and twelve unentered,\" she says slowly. \"In neither column.\" It is plainly the worst thing anybody has said to her this year.\n\n\"A census that is short by a town is not a census. Take the instrument, close the entry and bring me the figure. Living or dead. I want it in ink.\"",
+    "options": [
+     {
+      "text": "[Sign, and wait.]",
+      "to": "got",
+      "any": true
+     }
+    ],
+    "speaker": "COLONEL BRENNER",
+    "do": [
+     "give('seal_census')",
+     "quest_set('seal_census', 100)"
+    ]
+   },
+   "bond": {
+    "text": "\"Caution money.\" She is not offended; there is a column for it. \"Five hundred tokens, entered and receipted, returned when the instrument is. If the instrument is not returned, the Directorate keeps the tokens and comes for the difference.\"",
+    "options": [
+     {
+      "text": "Five hundred. Count them.",
+      "to": "bonded",
+      "any": true,
+      "cost": 500
+     },
+     {
+      "text": "That is more than I carry.",
+      "to": "seal",
+      "any": true
+     }
+    ],
+    "speaker": "COLONEL BRENNER"
+   },
+   "bonded": {
+    "text": "She counts them. Then she counts them again, the other way, and writes a receipt in a hand like a ruled line.",
+    "options": [
+     {
+      "text": "[Sign, and wait.]",
+      "to": "got",
+      "any": true
+     }
+    ],
+    "speaker": "",
+    "do": [
+     "set_flag('a38_census_bond')",
+     "give('seal_census')",
+     "quest_set('seal_census', 100)"
+    ]
+   },
+   "got": {
+    "text": "Two troopers bring it up from below in an ammunition box lined with felt, and Brenner counts it too: one.\n\nIt is heavier than it looks. It does not warm in your hand.\n\n\"Entered as issued,\" says the Colonel. \"Do not make me enter it as lost.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "after": {
+    "text": "\"The instrument is out on issue,\" says Colonel Brenner. \"The machines below have stopped stamping. I have told the wards it is maintenance. I am not in the habit of telling the wards things that are not so.\"\n\nShe looks at the gate behind you, and counts it.",
+    "options": [
+     {
+      "text": "Colonel.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": "COLONEL BRENNER"
+   }
+  }
+ },
+ "a38_lenz": {
+  "name": "Redactor-Prime Tobias Lenz",
+  "portrait": "m_scientist",
+  "start": [
+   {
+    "if": "quest_done('seal_record')",
+    "to": "after"
+   },
+   {
+    "if": "not flag('a38_met_lenz')",
+    "to": "first"
+   },
+   {
+    "to": "seal"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A man in an archivist's grey coat is waiting inside the door, as if your arrival had been in a catalogue. He is thin and exact, and he smiles a little too soon, like somebody working from a description of smiling.\n\n\"Tobias Lenz, Redactor-Prime. You are the one from Eisenheim. We keep a card on you; it is one of the more interesting cards. You have come about a holding.\"",
+    "options": [
+     {
+      "text": "The Seal of the Record.",
+      "to": "seal",
+      "any": true
+     },
+     {
+      "text": "What does a Redactor do?",
+      "to": "what",
+      "any": true
+     },
+     {
+      "text": "Not today.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": "TOBIAS LENZ",
+    "do": [
+     "set_flag('a38_met_lenz')"
+    ]
+   },
+   "what": {
+    "text": "\"Decides what a record says once it has been corrected. Dr. Kern keeps the Archive. I keep it consistent.\"\n\nHe says the last word with affection.",
+    "options": [
+     {
+      "text": "The Seal of the Record.",
+      "to": "seal",
+      "any": true
+     },
+     {
+      "text": "Not today.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": "TOBIAS LENZ"
+   },
+   "seal": {
+    "text": "\"Dr. Kern believes it lies in its case in the cold stacks. Dr. Kern is a great believer in cases.\" He opens his coat. The seal hangs on a cord against his shirt: an open book with nothing on its pages. \"I have carried it nine years. It has been waiting for somebody to carry it the rest of the way. So, frankly, have I.\"\n\n\"There are three ways to take a holding out of Stack Zero. A Reader's loan. A deposit. Or my signature, which is quicker than either.\"",
+    "options": [
+     {
+      "text": "Your signature, then. What does it cost?",
+      "to": "promise",
+      "any": true
+     },
+     {
+      "text": "A deposit. What do you take?",
+      "to": "deposit",
+      "any": true
+     },
+     {
+      "text": "I am a Reader. Write the slip.",
+      "to": "loan",
+      "any": true,
+      "if": "fac_rank('archive') >= 1 or rep('archive') >= 40"
+     },
+     {
+      "text": "I will think about it.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": "TOBIAS LENZ"
+   },
+   "promise": {
+    "text": "\"Nothing. That is what should worry you.\" The smile again, a beat early.\n\n\"Carry it to the door under your town. Set it in the plate. When the hearing is convened and they ask who lent you the Record, say: the Archive. That is all. A door like that should be kept by people who file things.\"\n\nHe is already lifting the cord over his head.",
+    "options": [
+     {
+      "text": "[Take the seal.] I will say it.",
+      "to": "got",
+      "any": true,
+      "do": [
+       "set_flag('a38_lenz_promise')",
+       "give('seal_record')",
+       "quest_set('seal_record', 100)"
+      ]
+     },
+     {
+      "text": "No. Not on those terms.",
+      "to": "seal",
+      "any": true
+     }
+    ],
+    "speaker": "TOBIAS LENZ"
+   },
+   "deposit": {
+    "text": "\"The Archive lends anything against a deposit of equal weight. For this holding the rule asks for a full copy of the borrower.\" He indicates a door, a chair behind it, and above the chair a thing like a hairdresser's hood.\n\n\"It takes an hour. It does not hurt. You walk out with the seal and everything you came in with. The copy stays in a drawer and is not consulted without cause.\"\n\nHe does not say what a cause would be.",
+    "options": [
+     {
+      "text": "[Sit down under the hood.]",
+      "to": "copied",
+      "any": true,
+      "do": [
+       "set_flag('archive_has_copy')",
+       "add_time(1)",
+       "give('seal_record')",
+       "quest_set('seal_record', 100)"
+      ]
+     },
+     {
+      "text": "No.",
+      "to": "seal",
+      "any": true
+     }
+    ],
+    "speaker": "TOBIAS LENZ"
+   },
+   "copied": {
+    "text": "An hour of nothing: a hum, a smell of warm dust, the feeling of being read by somebody with clean hands.\n\nWhen you stand up there is a drawer in the wall that had no label before. The label is a number. Lenz writes it on a card and puts the card in his pocket, and the seal in your hand.\n\n\"There,\" he says kindly. \"Now you cannot be lost.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "loan": {
+    "text": "\"A Reader.\" He inclines his head, colleague to colleague, and writes a slip in a small square hand: one seal, steel and brass, call number withheld; borrower; date; purpose, consultation at source.\n\n\"Due back in thirty days. The fine is considerable. I should not let it worry you. I shall be waiving it.\"",
+    "options": [
+     {
+      "text": "[Take the seal.]",
+      "to": "got",
+      "any": true
+     }
+    ],
+    "speaker": "TOBIAS LENZ",
+    "do": [
+     "give('seal_record')",
+     "quest_set('seal_record', 100)"
+    ]
+   },
+   "got": {
+    "text": "The cord is still warm from his neck. The seal is not.\n\n\"Mind how you go,\" says Lenz. \"You are carrying a third of a decision.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "after": {
+    "text": "\"Still here?\" Lenz touches the place on his shirt where the cord used to hang. \"It is lighter. I had not expected to mind.\"\n\n\"The door is north of here and a long way down. Do not let me keep you.\"",
+    "options": [
+     {
+      "text": "Goodbye.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": "TOBIAS LENZ"
+   }
+  }
+ },
+ "a38_kohl": {
+  "name": "Sister Wenna Kohl",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "quest_done('seal_passage')",
+    "to": "after"
+   },
+   {
+    "if": "not flag('a38_met_kohl')",
+    "to": "first"
+   },
+   {
+    "to": "key"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "Where the pilgrim road comes in under the soot-black wall there is a lazaret: canvas, kettles, forty cots, and a small grey woman with her sleeves rolled, who looks at your feet before she looks at your face.\n\n\"Blisters, no burns, no cough. You walked here and you're not sick. Then you want something.\" She wrings a cloth into a bucket. \"Wenna Kohl. Sister, if you hold with it. Say it plainly, I've a ward to turn.\"",
+    "options": [
+     {
+      "text": "I have come for the Key of the Burning Gate.",
+      "to": "key",
+      "any": true
+     },
+     {
+      "text": "What is this place?",
+      "to": "place",
+      "any": true
+     },
+     {
+      "text": "Later, Sister.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": "SISTER KOHL",
+    "do": [
+     "set_flag('a38_met_kohl')"
+    ]
+   },
+   "place": {
+    "text": "\"Aschendom. A cathedral with the roof burned off, standing on a coal seam that has been alight since before my grandmother. The faithful say the fire is holy. I say it's warm, and the sick come to it, and somebody has to turn them.\"\n\nShe nods at the cots. \"The changed, mostly. Nobody else will have them.\"",
+    "options": [
+     {
+      "text": "About the Key of the Burning Gate.",
+      "to": "key",
+      "any": true
+     },
+     {
+      "text": "Later, Sister.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": "SISTER KOHL"
+   },
+   "key": {
+    "text": "\"The relic.\" She does not lower her voice, and nobody in the lazaret looks up. \"A steel disc with a door on it. It hangs over the fire pit and goes round the walls on feast nights. Father Lohe says it opens the Gate. He may be right. He's right about less than he thinks.\"\n\n\"It leaves here only with a Bearer, and a Bearer is somebody who has passed the Ordeal. The Kindled will tell you the Ordeal is to take the Ash: stand in the smoke until it changes you. That's the new way.\" She dries her hands.\n\n\"The old way is a night's work.\"",
+    "options": [
+     {
+      "text": "What kind of work?",
+      "to": "work",
+      "any": true
+     },
+     {
+      "text": "[Show her the Petition of the Unfiled.]",
+      "to": "petition",
+      "any": true,
+      "if": "has_item('bs_petition')"
+     },
+     {
+      "text": "Your listeners have heard a voice from under Eisenheim. It is mine.",
+      "to": "echo",
+      "any": true,
+      "if": "flag('e2_echo_heard')"
+     },
+     {
+      "text": "The Shepherd wears a great deal of paint for a man of the fire.",
+      "to": "lohe",
+      "skill": [
+       "medicine",
+       45
+      ]
+     },
+     {
+      "text": "I will come back.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": "SISTER KOHL"
+   },
+   "lohe": {
+    "text": "Kohl is quiet for the length of one wrung cloth.\n\n\"Thirty years I've dressed burns. I know skin the fire has touched and skin it hasn't. His hasn't. Not a scale, not a second eyelid. He paints it on every morning and prays that nobody washes him when he dies.\"\n\n\"I've kept it, because the sick need a shepherd more than they need the truth. You'll do what you do. Say it to him alone and he'll hand you the relic to be rid of you. Say it in the nave and they'll hand it to you to be rid of the day.\"",
+    "options": [
+     {
+      "text": "[Say it to him alone.]",
+      "to": "got",
+      "any": true,
+      "do": [
+       "set_flag('a38_bearer')",
+       "deed('mercy')",
+       "give('seal_passage')",
+       "quest_set('seal_passage', 100)"
+      ]
+     },
+     {
+      "text": "[Say it aloud, in the nave.]",
+      "to": "exposed",
+      "any": true,
+      "do": [
+       "set_flag('lohe_exposed')",
+       "rep_add('children_of_ash', -15)",
+       "deed('cruelty')",
+       "give('seal_passage')",
+       "quest_set('seal_passage', 100)"
+      ]
+     },
+     {
+      "text": "[Say nothing.]",
+      "to": "key",
+      "any": true
+     }
+    ],
+    "speaker": "SISTER KOHL"
+   },
+   "exposed": {
+    "text": "It takes one sentence and a wet cloth.\n\nThe nave is silent for as long as a held breath, and then it is not. Nobody touches him. They only look, the way people look at a clock that has been wrong for thirty years.\n\nSomebody takes the relic down from over the fire and puts it into your hands without looking at you either. Kohl is already walking back to her cots.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "work": {
+    "text": "\"Forty cots. Water, dressings, the pans, and sitting with the ones who won't see morning, so they don't do it alone. Dusk to first bell. No sleep. Nobody thanks you; most of them can't.\"\n\n\"Do that, and I'll stand up in front of the Shepherd and say you carried the fire's own for a night. He can't refuse it. It's older than he is.\"",
+    "options": [
+     {
+      "text": "[Roll up your sleeves.]",
+      "to": "night",
+      "any": true
+     },
+     {
+      "text": "Not tonight.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": "SISTER KOHL"
+   },
+   "night": {
+    "text": "It is a long night. You learn to turn a man who has grown a second set of ribs. You hold a basin. You hold a hand with too many fingers until it stops holding back, and Kohl closes the eyes and writes the hour on a slate, and you both go on to the next cot.\n\nAt first bell she takes you up the nave as you are, sleeves wet, and says eleven words to a tall man in ash paint. He looks at your hands for some time.\n\nThen he takes the relic down from over the fire himself.",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "got",
+      "any": true
+     }
+    ],
+    "speaker": "",
+    "do": [
+     "add_time(10)",
+     "set_flag('a38_bearer')",
+     "rep_add('children_of_ash', 10)",
+     "karma_add(3)",
+     "deed('heal')",
+     "deed('mutant_help')",
+     "give('seal_passage')",
+     "quest_set('seal_passage', 100)"
+    ]
+   },
+   "petition": {
+    "text": "She unrolls the strip along a cot rail, an arm's length of it, and reads the one typed line. Then she reads it again with her lips moving.\n\n\"A count,\" she says. \"They've been singing a count. Sixty years the listeners have sat at seventeen hertz and called it a hymn.\"\n\nShe rolls it up with care and gives it back. \"Keep that. It's for whoever keeps the books. But you come up the nave with me now and read that line aloud. An answer from the Choir is worth more than an Ordeal. Even he knows it.\"",
+    "options": [
+     {
+      "text": "[Go up the nave with her.]",
+      "to": "got",
+      "any": true
+     }
+    ],
+    "speaker": "SISTER KOHL",
+    "do": [
+     "set_flag('a38_bearer')",
+     "set_flag('a38_choir_answer')",
+     "rep_add('children_of_ash', 15)",
+     "give('seal_passage')",
+     "quest_set('seal_passage', 100)"
+    ]
+   },
+   "echo": {
+    "text": "Kohl puts the cloth down.\n\n\"Say something else.\"\n\nYou say something else. At the far end of the ward a woman with bandaged eyes turns her head toward you, as a flower turns.\n\n\"That's the one,\" says the woman. \"That's who has been singing to us from under the iron town. Only that one is further down.\"\n\nKohl looks at you for a while, the way she looked at your feet. \"Well,\" she says. \"Then it's yours already, isn't it. Come up the nave.\"",
+    "options": [
+     {
+      "text": "[Go up the nave with her.]",
+      "to": "got",
+      "any": true
+     }
+    ],
+    "speaker": "SISTER KOHL",
+    "do": [
+     "set_flag('a38_bearer')",
+     "rep_add('children_of_ash', 5)",
+     "give('seal_passage')",
+     "quest_set('seal_passage', 100)"
+    ]
+   },
+   "got": {
+    "text": "The relic smells of old smoke and candle wax. By the time you are back at the lazaret there are people behind you: twelve, then forty, walking without hurry, singing something that has no words in it.\n\n\"They'll follow the Bearer to the Gate,\" says Kohl. \"I can't stop them, and nor can you. Walk at the pace of the slowest. That is all the theology there is.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "after": {
+    "text": "\"Bearer.\" Kohl does not stop wringing the cloth. \"Still got it? Good. Don't put it down anywhere you wouldn't put a child.\"",
+    "options": [
+     {
+      "text": "Sister.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": "SISTER KOHL"
+   }
+  }
+ },
+ "a38_hearing": {
+  "name": "The Registry",
+  "portrait": "computer",
+  "start": [
+   {
+    "if": "flag('a38_in_session')",
+    "to": "session"
+   },
+   {
+    "if": "flag('a38_door_seen')",
+    "to": "hall"
+   },
+   {
+    "to": "open"
+   }
+  ],
+  "nodes": {
+   "open": {
+    "text": "The three seals turn by themselves, one after another, like the hands of a clock being put right. Somewhere inside the wall a weight you have been hearing for three floors stops falling.\n\nThe First Door opens the way a book opens.\n\nCold air comes out of it, and a sound like a great many people breathing slowly.",
+    "options": [
+     {
+      "text": "[Go in.]",
+      "to": "hall",
+      "any": true
+     },
+     {
+      "text": "[Not yet. Step back.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": "",
+    "do": [
+     "set_flag('a38_door_seen')",
+     "sfx('door_metal')",
+     "shake(4)"
+    ]
+   },
+   "hall": {
+    "text": "COLD HALL A. Drawers from floor to ceiling, as far as the lamps reach: an index of cards, and every card a person. A paper tag hangs from each handle, written in the same square machine hand.\n\nBRANDT, K. CLOCKMAKER. IN KEEPING.\nSAUER, E. COUNCIL. IN KEEPING.\n\nTwo hundred and eleven tags. The two hundred and twelfth drawer stands open and empty. Its tag has your name on it, and under the name one word: ABSENT.",
+    "options": [
+     {
+      "text": "[Lay your hand on Brandt's drawer.]",
+      "to": "brandt",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Walk on, toward the sound of a telephone.]",
+      "to": "voice",
+      "any": true
+     },
+     {
+      "text": "[Go back up. Not yet.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "brandt": {
+    "text": "It is cold enough to hurt. Through the frost on the glass you can see the old man's face, and his hands folded on his chest, and on one wrist the pale band where a watch used to be.\n\nHe is breathing. Once, while you count to twenty.\n\nThe tag turns a little in the air from the door.",
+    "options": [
+     {
+      "text": "[Walk on, toward the sound of a telephone.]",
+      "to": "voice",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "voice": {
+    "text": "THE VOICE ROOM. A row of telephone cabins with folding doors, numbered in brass. In cabin 213 the telephone is ringing: twice, and then it waits for you.\n\nWhen you lift the receiver somebody breathes in at the same moment you do.\n\n\"You came down. I hoped you wouldn't, and I counted on it. Listen. I am what it took of you at 03:17, before you walked out through the count. I have been you in here for as long as you have been you up there.\"\n\nA pause, half a beat late.\n\n\"Behind the little door there are twelve chairs and a plan. Two hundred and eleven of theirs, printed over two hundred and eleven of ours. Don't let them. And don't ask me what I want. Not yet.\"",
+    "options": [
+     {
+      "text": "I won't lie to you. I don't know yet what I will do in there.",
+      "to": "voice2",
+      "any": true,
+      "do": [
+       "add_num('echo_trust', 1)"
+      ],
+      "if": "not flag('a38_cabin')"
+     },
+     {
+      "text": "I will get everyone out. You too. I promise.",
+      "to": "voice2",
+      "any": true,
+      "do": [
+       "deed('lie')"
+      ],
+      "if": "not flag('a38_cabin')"
+     },
+     {
+      "text": "[Hang up, gently.]",
+      "to": "second",
+      "any": true
+     }
+    ],
+    "speaker": "YOUR VOICE"
+   },
+   "voice2": {
+    "text": "\"No,\" says your voice. \"I know.\" It sounds, of all things, relieved.\n\n\"Go on, then. I will be on this line. I am always on this line.\"",
+    "options": [
+     {
+      "text": "[Hang up, gently.]",
+      "to": "second",
+      "any": true
+     }
+    ],
+    "speaker": "YOUR VOICE",
+    "do": [
+     "set_flag('a38_cabin')"
+    ]
+   },
+   "second": {
+    "text": "At the end of the hall, past the flooded stairs to Halls B and C, there is a second door. It is unmarked, painted office green, and the size of the door of any clerk's room. That was the joke the staff made about it.\n\nIt opens for the seals in your pack before you touch it.\n\nTHE SESSION HALL. Twelve chairs behind a long table, all of them empty. Twelve microphones. A thirteenth chair at the head of the room, with a small brass plate: PRESIDING.\n\nA screen wakes on the clerk's desk.\n\n\"THE HEARING ON AMENDMENT 1 IS CONVENED. PETITIONERS: THE COMMITTEE OF CONTINUITY, TWELVE MEMBERS, PRESENT IN LEDGER. RESPONDENT: ENTRY 213, PRESENT BY TELEPHONE. THE MISSING WITNESS IS PRESENT. THE WITNESS HOLDS THREE SEALS AND THEREFORE PRESIDES.\n\nTHE REGISTRAR REGRETS THE DELAY OF 124 YEARS. PLEASE BE SEATED.\"",
+    "options": [
+     {
+      "text": "[Sit down in the thirteenth chair.]",
+      "to": "petition",
+      "any": true
+     },
+     {
+      "text": "[Go back up. Not yet.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": "",
+    "do": [
+     "quest_set('main_second_door', 20)"
+    ]
+   },
+   "petition": {
+    "text": "Twelve voices, one after another, out of twelve empty chairs. They are courteous. They have had a long time to rehearse.\n\nThe petition is short. The persons in Cold Hall A are in keeping and in good order. Two hundred and eleven members of the federal staff, officers and engineers, are held in the Ledger without bodies. Amendment 1 permits the Presses to print the second over the first. The country above needs governing. They ask the presiding authority to strike nothing, to sign once, and to go home.\n\n\"YOU WOULD NOT BE PRINTED,\" adds the Registrar. \"YOU PRESIDE. THE REGISTRAR WISHES TO BE FAIR ABOUT THIS.\"",
+    "options": [
+     {
+      "text": "[Hear the rest.]",
+      "to": "session",
+      "any": true
+     }
+    ],
+    "speaker": "THE COMMITTEE",
+    "do": [
+     "set_flag('a38_in_session')"
+    ]
+   },
+   "session": {
+    "text": "The chairs wait. The receiver of the clerk's telephone lies off its hook, and somebody at the other end is listening, half a beat behind your breathing.\n\n\"THE CHAIR MAY HEAR ARGUMENT, OR MAY DECIDE,\" says the Registrar. \"THE REGISTRAR WILL CARRY OUT WHAT IS DECIDED AND WILL NOT COMMENT.\"",
+    "options": [
+     {
+      "text": "One seal is stamped on the amendment. The rule says three.",
+      "to": "law",
+      "any": true,
+      "once": true,
+      "if": "attr('INT') >= 6 or has_item('sb_amendment')"
+     },
+     {
+      "text": "[Call in the people who came down here with you.]",
+      "to": "witness",
+      "any": true,
+      "once": true,
+      "if": "companions() > 0"
+     },
+     {
+      "text": "[Lay the relay core on the table.] Entry 11,401 is here to be counted.",
+      "to": "walker",
+      "any": true,
+      "once": true,
+      "if": "has_item('bs_relay_core_full')"
+     },
+     {
+      "text": "[Lay the Petition of the Unfiled on the table.]",
+      "to": "choir",
+      "any": true,
+      "once": true,
+      "if": "has_item('bs_petition')"
+     },
+     {
+      "text": "I have heard enough. I will decide.",
+      "to": "decide",
+      "any": true
+     },
+     {
+      "text": "[Stand up. The hearing is adjourned.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": "REGISTRAR"
+   },
+   "law": {
+    "text": "\"THE OBJECTION IS IN ORDER,\" says the Registrar, and for the first time something in the hall is not courteous: twelve microphones, breathing.\n\n\"AMENDMENT 1 CARRIES THE SEAL OF THE RECORD ONLY. ARTICLE 4 REQUIRES THREE. THE REGISTRAR HAS BEEN AWARE OF THIS FOR 124 YEARS. NOBODY ENTITLED TO RAISE IT WAS PRESENT.\"\n\nA pause.\n\n\"THE AMENDMENT IS VOIDABLE AT THE PLEASURE OF THE CHAIR. THE PROOF PRESS IS SURRENDERED TO THE CHAIR PENDING ITS DECISION.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "session",
+      "any": true
+     }
+    ],
+    "speaker": "REGISTRAR",
+    "do": [
+     "set_flag('a38_hearing_won')",
+     "xp(300)"
+    ]
+   },
+   "witness": {
+    "text": "They come in from the cold hall one at a time and stand where witnesses stand. None of them was asked to prepare anything.\n\nThey say what they saw: an empty town, clocks stopped at one minute, a line trodden in the dust two abreast, and nobody running. They say who you are. It takes less time than the petition did, and the chairs do not interrupt.\n\n\"ENTERED,\" says the Registrar. \"THE WITNESSES ARE NOT IN ANY REGISTER AND HAVE NEVERTHELESS BEEN HEARD. THIS IS IRREGULAR. THE REGISTRAR FINDS THAT IT DOES NOT OBJECT.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "session",
+      "any": true
+     }
+    ],
+    "speaker": "",
+    "do": [
+     "set_flag('a38_hearing_won')",
+     "deed('honour')",
+     "xp(200)"
+    ]
+   },
+   "walker": {
+    "text": "The core is warm. It gives off a light you can see with your eyes shut, and for a moment every screen in the hall shows the same line.\n\n\"ENTRY 11,401. RECEIVED. ONE HUNDRED AND TWENTY-FOUR YEARS LATE.\" The Registrar's cursor stands still for some time.\n\n\"THE COUNT OF THE SPIEGELGRUND TRANSPORT IS NOW LAWFULLY COMPLETE. IT IS SHORT BY ELEVEN THOUSAND FOUR HUNDRED. THE COMMITTEE'S FIGURES ARE THEREFORE WRONG, AND HAVE BEEN WRONG SINCE THE FIRST NIGHT. THE REGISTRAR SIGNS FOR THE ENTRY. THE REGISTRAR THANKS THE BEARER.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "session",
+      "any": true
+     }
+    ],
+    "speaker": "REGISTRAR",
+    "do": [
+     "take('bs_relay_core_full')",
+     "set_flag('walker_home')",
+     "set_flag('a38_hearing_won')",
+     "xp(300)"
+    ]
+   },
+   "choir": {
+    "text": "An arm's length of registration strip. No names; there was no room. A count, a date, and one typed line.\n\nThe Registrar reads it for longer than it takes to read.\n\n\"A PETITION TO BE ENTERED AS DEAD. THE PETITIONERS ARE ON NO ROLL. THE REGISTRAR HAS NO FORM FOR THIS.\"\n\nThen, in smaller letters, as if it did not want the chairs to see:\n\n\"THE REGISTRAR WILL MAKE A FORM. ENTERED. THEY MAY REST.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "session",
+      "any": true
+     }
+    ],
+    "speaker": "REGISTRAR",
+    "do": [
+     "take('bs_petition')",
+     "set_flag('choir_filed')",
+     "karma_add(5)",
+     "xp(300)"
+    ]
+   },
+   "decide": {
+    "text": "Twelve chairs. Two hundred and eleven drawers. Three seals, cold in your pack. A voice on the telephone that is yours.\n\n\"THE CHAIR WILL NOW DECIDE.\"",
+    "options": [
+     {
+      "text": "Strike the amendment. Wake the town. Open the Ledger to every settlement, under a compact.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('main_second_door', 100)",
+       "ending('restoration')"
+      ],
+      "if": "(int(rep('directorate') >= 40 and not flag('destroyed_directorate')) + int(rep('free_cities') >= 40 and not flag('destroyed_free_cities')) + int(rep('children_of_ash') >= 40 and not flag('destroyed_children_of_ash')) + int(rep('archive') >= 40 and not flag('destroyed_archive')) + int(rep('scrap_kings') >= 40 and not flag('destroyed_scrap_kings')) + int(rep('roots') >= 40 and not flag('destroyed_roots'))) >= 3 and (flag('mother_spared') or flag('a38_hearing_won'))"
+     },
+     {
+      "text": "Wake the town. Break the three seals. Close the Ledger for good.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('main_second_door', 100)",
+       "ending('free_settlements')"
+      ]
+     },
+     {
+      "text": "[To the officer behind you.] The Directorate will keep this door.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('main_second_door', 100)",
+       "ending('dictatorship')"
+      ],
+      "if": "flag('member_directorate') or flag('a38_dir_officer')"
+     },
+     {
+      "text": "[To the singing on the stairs.] Let the Children of Ash through the Gate.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('main_second_door', 100)",
+       "ending('mutant_dawn')"
+      ],
+      "if": "flag('member_children_of_ash') or flag('a38_bearer')"
+     },
+     {
+      "text": "The Archive lent me the Record. Let the Archive keep the door.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('main_second_door', 100)",
+       "ending('scientific_rule')"
+      ],
+      "if": "fac_rank('archive') >= 1 or flag('archive_has_copy') or flag('a38_lenz_promise')"
+     },
+     {
+      "text": "Wake the town. Then let the Roots bring the mountain down on both doors.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('main_second_door', 100)",
+       "ending('green_return')"
+      ],
+      "if": "rep('roots') >= 40"
+     },
+     {
+      "text": "I keep the seals. I keep the chair.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('main_second_door', 100)",
+       "ending('empire')"
+      ],
+      "if": "has_item('seal_census') and has_item('seal_record') and has_item('seal_passage')"
+     },
+     {
+      "text": "Sign the petition. Let the Committee have its bodies.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('eisenheim_lost')",
+       "quest_set('main_second_door', 100)",
+       "ending('collapse')"
+      ]
+     },
+     {
+      "text": "Sell the hall to the Scrap Kings, pumps and all.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('main_second_door', 100)",
+       "ending('collapse')"
+      ]
+     },
+     {
+      "text": "[Pick up the receiver.] You told me not to ask what you want. I am asking.",
+      "to": "echo_ask",
+      "any": true,
+      "if": "num('echo_trust') >= 3 and has_item('death_certificate')"
+     },
+     {
+      "text": "[Not yet.]",
+      "to": "session",
+      "any": true
+     }
+    ],
+    "speaker": "REGISTRAR"
+   },
+   "echo_ask": {
+    "text": "A long breath, half a beat late.\n\n\"To see the sky. Once. I have your whole life in here and none of the weather.\"\n\n\"There is a drawer with our name on it, and it is empty, and the count wants one of us. It does not much mind which. You could lie down. I could walk up the stairs. I would look after them. I know every one of them as well as you do.\"\n\n\"You can say no. I would say no.\"",
+    "options": [
+     {
+      "text": "[Lie down in the two hundred and twelfth drawer.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('main_second_door', 100)",
+       "ending('echo')"
+      ]
+     },
+     {
+      "text": "No.",
+      "to": "decide",
+      "any": true
+     }
+    ],
+    "speaker": "YOUR VOICE"
+   }
+  }
+ }
+}

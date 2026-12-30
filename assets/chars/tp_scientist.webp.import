@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://rjqu4wqvxxs6"
-path="res://.godot/imported/tp_scientist.webp-0b317bc19312f327028c6467abeb9e1a.ctex"
+path.bptc="res://.godot/imported/tp_scientist.webp-0b317bc19312f327028c6467abeb9e1a.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/chars/tp_scientist.webp"
-dest_files=["res://.godot/imported/tp_scientist.webp-0b317bc19312f327028c6467abeb9e1a.ctex"]
+dest_files=["res://.godot/imported/tp_scientist.webp-0b317bc19312f327028c6467abeb9e1a.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0

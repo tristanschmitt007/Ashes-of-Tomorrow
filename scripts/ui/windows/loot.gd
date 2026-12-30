@@ -54,7 +54,11 @@ func _take(it: Dictionary) -> void:
 	_refresh()
 
 func _put(it: Dictionary) -> void:
-	if DB.item(it["id"]).get("type", "") == "quest": return
+	if DB.item(it["id"]).get("type", "") == "quest":
+		# A38 fix: the row was a button that did nothing at all; now it says why.
+		Audio.sfx("ui_error")
+		G.say("%s stays with you. It is not something to leave in a box." % String(DB.item(it["id"]).get("name", "That")), "bad")
+		return
 	G.player["inv"].erase(it)
 	_arg["inv"].append(it)
 	Audio.sfx("pickup")

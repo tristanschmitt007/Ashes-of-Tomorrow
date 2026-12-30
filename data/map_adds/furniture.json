@@ -1,0 +1,212 @@
+{
+ "eisenheim": {
+  "props": [
+   {
+    "prop": "f_wardrobe",
+    "x": 22,
+    "y": 22,
+    "name": "Your wardrobe",
+    "desc": "Your wardrobe. Two shirts, one good coat, and room for everything you never bought.",
+    "id": "a40_fe01",
+    "r": 1
+   },
+   {
+    "prop": "f_sideboard",
+    "x": 31,
+    "y": 13,
+    "name": "Sideboard",
+    "desc": "A sideboard with the good plates in it. They come out twice a year and are counted back in.",
+    "id": "a40_fe02",
+    "r": 1
+   },
+   {
+    "prop": "f_wardrobe",
+    "x": 37,
+    "y": 40,
+    "desc": "A dark wardrobe. The Sunday coat hangs at the front, brushed, in case of a Sunday.",
+    "id": "a40_fe04"
+   },
+   {
+    "prop": "f_dresser_kitchen",
+    "x": 39,
+    "y": 38,
+    "desc": "A kitchen dresser. Everything on it stands in rank and file.",
+    "id": "a40_fe05",
+    "r": 1
+   },
+   {
+    "prop": "f_pantry_blue",
+    "x": 53,
+    "y": 32,
+    "desc": "A blue cupboard, the doors tied shut with a bootlace against the mice.",
+    "id": "a40_fe06",
+    "r": 1
+   },
+   {
+    "prop": "f_sideboard",
+    "x": 50,
+    "y": 34,
+    "desc": "A sideboard with a row of radio valves laid out on a cloth, each one labelled in a small hand.",
+    "id": "a40_fe07"
+   },
+   {
+    "prop": "f_table_round",
+    "x": 52,
+    "y": 34,
+    "desc": "A round table with a green cloth. A soldering iron has left its mark, and nobody has had the heart to mention it.",
+    "id": "a40_fe08"
+   },
+   {
+    "prop": "f_tool_cabinet",
+    "x": 46,
+    "y": 39,
+    "name": "Tool cabinet",
+    "desc": "The workshop's tool cabinet. Every outline on the back wall has its tool, and somebody checks.",
+    "id": "a40_fe09",
+    "r": 1
+   },
+   {
+    "prop": "f_lockers_red",
+    "x": 45,
+    "y": 40,
+    "name": "Works lockers",
+    "desc": "Works lockers. In one of them a boiler suit stands up almost by itself.",
+    "id": "a40_fe10"
+   },
+   {
+    "prop": "f_tool_cabinet",
+    "x": 51,
+    "y": 15,
+    "name": "Pump tools",
+    "desc": "The spanners of the pump house, hung by size. The big one is worn bright.",
+    "id": "a40_fe11"
+   }
+  ]
+ },
+ "kreuzweg": {
+  "props": [
+   {
+    "prop": "f_dresser_kitchen",
+    "x": 13,
+    "y": 12,
+    "desc": "The Weigands' dresser. A row of preserving jars, most of them empty until autumn.",
+    "id": "a40_fk01",
+    "r": 1
+   },
+   {
+    "prop": "f_wardrobe",
+    "x": 19,
+    "y": 12,
+    "desc": "A wardrobe shared by a whole family. The children's things hang at the bottom, where they can reach.",
+    "id": "a40_fk02"
+   },
+   {
+    "prop": "f_pantry_blue",
+    "x": 28,
+    "y": 12,
+    "desc": "A blue cupboard. The left door has not been opened for a long time; the dust on the handle says so.",
+    "id": "a40_fk03",
+    "r": 1
+   },
+   {
+    "prop": "f_sideboard",
+    "x": 27,
+    "y": 14,
+    "desc": "A sideboard. The drawer holds string, a pipe and a bundle of letters tied with more string.",
+    "id": "a40_fk04"
+   },
+   {
+    "prop": "f_lockers_red",
+    "x": 12,
+    "y": 23,
+    "name": "Bunkhouse lockers",
+    "desc": "Four small lockers for the drivers who sleep here. You rent the bunk; the key costs extra.",
+    "id": "a40_fk05",
+    "r": 1
+   },
+   {
+    "prop": "f_trolley_med",
+    "x": 41,
+    "y": 13,
+    "r": 1,
+    "name": "Dr. Falk's trolley",
+    "desc": "An instrument trolley, laid out as if for an inspection that stopped coming twenty years ago.",
+    "container": {
+     "loot": "trolley_med",
+     "lock": 25
+    },
+    "id": "a40_fk06"
+   },
+   {
+    "prop": "f_lockers_red",
+    "x": 40,
+    "y": 26,
+    "name": "Toll clerks' lockers",
+    "desc": "The lockers of the toll clerks: an oilskin, a lamp, and a rule book nobody has opened.",
+    "container": {
+     "loot": "locker",
+     "lock": 30
+    },
+    "id": "a40_fk07"
+   },
+   {
+    "prop": "f_pantry_blue",
+    "x": 54,
+    "y": 23,
+    "name": "Stock cupboard",
+    "desc": "Lindner's stock cupboard, locked, behind the counter where a customer's arm does not reach.",
+    "container": {
+     "loot": "pantry",
+     "lock": 35
+    },
+    "id": "a40_fk08",
+    "r": 1
+   },
+   {
+    "prop": "f_wardrobe",
+    "x": 12,
+    "y": 38,
+    "desc": "A wardrobe. One half holds a grown man's coats, the other a child's, cut down from the same cloth.",
+    "id": "a40_fk09",
+    "r": 1
+   },
+   {
+    "prop": "f_dresser_kitchen",
+    "x": 11,
+    "y": 40,
+    "desc": "A dresser with the tin plates of a soldier's household: few, clean, and stacked by size.",
+    "id": "a40_fk10"
+   },
+   {
+    "prop": "f_pantry_blue",
+    "x": 13,
+    "y": 47,
+    "name": "Marta's cupboard",
+    "desc": "Marta's cupboard. Bunches of herbs hang drying from the open door.",
+    "id": "a40_fk11",
+    "r": 1
+   },
+   {
+    "prop": "f_tool_cabinet",
+    "x": 28,
+    "y": 40,
+    "name": "Gunsmith's tool cabinet",
+    "desc": "Files, reamers and screwdrivers ground to fit one screw each. A missing one would be noticed from across the room.",
+    "container": {
+     "loot": "tool_cabinet",
+     "lock": 35
+    },
+    "id": "a40_fk12",
+    "r": 1
+   },
+   {
+    "prop": "f_sideboard",
+    "x": 28,
+    "y": 50,
+    "name": "Parts sideboard",
+    "desc": "A sideboard full of small drawers: springs, wheels, hands. Time, sorted by size.",
+    "id": "a40_fk13"
+   }
+  ]
+ }
+}

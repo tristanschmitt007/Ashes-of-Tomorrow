@@ -4702,5 +4702,53 @@
   ],
   "height": 7.0,
   "s": 2
+ },
+ "g_dead_broken": {
+  "anchor": [
+   179,
+   386
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "height": 5.0,
+  "s": 2
+ },
+ "g_vending": {
+  "anchor": [
+   45,
+   136
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "height": 1.9,
+  "s": 2
+ },
+ "g_terminal": {
+  "anchor": [
+   55,
+   118
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "height": 1.5,
+  "s": 2
+ },
+ "g_gas_pump": {
+  "anchor": [
+   44,
+   130
+  ],
+  "size": [
+   1,
+   1
+  ],
+  "height": 1.8,
+  "s": 2
  }
 }

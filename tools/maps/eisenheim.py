@@ -50,7 +50,7 @@ m.prop("t_stall_r", 34, 20, name="Market stall", desc="Candles, lamp oil, a tray
 m.container("crate", 25, 20, items=[["canned_food", 2], ["water_clean", 1]], name="Market crate")
 m.prop("crate_large", 25, 19); m.prop("sack_pile", 33, 20); m.prop("barrel", 33, 21)
 m.prop("bench", 29, 30); m.prop("bench", 32, 30)       # facing the tower, either side of the way south
-m.prop("notice_board", 35, 31, name="Notice board", text="NOTICES\n\n- Night patrol this week: {name}. Report to the gate at dusk.\n- Clinic hours unchanged. Dr. Hallas asks again that NOBODY drink from the east cistern.\n- The pump house is closed until the Council decides about the noise below. Do not go down. This means you, Jonas.\n- Harvest dance postponed.")
+m.prop("notice_board", 35, 31, name="Notice board", text="NOTICES\n\n- Night patrol this week: {name}. Report to the gate at dusk.\n- Clinic hours unchanged. Dr. Hallas asks again that NOBODY drink from the east cistern.\n- The pump house is closed until the Council decides about the noise below. Do not go down. This means you, Jonas.\n- The pump house key hangs behind the bar of the Anvil, as always. Whoever takes it signs for it.\n- Harvest dance postponed.")      # A38 fix: says where the key is
 m.prop("wall_clock_post", 38, 24, name="Standing clock", desc="A standing clock from before the war. Stopped. 03:17.")
 # the cooking fire of the Anvil, on its forecourt
 m.prop("campfire", 13, 21); m.prop("cooking_pot", 14, 21, name="Stew pot", desc="Stew, still warm. Someone was stirring it.")
@@ -94,7 +94,8 @@ m.prop("radio_set", 52, 36, name="Radio", desc="A home-built receiver. Static, a
 # ---------------------------------------------------------------- the Anvil (meeting hall)
 m.building("anvil", 12, 12, 9, 6, mat="wood", floor="wood_planks", roof="gable_rust", name="The Anvil", doors=[(16, 17, "wood", {"open": True})],
            enter=["say('The Anvil. Mugs on every table. One chair lies on its side.')"])
-m.prop("counter", 13, 13); m.prop("counter", 15, 13); m.container("shelf", 18, 13, items=[["vodka", 2], ["soup", 1], ["coin", [5, 15]]], name="Bar shelf")
+m.prop("counter", 13, 13); m.prop("counter", 15, 13); m.container("shelf", 18, 13, items=[["pump_key", 1], ["vodka", 2], ["soup", 1], ["coin", [5, 15]]], name="Bar shelf",      # A38 fix: nobody gave the pump house key
+            desc="Bottles, a soup tin, the cash mug. On a nail beside them hangs the Council's key ring.")
 m.prop("table", 14, 15); m.prop("table", 17, 15); m.prop("chair", 13, 15, solid=False); m.prop("chair", 18, 16, 1, solid=False); m.prop("bench", 15, 16, solid=False)
 m.light(15, 14, "#ffb060", 6, 1.0, .1); m.light(18, 15, "#ffb060", 4, .7, .1)
 # ---------------------------------------------------------------- workshop and pump house
@@ -103,7 +104,9 @@ m.prop("workbench", 45, 39, name="Workbench", use=["window('crafting')"]); m.pro
 m.container("locker", 45, 42, items=[["tool_kit", 1], ["scrap_metal", 4], ["duct_tape", 2], ["ammo_9mm", 10]], name="Tool locker")
 m.container("crate_large", 48, 42, items=[["wire", 2], ["gears", 2], ["electronics", 1]], loot="junk")
 m.building("pumphouse", 50, 12, 5, 5, mat="concrete", floor="concrete_cracked", roof="flat_concrete", name="Pump house",
-           doors=[(52, 16, "metal", {"key": "pump_key", "lock": 60, "name": "Pump house door", "req_fail": "Chained and padlocked. The Council's seal is unbroken."})],
+           doors=[(52, 16, "metal", {"key": "pump_key", "lock": 60, "name": "Pump house door",      # A38 fix: req shows req_fail, which names the key's place
+                   "req": "has_item('pump_key') or skill('lockpicking') + 20 * int(has_item('lockpick')) >= 60",
+                   "req_fail": "Chained and padlocked. The Council's seal is unbroken. The Council keeps its key behind the bar of the Anvil. [Or: Lockpicking 60]"})],
            enter=["say('The pump is silent. Cold air rises from the hatch in the floor.', 'quest')"])
 m.prop("water_pump", 51, 13); m.prop("valve_wheel", 53, 13)
 m.prop("hatch_closed", 52, 14, name="Maintenance hatch E-2", desc="A steel hatch stencilled E-2. The bolt has been drawn from below. Something has scraped the paint on this side.",

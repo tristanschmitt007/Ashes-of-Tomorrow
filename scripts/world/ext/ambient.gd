@@ -14,7 +14,7 @@ extends Node
 ## Other scripts: biome_id, biome (the entry, with the overrides of the region), static biome_of(def), static biome_entry(def).
 
 const MAPGEN := "res://scripts/systems/mapgen.gd"
-const FADE_PREFIX := ["tree_", "bush_", "sign_", "reed_"]
+const FADE_PREFIX := ["tree_", "bush_", "sign_", "reed_", "g_oak", "g_birch", "g_pine", "g_acacia", "g_joshua", "g_dead", "g_sapling", "g_bush"]
 const FADE_MIN_H := 2.4            # metres: lower things cannot hide a person
 const FADE_ALPHA := 0.2
 const FADE_BODY := [Vector2(0, -96), Vector2(0, -52), Vector2(0, -12), Vector2(-14, -60), Vector2(14, -60)]      # sample points on a person, from the feet
@@ -125,7 +125,7 @@ func _update_veil(light: Color) -> void:
 # ---------------------------------------------------------------- particles
 func _state_key() -> String:
 	var night: bool = map.daylight() < 0.25
-	return "%s|%s|%d" % [biome_id, map.weather, 1 if night else 0]
+	return "%s|%s|%d|%d" % [biome_id, map.weather, 1 if night else 0, G.perf_level("particles")]      # A39: the particle setting rebuilds them too
 
 func _refresh() -> void:
 	if biome.is_empty() or _layer == null: return
@@ -175,9 +175,11 @@ func _ramp() -> Gradient:
 	return g
 
 func _emit(tex: Texture2D, amount: int, life: float, dir: Vector2, v0: float, v1: float, s0: float, s1: float, col: Color, area: Vector2, spread: float, tumble := false) -> CPUParticles2D:
+	var lv: int = G.perf_level("particles")      # A39: setting "particles" 0 off | 1 half as many | 2 full
+	if lv <= 0: return null
 	var p := CPUParticles2D.new()
 	p.texture = tex
-	p.amount = maxi(1, amount)
+	p.amount = maxi(1, amount if lv >= 2 else amount / 2)
 	p.lifetime = life
 	p.preprocess = life
 	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
@@ -204,9 +206,11 @@ func _emit(tex: Texture2D, amount: int, life: float, dir: Vector2, v0: float, v1
 
 func _fireflies(area: Vector2) -> void:
 	## World space: they stay where they are when the camera moves. Unshaded and additive, so the night does not dim them.
+	var lv: int = G.perf_level("particles")      # A39
+	if lv <= 0: return
 	var p := CPUParticles2D.new()
 	p.texture = _soft
-	p.amount = 46
+	p.amount = 46 if lv >= 2 else 23
 	p.lifetime = 5.0
 	p.preprocess = 5.0
 	p.local_coords = false

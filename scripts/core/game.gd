@@ -1208,4 +1208,53 @@ func mut_clinic(mult := 1.0) -> void:
 	window("mutations")
 func voice_team(team: String) -> bool: return String(Mut.voice_now().get("team", "-")) == team
 func voice_of(actor_id: String) -> bool: return String(Mut.voice_now().get("id", "-")) == actor_id
+# --- A37 mutation quests: mut_offer(id, refund) = the offer of ONE named mutation out of a thing the player holds (a jar,
+#     a canteen, a horn cup). Always voluntary; `refund` is the item that comes back when the offer is refused or cannot be made.
+func mut_offer(id: String, refund := "") -> void:
+	if Mut.offer_request(id, "mutagen" if refund != "" else "script", {"refund": refund}): return
+	say("It goes down, and nothing in you answers. You have heard that question before.", "dim")
+	if refund != "" and DB.items.has(refund): add_item(player, make_item(refund, 1))
+# --- A37: actor_leave(map_id, actor_id) = a hand-placed actor leaves its map for good, wherever the player is at that
+#     moment (a deadline may run out three maps away). On the open map this is remove_actor(); an actor a map has already
+#     stored is marked removed there, because "gone_<id>" is only read for actors the map has never stored.
+func actor_leave(map_id: String, actor_id: String) -> void:
+	remove_actor(actor_id)
+	var ms = state.get("maps", {}).get(map_id)
+	if ms is Dictionary and ms.get("actors") is Dictionary and ms["actors"].has(actor_id): ms["actors"][actor_id] = {"removed": true}
 # === end extensions
+# === A39 performance (docs/PERFORMANCE.md): quality settings.
+# tex_quality 0 half | 1 full (DB.apply_quality, takes effect with the next map), lights 0 simple | 1 full (MapView),
+# particles 0 off | 1 few | 2 full (weather in MapView._particles, ambience in ext/ambient.gd). perf_level(key) is the clamped value.
+# The keys are in `settings` while _ready() reads the settings file and while the settings window is open; one that is at
+# its default is taken out again, so `settings` holds only what tests/t_save.gd lists plus what the player turned down.
+const PERF_SETTINGS := {"tex_quality": [1, 0, 1], "lights": [1, 0, 1], "particles": [2, 0, 2]}      # key -> [default, min, max]
+func _init() -> void:
+	perf_keys(true)
+	ready.connect(perf_keys.bind(false), CONNECT_ONE_SHOT)      # after _ready(): the file has been read
+func perf_keys(all: bool) -> void:
+	## true: every performance key exists (so load_settings() and the settings window accept it). false: defaults are removed.
+	for k in PERF_SETTINGS:
+		if all:
+			if not settings.has(k): settings[k] = int(PERF_SETTINGS[k][0])
+		elif settings.has(k) and perf_level(k) == int(PERF_SETTINGS[k][0]): settings.erase(k)
+func perf_level(key: String) -> int:
+	var r: Array = PERF_SETTINGS.get(key, [0, 0, 0])
+	return clampi(int(settings.get(key, r[0])), int(r[1]), int(r[2]))
+# --- A40 building shells (scripts/world/ext/shells.gd, scripts/systems/buildings.gd, data/buildings.json).
+# Effect: shells(): put it into a map's "on_enter" list when the map uses the shells of assets/roofs/tb_*. It starts the
+# map extension that fades a shell when the player steps into the building and hides the interior while it is closed.
+func shells() -> void:
+	if mapview == null or mapview.ext.has("shells"): return
+	var scr = load("res://scripts/world/ext/shells.gd")
+	if scr == null: return
+	var n: Node = scr.new()
+	n.name = "shells"
+	mapview.add_child(n)
+	mapview.ext["shells"] = n
+	n.attach(mapview)
+
+# --- A38 (gameplay QA). Query: jobs_done(): how many notice board jobs the player has finished, for people who judge
+# a stranger by the boards (Colonel Brenner, data/dialogues/a38_main.json).
+func jobs_done() -> int:
+	var qs = state.get("questsys")
+	return int(qs.get("done", 0)) if qs is Dictionary else 0

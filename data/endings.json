@@ -147,6 +147,13 @@
    {"if": "flag('walker_home')", "text": "Entry 11,401 arrived one hundred and twenty-four years late and was signed for. The light on the Heath lay down in the glass and was still. VIGIL has not disclosed the name. It says the request to withhold it remains valid."},
    {"if": "flag('walker_dispersed')", "text": "The light on the Heath went into the ground and did not come back. The count that it belonged to can never be completed now. VIGIL has recorded this without comment, on a form that has no box for relief."}]},
 
+  {"id": "a38_mother", "title": "The Mother Shaft", "slides": [
+   {"if": "flag('mother_spared')", "text": "The hum under the salt goes on. The miners of the Kingdoms have learned which galleries are hers and leave a lamp at the turning, as one leaves a light on for somebody who works nights. Now and then a child of the pit towns is born with her patience. Nobody has complained."},
+   {"if": "flag('mother_dead')", "text": "The Mother Shaft is quiet now, and the pit towns sleep better and dig deeper. In the lowest gallery the cradles are still warm to the hand. The salt will have them in a generation, as it has everything."}]},
+
+  {"id": "a38_king", "title": "The Hollow Court", "slides": [
+   {"if": "flag('king_adjourned')", "text": "The court under Berlin rose when the session was closed, and went home, in so far as it remembered where that was. For a year the tunnels were full of quiet people walking very slowly toward addresses that no longer exist. The Chair stands empty. Somebody dusts it."}]},
+
   {"id": "mara", "title": "Mara Voss", "slides": [
    {"if": "flag('mara_voss_dead')", "text": "Mara Voss lies under a marker that gives her profession as 'surgeon' and nothing more, as she asked. People she patched up still leave bandages on it, clean and rolled."},
    {"if": "flag('mara_voss_left') or flag('mara_voss_betrayed')", "text": "Mara Voss runs a field tent on the Cinder Road. Patients say she is the best surgeon and the worst company between the sea and the Alps. She has never once spoken your name."},

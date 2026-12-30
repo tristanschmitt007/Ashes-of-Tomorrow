@@ -107,6 +107,7 @@ func load_map(map_id: String, spawn := "default") -> void:
 	w = int(def["w"]); h = int(def["h"])
 	G.mapview = self
 	G.state["map"] = map_id
+	_a39_prefetch(saved)      # A39: frees art no map uses any more, loads the big art of this map on worker threads
 	_build_nodes()
 	_build_grids()
 	_build_floor()
@@ -117,6 +118,7 @@ func load_map(map_id: String, spawn := "default") -> void:
 	_spawn_actors(saved, spawn)
 	_load_seen(saved)
 	_load_ext()
+	DB.tex_end()              # A39
 	var first: bool = not saved.get("visited", false)
 	if not G.state["maps"].has(map_id): G.state["maps"][map_id] = {}
 	G.state["maps"][map_id]["visited"] = true
@@ -135,6 +137,32 @@ func load_map(map_id: String, spawn := "default") -> void:
 	if not G.request.is_connected(_on_request): G.request.connect(_on_request)
 	if not G.time_passed.is_connected(_on_time): G.time_passed.connect(_on_time)
 	_check_triggers()
+
+func _a39_prefetch(saved: Dictionary) -> void:
+	## A39 (docs/PERFORMANCE.md): tells the texture cache what this map will show. Character sheets, building shells,
+	## props and floors are then decoded on worker threads while the map is built; a wrong guess only costs time.
+	var want := {}                 # in the order the map is built: the small ones first, so that the build never waits long
+	var fk: Dictionary = def.get("floor_key", {})
+	for ch in fk:
+		for row in def.get("floor", []):
+			if String(row).contains(String(ch)):
+				want["floors/%s.png" % String(fk[ch])] = true
+				break
+	var pm: Dictionary = DB.manifests["props"]
+	for pd in def.get("props", []):
+		var n := String(pd.get("prop", ""))
+		if n != "" and not (pd.has("if") and not G.eval(pd["if"])): want["props/%s.png" % ((n + "_r") if int(pd.get("r", 0)) == 1 and pm.has(n + "_r") else n)] = true
+	for zd in def.get("zones", []):
+		if zd.has("roof"): want["roofs/%s_%dx%d.png" % [zd["roof"], int(zd["w"]), int(zd["h"])]] = true
+	var sa: Dictionary = saved.get("actors", {})
+	for aid in sa:
+		if sa[aid] is Dictionary and sa[aid].get("c") is Dictionary and not sa[aid].get("removed", false): want["chars/%s.png" % String(sa[aid]["c"].get("sprite", "m_villager"))] = true
+	for ad in def.get("actors", []):
+		if sa.has(String(ad.get("id", ""))) or G.flag("gone_" + String(ad.get("id", ""))) or (ad.has("if") and not G.eval(ad["if"])): continue
+		want["chars/%s.png" % String(DB.actors.get(String(ad.get("tpl", "")), {}).get("sprite", "m_villager"))] = true
+	for c in G.party(): want["chars/%s.png" % String(c.get("sprite", "m_villager"))] = true
+	DB.tex_begin(want.keys())
+	if is_inside_tree(): get_tree().create_timer(1.0).timeout.connect(DB.tex_trim)      # once more when the map before this one is really gone
 
 ## Map extensions: every script res://scripts/world/ext/<name>.gd (extends Node) is added as a child named <name>
 ## after the map is built and gets attach(map) called. Order as listed. A missing file is skipped.
@@ -499,6 +527,9 @@ func _spawn_actors(saved: Dictionary, spawn: String) -> void:
 		if sa.has(aid):
 			var st: Dictionary = sa[aid]
 			if st.get("removed", false): continue
+			# A38 fix: "if" was only asked on the first visit; somebody a quest sent away while the player was on another map
+			# (Thal after the provost took him, Agathe after Vesna left) stood there for good. The dead stay where they fell.
+			if ad.has("if") and int(st["c"].get("hp", 1)) > 0 and not G.eval(ad["if"]): continue
 			_add_actor(st["c"], Vector2i(int(st["hex"][0]), int(st["hex"][1])), ad, int(st.get("face", 2)))
 			continue
 		if ad.has("if") and not G.eval(ad["if"]): continue
@@ -762,9 +793,11 @@ func _apply_weather() -> void:
 			_particles(_soft_tex, 40, 12.0, Vector2(0.4, 1), 14, 36, 0.01, 0.02, Color(0.8, 0.78, 0.74, 0.35), vs, 20.0)
 
 func _particles(tex: Texture2D, amount: int, life: float, dir: Vector2, v0: float, v1: float, s0: float, s1: float, col: Color, area: Vector2, spread: float) -> void:
+	var lv := G.perf_level("particles")      # A39: setting "particles" 0 off | 1 half as many | 2 full
+	if lv <= 0: return
 	var p := CPUParticles2D.new()
 	p.texture = tex
-	p.amount = amount
+	p.amount = amount if lv >= 2 else maxi(1, amount / 2)
 	p.lifetime = life
 	p.preprocess = life
 	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
@@ -793,7 +826,9 @@ func _on_time(minutes: int) -> void:
 		var nw: String = table[randi() % table.size()]
 		if nw != weather: set_weather(nw)
 	if weather == "radstorm" and minutes > 0 and not in_zone_indoor():
-		G.rads(minutes * 2)
+		# A38 fix: a storm lasts one weather period (150 minutes). One long step (a script's add_time(10), a night at an
+		# inn) was charged at storm rate for all of it: 1200 rads in a single line, dead at the gate of Aschendom.
+		G.rads(mini(minutes, 150) * 2)
 
 func in_zone_indoor() -> bool:
 	return _zone_in != null and _zone_in["def"].get("indoor", true)
@@ -853,6 +888,7 @@ func _process(dt: float) -> void:
 	for L in lights:
 		if float(L["flicker"]) > 0.0:
 			L["node"].energy = float(L.get("base", L["energy"])) * (1.0 - float(L["flicker"]) * (0.5 + 0.5 * sin(t * 9.0 + float(L["seed"])) * sin(t * 23.0 + float(L["seed"]) * 2.0)))
+	_a39_lights(dt)      # A39
 	if paused: return
 	if not in_combat:
 		_clock += dt
@@ -864,6 +900,35 @@ func _process(dt: float) -> void:
 			_ai_clock = 0.0
 			_explore_ai()
 	_overlay.queue_redraw()
+
+var _a39_lt := 0.0
+var _a39_simple := false
+var _a39_part := -1
+func _a39_lights(dt: float) -> void:
+	## A39 (docs/PERFORMANCE.md): every light on screen is worked out for every pixel it could reach, so lights are the
+	## most expensive part of a frame on a weak graphics card. A light without energy is switched off (no change to
+	## the picture). Setting "lights" 0 (SIMPLE): lamps that barely show by day are off, and only the eight lights
+	## that matter most around the camera are on.
+	if _player_light != null: _player_light.visible = _player_light.energy > 0.001
+	if G.perf_level("particles") != _a39_part:
+		if _a39_part >= 0: _apply_weather()      # the setting changed while the map is open
+		_a39_part = G.perf_level("particles")
+	if G.perf_level("lights") > 0:
+		if _a39_simple:
+			_a39_simple = false
+			for L in lights: L["node"].visible = true
+		return
+	_a39_lt -= dt
+	if _a39_simple and _a39_lt > 0.0: return
+	_a39_lt = 0.25
+	_a39_simple = true
+	var near: Array = []
+	for L in lights:
+		var n: PointLight2D = L["node"]
+		if float(L.get("base", L["energy"])) < 0.2: n.visible = false
+		else: near.append([n.position.distance_to(cam.position) / maxf(n.texture_scale, 0.1), near.size(), n])
+	near.sort()
+	for i in near.size(): near[i][2].visible = i < 8
 
 func _explore_ai() -> void:
 	_ambient_bark()                          # A27
@@ -1141,6 +1206,14 @@ func _loot_actor(a: Actor) -> void:
 		var it = a.c["eq"][slot]
 		if it is Dictionary and not DB.item(it["id"]).get("no_loot", false): a.c["inv"].append(it)
 		a.c["eq"].erase(slot)
+	# A38 fix (ammunition is scarce): hand-written packs and full magazines escaped G.AMMO_SCARCITY, so every dead gunman
+	# paid back more rounds than he cost. What a body still holds is counted once, with the factor of every other find.
+	# Companions keep what they were given.
+	if not a.c.get("picked_over", false) and not a.c.get("companion", false):
+		a.c["picked_over"] = true
+		for it in a.c["inv"]:
+			if String(DB.item(it["id"]).get("type", "")) == "ammo": it["n"] = G._scarce(it["id"], int(it.get("n", 1)))
+			elif DB.item(it["id"]).has("weapon") and int(it.get("ammo", 0)) > 1: it["ammo"] = maxi(1, int(round(int(it["ammo"]) * G.AMMO_SCARCITY)))
 	G.request.emit("loot", {"name": a.c.get("name", "Body"), "inv": a.c["inv"]})
 
 func interact(p: Dictionary) -> void:
@@ -1236,6 +1309,9 @@ func _open_container(p: Dictionary) -> void:
 		for e in cd.get("items", []):
 			var n = e[1] if e.size() > 1 else 1
 			if n is Array: n = randi_range(int(n[0]), int(n[1]))
+			# A38 fix (ammunition is scarce): rounds written into a map by hand were not scaled like the loot tables
+			# (278 rounds in the hand-made maps, 107 of them in E-2). Parts are left alone: a quest may count them.
+			if String(DB.item(e[0]).get("type", "")) == "ammo": n = G._scarce(e[0], int(n))
 			if DB.items.has(e[0]): inv.append(G.make_item(e[0], int(n), e[2] if e.size() > 2 else ""))
 		if cd.has("loot"): inv.append_array(G.roll_loot(cd["loot"]))
 		cd["inv"] = inv

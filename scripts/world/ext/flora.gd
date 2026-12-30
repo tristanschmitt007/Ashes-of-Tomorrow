@@ -456,6 +456,7 @@ func _build_static() -> void:
 	_back.polygon = PackedVector2Array([c + Vector2(-far, -far), c + Vector2(far, -far), c + Vector2(far, far), c + Vector2(-far, far)])
 	_back.color = fog_color
 	_back.z_index = -30
+	_back.light_mask = 0      # A39: it lies under the ground everywhere a lamp can reach; lighting the whole screen once more for nothing was a quarter of the light cost
 	map.add_child(_back)
 	_floor_root = Node2D.new()
 	_floor_root.name = "FloraGround"

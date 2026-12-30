@@ -1,0 +1,4 @@
+{
+ "pool_mutagen": {"rolls": 1, "items": [["mutagen_raw", 6], ["mutagen_physical", 2], ["mutagen_sensory", 2], ["mutagen_survival", 2], ["mutagen_regeneration", 1.5], ["mutagen_bioelectric", 1.5], ["mutagen_mental", 0.5]]},
+ "pool_mut_support": {"rolls": 1, "items": [["mut_stabilizer", 5], ["mut_catalyst", 2]]}
+}

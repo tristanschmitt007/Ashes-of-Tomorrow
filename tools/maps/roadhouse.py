@@ -1,13 +1,18 @@
 """The Last Litre: an overgrown motorway service station between Eisenheim and Kreuzweg, and the tank gallery under its garage.
 Run: ~/tools/venv/bin/python tools/maps/roadhouse.py [--ascii]      -> data/maps/roadhouse.json, data/maps/roadhouse_under.json
-Layout (tiles; +x = screen right-down, +y = screen left-down; all fronts face +y, the motorway):
-  y 10-15  motel row (two blocks, four rooms)          y 22-27  station shop | lane | garage
-  y 24-30  diner (west)                                y 28-33  canopy with the pumps
-  y 31-41  forecourt                                   y 42-43  verge with the GAS sign       y 44-49  the motorway
+Layout (tiles; +x = screen right-down, +y = screen left-down). The four station buildings are 3D shells from data/buildings.json
+(tools/buildings.py: stamp()); their doors are where the pictures show them:
+  x 4-11,  y 10-23  diner (tb_diner, door on the east face, at the west end of the motel court)
+  x 4-16,  y 26-41  filling station (tb_station: lube bay, pay office, canopy with pumps 1 and 2 on its east side)
+  x 20-28, y 19-27  station shop (tb_shop, door south, counter under the porch on the east side)
+  x 36-45, y 21-27  garage (tb_garage, two roller doors east; the grease pit goes down to roadhouse_under)
+  y 10-15  motel row (two blocks, four rooms, doors south)     y 16-17  the court
+  y 28-41  forecourt      y 42-43  verge with the GAS sign      y 44-49  the motorway      x 39-57, y 6-19  the back lot
 New plants, floors and decals from this wave are used when they exist at generation time; older ones stand in otherwise."""
 import sys, os, random
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 import maplib
+import buildings
 from maplib import Map, PROPS, ROOFS, ROOT
 
 EXTRA_FLOORS = ["asphalt_overgrown", "grass_lush", "meadow", "moss", "leaf_litter", "forest_floor"]
@@ -67,103 +72,143 @@ def surface():
     m.patches(LITTER, 16, 1.5, 3.5, rect=(0, 0, W, 9)); m.patches(LITTER, 14, 1.5, 3.5, rect=(0, 50, W, 6))
     m.patches("dirt", 8, 1.2, 2.5)
     m.road([(0, 46.5), (W - 1, 46.5)], "asphalt", 6)                          # the motorway, y 44..49
-    m.fill(3, 31, 44, 11, "asphalt"); m.fill(17, 28, 30, 3, "asphalt")        # forecourt
-    m.fill(3, 42, 9, 2, "asphalt"); m.fill(39, 42, 8, 2, "asphalt")           # the two ways in from the carriageway
+    m.fill(10, 28, 42, 14, "asphalt"); m.fill(10, 26, 9, 2, "asphalt")        # forecourt, and the apron in front of the lube bay
+    m.fill(46, 22, 6, 6, "asphalt")                                           # the garage apron
+    m.fill(18, 42, 8, 2, "asphalt"); m.fill(39, 42, 8, 2, "asphalt")          # the two ways in from the carriageway
     m.fill(40, 7, 17, 12, "asphalt")                                          # the motel car park: the back lot
     m.patches(WEEDY, 40, 1.2, 3.2, only=["asphalt"])
     m.patches("concrete_cracked", 12, 1, 2, only=["asphalt"])
     m.patches(GRASS, 9, 1.5, 3.5, rect=(40, 7, 17, 12), only=["asphalt", WEEDY])   # the lot is nearly gone
-    m.patches(GRASS, 5, 1, 2, rect=(40, 28, 7, 14), only=["asphalt", WEEDY])
-    m.fill(21, 32, 5, 1, "concrete")                                          # pump island
+    m.patches(GRASS, 5, 1, 2, rect=(46, 29, 6, 13), only=["asphalt", WEEDY])
+    m.fill(11, 34, 4, 6, "concrete"); m.fill(34, 33, 1, 5, "concrete")        # under the canopy; the lorry island
     for x in range(W):                                                        # roads and paths stay free of scatter
         for y in range(44, 50): m.keep.add((x, y))
-    for x in range(3, 47):
-        for y in range(28, 44):
-            if m.fl[y][x] in ROAD: m.keep.add((x, y))
-    m.road([(17, 30), (18, 22), (18, 17)], "gravel", 2)                       # service lane between diner and shop, up to the garden gate
-    m.road([(28, 27), (28, 16)], "gravel", 2)                                 # lane between shop and garage, to the motel court
-    m.road([(19, 16), (36, 16)], "gravel", 1)                                 # along the motel doors
-    m.road([(18, 17), (19, 16)], "gravel", 1)
-    m.road([(39, 25), (41, 25), (43, 20), (44, 17)], "dirt", 1)               # from the garage side door to the back lot
-    m.road([(36, 16), (41, 16)], "dirt", 1)
-    m.fill(6, 13, 8, 7, "mud")                                                # Wilma's beds
-    m.road([(18, 17), (15, 17)], "gravel", 1)                                 # to the garden gate
+    for x in range(3, 53):
+        for y in range(21, 44):
+            if m.fl[y][x] in ROAD or m.fl[y][x] == "concrete": m.keep.add((x, y))
+    m.road([(13, 17), (37, 17)], "gravel", 2)                                 # the court: from the diner door along the motel doors
+    m.road([(13, 18), (13, 27)], "gravel", 2)                                 # service lane between diner and kitchen garden, down to the forecourt
+    m.fill(29, 18, 7, 10, "gravel")                                           # the yard between shop and garage, up to the court
+    for x in range(29, 36):
+        for y in range(18, 28): m.keep.add((x, y))
+    m.road([(46, 22), (45, 20), (44, 19), (44, 17)], "dirt", 1)               # from the garage apron to the back lot
+    m.road([(37, 16), (41, 16)], "dirt", 1)
+    m.fill(15, 20, 3, 4, "mud")                                               # Wilma's beds
 
-    # ---------------------------------------------------------------- the diner
-    m.building("rh_diner", 5, 24, 12, 7, mat="scrap", floor="tiles_dark", roof=roof("flat_concrete", 12, 7, "flat_concrete"), name="The Last Litre, diner",
-               doors=[(9, 30, "wood", {"open": True, "name": "Diner door"}), (16, 27, "metal", {"name": "Kitchen door"})],
-               enter=[say("Fried onion, chicory, hot fat. A jukebox with its lights on. For a moment it is a hundred and thirty years ago and nothing has happened yet.")])
-    m.wall(12, 25, 12, 29, "scrap"); m.door(12, 25, "wood", open=True, name="Kitchen hatch")
-    m.container("shelf", 6, 25, items=[["schnapps_plum", 2], ["beer_dark", 3], ["coffee_chicory", 2], ["coin", [8, 20]]], name="Bar shelf",
-                desc="Bottles, a jar of tokens for the till, and a framed pump licence dated 2069.", use=["set_flag('rh_stole_bar')"] + THEFT)
-    m.prop("w_fridge", 6, 26, name="Diner fridge", desc="It hums. You had forgotten that a kitchen could hum.",
+    # ---------------------------------------------------------------- the diner (shell tb_diner: door on the long east face)
+    D = buildings.stamp(m, "tb_diner", 4, 10, zid="rh_diner", name="The Last Litre, diner", door={"open": True, "name": "Diner door"},
+                        zone={"enter": [say("Fried onion, chicory, hot fat. A jukebox with its lights on. For a moment it is a hundred and thirty years ago and nothing has happened yet.")]})
+    t = D["t"]
+    m.prop("w_fridge", *t(1, 1), name="Diner fridge", desc="It hums. You had forgotten that a kitchen could hum.",
            container={"items": [["sausage_smoked", 2], ["kraut", 2], ["beer_dark", 2], ["meat_raw", 2]]}, use=THEFT)
-    m.prop("counter", 7, 26, name="Counter", desc="Zinc, worn to pewter where a hundred and thirty years of elbows have rested.")
-    m.prop("counter", 9, 26, name="Counter", desc="A bell, a pie stand with no pie, and a slate: SOUP 2. STEW 4. DO NOT ASK WHAT IS IN THE STEW. BED 12.")
-    m.prop("w_crate_bottles", 13, 28, name="Empties", desc="Returned bottles. Wilma charges a token deposit and has never once given it back.")
-    for x in (7, 8, 9, 10): m.prop("chair", x, 27, solid=False, name="Stool")
-    m.prop("w_jukebox", 6, 27, id="rh_jukebox", name="Jukebox", dialogue="rh_jukebox", look=None)
-    m.light(6, 27, "#7fe8c8", 3.5, .7, .08, z=1.0, always=True, **{"if": POWER})
-    m.prop("bench_r", 6, 28, solid=False); m.prop("table_r", 7, 28, name="Booth", desc="Somebody has carved a heart into the table. Somebody else, later, has carved a price list.")
-    m.prop("bench_r", 8, 28, solid=False)
-    m.prop("bench_r", 10, 28, solid=False); m.prop("table_r", 11, 28, name="Booth", desc="A cup, still warm. A road map of a country that is not there, folded to the Basin.")
-    m.prop("stove", 15, 25, name="Range", desc="Six rings, four working. The stew has been on since Wilma's mother.")
-    m.prop("sink", 15, 26); m.prop("table", 14, 29, name="Prep table", desc="Onions, a cleaver, and a tusker's shoulder blade that somebody has scraped very clean.")
-    m.container("shelf", 13, 29, items=[["canned_food", 2], ["hardtack", 3], ["kraut", 1]], loot="kitchen", name="Pantry shelf", use=THEFT)
-    m.light(9, 27, "#ffd9a0", 7, 1.0, .03, z=2.2, **{"if": POWER}); m.light(14, 27, "#ffd9a0", 4, .8, .03, z=2.2, **{"if": POWER})
-    m.prop("w_lantern_t", 9, 26, zb=6, solid=False, **{"if": DARK})
-    # outside the diner: bench, phone, papers, the machine
-    m.prop("bench", 6, 31, solid=False, name="Bench")
-    m.prop("w_phonebooth", 12, 31, id="rh_phone", name="Phone booth", dialogue="rh_phone", look=None)
-    m.prop("w_newsbox", 13, 31, name="Newspaper box", desc="One paper left behind the glass, dated 5 November 2073. The headline is about a football match.",
-           container={"items": [["doc_evac_leaflet", 1], ["junk_forms", 1]]})
-    m.prop("w_vending", 14, 31, name="Drinks machine", desc="Henk levered the front off before Lotte was born. She fills it on Mondays with nettle tea in old bottles. The honesty tin on top is nailed down.",
+    m.container(P("f_dresser_kitchen", "shelf"), *t(2, 1), items=[["schnapps_plum", 2], ["beer_dark", 3], ["coffee_chicory", 2], ["coin", [8, 20]]], name="Bar dresser",
+                desc="Bottles, a jar of tokens for the till, and a framed pump licence dated 2069.", use=["set_flag('rh_stole_bar')"] + THEFT)
+    m.prop("stove", *t(3, 1), name="Range", desc="Six rings, four working. The stew has been on since Wilma's mother.")
+    m.prop("sink", *t(4, 1))
+    m.prop("w_crate_bottles", *t(5, 1), name="Empties", desc="Returned bottles. Wilma charges a token deposit and has never once given it back.")
+    m.prop("counter", *t(2, 3), r=1, name="Counter", desc="Zinc, worn to pewter where a hundred and thirty years of elbows have rested.")
+    m.prop("counter", *t(2, 5), r=1, name="Counter", desc="A bell, a pie stand with no pie, and a slate: SOUP 2. STEW 4. DO NOT ASK WHAT IS IN THE STEW. BED 12.")
+    for j in (3, 4, 5, 6): m.prop("chair", *t(3, j), solid=False, name="Stool")
+    m.container(P("f_pantry_blue", "shelf"), *t(1, 8), r=1, items=[["canned_food", 2], ["hardtack", 3], ["kraut", 1]], loot="kitchen", name="Pantry cupboard", use=THEFT)
+    m.prop("w_jukebox", *t(1, 10), id="rh_jukebox", name="Jukebox", dialogue="rh_jukebox", look=None)
+    m.light(*t(1, 10), "#7fe8c8", 3.5, .7, .08, z=1.0, always=True, **{"if": POWER})
+    m.prop(P("f_table_diner", "table_r"), *t(3, 9), name="Booth", desc="Somebody has carved a heart into the table. Somebody else, later, has carved a price list.")
+    for c, j in ((2, 9), (2, 10), (4, 9), (4, 10)): m.prop("chair", *t(c, j), solid=False)
+    m.prop(P("f_table_diner", "table"), *t(3, 12), r=1, name="Booth", desc="A cup, still warm. A road map of a country that is not there, folded to the Basin.")
+    for c in (3, 4): m.prop("chair", *t(c, 11), solid=False)
+    m.prop(P("f_table_drawer", "table_r"), *t(5, 3), name="Prep table", desc="Onions, a cleaver, and a tusker's shoulder blade that somebody has scraped very clean.")
+    m.light(*t(3, 4), "#ffd9a0", 7, 1.0, .03, z=2.2, **{"if": POWER}); m.light(*t(3, 10), "#ffd9a0", 5, .85, .03, z=2.2, **{"if": POWER})
+    m.prop("w_lantern_t", *t(2, 4), zb=6, solid=False, **{"if": DARK})
+    # outside the diner: the roof tank, the machine, papers, the phone, a bench
+    m.prop("water_tank", 12, 10, name="Roof tank", desc="Rain off the diner roof. Green to the brim and full of frogs.")
+    m.prop("w_vending", 12, 13, name="Drinks machine", desc="Henk levered the front off before Lotte was born. She fills it on Mondays with nettle tea in old bottles. The honesty tin on top is nailed down.",
            container={"items": [["tea_nettle", 2], ["bottle_empty", 1]]})
-    lamp(m, "w_streetlamp", 11, 32, name="Lamp")
-    m.prop(P("w_wreck_sedan", "t_car"), 4, 33, 1, name="Sedan", desc="Parked square in its bay in front of the diner. The owner went in for a coffee in 2073.")
+    m.prop("w_newsbox", 12, 14, name="Newspaper box", desc="One paper left behind the glass, dated 5 November 2073. The headline is about a football match.",
+           container={"items": [["doc_evac_leaflet", 1], ["junk_forms", 1]]})
+    m.prop("w_phonebooth", 12, 15, id="rh_phone", name="Phone booth", dialogue="rh_phone", look=None)
+    m.prop("bench_r", 12, 19, solid=False, name="Bench")
+    lamp(m, "w_streetlamp", 14, 14, name="Lamp")
 
-    # ---------------------------------------------------------------- station shop and canopy
-    m.building("rh_shop", 20, 22, 7, 6, mat="plaster", floor="tiles_clinic", roof="flat_concrete", name="Station shop",
-               doors=[(23, 27, "wood", {"open": True, "name": "Shop door"})],
-               enter=[say("Shelves of things for journeys nobody makes: road maps, fan belts, a rack of sunglasses. And the things people do need, lower down, with prices in chalk.")])
-    m.prop("counter", 21, 25, name="Shop counter", desc="A cash register with its drawer open and empty, and beside it a cigar box, which is the till.")
-    m.container("safe", 21, 23, id="rh_shop_safe", items=[["coin", [70, 110]], ["val_ring", 1]], lock=45, name="Station safe",
-                desc="The filling station's night safe. The Sauers keep what the Litre has saved in it, which is not much.", use=["set_flag('rh_robbed_safe')", "karma_add(-3)"] + THEFT[:1])
-    m.prop("shelf_empty", 22, 23, name="Map rack", desc="FALK ROAD ATLAS 2072. Every road in it is still there. It is the towns that have gone.")
-    m.container("shelf", 23, 23, items=[["rope", 1], ["duct_tape", 1], ["junk_soap", 1]], name="Shelf", use=THEFT)
-    m.container("shelf", 24, 23, items=[["canned_fish", 1], ["hardtack", 2], ["battery", 1]], name="Shelf", use=THEFT)
-    m.prop("fridge", 25, 23, name="Cooler", desc="Empty. Lotte keeps her schoolbook in it, because the door shuts.")
-    m.prop("crate", 25, 26, name="Crate of fan belts", desc="Fan belts. They make good slings, Tessen says.")
-    m.light(23, 25, "#fff0d0", 6, .95, .04, z=2.2, **{"if": POWER}); m.prop("w_lantern_t", 21, 25, zb=6, solid=False, **{"if": DARK})
-    m.zone("rh_canopy", 20, 28, 7, 6, roof="flat_concrete", name="Forecourt canopy", indoor=False)
-    m.wall(20, 33, 20, 33, "concrete"); m.wall(26, 33, 26, 33, "concrete")
-    for j in range(28, 34):
-        for i in range(20, 27): m.keep.add((i, j))
-    m.prop("w_gas_pump", 22, 32, id="rh_pump1", name="Pump 1", dialogue="rh_pump")
-    m.prop("w_gas_pump", 24, 32, id="rh_pump2", name="Pump 2", dialogue="rh_pump")
-    m.prop(P("w_wreck_wagon_red", "t_car"), 21, 34, name="Estate car",
+    # ---------------------------------------------------------------- the filling station (shell tb_station: lube bay, pay office, canopy with the pumps)
+    S = buildings.stamp(m, "tb_station", 4, 26, zid="rh_station", name="The Last Litre, filling station", door={"open": True, "name": "Office door"},
+                        zone={"enter": [say("The filling station. A lube bay swept clean, and behind it the pay office: a desk, a rack of oil cans priced in a dead currency, a peaked cap on a nail. Everything is dusted. Nothing has been sold.")]})
+    t = S["t"]
+    for n, p in enumerate([q for q in m.props if q.get("prop") == "g_gas_pump"]):
+        p.update(id="rh_pump%d" % (n + 1), name="Pump %d" % (n + 1), dialogue="rh_pump")
+    m.zone("rh_canopy", 11, 34, 4, 6, name="Forecourt canopy")
+    m.light(13, 36, "#e8f4ff", 7, .9, .1, z=2.4, **{"if": POWER})
+    # the lube bay
+    m.container(P("f_lockers_red", "locker"), *t(1, 1), items=[["rags", 2], ["machine_oil", 1]], name="Attendants' lockers",
+                desc="Four doors, four name plates: SAUER, SAUER, TESSEN, TESSEN. Two of them have been dead longer than the rust.", use=THEFT)
+    m.container(P("f_tool_cabinet", "locker"), *t(2, 1), items=[["machine_oil", 1], ["duct_tape", 1]], loot="toolbox", name="Oil cabinet", use=THEFT)
+    m.prop("barrel", *t(4, 1), name="Drum", desc="WASTE OIL. Full since before the war, and nobody has come for it.")
+    m.prop("scrap_pile", *t(1, 6), name="Tyres and rims", desc="Bald tyres, stacked by size. Tessen dusts them.")
+    m.prop("crate", *t(1, 4), name="Crate of wiper blades", desc="Wiper blades, unsold. They make good splints; ask the woman in Room 1.")
+    lamp(m, "w_floodlight", *t(1, 2), name="Work light")
+    # the pay office
+    m.container(P("f_desk_metal", "desk"), *t(3, 8), items=[["junk_forms", 1], ["coin", [3, 9]], ["junk_stamp", 1]], name="Pay desk",
+                desc="A cash drawer with compartments for coins nobody mints. Tessen still balances it every night: nothing in, nothing out, correct.", use=THEFT)
+    m.container(P("f_lockers_blue", "locker"), *t(1, 8), r=1, loot="locker", name="Uniform lockers", desc="Two pump attendants' coats, brushed, with the Litre's badge sewn on by hand.", use=THEFT)
+    m.prop("shelf", *t(5, 8), name="Oil rack", desc="Tins of motor oil at 4.90 the litre. The price tags are newer than the tins: he rewrites them when they fade.")
+    m.prop(P("g_terminal", "console"), *t(1, 10), name="Pump console", desc="PUMP 1: 00.0 L. PUMP 2: 00.0 L. A green cursor has been waiting since 2073 for somebody to lift a nozzle.")
+    m.container(P("f_sideboard", "crate"), *t(1, 12), r=1, items=[["tea_nettle", 1], ["junk_cup", 1]], loot="desk", name="Sideboard", use=THEFT)
+    m.prop(P("f_table_round", "table_round"), *t(3, 12), name="Table", desc="A thermos, a clothes brush for the cap, and a ledger of customers. The last page has four entries for this year. You are welcome to be the fifth.")
+    m.prop("chair", *t(3, 11), solid=False); m.prop("chair", *t(2, 12), solid=False)
+    m.prop("crate", *t(1, 14), name="Crate of road maps", desc="FALK ROAD ATLAS 2072, forty copies. Every road in it is still there. It is the towns that have gone.")
+    m.light(*t(3, 11), "#fff0d0", 6, .95, .04, z=2.2, **{"if": POWER}); m.prop("w_lantern_t", *t(4, 8), zb=6, solid=False, **{"if": DARK})
+    m.prop(P("w_wreck_wagon_red", "t_car"), 15, 34, 1, name="Estate car",
            desc="It pulled up to pump 2 on the last evening and is still waiting to be served. Tessen wipes its windscreen on Sundays.")
-    m.light(23, 32, "#e8f4ff", 7, .9, .1, z=2.4, **{"if": POWER})
-    # ---------------------------------------------------------------- garage
-    m.building("rh_garage", 30, 22, 9, 6, mat="brick", floor="concrete", roof="gable_rust", name="Garage",
-               doors=[(38, 25, "metal", {"name": "Garage side door"})],
-               enter=[say("Oil, cold iron, a radio valve glowing in a corner. Under the grate in the floor there is a darkness that is deeper than a grease pit should be.")])
-    m.gap(32, 27); m.gap(33, 27)                                             # the open bay
-    for t in ((32, 28), (33, 28), (32, 26), (33, 26)): m.keep.add(t)
-    m.fill(32, 23, 1, 3, "metal_grate")
-    m.prop("ladder_down", 32, 23, id="rh_pit", name="Grease pit", dialogue="rh_pit")
-    m.container("locker", 31, 23, items=[["wrench", 1], ["machine_oil", 2], ["spring", 2], ["fuse_cord", 1]], lock=25, name="Tool locker", use=["set_flag('rh_stole_henk')"] + THEFT)
-    m.prop("shelf", 34, 23, name="Parts shelf", desc="Carburettors, labelled by the make of cars nobody has seen run.")
-    m.prop("shelf_empty", 35, 23)
-    m.prop("w_toolbox", 36, 23, solid=False, name="Henk's toolbox", container={"items": [["tool_kit", 1], ["wire", 2], ["duct_tape", 1]]}, use=["set_flag('rh_stole_henk')"] + THEFT)
-    m.prop("w_workbench", 37, 23, name="Workbench")
-    m.prop("machine_press", 35, 26, name="Tyre press", desc="For tyres. There have been no tyres since before Henk's grandfather; he presses apples in it.")
-    m.prop("barrel", 37, 26, name="Drum", desc="Stencilled SUPER. It smells of petrol, strongly, and it is not as old as it should be.")
-    lamp(m, "w_floodlight", 31, 26, name="Work light")
-    m.prop(P("w_tow_truck", "truck_wreck"), 35, 28, 1, name="Tow truck",
+    # the lorry island out on the forecourt: the old pumps
+    m.prop("w_gas_pump", 34, 34, name="Diesel pump", desc="The lorry island. The hose was cut off short a lifetime ago and is holding up somebody's trousers.")
+    m.prop("w_gas_pump", 34, 36, name="Diesel pump", desc="HGV ONLY. The counter stopped at 311.4 litres, and the lorry that took them is lying on the carriageway.")
+
+    # ---------------------------------------------------------------- the station shop (shell tb_shop: a room and a counter under the porch)
+    SH = buildings.stamp(m, "tb_shop", 20, 19, zid="rh_shop", name="Station shop", door={"open": True, "name": "Shop door"},
+                         zone={"enter": [say("Shelves of things for journeys nobody makes: road maps, fan belts, a rack of sunglasses. And the things people do need, lower down, with prices in chalk.")]})
+    t = SH["t"]
+    m.container("safe", *t(1, 1), id="rh_shop_safe", items=[["coin", [70, 110]], ["val_ring", 1]], lock=45, name="Station safe",
+                desc="The filling station's night safe. The Sauers keep what the Litre has saved in it, which is not much.", use=["set_flag('rh_robbed_safe')", "karma_add(-3)"] + THEFT[:1])
+    m.prop("shelf_empty", *t(2, 1), name="Map rack", desc="Sunglasses on a wire carousel, and a rack of picture postcards of the motorway, in colour.")
+    m.container("shelf", *t(3, 1), items=[["rope", 1], ["duct_tape", 1], ["junk_soap", 1]], name="Shelf", use=THEFT)
+    m.container("shelf", *t(4, 1), items=[["canned_fish", 1], ["hardtack", 2], ["battery", 1]], name="Shelf", use=THEFT)
+    m.prop("fridge", *t(1, 3), name="Cooler", desc="Empty. Lotte keeps her schoolbook in it, because the door shuts.")
+    m.container(P("f_sideboard", "crate"), *t(1, 5), r=1, items=[["junk_cards", 1], ["junk_forms", 1]], loot="desk", name="Sideboard",
+                desc="String, price tags, and a drawer of letters addressed to a telephone number.", use=THEFT)
+    m.prop("crate", *t(1, 6), name="Crate of fan belts", desc="Fan belts. They make good slings, Tessen says.")
+    m.prop("counter", *t(7, 1), r=1, name="Shop counter", desc="A cash register with its drawer open and empty, and beside it a cigar box, which is the till.")
+    m.prop("counter", *t(7, 4), r=1, name="Shop counter", desc="Chalk prices on a slate. Under the glass, the day's paper: 5 November 2073.")
+    m.prop(P("w_crate_wood", "crate"), *t(6, 6), name="Deliveries", desc="What the last caravan left: salt, lamp wicks, a sack of nails.")
+    m.light(*t(3, 3), "#fff0d0", 6, .95, .04, z=2.2, **{"if": POWER}); m.light(*t(6, 3), "#fff0d0", 4, .8, .04, z=2.0, **{"if": POWER})
+    m.prop("w_lantern_t", *t(7, 1), zb=6, solid=False, **{"if": DARK})
+    m.prop(P("w_wreck_sedan", "t_car"), 26, 29, 1, name="Sedan", desc="Parked square in its bay in front of the shop. The owner went in for a road map in 2073.")
+
+    # ---------------------------------------------------------------- garage (shell tb_garage: two roller doors on the east gable)
+    GA = buildings.stamp(m, "tb_garage", 36, 21, zid="rh_garage", name="Garage",
+                         zone={"enter": [say("Oil, cold iron, a radio valve glowing in a corner. Under the grate in the floor there is a darkness that is deeper than a grease pit should be.")]})
+    t = GA["t"]
+    m.fill(t(4, 4)[0], t(4, 4)[1], 3, 1, "metal_grate")
+    m.prop("ladder_down", *t(4, 4), id="rh_pit", name="Grease pit", dialogue="rh_pit")
+    m.prop(P("f_workbench", "w_workbench"), *t(1, 1), r=1, name="Workbench")
+    m.container(P("f_tool_cabinet", "locker"), *t(3, 1), items=[["wrench", 1], ["machine_oil", 2], ["spring", 2], ["fuse_cord", 1]], lock=25, name="Tool locker", use=["set_flag('rh_stole_henk')"] + THEFT)
+    m.prop("shelf", *t(4, 1), name="Parts shelf", desc="Carburettors, labelled by the make of cars nobody has seen run.")
+    m.container(P("f_lockers_red", "locker"), *t(5, 1), loot="locker", name="Henk's locker", desc="Overalls, a welding mask, and a schoolgirl's drawing of a tow truck with a face.", use=["set_flag('rh_stole_henk')"] + THEFT)
+    m.prop("machine_press", *t(6, 1), name="Tyre press", desc="For tyres. There have been no tyres since before Henk's grandfather; he presses apples in it.")
+    m.prop("barrel", *t(8, 1), name="Drum", desc="Stencilled SUPER. It smells of petrol, strongly, and it is not as old as it should be.")
+    m.prop("w_toolbox", *t(1, 3), solid=False, name="Henk's toolbox", container={"items": [["tool_kit", 1], ["wire", 2], ["duct_tape", 1]]}, use=["set_flag('rh_stole_henk')"] + THEFT)
+    m.prop("scrap_pile", *t(1, 5), name="Scrap")
+    lamp(m, "w_floodlight", *t(1, 2), name="Work light")
+    m.prop(P("w_tow_truck", "truck_wreck"), 49, 22, 1, name="Tow truck",
            desc="SAUER & SONS, RECOVERY, DAY AND NIGHT. Four flat tyres and a full set of tools. Henk starts the engine on the first of every month, to show it who is master.")
-    m.prop(P("w_wreck_van_yellow", "car_wreck"), 41, 30, name="Delivery van", desc="Booked in for a clutch. The docket under the wiper says: READY THURSDAY.")
-    m.prop("scrap_pile", 39, 27, name="Scrap"); m.prop("barrel", 41, 27); m.prop("barrel", 42, 27)
+    m.prop(P("w_wreck_van_yellow", "car_wreck"), 48, 30, name="Delivery van", desc="Booked in for a clutch. The docket under the wiper says: READY THURSDAY.")
+    m.prop("barrel", 46, 28); m.prop("barrel", 47, 28)
+    m.prop("scrap_pile", 33, 20, name="Scrap", desc="Axles, a bonnet, half a gearbox. Henk says he knows where everything is.")
+    m.prop("bench", 30, 26, solid=False, name="Bench")
+    for (ox, oy, w, h) in ((4, 10, 8, 14), (4, 26, 13, 16), (20, 19, 9, 9), (36, 21, 10, 7)):      # nothing grows right in front of an open interior
+        for j in range(oy - 1, oy + h + 3):
+            for i in range(ox - 1, ox + w + 3):
+                if i >= ox + w or j >= oy + h: m.keep.add((i, j))
+    for j in range(26, 44):
+        for i in range(0, 4): m.keep.add((i, j))                               # nor a wood between the camera and the pay office
     # ---------------------------------------------------------------- motel row
     mr = roof("gable_tile", 9, 6, "gable_rust")
     m.building("rh_motel_a", 18, 10, 9, 6, mat="wood", floor="wood_planks", roof=mr, name="Motel, rooms 1 and 2",
@@ -196,24 +241,22 @@ def surface():
     # the court in front of the rooms
     lamp(m, "w_pole_lamp", 26, 17, name="Court lamp")
     m.prop("barrel", 27, 15, name="Rain barrel"); m.prop("bench", 21, 17, solid=False); m.prop("bench", 33, 17, solid=False)
-    m.prop("sign_motel", 29, 29, name="Motel sign", desc="MOTEL, and an arrow up the lane. Under it on a shingle: BEDS 12. NO HOUNDS. NO PROPHETS. ASK IN THE DINER.")
-    # ---------------------------------------------------------------- the garden and the well
-    m.yard(5, 12, 10, 9, gaps=[(14, 17)])
-    m.prop("sack_pile", 6, 13); m.prop("crate", 7, 13, name="Seed crate"); m.prop("barrel", 13, 13, name="Water butt")
-    m.prop("sign_post", 15, 16, name="Board", desc="KEEP OUT OF THE BEANS. THIS MEANS HOUNDS, TUSKERS AND TESSEN.")
-    m.prop("well", 15, 19, name="Station well", desc="Sunk by the first Sauer when the mains went. Sweet water; the birches have found it too.",
+    m.prop("sign_motel", 28, 30, name="Motel sign", desc="MOTEL, and an arrow up the lane. Under it on a shingle: BEDS 12. NO HOUNDS. NO PROPHETS. ASK IN THE DINER.")
+    # ---------------------------------------------------------------- the kitchen garden and the well
+    m.yard(14, 19, 5, 6, gaps=[(16, 19)])
+    m.prop("sack_pile", 15, 20); m.prop("crate", 17, 20, name="Seed crate"); m.prop("barrel", 15, 23, name="Water butt")
+    m.prop("sign_post", 18, 18, name="Board", desc="KEEP OUT OF THE BEANS. THIS MEANS HOUNDS, TUSKERS AND TESSEN.")
+    m.prop("well", 15, 12, name="Station well", desc="Sunk by the first Sauer when the mains went. Sweet water; the birches have found it too.",
            use=[say("You drink. Cold, with a taste of leaves."), "quench(100)", "sfx('drink')"])
-    m.prop("water_tank", 2, 26, name="Roof tank", desc="Rain off the diner roof. Green to the brim and full of frogs.")
     # ---------------------------------------------------------------- forecourt and verge
-    m.fill(11, 42, 28, 2, GRASS)
-    m.prop("sign_gas", 18, 42, name="Station sign", desc="GAS, in enamel, and under it a board repainted by hand in many coats: THE LAST LITRE. FOOD. BEDS. NO FUEL SINCE 2073. ASK ANYWAY.")
-    for x in (14, 31): lamp(m, "w_streetlamp", x, 42, name="Forecourt lamp")
+    m.prop("sign_gas", 28, 42, name="Station sign", desc="GAS, in enamel, and under it a board repainted by hand in many coats: THE LAST LITRE. FOOD. BEDS. NO FUEL SINCE 2073. ASK ANYWAY.")
+    for x in (16, 31): lamp(m, "w_streetlamp", x, 42, name="Forecourt lamp")
     m.prop("w_streetlamp_broken", 37, 41, name="Broken lamp", desc="A birch has grown up through the bracket and wears the lamp head like a hat.")
-    m.prop(P("tree_birch_green", "tree_dead"), 36, 42); m.prop(P("tree_birch_green", "tree_dead"), 24, 43); m.prop(P("bush_sloe_green", "bush_dry"), 12, 42); m.prop(P("bush_rosehip_green", "bush_dry"), 27, 42)
-    m.prop("w_warning_post", 11, 43, light=None, name="Marker post"); m.prop("w_warning_post", 38, 43, light=None, name="Marker post")
+    m.prop(P("tree_birch_green", "tree_dead"), 36, 42); m.prop(P("tree_birch_green", "tree_dead"), 29, 43); m.prop(P("bush_sloe_green", "bush_dry"), 12, 42); m.prop(P("bush_rosehip_green", "bush_dry"), 33, 42)
+    m.prop("w_warning_post", 17, 43, light=None, name="Marker post"); m.prop("w_warning_post", 38, 43, light=None, name="Marker post")
     # the collector's corner of the forecourt: two machines that run, which is its own kind of threat
-    m.prop("motorcycle", 16, 37, id="rh_bike1", name="Rustpit motorcycle", desc="Welded from three others. A car door is wired to the frame as a shield, and on the door, in red lead: TOLL.", **{"if": "not flag('rh_tax_gone')"})
-    m.prop("motorcycle", 19, 36, 1, id="rh_bike2", name="Rustpit motorcycle", desc="The tank is full. You can smell that it is full.", **{"if": "not flag('rh_tax_gone')"})
+    m.prop("motorcycle", 20, 38, id="rh_bike1", name="Rustpit motorcycle", desc="Welded from three others. A car door is wired to the frame as a shield, and on the door, in red lead: TOLL.", **{"if": "not flag('rh_tax_gone')"})
+    m.prop("motorcycle", 22, 34, 1, id="rh_bike2", name="Rustpit motorcycle", desc="The tank is full. You can smell that it is full.", **{"if": "not flag('rh_tax_gone')"})
     # wrecks on the carriageway, where they stopped
     m.prop(P("w_wreck_burnt", "car_wreck"), 9, 47, name="Burnt wreck", desc="Burnt to the springs. It was in the fast lane.")
     m.prop("w_wreck_flipped", 29, 45, name="Overturned wreck", desc="On its roof across two lanes. The birch growing through the engine bay is thicker than your arm.")
@@ -233,33 +276,33 @@ def surface():
     for x, y in ((42, 8), (55, 8), (42, 13), (53, 12), (47, 17)): m.prop(BIRCH[(x + y) % 3], x, y)
     for x, y in ((48, 17), (54, 8), (41, 11), (56, 17)): m.prop(BUSH[(x + y) % len(BUSH)], x, y)
     # ---------------------------------------------------------------- green: woods at the edges, birches through the asphalt, scrub in every joint
-    for x, y in ((3, 30), (16, 31), (47, 30), (45, 38), (19, 20), (37, 20), (16, 12), (26, 20), (38, 9), (2, 40), (47, 42)):
+    for x, y in ((2, 30), (17, 31), (47, 30), (45, 38), (37, 19), (16, 10), (38, 9), (48, 42), (2, 22), (52, 36)):
         if m.free(x, y): m.prop(BIRCH[(x * 3 + y) % 3], x, y)
     m.scatter(WOOD, 46, (0, 0, W, 6), floors=SOIL); m.scatter(WOOD, 40, (0, 51, W, 5), floors=SOIL)
-    m.scatter(WOOD, 16, (0, 6, 4, 36), floors=SOIL); m.scatter(WOOD, 14, (58, 0, 6, 42), floors=SOIL)
+    m.scatter(WOOD, 12, (0, 6, 4, 20), floors=SOIL); m.scatter(WOOD, 14, (58, 0, 6, 42), floors=SOIL)
     m.scatter(BIRCH, 12, (4, 6, 34, 4), floors=SOIL); m.scatter(BIRCH, 8, (46, 20, 12, 22), floors=SOIL)
     m.scatter(BUSH, 44, floors=SOIL)
-    m.scatter(BUSH, 10, (3, 28, 44, 16), floors=(WEEDY,))
+    m.scatter(BUSH, 10, (10, 28, 42, 14), floors=(WEEDY,))
     m.scatter(["rock_small", "rubble_pile"], 8, floors=SOIL)
     m.scatter(["grass_tuft"], 60, floors=SOIL + (WEEDY,))
     m.scatter(["w_rosette", "w_mushrooms", "w_spikefruit"], 10, floors=SOIL, solid=False)
     if DECALS:
         m.scatter(DECALS, 46, floors=ROAD, flat=True, solid=False)
-    m.scatter(["water_puddle"], 6, (3, 28, 44, 22), floors=ROAD)
+    m.scatter(["water_puddle"], 6, (10, 28, 42, 22), floors=ROAD)
     # ---------------------------------------------------------------- the living
-    m.actor("rh_wilma", 8, 25, id="rh_wilma", face=4)
-    m.actor("rh_henk", 34, 25, id="rh_henk", face=4, on_death=["set_flag('rh_henk_dead')"])
-    m.actor("rh_tessen", 23, 33, id="rh_tessen", face=4)
-    m.actor("rh_lotte", 21, 24, id="rh_lotte", face=2)
+    m.actor("rh_wilma", 5, 14, id="rh_wilma", face=0)
+    m.actor("rh_henk", 39, 24, id="rh_henk", face=0, on_death=["set_flag('rh_henk_dead')"])
+    m.actor("rh_tessen", 12, 36, id="rh_tessen", face=0)
+    m.actor("rh_lotte", 28, 21, id="rh_lotte", face=2)                        # in front of the porch counter: nobody under a closed roof can be seen
     m.actor("rh_roth", 20, 12, id="rh_roth", face=4)
     m.actor("rh_thal", 30, 12, id="rh_thal", face=4, on_death=["set_flag('sq_thal_dead')"], **{"if": "not flag('sq_thal_gone')"})
-    m.actor("rh_collector", 17, 36, id="rh_collector", face=6, on_death=["set_flag('rh_collector_dead')"], **{"if": "not flag('rh_tax_gone')"})
-    m.actor("rh_taxman", 18, 38, id="rh_taxman1", face=6, **{"if": "not flag('rh_tax_gone')"})
-    m.actor("rh_taxman", 20, 37, id="rh_taxman2", face=4, **{"if": "not flag('rh_tax_gone')"})
+    m.actor("rh_collector", 20, 36, id="rh_collector", face=6, on_death=["set_flag('rh_collector_dead')"], **{"if": "not flag('rh_tax_gone')"})
+    m.actor("rh_taxman", 19, 39, id="rh_taxman1", face=6, **{"if": "not flag('rh_tax_gone')"})
+    m.actor("rh_taxman", 23, 38, id="rh_taxman2", face=4, **{"if": "not flag('rh_tax_gone')"})
     m.actor("rh_sow", 48, 14, id="rh_sow", wander=2, on_death=["set_flag('rh_sow_dead')"], **{"if": "not flag('rh_sow_gone')"})
     m.actor("rh_piglet", 49, 15, id="rh_piglet1", wander=2, **{"if": "not flag('rh_sow_gone')"})
     m.actor("rh_piglet", 46, 14, id="rh_piglet2", wander=2, **{"if": "not flag('rh_sow_gone')"})
-    m.actor("rh_walker", 7, 32, id="rh_walker", wander=1)
+    m.actor("rh_walker", 15, 16, id="rh_walker", wander=1)
     # ---------------------------------------------------------------- things that happen
     m.trigger("rh_night", 0, 0, W, H, [txt("03:17", "Every lamp on the forecourt goes out at once.\n\nIn the dark the two pumps begin to tick. The little wheels behind the glass are turning: litres, tenths of litres, a price in a money nobody has. In the booth by the diner the telephone rings, twice, and stops in the middle of the third ring.\n\nYou count, because by now you always count. Sixty-one. Then the lamps come back, and a moth that had settled on the glass goes on walking as if nothing had happened."),
                                        "set_flag('rh_saw_317')", "sfx('clock_stop')"], stop=False, **{"if": "hour() == 3 and not flag('rh_quiet')"})
@@ -270,7 +313,7 @@ def surface():
     m.trigger("rh_tax_t", 0, 0, W, H, ["quest_set('sq_road_tax', 120)"], stop=False, **{"if": "flag('rh_collector_dead') and not quest_done('sq_road_tax')"})
     m.trigger("rh_lot_t", 40, 7, 17, 12, [say("The old car park. Something heavy has made paths through the weeds, all of them leading to the bus.")])
     # ---------------------------------------------------------------- ways in and out
-    m.spawn("default", 5, 46); m.spawn("from_world", 3, 46); m.spawn("east", 60, 46); m.spawn("from_pit", 33, 24)
+    m.spawn("default", 5, 46); m.spawn("from_world", 3, 46); m.spawn("east", 60, 46); m.spawn("from_pit", 40, 24)
     m.exit(0, 40, 1, 14, "world", name="Motorway west, to Eisenheim"); m.exit(W - 1, 40, 1, 14, "world", name="Motorway east, to Kreuzweg")
     return m
 
@@ -364,5 +407,6 @@ def ascii(m):
 if __name__ == "__main__":
     for build in (surface, under):
         m = build()
+        buildings.orient_map(m)        # furniture turns its back to the wall it stands at
         if "--ascii" in sys.argv: ascii(m)
         m.save()

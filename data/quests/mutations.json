@@ -1,0 +1,676 @@
+{
+ "mq_dead_weight": {
+  "name": "Dead Weight",
+  "cat": "mutation",
+  "giver": "Henning Aust",
+  "loc": "bonefield",
+  "desc": "An old farmer sits outside the Bonefield with a jar of what the Ashborn give their children, working up to drinking it.",
+  "stages": {
+   "10": {
+    "log": "Henning Aust farms nine hectares on the Halden road. His ox died in the furrow in March, and an ox is three hundred tokens. He walked to the Bonefield and swapped his wedding ring for a jar of the draught that makes the Ashborn what they are, so that he can pull the plough himself. He is fifty-eight. The Ash-Mother sent word that old people die of it. He has sat beside the jar for two days and wants somebody to sit with him while he drinks.",
+    "obj": "Sit with Henning Aust while he drinks, or find him another way to pull a plough",
+    "mark": [
+     {
+      "actor": "mq_aust",
+      "on": "bonefield"
+     }
+    ]
+   },
+   "20": {
+    "log": "The Ashborn haul their bone sledges with tuskers, and keep a pen of them east of the convoy. Aust will not go in. I am to ask the tusk-herd what she wants for a sow that pulls. He has eleven tokens and an ox harness.",
+    "obj": "Ask Brakka at the tusker pen what she wants for a sow that pulls",
+    "xp": 40,
+    "mark": [
+     {
+      "actor": "mq_brakka",
+      "on": "bonefield"
+     }
+    ]
+   },
+   "30": {
+    "log": "Brakka will part with Grit, an old sow the weight of an ox, who pulls for mash and sits down if she is hit. Aust is waiting at the lorry.",
+    "obj": "Tell Henning Aust that the sow is his",
+    "xp": 60,
+    "mark": [
+     {
+      "actor": "mq_aust",
+      "on": "bonefield",
+      "as": "ready"
+     }
+    ]
+   },
+   "100": {
+    "log": "Henning Aust drank the ash draught with me sitting beside him. For a quarter of an hour he was the strongest man on the Halden road, and lifted his handcart over his head to prove it. Then his heart stopped. I put his coat over him. Somebody will have to tell Gundel, and I am the only one who knows there is a Gundel.",
+    "xp": 80,
+    "done": true,
+    "do": [
+     "set_flag('mq_aust_dead')",
+     "karma_add(-1 - 2 * int(flag('mq_aust_heart')))",
+     "kill('mq_aust')"
+    ]
+   },
+   "110": {
+    "log": "Aust drank the draught a third at a time, flat on his back, with a hand on his pulse, and his heart learned what was being asked of it. He went home in the shafts of his own handcart with his shirt split down both shoulders. He will plough nine hectares by himself this spring. He will also be looked at, on the Halden road, for the rest of his life, and the next census sergeant will have a form for him.",
+    "xp": 320,
+    "done": true,
+    "do": [
+     "set_flag('mq_aust_changed')",
+     "karma_add(1)",
+     "rep_add('children_of_ash', 3)",
+     "deed('mutant_help')",
+     "deed('heal')",
+     "actor_leave('bonefield', 'mq_aust')"
+    ]
+   },
+   "120": {
+    "log": "Henning Aust went south with a sow called Grit in his dead ox's harness, let out a hand's width at the collar. He did not drink. He says she favours the off hind, and that so did the ox. It is the first thing I have seen go right for anybody this month.",
+    "xp": 360,
+    "done": true,
+    "do": [
+     "set_flag('mq_aust_tusker')",
+     "karma_add(3)",
+     "deed('charity')",
+     "rep_add('roots', 2)",
+     "remove_actor('bf_pen1')",
+     "actor_leave('bonefield', 'mq_aust')"
+    ]
+   },
+   "130": {
+    "log": "The jar of ash draught is mine, and Henning Aust has gone home to his nine hectares without it and without an ox. He will hire a team for the spring, or he will not. The draught is one dose: what the Ashborn give their children to make them more.",
+    "xp": 150,
+    "done": true,
+    "do": [
+     "set_flag('mq_aust_home')",
+     "actor_leave('bonefield', 'mq_aust')"
+    ]
+   }
+  }
+ },
+ "mq_corrective": {
+  "name": "Corrective Measures",
+  "cat": "mutation",
+  "giver": "Ricarda Thoma",
+  "loc": "kreuzweg",
+  "desc": "The Health Directorate has pitched a grey tent outside Kreuzweg's west gate. A boy with night eyes is on its list for first light.",
+  "stages": {
+   "10": {
+    "log": "Correction Post 7 of the Health Directorate stands outside the west gate of Kreuzweg: deviations of the eye corrected free, a ration book for every corrected person. Jonte Thoma, ten, of the charcoal burners on the Dusk Row, is on the list for first light tomorrow. He sees in the dark. Afterwards he will see a third as well by day and nothing at night, and he and his mother will each have a ration book for the winter. His mother has decided. He has not been asked.",
+    "obj": "Jonte Thoma is to be corrected at first light: decide whether that happens",
+    "hours": 30,
+    "late": 105,
+    "mark": [
+     {
+      "actor": "mq_ricarda",
+      "on": "kreuzweg"
+     },
+     {
+      "actor": "mq_ilgner",
+      "on": "kreuzweg"
+     }
+    ]
+   },
+   "20": {
+    "log": "The eyes are not burned. They go to Halden on ice, graded, for something called the Night Picket Trial: the Directorate is grafting night eyes into its own sentries. The child who grew them gets a ration book. The soldier who is given them gets a commendation. Ricarda Thoma does not know this. Neither do the families waiting at the corner of the wall.",
+    "obj": "Decide what to do with what I know about the iced case, before first light",
+    "xp": 80,
+    "hours": 24,
+    "late": 105,
+    "mark": [
+     {
+      "actor": "mq_ricarda",
+      "on": "kreuzweg"
+     },
+     {
+      "actor": "mq_ilgner",
+      "on": "kreuzweg"
+     }
+    ]
+   },
+   "100": {
+    "log": "Jonte Thoma walked into the tent by himself and counted back from a hundred. He reached eighty-eight. When they carried him out his mother had a ration book in each hand and kept turning them over to make sure there were two. He will eat this winter. He will never find the goats at night again. I told her to go through with it, and I stood there.",
+    "xp": 150,
+    "done": true,
+    "do": [
+     "set_flag('mq_jonte_corrected')",
+     "set_flag('mq_thoma_gone')",
+     "rep_add('directorate', 4)",
+     "karma_add(-1)",
+     "actor_leave('kreuzweg', 'mq_ricarda')",
+     "actor_leave('kreuzweg', 'mq_jonte')"
+    ]
+   },
+   "105": {
+    "log": "First light came and went while I was elsewhere. The bench outside the grey tent is empty, and there is one more tick on the orderly's list. Jonte Thoma has a ration book now, and a third of his sight by day.",
+    "xp": 40,
+    "done": true,
+    "do": [
+     "set_flag('mq_jonte_corrected')",
+     "set_flag('mq_thoma_gone')",
+     "actor_leave('kreuzweg', 'mq_ricarda')",
+     "actor_leave('kreuzweg', 'mq_jonte')"
+    ]
+   },
+   "110": {
+    "log": "Ricarda Thoma took the hat off her son's head in broad daylight, in front of the gate guard and the orderly and the whole west road, and walked him home to the Dusk Row with his eyes open. They have no ration book. He can still find the goats. If the winter is short of flour she will think of me, and she does not know yet what she will think.",
+    "xp": 300,
+    "done": true,
+    "do": [
+     "set_flag('mq_jonte_kept')",
+     "set_flag('mq_thoma_gone')",
+     "karma_add(2)",
+     "deed('mutant_help')",
+     "rep_add('children_of_ash', 2)",
+     "actor_leave('kreuzweg', 'mq_ricarda')",
+     "actor_leave('kreuzweg', 'mq_jonte')"
+    ]
+   },
+   "120": {
+    "log": "I read the specimen ledger of Correction Post 7 aloud outside its own tent: number, age, grade, disposition. By the end the bench was empty, and so was the corner of the wall where the families wait. A post with no patients is struck, by regulation. Dr. Ilgner said only that it was accurate. The Directorate will hear who read it. So will the Dusk Row.",
+    "xp": 420,
+    "done": true,
+    "do": [
+     "set_flag('mq_jonte_kept')",
+     "set_flag('mq_thoma_gone')",
+     "set_flag('mq_post_gone')",
+     "karma_add(3)",
+     "deed('mutant_help')",
+     "deed('honour')",
+     "rep_add('directorate', -8)",
+     "rep_add('children_of_ash', 4)",
+     "rep_add('roots', 2)",
+     "actor_leave('kreuzweg', 'mq_ricarda')",
+     "actor_leave('kreuzweg', 'mq_jonte')",
+     "actor_leave('kreuzweg', 'mq_ilgner')",
+     "actor_leave('kreuzweg', 'mq_pruss')"
+    ]
+   },
+   "130": {
+    "log": "I told the Stabsarzt where the Dusk Row is. He paid a finder's fee of eight tokens a head, eighty-eight in all, squared in stacks on a white sheet, and signalled Halden for a section. Eleven people who burn charcoal at night and bothered nobody will be corrected, book or no book. Ricarda Thoma saw my hand point north. She did not run. Where would she have run to?",
+    "xp": 100,
+    "done": true,
+    "do": [
+     "set_flag('mutants_purged')",
+     "set_flag('mq_row_sold')",
+     "set_flag('mq_jonte_corrected')",
+     "set_flag('mq_thoma_gone')",
+     "give('coin', 88)",
+     "karma_add(-8)",
+     "deed('slaver')",
+     "deed('cruelty', 2)",
+     "rep_add('directorate', 10)",
+     "rep_add('children_of_ash', -12)",
+     "rep_add('roots', -6)",
+     "actor_leave('kreuzweg', 'mq_ricarda')",
+     "actor_leave('kreuzweg', 'mq_jonte')"
+    ]
+   },
+   "140": {
+    "log": "Stabsarzt Ilgner is dead outside his tent, and Correction Post 7 will correct nobody else. The Thomas were gone before the noise stopped. The Health Directorate has other tents, other surgeons, and a form for what happened here; the next post will come with a section of rifles.",
+    "xp": 120,
+    "done": true,
+    "do": [
+     "set_flag('mq_jonte_kept')",
+     "set_flag('mq_thoma_gone')",
+     "set_flag('mq_post_gone')",
+     "set_flag('mq_ilgner_dead')",
+     "actor_leave('kreuzweg', 'mq_ricarda')",
+     "actor_leave('kreuzweg', 'mq_jonte')"
+    ]
+   }
+  }
+ },
+ "mq_fit": {
+  "name": "Fit for Service",
+  "cat": "mutation",
+  "giver": "Lance Corporal Brock",
+  "loc": "eisenheim",
+  "desc": "A soldier of the census escort stands guard over the Eisenheim well and keeps his scarf wet.",
+  "stages": {
+   "10": {
+    "log": "Lance Corporal Emil Brock has six gill slits under his scarf, from nine hours in the floodwater of the Elbe March. If they dry, they crack and he cannot get his wind, so he volunteers for every well in the command. The fitness muster at Halden is in three days: stripped to the waist. That is Form 9 and the Lower Ward, after nine years' service. He wants me to sew the slits shut with gut from the clinic. He does not want to desert. The Directorate found him at eleven, eating bark.",
+    "obj": "Decide how Lance Corporal Brock goes to muster: sewn shut, certified, reported, or not at all",
+    "hours": 72,
+    "late": 140,
+    "mark": [
+     {
+      "actor": "mq_brock",
+      "on": "eisenheim"
+     }
+    ]
+   },
+   "20": {
+    "log": "A muster sergeant will not strip a man who carries a surgeon's certificate: old burn scars, collar to be worn closed. Dr. Hallas kept stamped letter paper on the form shelf in the clinic. Somebody then has to write on it in a hand that passes for a doctor's.",
+    "obj": "Fetch a sheet of stamped letter paper from the Eisenheim clinic",
+    "xp": 30,
+    "hours": 60,
+    "late": 140,
+    "count": [
+     {
+      "collect": "mq_clinic_pad",
+      "n": 1
+     }
+    ],
+    "next": 30,
+    "mark": [
+     {
+      "prop": "mq_form_shelf",
+      "on": "eisenheim"
+     }
+    ]
+   },
+   "30": {
+    "log": "I have the clinic's letter paper, stamped. Brock is at the well.",
+    "obj": "Write Brock's certificate at the well, or find somebody who can",
+    "hours": 48,
+    "late": 140,
+    "mark": [
+     {
+      "actor": "mq_brock",
+      "on": "eisenheim",
+      "as": "ready"
+     }
+    ]
+   },
+   "100": {
+    "log": "I sewed Emil Brock's neck shut at the well: six stitches a side, with gut, while he bit on his belt. He will stand muster with a closed collar and a clean Form. Under the stitches the slits will go on trying to open, and what is shut in will turn. He knows. He paid me a month's wages for it and thanked me.",
+    "xp": 180,
+    "done": true,
+    "do": [
+     "set_flag('mq_brock_sewn')",
+     "give('coin', 30)",
+     "rep_add('directorate', 2)",
+     "actor_leave('eisenheim', 'mq_brock')"
+    ]
+   },
+   "110": {
+    "log": "Lance Corporal Brock will go to muster with a certificate on Eisenheim clinic paper: keloid scarring of the neck, chemical burn, collar to be worn closed, exempt from stripping. No muster sergeant wants to be the man who asks about Health Directive 14. He serves on, with his neck wet and whole. It is a matter of time, as it always was; but it is his time. He left me the canteen he could not pour out.",
+    "xp": 340,
+    "done": true,
+    "do": [
+     "set_flag('mq_brock_serves')",
+     "karma_add(1)",
+     "deed('mutant_help')",
+     "take('mq_clinic_pad', 1)",
+     "give('mq_grey_canteen', 1)",
+     "give('coin', 20)",
+     "actor_leave('eisenheim', 'mq_brock')"
+    ]
+   },
+   "120": {
+    "log": "Emil Brock took off his scarf in front of Sergeant Raabe. Form 9, certificate of unfitness, nine years' clean conduct noted on the transfer. He is not under arrest. He is under consideration, and the Lower Ward has a bed. He looked at the well the whole time, not at me.",
+    "xp": 90,
+    "done": true,
+    "do": [
+     "set_flag('mq_brock_form9')",
+     "rep_add('directorate', 6)",
+     "karma_add(-2 - 2 * int(flag('mq_brock_sold')))",
+     "deed('cruelty')",
+     "actor_leave('eisenheim', 'mq_brock')"
+    ]
+   },
+   "130": {
+    "log": "Lance Corporal Brock leaned his rifle against the Eisenheim well, because it is on the sergeant's books and not his, and took his scarf off for good. The Directorate will post him as a deserter at the next muster. He will be somewhere with water by then, breathing through his neck in daylight.",
+    "xp": 340,
+    "done": true,
+    "do": [
+     "set_flag('mq_brock_free')",
+     "karma_add(2)",
+     "deed('mutant_help')",
+     "deed('mercy')",
+     "give('mq_grey_canteen', 1)",
+     "actor_leave('eisenheim', 'mq_brock')"
+    ]
+   },
+   "140": {
+    "log": "The muster at Halden was today. I did nothing in time. A lance corporal of nine years' service stood in a hall with his arms raised and his neck bare, and somebody filled in a form.",
+    "failed": true,
+    "do": [
+     "set_flag('mq_brock_form9')",
+     "set_flag('mq_brock_late')",
+     "actor_leave('eisenheim', 'mq_brock')"
+    ]
+   }
+  }
+ },
+ "mq_saints_marrow": {
+  "name": "Saint's Marrow",
+  "cat": "mutation",
+  "giver": "Brother Balthasar",
+  "loc": "roadhouse",
+  "desc": "A preacher at the Last Litre sells a black bottle that closes wounds. He cuts his own hand to prove it.",
+  "stages": {
+   "10": {
+    "log": "Brother Balthasar sells Saint's Marrow from a handcart at the Last Litre: twelve tokens a bottle, 'the Ash made gentle'. He cuts his palm in front of the carters, pours on a thimbleful, counts seven, and the cut is closed. A carter called Marga Kiesel has been dressing an open shin with it for nine days, and the leg is going bad.",
+    "obj": "Find out what really closes Brother Balthasar's hand",
+    "count": [
+     {
+      "if": "flag('mq_marrow_known')",
+      "text": "Bottle examined"
+     },
+     {
+      "if": "flag('mq_marga_seen')",
+      "text": "Marga's leg seen"
+     }
+    ],
+    "mark": [
+     {
+      "actor": "mq_quent",
+      "on": "roadhouse"
+     },
+     {
+      "actor": "mq_marga",
+      "on": "roadhouse"
+     }
+    ]
+   },
+   "20": {
+    "log": "He cut his hand without the bottle, with a dozen carters counting, and it closed all the same. It was never the Marrow. Balthasar Quent drank from a glowing barrel at nineteen and has healed like that ever since; for forty years he has topped the barrel up from ditches and sold the ditch. He did not know. He does now.",
+    "obj": "Decide what becomes of Brother Balthasar and his cart",
+    "xp": 120,
+    "mark": [
+     {
+      "actor": "mq_quent",
+      "on": "roadhouse",
+      "as": "ready"
+     }
+    ]
+   },
+   "100": {
+    "log": "Balthasar Quent pulled the bung of his barrel and we watched forty years run into the ditch. He gave the carter her thirty-six tokens back, and she hit him, and took them. He has gone off east with an empty cart to find out what he is, now that he is not a man with a cure.",
+    "xp": 320,
+    "done": true,
+    "do": [
+     "set_flag('mq_quent_stopped')",
+     "set_flag('mq_quent_gone')",
+     "set_flag('mq_marga_refund')",
+     "karma_add(2)",
+     "deed('honour')",
+     "actor_leave('roadhouse', 'mq_quent')"
+    ]
+   },
+   "110": {
+    "log": "Brother Balthasar is still selling Saint's Marrow at twelve tokens a bottle, and a third of it is mine. He knows now that it is ditch water. He says he believed every word until a quarter of an hour ago, and that the believing was the part that sold. He will have to learn to do it cold.",
+    "xp": 100,
+    "done": true,
+    "do": [
+     "set_flag('mq_quent_partner')",
+     "give('coin', 45)",
+     "karma_add(-3)",
+     "deed('greed')"
+    ]
+   },
+   "120": {
+    "log": "I ran Brother Balthasar off the Last Litre. He packed in four minutes; he has done it before. He will put the awning up again at some other lay-by where nobody has seen him count to seven. The carters did not thank me. To them I am the one who drove off the only man who did anything.",
+    "xp": 140,
+    "done": true,
+    "do": [
+     "set_flag('mq_quent_run')",
+     "set_flag('mq_quent_gone')",
+     "actor_leave('roadhouse', 'mq_quent')"
+    ]
+   },
+   "125": {
+    "log": "Brother Balthasar is dead beside his handcart. He closed and closed, and then he did not. Nobody will buy Saint's Marrow on this road again, and the people who bought it will go on believing that it would have worked.",
+    "xp": 60,
+    "done": true,
+    "do": [
+     "set_flag('mq_quent_dead')",
+     "set_flag('mq_quent_gone')",
+     "karma_add(-3)"
+    ]
+   },
+   "130": {
+    "log": "I told Balthasar Quent what the Children of Ash would make of a man whose flesh closes by itself. He took down the awning, left the bottles where they stood, and went east toward the Cinder at Kreuzweg, to preach what he is and not what he sells. They will call it the fire. It was a barrel that glowed; perhaps that is the same thing.",
+    "xp": 300,
+    "done": true,
+    "do": [
+     "set_flag('mq_quent_ash')",
+     "set_flag('mq_quent_gone')",
+     "set_flag('mq_marga_refund')",
+     "rep_add('children_of_ash', 5)",
+     "karma_add(1)",
+     "actor_leave('roadhouse', 'mq_quent')"
+    ]
+   }
+  }
+ },
+ "mq_night_light": {
+  "name": "Night Light",
+  "cat": "mutation",
+  "giver": "Mette",
+  "loc": "eisenheim",
+  "desc": "There is a light in the Weaver house at night. The Weavers were taken with everybody else.",
+  "stages": {
+   "10": {
+    "log": "There is a child in the Weaver house: Mette, six years old, the fourth Weaver child. Eisenheim only ever counted three. The registration cradle went dark under her, Dr. Hallas wrote 'stillborn', and she has lived in the loft ever since. On the night everyone was called, the voice read out every name but hers. She glows, more when she is afraid. She is waiting for her mother, with one piece of bread a day and no idea how many days it has been.",
+    "obj": "Bring Mette food, or find her somewhere to live",
+    "count": [
+     {
+      "flag": "mq_mette_fed",
+      "n": 3,
+      "text": "Food brought to Mette"
+     }
+    ],
+    "mark": [
+     {
+      "actor": "mq_mette",
+      "on": "eisenheim"
+     }
+    ]
+   },
+   "20": {
+    "log": "Mette is coming with me, hood up and mittens on, holding the back of my coat. A child who shines cannot stay in a counted town without somebody to lie for her. At Kreuzweg there is a chandler, Alma Oster, whose house was built for more people than live in it; there is the Cinder, where the Children of Ash keep a fire that has never gone out; and outside the west gate the Directorate will write a number for anybody.",
+    "obj": "Find a place for Mette at Kreuzweg, or take her home",
+    "mark": [
+     {
+      "actor": "mq_oster",
+      "on": "kreuzweg"
+     },
+     {
+      "actor": "mq_agathe",
+      "on": "kreuzweg"
+     },
+     {
+      "prop": "mq_nest",
+      "on": "eisenheim",
+      "as": "ready"
+     }
+    ]
+   },
+   "100": {
+    "log": "Mette stays in the Weaver house, where her mother told her to wait. She has food for a while and cloth round her hands, and she has promised to be dark when anybody walks by. Sooner or later somebody will count the houses of Eisenheim at night. I did not have a better answer than hers.",
+    "xp": 180,
+    "done": true,
+    "do": [
+     "set_flag('mq_mette_stays')",
+     "karma_add(1)",
+     "deed('charity')"
+    ]
+   },
+   "110": {
+    "log": "Alma Oster, the chandler of Kreuzweg, has a niece from the Lowlands now: a quiet child who keeps her mittens on and is not to be sent to the pump after dark. A chandler's house is the one house in town where nobody wonders about a light under the door. Mette asked if her mother would know where to look. I said I would leave word at the Weaver house.",
+    "xp": 340,
+    "done": true,
+    "do": [
+     "set_flag('mq_mette_oster')",
+     "karma_add(3)",
+     "deed('mercy')",
+     "deed('mutant_help')",
+     "rep_add('free_cities', 2)"
+    ]
+   },
+   "120": {
+    "log": "Mette is with the Children of Ash at the Cinder. Beside every fire of theirs there is a second ring of stones, swept and empty, for the light that needs no feeding. The ring at Kreuzweg is not empty now. Nobody there will ever tell the child to be dark. The pilgrims will kneel to her before she can read.",
+    "xp": 300,
+    "done": true,
+    "do": [
+     "set_flag('mq_mette_cinder')",
+     "rep_add('children_of_ash', 6)",
+     "deed('mutant_help')"
+    ]
+   },
+   "130": {
+    "log": "I handed Mette Weaver to the Correction Post at the west gate. Dr. Ilgner did not write a Form 9. He took off her mittens, turned the lamp down, looked for a while, and sent a rider to Halden. She has a ration book now, with a number in it. It is the first time anything has counted her. I was paid sixty tokens.",
+    "xp": 120,
+    "done": true,
+    "do": [
+     "set_flag('mq_mette_sold')",
+     "give('coin', 60)",
+     "karma_add(-7)",
+     "deed('slaver', 2)",
+     "deed('cruelty')",
+     "rep_add('directorate', 6)",
+     "rep_add('children_of_ash', -4)"
+    ]
+   }
+  }
+ },
+ "mq_listening": {
+  "name": "The Listening",
+  "cat": "mutation",
+  "giver": "Hauke Bruns",
+  "loc": "seebad_luna",
+  "desc": "At Lunapark Seebad a pilgrim of the Children of Ash has come for a girl who hears voices. Her father heard one himself.",
+  "stages": {
+   "10": {
+    "log": "Gesa Bruns, seventeen, a net-mender's daughter at Lunapark Seebad, hears things: the drowned queue at low water, and a singing further off. A pilgrim, Brother Severin, has told her there are four hundred at Aschendom who hear it too, and she means to leave with him at the next low water. Her father Hauke would forbid it, but three nights ago his wife spoke to him through the wall of the net shed and told him to let the girl go. His wife has been drowned four years.",
+    "obj": "Find out what spoke to Hauke Bruns through the wall",
+    "hours": 40,
+    "late": 105,
+    "count": [
+     {
+      "if": "flag('mq_hauke_voice')",
+      "text": "Hauke's story heard"
+     },
+     {
+      "if": "flag('mq_gesa_doubt')",
+      "text": "Gesa asked about her mother"
+     }
+    ],
+    "mark": [
+     {
+      "actor": "mq_severin",
+      "on": "seebad_luna"
+     },
+     {
+      "actor": "mq_gesa",
+      "on": "seebad_luna"
+     },
+     {
+      "actor": "mq_hauke",
+      "on": "seebad_luna"
+     }
+    ]
+   },
+   "20": {
+    "log": "It was Brother Severin. His throat gives back any voice that has spoken to him; he took the daughter's, aged it twenty years, and said through a plank wall what a dead woman would have had to say. He does not deny it. He says the singing she hears is real, that she will be happier among people who hear it, and that he only painted a door on a real room. All three things may be true.",
+    "obj": "Decide what Gesa and her father are told, and what becomes of the brother",
+    "xp": 120,
+    "hours": 30,
+    "late": 105,
+    "mark": [
+     {
+      "actor": "mq_gesa",
+      "on": "seebad_luna",
+      "as": "ready"
+     },
+     {
+      "actor": "mq_hauke",
+      "on": "seebad_luna",
+      "as": "ready"
+     },
+     {
+      "actor": "mq_severin",
+      "on": "seebad_luna",
+      "as": "ready"
+     }
+    ]
+   },
+   "100": {
+    "log": "Gesa Bruns has gone east with Brother Severin on the Cinder Road, to Aschendom, where four hundred people hear what she hears. Her father stood at the park fence until they were out of sight, and then went back to the same mesh of the same net.",
+    "xp": 260,
+    "done": true,
+    "do": [
+     "set_flag('mq_gesa_gone')",
+     "set_flag('mq_severin_gone')",
+     "rep_add('children_of_ash', 5)",
+     "give('mq_listening_cup', 1)",
+     "actor_leave('seebad_luna', 'mq_gesa')",
+     "actor_leave('seebad_luna', 'mq_severin')"
+    ]
+   },
+   "105": {
+    "log": "The tide went out and the pilgrim's fire was cold when I came back. Gesa Bruns went with him. Her father says his wife told him to let her go, and what is a man to say to that. He is mending the same net.",
+    "xp": 40,
+    "done": true,
+    "do": [
+     "set_flag('mq_gesa_gone')",
+     "set_flag('mq_gesa_blind')",
+     "set_flag('mq_severin_gone')",
+     "actor_leave('seebad_luna', 'mq_gesa')",
+     "actor_leave('seebad_luna', 'mq_severin')"
+    ]
+   },
+   "110": {
+    "log": "I told Hauke Bruns whose mouth his wife's voice came out of. He walked out to the pilgrim's fire with a net knife, and Brother Severin was on the road before he got there. Gesa is staying. She still hears the queue at every low water, and now there is nobody within a hundred kilometres who does not think her mad.",
+    "xp": 280,
+    "done": true,
+    "do": [
+     "set_flag('mq_gesa_stays')",
+     "set_flag('mq_severin_gone')",
+     "rep_add('children_of_ash', -5)",
+     "karma_add(1)",
+     "deed('honour')",
+     "give('coin', 25)",
+     "give('canned_fish', 3)",
+     "actor_leave('seebad_luna', 'mq_severin')"
+    ]
+   },
+   "120": {
+    "log": "Brother Severin told Gesa and her father the truth himself, and then wrote a letter. Gesa is going to Aschendom after all, but not with him and not to the Kindled: to the lazaret of Sister Wenna Kohl of the Quiet Ash, who teaches hearers to live with it and forces a cup on nobody. Hauke is walking her there with a net on his back, since a lazaret can always use a man who mends things. The brother's other secret stays between him and me.",
+    "xp": 360,
+    "done": true,
+    "do": [
+     "set_flag('mq_gesa_quiet')",
+     "set_flag('mq_gesa_gone')",
+     "set_flag('mq_severin_gone')",
+     "rep_add('children_of_ash', 3)",
+     "karma_add(3)",
+     "deed('mercy')",
+     "deed('mutant_help')",
+     "give('coin', 25)",
+     "actor_leave('seebad_luna', 'mq_gesa')",
+     "actor_leave('seebad_luna', 'mq_hauke')",
+     "actor_leave('seebad_luna', 'mq_severin')"
+    ]
+   },
+   "130": {
+    "log": "For nine years, when the Ashen Shepherd asked the fire a question at Aschendom, the fire answered in a great soft voice from behind the reliquary screen. The voice was Brother Severin. Father Ignaz Lohe has never heard anything at all. Severin has gone back up the Cinder Road to say so at the pit, on a feast night, in front of everybody. Gesa and her father are staying by the sea until the shouting is over.",
+    "xp": 400,
+    "done": true,
+    "do": [
+     "set_flag('lohe_exposed')",
+     "set_flag('mq_gesa_stays')",
+     "set_flag('mq_severin_gone')",
+     "rep_add('children_of_ash', -8)",
+     "karma_add(2)",
+     "deed('honour')",
+     "give('coin', 25)",
+     "actor_leave('seebad_luna', 'mq_severin')"
+    ]
+   },
+   "140": {
+    "log": "Brother Severin is dead beside his fire drum. Whatever voices he carried went with him: nine years of the Shepherd's answers, a drowned woman, mine. Gesa Bruns did not go to Aschendom. She watched it happen, and she heard it too, which is worse.",
+    "xp": 60,
+    "done": true,
+    "do": [
+     "set_flag('mq_severin_dead')",
+     "set_flag('mq_gesa_stays')",
+     "set_flag('mq_severin_gone')",
+     "karma_add(-3)",
+     "rep_add('children_of_ash', -6)"
+    ]
+   }
+  }
+ }
+}

@@ -697,7 +697,8 @@ func t_hollow_bones() -> void:
 	ok(Rules.max_ap(pc) == ap + 1 and Rules.ac(pc) > ac, "Hollow Bones: +1 AP and harder to hit")
 	ok(is_equal_approx(Rules.mod(pc, "taken_pct_blunt"), 30.0), "Hollow Bones: +30% blunt damage taken")
 	mut("hollow_bones", 3)
-	ok(Rules.max_ap(pc) == ap + 2 and Rules.sequence(pc) > sq, "Hollow Bones stage 3: +2 AP, acts earlier")
+	# A09 (balance pass): the second action point of stage 3 now counts in the first round only
+	ok(Rules.max_ap(pc) == ap + 1 and int(Rules.mod(pc, "ap_first_round")) == 1 and Rules.sequence(pc) > sq, "Hollow Bones stage 3: +1 AP, +1 more in the first round, acts earlier")
 	# faster on foot outside a fight: the runtime raises the plain running speed of a walk order once
 	p.speed = 4.6
 	p.moving = true
@@ -996,7 +997,8 @@ func t_rapid_knit() -> void:
 	mut("rapid_knit", 3, "surge")
 	pc["hp"] = 10
 	M.turn_start(c, p)
-	ok(int(pc["hp"]) >= 10 + int(Rules.max_hp(pc) * 0.16) - 1, "Surge: doubled below a quarter of your health (%d)" % int(pc["hp"]))
+	# A09 (balance pass): stage 3 knits 6% a round instead of 8%, so the surge is 12%
+	ok(int(pc["hp"]) >= 10 + int(Rules.max_hp(pc) * 0.12) - 1, "Surge: doubled below a quarter of your health (%d)" % int(pc["hp"]))
 
 func t_spare_heart() -> void:
 	var pc: Dictionary = G.player

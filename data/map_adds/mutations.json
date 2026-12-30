@@ -1,0 +1,484 @@
+{
+ "bonefield": {
+  "actors": [
+   {
+    "tpl": "mq_aust",
+    "x": 33,
+    "y": 51,
+    "id": "mq_aust",
+    "face": 6
+   },
+   {
+    "tpl": "mq_brakka",
+    "x": 48,
+    "y": 40,
+    "id": "mq_brakka",
+    "face": 5
+   }
+  ],
+  "props": [
+   {
+    "prop": "crate",
+    "x": 34,
+    "y": 52,
+    "id": "mq_aust_cart",
+    "name": "Handcart",
+    "if": "not (flag('mq_aust_changed') or flag('mq_aust_tusker') or flag('mq_aust_home'))",
+    "text": "A two-wheeled handcart. In it: an ox harness folded as carefully as a flag, a blanket, half a loaf, and a tin cup with G.A. scratched on the bottom."
+   }
+  ]
+ },
+ "kreuzweg": {
+  "actors": [
+   {
+    "tpl": "mq_ilgner",
+    "x": 3,
+    "y": 39,
+    "id": "mq_ilgner",
+    "face": 2,
+    "if": "not flag('mq_post_gone')",
+    "on_death": [
+     "set_flag('mq_post_gone')",
+     "set_flag('mq_thoma_gone')",
+     "quest_set('mq_corrective', 140)"
+    ]
+   },
+   {
+    "tpl": "mq_pruss",
+    "x": 5,
+    "y": 40,
+    "id": "mq_pruss",
+    "face": 2,
+    "if": "not flag('mq_post_gone')"
+   },
+   {
+    "tpl": "mq_ricarda",
+    "x": 5,
+    "y": 37,
+    "id": "mq_ricarda",
+    "face": 4,
+    "if": "not flag('mq_thoma_gone')"
+   },
+   {
+    "tpl": "mq_jonte",
+    "x": 4,
+    "y": 37,
+    "id": "mq_jonte",
+    "face": 4,
+    "if": "not flag('mq_thoma_gone')"
+   },
+   {
+    "tpl": "mq_oster",
+    "x": 22,
+    "y": 16,
+    "id": "mq_oster",
+    "face": 4
+   },
+   {
+    "tpl": "mq_agathe",
+    "x": 50,
+    "y": 13,
+    "id": "mq_agathe",
+    "face": 2,
+    "if": "not flag('kw_vesna_gone')"
+   },
+   {
+    "tpl": "mq_mette",
+    "x": 21,
+    "y": 16,
+    "id": "mq_mette_o",
+    "face": 4,
+    "if": "flag('mq_mette_oster')"
+   },
+   {
+    "tpl": "mq_mette",
+    "x": 53,
+    "y": 13,
+    "id": "mq_mette_c",
+    "face": 4,
+    "if": "flag('mq_mette_cinder') and not flag('kw_vesna_gone')"
+   }
+  ],
+  "props": [
+   {
+    "prop": "tent",
+    "x": 1,
+    "y": 38,
+    "id": "mq_post_tent",
+    "name": "Correction Post 7",
+    "if": "not flag('mq_post_gone')",
+    "desc": "A grey army tent, its flap tied back in a square knot. A table under a white sheet. A lamp with a reflector."
+   },
+   {
+    "prop": "banner_directorate",
+    "x": 1,
+    "y": 37,
+    "id": "mq_post_banner",
+    "if": "not flag('mq_post_gone')"
+   },
+   {
+    "prop": "sign_post",
+    "x": 6,
+    "y": 36,
+    "id": "mq_post_notice",
+    "name": "Notice",
+    "if": "not flag('mq_post_gone')",
+    "text": "HEALTH DIRECTORATE - CORRECTION POST 7\n\nDeviations of the eye corrected.\nNo charge. No questions.\nA ration book is issued to every corrected person, and to one parent.\nChildren before noon. Bring no food.\n\nBy order, Director of Health, Bastion Halden.\n\nUnderneath, in another hand: GROUND RENT PAID TO TOLL STATION NINE UNTIL THE 30th."
+   },
+   {
+    "prop": "bench",
+    "x": 4,
+    "y": 36,
+    "id": "mq_post_bench",
+    "name": "Bench",
+    "if": "not flag('mq_post_gone')",
+    "desc": "A bench from the Slip Road, hired by the day. Patients wait here. The grass under it is worn to earth."
+   },
+   {
+    "prop": "f_trolley_med",
+    "x": 4,
+    "y": 39,
+    "id": "mq_post_tray",
+    "name": "Instrument trolley",
+    "if": "not flag('mq_post_gone')",
+    "text": "A covered tray. Under the cloth: a lid speculum, two sizes of curved scissors, a spoon with a sharpened edge, and a child's wooden top, painted red, for afterwards."
+   },
+   {
+    "prop": "w_flightcase",
+    "x": 1,
+    "y": 40,
+    "id": "mq_case",
+    "name": "Iced steel case",
+    "if": "not flag('mq_post_gone') or flag('mq_ilgner_dead')",
+    "container": {
+     "items": [
+      [
+       "mq_eye_ledger",
+       1
+      ]
+     ],
+     "lock": 55,
+     "key": "mq_case_key"
+    },
+    "use": [
+     "set_flag('mq_case_opened')"
+    ],
+    "desc": "A steel case behind the tent, sweating in the sun. Meltwater runs from one corner. It is locked, and somebody packs it with ice twice a day."
+   },
+   {
+    "prop": "shelf",
+    "x": 23,
+    "y": 16,
+    "id": "mq_rack",
+    "name": "Drying rack",
+    "text": "Tallow dips, hung by their wicks in rows of eight to harden. They smell of mutton and of evenings."
+   },
+   {
+    "prop": "barrel",
+    "x": 49,
+    "y": 12,
+    "id": "mq_coal",
+    "name": "Coal for the Cinder",
+    "if": "not flag('kw_vesna_gone')",
+    "text": "Coal by the lump, begged from the Haas wagons, for the fire the Children do not let go out. It eats a barrel a week."
+   }
+  ],
+  "triggers": [
+   {
+    "id": "mq_t_mette_town",
+    "x": 8,
+    "y": 28,
+    "w": 4,
+    "h": 8,
+    "once": true,
+    "stop": false,
+    "if": "flag('mq_mette_along')",
+    "do": [
+     "say('Mette has never seen a town. She has stopped shining entirely, which she does when she is thinking of soup, or too astonished to be afraid.', 'quest')"
+    ]
+   },
+   {
+    "id": "mq_t_agathe",
+    "x": 46,
+    "y": 8,
+    "w": 16,
+    "h": 13,
+    "once": false,
+    "stop": false,
+    "if": "flag('kw_vesna_gone') and not flag('mq_agathe_cleared')",
+    "do": [
+     "set_flag('mq_agathe_cleared')",
+     "actor_leave('kreuzweg', 'mq_agathe')",
+     "actor_leave('kreuzweg', 'mq_mette_c')"
+    ]
+   },
+   {
+    "id": "mq_t_agathe_w",
+    "x": 1,
+    "y": 31,
+    "w": 3,
+    "h": 3,
+    "once": false,
+    "stop": false,
+    "if": "flag('kw_vesna_gone') and not flag('mq_agathe_cleared')",
+    "do": [
+     "set_flag('mq_agathe_cleared')",
+     "actor_leave('kreuzweg', 'mq_agathe')",
+     "actor_leave('kreuzweg', 'mq_mette_c')"
+    ]
+   },
+   {
+    "id": "mq_t_agathe_d",
+    "x": 10,
+    "y": 31,
+    "w": 3,
+    "h": 3,
+    "once": false,
+    "stop": false,
+    "if": "flag('kw_vesna_gone') and not flag('mq_agathe_cleared')",
+    "do": [
+     "set_flag('mq_agathe_cleared')",
+     "actor_leave('kreuzweg', 'mq_agathe')",
+     "actor_leave('kreuzweg', 'mq_mette_c')"
+    ]
+   },
+   {
+    "id": "mq_t_agathe_e",
+    "x": 66,
+    "y": 31,
+    "w": 3,
+    "h": 3,
+    "once": false,
+    "stop": false,
+    "if": "flag('kw_vesna_gone') and not flag('mq_agathe_cleared')",
+    "do": [
+     "set_flag('mq_agathe_cleared')",
+     "actor_leave('kreuzweg', 'mq_agathe')",
+     "actor_leave('kreuzweg', 'mq_mette_c')"
+    ]
+   },
+   {
+    "id": "mq_t_agathe_s",
+    "x": 34,
+    "y": 60,
+    "w": 3,
+    "h": 3,
+    "once": false,
+    "stop": false,
+    "if": "flag('kw_vesna_gone') and not flag('mq_agathe_cleared')",
+    "do": [
+     "set_flag('mq_agathe_cleared')",
+     "actor_leave('kreuzweg', 'mq_agathe')",
+     "actor_leave('kreuzweg', 'mq_mette_c')"
+    ]
+   }
+  ]
+ },
+ "eisenheim": {
+  "actors": [
+   {
+    "tpl": "mq_brock",
+    "x": 28,
+    "y": 31,
+    "id": "mq_brock",
+    "face": 6,
+    "if": "(day() >= 2 or visited('kreuzweg')) and not flag('mq_brock_form9')"
+   },
+   {
+    "tpl": "mq_mette",
+    "x": 14,
+    "y": 33,
+    "id": "mq_mette",
+    "face": 2,
+    "if": "(day() >= 2 or visited('kreuzweg')) and not flag('mq_mette_left')"
+   }
+  ],
+  "props": [
+   {
+    "prop": "shelf",
+    "x": 41,
+    "y": 13,
+    "id": "mq_form_shelf",
+    "name": "Form shelf",
+    "container": {
+     "items": [
+      [
+       "mq_clinic_pad",
+       1
+      ],
+      [
+       "bandage",
+       1
+      ]
+     ]
+    },
+    "desc": "Dr. Hallas's forms, squared off in pigeonholes: births, deaths, fitness for the watch. The doctor stamped letter paper a dozen sheets at a time on quiet afternoons."
+   },
+   {
+    "prop": "barrel",
+    "x": 28,
+    "y": 32,
+    "id": "mq_well_bucket",
+    "name": "Water butt",
+    "solid": false,
+    "if": "(day() >= 2 or visited('kreuzweg')) and not flag('mq_brock_form9')",
+    "text": "A butt of well water, kept full to the brim. The cobbles round it are dark for a pace in every direction."
+   },
+   {
+    "prop": "sack_pile",
+    "x": 13,
+    "y": 32,
+    "id": "mq_nest",
+    "name": "Nest of blankets",
+    "solid": false,
+    "dialogue": "mq_nest",
+    "desc": "A nest of blankets under the Weavers' bunk, too small for any Weaver child you know."
+   }
+  ]
+ },
+ "roadhouse": {
+  "actors": [
+   {
+    "tpl": "mq_quent",
+    "x": 5,
+    "y": 50,
+    "id": "mq_quent",
+    "face": 4,
+    "if": "not flag('mq_quent_gone')",
+    "on_death": [
+     "quest_set('mq_saints_marrow', 125)"
+    ]
+   },
+   {
+    "tpl": "mq_marga",
+    "x": 2,
+    "y": 49,
+    "id": "mq_marga",
+    "face": 1,
+    "if": "not flag('mq_marga_sent')"
+   }
+  ],
+  "props": [
+   {
+    "prop": "market_stall",
+    "x": 5,
+    "y": 48,
+    "id": "mq_cart",
+    "name": "Handcart with a striped awning",
+    "if": "not flag('mq_quent_gone')",
+    "text": "A handcart under a striped awning. Black bottles in straw, a cash box, and a small barrel with a bung, kept in the shade and topped up with reverence."
+   },
+   {
+    "prop": "w_crate_bottles",
+    "x": 7,
+    "y": 49,
+    "id": "mq_bottles",
+    "name": "Crate of black bottles",
+    "container": {
+     "items": [
+      [
+       "mq_marrow_bottle",
+       2
+      ]
+     ]
+    },
+    "desc": "SAINT'S MARROW - THE ASH MADE GENTLE. Twelve tokens. The labels are hand-lettered, every one."
+   },
+   {
+    "prop": "crate",
+    "x": 1,
+    "y": 49,
+    "id": "mq_marga_crate",
+    "name": "Upturned crate",
+    "solid": false,
+    "if": "not flag('mq_marga_sent')",
+    "text": "A salt crate from a Haas wagon, upturned for a seat. Three empty black bottles lie beside it on the asphalt."
+   }
+  ]
+ },
+ "seebad_luna": {
+  "actors": [
+   {
+    "tpl": "mq_severin",
+    "x": 42,
+    "y": 54,
+    "id": "mq_severin",
+    "face": 6,
+    "if": "not flag('mq_severin_gone')",
+    "on_death": [
+     "quest_set('mq_listening', 140)"
+    ]
+   },
+   {
+    "tpl": "mq_gesa",
+    "x": 44,
+    "y": 54,
+    "id": "mq_gesa",
+    "face": 6,
+    "if": "not flag('mq_gesa_gone')"
+   },
+   {
+    "tpl": "mq_hauke",
+    "x": 44,
+    "y": 49,
+    "id": "mq_hauke",
+    "face": 4,
+    "if": "not flag('mq_gesa_quiet')"
+   }
+  ],
+  "props": [
+   {
+    "prop": "fire_barrel",
+    "x": 41,
+    "y": 53,
+    "id": "mq_sev_fire",
+    "name": "Fire drum",
+    "if": "not flag('mq_severin_gone')",
+    "light": {
+     "color": "#ff9a4a",
+     "r": 6,
+     "e": 1.0,
+     "flicker": 0.35,
+     "z": 0.8,
+     "always": true
+    },
+    "desc": "An oil drum with holes punched in it. Planks off the ghost train burn inside, with a green edge where the old paint is."
+   },
+   {
+    "prop": "barrel",
+    "x": 41,
+    "y": 53,
+    "id": "mq_sev_ashes",
+    "name": "Cold fire drum",
+    "if": "flag('mq_severin_gone')",
+    "desc": "An oil drum with holes punched in it, full of wet ash. Somebody left in a hurry, or was in no hurry at all."
+   },
+   {
+    "prop": "banner_ash",
+    "x": 43,
+    "y": 53,
+    "id": "mq_sev_banner",
+    "name": "Pilgrim's banner",
+    "if": "not flag('mq_severin_gone')",
+    "text": "A grey banner on a driftwood pole: a ring of ash on undyed cloth. The Children of Ash plant one wherever a brother means to stay until he has what he came for."
+   },
+   {
+    "prop": "crate",
+    "x": 45,
+    "y": 54,
+    "id": "mq_fish_box",
+    "name": "Fish box",
+    "solid": false,
+    "text": "An upturned fish box. LUNAPARK SEEBAD - FRESH DAILY, in paint a century old."
+   },
+   {
+    "prop": "sack_pile",
+    "x": 45,
+    "y": 49,
+    "id": "mq_nets",
+    "name": "Heap of nets",
+    "text": "Forty fathoms of herring net, mended so often that there is more mending than net."
+   }
+  ]
+ }
+}

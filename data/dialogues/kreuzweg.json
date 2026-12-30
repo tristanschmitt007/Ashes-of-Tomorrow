@@ -229,7 +229,7 @@
    "truth_dumb": {"text": "Weiss opens his mouth. Closes it. Picks up the block, turns it over, finds the two cut wires and the maker's tag, and puts it down again with great care.\n\n\"That,\" he says, \"is, God help me, the clearest technical report this office has received all year.\"", "options": [
      {"text": "TOKENS NOW?", "to": "truth_done", "dumb": true}]},
    "truth_done": {"text": "He writes for some time. When he turns the day book round for you to see, the red line through 03:17 has a note beside it in a clerk's upright hand:\n\n'Line fault, western, not of this station. Keeper not at fault. K.W.'\n\nThe stamp comes down like a small door closing.\n\n\"A hundred and twenty tokens, as agreed. The Marek girl owes nothing.\" He hesitates over the grey block, and pushes it back across the blotter toward you with one finger. \"Take that with you. I do not want to have to enter what is at the other end of the wire.\"", "options": [
-     {"text": "Good day, Tollmaster.", "to": "end", "do": ["quest_set('kw_missing_minute', 100)"]}]},
+     {"text": "Good day, Tollmaster.", "to": "end", "do": ["deed('honour')", "quest_set('kw_missing_minute', 100)"]}]},
    "blame": {"text": "Weiss lays down his pen.\n\n\"You are certain. You will sign to it, as a disinterested party: that the clock was let run down by its keeper.\" He does not sound like a man who has won. \"Once it is stamped, it is so. She will carry four hundred and twelve tokens of debt out of this town on her back.\"", "options": [
      {"text": "I'll sign.", "to": "blame_done", "do": ["quest_set('kw_missing_minute', 120)"]},
      {"text": "No. Let me look again.", "to": "hub"}]},
@@ -673,6 +673,7 @@
      {"text": "...", "to": "hub"}]},
    "first": {"text": "\"Sit down or get out of the light.\"\n\nShe finishes tying off a bandage on a teamster's forearm before she looks at you: a spare, exact woman with instruments in her coat that are a great deal better than this town.\n\n\"You've walked two days on one day's water and you favour the left knee. Twenty tokens and I'll have you fit. Or you can buy what you need and do it badly yourself.\"", "do": ["set_flag('kw_met_falk')"], "options": [
      {"text": "Patch me up.", "to": "heal", "cost": 20},
+     {"text": "It is more than a dressing can mend. Look at all of it.", "if": "injured()", "do": ["clinic()"], "to": "end", "any": true},
      {"text": "Let me see your stock.", "to": "barter"},
      {"text": "YOU DOCTOR? ME GOT OWIE.", "to": "dumbf", "dumb": true},
      {"text": "I'm all right.", "to": "end", "any": true}]},
@@ -680,6 +681,7 @@
      {"text": "THANK DOCTOR.", "to": "hub", "dumb": true, "do": ["heal(30)", "sfx('heal')"]}]},
    "hub": {"text": [{"if": "flag('kw_town_ash')", "text": "\"The sister tells burnt children that their scars are sacraments. I dress the scars regardless. We have agreed to despise each other courteously.\""}, {"if": "flag('kw_till_dead')", "text": "\"They brought the Brenninger boy to me afterwards. I am a physician, not a miracle.\" She washes her hands, which were already clean. \"What do you need?\""}, {"text": "\"What do you need?\""}], "options": [
      {"text": "Patch me up.", "to": "heal", "cost": 20},
+     {"text": "It is more than a dressing can mend. Look at all of it.", "if": "injured()", "do": ["clinic()"], "to": "end", "any": true},
      {"text": "I've taken a dose of something. Rads.", "to": "rad", "cost": 30},
      {"text": "Let me see your stock.", "to": "barter"},
      {"text": "Eisenheim is empty, Doctor. No bodies, no blood. Two hundred people in one night.", "to": "eis", "if": "not flag('kw_told_falk')"},
