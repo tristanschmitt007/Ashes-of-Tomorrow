@@ -6,7 +6,8 @@ signal arrived
 signal step_done
 signal footfall                         # a foot comes down in the walk cycle (frames 0 and 4 of 8): the moment for a step sound
 
-const ANIMS := {"idle": [0, 4, 3.0, true], "walk": [4, 8, 11.0, true], "melee": [12, 4, 10.0, false], "shoot": [16, 3, 9.0, false], "hit": [19, 2, 7.0, false], "death": [21, 5, 8.0, false]}
+const ANIMS := {"idle": [0, 4, 3.0, true], "walk": [4, 8, 11.0, true], "melee": [12, 4, 10.0, false], "shoot": [16, 3, 9.0, false], "hit": [19, 2, 7.0, false], "death": [21, 5, 8.0, false],
+	"graze": [0, 4, 3.0, true]}      # animals whose sheet has a "graze" block in the manifest play that, the others stand
 
 var c: Dictionary = {}                 # character data
 var map                                # MapView
@@ -60,6 +61,8 @@ func _build() -> void:
 		pass
 	var man: Dictionary = DB.manifests["chars"].get(sprite_id, {"frame": 144, "anchor": [72, 112]})
 	_frame = int(man.get("frame", 144))
+	_run = man.get("run", [])
+	_graze = man.get("graze", [])
 	var anchor := Vector2(man["anchor"][0], man["anchor"][1])
 	_body = _mk(sprite_id, anchor)
 	sh.r = _frame * 0.11 * float(c.get("scale", 1.0))
@@ -107,6 +110,9 @@ func rebuild() -> void:
 	_set_frame(f)
 
 var _cur_frame := 0
+var _run: Array = []                    # manifest "run": [first column, frames] of a gallop, used when the actor moves fast
+var _graze: Array = []                  # manifest "graze": [first column, frames]
+const RUN_FROM := 4.0                   # hexes per second from which an animal with a run cycle gallops
 var _walk_fi := -1                      # last frame of the walk cycle that was shown
 const WALK_REF := 3.25                  # hexes per second at which the walk cycle plays at its drawn speed
 func _set_frame(col: int) -> void:
@@ -145,6 +151,8 @@ func _process(dt: float) -> void:
 			else: position = _from.lerp(_to, _mt)
 		return
 	var a: Array = ANIMS[_anim]
+	if _anim == "walk" and moving and _run.size() == 2 and speed * pace >= RUN_FROM: a = [_run[0], _run[1], 12.0, true]
+	elif _anim == "graze" and _graze.size() == 2: a = [_graze[0], _graze[1], 1.5, true]
 	if _anim == "walk" and moving:
 		# the legs keep time with the ground covered: slower when walking or sneaking, quicker when running
 		_t += dt * clampf(speed * pace * (0.55 if sneaking else 1.0) / WALK_REF, 0.6, 1.25)

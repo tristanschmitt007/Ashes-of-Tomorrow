@@ -277,6 +277,24 @@ def save(r):
     y = Z(1.05); m = secs(.5); put(y, latch(r, 520, .12), 0, .7); put(y, osc(118+30*np.minimum(1, tt(m)/.15), 1/np.arange(1, 10), m)*adsr(m, .08, r=.12), .08, .1)
     for i in range(6): put(y, latch(r, 1100, .03), .12+i*.062, .22*r.uniform(.6, 1))
     put(y, blip(hz('A4'), .1, .1), .66, .3); put(y, blip(hz('D5'), .2, .1), .77, .3); return room(y, r, .3, .15)
+# -------- wolves and deer (A40)
+@sfx(-19)
+def wolf_howl(r):
+    """one long level howl: quick rise, long hold with a slow sag, soft fall; a second, lower voice joins late"""
+    def one(f0, d, seed_shift):
+        n = secs(d); u = np.linspace(0, 1, n); f = f0*np.interp(u, [0, .1, .22, .7, .9, 1], [.6, .93, 1., .975, .9, .7])*(1+.003*smooth_rand(r, n, 4))
+        x = glottal(r, f, n, .01, .035, 1.7); y = nrm(morph(x, [(0, U_), (.25, O_), (.8, O_), (1, U_)], .85))
+        return y*np.interp(u, [0, .08, .25, .75, 1], [0, .5, 1, .8, 0])
+    y = Z(4.4); put(y, one(392, 3.2, 0), 0, 1.); put(y, one(311, 2.7, 1), 1.4, .55)
+    return room(lp(y, 3200), r, 2.4, .5, 2400)
+@sfx(-20)
+def wolf_growl(r): d = .95; return room(creature(r, d, 78, [(0, U_), (.45, O_), (1, U_)], ([0, .5, 1], [.92, 1.12, .86]), .7, .35, .7)*adsr(secs(d), .12, r=.4), r, .4, .15)
+@sfx(-17)
+def wolf_yelp(r): d = .3; return room(creature(r, d, 610, [(0, E_), (.4, A_), (1, E_)], ([0, .2, 1], [1.15, 1.5, .7]), .12, .3, 1., False)*adsr(secs(d), .008, r=.2), r, .4, .2)
+@sfx(-19)
+def deer_bleat(r):
+    d = .5; n = secs(d); u = np.linspace(0, 1, n); f = 430*np.interp(u, [0, .2, 1], [.95, 1.1, .82])*(1+.03*np.sin(TAU*24*u*d))
+    x = glottal(r, f, n, .05, .22, 1.); y = nrm(morph(x, [(0, E_), (.5, A_), (1, E_)], 1.25)); return room(sat(y, 1.5)*adsr(n, .02, r=.28), r, .35, .15)
 if __name__ == '__main__':
     import audio_lib as L
     for k in sys.argv[1:] or S:

@@ -542,7 +542,7 @@ func click() -> bool:
 	if m.hover_actor != null:
 		var a = m.hover_actor
 		if a.dead: go_actor(a, 1, func(): m._loot_actor(a))
-		elif a.hostile_now or m.attack_mode: return false
+		elif a.hostile_now or m.attack_mode or a.c.get("prey", false): return false
 		else: go_actor(a, 2, func(): m.talk(a))
 		return true
 	if m.hover_prop != null:

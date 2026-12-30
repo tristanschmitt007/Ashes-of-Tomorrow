@@ -108,6 +108,11 @@ Three limits stand over everything below:
 | Sound and music | Partial | the ids the game plays exist; no pass on mixing |
 | Portraits | Partial | some bosses share the radio portrait |
 | Translation | Open | the game is English only, by decision |
+| Ground from photo scans, compact console, slimmer windows | Done | `tools/art_ph_floors.py`, `tools/art_ui_chrome.py` |
+| Intro slides and one-time tutorial hints | Done | `scripts/ui/intro.gd`, `scripts/systems/hints.gd`, test `t_intro` |
+| Recorded footsteps | Partial | nine surfaces; steps in water have no recording yet |
+| Timed autosave | Done | every five minutes of walking about, besides the one on entering a place; test `t_save` |
+| Wolves and deer | Done | `scripts/world/ext/wildlife.gd`, test `t_wildlife` (93 checks); their calls are synthesised, not recorded |
 
 ## Known loose ends of the building work (wave 4)
 

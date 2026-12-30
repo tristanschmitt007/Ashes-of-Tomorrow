@@ -120,5 +120,17 @@
    "skills": {"rifles": 65, "survival": 80, "stealth": 60, "animals": 65, "melee": 45}, "eq": {"weapon": "rifle_hunting", "armor": "jacket"}, "inv": [["ammo_rifle", [6, 12]], ["meat_dried", [1, 2]], ["antidote", 1, 50], ["water_clean", 1]],
    "team": "neutral", "ai": "guard", "morale": 70, "xp": 110, "tags": ["human", "roots"], "sfx": {"hurt": "hurt_f", "die": "death_f"},
    "barks": ["Take what you need. Count what you take.", "You walk loudly. The forest has opinions about that.", "Leave the old machines buried. They were buried for a reason.", "Grünwehr is not on your map. Keep it that way."],
-   "desc": "Moss-dyed cloak, bark-brown rifle. The Roots plant a tree for every person they bury and are said to be running out of room."}
+   "desc": "Moss-dyed cloak, bark-brown rifle. The Roots plant a tree for every person they bury and are said to be running out of room."},
+ "wolf": {"name": "Wolf", "sprite": "tp_wolf", "portrait": "wolf", "level": 3, "hp_max": 30, "ap_max": 9, "ac_base": 8, "attrs": {"STR": 6, "PER": 8, "END": 6, "AGI": 8, "INT": 3, "CHA": 2},
+   "skills": {"unarmed": 62}, "natural": {"name": "Bite", "dmg": [5, 11], "ap": 4, "skill": "unarmed", "range": 1, "sfx": "wolf_growl"},
+   "flags": ["night_vision"], "team": "beasts", "ai": "beast", "brain": "wolf", "wild": "wolf", "morale": 45, "xp": 60, "tags": ["animal", "beast"], "sfx": {"hurt": "wolf_yelp", "die": "wolf_yelp"}, "loot": "wl_wolf",
+   "desc": "Grey, lean and in no hurry. Wolves came back to the forests the year the fences fell, and they hunt the way they always did: together, from every side, after dark."},
+ "stag": {"name": "Stag", "sprite": "tp_stag", "portrait": "stag", "level": 2, "hp_max": 34, "ap_max": 12, "ac_base": 7, "attrs": {"STR": 7, "PER": 9, "END": 6, "AGI": 9, "INT": 2, "CHA": 3},
+   "skills": {"unarmed": 45}, "natural": {"name": "Antlers", "dmg": [4, 10], "ap": 5, "skill": "unarmed", "range": 1, "sfx": "swing"},
+   "team": "wildlife", "ai": "civilian", "brain": "stag", "wild": "deer", "prey": true, "morale": 10, "xp": 25, "tags": ["animal", "game"], "sfx": {"hurt": "deer_bleat", "die": "deer_bleat"}, "loot": "wl_stag",
+   "desc": "Twelve points and a neck like a gatepost. He will run from you nine times out of ten. Do not be standing in front of him the tenth."},
+ "doe": {"name": "Doe", "sprite": "tp_doe", "portrait": "doe", "level": 1, "hp_max": 20, "ap_max": 12, "ac_base": 9, "attrs": {"STR": 3, "PER": 9, "END": 4, "AGI": 9, "INT": 2, "CHA": 3},
+   "skills": {"unarmed": 20}, "natural": {"name": "Kick", "dmg": [1, 3], "ap": 5, "skill": "unarmed", "range": 1, "sfx": "swing"},
+   "team": "wildlife", "ai": "civilian", "wild": "deer", "prey": true, "morale": 5, "xp": 12, "tags": ["animal", "game"], "sfx": {"hurt": "deer_bleat", "die": "deer_bleat"}, "loot": "wl_doe",
+   "desc": "All ears and long legs. She has heard you already; the only question is whether she has decided what you are."}
 }

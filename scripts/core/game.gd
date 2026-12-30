@@ -273,7 +273,7 @@ func make_char(tpl_id: String) -> Dictionary:
 	var c := {"id": tpl_id, "tpl": tpl_id, "name": t.get("name", tpl_id), "level": int(t.get("level", 1)), "attrs": {}, "skills": t.get("skills", {}).duplicate(),
 		"inv": [], "eq": {}, "statuses": {}, "muts": {}, "perks": t.get("perks", {}).duplicate(), "traits": [], "team": t.get("team", "neutral"), "rad": 0.0}
 	for a in Rules.ATTRS: c["attrs"][a] = int(t.get("attrs", {}).get(a, 5))
-	for k in ["hp_max", "ap_max", "ac_base", "natural", "mods", "flags", "sprite", "portrait", "hair", "hair_color", "ai", "xp", "tags", "sfx", "dialogue", "barter", "scale", "light", "morale", "boss", "tint"]:
+	for k in ["hp_max", "ap_max", "ac_base", "natural", "mods", "flags", "sprite", "portrait", "hair", "hair_color", "ai", "xp", "tags", "sfx", "dialogue", "barter", "scale", "light", "morale", "boss", "tint", "brain", "wild", "prey"]:
 		if t.has(k): c[k] = t[k].duplicate(true) if (t[k] is Dictionary or t[k] is Array) else t[k]
 	for m in t.get("muts", []): c["muts"][m] = {"lvl": 1, "active": true, "spec": ""}
 	var eq: Dictionary = t.get("eq", {})

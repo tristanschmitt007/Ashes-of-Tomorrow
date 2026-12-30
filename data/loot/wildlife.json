@@ -18,5 +18,8 @@
    ["pistol_9mm", 1], ["shotgun_sawn", 1], ["jacket", 2], ["leather_armor", 1], ["tool_kit", 1], ["lockpick", 2, [1, 2]], ["duct_tape", 3, [1, 3]], ["scrap_metal", 2, [2, 6]], ["electronics", 2, [1, 3]],
    ["wire", 2, [2, 5]], ["gears", 2, [1, 3]], ["cloth", 2, [2, 5]], ["leather", 2, [1, 3]], ["book_clockwork", 1]]},
  "wl_apothecary_stock": {"rolls": [6, 9], "always": [["bandage", 3], ["antidote", 1]],
-   "items": [["bandage", 5, [2, 5]], ["medkit", 3, [1, 2]], ["stim", 2], ["antirad", 3, [1, 2]], ["antibiotics", 2], ["painkiller", 4, [1, 3]], ["antidote", 3, [1, 2]], ["vodka", 2], ["water_clean", 3, [1, 3]], ["mut_stabilizer", 2], ["mut_catalyst", 0.6], ["mutagen_raw", 0.5], ["mutagen_survival", 0.2], ["mutagen_regeneration", 0.2]]}
+   "items": [["bandage", 5, [2, 5]], ["medkit", 3, [1, 2]], ["stim", 2], ["antirad", 3, [1, 2]], ["antibiotics", 2], ["painkiller", 4, [1, 3]], ["antidote", 3, [1, 2]], ["vodka", 2], ["water_clean", 3, [1, 3]], ["mut_stabilizer", 2], ["mut_catalyst", 0.6], ["mutagen_raw", 0.5], ["mutagen_survival", 0.2], ["mutagen_regeneration", 0.2]]},
+ "wl_wolf": {"rolls": 2, "items": [["pelt_wolf", 5], ["meat_raw", 4], ["bone", 3, [1, 2]], ["sinew", 2], ["", 2]]},
+ "wl_stag": {"rolls": 2, "items": [["venison", 6, [1, 2]], ["hide_deer", 4], ["sinew", 2], ["bone", 1, [1, 2]]], "always": [["venison", 2], ["antlers", 1]]},
+ "wl_doe": {"rolls": 2, "items": [["venison", 6], ["hide_deer", 4], ["sinew", 2], ["bone", 1], ["", 1]], "always": [["venison", 1]]}
 }

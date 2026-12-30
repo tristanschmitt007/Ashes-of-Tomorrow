@@ -1,7 +1,11 @@
 """Render Tripo animated GLB characters into the game's sprite sheets (see docs/ART_SPEC.md).
 
 usage: python art_tripo_chars.py <glb> <out_id> [height_m] [--frame 144] [--quad] [--yaw deg] [--test]
+       python art_tripo_chars.py <glb> <out_id> --beast --shoulder 0.8 [--frame 176] [--yaw deg]
 Sheet: 8 rows (facing k*45 deg) x 26 columns: idle 0-3, walk 4-11, melee 12-15, shoot 16-18, hit 19-20, death 21-25.
+--beast: a four-legged animal with real clips (idle, walk, run, hit, die and attack or graze). Its sheet has more
+columns, named in the manifest: "run": [26, 6] and, if the model can graze, "graze": [32, 6]. --shoulder scales the
+animal by the height of its back instead of its full height (antlers and a raised head would make it too small).
 """
 import bpy, sys, math, json, os
 import numpy as np
@@ -17,6 +21,7 @@ def opt(name, default=None):
         return args[i + 1] if i + 1 < len(args) and not args[i + 1].startswith('--') else True
     return default
 FRAME = int(opt('--frame', 144)); QUAD = bool(opt('--quad', False)); YAW = float(opt('--yaw', 0)); TEST = bool(opt('--test', False))
+BEAST = bool(opt('--beast', False)); SHOULDER = float(opt('--shoulder', 0))
 STATIC = bool(opt('--static', False))      # model without skeleton (tracked robot, drone, static boss): all motion is synthesised
 HOVER = float(opt('--hover', 0))           # metres above ground (drones)
 STYLE = opt('--style', 'beast')            # beast | machine : flavour of the synthesised attack / death
@@ -109,7 +114,32 @@ else:
     print('hip bone', hipn)
     def bone_pos(name):
         return arm.pose.bones[name].head.copy()
+NCOL = 26
+if BEAST:
+    # The clips are made on the spot, so the animal is placed once, by the box of its standing pose: a lunge or a fall keeps its travel.
+    NCOL += 6 + (6 if 'graze' in acts else 0)
+    HD = 1 if (opt('--sd', False) or FRAME * SS * NCOL > 16384) else SS
+    lo, hi = set_clip('idle'); sc.frame_set(int(lo)); bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get(); pts = []
+    for m in meshes:
+        ev = m.evaluated_get(dg); me = ev.to_mesh()
+        co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co)
+        M = np.array(ev.matrix_world); pts.append(co.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]); ev.to_mesh_clear()
+    P = np.concatenate(pts); lo3, hi3 = P.min(axis=0), P.max(axis=0)
+    ax = 0 if (hi3[0] - lo3[0]) >= (hi3[1] - lo3[1]) else 1
+    mid = (lo3[ax] + hi3[ax]) / 2; ln = hi3[ax] - lo3[ax]
+    back = P[np.abs(P[:, ax] - mid) < ln * 0.14][:, 2].max() - lo3[2]
+    k = (SHOULDER / back) if SHOULDER > 0 else 1.0
+    S *= k
+    BC = Vector(((lo3[0] + hi3[0]) / 2 * k, (lo3[1] + hi3[1]) / 2 * k, lo3[2] * k))
+    print('beast: long axis %s, length %.2f m, back %.2f m, full height %.2f m, columns %d, HD %d' % ('xy'[ax], ln * k, back * k, (hi3[2] - lo3[2]) * k, NCOL, HD))
 def pose(clip, f, yaw_k, extra=None):
+    if BEAST:
+        set_clip(clip); sc.frame_set(int(f), subframe=f - int(f))
+        arm.location = (-BC.x, -BC.y, -BC.z); arm.rotation_euler = (0, 0, 0); arm.scale = (S, S, S)
+        if extra: extra()
+        pivot.rotation_euler = (0, 0, -math.radians(yaw_k * 45) + math.radians(YAW))
+        return
     if STATIC:
         arm.location = (-S * CEN.x, -S * CEN.y, -S * CEN.z + HOVER)
         arm.rotation_euler = (0, 0, 0); arm.scale = (S, S, S)
@@ -147,7 +177,29 @@ def analyse_peak(clip, bone):
 
 plan = []  # (clip, frame, extra)
 has = lambda c: c in acts
-if not QUAD and not STATIC:
+def span(clip, ts, part=1.0):
+    lo, hi = set_clip(clip)
+    return [(clip, lo + (hi - lo) * part * t, None) for t in ts]
+if BEAST:
+    plan += span('idle', (0, .25, .5, .75))
+    plan += span('walk', [i / 8 for i in range(8)], 0.5)            # the clip holds two cycles
+    if has('attack'):
+        plan += span('attack', (.2, .44, .58, .8)); plan += span('attack', (.3, .5, .7))
+    else:
+        # no attack clip (deer): a butt with the lowered head, built from the standing pose
+        lo, hi = set_clip('idle')
+        def butt(p, wind=0.0):
+            def f():
+                arm.rotation_euler = (0, math.radians(10 * p - 6 * wind), 0)
+                arm.location.x += (0.30 * p - 0.10 * wind) * (SHOULDER or height)
+            return f
+        for p, wd in ((0.0, 1.0), (0.6, 0.0), (1.0, 0.0), (0.35, 0.0)): plan.append(('idle', lo, butt(p, wd)))
+        plan += span('idle', (.1, .4, .7))
+    plan += span('hit', (.35, .65))
+    plan += span('die', (.2, .4, .6, .8, 1.0))
+    plan += span('run', [i / 6 for i in range(6)], 0.5)
+    if has('graze'): plan += span('graze', (.08, .22, .4, .55, .7, .9))
+elif not QUAD and not STATIC:
     lo, hi = set_clip('idle')
     for t in (0, 14, 28, 14): plan.append(('idle', lo + t, None))
     a, b = analyse_walk()
@@ -215,7 +267,7 @@ else:
             arm.location.z = -hz() * 0.72 * p
         return f
     for p in (0.25, 0.5, 0.75, 0.95, 1.0): plan.append(('walk', a + (b - a) * (0.1 + 0.2 * p), roll(p)))
-assert len(plan) == 26, len(plan)
+assert len(plan) == NCOL, len(plan)
 
 tmp = '/tmp/tripo_%s.png' % out_id
 def render():
@@ -225,9 +277,9 @@ def render():
     return im if HD == SS else im.resize((FRAME, FRAME), Image.LANCZOS)
 
 dirs = range(8)
-cols = range(26)
+cols = range(NCOL)
 if TEST:
-    cols = [0, 6, 13, 17, 24]
+    cols = [0, 6, 13, 17, 24] + ([27, NCOL - 3] if BEAST else [])
 F2 = FRAME * HD
 sheet = Image.new('RGBA', (F2 * (len(list(cols))), F2 * 8), (0, 0, 0, 0))
 for ci, c in enumerate(cols):
@@ -250,5 +302,8 @@ else:
         fcntl.flock(lk, fcntl.LOCK_EX); man = json.load(open(mp))
         man[out_id] = {'frame': FRAME, 'anchor': list(ANCH), 'layer': 'body', 'bare_head': False, 'flash': False, 'tripo': True}
         if HD > 1: man[out_id]['s'] = HD
+        if BEAST:
+            man[out_id]['run'] = [26, 6]
+            if has('graze'): man[out_id]['graze'] = [32, 6]
         json.dump(man, open(mp, 'w'), indent=1)
 print('done', out_id)

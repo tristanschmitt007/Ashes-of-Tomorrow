@@ -166,7 +166,7 @@ func _a39_prefetch(saved: Dictionary) -> void:
 
 ## Map extensions: every script res://scripts/world/ext/<name>.gd (extends Node) is added as a child named <name>
 ## after the map is built and gets attach(map) called. Order as listed. A missing file is skipped.
-const EXT := ["flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks"]
+const EXT := ["flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife"]
 var ext := {}
 func _load_ext() -> void:
 	for n in EXT:
@@ -570,7 +570,7 @@ func _add_actor(c: Dictionary, hx: Vector2i, placement: Dictionary, face := 2) -
 	_ysort.add_child(a)
 	actors.append(a)
 	if not a.dead: occ[hx] = a
-	a.hostile_now = G.hostile_to_player(c.get("team", "neutral")) and not c.get("surrendered", false)
+	a.hostile_now = G.hostile_to_player(c.get("team", "neutral")) and not c.get("surrendered", false) and not c.get("prey", false)
 	if placement.get("hostile", false): a.hostile_now = true
 	if c.has("light"):
 		var L: Dictionary = c["light"]
@@ -951,6 +951,7 @@ func _explore_ai() -> void:
 				a.set_meta("standoff", n)
 				if n % 5 != 0 or not combat.standoff_over(a): continue
 				a.remove_meta("standoff")
+			if a.has_meta("wl_hold"): continue     # A40: wolves stalk and circle before they come in (ext/wildlife.gd starts their fight)
 			if ext.has("pathing"):                 # A14: sight, hearing by floor noise and the detection meter live in ext/pathing.gd
 				if ext["pathing"].detect(a, party_hexes): return
 				continue
@@ -1093,6 +1094,7 @@ func hover_info() -> Dictionary:
 	if hover_actor != null:
 		var a := hover_actor
 		var info := {"name": a.c.get("name", "?"), "kind": "actor", "hostile": a.hostile_now, "dead": a.dead}
+		if a.c.get("prey", false) and not a.dead and not in_combat: info["name"] = "%s   (game: click to shoot)" % info["name"]
 		if in_combat and a.hostile_now and not a.dead:
 			var d := hex_dist(player.hex, a.hex)
 			var wpn := Rules.weapon(G.player)
@@ -1121,7 +1123,7 @@ func _click() -> void:
 	cam_free = false
 	if in_combat:
 		if not combat.player_turn or combat.busy: return
-		if hover_actor != null and not hover_actor.dead and (hover_actor.hostile_now or attack_mode):
+		if hover_actor != null and not hover_actor.dead and (hover_actor.hostile_now or attack_mode or hover_actor.c.get("prey", false)):
 			combat.player_attack(hover_actor)
 		elif hover_actor != null and hover_actor.dead:
 			if hex_dist(player.hex, hover_actor.hex) <= 1: _loot_actor(hover_actor)
@@ -1135,7 +1137,12 @@ func _click() -> void:
 		var a := hover_actor
 		if a.dead:
 			_go(a.hex, 1, func(): _loot_actor(a))
-		elif a.hostile_now or attack_mode:
+		elif a.hostile_now or attack_mode or a.c.get("prey", false):      # game (deer) is hunted with a plain click
+			if a.c.get("prey", false) and not a.hostile_now and not attack_mode:
+				var why: String = combat.can_attack(player, a)
+				if why != "":
+					G.say("%s Get closer to the %s, and do it quietly." % [why, String(a.c.get("name", "animal")).to_lower()], "bad")
+					return
 			attack_mode = false
 			combat.start(null, true)
 			combat.player_attack(a)
@@ -1432,7 +1439,9 @@ func _on_request(what: String, arg) -> void:
 func refresh_hostility() -> void:
 	for a in actors:
 		if a.dead or a == player: continue
-		a.hostile_now = G.hostile_to_player(a.c.get("team", "neutral")) and not a.c.get("surrendered", false) and not a.c.get("companion", false)
+		# A40: game (deer) is never an enemy, except the one the player is hunting in the fight that is running
+		var hunted: bool = a.c.get("prey", false) and a.hostile_now and combat != null and combat.active and combat.order.has(a)
+		a.hostile_now = hunted or (G.hostile_to_player(a.c.get("team", "neutral")) and not a.c.get("surrendered", false) and not a.c.get("companion", false) and not a.c.get("prey", false))
 
 func toggle_sneak() -> void:
 	player.sneaking = not player.sneaking

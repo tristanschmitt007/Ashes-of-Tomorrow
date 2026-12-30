@@ -149,7 +149,7 @@ func ambush(tgt: Actor) -> bool:
 func _hostile_left() -> bool:
 	for e in combatants("hostile"):
 		if e.c.get("surrendered", false) or e.c.get("unconscious", false): continue
-		if e.c.get("ai_state", "") == "flee" and MapView.hex_dist(e.hex, map.player.hex) > 14: continue
+		if (e.c.get("ai_state", "") == "flee" or e.c.get("prey", false)) and MapView.hex_dist(e.hex, map.player.hex) > 14: continue      # game that got away does not hold a fight
 		return true
 	return false
 
@@ -167,6 +167,7 @@ func stop() -> void:
 			a.c["ap"] = 0
 			a.c["statuses"].erase("defending")
 			if a.has_meta("last_att"): a.remove_meta("last_att")
+			if a.c.get("prey", false): a.hostile_now = false      # A40: a deer that got away is game again, not an enemy
 			_revive(a)
 			a.refresh_bar()
 	order = []
@@ -591,6 +592,7 @@ func attack(att: Actor, tgt: Actor, part := "torso", decisive := false) -> bool:
 func _provoke(tgt: Actor) -> void:
 	## The party attacked someone who was not hostile: their whole team turns on the player.
 	var team: String = tgt.c.get("team", "neutral")
+	if tgt.c.get("prey", false): return              # game: hunting a deer turns nobody against the party
 	if tgt.c.get("unconscious", false):
 		G.karma_add(-5)                              # striking the helpless
 		return

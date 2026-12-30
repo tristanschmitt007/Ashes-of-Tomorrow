@@ -259,7 +259,9 @@ static func _build(rng_seed: int, region_id: String, enc: Dictionary, bare: bool
 	# --- focus point: something to stand around
 	var has_actors: bool = (enc.get("actors", []) as Array).size() > 0
 	var fire := false
-	if kind == "merchant":
+	if String(enc.get("focus", "")) == "none":
+		pass                                         # animals in the open: nothing man-made to stand around
+	elif kind == "merchant":
 		fire = _put(ctx, "campfire", focus.x, focus.y, 0, {}, true)
 		_put_near(ctx, rng, "tent", focus, 3, 5)
 		_put_near(ctx, rng, "crate_large", focus, 2, 3)

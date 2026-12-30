@@ -866,5 +866,61 @@
   "bare_head": false,
   "flash": false,
   "tripo": true
+ },
+ "tp_wolf": {
+  "frame": 176,
+  "anchor": [
+   88,
+   137
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2,
+  "run": [
+   26,
+   6
+  ]
+ },
+ "tp_stag": {
+  "frame": 208,
+  "anchor": [
+   104,
+   162
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2,
+  "run": [
+   26,
+   6
+  ],
+  "graze": [
+   32,
+   6
+  ]
+ },
+ "tp_doe": {
+  "frame": 176,
+  "anchor": [
+   88,
+   137
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2,
+  "run": [
+   26,
+   6
+  ],
+  "graze": [
+   32,
+   6
+  ]
  }
 }

@@ -1,6 +1,8 @@
 """Render a green-phosphor CRT portrait (192x192) from a Tripo biped model.
 
 usage: python art_tripo_portraits.py <animated glb> <portrait id> [--yaw 25] [--zoom 0.62] [--up 0.07] [--test]
+       animals: [--bone tripo::Head_0] name of the head bone, [--height 0.9] full height in metres (default 1.78, a person),
+                [--turn -90] turns a model that does not look along +X, [--fwd 0.1] moves the aim along the muzzle
 -> assets/portraits/<id>.png   (dark screen, green monochrome face, scanlines)
 """
 import bpy, sys, os, math
@@ -12,6 +14,8 @@ glb, pid = args[0], args[1]
 def opt(name, default):
     return float(args[args.index(name) + 1]) if name in args else default
 YAW = opt('--yaw', 25.0); ZOOM = opt('--zoom', 0.47); UP = opt('--up', 0.045); TEST = '--test' in args
+HEIGHT = opt('--height', 1.78); TURN = opt('--turn', 0.0); FWD = opt('--fwd', 0.0)
+BONE = args[args.index('--bone') + 1] if '--bone' in args else 'Head'
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 bpy.ops.wm.read_factory_settings(use_empty=True)
 bpy.ops.import_scene.gltf(filepath=glb)
@@ -29,13 +33,13 @@ if ad:
     sc.frame_set(int(a.frame_range[0]) + 6)
 bpy.context.view_layer.update()
 zs = [(m.matrix_world @ Vector(c)).z for m in meshes for c in m.bound_box]
-S = 1.78 / (max(zs) - min(zs))
-hb = arm.pose.bones['Head']
+S = HEIGHT / (max(zs) - min(zs))
+hb = arm.pose.bones[BONE]
 head = (arm.matrix_world @ hb.head) * S
 top = (arm.matrix_world @ hb.tail) * S
 arm.scale = tuple(v * S for v in arm.scale); arm.location = arm.location * S
 bpy.context.view_layer.update()
-target = head + Vector((0, 0, UP))
+target = head + Vector((math.cos(math.radians(TURN)) * FWD, -math.sin(math.radians(TURN)) * FWD, UP))      # TURN: the model looks along another axis, so camera and lamps go round it
 for mat in bpy.data.materials:
     if mat.use_nodes:
         for n in mat.node_tree.nodes:
@@ -46,13 +50,13 @@ sc.render.resolution_x = sc.render.resolution_y = 384; sc.render.film_transparen
 sc.view_settings.view_transform = 'Standard'
 cd = bpy.data.cameras.new('c'); cam = bpy.data.objects.new('c', cd); sc.collection.objects.link(cam); sc.camera = cam
 cd.type = 'ORTHO'; cd.ortho_scale = ZOOM
-yaw = math.radians(YAW)
+yaw = math.radians(YAW + TURN)
 d = Vector((math.cos(yaw), -math.sin(yaw), 0.10)).normalized()
 cam.location = target + d * 5
 cam.rotation_euler = (-d).to_track_quat('-Z', 'Y').to_euler()
 def sun(rot, energy, col, angle):
     l = bpy.data.lights.new('s', 'SUN'); l.energy = energy; l.color = col; l.angle = math.radians(angle)
-    o = bpy.data.objects.new('s', l); sc.collection.objects.link(o); o.rotation_euler = [math.radians(a) for a in rot]
+    o = bpy.data.objects.new('s', l); sc.collection.objects.link(o); o.rotation_euler = [math.radians(a) for a in (rot[0], rot[1], rot[2] - TURN)]
 sun((55, 0, 150), 4.2, (1, 1, 1), 12)      # hard key from upper left front
 sun((70, 0, 20), 0.5, (1, 1, 1), 40)       # weak fill
 sun((-50, 0, -70), 1.6, (1, 1, 1), 20)     # rim from behind
