@@ -98,8 +98,7 @@ def ui_error(r): return lp(sat(put(put(Z(.36), tone(155, .13, 1/np.arange(1, 14)
 def ui_open(r): return room(put(put(put(Z(.38), whoosh(r, .28, 300, 1800), 0, 1.2), latch(r, 520, .15), .2, .7), blip(740, .06), .27, .12), r, .2, .15)
 @sfx(-19)
 def ui_close(r): return room(put(put(Z(.32), whoosh(r, .2, 1100, 350), 0, 1.), latch(r, 380, .18), .14, .9), r, .2, .15)
-for _k in ('dirt', 'metal', 'concrete', 'wood'):
-    for _i in (1, 2, 3): S[f'step_{_k}{_i}'] = lambda r, k=_k: step(r, k); LV[f'step_{_k}{_i}'] = -22
+# Footsteps are no longer synthesised: they are recordings, prepared by tools/audio_steps.py (step_<surface><n>.ogg).
 @sfx(-13)
 def shot_pistol(r): return gun(r, 1.1, 1., 260, 75, .22, .7)
 @sfx(-12)

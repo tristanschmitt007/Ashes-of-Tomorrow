@@ -1,5 +1,5 @@
 extends Node
-## Screenshot harness:  godot --path . -- --test=shot --map=eisenheim --at=31,27 --hour=5.5 --zoom=1 --out=/tmp/shot.png [--site=<location id>] [--weather=rain] [--win=inventory] [--wait=1.5]
+## Screenshot harness:  godot --path . -- --test=shot --map=eisenheim --at=31,27 --hour=5.5 --zoom=1 --out=/tmp/shot.png [--site=<location id>] [--weather=rain] [--win=inventory] [--wait=1.5] [--nohud=1] [--hints=1]
 var main
 
 func _arg(name: String, default := "") -> String:
@@ -9,6 +9,7 @@ func _arg(name: String, default := "") -> String:
 
 func _ready() -> void:
 	await get_tree().process_frame
+	Hints.muted = _arg("hints", "0") != "1"      # --hints=1: let the tutorial hints appear in the picture
 	var ch := {"name": "Kessler", "background": "watchman", "tags": ["pistols", "medicine", "persuasion"]}
 	G.reset()
 	G.state["player"] = G.new_player(ch)
@@ -33,6 +34,10 @@ func _ready() -> void:
 	if _arg("keep", "0") == "0": gs.close_window()
 	if _arg("do") != "": G.run(_arg("do").split(";"))
 	if _arg("win") != "": gs.open_window(_arg("win"))
+	if _arg("nohud", "0") == "1":      # a clean picture of the world (intro slides, key art): no console, no quest markers
+		gs.hud.visible = false
+		var qm = m.ext.get("questmarks")
+		if qm != null and qm.get("_layer") != null: qm._layer.visible = false
 	# No GPU on the build machine: draw nothing while waiting, then a few real frames for the picture.
 	# The wait is a real-time timer, so no --fixed-fps is needed; remove this switch if the game ever gets GPU particles.
 	RenderingServer.render_loop_enabled = false

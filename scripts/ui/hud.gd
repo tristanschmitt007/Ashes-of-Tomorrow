@@ -22,8 +22,6 @@ var _mut_bar = null      # A08: mutation bar and runtime
 var _tip: Label
 var _tip_panel: PanelContainer
 var _clock: Label
-var _needle_hp: TextureRect
-var _needle_rad: TextureRect
 var _btn := {}
 var _banner: Label
 var _banner_sub: Label
@@ -31,6 +29,11 @@ var _level_btn: Button
 var quest_tracker: Control      # A28: scripts/systems/quests.gd, class Tracker
 var _lines := 0
 var _aim: Button
+var _ap_lbl: Label
+
+## The console is a centred strip: the world stays visible left and right of it.
+const BAR_W := 1296
+const BAR_H := 104
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -38,95 +41,84 @@ func _ready() -> void:
 	theme = UI.theme
 	_bar = Control.new()
 	_bar.anchor_left = 0.5; _bar.anchor_right = 0.5; _bar.anchor_top = 1.0; _bar.anchor_bottom = 1.0
-	_bar.offset_left = -800; _bar.offset_right = 800; _bar.offset_top = -150; _bar.offset_bottom = 0
+	_bar.offset_left = -BAR_W / 2.0; _bar.offset_right = BAR_W / 2.0; _bar.offset_top = -BAR_H; _bar.offset_bottom = 0
 	add_child(_bar)
 	var bg := TextureRect.new()
-	bg.texture = DB.tex("ui/hud_bar.png")
+	bg.texture = DB.tex("ui/hud_bar2.png")
 	bg.mouse_filter = Control.MOUSE_FILTER_STOP
 	_bar.add_child(bg)
-	# --- health well 16,14,250,122
-	_portrait = UI.icon_rect(null, 100)
-	_portrait.position = Vector2(24, 24); _portrait.size = Vector2(100, 100)
+	# --- vitals screen 8,9,326,86: portrait, name, health, experience, statuses; needs on its right side
+	_portrait = UI.icon_rect(null, 70)
+	_portrait.position = Vector2(15, 14); _portrait.size = Vector2(70, 70)
 	_bar.add_child(_portrait)
-	_name = UI.label("", 18, UI.GREEN, "condb"); _name.position = Vector2(132, 20); _name.size = Vector2(130, 22); _name.clip_text = true
+	_name = UI.label("", 16, UI.GREEN, "condb"); _name.position = Vector2(95, 11); _name.size = Vector2(130, 20); _name.clip_text = true
 	_bar.add_child(_name)
-	_hp = UI.label("", 15); _hp.position = Vector2(132, 44)
+	_hp = UI.label("", 14); _hp.position = Vector2(95, 31)
 	_bar.add_child(_hp)
-	_hp_bar = UI.bar(Color("c23a2a"), Vector2(124, 12)); _hp_bar.position = Vector2(132, 66); _hp_bar.size = Vector2(124, 12)
+	_hp_bar = UI.bar(Color("c23a2a"), Vector2(128, 10)); _hp_bar.position = Vector2(95, 52); _hp_bar.size = Vector2(128, 10)
+	_hp_bar.tooltip_text = "Health"
 	_bar.add_child(_hp_bar)
-	_xp_bar = UI.bar(Color("8a6ad0"), Vector2(124, 6)); _xp_bar.position = Vector2(132, 82); _xp_bar.size = Vector2(124, 6)
+	_xp_bar = UI.bar(Color("8a6ad0"), Vector2(128, 5)); _xp_bar.position = Vector2(95, 65); _xp_bar.size = Vector2(128, 5)
 	_xp_bar.tooltip_text = "Experience"
 	_bar.add_child(_xp_bar)
-	_status = UI.hbox(2); _status.position = Vector2(132, 96); _status.size = Vector2(124, 28)
+	_status = UI.hbox(2); _status.position = Vector2(95, 72); _status.size = Vector2(128, 20)
 	_bar.add_child(_status)
-	# --- log well 282,14,420,122
-	_log = UI.rich("", 15, false)
-	_log.position = Vector2(292, 22); _log.size = Vector2(400, 106)
+	# --- log screen 342,9,362,86
+	_log = UI.rich("", 14, false)
+	_log.position = Vector2(351, 15); _log.size = Vector2(346, 75)
+	_log.add_theme_constant_override("line_separation", 2)
 	_log.scroll_following = true
 	_log.mouse_filter = Control.MOUSE_FILTER_STOP
 	_bar.add_child(_log)
-	# --- weapon well 718,14,300,122
+	# --- weapon screen 712,9,240,86
 	var wb := Button.new()
 	wb.flat = true; wb.focus_mode = Control.FOCUS_NONE
-	wb.position = Vector2(722, 18); wb.size = Vector2(292, 114)
+	wb.position = Vector2(714, 11); wb.size = Vector2(236, 82)
 	wb.tooltip_text = "Click: switch weapon (X)   R: reload"
 	wb.pressed.connect(func():
 		G.swap_weapons(G.player)
 		if map and map.player: map.player.rebuild())
 	_bar.add_child(wb)
-	_w_icon = UI.icon_rect(null, 80); _w_icon.position = Vector2(730, 32); _w_icon.size = Vector2(80, 80)
+	_w_icon = UI.icon_rect(null, 64); _w_icon.position = Vector2(720, 20); _w_icon.size = Vector2(64, 64)
 	_bar.add_child(_w_icon)
-	_w_name = UI.label("", 18, UI.GREEN, "condb"); _w_name.position = Vector2(818, 24); _w_name.size = Vector2(194, 44); _w_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_w_name = UI.label("", 15, UI.GREEN, "condb"); _w_name.position = Vector2(790, 12); _w_name.size = Vector2(156, 38); _w_name.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_w_name.add_theme_constant_override("line_spacing", -2); _w_name.clip_text = true
 	_bar.add_child(_w_name)
-	_w_info = UI.label("", 14, UI.GREEN_DIM); _w_info.position = Vector2(818, 72)
+	_w_info = UI.label("", 13, UI.GREEN_DIM); _w_info.position = Vector2(790, 52)
 	_bar.add_child(_w_info)
-	_w_ammo = UI.label("", 16, UI.AMBER); _w_ammo.position = Vector2(818, 98)
+	_w_ammo = UI.label("", 15, UI.AMBER); _w_ammo.position = Vector2(790, 70)
 	_bar.add_child(_w_ammo)
-	# --- AP lamps 1034,14,280,34
+	# --- action point strip 960,9,328,26
 	for i in 12:
 		var t := TextureRect.new()
 		t.texture = DB.tex("ui/ap_lamp_off.png")
-		t.position = Vector2(1042 + i * 22.5, 20)
+		t.position = Vector2(965 + i * 22, 11)
 		t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_bar.add_child(t)
 		_lamps.append(t)
-	# --- buttons 1034,56,280,80
-	var defs := [["INV", "inventory", "Inventory (I)"], ["CHAR", "character", "Character (C)"], ["MUT", "mutations", "Mutations (M)"], ["LOG", "journal", "Journal (J)"], ["MAP", "automap", "Map (Tab)"],
-		["SNEAK", "_sneak", "Sneak (S)"], ["AIM", "_aim", "FOCUS targeting: pick body parts (V)"], ["TURN", "_end", "End turn (Space)"], ["FLEE", "_flee", "Leave combat"], ["MENU", "pause", "Menu (Esc)"]]
+	_ap_lbl = UI.label("", 13, UI.GREEN_DIM, "condb"); _ap_lbl.position = Vector2(1234, 13); _ap_lbl.size = Vector2(50, 18)
+	_ap_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_bar.add_child(_ap_lbl)
+	# --- keys 960,39,328,56: two rows of six
+	var defs := [["INV", "inventory", "Inventory (I)"], ["CHAR", "character", "Character (C)"], ["MUT", "mutations", "Mutations (M)"], ["LOG", "journal", "Journal (J)"], ["MAP", "automap", "Map (Tab)"], ["REST", "rest", "Sleep or wait (T)"],
+		["SNEAK", "_sneak", "Sneak (S)"], ["AIM", "_aim", "FOCUS targeting: pick body parts (V)"], ["TURN", "_end", "End turn (Space)"], ["FLEE", "_flee", "Leave combat"], ["MED", "medical", "Injuries, sickness and treatment (H)"], ["MENU", "pause", "Menu (Esc)"]]
 	for i in defs.size():
 		var d: Array = defs[i]
 		var b := UI.button(d[0], _press.bind(d[1]), 0, d[2])
-		b.add_theme_font_size_override("font_size", 15)
-		b.add_theme_stylebox_override("normal", UI.sb("button_normal", 12, 2))
-		b.add_theme_stylebox_override("hover", UI.sb("button_hover", 12, 2))
-		b.add_theme_stylebox_override("pressed", UI.sb("button_pressed", 12, 2))
-		b.add_theme_stylebox_override("disabled", UI.sb("button_disabled", 12, 2))
-		b.position = Vector2(1040 + (i % 5) * 54, 60 + (i / 5) * 37)
-		b.size = Vector2(52, 34)
+		b.add_theme_font_size_override("font_size", 14)
+		b.add_theme_stylebox_override("normal", UI.sb("button_normal", 12, 1))
+		b.add_theme_stylebox_override("hover", UI.sb("button_hover", 12, 1))
+		b.add_theme_stylebox_override("pressed", UI.sb("button_pressed", 12, 1))
+		b.add_theme_stylebox_override("disabled", UI.sb("button_disabled", 12, 1))
+		b.position = Vector2(962 + (i % 6) * 54, 41 + (i / 6) * 27)
+		b.size = Vector2(52, 25)
 		_bar.add_child(b)
 		_btn[d[1]] = b
 	_aim = _btn["_aim"]
-	# --- gauges 1330,14,254,122
-	for i in 2:
-		var gx := 1338 + i * 124
-		var dial := TextureRect.new()
-		dial.texture = DB.tex("ui/gauge.png"); dial.position = Vector2(gx, 16); dial.flip_h = i == 1
-		dial.mouse_filter = Control.MOUSE_FILTER_STOP
-		dial.tooltip_text = "Condition" if i == 0 else "Radiation"
-		_bar.add_child(dial)
-		var nd := TextureRect.new()
-		nd.texture = DB.tex("ui/needle.png"); nd.position = Vector2(gx, 16); nd.pivot_offset = Vector2(55, 55)
-		nd.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_bar.add_child(nd)
-		if i == 0: _needle_hp = nd
-		else: _needle_rad = nd
-		var cap := UI.label("VITA" if i == 0 else "RAD", 12, UI.BRASS, "condb")
-		cap.position = Vector2(gx + 40, 120)
-		_bar.add_child(cap)
 	# --- mutation indicators above the bar
 	_muts = UI.hbox(4)
 	_muts.anchor_left = 0.5; _muts.anchor_right = 0.5; _muts.anchor_top = 1.0; _muts.anchor_bottom = 1.0
-	_muts.offset_left = -790; _muts.offset_top = -196; _muts.offset_right = -400; _muts.offset_bottom = -156
+	_muts.offset_left = -BAR_W / 2.0 + 8; _muts.offset_top = -BAR_H - 46; _muts.offset_right = -200; _muts.offset_bottom = -BAR_H - 6
 	add_child(_muts)
 	_muts.visible = false
 	_mut_bar = G.Mut.new()      # A08: stability chip and ability buttons (scripts/systems/mutations.gd, instance part)
@@ -257,7 +249,7 @@ func refresh() -> void:
 	var inst = Rules.weapon_inst(p)
 	_w_name.text = String(w["name"]).to_upper()
 	_w_icon.texture = DB.icon(inst["id"]) if inst != null else DB.tex("ui/icons/knuckles.png")
-	_w_info.text = "DMG %d-%d  AP %d  RNG %d" % [w["dmg"][0], w["dmg"][1], w["ap"], w["range"]]
+	_w_info.text = "DMG %d-%d AP %d RNG %d" % [w["dmg"][0], w["dmg"][1], w["ap"], w["range"]]
 	if inst != null and String(w["ammo"]) != "":
 		_w_ammo.text = "%d / %d   %s x%d" % [int(inst.get("ammo", 0)), int(w["mag"]), DB.item(w["ammo"]).get("short", DB.item(w["ammo"]).get("name", "")), G.count_item(p, w["ammo"])]
 	else:
@@ -272,13 +264,13 @@ func refresh() -> void:
 	_btn["_end"].disabled = not (combat and map.combat.player_turn and not map.combat.busy)
 	_btn["_flee"].disabled = not combat
 	_btn["_sneak"].disabled = combat
-	_needle_hp.rotation = deg_to_rad(lerpf(-120.0, 120.0, clampf(float(p["hp"]) / mhp, 0.0, 1.0)))
-	_needle_rad.rotation = deg_to_rad(lerpf(-120.0, 120.0, clampf(float(p.get("rad", 0)) / 600.0, 0.0, 1.0)))
+	_ap_lbl.text = "AP %d/%d" % [ap, mx] if combat else "AP %d" % mx
+	_ap_lbl.add_theme_color_override("font_color", UI.GREEN if combat else UI.GREEN_DIM)
 	for ch in _status.get_children(): ch.queue_free()
 	for s in p["statuses"]:
 		var t := DB.tex("ui/status/%s.png" % DB.statuses.get(s, {}).get("icon", s))
 		if t == null or _a10_skip(s): continue      # A10: hunger, thirst and fatigue have their own indicators
-		var ic := UI.icon_rect(t, 26)
+		var ic := UI.icon_rect(t, 20)
 		ic.mouse_filter = Control.MOUSE_FILTER_STOP
 		ic.tooltip_text = "%s\n%s" % [DB.statuses.get(s, {}).get("name", s.capitalize()), DB.statuses.get(s, {}).get("desc", "")]
 		_status.add_child(ic)
@@ -292,41 +284,35 @@ func refresh() -> void:
 ## absorbed dose (with a Geiger counter also the rate of the place). REST (T) and MED (H) open the two survival windows.
 var _a10 := {}
 func _a10_build() -> void:
-	var box := UI.hbox(6)
-	box.anchor_left = 0.5; box.anchor_right = 0.5; box.anchor_top = 1.0; box.anchor_bottom = 1.0
-	box.offset_left = 240; box.offset_right = 792; box.offset_top = -188; box.offset_bottom = -156
-	box.alignment = BoxContainer.ALIGNMENT_END
+	## Lives in the right part of the vitals screen: three small reserve bars and the dose. REST and MED are keys of the console.
+	var box := Control.new()
+	box.position = Vector2(234, 12); box.size = Vector2(94, 80)
 	box.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(box)
+	_bar.add_child(box)
 	_a10["box"] = box
+	var row := 0
 	for d in [["food", "FOOD", "Food. Eat before hunger starts to cost you strength."], ["water", "WATER", "Water. Runs down faster than food."], ["rest", "REST", "Rest. Sleep fills it (T); a bed does it best."], ["rad", "RAD 0", ""]]:
-		var cell := PanelContainer.new()
-		cell.add_theme_stylebox_override("panel", UI.flat(Color(0.02, 0.06, 0.03, 0.88), UI.GREEN_DARK, 1, 5))
+		var cell := Control.new()
+		cell.position = Vector2(0, row * 19); cell.size = Vector2(94, 18)
 		cell.mouse_filter = Control.MOUSE_FILTER_STOP
-		var row := UI.hbox(5)
-		var l := UI.label(d[1], 14, UI.GREEN_DIM, "condb")
-		row.add_child(l)
+		row += 1
+		var l := UI.label(d[1], 13, UI.GREEN_DIM, "condb")
+		l.position = Vector2(0, 0); l.size = Vector2(94 if d[0] == "rad" else 42, 18)
+		l.clip_text = true
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		cell.add_child(l)
 		var e := {"cell": cell, "label": l, "name": d[1], "tip": d[2], "stage": -1}
 		if d[0] != "rad":
-			var b := UI.bar(UI.GREEN_DIM, Vector2(46, 8))
+			var b := UI.bar(UI.GREEN_DIM, Vector2(46, 7))
 			b.max_value = 100
-			b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+			b.position = Vector2(44, 6); b.size = Vector2(46, 7)
 			b.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			row.add_child(b)
+			cell.add_child(b)
 			e["bar"] = b
-		cell.add_child(row)
 		box.add_child(cell)
 		_a10[d[0]] = e
-	for d in [["rest_btn", "REST", "rest", "Sleep or wait (T)"], ["med_btn", "MED", "medical", "Injuries, sickness and treatment (H)"]]:
-		var b := UI.button(d[1], _a10_open.bind(d[2]), 0, d[3])
-		b.add_theme_font_size_override("font_size", 15)
-		for sn in ["normal", "hover", "pressed", "disabled"]: b.add_theme_stylebox_override(sn, UI.sb("button_" + sn, 12, 3))
-		b.custom_minimum_size = Vector2(56, 30)
-		box.add_child(b)
-		_a10[d[0]] = b
-
-func _a10_open(win: String) -> void:
-	if gs != null and map != null: gs.open_window(win)
+	_a10["rest_btn"] = _btn["rest"]
+	_a10["med_btn"] = _btn["medical"]
 
 func _a10_skip(s: String) -> bool:
 	var sd = DB.statuses.get(s, {}).get("sv")

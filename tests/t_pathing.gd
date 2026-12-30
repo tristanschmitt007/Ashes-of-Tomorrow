@@ -164,7 +164,7 @@ func s_floors() -> void:
 		ok(not d.is_empty() and String(d.get("name", "")) != "" and d.has("move") and d.has("ap") and d.has("noise") and d.get("soil") is bool, "floor '%s' has name, move, ap, noise, soil" % id)
 		if d.is_empty(): continue
 		ok(float(d["move"]) >= 0.5 and float(d["move"]) <= 3.0 and float(d["ap"]) >= 0.5 and float(d["ap"]) <= 3.0 and float(d["noise"]) >= 0.0 and float(d["noise"]) <= 2.0, "floor '%s' has values in range" % id)
-		ok(["dirt", "concrete", "metal", "wood"].has(String(d.get("step", "dirt"))), "floor '%s' has a step sound that exists" % id)
+		ok(Audio.step_count(String(d.get("step", "dirt"))) >= 3, "floor '%s' has a step sound with at least three recordings (%s)" % [id, d.get("step", "dirt")])
 	ok(float(fl["mud"]["ap"]) == 2.0 and float(fl["rubble"]["ap"]) == 2.0 and float(fl["swamp_mud"]["ap"]) >= 2.0, "mud, rubble and swamp cost 2 AP a hex")
 	ok(float(fl["asphalt"]["ap"]) < 1.0 and float(fl["cobble"]["ap"]) < 1.0 and float(fl["asphalt"]["move"]) < 1.0, "roads are fast")
 	ok(not fl["water"].get("walk", true), "deep water is not walkable")
@@ -244,7 +244,34 @@ func s_terrain() -> void:
 	var ratio: float = times["mud"] / maxf(0.001, times["road"])
 	ok(ratio > 1.5 and ratio < 2.6, "mud takes about twice as long as road (%.2f s against %.2f s, factor %.2f)" % [times["mud"], times["road"], ratio])
 	notes.append("real time: 6 hexes of road %.2f s, of mud %.2f s at speed 4 (factor %.2f)" % [times["road"], times["mud"], ratio])
-	ok(px.step_sound("metal_grate") == "metal" and px.step_sound("wood_planks") == "wood" and px.step_sound("mud") == "dirt", "step sounds come from floors.json")
+	ok(px.step_sound("metal_grate") == "metal" and px.step_sound("wood_planks") == "wood" and px.step_sound("mud") == "mud" and px.step_sound("dirt") == "dirt" and px.step_sound("gravel") == "gravel" and px.step_sound("snow") == "snow", "step sounds come from floors.json")
+	# footfalls: the step sound follows the walk cycle (two per cycle of eight frames), quicker when running than when walking
+	var falls := [0]
+	var count := func(): falls[0] += 1
+	p.footfall.connect(count)
+	var rate := {}
+	for g in ["run", "walk"]:
+		if px.gait() != g: px.toggle_gait()
+		p.teleport(Vector2i(2, 12))
+		var fp: Array = m.find_path(Vector2i(2, 12), Vector2i(14, 12), p)
+		p.speed = px.RUN_SPEED
+		falls[0] = 0
+		var ft := 0.0
+		var frames_ok := true
+		p.walk(fp)
+		while not still() and ft < 30.0:
+			var before: int = falls[0]
+			await get_tree().process_frame
+			ft += get_process_delta_time()
+			if falls[0] > before and p._anim == "walk" and (p._cur_frame - 4) % 4 != 0: frames_ok = false
+		rate[g] = falls[0] / maxf(0.001, ft)
+		ok(falls[0] >= 4 and frames_ok, "%s: %d footfalls on twelve hexes, each on a frame where a foot comes down" % [g, falls[0]])
+	if px.gait() != "run": px.toggle_gait()
+	p.footfall.disconnect(count)
+	ok(rate["run"] > rate["walk"] * 1.15 and rate["run"] < 4.6 and rate["walk"] > 1.5, "running steps come faster than walking steps (%.1f against %.1f a second)" % [rate["run"], rate["walk"]])
+	notes.append("footfalls: %.1f a second running, %.1f walking" % [rate["run"], rate["walk"]])
+	for sf in ["concrete", "dirt", "grass", "gravel", "metal", "wood", "carpet", "mud", "snow"]:
+		ok(Audio.step_count(sf) >= 3, "surface %s has %d step recordings" % [sf, Audio.step_count(sf)])
 
 # ================================================================ combat: action points by terrain
 func s_combat() -> void:

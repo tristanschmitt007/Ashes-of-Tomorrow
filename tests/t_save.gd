@@ -420,7 +420,7 @@ func _t_windows():
 # ---------------------------------------------------------------- 4. settings
 func _t_settings(keep: Dictionary):
 	print("== settings")
-	var want := {"music": 0.25, "sfx": 0.5, "amb": 0.0, "survival": 2, "combat": 0, "permadeath_companions": true, "fullscreen": not keep["fullscreen"], "grade": false, "text_speed": 2, "flora": 1}
+	var want := {"music": 0.25, "sfx": 0.5, "amb": 0.0, "survival": 2, "combat": 0, "permadeath_companions": true, "fullscreen": not keep["fullscreen"], "grade": false, "text_speed": 2, "flora": 1, "hints": false}
 	G.settings = want.duplicate()
 	G.save_settings(SET)
 	G.settings = keep.duplicate(true)

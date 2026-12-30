@@ -9,20 +9,19 @@ def ctx(w, h, m=None, seed=1):
     return yy, xx, dict(period=per, off=(m * S, m * S) if m else (0, 0), seed=seed)
 
 def panel():
+    """Window frame: a slim gunmetal rim (12 px) around a dark plate. 9-slice margin stays 32."""
     w = h = 192; yy, xx, k = ctx(w, h, 32, 11)
-    d = chbox(yy, xx, 1 * S, 1 * S, (w - 2) * S, (h - 2) * S, 12 * S)
-    di = chbox(yy, xx, 25 * S, 25 * S, (w - 50) * S, (h - 50) * S, 5 * S)
-    H = 4.5 * S * bevel(d, 4 * S)
-    dm = chbox(yy, xx, 19 * S, 19 * S, (w - 38) * S, (h - 38) * S, 7 * S)
-    g = chbox(yy, xx, 8.5 * S, 8.5 * S, (w - 17) * S, (h - 17) * S, 9 * S)
-    H -= 1.1 * S * np.exp(-(g / (.7 * S)) ** 2)                    # machined groove
-    H += 1.6 * S * ss(1.2 * S, -1.2 * S, dm)                        # inner raised lip
-    H -= 6.5 * S * ss(1.3 * S, -1.8 * S, di)                        # recessed centre
-    pts = [(x * S, y * S) for x in (15.5, w - 15.5) for y in (15.5, h - 15.5)]
-    for i, (x, y) in enumerate(pts): H = rivet(H, yy, xx, x, y, 4.6 * S, slot=.5 + i * 1.1)
-    fr = steel(H, rust=.52, base=(76, 70, 60), drips=dripmask(yy, xx, pts, S, .9, 10), S=S, **k)
+    d = chbox(yy, xx, 1 * S, 1 * S, (w - 2) * S, (h - 2) * S, 8 * S)
+    di = chbox(yy, xx, 12 * S, 12 * S, (w - 24) * S, (h - 24) * S, 4 * S)
+    H = 3.6 * S * bevel(d, 3 * S)
+    g = chbox(yy, xx, 5.5 * S, 5.5 * S, (w - 11) * S, (h - 11) * S, 6 * S)
+    H -= .8 * S * np.exp(-(g / (.5 * S)) ** 2)                     # machined groove
+    H -= 5.5 * S * ss(1.0 * S, -1.6 * S, di)                        # recessed centre
+    pts = [(x * S, y * S) for x in (7.2, w - 7.2) for y in (7.2, h - 7.2)]
+    for i, (x, y) in enumerate(pts): H = rivet(H, yy, xx, x, y, 2.3 * S, slot=.5 + i * 1.1)
+    fr = steel(H, rust=.25, base=(62, 62, 58), drips=dripmask(yy, xx, pts, S, .5, 6), S=S, **k)
     k2 = dict(k); k2["seed"] = 31
-    ce = steel(H, rust=.08, base=(37, 34, 30), S=S, spec=.10, scr=14, wear=.3, **k2) * .82
+    ce = steel(H, rust=.05, base=(31, 31, 28), S=S, spec=.10, scr=14, wear=.3, **k2) * .82
     rgb = mix(fr, ce, ss(.8 * S, -.8 * S, di + 1 * S))
     save(down(rgb, ss(.5 * S, -.5 * S, d), S), "panel.png")
 
@@ -283,7 +282,52 @@ def hud():
     rgb = mix(rgb, steel(Hc, seed=251, rust=.35, base=(96, 88, 72), S=S, scr=60), cm)
     save(down(rgb, a, S), "hud_bar.png"); S = S0
 
-GROUPS = dict(panel=panel, inset=inset, screen=screen, tooltip=tooltip, buttons=buttons, tabs=tabs, slots=slots, small=small, gauge=gauge, hud=hud)
+def glass_green(yy, xx, x, y, w, h, r, seed, glow=1.):
+    """dark green phosphor glass for a rect; returns rgb and its sdf"""
+    d = rbox(yy, xx, x, y, w, h, r); n = noise(yy.shape, 2 * S, seed) * .5 + noise(yy.shape, .6 * S, seed + 1) * .5
+    v = ss(0, 30 * S, -d)
+    base = mix(C(3, 8, 5), C(8, 25, 15), v * glow)
+    scan = .91 + .09 * np.cos(2 * np.pi * yy / (2 * S))
+    c = base * (scan * (1 + .05 * n))[..., None]
+    rim = np.exp(-((d + 1.5 * S) / (1.0 * S)) ** 2) * ss(.2, -1, ((yy - y) / h + (xx - x) / w - 1))
+    return c + C(120, 255, 170) * (rim * .07)[..., None], d
+
+HUD2_W, HUD2_H = 1296, 104
+HUD2_WELLS = [(8, 9, 326, 86, 1), (342, 9, 362, 86, 1), (712, 9, 240, 86, 1), (960, 9, 328, 26, 0), (960, 39, 328, 56, 0)]
+def hud2():
+    """Compact console: 1296x104, three green screens (vitals, log, weapon), action point strip, key field."""
+    global S; S0, S = S, 3
+    W, Hh = HUD2_W, HUD2_H; yy, xx = grid(Hh * S, W * S); X, Y = xx / S, yy / S
+    d = np.maximum.reduce([.5 - Y, Y - (Hh + 2), .5 - X, X - (W - .5), (9 - X - Y) * .7071, (X - Y - (W - 9)) * .7071]) * S
+    H = 4 * S * bevel(d, 3 * S)
+    seams = (338, 708, 956)
+    for x in seams: H -= 1.5 * S * np.exp(-((X - x) / .5) ** 2)
+    dw = np.full(yy.shape, 1e9)
+    for x, y, w, h, g in HUD2_WELLS: dw = np.minimum(dw, rbox(yy, xx, x * S, y * S, w * S, h * S, 4 * S))
+    H += 1.1 * S * ss(3.2 * S, 1.8 * S, dw) * ss(-.5, .5, dw)                 # thin raised bezel
+    H -= 7 * S * ss(.5 * S, -2.2 * S, dw)
+    pts = [(x, y) for x in seams for y in (4.6, Hh - 4.6)] + [(4.8, Hh - 4.6), (W - 4.8, Hh - 4.6)]
+    for i, (x, y) in enumerate(pts): H = rivet(H, yy, xx, x * S, y * S, 2.0 * S, slot=i * 1.7 + .3)
+    rgb = steel(H, seed=311, rust=.24, base=(60, 61, 58), S=S, scr=260, spec=.34, grime=.6)
+    # a worn brass strip along the top edge
+    strip = ss(.5, .0, np.abs(Y - 4.3) - 1.1) * (X > 16) * (X < W - 16)
+    for x in seams: strip = strip * (np.abs(X - x) > 7)
+    n = fbm(yy.shape, 5 * S, 321)
+    brass = steel(H, seed=331, rust=.04, base=(120, 96, 52), S=S, scr=120, spec=.4)
+    rgb = mix(rgb, brass, strip * (.55 + .25 * ss(-.6, .6, n)))
+    wn = fbm(yy.shape, 8 * S, 341) * .5 + noise(yy.shape, .8 * S, 345) * .3
+    for i, (x, y, w, h, g) in enumerate(HUD2_WELLS):
+        q = rbox(yy, xx, x * S, y * S, w * S, h * S, 4 * S)
+        ins = C(15, 17, 15) * (1 + .10 * wn)[..., None]
+        ins = ins * (.45 + .55 * ss(0, 7 * S, np.minimum(yy - y * S, (xx - x * S) * 1.5)))[..., None]
+        ins = ins + C(120, 150, 120) * (.13 * np.exp(-((q + 2.0 * S) / (.7 * S)) ** 2) * ss(.9, 1.3, (Y - y) / h + (X - x) / w * .4))[..., None]
+        if g:
+            gl, _ = glass_green(yy, xx, (x + 3) * S, (y + 3) * S, (w - 6) * S, (h - 6) * S, 5 * S, 351 + i)
+            ins = mix(ins * .6, gl, ss(-2.6 * S, -3.4 * S, q))
+        rgb = mix(rgb, ins, ss(-.4 * S, -1.6 * S, q))
+    save(down(rgb, ss(.4 * S, -.4 * S, d), S), "hud_bar2.png"); S = S0
+
+GROUPS = dict(panel=panel, inset=inset, screen=screen, tooltip=tooltip, buttons=buttons, tabs=tabs, slots=slots, small=small, gauge=gauge, hud=hud, hud2=hud2)
 def preview(out):
     im = Image.new("RGB", (1400, 760), (52, 48, 42)); 
     def np9(n, x, y, w, h, m):

@@ -33,10 +33,10 @@ FILL /= np.linalg.norm(FILL)
 FLOORS = {
     "dirt":              ("brown_mud_dry", 2.0, "stoch", 0.030, 0.55, {}),
     "ash":               ("rock_ground", 2.7, "stoch", 0.035, 0.75, {"sat": 0.45}),
-    "asphalt":           ("road_damaged", 4.0, "stoch", 0.014, 0.85, {"sat": 0.45}),
-    "asphalt_overgrown": ("road_damaged", 4.0, "blend", 0.014, 0.6, {"b": "leafy_grass", "bm": 2.0, "cover": 0.42, "amode": "stoch", "asat": 0.4}),
+    "asphalt":           ("road_damaged", 4.0, "stoch", 0.014, 0.85, {"sat": 0.45, "cracks": 0.9, "gain": 1.12}),
+    "asphalt_overgrown": ("road_damaged", 4.0, "blend", 0.014, 0.6, {"b": "leafy_grass", "bm": 2.0, "cover": 0.36, "amode": "stoch", "asat": 0.4, "cracks": 1.0}),
     "carpet_red":        ("dirty_carpet", 2.0, "tile", 0.004, 0.9, {}),
-    "cobble":            ("cobblestone_05", 2.0, "tile", 0.050, 0.6, {"punch": 2.0}),
+    "cobble":            ("cobblestone_floor_07", 2.0, "tile", 0.045, 0.55, {"punch": 1.3}),
     "concrete":          ("ground_grey", 4.0, "stoch", 0.006, 0.75, {}),
     "concrete_cracked":  ("cracked_concrete", 4.0, "tile", 0.012, 0.7, {}),
     "farmland":          ("farm_soil", 2.0, "stoch", 0.040, 0.55, {}),
@@ -197,6 +197,23 @@ def punch(rgb, k):
     gain = 1.0 + k * (0.55 * (lum - wide) + 0.35 * (lum - fine)) / np.maximum(0.05, lum)
     return rgb * np.clip(gain, 0.55, 1.6)[..., None]
 
+def cracks(px, rng, cell_m=1.6, width_px=3.2, keep=0.7):
+    """Tileable crack network for hard ground: warped Voronoi edges, partly erased. 1 inside a crack."""
+    from scipy.spatial import cKDTree
+    n = max(2, int(round(8.0 / cell_m)))
+    g = (np.stack(np.meshgrid(np.arange(n), np.arange(n), indexing="ij"), -1).reshape(-1, 2) + rng.random((n * n, 2))) / n
+    pts = np.concatenate([g + (dy, dx) for dy in (-1, 0, 1) for dx in (-1, 0, 1)])
+    yy, xx = (np.mgrid[0:px, 0:px].astype(np.float32) + 0.5) / px
+    oc = ((2, 1.0), (5, 0.6), (11, 0.4), (23, 0.25), (47, 0.15))
+    wy = pnoise(px, rng, oc) - 0.5; wx = pnoise(px, rng, oc) - 0.5
+    q = np.stack([yy + wy * 0.09, xx + wx * 0.09], -1).reshape(-1, 2)
+    d, _ = cKDTree(pts).query(q, k=2)
+    e = (d[:, 1] - d[:, 0]).reshape(px, px) * px
+    wid = width_px * (0.45 + 1.1 * pnoise(px, rng, ((3, 1.0), (7, 0.6))))
+    line = np.clip(1.0 - e / np.maximum(0.6, wid), 0.0, 1.0)
+    gate = pnoise(px, rng, ((1, 1.0), (2, 0.8), (4, 0.5)))
+    return (line * np.clip((gate - (1.0 - keep)) * 7.0 + 0.5, 0.0, 1.0)).astype(np.float32)
+
 def bake(fid, spec, src_dir, px, ref):
     src, metres, mode, relief, pull, extra = spec
     rng = np.random.default_rng(sum(ord(ch) * (i + 7) for i, ch in enumerate(fid)) + int(extra.get("seed", 0)))
@@ -208,8 +225,14 @@ def bake(fid, spec, src_dir, px, ref):
             reps = int(round(8.0 / m))
             return lay_tile(maps, px, reps)
         return lay_stoch(maps, px, m * ppm * 0.55, rng)
+    def crack(maps):
+        if "cracks" not in extra: return maps
+        ck = cracks(px, rng) * float(extra["cracks"])
+        maps = list(maps)
+        maps[0] = maps[0] * (1.0 - 0.62 * ck[..., None]); maps[2] = np.clip(maps[2] - 0.5 * ck, 0.0, 1.0)
+        return maps
     if mode == "blend":
-        a = one(src, metres, extra.get("amode", "tile"))
+        a = crack(one(src, metres, extra.get("amode", "tile")))
         if "asat" in extra: a[0] = saturate(a[0], float(extra["asat"]))
         b = one(extra["b"], float(extra.get("bm", 2.0)), "stoch")
         cover = float(extra.get("cover", 0.4))
@@ -221,7 +244,7 @@ def bake(fid, spec, src_dir, px, ref):
         maps[1] /= np.maximum(1e-6, np.linalg.norm(maps[1], axis=2, keepdims=True))
         maps[2] = np.maximum(a[2] * (1 - mask), b[2] * mask * 0.9 + a[2] * (1 - mask) * 0.5)
     else:
-        maps = one(src, metres, mode)
+        maps = crack(one(src, metres, mode))
     diff, nor, h, ao = maps
     col = shade(diff, nor, h, ao, relief * ppm)
     if mode != "stoch":
@@ -235,7 +258,7 @@ def bake(fid, spec, src_dir, px, ref):
         have = col.reshape(-1, 3).mean(axis=0)
         target = have * (1 - pull) + want * pull
         col = col * (target / np.maximum(1e-4, have))
-    col = np.clip(col, 0.0, 1.0)
+    col = np.clip(col * float(extra.get("gain", 1.0)), 0.0, 1.0)
     return col, h
 
 def main():

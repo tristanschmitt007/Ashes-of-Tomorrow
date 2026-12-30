@@ -82,5 +82,27 @@ func sfx(id: String, pitch_var := 0.05, vol := 0.0) -> void:
 			p.play()
 			return
 
-func step(surface: String) -> void:
-	sfx("step_%s%d" % [surface, 1 + randi() % 3], 0.08, -6.0)
+## Footsteps are recordings (tools/audio_steps.py): several per surface, never the same one twice in a row, with a
+## little change of pitch and loudness each time. gait: 0 sneaking, 1 walking, 2 running.
+const STEP_DB := -13.0
+const STEP_GAIT_DB := [-9.0, 0.0, 2.5]
+var _step_n := {}
+var _step_last := {}
+
+func step_count(surface: String) -> int:
+	if not _step_n.has(surface):
+		var n := 0
+		while n < 9 and ResourceLoader.exists("res://assets/audio/sfx/step_%s%d.ogg" % [surface, n + 1]): n += 1
+		_step_n[surface] = n
+	return int(_step_n[surface])
+
+func step(surface: String, gait := 1) -> void:
+	var n := step_count(surface)
+	if n == 0:
+		surface = "dirt"
+		n = step_count(surface)
+		if n == 0: return
+	var i := 1 + randi() % n
+	if n > 1 and i == int(_step_last.get(surface, 0)): i = 1 + i % n
+	_step_last[surface] = i
+	sfx("step_%s%d" % [surface, i], 0.07, STEP_DB + float(STEP_GAIT_DB[clampi(gait, 0, 2)]) + randf_range(-1.5, 1.0))

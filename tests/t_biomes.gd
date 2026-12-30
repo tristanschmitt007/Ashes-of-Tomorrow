@@ -58,7 +58,7 @@ func _data() -> void:
 	var man: Dictionary = DB.manifests["props"]
 	for f in NEW_FLOORS:
 		var t := DB.tex("floors/%s.png" % f)
-		ok(t != null and t.get_width() == 1024, "floor %s is a 1024 px texture" % f)
+		ok(t != null and t.get_width() >= 1024, "floor %s is at least a 1024 px texture" % f)
 		ok(MapView.FLOOR_ORDER.has(f), "floor %s is drawn by MapView" % f)
 	var bad_fixed: Array = []
 	for pid in FIXED:

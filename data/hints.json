@@ -1,0 +1,15 @@
+{
+ "move": {"title": "GETTING AROUND", "text": "Left click walks there; hold the button to keep walking. W switches between walking and running. The arrow keys move the camera, the wheel zooms."},
+ "interact": {"title": "PEOPLE AND THINGS", "text": "Left click a person to talk. Left click a door, crate, switch or body to use or search it. Right click looks at whatever is under the cursor."},
+ "save": {"title": "SAVING", "text": "F5 saves quickly and F9 loads that save. The game also saves by itself whenever you enter a place. More save slots are in the menu (Esc)."},
+ "exit": {"title": "LEAVING A PLACE", "text": "Walk off the edge of a map where the cursor turns into an arrow, and you are out on the world map. You may go wherever you like."},
+ "search": {"title": "SEARCHING", "text": "Crates, lockers, wrecks and bodies can hold supplies. Medicine and ammunition are rare out here, so look everywhere."},
+ "inventory": {"title": "YOUR PACK", "text": "I opens the inventory. Double click uses or wears a thing; right click shows everything you can do with it. X swaps your two weapons."},
+ "combat": {"title": "A FIGHT", "text": "Fights run in turns. Every step and every attack costs action points: the lamps on the console. Click an enemy to attack. Space ends your turn."},
+ "focus": {"title": "FOCUS", "text": "V (or the AIM key) opens FOCUS on the enemy under the cursor: aimed shots at body parts. They are harder to land, but they hurt more and can cripple."},
+ "ammo": {"title": "AMMUNITION", "text": "R reloads. Every weapon takes its own kind of round, and rounds are rare. Count them, and keep a blade for the fights that are not worth a bullet."},
+ "hurt": {"title": "WOUNDS", "text": "You are badly hurt. Bandages and medicine from your pack heal at once, rest (T) heals slowly, and MED (H) shows wounds that need treatment."},
+ "needs": {"title": "HUNGER, THIRST, SLEEP", "text": "The FOOD, WATER and REST bars on the console run down. Eat and drink from your pack. T rests or sleeps, and a bed does it best."},
+ "level": {"title": "LEVEL UP", "text": "You have points to spend. LEVEL UP at the top right (or C) opens your character: raise skills there, and pick a perk when one is due."},
+ "worldmap": {"title": "THE WORLD MAP", "text": "Click anywhere to travel there. Time passes, food and water run down, and the road can stop you on the way. Esc takes you back into the place."}
+}

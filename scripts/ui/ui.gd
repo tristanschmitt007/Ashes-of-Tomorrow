@@ -239,6 +239,9 @@ func hexc(c: Color) -> String:
 func col(text: String, c: Color) -> String:
 	return "[color=%s]%s[/color]" % [hexc(c), text]
 
+## What the slimmer window chrome saves against the sizes the windows were laid out for (frame, header, screen bezel).
+const WINDOW_TRIM := Vector2(28, 40)
+
 func make_window(title_text: String, size: Vector2, on_close = null) -> Dictionary:
 	## Full-screen dimmer + centred framed window. Returns {root, body, header}.
 	var root := Control.new()
@@ -251,21 +254,26 @@ func make_window(title_text: String, size: Vector2, on_close = null) -> Dictiona
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	root.add_child(center)
-	var fr := frame(24)
-	fr.custom_minimum_size = size
+	var fr := frame(14)
+	fr.custom_minimum_size = size - WINDOW_TRIM
 	center.add_child(fr)
-	var v := vbox(10)
+	var v := vbox(6)
 	fr.add_child(v)
 	var head := hbox(10)
-	head.add_child(title(title_text, 28))
+	var ttl := title(title_text, 22)
+	ttl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(ttl)      # the title stays the first child of the header: windows look it up there
 	head.add_child(spacer(0, 0, true))
 	var closer := func():
 		if on_close != null: on_close.call()
 		else: root.queue_free()
-	var x := button("CLOSE", closer, 110)
+	var x := button("CLOSE", closer, 84)
+	x.add_theme_font_size_override("font_size", 16)
+	for sn in ["normal", "hover", "pressed", "disabled"]: x.add_theme_stylebox_override(sn, sb("button_" + sn, 12, 3))
+	x.custom_minimum_size = Vector2(84, 30)
 	head.add_child(x)
 	v.add_child(head)
-	var body := screen(16)
+	var body := screen(12)
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(body)
 	return {"root": root, "body": body, "header": head, "vbox": v, "frame": fr}

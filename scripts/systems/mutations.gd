@@ -1535,12 +1535,12 @@ func _ready() -> void:
 	theme = UI.theme
 	_row = UI.hbox(4)
 	_row.anchor_left = 0.5; _row.anchor_right = 0.5; _row.anchor_top = 1.0; _row.anchor_bottom = 1.0
-	_row.offset_left = -790; _row.offset_right = -200; _row.offset_top = -204; _row.offset_bottom = -156
+	_row.offset_left = -Hud.BAR_W / 2.0 + 8; _row.offset_right = -60; _row.offset_top = -Hud.BAR_H - 54; _row.offset_bottom = -Hud.BAR_H - 6
 	_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_row)
 	_tip = UI.label("", 17, UI.AMBER, "condb")
 	_tip.anchor_left = 0.5; _tip.anchor_right = 0.5; _tip.anchor_top = 1.0; _tip.anchor_bottom = 1.0
-	_tip.offset_left = -790; _tip.offset_right = 200; _tip.offset_top = -232; _tip.offset_bottom = -208
+	_tip.offset_left = -Hud.BAR_W / 2.0 + 8; _tip.offset_right = 340; _tip.offset_top = -Hud.BAR_H - 82; _tip.offset_bottom = -Hud.BAR_H - 58
 	_tip.add_theme_color_override("font_outline_color", Color(0, 0, 0, 0.9))
 	_tip.add_theme_constant_override("outline_size", 5)
 	_tip.mouse_filter = Control.MOUSE_FILTER_IGNORE

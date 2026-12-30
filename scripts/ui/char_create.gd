@@ -1,6 +1,6 @@
 extends Control
 ## Character creation: identity, background, attributes, traits and tag skills on one screen.
-## main.show_creation() adds this node; BEGIN calls main.start_game(char_data()), BACK calls main.show_menu().
+## main.show_creation() adds this node; BEGIN calls main.begin(char_data()) (intro, then start_game), BACK calls main.show_menu().
 ## Every button calls one of the public functions below, so tests can drive the screen the same way.
 
 var main
@@ -215,7 +215,9 @@ func begin() -> bool:
 	var pr := problems()
 	if not pr.is_empty(): return _refuse(pr[0])
 	_started = true
-	if main != null: main.start_game(char_data())
+	if main != null:
+		if main.has_method("begin"): main.begin(char_data())
+		else: main.start_game(char_data())
 	return true
 
 func back() -> void:

@@ -3,6 +3,7 @@ extends Node
 
 var screen: Node = null
 var game: GameScreen = null
+var skip_intro := false      # test runs go straight into the game; tests/t_intro.gd turns the slides back on
 
 func _ready() -> void:
 	get_window().min_size = Vector2i(1280, 720)
@@ -12,6 +13,8 @@ func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	for a in args:
 		if a.begins_with("--test="):
+			skip_intro = true
+			Hints.muted = true
 			var ts = load("res://tests/%s.gd" % a.substr(7))
 			if ts == null or not ts.can_instantiate():
 				printerr("TEST SCRIPT FAILED TO LOAD: %s" % a.substr(7)); get_tree().quit(1); return
@@ -40,6 +43,17 @@ func show_creation() -> void:
 	var m := Control.new()
 	m.set_script(load("res://scripts/ui/char_create.gd"))
 	m.set("main", self)
+	_swap(m)
+
+func begin(char_data: Dictionary) -> void:
+	## A new game from the creation screen: the opening slides first (scripts/ui/intro.gd), then the first map.
+	if skip_intro or not ResourceLoader.exists("res://scripts/ui/intro.gd"):
+		start_game(char_data)
+		return
+	var m := Control.new()
+	m.set_script(load("res://scripts/ui/intro.gd"))
+	m.set("main", self)
+	m.set("char_data", char_data)
 	_swap(m)
 
 func start_game(char_data: Dictionary) -> void:

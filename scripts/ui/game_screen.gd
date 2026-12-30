@@ -11,12 +11,16 @@ var _win_layer: CanvasLayer
 var window: Control = null
 var window_name := ""
 var _fade: ColorRect
+var hints: Hints      # one-time tutorial hints, on their own layer above the windows
 
 func _ready() -> void:
 	_hud_layer = CanvasLayer.new(); _hud_layer.layer = 10; add_child(_hud_layer)
 	hud = Hud.new(); hud.gs = self
 	_hud_layer.add_child(hud)
 	_win_layer = CanvasLayer.new(); _win_layer.layer = 20; add_child(_win_layer)
+	var hl := CanvasLayer.new(); hl.layer = 25; add_child(hl)
+	hints = Hints.new(); hints.gs = self
+	hl.add_child(hints)
 	var fl := CanvasLayer.new(); fl.layer = 30; add_child(fl)
 	_fade = ColorRect.new(); _fade.color = Color(0, 0, 0, 1); _fade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT); _fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	fl.add_child(_fade)

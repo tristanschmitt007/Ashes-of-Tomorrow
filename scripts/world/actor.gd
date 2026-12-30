@@ -4,6 +4,7 @@ extends Node2D
 
 signal arrived
 signal step_done
+signal footfall                         # a foot comes down in the walk cycle (frames 0 and 4 of 8): the moment for a step sound
 
 const ANIMS := {"idle": [0, 4, 3.0, true], "walk": [4, 8, 11.0, true], "melee": [12, 4, 10.0, false], "shoot": [16, 3, 9.0, false], "hit": [19, 2, 7.0, false], "death": [21, 5, 8.0, false]}
 
@@ -106,6 +107,8 @@ func rebuild() -> void:
 	_set_frame(f)
 
 var _cur_frame := 0
+var _walk_fi := -1                      # last frame of the walk cycle that was shown
+const WALK_REF := 3.25                  # hexes per second at which the walk cycle plays at its drawn speed
 func _set_frame(col: int) -> void:
 	_cur_frame = col
 	for s in _layers:
@@ -142,10 +145,17 @@ func _process(dt: float) -> void:
 			else: position = _from.lerp(_to, _mt)
 		return
 	var a: Array = ANIMS[_anim]
-	_t += dt
+	if _anim == "walk" and moving:
+		# the legs keep time with the ground covered: slower when walking or sneaking, quicker when running
+		_t += dt * clampf(speed * pace * (0.55 if sneaking else 1.0) / WALK_REF, 0.6, 1.25)
+	else:
+		_t += dt
 	var fi := int(_t * float(a[2]))
 	if a[3]:
 		fi = fi % int(a[1])
+		if _anim == "walk" and moving and fi != _walk_fi:
+			if fi % 4 == 0: footfall.emit()
+			_walk_fi = fi
 	elif fi >= int(a[1]):
 		fi = int(a[1]) - 1
 		if _lock:

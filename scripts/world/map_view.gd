@@ -556,6 +556,7 @@ func _spawn_actors(saved: Dictionary, spawn: String) -> void:
 	_player_light.position = Vector2(0, -40)
 	player.add_child(_player_light)
 	player.step_done.connect(_on_player_step)
+	player.footfall.connect(_on_player_footfall)
 	player.arrived.connect(_on_player_arrived)
 	if G.player.get("statuses", {}).has("sneaking"): player.sneaking = true; player.modulate.a = 0.6    # sneaking survives map changes and loading
 	for c in G.state["companions"]:
@@ -976,9 +977,15 @@ func _explore_ai() -> void:
 func _on_player_step() -> void:
 	_update_cutaway()
 	mark_seen()
-	var ft: String = floor_type[ti(player.hex)] if inside(player.hex) else "dirt"
-	Audio.step(ext["pathing"].step_sound(ft) if ext.has("pathing") else STEP.get(ft, "dirt"))      # A14: step sound from data/floors.json
 	_check_triggers()
+
+func _on_player_footfall() -> void:
+	## A foot of the player comes down (Actor.footfall, in time with the walk cycle): the step sound of the floor under it.
+	if player == null: return
+	var ft: String = floor_type[ti(player.hex)] if inside(player.hex) else "dirt"
+	var px = ext.get("pathing")
+	var gait := 0 if player.sneaking else (1 if (px != null and px.walking()) else 2)
+	Audio.step(px.step_sound(ft) if px != null else STEP.get(ft, "dirt"), gait)      # A14: step sound from data/floors.json
 
 func _check_triggers() -> void:
 	if player == null: return

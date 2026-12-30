@@ -37,6 +37,7 @@ func open(gs, _arg) -> void:
 	_choice(v, "survival", "Survival needs", ["OFF", "NORMAL", "HARD"], "Hunger, thirst and fatigue. Off: you never need food, water or sleep. Hard: they build up much faster.")
 	_choice(v, "combat", "Combat difficulty", ["EASY", "NORMAL", "HARD"], "Easy: your group takes 30% less damage and deals 15% more. Hard: it takes 30% more and deals 10% less.")
 	_check(v, "permadeath_companions", "Companions can die for good", "Off: a companion who falls in a fight gets up again afterwards. On: death is final.")
+	_check(v, "hints", "Tutorial hints", "Short one-time explanations when something first matters: walking, the first fight, FOCUS, saving, the world map.")
 	_choice(v, "text_speed", "Text speed", ["SLOW", "FAST", "INSTANT"], "How fast spoken lines are typed out in conversations. Changes on this page apply at once and are remembered.")
 
 # ---------------------------------------------------------------- rows

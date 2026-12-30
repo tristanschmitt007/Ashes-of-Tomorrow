@@ -1,0 +1,17 @@
+{
+ "music": "eisenheim",
+ "slides": [
+  {"image": "ui/intro/01_fire.webp", "head": "6 NOVEMBER 2073",
+   "text": "At 03:17 in the morning the old world ended. Nobody alive can say who fired first. The sky burned, and for three years no summer came."},
+  {"image": "ui/intro/02_roads.webp", "head": "ONE HUNDRED AND TWENTY-FOUR YEARS LATER",
+   "text": "What grew back is smaller and harder. The Iron Directorate counts and rations. The Archive remembers. The Children of Ash pray to the fire that made them. Between them lie the roads, the ruins, and everyone else."},
+  {"image": "ui/intro/03_eisenheim.webp", "head": "EISENHEIM",
+   "text": "A pit town in the Iron Basin. Two hundred and twelve people, one well, one clinic, and a tower clock that has never once been wrong. You were born here. It is the only home you have."},
+  {"image": "ui/intro/04_watch.webp", "head": "{NAME}, {BACKGROUND}",
+   "text": "Everyone in Eisenheim has a trade, and everyone takes a turn on the Watch. Last night the turn was yours: the long patrol, out along the rim of the Basin and back before dawn. It was a quiet night."},
+  {"image": "ui/intro/05_clock.webp", "head": "14 OCTOBER 2197, 03:17",
+   "text": "Far behind you, every clock in Eisenheim stopped in the same minute. You heard nothing. You saw nothing. You walked on."},
+  {"image": "ui/intro/06_gate.webp", "head": "04:40",
+   "text": "You are home. The gate stands open, and nobody calls the challenge."}
+ ]
+}

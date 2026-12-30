@@ -14,7 +14,7 @@ const VERSION := 1
 const START_TIME := 4 * 60 + 40            # 04:40 on day 1
 
 var state: Dictionary = {}
-var settings := {"music": 0.7, "sfx": 0.8, "amb": 0.6, "survival": 1, "combat": 1, "permadeath_companions": false, "fullscreen": false, "grade": true, "text_speed": 1, "flora": 2}
+var settings := {"music": 0.7, "sfx": 0.8, "amb": 0.6, "survival": 1, "combat": 1, "permadeath_companions": false, "fullscreen": false, "grade": true, "text_speed": 1, "flora": 2, "hints": true}
 var mapview = null                          # current MapView node (set by it)
 var ctx := {}                               # script context: {"actor": char dict of the speaker, "prop": prop dict}
 var _expr := {}
@@ -33,7 +33,7 @@ func _ready() -> void:
 func reset() -> void:
 	state = {"version": VERSION, "player": {}, "companions": [], "flags": {}, "quests": {}, "rep": {}, "time": START_TIME, "map": "", "spawn": "default",
 		"maps": {}, "world": {"x": 0.0, "y": 0.0, "known": {}, "visited": {}, "vehicle": "", "fuel": 0.0}, "karma": 0, "hostile": {}, "stats": {"kills": 0, "quests": 0},
-		"notes": [], "bestiary": {}, "lore": {}, "sim": {}, "uid": 1}
+		"notes": [], "bestiary": {}, "lore": {}, "sim": {}, "hints": {}, "uid": 1}
 
 var player: Dictionary:
 	get: return state["player"]

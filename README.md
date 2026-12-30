@@ -80,3 +80,4 @@ Honest limits:
 
 - Ground textures: photo scans from [Poly Haven](https://polyhaven.com) (CC0), baked for this game by `tools/art_ph_floors.py`.
 - Characters, creatures, buildings and props: models generated for this project and rendered to sprites by the `tools/art_*.py` scripts.
+- Footsteps: recordings from Kenney's "Impact Sounds" and "RPG Audio" packs (CC0, www.kenney.nl), cut and levelled by `tools/audio_steps.py`.
