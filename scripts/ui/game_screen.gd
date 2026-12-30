@@ -12,6 +12,8 @@ var window: Control = null
 var window_name := ""
 var _fade: ColorRect
 var hints: Hints      # one-time tutorial hints, on their own layer above the windows
+const AUTOSAVE_SECS := 300.0      # besides the autosave on entering a place: one every five minutes of walking about
+var _auto_t := 0.0
 
 func _ready() -> void:
 	_hud_layer = CanvasLayer.new(); _hud_layer.layer = 10; add_child(_hud_layer)
@@ -26,7 +28,17 @@ func _ready() -> void:
 	fl.add_child(_fade)
 	G.request.connect(_on_request)
 
+func _process(dt: float) -> void:
+	## Timed autosave. The clock only runs while the player is walking about (no window, no dialogue, no fight), so
+	## the save never lands in the middle of something, and it starts again whenever a map is entered or loaded.
+	if map == null or map.player == null or window != null or map.in_combat: return
+	_auto_t += dt
+	if _auto_t < AUTOSAVE_SECS: return
+	_auto_t = 0.0
+	if G.can_save() == "" and G.save_game("autosave", "", true): G.say("Autosave.", "dim")
+
 func enter_map(map_id: String, spawn := "default") -> void:
+	_auto_t = 0.0
 	close_window()
 	if map != null:
 		map.store_state()

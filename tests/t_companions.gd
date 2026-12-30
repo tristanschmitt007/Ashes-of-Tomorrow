@@ -826,6 +826,7 @@ func t_loyalty() -> void:
 	var pil := spawn("t_ash", 9, 4)
 	var wild := spawn("t_post", 12, 6, true)
 	wild.c["tags"] = ["mutant"]
+	if cb.active: cb.stop()                            # the hostile posts may have opened a fight in the two frames above
 	m.refresh_hostility()
 	X.deeds_tick()
 	var e0 := int(comp("elias_reed")["loyalty"])

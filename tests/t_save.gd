@@ -137,6 +137,18 @@ func _t_roundtrip():
 	var am := G.save_info("autosave")
 	ok(log.has("Autosave.") and int(am.get("unix", 0)) >= t0 and am.get("map_id", "") == "eisenheim", "autosave written after entering the map")
 	ok(G.state.has("play") and G.play_seconds() >= 0, "play time is counted")
+	# --- timed autosave: only while walking about
+	gs.close_window()
+	var n0: int = log.count("Autosave.")
+	gs._auto_t = GameScreen.AUTOSAVE_SECS - 0.05
+	await get_tree().create_timer(0.4).timeout
+	ok(log.count("Autosave.") == n0 + 1 and gs._auto_t < 5.0, "a timed autosave is written after %d s of walking about" % int(GameScreen.AUTOSAVE_SECS))
+	gs.open_window("inventory")
+	gs._auto_t = GameScreen.AUTOSAVE_SECS - 0.05
+	await get_tree().create_timer(0.4).timeout
+	ok(log.count("Autosave.") == n0 + 1, "the autosave clock stands still while a window is open")
+	gs.close_window()
+	gs._auto_t = 0.0
 	# --- change the world
 	m.set_weather("rain")
 	m.player.teleport(m.free_hex_near(Vector2i(22, 27)))
