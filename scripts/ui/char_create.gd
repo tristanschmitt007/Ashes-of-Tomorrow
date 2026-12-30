@@ -334,7 +334,7 @@ func sprite_texture(id: String) -> AtlasTexture:
 	var sheet := sprite_sheet(id)
 	var at: AtlasTexture = null
 	if sheet != null:
-		var fr := int(DB.manifests["chars"].get(id, {}).get("frame", 144))
+		var fr := int(DB.manifests["chars"].get(id, {}).get("frame", 144)) * int(DB.manifests["chars"].get(id, {}).get("s", 1))
 		at = AtlasTexture.new()
 		at.atlas = sheet
 		at.region = Rect2(0 * fr + int(fr * 0.18), 1 * fr, int(fr * 0.64), int(fr * 0.9))

@@ -80,17 +80,20 @@ wd = bpy.data.worlds.new('w'); sc.world = wd; wd.use_nodes = True
 wd.node_tree.nodes['Background'].inputs[0].default_value = (0.32, 0.33, 0.36, 1); wd.node_tree.nodes['Background'].inputs[1].default_value = .55
 tmp = '/tmp/tprop_%s.png' % pid
 sc.render.filepath = tmp; bpy.ops.render.render(write_still=True)
-im = Image.open(tmp).convert('RGBA').resize((W, H), Image.LANCZOS)
+im = Image.open(tmp).convert('RGBA')          # kept at SS: high resolution art, manifest "s"
 if TEST:
     bg = Image.new('RGBA', im.size, (70, 64, 58, 255)); bg.alpha_composite(im); bg.save('/tmp/tprop_test_%s.png' % pid); print('test', pid, im.size); sys.exit()
 if ROOF:
-    out = os.path.join(ROOT, 'assets', 'roofs'); name = '%s_%dx%d' % (pid, FW, FH); entry = {'anchor': [-L_, -T_], 'size': [FW, FH]}
+    out = os.path.join(ROOT, 'assets', 'roofs'); name = '%s_%dx%d' % (pid, FW, FH); entry = {'anchor': [-L_, -T_], 'size': [FW, FH], 's': SS}
 else:
     out = os.path.join(ROOT, 'assets', 'props'); name = pid
     cx, cy = (FW / 2 - FH / 2) * 48, (FW / 2 + FH / 2) * 24
-    entry = {'anchor': [int(round(cx - L_)), int(round(cy - T_))], 'size': [FW, FH], 'height': round(height, 2)}
+    entry = {'anchor': [int(round(cx - L_)), int(round(cy - T_))], 'size': [FW, FH], 'height': round(height, 2), 's': SS}
 os.makedirs(out, exist_ok=True)
 im.save(os.path.join(out, name + '.png'))
-mp = os.path.join(out, 'manifest.json'); man = json.load(open(mp)) if os.path.exists(mp) else {}
-man[name] = entry; json.dump(man, open(mp, 'w'), indent=1)
+import fcntl
+mp = os.path.join(out, 'manifest.json')
+with open(mp + '.lock', 'w') as lk:
+    fcntl.flock(lk, fcntl.LOCK_EX); man = json.load(open(mp)) if os.path.exists(mp) else {}
+    man[name] = entry; json.dump(man, open(mp, 'w'), indent=1)
 print('done', name, entry)

@@ -132,16 +132,46 @@ class Map:
                 for i in range(sw): occ.add((p["x"] + i, p["y"] + j))
         for a in self.actors: occ.add((a["x"], a["y"]))
         return occ
-    def scatter(self, props, n, rect=None, **kw):
-        """Place n random props from the list on free tiles (never on roads, in buildings or in front of doors)."""
+    def scatter(self, props, n, rect=None, floors=None, **kw):
+        """Place n random props from the list on free tiles (never on roads, in buildings or in front of doors).
+        floors: only on these floor types (e.g. plants only on soil). Use it for nature and rubble at the edges;
+        things people put somewhere (barrels, crates, furniture) belong in deliberate groups, see row() and fence()."""
         x0, y0, w, h = rect or (0, 0, self.w, self.h); out = []
+        occ = self._occupied()
         for _ in range(n * 30):
             if len(out) >= n: break
             pr = self.rng.choice(props); r = self.rng.randint(0, 1)
             sw, sh = self.size(pr, r)
             x = self.rng.randint(x0, x0 + w - sw); y = self.rng.randint(y0, y0 + h - sh)
-            if self.free(x, y, sw, sh): out.append(self.prop(pr, x, y, r, **kw))
+            ok = True
+            for j in range(y, y + sh):
+                for i in range(x, x + sw):
+                    if not self.inside(i, j) or self.wl[j][i] or (i, j) in self.keep or (i, j) in occ or self.fl[j][i] in ("water", ""): ok = False
+                    elif floors is not None and self.fl[j][i] not in floors: ok = False
+            if ok:
+                out.append(self.prop(pr, x, y, r, **kw))
+                for j in range(sh):
+                    for i in range(sw): occ.add((x + i, y + j))
         return out
+    def row(self, prop, x, y, dx, dy, n, r=0, **kw):
+        """n props in a straight line, step (dx, dy): market rows, graves, avenues of trees."""
+        out = []
+        for k in range(n):
+            sw, sh = self.size(prop, r)
+            if self.free(x + dx * k, y + dy * k, sw, sh): out.append(self.prop(prop, x + dx * k, y + dy * k, r, **dict(kw)))
+        return out
+    def fence(self, x0, y0, x1, y1, prop="fence_wood", gaps=(), **kw):
+        """Straight axis-aligned fence. Pieces along x use the plain sprite, pieces along y the _r one. gaps: tiles left open (gates)."""
+        if y0 == y1:
+            for x in range(min(x0, x1), max(x0, x1) + 1):
+                if (x, y0) not in gaps and self.free(x, y0): self.prop(prop, x, y0, **dict(kw))
+        else:
+            for y in range(min(y0, y1), max(y0, y1) + 1):
+                if (x0, y) not in gaps and self.free(x0, y): self.prop(prop, x0, y, 1, **dict(kw))
+    def yard(self, x, y, w, h, prop="fence_wood", gaps=(), **kw):
+        """Fence around the rectangle x..x+w-1, y..y+h-1 (pieces stand on the border tiles)."""
+        self.fence(x, y, x + w - 1, y, prop, gaps, **kw); self.fence(x, y + h - 1, x + w - 1, y + h - 1, prop, gaps, **kw)
+        self.fence(x, y + 1, x, y + h - 2, prop, gaps, **kw); self.fence(x + w - 1, y + 1, x + w - 1, y + h - 2, prop, gaps, **kw)
     def actor(self, tpl, x, y, **kw):
         a = dict(tpl=tpl, x=x, y=y); a.update(kw); self.actors.append(a); return a
     def exit(self, x, y, w, h, to="world", **kw):
@@ -191,6 +221,15 @@ class Map:
                 for j in range(sh):
                     for i in range(sw):
                         if self.inside(p["x"] + i, p["y"] + j) and self.wl[p["y"] + j][p["x"] + i]: print("  ! prop inside wall:", p.get("prop"), p["x"], p["y"]); ok = False
+        seen_t = {}
+        for p in self.props:
+            if "prop" in p and not p.get("flat") and p.get("solid", True) and "door" not in p:
+                sw, sh = self.size(p["prop"], p.get("r", 0))
+                for j in range(sh):
+                    for i in range(sw):
+                        t = (p["x"] + i, p["y"] + j)
+                        if t in seen_t and seen_t[t] is not p: print("  ~ solid props overlap at", t, ":", seen_t[t].get("prop"), "and", p.get("prop"))
+                        seen_t[t] = p
         ids = [p["id"] for p in self.props]
         if len(ids) != len(set(ids)): print("  ! duplicate prop ids"); ok = False
         return ok

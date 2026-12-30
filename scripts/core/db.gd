@@ -80,6 +80,7 @@ func tex(path: String) -> Texture2D:
 		return _tex[path]
 	var t: Texture2D = null
 	var p := "res://assets/" + path
+	if not ResourceLoader.exists(p) and p.ends_with(".png"): p = p.trim_suffix(".png") + ".webp"      # high resolution sheets are stored as WebP
 	if ResourceLoader.exists(p):
 		t = load(p)
 	_tex[path] = t

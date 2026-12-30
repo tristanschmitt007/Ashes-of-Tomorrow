@@ -349,8 +349,11 @@ IDS = 'dirt grass_dry mud ash sand rubble rock gravel asphalt concrete concrete_
 if __name__ == '__main__':
     for i in (sys.argv[1:] or IDS):
         c = np.clip(globals()[i](), 0, 1)
-        c = c.reshape(N//2, 2, N//2, 2, 3).mean((1, 3))
+        if os.environ.get('AOT_HD', '2') != '2': c = c.reshape(N//2, 2, N//2, 2, 3).mean((1, 3))
         lum = (c@[.3, .59, .11]).mean()
         c = c*np.clip(lum, .27, .44)/lum if not .27 <= lum <= .44 and i not in ('carpet_red', 'toxic', 'water') else c
-        Image.fromarray((np.clip(c, 0, 1)*255+.5).astype(np.uint8)).save(os.path.join(OUT, i+'.png'))
+        for ext in ('.png', '.png.import'):
+            try: os.remove(os.path.join(OUT, i+ext))
+            except OSError: pass
+        Image.fromarray((np.clip(c, 0, 1)*255+.5).astype(np.uint8)).save(os.path.join(OUT, i+'.webp'), 'WEBP', quality=90, method=4)      # 1024 px, lossy: a third of the PNG size
         print(i, round(float(lum), 3), flush=True)

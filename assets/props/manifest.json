@@ -1,2312 +1,2439 @@
 {
- "banner_ash": {
-  "anchor": [
-   32,
-   163
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.73
- },
- "banner_ash_r": {
-  "anchor": [
-   35,
-   163
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.73
- },
- "banner_directorate": {
-  "anchor": [
-   32,
-   163
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.73
- },
- "banner_directorate_r": {
-  "anchor": [
-   35,
-   163
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.73
- },
- "banner_freecities": {
-  "anchor": [
-   32,
-   163
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.73
- },
- "banner_freecities_r": {
-  "anchor": [
-   35,
-   163
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.73
- },
- "barrel": {
-  "anchor": [
-   45,
-   64
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.89
- },
- "barrel_toxic": {
-  "anchor": [
-   44,
-   64
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.93
- },
- "barricade": {
-  "anchor": [
-   77,
-   90
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 1.14
- },
- "barricade_r": {
-  "anchor": [
-   77,
-   89
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 1.14
- },
- "bed": {
-  "anchor": [
-   86,
-   91
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 0.98
- },
- "bed_hospital": {
-  "anchor": [
-   79,
-   93
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 1.04
- },
- "bed_hospital_r": {
-  "anchor": [
-   78,
-   81
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 1.04
- },
- "bed_r": {
-  "anchor": [
-   87,
-   76
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 0.98
- },
- "bench": {
-  "anchor": [
-   62,
-   55
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 0.47
- },
- "bench_r": {
-  "anchor": [
-   66,
-   55
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 0.47
- },
- "blast_door_big_closed": {
-  "anchor": [
-   115,
-   289
-  ],
-  "size": [
-   3,
-   1
-  ],
-  "height": 4.1
- },
- "blast_door_big_closed_r": {
-  "anchor": [
-   117,
-   289
-  ],
-  "size": [
-   1,
-   3
-  ],
-  "height": 4.1
- },
- "blast_door_big_open": {
-  "anchor": [
-   115,
-   289
-  ],
-  "size": [
-   3,
-   1
-  ],
-  "height": 4.1
- },
- "blast_door_big_open_r": {
-  "anchor": [
-   117,
-   289
-  ],
-  "size": [
-   1,
-   3
-  ],
-  "height": 4.1
- },
- "blood_stain": {
-  "anchor": [
-   29,
-   14
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.0
- },
- "bone_pile": {
-  "anchor": [
-   45,
-   23
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.31
- },
- "bridge_plank": {
-  "anchor": [
-   65,
-   32
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.09
- },
- "bridge_plank_r": {
-  "anchor": [
-   64,
-   34
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.09
- },
- "bunk": {
-  "anchor": [
-   87,
-   139
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 1.78
- },
- "bunk_r": {
-  "anchor": [
-   90,
-   139
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 1.78
- },
- "bush_dry": {
-  "anchor": [
-   55,
-   60
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.8
- },
- "campfire": {
-  "anchor": [
-   46,
-   31
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.51
- },
- "car_wreck": {
-  "anchor": [
-   144,
-   124
-  ],
-  "size": [
-   4,
-   2
-  ],
-  "height": 1.47
- },
- "car_wreck_r": {
-  "anchor": [
-   144,
-   122
-  ],
-  "size": [
-   2,
-   4
-  ],
-  "height": 1.47
- },
- "cargo_container": {
-  "anchor": [
-   210,
-   230
-  ],
-  "size": [
-   6,
-   2
-  ],
-  "height": 2.31
- },
- "cargo_container_r": {
-  "anchor": [
-   208,
-   230
-  ],
-  "size": [
-   2,
-   6
-  ],
-  "height": 2.31
- },
- "chair": {
-  "anchor": [
-   37,
-   67
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.92
- },
- "chair_r": {
-  "anchor": [
-   39,
-   66
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.92
- },
- "console": {
-  "anchor": [
-   75,
-   100
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 1.18
- },
- "console_broken": {
-  "anchor": [
-   75,
-   100
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 1.18
- },
- "console_broken_r": {
-  "anchor": [
-   80,
-   100
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 1.18
- },
- "console_r": {
-  "anchor": [
-   80,
-   100
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 1.18
- },
- "conveyor": {
-  "anchor": [
-   104,
-   89
-  ],
-  "size": [
-   3,
-   1
-  ],
-  "height": 0.94
- },
- "conveyor_r": {
-  "anchor": [
-   102,
-   89
-  ],
-  "size": [
-   1,
-   3
-  ],
-  "height": 0.94
- },
- "cooking_pot": {
-  "anchor": [
-   48,
-   73
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.21
- },
- "corpse_bag": {
-  "anchor": [
-   71,
-   41
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 0.4
- },
- "corpse_bag_r": {
-  "anchor": [
-   72,
-   41
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 0.4
- },
- "counter": {
-  "anchor": [
-   85,
-   103
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 1.34
- },
- "counter_r": {
-  "anchor": [
-   84,
-   96
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 1.34
- },
- "crate": {
-  "anchor": [
-   58,
-   57
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.66
- },
- "crate_large": {
-  "anchor": [
-   67,
-   81
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.99
- },
- "crater": {
-  "anchor": [
-   70,
-   38
-  ],
-  "size": [
-   2,
-   2
-  ],
-  "height": 0.18
- },
- "cryo_pod": {
-  "anchor": [
-   83,
-   73
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 0.88
- },
- "cryo_pod_open": {
-  "anchor": [
-   83,
-   105
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 1.23
- },
- "cryo_pod_open_r": {
-  "anchor": [
-   83,
-   104
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 1.23
- },
- "cryo_pod_r": {
-  "anchor": [
-   82,
-   73
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 0.88
- },
- "desk": {
-  "anchor": [
-   78,
-   76
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 1.15
- },
- "desk_r": {
-  "anchor": [
-   79,
-   83
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 1.15
- },
- "desk_terminal": {
-  "anchor": [
-   79,
-   87
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 1.29
- },
- "desk_terminal_r": {
-  "anchor": [
-   78,
-   93
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 1.29
- },
- "door_blast_closed": {
-  "anchor": [
-   57,
-   170
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.6
- },
- "door_blast_closed_r": {
-  "anchor": [
-   55,
-   170
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.6
- },
- "door_blast_open": {
-  "anchor": [
-   57,
-   170
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.6
- },
- "door_blast_open_r": {
-  "anchor": [
-   55,
-   170
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.6
- },
- "door_metal_closed": {
-  "anchor": [
-   55,
-   170
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.6
- },
- "door_metal_closed_r": {
-  "anchor": [
-   57,
-   170
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.6
- },
- "door_metal_open": {
-  "anchor": [
-   55,
-   170
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.6
- },
- "door_metal_open_r": {
-  "anchor": [
-   81,
-   170
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.6
- },
- "door_wood_closed": {
-  "anchor": [
-   56,
-   170
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.6
- },
- "door_wood_closed_r": {
-  "anchor": [
-   57,
-   170
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.6
- },
- "door_wood_open": {
-  "anchor": [
-   56,
-   170
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.6
- },
- "door_wood_open_r": {
-  "anchor": [
-   81,
-   170
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.6
- },
- "elevator": {
-  "anchor": [
-   111,
-   220
-  ],
-  "size": [
-   2,
-   2
-  ],
-  "height": 3.63
- },
- "elevator_r": {
-  "anchor": [
-   111,
-   220
-  ],
-  "size": [
-   2,
-   2
-  ],
-  "height": 3.63
- },
- "fence_chain": {
-  "anchor": [
-   48,
-   135
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.13
- },
- "fence_chain_r": {
-  "anchor": [
-   49,
-   135
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.13
- },
- "fence_wood": {
-  "anchor": [
-   48,
-   85
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.2
- },
- "fence_wood_r": {
-  "anchor": [
-   48,
-   84
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.2
- },
- "fire_barrel": {
-  "anchor": [
-   43,
-   74
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.24
- },
- "footlocker": {
-  "anchor": [
-   55,
-   42
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.44
- },
- "footlocker_r": {
-  "anchor": [
-   53,
-   42
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.44
- },
- "fridge": {
-  "anchor": [
-   54,
-   115
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.68
- },
- "fridge_r": {
-  "anchor": [
-   54,
-   115
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.68
- },
- "fuse_box": {
-  "anchor": [
-   49,
-   100
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.5
- },
- "fuse_box_r": {
-  "anchor": [
-   40,
-   99
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.5
- },
- "gate_big_closed": {
-  "anchor": [
-   104,
-   250
-  ],
-  "size": [
-   3,
-   1
-  ],
-  "height": 3.64
- },
- "gate_big_closed_r": {
-  "anchor": [
-   102,
-   250
-  ],
-  "size": [
-   1,
-   3
-  ],
-  "height": 3.64
- },
- "gate_big_open": {
-  "anchor": [
-   103,
-   250
-  ],
-  "size": [
-   3,
-   1
-  ],
-  "height": 3.64
- },
- "gate_big_open_r": {
-  "anchor": [
-   124,
-   250
-  ],
-  "size": [
-   1,
-   3
-  ],
-  "height": 3.64
- },
- "generator": {
-  "anchor": [
-   78,
-   77
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 1.2
- },
- "generator_r": {
-  "anchor": [
-   81,
-   81
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 1.2
- },
- "grass_tuft": {
-  "anchor": [
-   35,
-   29
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.41
- },
- "grave_marker": {
-  "anchor": [
-   53,
-   77
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.12
- },
- "grave_marker_r": {
-  "anchor": [
-   53,
-   77
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.12
- },
- "hatch_closed": {
-  "anchor": [
-   65,
-   34
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.26
- },
- "hatch_closed_r": {
-  "anchor": [
-   65,
-   34
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.26
- },
- "hatch_open": {
-  "anchor": [
-   46,
-   66
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.82
- },
- "hatch_open_r": {
-  "anchor": [
-   46,
-   66
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.82
- },
- "iv_stand": {
-  "anchor": [
-   34,
-   116
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.87
- },
- "iv_stand_r": {
-  "anchor": [
-   33,
-   116
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.87
- },
- "ladder_down": {
-  "anchor": [
-   48,
-   63
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.82
- },
- "ladder_down_r": {
-  "anchor": [
-   48,
-   63
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.82
- },
- "ladder_up": {
-  "anchor": [
-   28,
-   175
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.75
- },
- "ladder_up_r": {
-  "anchor": [
-   37,
-   175
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.75
- },
- "lamp_bunker": {
-  "anchor": [
-   26,
-   82
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.28
- },
- "lamp_bunker_r": {
-  "anchor": [
-   25,
-   82
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.28
- },
- "lamp_floor": {
-  "anchor": [
-   24,
-   99
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.57
- },
- "lamp_post": {
-  "anchor": [
-   45,
-   228
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 3.94
- },
- "lamp_post_r": {
-  "anchor": [
-   33,
-   228
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 3.94
- },
- "lever_panel": {
-  "anchor": [
-   31,
-   92
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.34
- },
- "lever_panel_r": {
-  "anchor": [
-   39,
-   92
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.34
- },
- "locker": {
-  "anchor": [
-   52,
-   126
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.86
- },
- "locker_r": {
-  "anchor": [
-   54,
-   126
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.86
- },
- "machine_press": {
-  "anchor": [
-   78,
-   149
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 2.26
- },
- "machine_press_r": {
-  "anchor": [
-   80,
-   149
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 2.26
- },
- "market_stall": {
-  "anchor": [
-   105,
-   178
-  ],
-  "size": [
-   2,
-   2
-  ],
-  "height": 2.33
- },
- "market_stall_b": {
-  "anchor": [
-   105,
-   178
-  ],
-  "size": [
-   2,
-   2
-  ],
-  "height": 2.33
- },
- "market_stall_b_r": {
-  "anchor": [
-   98,
-   178
-  ],
-  "size": [
-   2,
-   2
-  ],
-  "height": 2.33
- },
- "market_stall_r": {
-  "anchor": [
-   98,
-   178
-  ],
-  "size": [
-   2,
-   2
-  ],
-  "height": 2.33
- },
- "medical_cabinet": {
-  "anchor": [
-   46,
-   121
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.77
- },
- "medical_cabinet_r": {
-  "anchor": [
-   54,
-   121
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.77
- },
- "motorcycle": {
-  "anchor": [
-   66,
-   63
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 1.04
- },
- "motorcycle_r": {
-  "anchor": [
-   67,
-   77
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 1.04
- },
- "mushroom_glow": {
-  "anchor": [
-   42,
-   36
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.55
- },
- "notice_board": {
-  "anchor": [
-   62,
-   139
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 1.97
- },
- "notice_board_r": {
-  "anchor": [
-   65,
-   139
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 1.97
- },
- "operating_table": {
-  "anchor": [
-   57,
-   136
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 1.97
- },
- "operating_table_r": {
-  "anchor": [
-   76,
-   110
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 1.97
- },
- "pipe_cluster": {
-  "anchor": [
-   82,
-   85
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 1.2
- },
- "pipe_cluster_r": {
-  "anchor": [
-   79,
-   103
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 1.2
- },
- "printer_terminal": {
-  "anchor": [
-   51,
-   114
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.62
- },
- "printer_terminal_r": {
-  "anchor": [
-   58,
-   114
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.62
- },
- "radio_mast": {
-  "anchor": [
-   96,
-   442
-  ],
-  "size": [
-   2,
-   2
-  ],
-  "height": 7.47
- },
- "radio_mast_r": {
-  "anchor": [
-   118,
-   442
-  ],
-  "size": [
-   2,
-   2
-  ],
-  "height": 7.47
- },
- "radio_set": {
-  "anchor": [
-   51,
-   116
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.75
- },
- "radio_set_r": {
-  "anchor": [
-   54,
-   102
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.75
- },
- "rock_large": {
-  "anchor": [
-   92,
-   92
-  ],
-  "size": [
-   2,
-   2
-  ],
-  "height": 1.36
- },
- "rock_small": {
-  "anchor": [
-   38,
-   26
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.32
- },
- "rubble_large": {
-  "anchor": [
-   91,
-   91
-  ],
-  "size": [
-   2,
-   2
-  ],
-  "height": 1.18
- },
- "rubble_pile": {
-  "anchor": [
-   52,
-   47
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.65
- },
- "sack_pile": {
-  "anchor": [
-   50,
-   40
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.55
- },
- "safe": {
-  "anchor": [
-   53,
-   65
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.83
- },
- "safe_r": {
-  "anchor": [
-   52,
-   65
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.83
- },
- "sandbags": {
-  "anchor": [
-   82,
-   57
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 0.62
- },
- "sandbags_r": {
-  "anchor": [
-   85,
-   57
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 0.62
- },
- "scrap_pile": {
-  "anchor": [
-   72,
-   49
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 0.67
- },
- "scrap_pile_r": {
-  "anchor": [
-   74,
-   52
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 0.67
- },
- "server_rack": {
-  "anchor": [
-   54,
-   133
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.96
- },
- "server_rack_r": {
-  "anchor": [
-   57,
-   133
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.96
- },
- "shack_wall_junk": {
-  "anchor": [
-   76,
-   158
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 2.3
- },
- "shack_wall_junk_r": {
-  "anchor": [
-   79,
-   164
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 2.3
- },
- "shelf": {
-  "anchor": [
-   54,
-   133
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.03
- },
- "shelf_empty": {
-  "anchor": [
-   54,
-   127
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.85
- },
- "shelf_empty_r": {
-  "anchor": [
-   54,
-   127
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.85
- },
- "shelf_r": {
-  "anchor": [
-   54,
-   127
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.03
- },
- "sign_post": {
-  "anchor": [
-   31,
-   118
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.96
- },
- "sign_post_r": {
-  "anchor": [
-   30,
-   118
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.96
- },
- "sink": {
-  "anchor": [
-   45,
-   81
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.08
- },
- "sink_r": {
-  "anchor": [
-   50,
-   81
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.08
- },
- "specimen_tank": {
-  "anchor": [
-   54,
-   134
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.07
- },
- "specimen_tank_r": {
-  "anchor": [
-   57,
-   134
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.07
- },
- "stairs_down": {
-  "anchor": [
-   73,
-   85
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 0.94
- },
- "stairs_down_r": {
-  "anchor": [
-   73,
-   85
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 0.94
- },
- "stairs_up": {
-  "anchor": [
-   93,
-   194
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 2.74
- },
- "stairs_up_r": {
-  "anchor": [
-   90,
-   194
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 2.74
- },
- "statue_broken": {
-  "anchor": [
-   95,
-   169
-  ],
-  "size": [
-   2,
-   2
-  ],
-  "height": 2.85
- },
- "statue_broken_r": {
-  "anchor": [
-   91,
-   176
-  ],
-  "size": [
-   2,
-   2
-  ],
-  "height": 2.85
- },
- "stove": {
-  "anchor": [
-   53,
-   82
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.1
- },
- "stove_r": {
-  "anchor": [
-   54,
-   82
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.1
- },
- "table": {
-  "anchor": [
-   76,
-   76
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 1.05
- },
- "table_r": {
-  "anchor": [
-   75,
-   76
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 1.05
- },
- "table_round": {
-  "anchor": [
-   39,
-   60
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.83
- },
- "tank_trap": {
-  "anchor": [
-   59,
-   76
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.0
- },
- "tent": {
-  "anchor": [
-   109,
-   119
-  ],
-  "size": [
-   2,
-   2
-  ],
-  "height": 1.6
- },
- "tent_r": {
-  "anchor": [
-   110,
-   119
-  ],
-  "size": [
-   2,
-   2
-  ],
-  "height": 1.6
- },
- "toilet": {
-  "anchor": [
-   35,
-   63
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.8
- },
- "toilet_r": {
-  "anchor": [
-   34,
-   63
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.8
- },
- "transformer": {
-  "anchor": [
-   58,
-   101
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.51
- },
- "transformer_r": {
-  "anchor": [
-   58,
-   101
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.51
- },
- "tree_dead": {
-  "anchor": [
-   121,
-   322
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 4.98
- },
- "tree_dead_b": {
-  "anchor": [
-   121,
-   279
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 4.81
- },
- "tree_pine_sick": {
-  "anchor": [
-   72,
-   327
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 5.46
- },
- "truck_wreck": {
-  "anchor": [
-   180,
-   209
-  ],
-  "size": [
-   6,
-   2
-  ],
-  "height": 2.3
- },
- "truck_wreck_r": {
-  "anchor": [
-   180,
-   176
-  ],
-  "size": [
-   2,
-   6
-  ],
-  "height": 2.3
- },
- "turret_base": {
-  "anchor": [
-   55,
-   43
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.71
- },
- "valve_wheel": {
-  "anchor": [
-   32,
-   69
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.03
- },
- "valve_wheel_r": {
-  "anchor": [
-   41,
-   69
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.03
- },
- "vent": {
-  "anchor": [
-   56,
-   60
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.85
- },
- "vent_r": {
-  "anchor": [
-   55,
-   60
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.85
- },
- "wall_clock_post": {
-  "anchor": [
-   33,
-   152
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.56
- },
- "wall_clock_post_r": {
-  "anchor": [
-   33,
-   152
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 2.56
- },
- "water_puddle": {
-  "anchor": [
-   26,
-   19
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 0.0
- },
- "water_pump": {
-  "anchor": [
-   49,
-   72
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.18
- },
- "water_pump_r": {
-  "anchor": [
-   43,
-   72
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.18
- },
- "water_tank": {
-  "anchor": [
-   84,
-   188
-  ],
-  "size": [
-   2,
-   2
-  ],
-  "height": 3.06
- },
- "water_tank_r": {
-  "anchor": [
-   84,
-   188
-  ],
-  "size": [
-   2,
-   2
-  ],
-  "height": 3.06
- },
- "well": {
-  "anchor": [
-   79,
-   147
-  ],
-  "size": [
-   2,
-   2
-  ],
-  "height": 2.1
- },
- "well_r": {
-  "anchor": [
-   78,
-   147
-  ],
-  "size": [
-   2,
-   2
-  ],
-  "height": 2.1
- },
- "windmill_small": {
-  "anchor": [
-   99,
-   360
-  ],
-  "size": [
-   2,
-   2
-  ],
-  "height": 5.93
- },
- "windmill_small_r": {
-  "anchor": [
-   99,
-   351
-  ],
-  "size": [
-   2,
-   2
-  ],
-  "height": 5.93
- },
- "workbench": {
-  "anchor": [
-   77,
-   118
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 1.49
- },
- "workbench_r": {
-  "anchor": [
-   79,
-   118
-  ],
-  "size": [
-   1,
-   2
-  ],
-  "height": 1.49
- },
- "t_tower": {
-  "anchor": [
-   192,
-   745
-  ],
-  "size": [
-   3,
-   3
-  ],
-  "height": 11.0
- },
- "t_pc": {
-  "anchor": [
-   75,
-   132
-  ],
-  "size": [
-   2,
-   1
-  ],
-  "height": 1.57
- },
- "t_radio": {
-  "anchor": [
-   34,
-   106
-  ],
-  "size": [
-   1,
-   1
-  ],
-  "height": 1.48
- },
- "t_car": {
-  "anchor": [
-   163,
-   202
-  ],
-  "size": [
-   5,
-   2
-  ],
-  "height": 2.01
- },
- "t_car_r": {
-  "anchor": [
-   163,
-   202
-  ],
-  "size": [
-   2,
-   5
-  ],
-  "height": 2.01
- },
- "t_stall": {
-  "anchor": [
-   127,
-   236
-  ],
-  "size": [
-   2,
-   3
-  ],
-  "height": 2.9
- },
- "t_stall_r": {
-  "anchor": [
-   127,
-   236
-  ],
-  "size": [
-   3,
-   2
-  ],
-  "height": 2.9
- },
- "t_bunker": {
-  "anchor": [
-   233,
-   275
-  ],
-  "size": [
-   5,
-   5
-  ],
-  "height": 2.65
- },
- "t_bunker_r": {
-  "anchor": [
-   233,
-   275
-  ],
-  "size": [
-   5,
-   5
-  ],
-  "height": 2.65
- },
- "t_ruin": {
-  "anchor": [
-   276,
-   523
-  ],
-  "size": [
-   6,
-   5
-  ],
-  "height": 6.52
- },
- "t_ruin_r": {
-  "anchor": [
-   276,
-   523
-  ],
-  "size": [
-   5,
-   6
-  ],
-  "height": 6.52
- },
- "t_carousel": {
-  "anchor": [
-   388,
-   635
-  ],
-  "size": [
-   8,
-   8
-  ],
-  "height": 7.47
- }
+"banner_ash": {
+"anchor": [
+32,
+163
+],
+"size": [
+1,
+1
+],
+"height": 2.73
+},
+"banner_ash_r": {
+"anchor": [
+35,
+163
+],
+"size": [
+1,
+1
+],
+"height": 2.73
+},
+"banner_directorate": {
+"anchor": [
+32,
+163
+],
+"size": [
+1,
+1
+],
+"height": 2.73
+},
+"banner_directorate_r": {
+"anchor": [
+35,
+163
+],
+"size": [
+1,
+1
+],
+"height": 2.73
+},
+"banner_freecities": {
+"anchor": [
+32,
+163
+],
+"size": [
+1,
+1
+],
+"height": 2.73
+},
+"banner_freecities_r": {
+"anchor": [
+35,
+163
+],
+"size": [
+1,
+1
+],
+"height": 2.73
+},
+"barrel": {
+"anchor": [
+45.0,
+63.0
+],
+"size": [
+1,
+1
+],
+"height": 0.89,
+"s": 2
+},
+"barrel_toxic": {
+"anchor": [
+44.0,
+63.0
+],
+"size": [
+1,
+1
+],
+"height": 0.93,
+"s": 2
+},
+"barricade": {
+"anchor": [
+78.5,
+89.0
+],
+"size": [
+2,
+1
+],
+"height": 1.14,
+"s": 2
+},
+"barricade_r": {
+"anchor": [
+78.0,
+88.5
+],
+"size": [
+1,
+2
+],
+"height": 1.14,
+"s": 2
+},
+"bed": {
+"anchor": [
+86.5,
+90.5
+],
+"size": [
+2,
+1
+],
+"height": 0.98,
+"s": 2
+},
+"bed_hospital": {
+"anchor": [
+78.5,
+92.0
+],
+"size": [
+2,
+1
+],
+"height": 1.04,
+"s": 2
+},
+"bed_hospital_r": {
+"anchor": [
+78.0,
+80.0
+],
+"size": [
+1,
+2
+],
+"height": 1.04,
+"s": 2
+},
+"bed_r": {
+"anchor": [
+88.0,
+75.0
+],
+"size": [
+1,
+2
+],
+"height": 0.98,
+"s": 2
+},
+"bench": {
+"anchor": [
+62.0,
+54.5
+],
+"size": [
+2,
+1
+],
+"height": 0.47,
+"s": 2
+},
+"bench_r": {
+"anchor": [
+65.0,
+54.5
+],
+"size": [
+1,
+2
+],
+"height": 0.47,
+"s": 2
+},
+"blast_door_big_closed": {
+"anchor": [
+115,
+289
+],
+"size": [
+3,
+1
+],
+"height": 4.1
+},
+"blast_door_big_closed_r": {
+"anchor": [
+117,
+289
+],
+"size": [
+1,
+3
+],
+"height": 4.1
+},
+"blast_door_big_open": {
+"anchor": [
+115,
+289
+],
+"size": [
+3,
+1
+],
+"height": 4.1
+},
+"blast_door_big_open_r": {
+"anchor": [
+117,
+289
+],
+"size": [
+1,
+3
+],
+"height": 4.1
+},
+"blood_stain": {
+"anchor": [
+29,
+14
+],
+"size": [
+1,
+1
+],
+"height": 0.0
+},
+"bone_pile": {
+"anchor": [
+45,
+23
+],
+"size": [
+1,
+1
+],
+"height": 0.31
+},
+"bridge_plank": {
+"anchor": [
+65,
+32
+],
+"size": [
+1,
+1
+],
+"height": 0.09
+},
+"bridge_plank_r": {
+"anchor": [
+64,
+34
+],
+"size": [
+1,
+1
+],
+"height": 0.09
+},
+"bunk": {
+"anchor": [
+88.0,
+138.5
+],
+"size": [
+2,
+1
+],
+"height": 1.78,
+"s": 2
+},
+"bunk_r": {
+"anchor": [
+89.5,
+138.5
+],
+"size": [
+1,
+2
+],
+"height": 1.78,
+"s": 2
+},
+"bush_dry": {
+"anchor": [
+55,
+60
+],
+"size": [
+1,
+1
+],
+"height": 0.8
+},
+"campfire": {
+"anchor": [
+47.5,
+30.5
+],
+"size": [
+1,
+1
+],
+"height": 0.51,
+"s": 2
+},
+"car_wreck": {
+"anchor": [
+144,
+124
+],
+"size": [
+4,
+2
+],
+"height": 1.47
+},
+"car_wreck_r": {
+"anchor": [
+144,
+122
+],
+"size": [
+2,
+4
+],
+"height": 1.47
+},
+"cargo_container": {
+"anchor": [
+209.5,
+229.5
+],
+"size": [
+6,
+2
+],
+"height": 2.31,
+"s": 2
+},
+"cargo_container_r": {
+"anchor": [
+208.0,
+229.5
+],
+"size": [
+2,
+6
+],
+"height": 2.31,
+"s": 2
+},
+"chair": {
+"anchor": [
+37.5,
+66.0
+],
+"size": [
+1,
+1
+],
+"height": 0.92,
+"s": 2
+},
+"chair_r": {
+"anchor": [
+43.5,
+65.5
+],
+"size": [
+1,
+1
+],
+"height": 0.92,
+"s": 2
+},
+"console": {
+"anchor": [
+75.5,
+99.0
+],
+"size": [
+2,
+1
+],
+"height": 1.18,
+"s": 2
+},
+"console_broken": {
+"anchor": [
+75.0,
+99.0
+],
+"size": [
+2,
+1
+],
+"height": 1.18,
+"s": 2
+},
+"console_broken_r": {
+"anchor": [
+81.0,
+99.0
+],
+"size": [
+1,
+2
+],
+"height": 1.18,
+"s": 2
+},
+"console_r": {
+"anchor": [
+81.0,
+99.0
+],
+"size": [
+1,
+2
+],
+"height": 1.18,
+"s": 2
+},
+"conveyor": {
+"anchor": [
+103.5,
+88.0
+],
+"size": [
+3,
+1
+],
+"height": 0.94,
+"s": 2
+},
+"conveyor_r": {
+"anchor": [
+102.0,
+88.0
+],
+"size": [
+1,
+3
+],
+"height": 0.94,
+"s": 2
+},
+"cooking_pot": {
+"anchor": [
+48,
+73
+],
+"size": [
+1,
+1
+],
+"height": 1.21
+},
+"corpse_bag": {
+"anchor": [
+71,
+41
+],
+"size": [
+2,
+1
+],
+"height": 0.4
+},
+"corpse_bag_r": {
+"anchor": [
+72,
+41
+],
+"size": [
+1,
+2
+],
+"height": 0.4
+},
+"counter": {
+"anchor": [
+85,
+103
+],
+"size": [
+2,
+1
+],
+"height": 1.34
+},
+"counter_r": {
+"anchor": [
+84,
+96
+],
+"size": [
+1,
+2
+],
+"height": 1.34
+},
+"crate": {
+"anchor": [
+58.5,
+56.0
+],
+"size": [
+1,
+1
+],
+"height": 0.66,
+"s": 2
+},
+"crate_large": {
+"anchor": [
+68.5,
+80.0
+],
+"size": [
+1,
+1
+],
+"height": 0.99,
+"s": 2
+},
+"crater": {
+"anchor": [
+70,
+38
+],
+"size": [
+2,
+2
+],
+"height": 0.18
+},
+"cryo_pod": {
+"anchor": [
+83,
+73
+],
+"size": [
+2,
+1
+],
+"height": 0.88
+},
+"cryo_pod_open": {
+"anchor": [
+83,
+105
+],
+"size": [
+2,
+1
+],
+"height": 1.23
+},
+"cryo_pod_open_r": {
+"anchor": [
+83,
+104
+],
+"size": [
+1,
+2
+],
+"height": 1.23
+},
+"cryo_pod_r": {
+"anchor": [
+82,
+73
+],
+"size": [
+1,
+2
+],
+"height": 0.88
+},
+"desk": {
+"anchor": [
+79.0,
+75.0
+],
+"size": [
+2,
+1
+],
+"height": 1.15,
+"s": 2
+},
+"desk_r": {
+"anchor": [
+79.0,
+82.0
+],
+"size": [
+1,
+2
+],
+"height": 1.15,
+"s": 2
+},
+"desk_terminal": {
+"anchor": [
+78.5,
+86.5
+],
+"size": [
+2,
+1
+],
+"height": 1.29,
+"s": 2
+},
+"desk_terminal_r": {
+"anchor": [
+78.5,
+92.5
+],
+"size": [
+1,
+2
+],
+"height": 1.29,
+"s": 2
+},
+"door_blast_closed": {
+"anchor": [
+56.5,
+169.5
+],
+"size": [
+1,
+1
+],
+"height": 2.6,
+"s": 2
+},
+"door_blast_closed_r": {
+"anchor": [
+54.5,
+169.5
+],
+"size": [
+1,
+1
+],
+"height": 2.6,
+"s": 2
+},
+"door_blast_open": {
+"anchor": [
+56.5,
+169.5
+],
+"size": [
+1,
+1
+],
+"height": 2.6,
+"s": 2
+},
+"door_blast_open_r": {
+"anchor": [
+54.5,
+169.5
+],
+"size": [
+1,
+1
+],
+"height": 2.6,
+"s": 2
+},
+"door_metal_closed": {
+"anchor": [
+55.5,
+169.5
+],
+"size": [
+1,
+1
+],
+"height": 2.6,
+"s": 2
+},
+"door_metal_closed_r": {
+"anchor": [
+56.5,
+169.5
+],
+"size": [
+1,
+1
+],
+"height": 2.6,
+"s": 2
+},
+"door_metal_open": {
+"anchor": [
+55.5,
+169.5
+],
+"size": [
+1,
+1
+],
+"height": 2.6,
+"s": 2
+},
+"door_metal_open_r": {
+"anchor": [
+81.0,
+169.5
+],
+"size": [
+1,
+1
+],
+"height": 2.6,
+"s": 2
+},
+"door_wood_closed": {
+"anchor": [
+55.5,
+169.5
+],
+"size": [
+1,
+1
+],
+"height": 2.6,
+"s": 2
+},
+"door_wood_closed_r": {
+"anchor": [
+56.5,
+169.5
+],
+"size": [
+1,
+1
+],
+"height": 2.6,
+"s": 2
+},
+"door_wood_open": {
+"anchor": [
+55.5,
+169.5
+],
+"size": [
+1,
+1
+],
+"height": 2.6,
+"s": 2
+},
+"door_wood_open_r": {
+"anchor": [
+81.0,
+169.0
+],
+"size": [
+1,
+1
+],
+"height": 2.6,
+"s": 2
+},
+"elevator": {
+"anchor": [
+111,
+220
+],
+"size": [
+2,
+2
+],
+"height": 3.63
+},
+"elevator_r": {
+"anchor": [
+111,
+220
+],
+"size": [
+2,
+2
+],
+"height": 3.63
+},
+"fence_chain": {
+"anchor": [
+48.0,
+134.5
+],
+"size": [
+1,
+1
+],
+"height": 2.13,
+"s": 2
+},
+"fence_chain_r": {
+"anchor": [
+48.5,
+134.5
+],
+"size": [
+1,
+1
+],
+"height": 2.13,
+"s": 2
+},
+"fence_wood": {
+"anchor": [
+49.5,
+84.0
+],
+"size": [
+1,
+1
+],
+"height": 1.2,
+"s": 2
+},
+"fence_wood_r": {
+"anchor": [
+48.5,
+83.0
+],
+"size": [
+1,
+1
+],
+"height": 1.2,
+"s": 2
+},
+"fire_barrel": {
+"anchor": [
+43.5,
+73.5
+],
+"size": [
+1,
+1
+],
+"height": 1.24,
+"s": 2
+},
+"footlocker": {
+"anchor": [
+54.5,
+41.5
+],
+"size": [
+1,
+1
+],
+"height": 0.44,
+"s": 2
+},
+"footlocker_r": {
+"anchor": [
+52.5,
+41.5
+],
+"size": [
+1,
+1
+],
+"height": 0.44,
+"s": 2
+},
+"fridge": {
+"anchor": [
+53.5,
+114.0
+],
+"size": [
+1,
+1
+],
+"height": 1.68,
+"s": 2
+},
+"fridge_r": {
+"anchor": [
+54.0,
+114.0
+],
+"size": [
+1,
+1
+],
+"height": 1.68,
+"s": 2
+},
+"fuse_box": {
+"anchor": [
+48.0,
+99.0
+],
+"size": [
+1,
+1
+],
+"height": 1.5,
+"s": 2
+},
+"fuse_box_r": {
+"anchor": [
+41.5,
+98.5
+],
+"size": [
+1,
+1
+],
+"height": 1.5,
+"s": 2
+},
+"gate_big_closed": {
+"anchor": [
+104,
+250
+],
+"size": [
+3,
+1
+],
+"height": 3.64
+},
+"gate_big_closed_r": {
+"anchor": [
+102,
+250
+],
+"size": [
+1,
+3
+],
+"height": 3.64
+},
+"gate_big_open": {
+"anchor": [
+103,
+250
+],
+"size": [
+3,
+1
+],
+"height": 3.64
+},
+"gate_big_open_r": {
+"anchor": [
+124,
+250
+],
+"size": [
+1,
+3
+],
+"height": 3.64
+},
+"generator": {
+"anchor": [
+77.5,
+76.0
+],
+"size": [
+2,
+1
+],
+"height": 1.2,
+"s": 2
+},
+"generator_r": {
+"anchor": [
+81.5,
+80.5
+],
+"size": [
+1,
+2
+],
+"height": 1.2,
+"s": 2
+},
+"grass_tuft": {
+"anchor": [
+35,
+29
+],
+"size": [
+1,
+1
+],
+"height": 0.41
+},
+"grave_marker": {
+"anchor": [
+53,
+77
+],
+"size": [
+1,
+1
+],
+"height": 1.12
+},
+"grave_marker_r": {
+"anchor": [
+53,
+77
+],
+"size": [
+1,
+1
+],
+"height": 1.12
+},
+"hatch_closed": {
+"anchor": [
+65,
+34
+],
+"size": [
+1,
+1
+],
+"height": 0.26
+},
+"hatch_closed_r": {
+"anchor": [
+65,
+34
+],
+"size": [
+1,
+1
+],
+"height": 0.26
+},
+"hatch_open": {
+"anchor": [
+46,
+66
+],
+"size": [
+1,
+1
+],
+"height": 0.82
+},
+"hatch_open_r": {
+"anchor": [
+46,
+66
+],
+"size": [
+1,
+1
+],
+"height": 0.82
+},
+"iv_stand": {
+"anchor": [
+33.5,
+115.0
+],
+"size": [
+1,
+1
+],
+"height": 1.87,
+"s": 2
+},
+"iv_stand_r": {
+"anchor": [
+32.5,
+115.0
+],
+"size": [
+1,
+1
+],
+"height": 1.87,
+"s": 2
+},
+"ladder_down": {
+"anchor": [
+48,
+63
+],
+"size": [
+1,
+1
+],
+"height": 0.82
+},
+"ladder_down_r": {
+"anchor": [
+48,
+63
+],
+"size": [
+1,
+1
+],
+"height": 0.82
+},
+"ladder_up": {
+"anchor": [
+28,
+175
+],
+"size": [
+1,
+1
+],
+"height": 2.75
+},
+"ladder_up_r": {
+"anchor": [
+37,
+175
+],
+"size": [
+1,
+1
+],
+"height": 2.75
+},
+"lamp_bunker": {
+"anchor": [
+25.5,
+81.0
+],
+"size": [
+1,
+1
+],
+"height": 1.28,
+"s": 2
+},
+"lamp_bunker_r": {
+"anchor": [
+26.0,
+81.5
+],
+"size": [
+1,
+1
+],
+"height": 1.28,
+"s": 2
+},
+"lamp_floor": {
+"anchor": [
+23.5,
+98.0
+],
+"size": [
+1,
+1
+],
+"height": 1.57,
+"s": 2
+},
+"lamp_post": {
+"anchor": [
+44.5,
+227.0
+],
+"size": [
+1,
+1
+],
+"height": 3.94,
+"s": 2
+},
+"lamp_post_r": {
+"anchor": [
+32.5,
+227.0
+],
+"size": [
+1,
+1
+],
+"height": 3.94,
+"s": 2
+},
+"lever_panel": {
+"anchor": [
+30.5,
+91.5
+],
+"size": [
+1,
+1
+],
+"height": 1.34,
+"s": 2
+},
+"lever_panel_r": {
+"anchor": [
+41.5,
+91.0
+],
+"size": [
+1,
+1
+],
+"height": 1.34,
+"s": 2
+},
+"locker": {
+"anchor": [
+53.0,
+125.0
+],
+"size": [
+1,
+1
+],
+"height": 1.86,
+"s": 2
+},
+"locker_r": {
+"anchor": [
+53.5,
+125.0
+],
+"size": [
+1,
+1
+],
+"height": 1.86,
+"s": 2
+},
+"machine_press": {
+"anchor": [
+79.5,
+148.0
+],
+"size": [
+2,
+1
+],
+"height": 2.26,
+"s": 2
+},
+"machine_press_r": {
+"anchor": [
+79.5,
+148.5
+],
+"size": [
+1,
+2
+],
+"height": 2.26,
+"s": 2
+},
+"market_stall": {
+"anchor": [
+105,
+178
+],
+"size": [
+2,
+2
+],
+"height": 2.33
+},
+"market_stall_b": {
+"anchor": [
+105,
+178
+],
+"size": [
+2,
+2
+],
+"height": 2.33
+},
+"market_stall_b_r": {
+"anchor": [
+98,
+178
+],
+"size": [
+2,
+2
+],
+"height": 2.33
+},
+"market_stall_r": {
+"anchor": [
+98,
+178
+],
+"size": [
+2,
+2
+],
+"height": 2.33
+},
+"medical_cabinet": {
+"anchor": [
+45.5,
+120.0
+],
+"size": [
+1,
+1
+],
+"height": 1.77,
+"s": 2
+},
+"medical_cabinet_r": {
+"anchor": [
+53.5,
+120.0
+],
+"size": [
+1,
+1
+],
+"height": 1.77,
+"s": 2
+},
+"motorcycle": {
+"anchor": [
+66,
+63
+],
+"size": [
+2,
+1
+],
+"height": 1.04
+},
+"motorcycle_r": {
+"anchor": [
+67,
+77
+],
+"size": [
+1,
+2
+],
+"height": 1.04
+},
+"mushroom_glow": {
+"anchor": [
+42,
+36
+],
+"size": [
+1,
+1
+],
+"height": 0.55
+},
+"notice_board": {
+"anchor": [
+63.5,
+138.5
+],
+"size": [
+2,
+1
+],
+"height": 1.97,
+"s": 2
+},
+"notice_board_r": {
+"anchor": [
+64.0,
+138.0
+],
+"size": [
+1,
+2
+],
+"height": 1.97,
+"s": 2
+},
+"operating_table": {
+"anchor": [
+56.5,
+135.0
+],
+"size": [
+2,
+1
+],
+"height": 1.97,
+"s": 2
+},
+"operating_table_r": {
+"anchor": [
+80.0,
+109.5
+],
+"size": [
+1,
+2
+],
+"height": 1.97,
+"s": 2
+},
+"pipe_cluster": {
+"anchor": [
+82.0,
+84.5
+],
+"size": [
+2,
+1
+],
+"height": 1.2,
+"s": 2
+},
+"pipe_cluster_r": {
+"anchor": [
+79.0,
+102.0
+],
+"size": [
+1,
+2
+],
+"height": 1.2,
+"s": 2
+},
+"printer_terminal": {
+"anchor": [
+50.5,
+113.5
+],
+"size": [
+1,
+1
+],
+"height": 1.62,
+"s": 2
+},
+"printer_terminal_r": {
+"anchor": [
+58.0,
+113.5
+],
+"size": [
+1,
+1
+],
+"height": 1.62,
+"s": 2
+},
+"radio_mast": {
+"anchor": [
+96,
+442
+],
+"size": [
+2,
+2
+],
+"height": 7.47
+},
+"radio_mast_r": {
+"anchor": [
+118,
+442
+],
+"size": [
+2,
+2
+],
+"height": 7.47
+},
+"radio_set": {
+"anchor": [
+50.5,
+115.5
+],
+"size": [
+1,
+1
+],
+"height": 1.75,
+"s": 2
+},
+"radio_set_r": {
+"anchor": [
+53.0,
+101.0
+],
+"size": [
+1,
+1
+],
+"height": 1.75,
+"s": 2
+},
+"rock_large": {
+"anchor": [
+92,
+92
+],
+"size": [
+2,
+2
+],
+"height": 1.36
+},
+"rock_small": {
+"anchor": [
+38,
+26
+],
+"size": [
+1,
+1
+],
+"height": 0.32
+},
+"rubble_large": {
+"anchor": [
+91,
+91
+],
+"size": [
+2,
+2
+],
+"height": 1.18
+},
+"rubble_pile": {
+"anchor": [
+52,
+47
+],
+"size": [
+1,
+1
+],
+"height": 0.65
+},
+"sack_pile": {
+"anchor": [
+50,
+40
+],
+"size": [
+1,
+1
+],
+"height": 0.55
+},
+"safe": {
+"anchor": [
+52.5,
+64.5
+],
+"size": [
+1,
+1
+],
+"height": 0.83,
+"s": 2
+},
+"safe_r": {
+"anchor": [
+52.0,
+64.5
+],
+"size": [
+1,
+1
+],
+"height": 0.83,
+"s": 2
+},
+"sandbags": {
+"anchor": [
+81.5,
+55.5
+],
+"size": [
+2,
+1
+],
+"height": 0.62,
+"s": 2
+},
+"sandbags_r": {
+"anchor": [
+84.5,
+55.5
+],
+"size": [
+1,
+2
+],
+"height": 0.62,
+"s": 2
+},
+"scrap_pile": {
+"anchor": [
+72,
+49
+],
+"size": [
+2,
+1
+],
+"height": 0.67
+},
+"scrap_pile_r": {
+"anchor": [
+74,
+52
+],
+"size": [
+1,
+2
+],
+"height": 0.67
+},
+"server_rack": {
+"anchor": [
+54.5,
+132.5
+],
+"size": [
+1,
+1
+],
+"height": 1.96,
+"s": 2
+},
+"server_rack_r": {
+"anchor": [
+57.5,
+132.5
+],
+"size": [
+1,
+1
+],
+"height": 1.96,
+"s": 2
+},
+"shack_wall_junk": {
+"anchor": [
+76,
+158
+],
+"size": [
+2,
+1
+],
+"height": 2.3
+},
+"shack_wall_junk_r": {
+"anchor": [
+79,
+164
+],
+"size": [
+1,
+2
+],
+"height": 2.3
+},
+"shelf": {
+"anchor": [
+56.5,
+132.5
+],
+"size": [
+1,
+1
+],
+"height": 2.03,
+"s": 2
+},
+"shelf_empty": {
+"anchor": [
+56.5,
+126.0
+],
+"size": [
+1,
+1
+],
+"height": 1.85,
+"s": 2
+},
+"shelf_empty_r": {
+"anchor": [
+56.0,
+126.0
+],
+"size": [
+1,
+1
+],
+"height": 1.85,
+"s": 2
+},
+"shelf_r": {
+"anchor": [
+56.0,
+126.0
+],
+"size": [
+1,
+1
+],
+"height": 2.03,
+"s": 2
+},
+"sign_post": {
+"anchor": [
+31.5,
+117.5
+],
+"size": [
+1,
+1
+],
+"height": 1.96,
+"s": 2
+},
+"sign_post_r": {
+"anchor": [
+31.5,
+117.5
+],
+"size": [
+1,
+1
+],
+"height": 1.96,
+"s": 2
+},
+"sink": {
+"anchor": [
+45.5,
+80.0
+],
+"size": [
+1,
+1
+],
+"height": 1.08,
+"s": 2
+},
+"sink_r": {
+"anchor": [
+49.5,
+80.0
+],
+"size": [
+1,
+1
+],
+"height": 1.08,
+"s": 2
+},
+"specimen_tank": {
+"anchor": [
+54,
+134
+],
+"size": [
+1,
+1
+],
+"height": 2.07
+},
+"specimen_tank_r": {
+"anchor": [
+57,
+134
+],
+"size": [
+1,
+1
+],
+"height": 2.07
+},
+"stairs_down": {
+"anchor": [
+73,
+85
+],
+"size": [
+1,
+2
+],
+"height": 0.94
+},
+"stairs_down_r": {
+"anchor": [
+73,
+85
+],
+"size": [
+2,
+1
+],
+"height": 0.94
+},
+"stairs_up": {
+"anchor": [
+93,
+194
+],
+"size": [
+1,
+2
+],
+"height": 2.74
+},
+"stairs_up_r": {
+"anchor": [
+90,
+194
+],
+"size": [
+2,
+1
+],
+"height": 2.74
+},
+"statue_broken": {
+"anchor": [
+95,
+169
+],
+"size": [
+2,
+2
+],
+"height": 2.85
+},
+"statue_broken_r": {
+"anchor": [
+91,
+176
+],
+"size": [
+2,
+2
+],
+"height": 2.85
+},
+"stove": {
+"anchor": [
+52.5,
+81.5
+],
+"size": [
+1,
+1
+],
+"height": 1.1,
+"s": 2
+},
+"stove_r": {
+"anchor": [
+56.0,
+81.5
+],
+"size": [
+1,
+1
+],
+"height": 1.1,
+"s": 2
+},
+"t_bunker": {
+"anchor": [
+233,
+275
+],
+"size": [
+5,
+5
+],
+"height": 2.65,
+"s": 2
+},
+"t_bunker_r": {
+"anchor": [
+233,
+275
+],
+"size": [
+5,
+5
+],
+"height": 2.65,
+"s": 2
+},
+"t_car": {
+"anchor": [
+163,
+202
+],
+"size": [
+5,
+2
+],
+"height": 2.01,
+"s": 2
+},
+"t_car_r": {
+"anchor": [
+163,
+202
+],
+"size": [
+2,
+5
+],
+"height": 2.01,
+"s": 2
+},
+"t_carousel": {
+"anchor": [
+388,
+635
+],
+"size": [
+8,
+8
+],
+"height": 7.47
+},
+"t_pc": {
+"anchor": [
+75,
+132
+],
+"size": [
+2,
+1
+],
+"height": 1.57,
+"s": 2
+},
+"t_radio": {
+"anchor": [
+34,
+106
+],
+"size": [
+1,
+1
+],
+"height": 1.48,
+"s": 2
+},
+"t_ruin": {
+"anchor": [
+276,
+523
+],
+"size": [
+6,
+5
+],
+"height": 6.52,
+"s": 2
+},
+"t_ruin_r": {
+"anchor": [
+276,
+523
+],
+"size": [
+5,
+6
+],
+"height": 6.52,
+"s": 2
+},
+"t_stall": {
+"anchor": [
+127,
+236
+],
+"size": [
+2,
+3
+],
+"height": 2.9,
+"s": 2
+},
+"t_stall_r": {
+"anchor": [
+127,
+236
+],
+"size": [
+3,
+2
+],
+"height": 2.9,
+"s": 2
+},
+"t_tower": {
+"anchor": [
+311,
+1216
+],
+"size": [
+5,
+5
+],
+"height": 18.0,
+"s": 2
+},
+"table": {
+"anchor": [
+75.5,
+75.5
+],
+"size": [
+2,
+1
+],
+"height": 1.05,
+"s": 2
+},
+"table_r": {
+"anchor": [
+76.0,
+75.5
+],
+"size": [
+1,
+2
+],
+"height": 1.05,
+"s": 2
+},
+"table_round": {
+"anchor": [
+38.5,
+59.0
+],
+"size": [
+1,
+1
+],
+"height": 0.83,
+"s": 2
+},
+"tank_trap": {
+"anchor": [
+59,
+76
+],
+"size": [
+1,
+1
+],
+"height": 1.0
+},
+"tent": {
+"anchor": [
+109,
+119
+],
+"size": [
+2,
+2
+],
+"height": 1.6
+},
+"tent_r": {
+"anchor": [
+110,
+119
+],
+"size": [
+2,
+2
+],
+"height": 1.6
+},
+"toilet": {
+"anchor": [
+35.0,
+62.0
+],
+"size": [
+1,
+1
+],
+"height": 0.8,
+"s": 2
+},
+"toilet_r": {
+"anchor": [
+33.5,
+62.0
+],
+"size": [
+1,
+1
+],
+"height": 0.8,
+"s": 2
+},
+"transformer": {
+"anchor": [
+57.5,
+100.0
+],
+"size": [
+1,
+1
+],
+"height": 1.51,
+"s": 2
+},
+"transformer_r": {
+"anchor": [
+58.5,
+100.0
+],
+"size": [
+1,
+1
+],
+"height": 1.51,
+"s": 2
+},
+"tree_dead": {
+"anchor": [
+121,
+322
+],
+"size": [
+1,
+1
+],
+"height": 4.98
+},
+"tree_dead_b": {
+"anchor": [
+121,
+279
+],
+"size": [
+1,
+1
+],
+"height": 4.81
+},
+"tree_pine_sick": {
+"anchor": [
+72,
+327
+],
+"size": [
+1,
+1
+],
+"height": 5.46
+},
+"truck_wreck": {
+"anchor": [
+180,
+209
+],
+"size": [
+6,
+2
+],
+"height": 2.3
+},
+"truck_wreck_r": {
+"anchor": [
+180,
+176
+],
+"size": [
+2,
+6
+],
+"height": 2.3
+},
+"turret_base": {
+"anchor": [
+55,
+43
+],
+"size": [
+1,
+1
+],
+"height": 0.71
+},
+"valve_wheel": {
+"anchor": [
+33.0,
+68.0
+],
+"size": [
+1,
+1
+],
+"height": 1.03,
+"s": 2
+},
+"valve_wheel_r": {
+"anchor": [
+40.5,
+68.0
+],
+"size": [
+1,
+1
+],
+"height": 1.03,
+"s": 2
+},
+"vent": {
+"anchor": [
+56.0,
+59.5
+],
+"size": [
+1,
+1
+],
+"height": 0.85,
+"s": 2
+},
+"vent_r": {
+"anchor": [
+56.0,
+59.5
+],
+"size": [
+1,
+1
+],
+"height": 0.85,
+"s": 2
+},
+"wall_clock_post": {
+"anchor": [
+32.5,
+151.5
+],
+"size": [
+1,
+1
+],
+"height": 2.56,
+"s": 2
+},
+"wall_clock_post_r": {
+"anchor": [
+32.5,
+151.5
+],
+"size": [
+1,
+1
+],
+"height": 2.56,
+"s": 2
+},
+"water_puddle": {
+"anchor": [
+26,
+19
+],
+"size": [
+1,
+1
+],
+"height": 0.0
+},
+"water_pump": {
+"anchor": [
+48.0,
+71.5
+],
+"size": [
+1,
+1
+],
+"height": 1.18,
+"s": 2
+},
+"water_pump_r": {
+"anchor": [
+42.5,
+71.5
+],
+"size": [
+1,
+1
+],
+"height": 1.18,
+"s": 2
+},
+"water_tank": {
+"anchor": [
+85.0,
+187.0
+],
+"size": [
+2,
+2
+],
+"height": 3.06,
+"s": 2
+},
+"water_tank_r": {
+"anchor": [
+85.0,
+187.0
+],
+"size": [
+2,
+2
+],
+"height": 3.06,
+"s": 2
+},
+"well": {
+"anchor": [
+78.5,
+146.5
+],
+"size": [
+2,
+2
+],
+"height": 2.1,
+"s": 2
+},
+"well_r": {
+"anchor": [
+77.5,
+146.0
+],
+"size": [
+2,
+2
+],
+"height": 2.1,
+"s": 2
+},
+"windmill_small": {
+"anchor": [
+99,
+360
+],
+"size": [
+2,
+2
+],
+"height": 5.93
+},
+"windmill_small_r": {
+"anchor": [
+99,
+351
+],
+"size": [
+2,
+2
+],
+"height": 5.93
+},
+"workbench": {
+"anchor": [
+77.5,
+117.5
+],
+"size": [
+2,
+1
+],
+"height": 1.49,
+"s": 2
+},
+"workbench_r": {
+"anchor": [
+78.5,
+117.5
+],
+"size": [
+1,
+2
+],
+"height": 1.49,
+"s": 2
+}
 }

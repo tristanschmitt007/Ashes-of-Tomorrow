@@ -21,6 +21,7 @@ STATIC = bool(opt('--static', False))      # model without skeleton (tracked rob
 HOVER = float(opt('--hover', 0))           # metres above ground (drones)
 STYLE = opt('--style', 'beast')            # beast | machine : flavour of the synthesised attack / death
 SS = 2
+HD = 1 if (opt('--sd', False) or FRAME * SS * 26 > 16000) else SS      # sheet resolution: 2 = high resolution (manifest "s"), saved as WebP
 PX = 67.882
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'assets', 'chars')
@@ -221,24 +222,33 @@ def render():
     sc.render.filepath = tmp; bpy.ops.render.render(write_still=True)
     im = Image.open(tmp).convert('RGBA')
     a = np.asarray(im).astype(np.float32) / 255
-    return im.resize((FRAME, FRAME), Image.LANCZOS)
+    return im if HD == SS else im.resize((FRAME, FRAME), Image.LANCZOS)
 
 dirs = range(8)
 cols = range(26)
 if TEST:
     cols = [0, 6, 13, 17, 24]
-sheet = Image.new('RGBA', (FRAME * (len(list(cols))), FRAME * 8), (0, 0, 0, 0))
+F2 = FRAME * HD
+sheet = Image.new('RGBA', (F2 * (len(list(cols))), F2 * 8), (0, 0, 0, 0))
 for ci, c in enumerate(cols):
     clip, f, extra = plan[c]
     for k in dirs:
         pose(clip, f, k, extra)
-        sheet.paste(render(), (ci * FRAME, k * FRAME))
+        sheet.paste(render(), (ci * F2, k * F2))
     print('col', c, flush=True)
 if TEST:
     bg = Image.new('RGBA', sheet.size, (70, 64, 58, 255)); bg.alpha_composite(sheet); bg.save('/tmp/tripo_test_%s.png' % out_id)
 else:
-    sheet.save(os.path.join(OUT, out_id + '.png'))
-    mp = os.path.join(OUT, 'manifest.json'); man = json.load(open(mp))
-    man[out_id] = {'frame': FRAME, 'anchor': list(ANCH), 'layer': 'body', 'bare_head': False, 'flash': False, 'tripo': True}
-    json.dump(man, open(mp, 'w'), indent=1)
+    import fcntl
+    for ext in ('.png', '.png.import', '.webp'):
+        try: os.remove(os.path.join(OUT, out_id + ext))
+        except OSError: pass
+    if HD > 1: sheet.save(os.path.join(OUT, out_id + '.webp'), 'WEBP', quality=92, method=4, alpha_quality=100)
+    else: sheet.save(os.path.join(OUT, out_id + '.png'))
+    mp = os.path.join(OUT, 'manifest.json')
+    with open(mp + '.lock', 'w') as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX); man = json.load(open(mp))
+        man[out_id] = {'frame': FRAME, 'anchor': list(ANCH), 'layer': 'body', 'bare_head': False, 'flash': False, 'tripo': True}
+        if HD > 1: man[out_id]['s'] = HD
+        json.dump(man, open(mp, 'w'), indent=1)
 print('done', out_id)

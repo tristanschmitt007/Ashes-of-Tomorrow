@@ -646,5 +646,16 @@
   "bare_head": false,
   "flash": false,
   "tripo": true
+ },
+ "tp_beetle": {
+  "frame": 176,
+  "anchor": [
+   88,
+   137
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true
  }
 }

@@ -9,6 +9,7 @@ L_SUN = Vector((-.64, -.27, .72)).normalized()      # towards the light (blender
 K_SUN, K_AMB, K_FILL = .98, .40, .30
 L_FILL = Vector((.85, -.45, .35)).normalized()
 SS = 2
+HD = int(os.environ.get('AOT_HD', '2'))    # texture pixels per logical pixel in the saved sprite (manifest key "s")
 WALL = {'on': False}
 TMP = f'/dev/shm/aot_env_{os.getpid()}.png'
 
@@ -59,14 +60,24 @@ def render(bounds, sharpen=.35):
     a = np.empty(W*SS*H*SS*4, np.float32); im.pixels.foreach_get(a); bpy.data.images.remove(im)
     a = a.reshape(H*SS, W*SS, 4)[::-1].astype(float)
     a[..., :3] *= a[..., 3:]
-    a = a.reshape(H, SS, W, SS, 4).mean((1, 3))
+    if HD != SS: a = a.reshape(H, SS, W, SS, 4).mean((1, 3))
     if sharpen:
         from scipy.ndimage import gaussian_filter
-        b = np.stack([gaussian_filter(a[..., i], .9) for i in range(3)], -1); bA = gaussian_filter(a[..., 3], .9)
+        sg = .9 * (HD if HD == SS else 1)
+        b = np.stack([gaussian_filter(a[..., i], sg) for i in range(3)], -1); bA = gaussian_filter(a[..., 3], sg)
         s = a[..., :3]+sharpen*(a[..., :3]-b/np.maximum(bA, .02)[..., None]*a[..., 3:])
         a[..., :3] = np.clip(s, 0, a[..., 3:])
     rgb = a[..., :3]/np.maximum(a[..., 3:], 1e-5)
-    return (np.clip(np.dstack([rgb, a[..., 3]]), 0, 1)*255+.5).astype(np.uint8), (-x0, -y0)
+    k = HD if HD == SS else 1
+    return (np.clip(np.dstack([rgb, a[..., 3]]), 0, 1)*255+.5).astype(np.uint8), (-x0*k, -y0*k)      # anchor in texture pixels
+
+
+def man_entry(anc, **kw):
+    """Manifest entry: anchor in logical pixels plus "s" (texture pixels per logical pixel)."""
+    k = HD if HD == SS else 1
+    e = {'anchor': [round(anc[0]/k, 2), round(anc[1]/k, 2)]}; e.update(kw)
+    if k > 1: e['s'] = k
+    return e
 
 
 def crop(a, anc, pad=1):
@@ -539,4 +550,4 @@ def render_prop(name, turn=False):
         q = 26; bd = (min(bd[0], -20)-q, bd[1], max(bd[2], 20)+q, bd[3]+q)
     a, anc = render(bd); a[a[..., 3] < 3] = 0; a, anc = crop(a, anc); S.clear()
     Image.fromarray(a).save(f'{ROOT}/assets/props/{name}{"_r" if turn else ""}.png')
-    return {'anchor': list(anc), 'size': [w, h], 'height': round(max(hi, 0), 2)}
+    return man_entry(anc, size=[w, h], height=round(max(hi, 0), 2))

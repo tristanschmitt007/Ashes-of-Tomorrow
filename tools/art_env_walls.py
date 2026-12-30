@@ -300,7 +300,7 @@ if __name__ == '__main__':
                 for v in range(3 if mask in (5, 10) else 1):
                     n = f'{mat}_{mask}_{hh}'+(f'_v{v}' if v else '')
                     if want and not any(n.startswith(w) for w in want): continue
-                    man[n] = {'anchor': list(build(n, mat, mask, hh == 'low', 1000+mi*1000+mask*20+v))}
+                    man[n] = LIB.man_entry(build(n, mat, mask, hh == 'low', 1000+mi*1000+mask*20+v))
         print(mat, flush=True)
     old = json.load(open(mp)) if os.path.exists(mp) else {}
     old.update(man); json.dump(dict(sorted(old.items())), open(mp, 'w'), indent=0)

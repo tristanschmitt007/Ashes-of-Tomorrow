@@ -31,7 +31,12 @@ func _ready() -> void:
 	if _arg("keep", "0") == "0": gs.close_window()
 	if _arg("do") != "": G.run(_arg("do").split(";"))
 	if _arg("win") != "": gs.open_window(_arg("win"))
+	# No GPU on the build machine: draw nothing while waiting, then a few real frames for the picture.
+	# The wait is a real-time timer, so no --fixed-fps is needed; remove this switch if the game ever gets GPU particles.
+	RenderingServer.render_loop_enabled = false
 	await get_tree().create_timer(float(_arg("wait", "1.6"))).timeout
+	RenderingServer.render_loop_enabled = true
+	for i in 4: await RenderingServer.frame_post_draw
 	if _arg("dbg", "0") == "1": print("AMB ", m._modulate.color, " dl=", m.daylight(), " lights=", m.lights.size(), " vis=", m._modulate.visible, " intree=", m._modulate.is_inside_tree())
 	var img := get_viewport().get_texture().get_image()
 	img.save_png(_arg("out", "/tmp/shot.png"))

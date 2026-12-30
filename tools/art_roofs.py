@@ -143,8 +143,8 @@ def build(kind, w, h):
     wd = bpy.data.worlds.new('w'); sc.world = wd; wd.use_nodes = True; wd.node_tree.nodes['Background'].inputs[1].default_value = .45
     name = '%s_%dx%d' % (kind, w, h); tmp = '/tmp/roof_%s.png' % name
     sc.render.filepath = tmp; bpy.ops.render.render(write_still=True)
-    im = Image.open(tmp).convert('RGBA').resize((W, H), Image.LANCZOS); im.save(os.path.join(OUT, name + '.png'))
-    return name, {'anchor': [-L_, -T_], 'size': [w, h]}
+    im = Image.open(tmp).convert('RGBA'); im.save(os.path.join(OUT, name + '.png'))        # kept at SS: high resolution art
+    return name, {'anchor': [-L_, -T_], 'size': [w, h], 's': SS}
 
 mp = os.path.join(OUT, 'manifest.json'); man = json.load(open(mp)) if os.path.exists(mp) else {}
 for a in sys.argv[1:]:

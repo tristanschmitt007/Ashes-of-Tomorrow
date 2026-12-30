@@ -37,7 +37,7 @@ func _validate(tag: String, def: Dictionary, enc: Dictionary) -> void:
 	var wk: Dictionary = def.get("wall_key", {})
 	if rows.size() != h or wrows.size() != h: _fail(tag, "row count"); return
 	for k in fk:
-		if not FileAccess.file_exists("res://assets/floors/%s.png" % fk[k]): _fail(tag, "floor texture missing: %s" % fk[k])
+		if DB.tex("floors/%s.png" % fk[k]) == null: _fail(tag, "floor texture missing: %s" % fk[k])
 	for k in wk:
 		if not ["concrete", "brick", "scrap", "plaster", "bunker", "wood", "rock"].has(wk[k]): _fail(tag, "unknown wall %s" % wk[k])
 	var blocked := PackedByteArray()

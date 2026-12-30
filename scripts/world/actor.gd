@@ -85,11 +85,15 @@ func _build() -> void:
 func _mk(sheet: String, anchor: Vector2) -> Sprite2D:
 	var t := DB.tex("chars/%s.png" % sheet)
 	if t == null: return null
+	# "s" in the manifest: the sheet is drawn s times larger than its logical size (2 = high resolution art)
+	var k := float(DB.manifests["chars"].get(sheet, {}).get("s", 1))
 	var s := Sprite2D.new()
 	s.texture = t
 	s.centered = false
 	s.region_enabled = true
-	s.offset = -anchor
+	s.offset = -anchor * k
+	s.scale = Vector2(1.0 / k, 1.0 / k)
+	s.set_meta("k", k)
 	add_child(s)
 	_layers.append(s)
 	return s
@@ -102,8 +106,9 @@ func rebuild() -> void:
 var _cur_frame := 0
 func _set_frame(col: int) -> void:
 	_cur_frame = col
-	var r := Rect2(col * _frame, facing * _frame, _frame, _frame)
-	for s in _layers: s.region_rect = r
+	for s in _layers:
+		var k: float = s.get_meta("k", 1.0)
+		s.region_rect = Rect2(col * _frame * k, facing * _frame * k, _frame * k, _frame * k)
 
 func play(anim: String, on_done := Callable()) -> void:
 	if dead and anim != "death": return

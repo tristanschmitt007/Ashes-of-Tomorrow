@@ -10,17 +10,27 @@ Isometric post-apocalyptic RPG (Godot 4, GDScript). Central Europe, 2197. Every 
 
 ## Controls
 
-Left click: walk, talk, use, attack. Right click: examine.
-`I` inventory, `C` character, `J` journal, `M` mutations, `Tab` map, `A` attack mode, `S` sneak, `R` reload,
-`X` switch weapon, `Space` end turn, `F5` quick save, `F9` quick load, `F12` screenshot, `Esc` menu.
+Left click: walk, talk, use, attack. Right click: examine. Mouse wheel: zoom. Middle mouse: move the camera.
+`I` inventory, `C` character, `J` journal, `K` crafting, `Tab` local map, `A` attack mode, `V` or `Q` FOCUS (aimed fire),
+`S` sneak, `R` reload, `X` switch weapon, `Space` end turn, `F5` quick save, `F9` quick load, `F12` screenshot, `Esc` menu.
+The game window scales to the screen; switch to fullscreen in the settings for the sharpest picture.
 
-## Honest status (early build 0.1.0)
+## Honest status (build 0.3, work in progress)
 
-Works: main menu, the town of Eisenheim (walk around, enter buildings, day and night, weather, containers,
-doors, the clinic terminal and the emergency radio, talking to Mara Voss), bottom console.
+In the game and covered by automated tests (`tools/run_tests.sh`, 18 suites):
+character creation (attributes, traits, backgrounds, tag skills), character sheet with level-up and 68 perks,
+inventory with drag and drop, barter, crafting (119 recipes), 83 weapons and 38 armours with random perks on rare
+finds, turn-based hex combat with aimed shots and the FOCUS mode, save and load slots, settings, journal, local map,
+the world map with free travel and random encounters, the town of Eisenheim, the trading town Kreuzweg with three
+linked quests, the raider camp Rustpit, the Brute camp Bonefield, and the three dungeon levels below Eisenheim
+that end at the First Door.
 
-Not finished yet: character creation, inventory and character windows, journal, barter, world map, save and
-load menus, crafting, mutations. Turn-based combat is implemented but not tested yet. Buttons for unfinished
-windows print "not available in this build yet".
+Not in the game yet: mutations, the companions menu, survival beyond hunger, thirst and fatigue, bosses, vehicles
+you can obtain, and every world map location except the five above (the map says so when you arrive).
+The main quest currently ends at the First Door. The nine endings exist as a screen but cannot be reached.
 
-See `docs/ART_SPEC.md` for the art pipeline. Tools under `tools/` regenerate maps and sprites.
+Known rough edges: nobody has played it from start to finish by hand yet, so balance is a first guess.
+Graphics are being re-rendered at double resolution; until that is complete some sprites are sharper than others.
+
+See `docs/ARCHITECTURE.md` (code and data contracts), `docs/STORY.md`, `docs/WORLD.md`, `docs/BALANCE.md`,
+`docs/TESTING.md` and `docs/ART_SPEC.md`. Tools under `tools/` regenerate maps and sprites.

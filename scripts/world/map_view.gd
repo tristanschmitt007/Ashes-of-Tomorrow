@@ -288,13 +288,21 @@ func _build_walls() -> void:
 			if not man.has(fn): continue
 			var s := Sprite2D.new()
 			s.centered = false
-			s.texture = DB.tex("walls/%s.png" % fn)
 			s.position = w2s(x + 0.5, y + 0.5)
-			s.offset = -Vector2(man[fn]["anchor"][0], man[fn]["anchor"][1])
+			_set_spr(s, "walls", fn)
 			_ysort.add_child(s)
 			walls[Vector2i(x, y)] = {"s": s, "full": fn, "low": ln, "low_on": false}
 			blocked[y * w + x] = 1
 			opaque[y * w + x] = 1
+
+func _set_spr(s: Sprite2D, cat: String, nm: String) -> void:
+	## Texture, anchor and resolution scale of a single sprite from a manifest entry.
+	## Manifest anchors are in logical pixels; "s" says how many texture pixels one logical pixel has (2 = high resolution art).
+	var me: Dictionary = DB.manifests[cat][nm]
+	var k := float(me.get("s", 1))
+	s.texture = DB.tex("%s/%s.png" % [cat, nm])
+	s.scale = Vector2(1.0 / k, 1.0 / k)
+	s.offset = -Vector2(me["anchor"][0], me["anchor"][1]) * k
 
 func _prop_sprite_name(pd: Dictionary) -> String:
 	var man: Dictionary = DB.manifests["props"]
@@ -344,12 +352,14 @@ func _add_prop(pd: Dictionary) -> void:
 		if tex == null:
 			push_warning("prop texture missing: %s" % name)
 		else:
+			var k := float(me.get("s", 1))
 			var tl := w2s(x + size.x * 0.5, y + size.y * 0.5) - Vector2(me["anchor"][0], me["anchor"][1])
-			var node := _make_sprite(tex, tl, x, y, size.x, size.y, flat, float(pd.get("zb", 0.0)))
+			var node := _make_sprite(tex, tl, x, y, size.x, size.y, flat, float(pd.get("zb", 0.0)), k)
 			if pd.has("tint"): node.modulate = Color(pd["tint"])
 			p["node"] = node
 			p["tex"] = tex
-			p["rect"] = Rect2(tl, tex.get_size())
+			p["k"] = k
+			p["rect"] = Rect2(tl, tex.get_size() / k)
 	var solid: bool = pd.get("solid", not flat)
 	for dy in size.y:
 		for dx in size.x:
@@ -369,7 +379,7 @@ func _add_prop(pd: Dictionary) -> void:
 		_add_light(w2s(x + size.x * 0.5, y + size.y * 0.5) + Vector2(0, -float(L.get("z", 1.0)) * 58.8), Color(L.get("color", "#ffc070")), float(L.get("r", 5)), float(L.get("e", 1.0)), float(L.get("flicker", 0.0)), L.get("always", false), p)
 	props[pd["id"]] = p
 
-func _make_sprite(tex: Texture2D, tl: Vector2, x: int, y: int, sw: int, sh: int, flat := false, zb := 0.0) -> CanvasItem:
+func _make_sprite(tex: Texture2D, tl: Vector2, x: int, y: int, sw: int, sh: int, flat := false, zb := 0.0, k := 1.0) -> CanvasItem:
 	## Sprite whose image top-left is at `tl`. Big footprints are cut into vertical strips with their own
 	## depth keys so that characters in front of either visible face are drawn over the object and others behind it.
 	if flat or (sw == 1 and sh == 1):
@@ -377,15 +387,16 @@ func _make_sprite(tex: Texture2D, tl: Vector2, x: int, y: int, sw: int, sh: int,
 		s.centered = false
 		s.texture = tex
 		s.position = w2s(x + sw * 0.5, y + sh * 0.5) + Vector2(0, zb)
-		s.offset = tl - s.position
+		s.scale = Vector2(1.0 / k, 1.0 / k)
+		s.offset = (tl - s.position) * k
 		if flat: _decals.add_child(s)
 		else: _ysort.add_child(s)
 		return s
 	var g := Node2D.new()
 	g.y_sort_enabled = true
 	_ysort.add_child(g)
-	var tw := int(tex.get_width())
-	var th := int(tex.get_height())
+	var tw := int(tex.get_width() / k)      # logical size; k = texture pixels per logical pixel
+	var th := int(tex.get_height() / k)
 	var d0 := float(x + sw - y - sh)
 	var px := 0
 	while px < tw:
@@ -396,9 +407,10 @@ func _make_sprite(tex: Texture2D, tl: Vector2, x: int, y: int, sw: int, sh: int,
 		s.centered = false
 		s.texture = tex
 		s.region_enabled = true
-		s.region_rect = Rect2(px, 0, wd, th)
+		s.region_rect = Rect2(px * k, 0, wd * k, th * k)
 		s.position = Vector2(tl.x + px, key)
-		s.offset = Vector2(0, tl.y - key)
+		s.scale = Vector2(1.0 / k, 1.0 / k)
+		s.offset = Vector2(0, (tl.y - key) * k)
 		g.add_child(s)
 		px += wd
 	return g
@@ -426,7 +438,10 @@ func _build_zones() -> void:
 		if zd.has("roof") and man.has(rn):
 			var tex := DB.tex("roofs/%s.png" % rn)
 			var tl := w2s(int(zd["x"]), int(zd["y"])) - Vector2(man[rn]["anchor"][0], man[rn]["anchor"][1])
-			z["roof"] = _make_sprite(tex, tl, int(zd["x"]), int(zd["y"]), int(zd["w"]), int(zd["h"]))
+			z["roof"] = _make_sprite(tex, tl, int(zd["x"]), int(zd["y"]), int(zd["w"]), int(zd["h"]), false, 0.0, float(man[rn].get("s", 1)))
+			# lamps stand below the eaves: point lights (above all the ones indoors) must not shine onto the roof from underneath
+			z["roof"].light_mask = 0
+			for ch in z["roof"].get_children(): ch.light_mask = 0
 		zones.append(z)
 
 func _build_astar() -> void:
@@ -783,8 +798,7 @@ func _update_cutaway() -> void:
 		if low != wd["low_on"]:
 			wd["low_on"] = low
 			var nm: String = wd["low"] if low else wd["full"]
-			wd["s"].texture = DB.tex("walls/%s.png" % nm)
-			wd["s"].offset = -Vector2(man[nm]["anchor"][0], man[nm]["anchor"][1])
+			_set_spr(wd["s"], "walls", nm)
 	for pid in props:
 		var p: Dictionary = props[pid]
 		if p["def"].has("door") and p["node"]:
@@ -937,7 +951,7 @@ func _update_hover() -> void:
 			if not _interactive(p["def"]) or p["node"] == null: continue
 			var r: Rect2 = p["rect"]
 			if r.has_point(mp) and r.end.y > bestp:
-				if _alpha_at(p["tex"], mp - r.position):
+				if _alpha_at(p["tex"], (mp - r.position) * float(p.get("k", 1.0))):
 					bestp = r.end.y; hp = p
 	if ha != hover_actor:
 		if hover_actor: hover_actor.set_highlight(false); hover_actor.refresh_bar()
@@ -1114,10 +1128,14 @@ func _swap_tex(p: Dictionary, name: String) -> void:
 	var me: Dictionary = DB.manifests["props"].get(name, {})
 	if p["node"] is Sprite2D and me.has("anchor"):
 		var s: Sprite2D = p["node"]
+		var k := float(me.get("s", 1))
+		var anc := Vector2(me["anchor"][0], me["anchor"][1])
 		s.texture = DB.tex("props/%s.png" % name)
-		s.offset = -Vector2(me["anchor"][0], me["anchor"][1])
+		s.scale = Vector2(1.0 / k, 1.0 / k)
+		s.offset = -anc * k
 		p["tex"] = s.texture
-		p["rect"] = Rect2(s.position + s.offset, s.texture.get_size())
+		p["k"] = k
+		p["rect"] = Rect2(s.position - anc, s.texture.get_size() / k)
 
 func _try_lock(lock: int, key: String, what: String) -> bool:
 	## Returns true when the lock is now open.

@@ -554,10 +554,11 @@ def check_assets(db, exprs):
         sp = d.get("sprite")
         if sp is not None:
             if sp in chars:
-                if not os.path.isfile(os.path.join(ROOT, "assets/chars", str(sp) + ".png")):
-                    err("assets", f, a, "sprite '%s' is in the manifest but assets/chars/%s.png is missing" % (sp, sp))
-                elif not asset_imported("chars", sp, ".png"):
-                    not_imported.add("assets/chars/%s.png" % sp)
+                ext = ".png" if os.path.isfile(os.path.join(ROOT, "assets/chars", str(sp) + ".png")) else ".webp"      # high resolution sheets are WebP
+                if not os.path.isfile(os.path.join(ROOT, "assets/chars", str(sp) + ext)):
+                    err("assets", f, a, "sprite '%s' is in the manifest but assets/chars/%s.png (or .webp) is missing" % (sp, sp))
+                elif not asset_imported("chars", sp, ext):
+                    not_imported.add("assets/chars/%s%s" % (sp, ext))
             elif sp in announced:
                 warn("assets", f, a, "sprite '%s' is announced in ARCHITECTURE.md but not in assets/chars/manifest.json yet (actor is invisible)" % sp)
             else:
@@ -858,7 +859,7 @@ def map_grids(m, props_man):
 def check_maps(db, exprs):
     props_man, roofs_man, walls_man = manifest("props"), manifest("roofs"), manifest("walls")
     announced = announced_ids()
-    floors = asset_ids("floors", ".png") | {"toxic_deep"}
+    floors = asset_ids("floors", ".png") | asset_ids("floors", ".webp") | {"toxic_deep"}
     wall_mats = {re.sub(r"_\d+_.*$", "", k) for k in walls_man}
     scripts_txt = all_script_text()
     used_maps = set()

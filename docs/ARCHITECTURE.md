@@ -255,3 +255,44 @@ wildlife and travellers (world generation): `giant_rat, slag_beetle, tusker, ash
 scavenger_*, caravan_*, pilgrim_*, traveller_*`; enemies of the camps: `raider_*, brute_*`; dungeon: `hollow_*, secbot_*`, `e2_*`;
 existing: `mara_voss`, `mutant_hound` (Ash Hound). Teams hostile by default: `raiders, beasts, hollows, machines, hostile`.
 A camp or group that should talk first uses its own team name (for example `rustpit`) and turns hostile with `set_hostile`.
+
+
+## 10. Additions since the second wave (binding)
+
+**High resolution art.** A manifest entry may carry `"s": 2`: the texture has two pixels per logical pixel. `anchor`,
+`frame` and all positions stay in logical pixels (1 tile = 96x48), the engine scales the sprite by `1/s`
+(`MapView._set_spr`, `_make_sprite(..., k)`, `Actor._mk`). Character sheets with `s` are stored as `.webp`, floors as
+1024 px `.webp`; `DB.tex("x/y.png")` falls back to `.webp`, so always ask for `.png`. All generators under `tools/art_*`
+write high resolution by default. Never cut regions out of a sheet without multiplying by `s`.
+
+**Map library** (`tools/maplib.py`): `scatter(props, n, rect, floors=(...))` only places on the given floor types and is
+meant for nature and rubble. Things people put somewhere go in deliberate groups: `row(prop, x, y, dx, dy, n)`,
+`fence(x0, y0, x1, y1, prop, gaps)`, `yard(x, y, w, h, prop, gaps)`, and a footpath (`road(..., width=1)`) from every
+door to the nearest road. `validate()` prints `~` lines for solid props that overlap. Nothing interactive directly
+behind (north or west of) a building, because the building hides it.
+
+**New script API** (all in `scripts/core/game.gd`): `craft_at(station)`, `risk(pct, status, dur)`, `repair(slot, pct, refund)`,
+`quest_advance(id, stage)` (only moves a quest that has started), `autosave_soon(map_id)`, `can_save()`,
+`difficulty_damage(dmg, target_c)`, `type_out(label)`. `set_hostile(team)` now refreshes the current map itself.
+Timed statuses also run down outside combat (one game minute = one round) in `pass_time`.
+
+**New character and state keys:** player `focus` (0..100, the FOCUS charge), NPC `defeated`, merchant `stock_t`,
+`G.state["world"]["away"]` (party is travelling), `G.state["maps"][id]["seen"]` (explored tiles), dropped-item bags are
+`dyn` container props with id `bag_<x>_<y>`. Companion ids are the template ids (`mara_voss`, `elias_reed`, `pip`, `oren`,
+`brass`, `ada_flint`), and the map actor of a recruitable person must use that id.
+
+**New mod keys:** `loot_luck`, `leech`, `dmg_vs_<tag>`. Perks may carry `"when": "solo" | "party"`. Weapon keys: `blast`,
+`vs {tag: pct}`, `leech`, `crit_mult`, `str` (minimum Strength), flags `thrown`, `scoped`, `close`. Affix keys: `mag_pct`,
+`burst`, `vs`, `leech`, `crit_mult`, `status` + `status_chance`, `weight_pct`, `group`, `only` / `not` (also `ammo`, `burst`,
+`armor`, `head`). Actors need `tags` (`human`, `animal`, `mutant`, `robot`) for the versus bonuses.
+
+**Combat API** (`scripts/world/combat.gd`): `ambush(tgt)`, `chance(att, tgt, part)`, `part_cost`, `attack(att, tgt, part, decisive)`,
+`focus_charge/full/gain/budget/check/execute`, `health_estimate(tgt)`, `turn_limit`. A whole settlement that should turn
+hostile together needs its own team name; team `neutral` only turns the victim and witnesses.
+
+**Seals** (see `docs/STORY.md` section 12): hand-over is `give('seal_<x>')` then `quest_set('seal_<x>', 100)`.
+Lore entries use `title` (old `name` still read). Locations may carry `hidden`, `boss`; encounters `faction`.
+Encounter maps are entered with `G.goto_map(MapGen.prepare(seed, region_id, enc))`.
+
+**Tests:** `tools/run_tests.sh [names]` runs the validator and every `tests/t_*.gd`; a test passes when it prints its own
+`... OK` line and no `SCRIPT ERROR` appears. A test script that fails to load now quits with an error instead of hanging.
