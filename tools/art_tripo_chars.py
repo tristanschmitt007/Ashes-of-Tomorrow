@@ -17,6 +17,9 @@ def opt(name, default=None):
         return args[i + 1] if i + 1 < len(args) and not args[i + 1].startswith('--') else True
     return default
 FRAME = int(opt('--frame', 144)); QUAD = bool(opt('--quad', False)); YAW = float(opt('--yaw', 0)); TEST = bool(opt('--test', False))
+STATIC = bool(opt('--static', False))      # model without skeleton (tracked robot, drone, static boss): all motion is synthesised
+HOVER = float(opt('--hover', 0))           # metres above ground (drones)
+STYLE = opt('--style', 'beast')            # beast | machine : flavour of the synthesised attack / death
 SS = 2
 PX = 67.882
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
@@ -28,9 +31,14 @@ bpy.ops.import_scene.gltf(filepath=glb)
 for o in list(bpy.data.objects):
     if o.type == 'MESH' and o.parent is None and o.name.startswith('Icosphere'):
         bpy.data.objects.remove(o)
-arm = [o for o in bpy.data.objects if o.type == 'ARMATURE'][0]
 meshes = [o for o in bpy.data.objects if o.type == 'MESH']
 sc = bpy.context.scene
+if STATIC:
+    arm = bpy.data.objects.new('static_root', None); sc.collection.objects.link(arm)
+    for o in list(bpy.data.objects):
+        if o.parent is None and o is not arm: o.parent = arm
+else:
+    arm = [o for o in bpy.data.objects if o.type == 'ARMATURE'][0]
 # rest height
 bpy.context.view_layer.update()
 zs = []
@@ -75,22 +83,42 @@ w.node_tree.nodes['Background'].inputs[0].default_value = (0.32, 0.33, 0.36, 1);
 # shadow catcher
 
 
-ad = arm.animation_data
-for t in ad.nla_tracks: t.mute = True
-acts = {a.name: a for a in bpy.data.actions}
-def set_clip(name):
-    a = acts[name]; ad.action = a
-    if hasattr(ad, 'action_slot') and len(a.slots): ad.action_slot = a.slots[0]
-    return a.frame_range
-hipn = 'Hip' if 'Hip' in arm.pose.bones else max(arm.pose.bones, key=lambda b: len(b.children_recursive) - (1000 if b.parent is None else 0)).name
-print('hip bone', hipn)
-def bone_pos(name):
-    return arm.pose.bones[name].head.copy()
+if STATIC:
+    bpy.context.view_layer.update()
+    lo3 = Vector((1e9,) * 3); hi3 = Vector((-1e9,) * 3)
+    for m in meshes:
+        for c in m.bound_box:
+            q = m.matrix_world @ Vector(c)
+            for i in range(3): lo3[i] = min(lo3[i], q[i]); hi3[i] = max(hi3[i], q[i])
+    CEN = Vector(((lo3.x + hi3.x) / 2 / S, (lo3.y + hi3.y) / 2 / S, lo3.z / S))   # bottom centre in unscaled model units
+    HGT = (hi3.z - lo3.z) / S
+    acts = {}
+    def set_clip(name): return (0, 1)
+    hipn = None
+    def bone_pos(name): return Vector((CEN.x, CEN.y, CEN.z + HGT * 0.5))
+else:
+    ad = arm.animation_data
+    for t in ad.nla_tracks: t.mute = True
+    acts = {a.name: a for a in bpy.data.actions}
+    def set_clip(name):
+        a = acts[name]; ad.action = a
+        if hasattr(ad, 'action_slot') and len(a.slots): ad.action_slot = a.slots[0]
+        return a.frame_range
+    hipn = 'Hip' if 'Hip' in arm.pose.bones else max(arm.pose.bones, key=lambda b: len(b.children_recursive) - (1000 if b.parent is None else 0)).name
+    print('hip bone', hipn)
+    def bone_pos(name):
+        return arm.pose.bones[name].head.copy()
 def pose(clip, f, yaw_k, extra=None):
+    if STATIC:
+        arm.location = (-S * CEN.x, -S * CEN.y, -S * CEN.z + HOVER)
+        arm.rotation_euler = (0, 0, 0); arm.scale = (S, S, S)
+        if extra: extra()
+        pivot.rotation_euler = (0, 0, -math.radians(yaw_k * 45) + math.radians(YAW))
+        return
     set_clip(clip); sc.frame_set(int(f), subframe=f - int(f)); bpy.context.view_layer.update()
     hp = bone_pos(hipn)
     arm.location = (-S * hp.x, -S * hp.y, 0)
-    arm.rotation_euler = (0, 0, 0)
+    arm.rotation_euler = (0, 0, 0); arm.scale = (S, S, S)
     if extra: extra()
     pivot.rotation_euler = (0, 0, -math.radians(yaw_k * 45) + math.radians(YAW))
 
@@ -118,7 +146,7 @@ def analyse_peak(clip, bone):
 
 plan = []  # (clip, frame, extra)
 has = lambda c: c in acts
-if not QUAD:
+if not QUAD and not STATIC:
     lo, hi = set_clip('idle')
     for t in (0, 14, 28, 14): plan.append(('idle', lo + t, None))
     a, b = analyse_walk()
@@ -134,27 +162,58 @@ if not QUAD:
     for t in (0.25, 0.5): plan.append(('hit_to_body_01', lo + (hi - lo) * t, None))
     lo, hi = set_clip('fall')
     for t in (0.2, 0.4, 0.6, 0.8, 1.0): plan.append(('fall', lo + (hi - lo) * t, None))
+elif STATIC:
+    # no skeleton: idle hum / bob, rolling walk, lunge or recoil attack, flinch, collapse
+    mach = STYLE == 'machine'
+    def tf(dx=0.0, dz=0.0, pitch=0.0, roll=0.0, sz=1.0, yaw=0.0):
+        def f():
+            arm.location.x += dx; arm.location.z += dz
+            arm.rotation_euler = (math.radians(roll), math.radians(pitch), math.radians(yaw))
+            arm.scale = (S, S, S * sz)
+        return f
+    for p in (0.0, 0.5, 1.0, 0.5):                                   # idle
+        plan.append((None, 0, tf(dz=(0.05 if HOVER else 0.012) * p * height, yaw=(0 if HOVER else 2.5 * (p - 0.5)))))
+    for i in range(8):                                               # walk: rocking on the tracks / hover sway
+        ph = i / 8 * 2 * math.pi
+        plan.append((None, 0, tf(dz=abs(math.sin(ph)) * 0.02 * height + (0.03 * height * math.sin(ph) if HOVER else 0), pitch=3.0 * math.sin(ph), roll=2.0 * math.cos(ph))))
+    for p in (0.35, 1.0, 0.7, 0.2): plan.append((None, 0, tf(dx=0.22 * p * height, pitch=-(9 if mach else 14) * p)))      # melee: ram / slam
+    for p in (0.4, 1.0, 0.4): plan.append((None, 0, tf(dx=-0.06 * p * height, pitch=5 * p)))                             # shoot: recoil
+    for p in (1.0, 0.5): plan.append((None, 0, tf(dx=-0.05 * p * height, roll=7 * p, pitch=6 * p)))                     # hit
+    for p in (0.25, 0.5, 0.75, 0.95, 1.0):                                                                                # death: topple
+        plan.append((None, 0, tf(dz=-HOVER * p - 0.10 * height * p, roll=(38 if mach else 80) * p, pitch=(16 if mach else 0) * p)))
 else:
+    # walk-only rig (quadrupeds, insects): everything else is built from the walk pose
     a, b = analyse_walk()
     st = a
-    for t in (0, 0, 0, 0): plan.append(('walk', st, None))
-    for i in range(8): plan.append(('walk', a + (b - a) * i / 8, None))
-    def lunge(p):
+    hz = lambda: S * bone_pos(hipn).z
+    def breathe(p):
         def f():
-            arm.rotation_euler = (0, math.radians(-14 * p), 0); arm.location.x += 0.25 * p
+            arm.scale = (S, S * (1.0 + 0.012 * p), S * (1.0 + 0.03 * p)); arm.rotation_euler = (0, math.radians(1.5 * p), 0)
         return f
-    for p in (0.3, 1.0, 0.8, 0.2): plan.append(('walk', a + (b - a) * 0.25, lunge(p)))
+    for p in (0.0, 0.5, 1.0, 0.5): plan.append(('walk', st, breathe(p)))
+    for i in range(8): plan.append(('walk', a + (b - a) * i / 8, None))
+    def lunge(p, wind=0.0):
+        def f():
+            arm.rotation_euler = (0, math.radians(-16 * p + 10 * wind), 0)
+            arm.location.x += 0.32 * p * height * 1.6 - 0.12 * wind * height
+            arm.location.z += 0.10 * math.sin(math.pi * min(p, 1.0)) * height
+        return f
+    plan.append(('walk', a + (b - a) * 0.15, lunge(0.0, 1.0)))       # wind up
+    plan.append(('walk', a + (b - a) * 0.30, lunge(0.6)))
+    plan.append(('walk', a + (b - a) * 0.45, lunge(1.0)))            # bite / strike
+    plan.append(('walk', a + (b - a) * 0.60, lunge(0.35)))
     for p in (0.5, 1.0, 0.4): plan.append(('walk', a + (b - a) * 0.25, lunge(p)))
     def flinch(p):
-        def f(): arm.rotation_euler = (math.radians(10 * p), math.radians(8 * p), 0)
+        def f():
+            arm.rotation_euler = (math.radians(12 * p), math.radians(9 * p), 0); arm.location.x -= 0.10 * p * height
         return f
     for p in (1.0, 0.5): plan.append(('walk', st, flinch(p)))
     def roll(p):
         def f():
-            arm.rotation_euler = (math.radians(88 * p), 0, 0)
-            arm.location.z = -S * bone_pos(hipn).z * 0.72 * p
+            arm.rotation_euler = (math.radians(88 * p), 0, math.radians(12 * p))
+            arm.location.z = -hz() * 0.72 * p
         return f
-    for p in (0.25, 0.5, 0.75, 0.95, 1.0): plan.append(('walk', st, roll(p)))
+    for p in (0.25, 0.5, 0.75, 0.95, 1.0): plan.append(('walk', a + (b - a) * (0.1 + 0.2 * p), roll(p)))
 assert len(plan) == 26, len(plan)
 
 tmp = '/tmp/tripo_%s.png' % out_id

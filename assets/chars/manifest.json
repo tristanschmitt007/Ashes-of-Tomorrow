@@ -580,5 +580,38 @@
   "bare_head": false,
   "flash": false,
   "tripo": true
+ },
+ "tp_ada": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true
+ },
+ "tp_oren": {
+  "frame": 176,
+  "anchor": [
+   88,
+   137
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true
+ },
+ "tp_player_f": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true
  }
 }

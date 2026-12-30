@@ -1,0 +1,213 @@
+# Ashes of Tomorrow: architecture and contracts
+
+Godot **4.8**, GDScript only, GL Compatibility renderer, 1600x900 base (stretch canvas_items/expand).
+Everything is built in code; the only scene is `scenes/main.tscn`. Design brief: `docs/BRIEF.md`. Art contract: `docs/ART_SPEC.md`.
+
+## 1. Rules for everyone working in this repository
+
+1. **Stay inside the files you own** (given in your assignment). New logic goes into new files. If you truly need a change
+   in a file you do not own, make the smallest additive edit with the Edit tool (never rewrite the whole file, re-read
+   right before editing, other people edit at the same time) and list it in your report.
+2. New scripts **must not use `class_name`** and you must **not run `godot --import`** or the editor: both rewrite shared
+   caches while others are running tests. Load your scripts by path: `preload("res://scripts/systems/x.gd")`.
+   Reusable logic modules: `scripts/systems/<name>.gd` with static functions. Windows: `scripts/ui/windows/<name>.gd`.
+3. Do not run git commands that change the repository (no commit, checkout, stash, reset). The lead commits.
+4. Data is JSON under `data/`. Every category is either `data/<cat>.json` or a folder `data/<cat>/*.json`; all files of a
+   folder are merged into one dictionary by id. **Put your content into your own file inside the folder** and prefix your
+   ids so they cannot collide. JSON must be strict (no comments, no trailing commas). Inside JSON strings, scripts use
+   single quotes: `"if": "skill('science') >= 40"`.
+5. All player-visible text is English, original, and fits `docs/BRIEF.md`. No names or terms from existing games.
+6. **Honesty:** test what you build and report exactly what you ran and what it showed. If something does not work or
+   was not tested, say so. Do not leave buttons that do nothing: either make them work or show a clear
+   "not available in this build" message.
+7. The machine has 4 cores shared by many workers. Prefer `--headless` logic tests. Take a screenshot only when you need
+   to see a layout (a few per task, not dozens). Always wrap Godot in `timeout` (a script error can hang a test forever).
+8. Temp files: use your own directory `/tmp/<your short name>/`. Never touch other files in `/tmp`.
+
+## 2. Running and testing
+
+```
+GODOT=~/tools/godot                      # Godot 4.8 binary
+cd /home/user/ashes-of-tomorrow
+# headless logic test: tests/<name>.gd is a Node script with `var main`; it must end with get_tree().quit()
+timeout 120 $GODOT --headless --path . -- --test=<name> 2>&1 | grep -v -E "ALSA|alsa|dummy"
+# screenshot of the running game (software renderer, about 15 s):
+timeout 120 tools/shot.sh /tmp/<you>/a.png --map=eisenheim --at=33,27 --hour=12 --weather=clear --wait=2 \
+     --do="give('medkit',2);window('inventory')"
+```
+`tools/shot.sh` options: `--map --spawn --at=x,y --hour --weather --zoom --wait=seconds --live=1` (unpaused),
+`--do="expr;expr"` (G effects, see section 4), `--win=<window name>`, `--keep=1` (do not close the intro text).
+Write your own `tests/t_<topic>.gd` (see `tests/shot.gd`, `tests/combat.gd`, `tests/menu.gd` as patterns: they create a
+player with `G.new_player`, a `GameScreen`, call `enter_map`). Headless mode has no rendering but all logic, UI nodes and
+signals work, so windows can be opened and their buttons pressed from a test (`button.pressed.emit()`).
+A script error prints `SCRIPT ERROR:` to the output; grep for it. A test passes only when it prints its own OK line.
+
+## 3. Code map
+
+| File | Role |
+|---|---|
+| `scripts/core/db.gd` (autoload `DB`) | loads all JSON categories (`DB.items`, `DB.actors`, `DB.dialogues`, `DB.quests`, `DB.perks`, `DB.traits`, `DB.backgrounds`, `DB.mutations`, `DB.affixes`, `DB.loot`, `DB.factions`, `DB.locations`, `DB.regions`, `DB.encounters`, `DB.recipes`, `DB.lore`, `DB.statuses`, `DB.endings`, `DB.events`, `DB.vehicles`, `DB.skills`, `DB.attrs`), `DB.map(id)`, `DB.tex("ui/x.png")` (path under `assets/`), `DB.icon(item_id)`, `DB.item(id)`, `DB.item_name(inst)`, `DB.manifests["chars"|"props"|"walls"|"roofs"]`, `DB.read_json(path, default)` |
+| `scripts/core/game.gd` (autoload `G`) | game state, script API (section 4), characters, items, time, save/load |
+| `scripts/core/rules.gd` (`Rules`, static) | all formulas: attributes, skills, hp, ap, hit chance, damage, prices, modifiers |
+| `scripts/core/audio.gd` (autoload `Audio`) | `Audio.sfx(id)`, `Audio.music(id)`, `Audio.amb(id)`; ids = file names in `assets/audio/{sfx,music,amb}` |
+| `scripts/ui/ui.gd` (autoload `UI`) | theme, colours, widget helpers (section 6) |
+| `scripts/main.gd` | root: `show_menu()`, `show_creation()`, `start_game(char_data)`, `load_slot(slot)`, `show_ending(id)` |
+| `scripts/ui/game_screen.gd` (`GameScreen`) | owns the map, HUD and the single open window: `open_window(name, arg)`, `close_window()`, hotkeys |
+| `scripts/ui/hud.gd` (`Hud`) | bottom console |
+| `scripts/world/map_view.gd` (`MapView`) | isometric map, props, doors, containers, lights, weather, exploration, input |
+| `scripts/world/actor.gd` (`Actor`) | a character on the map: `.c` (character dict), `.hex`, `.id`, `.dead`, `.hostile_now`, `play()`, `walk()` |
+| `scripts/world/combat.gd` (`Combat`) | turn-based combat (`map.combat`) |
+| `scripts/ui/windows/*.gd` | one window per file (dialogue, loot, text, pause, death exist) |
+
+### Game state `G.state` (everything here is saved)
+`player` (character dict), `companions` (array of character dicts), `flags` {name: value}, `quests` {id: {stage, log:[{t,text}], done, failed}},
+`rep` {faction: int}, `karma`, `time` (minutes since day 1 00:00), `map`, `maps` {map_id: {visited, def?, props, actors...}},
+`world` {x, y (world-map pixels), known {loc: true}, visited {loc: true}, vehicle, fuel}, `hostile` {team: bool}, `stats`,
+`notes` [{t, text}], `bestiary` {actor tpl: kills}, `lore` {id: true}, `sim` (free for world simulation), `uid`.
+Only JSON-compatible values (no Objects, no Vector2; use arrays).
+
+### Character dict (player, companions, NPCs)
+`id, name, level, xp, attrs {STR..WIL}, hp, ap, team, inv [item instances], eq {weapon, weapon2, armor, head},
+statuses {id: turns_or_minutes}, muts {id: {lvl, active, spec, xp}}, perks {id: rank}, traits [ids], rad, sprite, portrait`.
+Player only: `skill_pts {skill: points}`, `tags [3 skills]`, `background`, `unspent_skill`, `unspent_perk`, `hunger`, `thirst`,
+`fatigue`, `gender` ("m"/"f"), `age`, `body`. NPCs: `skills {skill: value}`, `ai`, `tpl`, optional `natural` (natural weapon), `hp_max`.
+Item instance: `{id, n}` plus for weapons and armour `cond` (0-100), `uid`, optional `rarity`, `affixes [ids]`, `ammo` (rounds loaded).
+
+### Modifier system (how traits, perks, mutations, statuses, armour and affixes change the rules)
+Every such definition may carry `"mods": {key: number}` and `"flags": [names]`; `Rules.mod(c, key)` sums all sources,
+`Rules.has_flag(c, flag)` tests. **Mod keys understood by the rules today:**
+`attr_<ATTR>`, `skill_<skill>`, `skill_all`, `skill_points` (per level), `max_hp`, `max_hp_pct`, `ap`, `ap_first_round`, `ap_move`
+(extra AP per hex), `ap_aimed`, `ac`, `dr_<dtype>`, `dr_all` (% resistance), `dt_<dtype>`, `dt_all` (flat threshold),
+`taken_pct_<dtype>`, `taken_pct` (% more damage taken), `dmg_pct`, `dmg_pct_<skill>`, `melee_dmg`, `to_hit`, `to_hit_melee`,
+`to_hit_ranged`, `aim_pct`, `crit`, `crit_mult`, `sneak_dmg_pct`, `sequence`, `sight`, `bright_penalty`, `carry`, `carry_pct`,
+`regen`, `rad_resist`, `med_pct`, `hunger_pct`, `thirst_pct`, `price_pct`, `xp_pct`, `wear_pct`, `stability`, `mut_slots`.
+Damage types (`dtype`): normal, blunt, fire, energy, electric, poison, psychic, cold, explosive.
+Flags used by code: `ironhide, rapid_knit, spare_heart, scar_memory, bone_bloom, shared_pain, night_vision, fearless,
+mechanical, immune_<status>`. You may introduce new keys or flags, but then **you** must implement where they act and say so.
+
+## 4. Script API (conditions and effects in data)
+
+Conditions (`"if"`) and effects (`"do": [..]`) are Godot `Expression` strings evaluated on `G`. No assignments, no
+statements, one call per string. `{name}` and `{bg}` in texts are replaced by `G.fmt`.
+
+Queries: `flag(n)`, `num(n)`, `attr('INT')`, `skill('science')`, `level()`, `has_item(id, n=1)`, `money()`, `quest(id)` (stage),
+`quest_done(id)`, `rep(faction)`, `karma()`, `has_mut(id)`, `knows_mut(id)`, `mut_count()`, `visible_mut()`, `has_perk(id)`,
+`has_trait(id)`, `bg(id)`, `gender('f')`, `companion(id)`, `companions()`, `hour()`, `day()`, `night()`, `rand(n)`, `chance(pct)`,
+`check(skill, dc)`, `acheck(attr, min)`, `wearing(item_id)`, `armed()`, `member(faction)`, `visited(map_id)`, `alive(actor_id)`.
+
+Effects: `set_flag(n, v=true)`, `add_num(n, v)`, `give(id, n=1)`, `give_random(id, min_rarity='rare')`, `take(id, n=1)`, `pay(n)`,
+`xp(n)`, `quest_set(id, stage)`, `rep_add(faction, n)`, `karma_add(n)`, `heal(n)`, `hurt(n)`, `rads(n)`, `add_status(id, dur=-1)`,
+`cure(id)`, `add_time(hours)`, `quench(n)`, `feed(n)`, `rest(hours)`, `mutate(id)` (offer with confirmation), `grant_mut(id)`,
+`add_companion(actor_tpl)`, `remove_companion(id)`, `loyalty(id, n)`, `goto_map(map_id, spawn='default')`, `world_map()`,
+`barter(actor_id='')`, `dialogue(id)`, `start_combat(team='')`, `set_hostile(team, v=true)`, `sfx(id)`, `music(id)`, `note(text)`,
+`lore(id)`, `discover(loc_id)`, `ending(id)`, `window(name)`, `show_text(title, text)`, `spawn(tpl, x, y, team='')`,
+`kill(actor_id)`, `remove_actor(actor_id)`, `set_prop(prop_id, key, value)`, `unlock(prop_id)`, `shake(amount)`, `weather(kind)`,
+`train(skill, n)`, `perk(id)`, `mut_slot()`.
+`G.say(text, kind)` writes to the log (kinds: info, good, bad, loot, quest, xp, combat, mut, dim).
+Signals: `G.changed` (any state change, refresh your UI), `G.logged`, `G.quest_changed(id)`, `G.time_passed(minutes)`,
+`G.request(what, arg)`. If you need a new effect, append it to the section `# === extensions` at the end of
+`scripts/core/game.gd` with the Edit tool (create the section if missing) and document it in your report.
+
+Useful helpers on `G`: `make_char(tpl)`, `make_item(id, n, min_rarity)`, `roll_loot(table)`, `add_item(c, inst)`,
+`remove_item(c, id, n)`, `remove_inst(c, inst, n)`, `count_item(c, id)`, `equip(c, inst, slot='')`, `unequip(c, slot)`,
+`swap_weapons(c)`, `use_item(c, inst)`, `add_xp(n)`, `learn_mutation(c, id)`, `pass_time(minutes)`, `party()`, `time_text()`,
+`save_game(slot)`, `list_saves()`, `load_game(slot)`, `settings` + `save_settings()`.
+`Rules`: `attr, skill, max_hp, max_ap, ac, resist, threshold, carry_cap, inv_weight, sequence, crit_chance, move_cost, sight,
+xp_for_level, skill_points_per_level, stability, mut_slots, active_muts, weapon(c), weapon_of(inst), hit_chance, roll_damage,
+item_value, item_rarity, buy_price, sell_price`, constants `ATTRS, PARTS, RARITY, RARITY_COLOR`.
+
+## 5. Data schemas
+
+**Items** `data/items/*.json`: `{id: {name, short?, type, icon?, weight, value, desc, rarity?, fixed?, weapon?, armor?, use?, text?, read_do?}}`
+- `type`: weapon, armor, ammo, med, food, drink, misc, material, book, quest, tech, mutagen. `icon`: file name in
+  `assets/ui/icons/` without `.png` (default = item id; `ls assets/ui/icons` shows what exists; reuse the closest one, do not invent names).
+- `weapon`: `{skill, dmg:[min,max], ap, range (hexes; 1-2 = melee), ammo?: item id, mag?, burst?: rounds, dtype?, pen?: % armour ignored,
+  crit?, acc?, status?: status id applied on hit, blast?: radius, flags?: [], sfx, sprite: "w_pistol|w_rifle|w_blade|w_club|w_heavy|w_energy"}`
+- `armor`: `{slot: "armor"|"head", mods: {...}, flags?: []}`. `use`: `{heal, rad, food, water, fatigue, medical: true, cure: [status],
+  status: [[id, dur]], addict: pct, do: [effects], sfx}`. `text` makes the item readable; `read_do` runs once.
+- `rarity` sets the base rarity. `"fixed": true` items (uniques) never roll affixes; put their special rules into the item itself.
+**Affixes** `data/affixes/*.json` or `data/affixes.json`: `{id: {name, suffix?: true, for: "weapon"|"armor", only?: ["melee","ranged",<skill id>],
+desc, weapon?: {dmg_pct, dmg, ap, crit, pen, acc, range, mag, dtype, status, flags}, mods?: {...} (armour)}}`. Non-suffix names
+are shown before the item name ("Vicious 9mm Pistol"), suffix after ("... of Wounds"). Rare items roll 1, epic 2, legendary 3.
+**Actors** `data/actors/*.json`: `{id: {name, desc, sprite (id in assets/chars/manifest.json), portrait, level, attrs {}, skills {},
+hp_max?, ap_max?, ac_base?, natural?: weapon dict, eq: {weapon, armor}, inv: [[item, n | [a,b], chance%?]], loot?: table id, team, ai,
+tags: ["human"|"beast"|"robot"|"mutant"|...], mods?, flags?, morale?: 0-100, xp?, boss?, dialogue?, barter?, barks?: [], sfx?: {hurt, die}, scale?, tint?}}`
+- `team`: `player`, `neutral`, or a faction/creature team. Teams hostile by default: raiders, beasts, hollows, machines, hostile.
+  `G.set_hostile(team, true|false)` overrides. `ai`: `guard` (fights hostiles, defends), `civilian` (flees), default = fighter;
+  wandering and other placement options are set per map actor.
+- `barter`: `{stock: loot table id, money: [min,max], markup: 1.4, buys: "all" | [types], restock_days: 3}` (merchants).
+**Loot** `data/loot/*.json`: `{id: {rolls: n | [a,b], items: [[item id | "@table" | "", weight, n | [a,b], min_rarity?]], always?: [[item, n]]}}`.
+**Statuses** `data/statuses.json`: `{id: {name, desc, icon?, dur, dot?, skip?, mods?, flags?}}`.
+**Backgrounds / Traits / Perks**: `{id: {name, desc, mods?, flags?}}`; backgrounds add `eq`, `items`; perks add `ranks` (default 1),
+`req: {level?, attrs?: {AGI: 6}, skills?: {pistols: 50}, perks?: [ids]}`, `cat`. Player stores `traits: [ids]`, `perks: {id: rank}`.
+**Mutations** `data/mutations/*.json`: `{id: {name, cat, desc, good, bad, visible: bool, look?, instability: n, incompatible: [ids],
+levels: [{mods, flags, desc} x3], specs: [{id, name, desc, mods, flags} x2], synergy: [{with: id, name, desc, mods, flags}], unlock: text}}`.
+**Dialogues** `data/dialogues/*.json`: `{dlg_id: {start: [{if?, to}] | "node", nodes: {node_id: {text: "..." | [{if?, text}], speaker?,
+portrait?, do?: [], goto?, options: [{text, to, if?, once?, skill?: [skill, dc], attr?: [ATTR, min], cost?: tokens, tag?: "LIE"|"THREAT"|..,
+dumb?: true, any?: true, do?: [], fail?: node, fail_do?: []}]}}}}`. `to: "end"` closes, `to: "barter"` opens trade with the speaker.
+Skill and attribute options show their requirement; on failure the option goes to `fail`. If a node has `dumb` options, a player
+with INT 3 or less sees only the `dumb` and `any` options of that node (write both voices for important talks).
+**Quests** `data/quests/*.json`: `{id: {name, cat: "main"|"side"|"faction"|"companion"|"mutation", desc, giver?, loc?, stages: {"10": {log, xp?, do?,
+done?: true, failed?: true}}}}`. Stages only move forward: `quest_set(id, n)` is ignored when `n` is not larger than the current stage.
+**Factions** `data/factions.json`: `{id: {name, desc, hq, leader, hostile?: bool, mut_attitude: -2..2, ranks?: [[rep, title]]}}`.
+**Regions** `data/regions.json`: `{id: {name, n: 1-16, desc, biome, weather: [kinds], danger: 1-5, center: [x, y], music?}}`.
+**Locations** `data/locations/*.json`: `{id: {name, region, x, y, type, desc, map?: map id, spawn?: "from_world", known?: bool, faction?,
+tier?: 1-5, danger?: 1-5}}`. `x, y` are pixels on `assets/ui/worldmap.png` (1500x1250, 1.25 px per km; sea in the north, high
+mountains along the south edge). A location without `map` is not enterable yet and the UI must say so.
+`type`: settlement, town, camp, ruin, dungeon, bunker, park, landmark, facility, cave.
+**Encounters** `data/encounters/*.json`: `{id: {region: [ids] | "any", weight, if?, danger: 1-5, kind: "hostile"|"neutral"|"merchant"|"event",
+title, text, actors: [[tpl, n | [a,b], team?]], biome?, do?: []}}`.
+**Recipes** `data/recipes/*.json`: `{id: {name, cat, out: [item, n], in: [[item, n]], tools?: [items], skill?: [skill, min],
+station?: "workbench"|"chem"|"campfire", time: minutes, xp?, desc}}`.
+**Lore** `data/lore/*.json`: `{id: {title, cat, text}}` (unlocked by `lore(id)`). **Endings** `data/endings.json`: free for the story owner.
+
+## 6. UI
+
+Green phosphor text on dark screens inside rusted metal frames. Use only `UI` helpers so everything looks alike:
+`UI.make_window(title, Vector2(w, h), on_close) -> {root, body, header, vbox, frame}` (add `root` to yourself, fill `body`),
+`UI.label(text, size, color, font)` (fonts: "mono", "cond", "condb", "stencil", "crt"), `UI.button(text, callable, min_w, tip)`
+(metal button), `UI.screen_button(text, callable, size)` (green text line button), `UI.frame()`, `UI.screen()`, `UI.inset()`,
+`UI.vbox(sep)`, `UI.hbox(sep)`, `UI.rich(bbcode, size, fit)`, `UI.scroll(child, min_size)`, `UI.spacer(w, h, expand)`,
+`UI.bar(color, min_size)`, `UI.icon_rect(tex, size)`, `UI.title(text)`, `UI.col(text, color)` (bbcode colour), `UI.item_tooltip(inst)`,
+`UI.mod_name(key)`; colours `UI.GREEN, GREEN_DIM, GREEN_DARK, AMBER, RED, BRASS, INK`, `Rules.RARITY_COLOR`.
+A window is a `Control` script with `func open(gs, arg) -> void` (and optional `func on_close()`); `gs` is the GameScreen
+(`gs.close_window()`, `gs.map`, `gs.hud`, `gs.open_window(name, arg)`). Look at `scripts/ui/windows/loot.gd` and `text.gd` first.
+Only one window is open at a time; opening pauses the map. Window names bound to keys and HUD buttons: `inventory` (I),
+`character` (C), `mutations` (M), `journal` (J), `companions` (P), `crafting` (K), `automap` (Tab), `pause` (Esc), `worldmap`,
+`barter` (arg: merchant actor id or ""), `saveload` (arg "save" | "load"), `settings`, `help`, `focus`, `mutation_offer` (arg: mutation id).
+The main menu also opens `saveload` and `settings` with itself as `gs` (it only offers `close_window()`).
+Target size 1600x900; test that nothing is cut off. Every list that can grow must scroll.
+
+## 7. Maps
+
+A map is `data/maps/<id>.json`, generated by a Python script `tools/maps/<id>.py` using `tools/maplib.py`
+(`~/tools/venv/bin/python tools/maps/<id>.py`). **Read `tools/maps/eisenheim.py` and `tools/maplib.py` first**; they show floors,
+walls, buildings with roofs and zones, doors, containers, lights, props, actors, exits, spawns, triggers and `validate()`.
+1 tile = 1 m. +x is screen right-down, +y is screen left-down. The combat hex grid is the tile grid with odd rows shifted.
+- Floors: `ls assets/floors`. Walls: concrete, brick, scrap, plaster, bunker, wood, rock. Props: ids in
+  `assets/props/manifest.json` (with footprint sizes; view a PNG with the Read tool before using an unfamiliar prop).
+  Roofs and whole building exteriors: `assets/roofs/manifest.json` (`<type>_<w>x<h>`); a zone with `roof` is drawn closed from
+  outside and fades when the player enters. Character sprites: `assets/chars/manifest.json`; prefer the `tp_*` sheets
+  (rendered from the high-quality models): tp_player, tp_player_f, tp_mara, tp_raider, tp_soldier, tp_villager_m,
+  tp_villager_f, tp_merchant, tp_cultist, tp_hollow, tp_scientist, tp_elias, tp_ada, tp_oren, tp_hound.
+- Map JSON keys read by the engine: `id, name, w, h, outdoor, ambient [r,g,b] (indoor light), dark, cutaway ("zone"|"all" for
+  dungeons), music, amb, region, weather [kinds], spawn_face, first_enter [effects], on_enter [effects], floor, floor_key, walls,
+  wall_key, zones [{id,x,y,w,h,roof,name,indoor,enter [effects],once}], props [{id,prop,x,y,r,solid,name,desc,use [effects],once,
+  req (condition),req_fail (text),used_text,dialogue,text,to,container {items,loot,lock,key},door {type,open,lock (lockpick dc),key,req,
+  req_fail},light {color,r,e,flicker,z,always},if,tint}], actors [{id,tpl,x,y,face,team,name,dialogue,ai,barter,if,wander,hostile,
+  on_death [effects]}], exits [{x,y,w,h,to}], spawns {name: [x,y]}, triggers [{id,x,y,w,h,once,if,do,stop}]`.
+- `to`: `"world"` (opens the world map) or `"map:<map id>:<spawn name>"`. Indoor levels: `outdoor: false`, `cutaway: "all"`.
+- Runtime map definitions (procedural): put a complete map dict into `G.state["maps"][id] = {"def": dict}` then `G.goto_map(id)`.
+- Always finish with `validate()` clean and look at the result with `tools/shot.sh` at two or three places.
+
+## 8. Reserved ids and places in the first region (The Iron Basin)
+
+| Owner | Location id / name | World x,y | Map ids | Id prefix for actors, dialogues, quests, flags |
+|---|---|---|---|---|
+| lead | `eisenheim` Eisenheim | 455, 540 | eisenheim | (none) |
+| dungeon | Anlage Morgenrot service levels (below Eisenheim) | (inside Eisenheim) | e2_b1, e2_b2, e2_b3 | `e2_` |
+| settlements | `kreuzweg` Kreuzweg, trading town at an old motorway junction | 512, 528 | kreuzweg | `kw_` |
+| enemies | `rustpit` Rustpit, raider camp in a scrapyard | 486, 566 | rustpit | `rp_` |
+| enemies | `bonefield` The Bonefield, camp of the Brutes | 424, 508 | bonefield | `bf_` |
+Existing quest: `main_silence` ("03:17", stages 10, 20, 30; stage 30 = the player heard the radio and must go down hatch E-2).
+Currency: item `coin` ("ration tokens"). Existing items: see `data/items/core.json`.

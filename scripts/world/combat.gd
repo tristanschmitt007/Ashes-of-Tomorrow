@@ -45,7 +45,7 @@ func enemies_of(a: Actor) -> Array:
 func start(initiator: Actor = null, by_player := false) -> void:
 	if active: return
 	map.refresh_hostility()
-	if initiator != null: initiator.hostile_now = true
+	if initiator != null and not _is_party(initiator): initiator.hostile_now = true
 	order = []
 	for a in map.actors:
 		if a.dead or a.c.get("unconscious", false): continue
