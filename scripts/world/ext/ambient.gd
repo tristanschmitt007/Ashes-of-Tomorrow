@@ -17,6 +17,9 @@ const MAPGEN := "res://scripts/systems/mapgen.gd"
 const FADE_PREFIX := ["tree_", "bush_", "sign_", "reed_", "g_oak", "g_birch", "g_pine", "g_acacia", "g_joshua", "g_dead", "g_sapling", "g_bush"]
 const FADE_MIN_H := 2.4            # metres: lower things cannot hide a person
 const FADE_ALPHA := 0.2
+const SOLID_ALPHA := 0.74          # houses, roofs, walls, wrecks, towers: only slightly see-through, the house stays a house;
+                                   # the person behind it is seen through a soft window (shaders/see_through.gdshader)
+const SOLID_MIN_H := 1.9           # metres: a container or a lorry hides a person, a car does not
 const FADE_BODY := [Vector2(0, -96), Vector2(0, -52), Vector2(0, -12), Vector2(-14, -60), Vector2(14, -60)]      # sample points on a person, from the feet
 const FADE_NEAR := [Vector2(0, -96), Vector2(0, -52), Vector2(0, -12), Vector2(-14, -60), Vector2(14, -60),      # the player also keeps a clear ring around him
 	Vector2(-64, -50), Vector2(64, -50), Vector2(-46, -112), Vector2(46, -112), Vector2(0, -140), Vector2(-52, 6), Vector2(52, 6)]
@@ -33,7 +36,12 @@ var _nodes: Array = []                                  # screen-space particle 
 var _world_nodes: Array = []                            # world-space particle nodes (fireflies)
 var _state := ""
 var _poll := 0.0
-var _tall: Array = []                                   # [{p, a}] runtime props that can hide the player
+var _tall: Array = []                                   # [{p, a, solid}] runtime props that can hide the player
+var _roofs: Array = []                                  # [{z, tex, tl, k, a, t}] roofs and whole-building pictures
+var _wall_a := {}                                       # wall or door tile -> alpha now (only tiles that are or were faded)
+var _wall_t := {}                                       # wall or door tile -> true while it should be see-through
+var _hole_mat: ShaderMaterial                           # shared by everything that is in the way of somebody
+var _hole_at: Array = []                                # the people the window opens for (actors)
 var _fade_t := 0.0
 var _last_hex := Vector2i(-99, -99)
 var _soft: Texture2D
@@ -83,12 +91,24 @@ func attach(m) -> void:
 	_layer.add_child(_veil)
 	for pid in map.props:
 		var p: Dictionary = map.props[pid]
-		if p.get("node") == null or float(p.get("height", 0.0)) < FADE_MIN_H: continue
+		if p.get("node") == null or p.get("tex") == null: continue
 		var nm := String(p["def"].get("prop", ""))
+		var plant := false
 		for pre in FADE_PREFIX:
-			if nm.begins_with(pre):
-				_tall.append({"p": p, "a": 1.0})
-				break
+			if nm.begins_with(pre): plant = true
+		if plant:
+			if float(p.get("height", 0.0)) >= FADE_MIN_H: _tall.append({"p": p, "a": 1.0, "solid": false})
+		elif float(p.get("height", 0.0)) >= SOLID_MIN_H and not bool(p["def"].get("flat", false)) and not p["def"].has("door"):
+			_tall.append({"p": p, "a": 1.0, "solid": true})      # wrecks, containers, towers, tanks, cupboards: anything a person disappears behind
+	_hole_mat = ShaderMaterial.new()
+	_hole_mat.shader = load("res://shaders/see_through.gdshader")
+	var rman: Dictionary = DB.manifests["roofs"]
+	for z in map.zones:
+		var zd: Dictionary = z["def"]
+		var rn := "%s_%dx%d" % [zd.get("roof", ""), int(zd["w"]), int(zd["h"])]
+		if not zd.has("roof") or not rman.has(rn): continue      # (the roof node of a building shell belongs to ext/shells.gd)
+		_roofs.append({"z": z, "tex": DB.tex("roofs/%s.png" % rn), "tl": map.w2s(int(zd["x"]), int(zd["y"])) - Vector2(rman[rn]["anchor"][0], rman[rn]["anchor"][1]),
+			"k": float(rman[rn].get("s", 1)), "a": 1.0, "t": 1.0})
 	_refresh()
 
 func _exit_tree() -> void:
@@ -269,38 +289,155 @@ func _process(dt: float) -> void:
 		if is_instance_valid(n) and map.cam != null: n.position = map.cam.position
 	_fade_tall(dt)
 
+func _window(node, on: bool) -> void:
+	## Gives a picture (or every strip of a big one) the shared window material, or takes it away again.
+	var m: Material = _hole_mat if on else null
+	if node is Sprite2D and (node as Sprite2D).material != m and ((node as Sprite2D).material == null or (node as Sprite2D).material == _hole_mat):
+		(node as Sprite2D).material = m
+	for ch in node.get_children():
+		if ch is Sprite2D and (ch as Sprite2D).material != m and ((ch as Sprite2D).material == null or (ch as Sprite2D).material == _hole_mat): (ch as Sprite2D).material = m
+
+func _strip_over(node: Node, at: Vector2) -> bool:
+	## Is a big picture drawn over a person whose feet are at `at`? MapView._make_sprite cuts big pictures into 24 px
+	## strips, each with its own depth (and ext/shells.gd moves those of a building to its real walls): the strip at
+	## his screen column decides.
+	for ch in node.get_children():
+		if ch is Sprite2D and at.x >= ch.position.x and at.x < ch.position.x + 24.0: return ch.position.y > at.y
+	return false
+
+func people(fight: bool = map.in_combat) -> Array:
+	## Whom things may turn see-through for: [{pos, seen, actor}], the player first. In a fight everybody near him is
+	## looked at, but houses, walls and wrecks only open for those he has a line of sight to ("seen"): nobody is given
+	## away by a wall going thin.
+	var out: Array = [{"pos": map.player.position, "seen": true, "actor": map.player}]
+	if fight:
+		for a in map.actors:
+			if a != map.player and is_instance_valid(a) and not a.dead and a.visible and a.position.distance_to(map.player.position) < 900.0:
+				out.append({"pos": a.position, "seen": map.los(map.player.hex, a.hex), "actor": a})
+	return out
+
 func _fade_tall(dt: float) -> void:
-	## Trees, tall bushes and signs in front of the player turn translucent while he stands behind them.
-	if _tall.is_empty() or map.player == null: return
+	## What stands between the camera and the player turns see-through while he is behind it: trees, tall bushes and
+	## signs nearly all the way, and houses (roof, walls and all), wrecks, containers and towers only slightly, so the
+	## place still reads as what it is. In a fight the same goes for everybody he can see, and only for them: nobody
+	## the player has no line of sight to is given away by a wall going thin.
+	if map.player == null or (_tall.is_empty() and _roofs.is_empty() and map.walls.is_empty()): return
 	_fade_t += dt
 	var ph: Vector2i = map.player.hex
 	var check := _fade_t >= 0.12 or ph != _last_hex
 	if check:
 		_fade_t = 0.0
 		_last_hex = ph
-	var who: Array = []                                  # the player, and in a fight everybody near him: nobody hides under a crown
+	var who: Array = []                                  # positions: the player first
+	var seen: Array = []                                 # may a solid thing go thin for this one?
 	if check:
-		who.append(map.player.position)
-		if map.in_combat:
-			for a in map.actors:
-				if a != map.player and is_instance_valid(a) and not a.dead and a.visible and a.position.distance_to(map.player.position) < 900.0: who.append(a.position)
+		_hole_at.clear()
+		for q in people():
+			who.append(q["pos"])
+			seen.append(q["seen"])
+			if q["seen"] and _hole_at.size() < 4: _hole_at.append(q["actor"])
+	# the window follows its people every frame, not only when the check runs
+	var hp := PackedVector2Array()
+	for a in _hole_at:
+		if is_instance_valid(a): hp.append(a.position + Vector2(0, -50))
+	var n_holes := hp.size()
+	while hp.size() < 4: hp.append(Vector2(-99999, -99999))
+	_hole_mat.set_shader_parameter("hole", hp)
+	_hole_mat.set_shader_parameter("holes", n_holes)
 	for e in _tall:
 		var p: Dictionary = e["p"]
 		var node = p.get("node")
 		if node == null or not is_instance_valid(node): continue
+		var solid: bool = e.get("solid", false)
 		if check:
 			var hide := false
 			var r: Rect2 = p["rect"]
 			var k := float(p.get("k", 1.0))
+			var size: Vector2i = p.get("size", Vector2i.ONE)
+			var big: bool = size.x * size.y > 1 and not (node is Sprite2D)
 			for wi in who.size():
 				var pp: Vector2 = who[wi]
-				if hide or node.position.y <= pp.y or p.get("tex") == null or not r.grow(70.0).has_point(pp + Vector2(0, -52)): continue      # only what is drawn over him
-				for off in (FADE_NEAR if wi == 0 else FADE_BODY):
+				if hide or (solid and not seen[wi]) or p.get("tex") == null or not r.grow(70.0).has_point(pp + Vector2(0, -52)): continue
+				# only what is drawn over him
+				if big:
+					if not _strip_over(node, pp): continue
+				elif node.position.y <= pp.y: continue
+				for off in (FADE_NEAR if wi == 0 and not solid else FADE_BODY):
 					if map._alpha_at(p["tex"], (pp + off - r.position) * k):
 						hide = true
 						break
-			e["t"] = FADE_ALPHA if hide else 1.0
+			e["t"] = (SOLID_ALPHA if solid else FADE_ALPHA) if hide else 1.0
 		var target: float = e.get("t", 1.0)
 		if absf(float(e["a"]) - target) > 0.01:
 			e["a"] = move_toward(float(e["a"]), target, dt * 2.6)
+			if absf(float(e["a"]) - target) <= 0.01: e["a"] = target
 			node.modulate.a = float(e["a"])
+			if solid: _window(node, float(e["a"]) < 0.995)
+	# ---- roofs and whole-building pictures: the strips carry this alpha, the roof node itself belongs to MapView
+	# (it fades the roof out completely while the player is inside)
+	if check: _wall_t.clear()
+	for e in _roofs:
+		var z: Dictionary = e["z"]
+		var roof = z.get("roof")
+		var shell := {}                                  # a whole-building picture: ext/shells.gd owns the node and opens it
+		if roof == null:
+			if not map.ext.has("shells"): continue
+			shell = map.ext["shells"].info(String(z["def"].get("id", "")))
+			if shell.is_empty(): continue
+			roof = shell["node"]
+		if roof == null or not is_instance_valid(roof): continue
+		if check:
+			var hide := false
+			var rc: Rect2i = z["rect"]
+			var r := Rect2(e["tl"], (e["tex"] as Texture2D).get_size() / float(e["k"]))
+			var inside: bool = bool(shell.get("open", false)) if not shell.is_empty() else rc.has_point(ph)      # he is in the house: the roof is gone anyway
+			for wi in who.size():
+				var pp: Vector2 = who[wi]
+				if hide or inside or not seen[wi] or not r.grow(40.0).has_point(pp + Vector2(0, -52)): continue
+				if not _strip_over(roof, pp): continue
+				for off in FADE_BODY:
+					if map._alpha_at(e["tex"], (pp + off - r.position) * float(e["k"])):
+						hide = true
+						break
+			e["t"] = SOLID_ALPHA if hide else 1.0
+			if hide and shell.is_empty():                # the house goes thin as a whole: its walls and doors with the roof
+				for y in range(rc.position.y, rc.end.y):
+					for x in range(rc.position.x, rc.end.x):
+						var t := Vector2i(x, y)
+						if map.walls.has(t) or (map.prop_tile.get(t) != null and map.prop_tile[t]["def"].has("door")): _wall_t[t] = true
+		if absf(float(e["a"]) - float(e["t"])) > 0.01:
+			e["a"] = move_toward(float(e["a"]), float(e["t"]), dt * 2.6)
+			if absf(float(e["a"]) - float(e["t"])) <= 0.01: e["a"] = e["t"]
+			if roof is Sprite2D: (roof as Sprite2D).self_modulate.a = float(e["a"])
+			else:
+				for ch in roof.get_children(): ch.modulate.a = float(e["a"])
+			_window(roof, float(e["a"]) < 0.995)
+	# ---- loose walls (palisades, ruins, yard walls): the tiles that stand right in front of somebody
+	if check:
+		for wi in who.size():
+			if not seen[wi]: continue
+			var pp: Vector2 = who[wi]
+			var hx := Vector2i(int(floor(pp.x / 96.0 + pp.y / 48.0)), int(floor(pp.y / 48.0 - pp.x / 96.0)))
+			for dd in range(1, 9):                       # a wall three metres high covers about seven rows of tiles behind it
+				for i in range(-1, dd + 2):
+					var t := Vector2i(hx.x + i, hx.y + dd - i)
+					if absi((t.x - t.y) - (hx.x - hx.y)) > 1 or not map.walls.has(t) or bool(map.walls[t].get("low_on", false)): continue
+					var wp: Vector2 = map.w2s(t.x + 0.5, t.y + 0.5)
+					if wp.y > pp.y - 20.0 and wp.y - 196.0 < pp.y - 24.0: _wall_t[t] = true
+		for t in _wall_t:
+			if not _wall_a.has(t): _wall_a[t] = 1.0
+	var done: Array = []
+	for t in _wall_a:
+		var target := SOLID_ALPHA if _wall_t.has(t) else 1.0
+		var a := move_toward(float(_wall_a[t]), target, dt * 2.6)
+		_wall_a[t] = a
+		var wd = map.walls.get(t)
+		if wd != null and is_instance_valid(wd["s"]):
+			(wd["s"] as CanvasItem).modulate.a = a
+			_window(wd["s"], a < 0.995)
+		var dp = map.prop_tile.get(t)
+		if dp != null and dp["def"].has("door") and dp.get("node") != null and is_instance_valid(dp["node"]):
+			dp["node"].modulate.a = a
+			_window(dp["node"], a < 0.995)
+		if a >= 0.995 and target >= 1.0: done.append(t)
+	for t in done: _wall_a.erase(t)

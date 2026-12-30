@@ -9,7 +9,8 @@ extends Node
 ##    is rounder and often smaller than the wall tiles under it;
 ##  * sorts every 24 px strip of the picture by the lowest opaque pixel of that strip ("base" in data/buildings.json),
 ##    so that somebody in front of a wall that stands back from the footprint edge is drawn in front of it.
-## Public: count() (shells on this map), is_open(zone_id) (true while that shell is faded), shell_at(tile) -> zone id or "".
+## Public: count() (shells on this map), is_open(zone_id) (true while that shell is faded), shell_at(tile) -> zone id or "",
+## info(zone_id) -> the shell's record (for the see-through rule in ext/ambient.gd).
 
 const Buildings = preload("res://scripts/systems/buildings.gd")
 const FADE := 0.3                  # seconds
@@ -63,6 +64,13 @@ func is_open(zone_id: String) -> bool:
 	for s in _sh:
 		if s["zid"] == zone_id or s["zid"] == zone_id + "_shell": return float(s["a"]) < 0.5
 	return false
+
+func info(zone_id: String) -> Dictionary:
+	## The shell of this zone ({node, open, a, ...}) or {}. The ambient extension asks: it makes a closed shell slightly
+	## see-through while somebody stands behind the building (the strips carry that alpha, the node's own is ours).
+	for s in _sh:
+		if s["zid"] == zone_id: return s
+	return {}
 
 func shell_at(t: Vector2i) -> String:
 	return String(_sh[_tile[t]]["zid"]) if _tile.has(t) else ""
