@@ -1,0 +1,86 @@
+"""Ambience loops for Ashes of Tomorrow (circular rendering, exact seams). usage: audio_amb.py [id ...]"""
+import sys
+from audio_lib import *
+from audio_sfx import voice, bark
+def gust(T, lo, hi, k, g, send=.2):
+    e = np.clip(T.lfo(k)*.6+T.lfo(k*2+1)*.3+T.lfo(k*3+2)*.25, 0, 2)**1.6; T.layer(T.noise(lo, hi, .35), g*e, send)
+def rnd(T, n): return np.sort(T.rng.uniform(0, T.T, n))
+def fin(T, target, **k):
+    k = dict(rt=2, wet=.5, dark=4000, wob=0, drive=.1, hiss=0, air=12000)|k; global tonal; import audio_lib as A
+    keep = A.tonal; A.tonal = lambda x: x
+    try: return T.master(lufs=target, ceil=-2, **k)
+    finally: A.tonal = keep
+def wind():
+    T = Track(48, 5); r = T.rng; T.layer(T.noise(60, 350, .6), .12*T.lfo(3, .4, 1), .1)
+    gust(T, 200, 700, 4, .11); gust(T, 450, 1300, 3, .07); gust(T, 1200, 4500, 5, .03)
+    for f, k in [(430, 5), (640, 7), (905, 4)]: T.layer(T.noise(f*.96, f*1.04), .05*(T.lfo(k)*T.lfo(k+3))**2, .4)   # whistling through wreckage
+    for t in rnd(T, 14): T.add(fade(bp(r.standard_normal(secs(1.4)), 2500, 7500)*np.clip(smooth_rand(r, secs(1.4), 40), 0, 3)*adsr(secs(1.4), .5, r=.7)), t, r.uniform(.008, .03), r.uniform(-.8, .8), .2)   # blown grit
+    for t in rnd(T, 5): T.add(clank(r, r.uniform(180, 420), 1.6, 1.5), t, .025, r.uniform(-.9, .9), 1.2)
+    return fin(T, -22, low=40)
+def bunker_hum():
+    T = Track(40, 7); r = T.rng; T.layer(T.cloud([(50*k, a, .03) for k, a in [(1, 1), (2, .8), (3, .25), (4, .3), (6, .14), (8, .06), (12, .04)]]), .1, .1)
+    T.layer(T.cloud([(118.3, 1, .4), (121, .5, .3)]), .025*T.lfo(5, .4, 1), .2); T.layer(T.noise(120, 900, .5), .05*T.lfo(3, .7, 1), .2); T.layer(T.noise(2000, 6000, .4), .006*T.lfo(4, .5, 1), .3)
+    for t in rnd(T, 5): T.add(clank(r, r.uniform(110, 260), 2.2, 1.6), t, .035, r.uniform(-.9, .9), 1.4)
+    for t in (9.2, 9.31, 9.55, 27.4, 27.5): T.add(spk(r), t, .012, .5, .6)   # failing tube
+    return fin(T, -23, rt=3, wet=.7, dark=2800)
+def spk(r): n = secs(.05); return bp(r.standard_normal(n), 1800, 7000)*(np.sign(np.sin(TAU*100*tt(n)))>0)*decay(n, .05)
+def cave_drips():
+    T = Track(50, 9); r = T.rng; T.layer(T.noise(50, 260, .5), .05*T.lfo(3, .5, 1), .3); T.layer(T.noise(280, 420), .012*T.lfo(5), .8); T.layer(T.noise(900, 3500, .5), .005*T.lfo(4, .5, 1), .3)
+    for base, per, p, g in [(1150, 2.0833, -.5, .1), (760, 3.5714, .55, .12), (1720, 5.0, .1, .07)]:
+        for i in range(round(50/per)): T.add(drip(r, base*r.uniform(.94, 1.07), .22), i*per+r.normal(0, .07), g*r.uniform(.4, 1), p, 1.1)
+    for t in rnd(T, 26): T.add(drip(r, r.uniform(600, 2600), .15), t, r.uniform(.01, .05), r.uniform(-1, 1), 1.5)
+    for t in rnd(T, 3): T.add(lp(r.standard_normal(secs(.7)), 600)*np.clip(smooth_rand(r, secs(.7), 35), 0, 3)*adsr(secs(.7), .1, r=.5), t, .06, r.uniform(-.8, .8), 1.3)
+    return fin(T, -24, rt=5.5, wet=1., dark=3200, size=2)
+def town_day():
+    T = Track(56, 13); r = T.rng; T.layer(T.noise(80, 500, .6), .035*T.lfo(3, .5, 1), .2); gust(T, 400, 2000, 4, .015)
+    for i in range(46):   # distant murmur of people
+        T.add(lp(voice(r, r.uniform(85, 210), r.uniform(.5, 1.8), syl=r.uniform(3.5, 5)), 1500), r.uniform(0, 56), r.uniform(.012, .03), r.uniform(-.9, .9), .9, .5)
+    for t0, p, f in [(6, .6, 640), (30, .5, 610)]:
+        for i in range(7): T.add(clank(r, f, .5, 1.1, 9), t0+i*.72+r.normal(0, .03), .04*(1 if i % 3 else .6), p, .9)     # smith
+    for t0 in (18, 44):
+        for i in range(9): x = lp(r.standard_normal(secs(.3)), 2600)-lp(r.standard_normal(secs(.3)), 500); T.add(x*adsr(secs(.3), .13, r=.14), t0+i*.42, .018, -.7, .7)   # hand saw
+    for t in (12.5, 38.2): T.add(lp(bark(r), 1800), t, .05, -.8, 1.3)
+    for t in rnd(T, 9): T.add(lp(nrm(taiko(r, r.uniform(130, 260), .25, .6)), 1800), t, .04, r.uniform(-.9, .9), .8)
+    for t in (3, 25, 47): n = secs(1.3); T.add(np.sin(TAU*np.cumsum(510+90*smooth_rand(r, n, 5))/SR)*np.clip(smooth_rand(r, n, 14), 0, 1)*adsr(n, .3, r=.5), t, .012, .8, 1.)     # creaking sign
+    for t in rnd(T, 5):
+        for i in range(r.integers(2, 4)): n = secs(.24); k = np.arange(1, 14); T.add(osc(520*np.exp(-tt(n)*.9)*(1+.03*smooth_rand(r, n, 60)), bumps(k*500, [(1300, 400, 1), (2100, 400, .5)]), n)*adsr(n, .03, r=.12), t+i*.42, .016, .3, 1.4)  # crow
+    return fin(T, -24, rt=1.4, wet=.6, dark=3600)
+def night():
+    T = Track(48, 17); r = T.rng; T.layer(T.noise(60, 400, .6), .05*T.lfo(3, .4, 1), .2); gust(T, 300, 1100, 3, .02)
+    for f, per, n, p, g in [(3900, 1.2, 3, -.7, .012), (4350, .96, 2, .6, .01), (3300, 2., 5, .1, .007)]:
+        m = secs(.038); chirp = np.sin(TAU*f*tt(m))*np.hanning(m)
+        for i in range(round(48/per)):
+            if (i*per) % 16 > 12.5: continue
+            for j in range(n): T.add(chirp, i*per+j*.052, g*r.uniform(.8, 1.1), p, .25)
+    for t0 in (9, 33): 
+        for d, l in [(0, .3), (.55, .75)]: n = secs(l); T.add(np.sin(TAU*np.cumsum(345*(1+.04*np.sin(np.pi*tt(n)/l)))/SR)*np.hanning(n), t0+d, .045, .75, 1.4)
+    n = secs(3.6); t = tt(n)/3.6; k = np.arange(1, 9); T.add(osc(300+190*np.sin(np.pi*np.clip(t*1.15, 0, 1))**.6+6*np.sin(TAU*5*t*3.6), k**-2., n)*np.hanning(n), 22, .02, -.8, 2.)
+    for t in rnd(T, 3): T.add(clank(r, 210, 2, 1.7), t, .012, r.uniform(-.9, .9), 1.5)
+    return fin(T, -26, rt=2.6, wet=.6)
+def geiger_storm():
+    T = Track(45, 19); r = T.rng; T.layer(T.noise(40, 300, .5), .13*T.lfo(4, .5, 1), .3); gust(T, 300, 1400, 5, .11); gust(T, 1500, 6000, 7, .04)
+    dens = 9+30*(T.lfo(3)*T.lfo(5, .3, 1))**2; c = np.cumsum(dens)/SR; u = np.arange(int(c[-1]))+r.random(int(c[-1]))
+    for t in np.searchsorted(c, u)/SR: T.add(gclick(r), t, r.uniform(.05, .13), .15, .12)
+    for t, g in [(7, .6), (21, 1), (36, .8)]: n = secs(6); x = lp(r.standard_normal(n), 170, 3)*np.clip(.6+smooth_rand(r, n, 5), 0, 3)*adsr(n, .25, r=5); T.add(nrm(x), t, .4*g, r.uniform(-.5, .5), .8)
+    T.layer(T.cloud([(f, a, .8) for f, a in [(733, 1), (741, .8), (1099, .4)]]), .014*T.lfo(4)**2, .8)
+    return fin(T, -21, rt=3, low=35)
+def gclick(r): n = secs(.006); return np.sin(TAU*r.uniform(2300, 3000)*tt(n))*decay(n, .005)+.5*r.standard_normal(n)*decay(n, .002)
+def machinery():
+    T = Track(36, 29); r = T.rng; per = .75; T.layer(T.cloud([(48, 1, .1), (96, .7, .1), (144, .4, .2), (233, .25, .3), (466, .08, .5)]), .07, .1)
+    T.layer(T.noise(200, 2200, .5), .045*(.45+.55*(.5+.5*np.sin(TAU*48*T.t/T.T))**2), .3)
+    for i in range(48):
+        t = i*per; T.add(taiko(r, 58, .6, .8), t, .16, -.2, .4); T.add(clank(r, 300 if i % 2 else 265, .5, 1.5, 9), t+per*.5+r.normal(0, .006), .06, .4, .5)
+        if i % 4 == 2: n = secs(.6); T.add(bp(r.standard_normal(n), 900, 5000)*adsr(n, .03, r=.45), t+.2, .045, .7, .5)    # steam valve
+        for j in range(4): T.add(tick(r, 1350, .03, 700), t+j*per/4, .018, -.6, .4)
+    for t in (10, 28): T.add(scrape(r, 1.6, 520), t, .05, .3, 1.)
+    return fin(T, -21, rt=1.8, dark=3400, drive=.6)
+def radio_static():
+    T = Track(40, 31); r = T.rng; T.layer(T.noise(350, 3300, .2), .06*T.lfo(5, .5, 1)*(1+.4*np.interp(T.t, np.linspace(0, T.T, 2001), np.append(z := np.clip(r.standard_normal(2000), -1.5, 2), z[0]))), 0)
+    f = 900+500*np.sin(TAU*2*T.t/T.T)+260*np.sin(TAU*5*T.t/T.T); ph = np.cumsum(f)/SR; ph *= round(ph[-1])/ph[-1]; h = np.sin(TAU*ph)*T.lfo(3)*T.lfo(4); T.layer(np.stack([h, h]), .02, 0)   # heterodyne whistle
+    for t0 in (5, 17.5, 29): T.add(bp(voice(r, 120, 3.2, syl=4.6)*(.6+.4*np.sin(TAU*31*tt(secs(3.2)))), 500, 2400), t0, .05, 0, 0)
+    for i, n in enumerate([0, 7, 8, 3, 2]): m = secs(.5); T.add(np.sin(TAU*hz(74+n)*tt(m))*adsr(m, .01, r=.1), 34+i*.55, .012, 0, 0)     # numbers station plays the motif
+    for t in rnd(T, 60): T.add(fade(bp(r.standard_normal(secs(.02)), 600, 6000)*decay(secs(.02), .015)), t, r.exponential(.07), 0, 0)
+    return fin(T, -24, wet=0., low=250, air=5000)
+ALL = dict(wind=wind, bunker_hum=bunker_hum, cave_drips=cave_drips, town_day=town_day, night=night, geiger_storm=geiger_storm, machinery=machinery, radio_static=radio_static)
+if __name__ == '__main__':
+    for k in sys.argv[1:] or ALL: save('amb', k, ALL[k](), 4)

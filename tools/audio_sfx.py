@@ -1,0 +1,285 @@
+"""One-shot sound effects for Ashes of Tomorrow. usage: audio_sfx.py [id ...]"""
+import sys, zlib
+from audio_lib import *
+def Z(d): return np.zeros(secs(d))
+def put(y, x, t, g=1.):
+    i = secs(t) if t else 0; m = min(len(x), len(y)-i)
+    if m > 0: y[i:i+m] += x[:m]*g
+    return y
+def N(r, d): return r.standard_normal(secs(d))
+def room(y, r, rt=.5, wet=.25, dark=3500, tail=None, slap=()):
+    n = secs(rt*1.2); t = tt(n); h = sum(bp(r.standard_normal(n), lo, hi, 1)*10**(-3*t/(rt*m)) for lo, hi, m in [(60, 400, 1.1), (400, 1800, .9), (1800, 8000, .5)])
+    h = lp(h, dark, 1); h /= np.sqrt((h**2).sum())
+    for s, g in slap:
+        if secs(s) < n: h[secs(s)] += g
+    y = np.pad(y, (0, secs(tail if tail is not None else rt))); w = signal.fftconvolve(y, h)[:len(y)]; return fade(y+wet*w, .0005, .08)
+def sweep(f0, f1, d, k=.05): t = tt(secs(d)); return np.sin(TAU*np.cumsum(f1+(f0-f1)*np.exp(-t/k))/SR)
+def tone(f, d, amps=(1,), a=.004, r=.03): n = secs(d); return osc(f, amps, n)*adsr(n, a, r=r)
+# -------- voices: glottal pulse source through moving formants
+FV = [((730, 90), (1090, 110), (2440, 170)), ((530, 80), (1840, 120), (2480, 170)), ((400, 70), (1990, 120), (2550, 170)), ((570, 80), (840, 100), (2410, 170)), ((440, 70), (1020, 100), (2240, 170)), ((640, 90), (1190, 110), (2390, 170))]
+def formant(x, F, sc=1.):
+    return sum(reso(x, min(f*sc, 9000), f/b)*g for (f, b), g in zip(F, (1, .6, .3)))
+def glottal(r, f, n, rough=.02, breath=.08, tilt=1.1):
+    k = np.arange(1, 60); ff = f*(1+rough*smooth_rand(r, n, 70)+.01*smooth_rand(r, n, 6)); return osc(ff, k**-tilt, n)*(1+rough*6*smooth_rand(r, n, 45))+breath*r.standard_normal(n)
+def morph(x, seq, sc=1.):
+    """crossfade through formant sets; seq = [(pos 0..1, set)]"""
+    n = len(x); u = np.linspace(0, 1, n); P = [p for p, _ in seq]; y = 0
+    for i, (p, F) in enumerate(seq): y = y+formant(x, F, sc)*np.interp(u, P, np.eye(len(seq))[i])
+    return y
+def voice(r, f0, d, syl=4.5):
+    """speech-like babble without words"""
+    n = secs(d); m = max(2, int(d*syl)); t = np.linspace(0, m, n); f = f0*(1+.12*smooth_rand(r, n, 3)-.12*t/m)
+    x = glottal(r, f, n, .015, .1); seq = [(p, FV[r.integers(6)]) for p in np.linspace(0, 1, m+1)]
+    e = np.clip(np.sin(np.pi*(t % 1))**.6*r.uniform(.5, 1, m)[np.minimum(t.astype(int), m-1)], 0, 1); y = morph(x, seq)*e; y = y/(np.sqrt((y**2).mean())+1e-9)*.25
+    for i in range(1, m):
+        if r.random() < .6: put(y, bp(N(r, .07), 1800, 6000)*np.hanning(secs(.07)), i/m*d-.03, .1)
+    return fade(y, .02, .06)
+def bark(r, f=1.):
+    y = Z(.75)
+    for t0, g, q in [(0, 1, 1), (.36, .85, .94)]:
+        d = .2; n = secs(d); u = np.linspace(0, 1, n); fr = f*q*(330+330*np.sin(np.pi*np.clip(u*1.3, 0, 1))**1.2); x = glottal(r, fr, n, .09, .5, .8)
+        v = morph(x, [(0, ((420, 90), (950, 150), (2300, 300))), (.35, ((850, 130), (1500, 200), (2700, 350))), (1, ((450, 90), (900, 150), (2300, 300)))]); put(y, sat(nrm(v), 2.2)*adsr(n, .012, r=.12), t0, g)
+        put(y, lp(N(r, .06), 900)*decay(secs(.06), .05), t0, .25)
+    return y
+def human(r, f0, seq, d, sc, arc, breath=.12, rough=.05):
+    n = secs(d); u = np.linspace(0, 1, n); x = glottal(r, f0*np.interp(u, *arc), n, rough, breath, .95); return sat(nrm(morph(x, seq, sc)), 1.6)*adsr(n, .015, r=d*.55)
+A_, E_, O_, U_ = FV[0], FV[1], FV[3], FV[5]
+# -------- helpers
+def step(r, kind):
+    y = Z(.32); h = r.uniform(.9, 1.12)
+    if kind == 'dirt':
+        for t0, g in [(0, 1), (.085+r.uniform(0, .02), .7)]:
+            put(y, lp(N(r, .1), 260)*decay(secs(.1), .08), t0, 1.6*g)
+            for _ in range(26): put(y, bp(N(r, .012), 700, 4200*h, 1)*np.hanning(secs(.012)), t0+r.exponential(.028), g*r.uniform(.1, .5))
+    if kind == 'concrete':
+        for t0, g in [(0, 1), (.09+r.uniform(0, .015), .55)]:
+            put(y, bp(N(r, .03), 900*h, 4500, 1)*decay(secs(.03), .022), t0, g*.8); put(y, sweep(190*h, 90, .07, .015)*decay(secs(.07), .06), t0, g*.8)
+        put(y, bp(N(r, .13), 1500, 5000)*np.hanning(secs(.13)), .05, .12)
+    if kind == 'metal':
+        for t0, g in [(0, 1), (.095+r.uniform(0, .015), .5)]:
+            put(y, clank(r, 175*h, .3, 1.1, 12), t0, g*.9); put(y, sweep(140, 75, .1, .02)*decay(secs(.1), .1), t0, g*.8); put(y, bp(N(r, .02), 1500, 6000)*decay(secs(.02), .015), t0, g*.35)
+    if kind == 'wood':
+        for t0, g in [(0, 1), (.09+r.uniform(0, .015), .6)]:
+            put(y, modal([128*h, 211*h, 347*h, 562*h, 910], [1, .8, .5, .3, .15], [.12, .09, .06, .04, .03], .2, r, .001), t0, g); put(y, lp(N(r, .03), 2200)*decay(secs(.03), .025), t0, g*.5)
+        if r.random() < .7: n = secs(.12); put(y, osc(380*h+90*smooth_rand(r, n, 20), np.arange(1, 9)**-1., n)*np.hanning(n), .12, .05)
+    return room(y, r, .2, .12, tail=.05)
+def gun(r, crack, body, f0, f1, d, tail, drive=2.5, bright=6000, act=True):
+    y = Z(d+.1); y = put(y, hp(N(r, .03), 1500)*decay(secs(.03), .018), 0, crack); put(y, tv(N(r, d), lambda t, f: 1/(1+(f/(bright*np.exp(-t/.05)+350))**4)**.5)*decay(secs(d), d*.8), .001, body)
+    put(y, sweep(f0, f1, d, .03)*decay(secs(d), d*.7), 0, 1.3); y = sat(y, drive)
+    if act: put(y, clank(r, 1500, .07, .5, 8), .075, .12); put(y, clank(r, 1100, .08, .5, 8), .12, .1)
+    return room(y, r, tail, .55, 2600, slap=[(.085, .25), (.19, .14)])
+def whoosh(r, d, f0, f1, q=.9): n = secs(d); return tv(N(r, d), lambda t, f: np.exp(-((np.log2(np.maximum(f, 20)/(f0+(f1-f0)*np.sin(np.pi*np.clip(t/d, 0, 1))**2)))/q)**2))*np.sin(np.pi*np.linspace(0, 1, n))**2
+def blip(f, d=.08, g=.3): return tone(f, d, [1, 0, g, 0, g*.4], .002, .03)
+def latch(r, f=700, d=.18, g=1.): return clank(r, f, d, .8, 10)*g+np.pad(sweep(220, 110, .05, .01)*decay(secs(.05), .05), (0, max(0, secs(d)-secs(.05))))[:secs(d)]*.5*g
+def creak(r, d, f=260, w=60):
+    n = secs(d); fr = np.clip(f+w*smooth_rand(r, n, 4), 40, 3000); p = np.cumsum(fr/9)/SR; im = np.diff(np.floor(p*1.), prepend=0)*r.uniform(.5, 1, n); im = im+.02*r.standard_normal(n)*np.clip(smooth_rand(r, n, 9), 0, 1)
+    return nrm(sum(reso(im, f*q, 18)*a for q, a in [(1, 1), (1.7, .8), (2.9, .6), (4.3, .4), (6.6, .2)]))*np.sin(np.pi*np.linspace(0, 1, n))**.5
+def crunch(r, d=.12, lo=900, hi=5000, k=22):
+    y = Z(d+.03)
+    for _ in range(k): put(y, bp(N(r, .008), lo, hi, 1)*np.hanning(secs(.008)), r.uniform(0, d), r.uniform(.2, 1))
+    return y
+def creature(r, d, f, seq, arc, rough=.35, br=.5, sc=.75, sub=True):
+    n = secs(d); u = np.linspace(0, 1, n); fr = f*np.interp(u, *arc); x = glottal(r, fr, n, rough*.35, br, .75)*(1+rough*np.sin(TAU*np.cumsum(fr*.5)/SR)) + (.7*glottal(r, fr*.507, n, .1, .1) if sub else 0)
+    return sat(nrm(morph(x, seq, sc)), 2.4)
+# -------- table
+S = {}; LV = {}
+def sfx(lv=-14):
+    def d(f): S[f.__name__] = f; LV[f.__name__] = lv; return f
+    return d
+@sfx(-17)
+def ui_click(r): return fade(put(put(Z(.09), tick(r, 1500, .05, 420), 0), tick(r, 1100, .04, 330), .028, .5))
+@sfx(-25)
+def ui_hover(r): return fade(tick(r, 2300, .035, 900))
+@sfx(-19)
+def ui_switch(r): return fade(put(put(Z(.16), latch(r, 950, .06, .5), 0), latch(r, 620, .1), .055))
+@sfx(-19)
+def ui_error(r): return lp(sat(put(put(Z(.36), tone(155, .13, 1/np.arange(1, 14)), 0), tone(116, .19, 1/np.arange(1, 14)), .15), 1.5), 2200)
+@sfx(-19)
+def ui_open(r): return room(put(put(put(Z(.38), whoosh(r, .28, 300, 1800), 0, 1.2), latch(r, 520, .15), .2, .7), blip(740, .06), .27, .12), r, .2, .15)
+@sfx(-19)
+def ui_close(r): return room(put(put(Z(.32), whoosh(r, .2, 1100, 350), 0, 1.), latch(r, 380, .18), .14, .9), r, .2, .15)
+for _k in ('dirt', 'metal', 'concrete', 'wood'):
+    for _i in (1, 2, 3): S[f'step_{_k}{_i}'] = lambda r, k=_k: step(r, k); LV[f'step_{_k}{_i}'] = -22
+@sfx(-13)
+def shot_pistol(r): return gun(r, 1.1, 1., 260, 75, .22, .7)
+@sfx(-12)
+def shot_rifle(r): return gun(r, 1.5, 1.2, 230, 60, .3, 1.1, 3.2, 8000)
+@sfx(-11.5)
+def shot_shotgun(r): y = gun(r, .9, 1.7, 170, 42, .42, 1.1, 3.4, 5200, False); y = np.pad(y, (0, secs(.1))); put(y, latch(r, 620, .1), .62, .16); return put(y, latch(r, 480, .14), .78, .18)
+@sfx(-14)
+def shot_energy(r):
+    d = .5; n = secs(d); t = tt(n); f = 180+1500*np.exp(-t/.06); y = osc(f*(1+.05*np.sin(TAU*63*t)), np.arange(1, 9)**-1.2, n)*decay(n, .5)+.5*np.sin(TAU*np.cumsum(f*1.51)/SR)*decay(n, .3)
+    y += sum(put(Z(d), bp(N(r, .015), 1500, 7000)*decay(secs(.015), .012), x, .8) for x in r.exponential(.11, 14)); y = put(y, sweep(140, 48, .3, .05)*decay(secs(.3), .3), 0, .9); return room(lp(sat(y, 2), 7500), r, .8, .4, 3500)
+@sfx(-11.5)
+def shot_heavy(r):
+    y = Z(.75)
+    for i in range(6): put(y, gun(r, 1.2, 1.3, 180, 48, .16, .15, 3, 6000, False), i*.092, r.uniform(.85, 1))
+    return room(y, r, 1.2, .4, 2400, slap=[(.11, .2)])
+@sfx(-11)
+def explosion(r):
+    d = 2.2; y = tv(N(r, d), lambda t, f: 1/(1+(f/(5500*np.exp(-t/.12)+180))**3)**.5)*decay(secs(d), 1.9)*2; put(y, sweep(110, 26, d, .12)*decay(secs(d), 1.7), 0, 2.2); put(y, hp(N(r, .03), 1500)*decay(secs(.03), .02), 0, 1.2); y = sat(y, 2.6)
+    for x in r.uniform(.35, 1.9, 24): put(y, clank(r, r.uniform(500, 2200), .12, 1, 6) if r.random() < .3 else crunch(r, .03, 500, 3000, 5), x, .13*(2.1-x))
+    return room(y, r, 1.8, .4, 1800, .9)
+@sfx(-17)
+def swing(r): return whoosh(r, .32, 260, 1500)
+@sfx(-14)
+def hit_flesh(r): y = Z(.3); put(y, sweep(190, 62, .2, .02)*decay(secs(.2), .16), 0, 1.3); put(y, lp(N(r, .1), 900)*decay(secs(.1), .07), 0, 1.2); put(y, crunch(r, .06, 500, 2600, 14), .008, .6); return room(sat(y, 2), r, .2, .1)
+@sfx(-14)
+def hit_metal(r): return room(put(put(clank(r, 480, .7, .8, 18), sweep(210, 90, .1, .015)*decay(secs(.1), .1), 0, .8), hp(N(r, .015), 2500)*decay(secs(.015), .01), 0, .5), r, .5, .25)
+@sfx(-18)
+def miss(r):
+    n = secs(.3); y = whoosh(r, .3, 500, 2600, .5); f = 2600*np.exp(-tt(n)/.25)+500; return room(y+.12*np.sin(TAU*np.cumsum(f*(1+.02*smooth_rand(r, n, 50)))/SR)*adsr(n, .03, r=.2), r, .4, .3)
+@sfx(-17)
+def reload(r):
+    y = Z(1.05); put(y, latch(r, 820, .12), 0, .6); put(y, scrape(r, .22, 900), .1, .25); put(y, latch(r, 430, .16), .42, .9); put(y, latch(r, 1200, .06), .45, .3); put(y, scrape(r, .13, 1400), .68, .3); put(y, latch(r, 980, .14), .8, 1.); return room(y, r, .25, .12)
+@sfx(-19)
+def dry_fire(r): return room(put(put(Z(.14), latch(r, 1700, .06), 0), tick(r, 2600, .04, 800), .035, .5), r, .15, .1)
+@sfx(-16)
+def door_wood(r): y = Z(1.15); put(y, latch(r, 640, .1), 0, .5); put(y, creak(r, .75, 310, 90), .1, .45); put(y, modal([88, 143, 231, 390], [1, .8, .5, .3], [.25, .2, .12, .07], .35, r), .8, .9); put(y, lp(N(r, .06), 1500)*decay(secs(.06), .05), .8, .5); return room(y, r, .5, .25)
+@sfx(-15)
+def door_metal(r): y = Z(1.4); put(y, latch(r, 380, .2), 0, .7); put(y, creak(r, .8, 520, 150), .15, .3); put(y, scrape(r, .8, 300), .15, .3); put(y, clank(r, 120, 1., 1.3, 20), .95, 1.2); put(y, sweep(110, 50, .3, .04)*decay(secs(.3), .3), .95, .9); return room(y, r, 1.1, .35, 2800)
+@sfx(-13)
+def door_blast(r):
+    d = 3.2; n = secs(d); y = Z(d+.6); put(y, clank(r, 90, 1.2, 1.2, 20), 0, .9); put(y, bp(N(r, .9), 1200, 7000)*adsr(secs(.9), .02, r=.8), .12, .35); e = adsr(secs(2.2), .3, r=.3); m = secs(2.2)
+    put(y, (osc(43+9*np.clip(tt(m), 0, 1), np.arange(1, 30)**-.9, m)*.5+lp(r.standard_normal(m), 300)*.6*(1+.5*np.sign(np.sin(TAU*11*tt(m)))))*e, .7, .7); put(y, scrape(r, 2.1, 210), .7, .4); put(y, clank(r, 62, .8, 1.4, 24), 2.9, 1.5); put(y, sweep(95, 32, .8, .06)*decay(secs(.8), .8), 2.9, 1.6); return room(sat(y, 1.4), r, 2.2, .45, 2400, 1.3)
+@sfx(-18)
+def lock_open(r):
+    y = Z(.6)
+    for t in (0, .11, .19, .3): put(y, tick(r, 2400+t*2000, .04, 900), t, .5)
+    return room(put(y, latch(r, 560, .2), .4, 1.2), r, .25, .15)
+@sfx(-18)
+def lock_fail(r): y = Z(.5); put(y, tick(r, 2300, .04, 900), 0, .5); put(y, scrape(r, .15, 1700), .06, .35); put(y, tick(r, 3300, .05, 1500), .22, .9); put(y, latch(r, 300, .14), .27, .6); return room(y, r, .2, .1)
+@sfx(-18)
+def pickup(r): y = Z(.32); put(y, whoosh(r, .2, 300, 1300), 0, .8); put(y, lp(N(r, .06), 700)*decay(secs(.06), .05), .12, 1.); put(y, latch(r, 1050, .1), .14, .35); return room(y, r, .15, .1)
+@sfx(-18)
+def coins(r):
+    y = Z(.65)
+    for t in np.cumsum(r.uniform(.02, .085, 9)): f = r.uniform(2300, 3700); put(y, modal([f, f*1.52, f*2.27], [1, .6, .3], [.13, .09, .05], .16, r, .0004), t, r.uniform(.4, 1))
+    return room(lp(y, 8500), r, .2, .1)
+@sfx(-18)
+def heal(r):
+    y = Z(1.3); put(y, bp(N(r, .28), 1400, 5500)*adsr(secs(.28), .01, r=.2), .05, .35); put(y, latch(r, 1300, .06), 0, .4)
+    for i, m in enumerate(('D4', 'A4', 'D5')): put(y, tone(hz(m), .8, [1, .2, .08], .06, .6), .3+i*.1, .28)
+    return room(y, r, .7, .35)
+@sfx(-19)
+def eat(r): 
+    y = Z(1.05)
+    for t in (0, .32, .62): put(y, crunch(r, .14, 700, 3800, 28), t, .8); put(y, formant(lp(N(r, .14), 1500), U_)*np.hanning(secs(.14)), t+.06, .3)
+    return lp(put(y, sweep(260, 120, .1, .04)*np.hanning(secs(.1)), .92, .3), 5000)
+@sfx(-19)
+def drink(r):
+    y = Z(1.2)
+    for t in (.05, .38, .7): n = secs(.17); u = np.linspace(0, 1, n); put(y, np.sin(TAU*np.cumsum(240+420*u**2)/SR)*np.hanning(n), t, .7); put(y, bp(r.standard_normal(n), 350, 1500)*np.hanning(n), t, .35); put(y, drip(r, 520, .08), t+.13, .35)
+    return put(y, formant(N(r, .22), A_)*np.hanning(secs(.22)), .97, .04)
+@sfx(-17)
+def geiger(r):
+    y = Z(.9)
+    for t in np.sort(np.concatenate([r.uniform(0, .85, 13), r.normal(.4, .08, 9)])): n = secs(.006); put(y, np.sin(TAU*2600*tt(n))*decay(n, .005)+.6*r.standard_normal(n)*decay(n, .002), max(0, t), r.uniform(.5, 1))
+    return fade(y)
+@sfx(-15)
+def mutate(r):
+    d = 2.3; n = secs(d); t = tt(n); y = creature(r, d, 70, [(0, O_), (.5, A_), (1, U_)], ([0, .5, 1], [1, 1.7, .7]), .5, .6, .7)*np.sin(np.pi*np.linspace(0, 1, n))**1.2*.5
+    for q in (1, 1.06, 1.5, 1.59): y += .13*np.sin(TAU*np.cumsum(147*q*(1+.5*np.linspace(0, 1, n)**2)*(1+.01*np.sin(TAU*7*t)))/SR)*np.linspace(0, 1, n)**1.5*np.minimum(1, (d-t)/.1)
+    for x in r.uniform(.3, 1.9, 26): put(y, drip(r, r.uniform(180, 600), .1) if r.random() < .5 else crunch(r, .04, 400, 2200, 8), x, .25)
+    put(y, sweep(120, 38, .4, .05)*decay(secs(.4), .4), 1.88, 1.); return room(sat(y, 1.3), r, 1.4, .4, 2600)
+@sfx(-15)
+def level_up(r):
+    y = Z(2.6); put(y, boom(r, 90, 45, 1.5, .4), 0, .6); put(y, clank(r, 240, 1.4, 1.2), 0, .25)
+    for i, m in enumerate(('D4', 'A4', 'B4', 'F#5')): put(y, chime(hz(m), 2., r), .05+i*.17, .5); put(y, brass(hz(m)/2, 1.3-i*.12, r, .15, .7, 1.2, .7), .05+i*.17, .22)
+    return room(y, r, 1.6, .35)
+@sfx(-17)
+def quest_update(r):
+    y = Z(1.8)
+    for i, (m, x) in enumerate([('D4', 0), ('A4', .2), ('Bb4', .34)]): put(y, piano(hz(m), 1.4, r, .3, .8), x, .6); put(y, chime(hz(m), 1.4, r), x, .2)
+    for i in range(5): put(y, tick(r, 1700, .03, 600), i*.055, .22)
+    return room(y, r, 1.1, .3)
+@sfx(-17)
+def radio_voice(r):
+    d = 1.7; n = secs(d); t = tt(n); v = Z(d); put(v, voice(r, 128, .8, 5.5), .1, 1.); put(v, voice(r, 119, .6, 5.), .98, 1.); v = nrm(v)
+    a = signal.hilbert(v); y = (a*np.exp(1j*TAU*(70+45*smooth_rand(r, n, 2))*t)).real*(.75+.25*np.sin(TAU*37*t)); s = bp(r.standard_normal(n), 400, 3400)*(.12+.12*np.clip(smooth_rand(r, n, 12), 0, 2)); y = bp(sat(y+s, 2.4), 380, 2900, 3)
+    put(y, tick(r, 1500, .04, 700), 0, .5); put(y, bp(N(r, .12), 500, 3300)*decay(secs(.12), .16), d-.13, .6); return fade(y, .003, .02)
+@sfx(-19)
+def printer(r):
+    y = Z(1.75)
+    for l in range(3):
+        t = l*.57
+        for k in range(int(.42*78)):
+            if r.random() < .85: put(y, bp(N(r, .007), 1300, 6000, 1)*decay(secs(.007), .006)+tone(810, .007, [1, .5]), t+k/78, r.uniform(.4, .8)*(.6+.4*np.sin(k*.9)))
+        m = secs(.42); put(y, osc(190, 1/np.arange(1, 12), m)*adsr(m, .01, r=.02), t, .025); put(y, scrape(r, .1, 600), t+.44, .4); put(y, latch(r, 500, .06), t+.51, .4)
+    return room(lp(y, 6500), r, .15, .1)
+@sfx(-21)
+def terminal_beep(r): return room(put(put(Z(.17), blip(988, .07), 0), blip(1319, .08), .08), r, .1, .08)
+@sfx(-15)
+def clock_stop(r):
+    y = Z(3.2)
+    for i, t in enumerate((0, .5, 1.0, 1.62)): put(y, tick(r, 1750 if i % 2 else 2000, .08, 480), t, 1.-.12*i)
+    put(y, latch(r, 300, .3), 2.05, .9); put(y, modal([1180, 1811, 2703], [1, .5, .3], [.9, .6, .3], 1., r), 2.05, .12); put(y, chime(hz('D3')*.98, 2., r), 2.08, .9); return room(y, r, 2.4, .4, 2600, 1.4)
+@sfx(-15)
+def hurt_m(r): return room(human(r, 138, [(0, U_), (.3, A_), (1, O_)], .36, 1., ([0, .2, 1], [1.15, 1.35, .8])), r, .25, .1)
+@sfx(-15)
+def hurt_f(r): return room(human(r, 262, [(0, U_), (.3, A_), (1, E_)], .32, 1.17, ([0, .2, 1], [1.1, 1.4, .85])), r, .25, .1)
+def dying(r, f, sc):
+    y = Z(1.5); put(y, human(r, f, [(0, A_), (.4, A_), (1, O_)], .95, sc, ([0, .12, .5, 1], [1.2, 1.5, 1.05, .6]), .2, .1), 0, 1.); n = secs(.55); put(y, nrm(formant(r.standard_normal(n), U_, sc)*np.hanning(n)), .85, .16); put(y, lp(N(r, .2), 220)*decay(secs(.2), .16), 1.18, 1.8); return room(y, r, .5, .18)
+@sfx(-15)
+def death_m(r): return dying(r, 128, 1.)
+@sfx(-15)
+def death_f(r): return dying(r, 245, 1.17)
+@sfx(-15)
+def creature_growl(r): d = 1.1; return room(creature(r, d, 62, [(0, U_), (.5, A_), (1, O_)], ([0, .4, 1], [.85, 1.3, .8]))*adsr(secs(d), .2, r=.5), r, .5, .2)
+@sfx(-15)
+def creature_die(r): d = 1.2; y = creature(r, d, 150, [(0, A_), (.3, E_), (1, O_)], ([0, .15, .5, 1], [1.4, 1.9, 1., .35]), .5, .6, .85)*adsr(secs(d), .02, r=.8); y = np.pad(y, (0, secs(.3))); put(y, lp(N(r, .25), 300)*decay(secs(.25), .2), 1.05, 1.8); return room(y, r, .5, .2)
+@sfx(-18)
+def beetle_click(r):
+    y = Z(.6)
+    for t in np.concatenate([np.arange(9)*.026, .33+np.arange(7)*.03]): put(y, modal([1450, 2380, 3900], [1, .7, .35], [.018, .013, .008], .025, r, .0003), t+r.uniform(0, .004), r.uniform(.6, 1))
+    n = secs(.5); return room(y+.12*tv(r.standard_normal(n+secs(.1))[:len(y)], lambda t, f: np.exp(-((f-2900)/900)**2))*np.clip(np.sin(TAU*31*tt(len(y))), 0, 1)*np.hanning(len(y)), r, .2, .15)
+@sfx(-16)
+def hollow_moan(r):
+    d = 2.6; n = secs(d); e = np.sin(np.pi*np.linspace(0, 1, n))**1.3; y = 0
+    for f, g in [(98, 1.), (103.5, .7), (147, .35)]: y = y+g*human(r, f, [(0, FV[4]), (.45, O_), (.7, U_), (1, FV[4])], d, .88, ([0, .4, 1], [.9, 1.12, .78]), .35, .07)
+    return room(y*e, r, 2., .6, 2200, 1.2)
+@sfx(-19)
+def robot_beep(r):
+    y = Z(.55)
+    for f, t, d in [(1046, 0, .06), (784, .08, .06), (1480, .16, .05), (1175, .26, .18)]: n = secs(d); put(y, osc(f*(1+.015*np.sin(TAU*60*tt(n))), [1, 0, .33, 0, .2], n)*adsr(n, .002, r=.015), t, .6)
+    return room(lp(sat(y, 1.5), 5500), r, .15, .12)
+@sfx(-18)
+def robot_servo(r):
+    d = .75; n = secs(d); u = np.linspace(0, 1, n); f = 170+330*np.interp(u, [0, .2, .75, 1], [0, 1, 1.15, .1]); y = osc(f, np.array([1, .3, .7, .2, .5, .1, .3, .1, .2]), n)*.5+osc(f*3.02, [1, .4, .2], n)*.3; y = lp(y, 3800)*adsr(n, .03, r=.08)*(1+.15*np.sin(TAU*np.cumsum(f/6)/SR)); y += bp(r.standard_normal(n), 1500, 5000)*.05*adsr(n, .03, r=.1)
+    y = np.pad(y, (0, secs(.15))); put(y, latch(r, 420, .12), d-.03, .6); return room(put(y, latch(r, 700, .06), 0, .4), r, .2, .1)
+@sfx(-15)
+def dog_bark(r): return room(bark(r), r, .5, .2)
+@sfx(-16)
+def alarm(r): n = secs(2.4); t = tt(n); f = 430+230*np.abs(signal.sawtooth(TAU*t/1.2+.001, .72)*.5+.5); y = osc(f, np.arange(1, 14)**-.9, n); return room(bp(sat(y, 2), 300, 3200)*adsr(n, .05, r=.12), r, 1.6, .4, 2500)
+@sfx(-17)
+def spark(r):
+    y = Z(.55)
+    for t0, d in [(0, .11), (.17, .06), (.27, .16)]: n = secs(d); put(y, bp(r.standard_normal(n), 1200, 8500)*(np.clip(signal.sawtooth(TAU*100*tt(n)), 0, 1)**.5)*decay(n, d*2)+.3*osc(100, np.ones(30)*.1, n), t0, 1.)
+    for t in r.uniform(0, .5, 22): put(y, bp(N(r, .004), 2500, 9000, 1), t, .5)
+    return fade(sat(y, 1.5))
+@sfx(-16)
+def water_splash(r):
+    d = .8; y = tv(N(r, d), lambda t, f: np.exp(-((np.log2(np.maximum(f, 20)/(2600*np.exp(-t/.25)+500)))/1.3)**2))*decay(secs(d), .75)*np.minimum(1, tt(secs(d))/.015); put(y, lp(N(r, .15), 300)*decay(secs(.15), .12), 0, 1.2)
+    for t in r.exponential(.2, 34)+.05: put(y, drip(r, r.uniform(450, 1900), r.uniform(.04, .1)), min(t, .7), r.uniform(.05, .28))
+    return room(y, r, .3, .15)
+@sfx(-19)
+def turn_start(r): y = Z(.55); put(y, taiko(r, 95, .4, .7), 0, .7); put(y, latch(r, 760, .1), .0, .3); put(y, blip(hz('D5'), .12, .15), .07, .25); put(y, blip(hz('A5'), .16, .15), .16, .2); return room(y, r, .35, .2)
+@sfx(-13)
+def combat_start(r):
+    y = Z(1.9); put(y, whoosh(r, .4, 200, 1500), 0, .5); put(y, boom(r, 120, 36, 1.4, .6), .36, 1.1); put(y, clank(r, 150, 1.4, 1., 20), .36, .5)
+    for m in ('D2', 'D3', 'Ab3', 'Eb4'): put(y, brass(hz(m), 1., r, .04, .5, 2.2), .36, .28)
+    return room(y, r, 1.6, .35, 3000)
+@sfx(-13)
+def crit(r): y = Z(.75); put(y, sweep(240, 45, .5, .03)*decay(secs(.5), .45), 0, 1.4); put(y, crunch(r, .1, 500, 3500, 26), 0, .9); put(y, lp(N(r, .12), 1300)*decay(secs(.12), .1), 0, 1.2); y = sat(y, 2.4); put(y, clank(r, 620, .6, .7, 14), .01, .35); return room(y, r, .9, .35)
+@sfx(-17)
+def footlocker(r): y = Z(1.); put(y, latch(r, 880, .1), 0, .7); put(y, latch(r, 820, .1), .13, .7); put(y, creak(r, .45, 640, 160), .28, .25); put(y, clank(r, 190, .4, 1.4, 14), .72, .7); return room(y, r, .3, .2)
+@sfx(-19)
+def save(r):
+    y = Z(1.05); m = secs(.5); put(y, latch(r, 520, .12), 0, .7); put(y, osc(118+30*np.minimum(1, tt(m)/.15), 1/np.arange(1, 10), m)*adsr(m, .08, r=.12), .08, .1)
+    for i in range(6): put(y, latch(r, 1100, .03), .12+i*.062, .22*r.uniform(.6, 1))
+    put(y, blip(hz('A4'), .1, .1), .66, .3); put(y, blip(hz('D5'), .2, .1), .77, .3); return room(y, r, .3, .15)
+if __name__ == '__main__':
+    import audio_lib as L
+    for k in sys.argv[1:] or S:
+        x = np.asarray(S[k](np.random.default_rng(zlib.crc32(k.encode())))); x = hp(x, 28); x = lp(x, 13000, 1); a = np.abs(x)/np.abs(x).max(); i = np.argmax(a > .003); j = len(a)-np.argmax(a[::-1] > .0008); x = fade(x[max(0, i-20):j], .0004, .015)
+        x -= x.mean()*1.; x = fade(x, .0004, .004); x = level(x, LV[k], min(-1.5, LV[k]+14), False, 7)[0]; w = np.hanning(len(x)); L.save('sfx', k, x-w*x.sum()/w.sum(), 5)

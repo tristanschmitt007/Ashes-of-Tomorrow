@@ -1,0 +1,452 @@
+{
+ "dog": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false
+ },
+ "f_cultist": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false
+ },
+ "f_hazmat": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false
+ },
+ "f_jacket": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": true
+ },
+ "f_leather": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": true
+ },
+ "f_merchant": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": true
+ },
+ "f_metal": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": true
+ },
+ "f_old": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": true
+ },
+ "f_raider": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": true
+ },
+ "f_scientist": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": true
+ },
+ "f_soldier": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false
+ },
+ "f_villager": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": true
+ },
+ "foreman": {
+  "frame": 352,
+  "anchor": [
+   176,
+   262
+  ],
+  "layer": "body",
+  "bare_head": false
+ },
+ "glow_crawler": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false
+ },
+ "hair_beard_short": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "hair"
+ },
+ "hair_bun": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "hair"
+ },
+ "hair_long": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "hair"
+ },
+ "hair_mohawk": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "hair"
+ },
+ "hair_shaved": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "hair"
+ },
+ "hair_short": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "hair"
+ },
+ "hollow": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false
+ },
+ "hollow_brute": {
+  "frame": 224,
+  "anchor": [
+   112,
+   172
+  ],
+  "layer": "body",
+  "bare_head": false
+ },
+ "m_cultist": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false
+ },
+ "m_hazmat": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false
+ },
+ "m_jacket": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": true
+ },
+ "m_leather": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": true
+ },
+ "m_merchant": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": true
+ },
+ "m_metal": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": true
+ },
+ "m_mutant": {
+  "frame": 176,
+  "anchor": [
+   88,
+   138
+  ],
+  "layer": "body",
+  "bare_head": false
+ },
+ "m_old": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": true
+ },
+ "m_raider": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": true
+ },
+ "m_scientist": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": true
+ },
+ "m_soldier": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false
+ },
+ "m_villager": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": true
+ },
+ "mut_arc": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "mutation"
+ },
+ "mut_bone": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "mutation"
+ },
+ "mut_choir": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "mutation"
+ },
+ "mut_eyes": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "mutation"
+ },
+ "mut_gills": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "mutation"
+ },
+ "mut_ironhide": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "mutation"
+ },
+ "mut_sunskin": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "mutation"
+ },
+ "rat_giant": {
+  "frame": 168,
+  "anchor": [
+   84,
+   131
+  ],
+  "layer": "body",
+  "bare_head": false
+ },
+ "robot_guard": {
+  "frame": 192,
+  "anchor": [
+   96,
+   148
+  ],
+  "layer": "body",
+  "bare_head": false
+ },
+ "robot_pip": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false
+ },
+ "slag_beetle": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false
+ },
+ "turret": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false
+ },
+ "w_blade": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "weapon"
+ },
+ "w_club": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "weapon"
+ },
+ "w_heavy": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "weapon"
+ },
+ "w_pistol": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "weapon"
+ },
+ "w_rifle": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "weapon"
+ },
+ "wolf_ash": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false
+ }
+}
