@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cjf2qifef6run"
-path="res://.godot/imported/swamp_mud.webp-55736e9c53a453a6d57c49ad0df15f7b.ctex"
+path.bptc="res://.godot/imported/swamp_mud.webp-55736e9c53a453a6d57c49ad0df15f7b.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/floors/swamp_mud.webp"
-dest_files=["res://.godot/imported/swamp_mud.webp-55736e9c53a453a6d57c49ad0df15f7b.ctex"]
+dest_files=["res://.godot/imported/swamp_mud.webp-55736e9c53a453a6d57c49ad0df15f7b.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://5dmvyakx32vj"
-path="res://.godot/imported/wood_planks.webp-3fd14d47b2b9cd39cdf917826314ed9e.ctex"
+path.bptc="res://.godot/imported/wood_planks.webp-3fd14d47b2b9cd39cdf917826314ed9e.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/floors/wood_planks.webp"
-dest_files=["res://.godot/imported/wood_planks.webp-3fd14d47b2b9cd39cdf917826314ed9e.ctex"]
+dest_files=["res://.godot/imported/wood_planks.webp-3fd14d47b2b9cd39cdf917826314ed9e.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0

@@ -17,7 +17,7 @@ var _human := "tp_raider"
 
 const TESTS := ["move", "aimed", "reload", "burst", "cover", "stray", "morale", "nonlethal", "statuses", "companions", "late",
 	"rewards", "wear", "focus_queue", "focus_limits", "focus_charge", "focus_ambush", "focus_melee", "health",
-	"provoke", "ai_melee", "ai_ranged", "ai_weapons", "ai_cornered", "ai_unreachable", "blast", "hang"]
+	"provoke", "ai_melee", "ai_ranged", "ai_weapons", "ai_cornered", "ai_unreachable", "standoff", "blast", "hang"]
 
 func _arg(name: String, default := "") -> String:
 	for a in OS.get_cmdline_user_args():
@@ -956,6 +956,34 @@ func t_ai_unreachable() -> void:
 	ok(dist(b, mara) < d0 - 2, "an enemy that cannot reach its first target goes for another one (%d -> %d)" % [d0, dist(b, mara)])
 	await pass_turn()
 	ok(logs("Knife Man hits Mara Voss") + logs("Knife Man misses Mara Voss") >= 1, "and attacks it")
+	c.stop()
+
+func t_standoff() -> void:
+	# an enemy that sees the player but has no way to him and no reach: the fight must not stay open for ever
+	var b := spawn("t_brawler", 9, 4)
+	var ring: Array = MapView.neighbors(p.hex)
+	for nb in ring: block_tile(nb)
+	ok(m.find_path(b.hex, p.hex, b, 1).is_empty(), "the player cannot be reached on foot")
+	c.start(b)
+	ok(c.active, "the fight starts")
+	for i in 3:
+		if not c.active: break
+		ok(i < 3, "round %d is quiet" % (i + 1))
+		await pass_turn()
+	await until(func(): return not c.active, 20.0)
+	ok(not c.active, "after three rounds in which nobody could do anything the fight breaks off")
+	ok(logs("The fight breaks off") == 1, "and says so")
+	ok(b.has_meta("standoff") and not b.dead, "the enemy is left in a standoff")
+	m.paused = false
+	await wait(2.5)
+	ok(not c.active, "the exploration AI does not start the same hopeless fight again")
+	ok(not c.standoff_over(b), "the enemy still has no way and no reach")
+	# open the ring: now there is a way, and the enemy comes
+	for nb in ring: m.set_blocked(nb, false)
+	m._build_astar()
+	ok(c.standoff_over(b), "with the ring open the standoff is over")
+	await until(func(): return c.active, 12.0)
+	ok(c.active and not b.has_meta("standoff"), "and the enemy attacks again")
 	c.stop()
 
 func t_ai_melee() -> void:

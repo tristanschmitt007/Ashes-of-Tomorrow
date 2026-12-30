@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bi5hcx8t0ho00"
-path="res://.godot/imported/carpet_red.webp-661d0ce9b13d79cc927be1aeea376140.ctex"
+path.bptc="res://.godot/imported/carpet_red.webp-661d0ce9b13d79cc927be1aeea376140.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/floors/carpet_red.webp"
-dest_files=["res://.godot/imported/carpet_red.webp-661d0ce9b13d79cc927be1aeea376140.ctex"]
+dest_files=["res://.godot/imported/carpet_red.webp-661d0ce9b13d79cc927be1aeea376140.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0

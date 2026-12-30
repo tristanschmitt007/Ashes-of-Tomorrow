@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bsp5v5vdhwxmx"
-path="res://.godot/imported/mud.webp-518fca25d0abe6590b6466cc3e2b3a4b.ctex"
+path.bptc="res://.godot/imported/mud.webp-518fca25d0abe6590b6466cc3e2b3a4b.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/floors/mud.webp"
-dest_files=["res://.godot/imported/mud.webp-518fca25d0abe6590b6466cc3e2b3a4b.ctex"]
+dest_files=["res://.godot/imported/mud.webp-518fca25d0abe6590b6466cc3e2b3a4b.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0

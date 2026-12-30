@@ -134,6 +134,47 @@ func tex(path: String) -> Texture2D:
 	tex_ms += float(Time.get_ticks_usec() - t0) / 1000.0
 	return t
 
+# ---------------------------------------------------------------- ground materials (shaders/floor.gdshader)
+## Floors whose tile is a built pattern (setts, tiles, boards, plates): the shader must not weave a shifted copy in.
+const FLOOR_GRID := ["asphalt", "asphalt_overgrown", "carpet_red", "cobble", "concrete_cracked", "metal_grate", "metal_plate", "salt_flat",
+	"tiles_clinic", "tiles_dark", "wood_planks", "water", "toxic", "glass_ground"]
+var _floor_mats := {}
+var _floor_noise: Texture2D = null
+var _floor_flat: Texture2D = null
+
+func floor_mat(ft: String) -> ShaderMaterial:
+	## One material per floor type: large-scale variation, no visible repeat, and soft irregular edges where one ground
+	## lies over the next. Used by MapView._build_floor, the flora extension's land beyond the edge and anything else
+	## that draws a floor texture with UV = tile / 8.
+	if _floor_mats.has(ft): return _floor_mats[ft]
+	if _floor_noise == null:
+		var chans: Array = []
+		for i in 3:
+			var fn := FastNoiseLite.new()
+			fn.seed = 4177 + i * 131
+			fn.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+			fn.frequency = 0.024
+			fn.fractal_octaves = 4
+			fn.fractal_gain = 0.55
+			chans.append(fn.get_seamless_image(256, 256, false, false, 0.25))
+		var img := Image.create(256, 256, true, Image.FORMAT_RGB8)
+		for y in 256:
+			for x in 256:
+				img.set_pixel(x, y, Color(chans[0].get_pixel(x, y).r, chans[1].get_pixel(x, y).r, chans[2].get_pixel(x, y).r))
+		img.generate_mipmaps()
+		_floor_noise = ImageTexture.create_from_image(img)
+		var flat := Image.create(4, 4, false, Image.FORMAT_L8)
+		flat.fill(Color(0.5, 0.5, 0.5))
+		_floor_flat = ImageTexture.create_from_image(flat)
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/floor.gdshader")
+	m.set_shader_parameter("noise_tex", _floor_noise)
+	var h := tex("floors_h/%s.png" % ft)
+	m.set_shader_parameter("hmap", h if h != null else _floor_flat)
+	m.set_shader_parameter("mix_on", 0.0 if FLOOR_GRID.has(ft) else 1.0)
+	_floor_mats[ft] = m
+	return m
+
 # ---------------------------------------------------------------- A39: texture cache (docs/PERFORMANCE.md)
 ## World art is loaded when a map asks for it and freed when no node uses it any more. MapView.load_map() calls
 ## tex_begin(paths it knows it will need): unused art of earlier maps is freed (least recently used first, until what is

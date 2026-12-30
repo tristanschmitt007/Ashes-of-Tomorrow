@@ -574,6 +574,7 @@ func _build_border_floor() -> void:
 			mi.mesh = m
 			mi.texture = tex
 			mi.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+			mi.material = DB.floor_mat(ft)
 			_floor_root.add_child(mi)
 
 func _quad(store: Dictionary, ft: String, x: int, y: int, a: Array) -> void:

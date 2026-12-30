@@ -33,12 +33,12 @@ FILL /= np.linalg.norm(FILL)
 FLOORS = {
     "dirt":              ("brown_mud_dry", 2.0, "stoch", 0.030, 0.55, {}),
     "ash":               ("rock_ground", 2.7, "stoch", 0.035, 0.75, {"sat": 0.45}),
-    "asphalt":           ("asphalt_02", 4.0, "tile", 0.008, 0.7, {}),
-    "asphalt_overgrown": ("asphalt_02", 4.0, "blend", 0.010, 0.55, {"b": "leafy_grass", "bm": 2.0, "cover": 0.42}),
+    "asphalt":           ("road_damaged", 4.0, "stoch", 0.014, 0.85, {"sat": 0.45}),
+    "asphalt_overgrown": ("road_damaged", 4.0, "blend", 0.014, 0.6, {"b": "leafy_grass", "bm": 2.0, "cover": 0.42, "amode": "stoch", "asat": 0.4}),
     "carpet_red":        ("dirty_carpet", 2.0, "tile", 0.004, 0.9, {}),
-    "cobble":            ("cobblestone_05", 2.0, "tile", 0.030, 0.6, {}),
+    "cobble":            ("cobblestone_05", 2.0, "tile", 0.050, 0.6, {"punch": 2.0}),
     "concrete":          ("ground_grey", 4.0, "stoch", 0.006, 0.75, {}),
-    "concrete_cracked":  ("cracked_concrete", 2.6667, "tile", 0.012, 0.7, {}),
+    "concrete_cracked":  ("cracked_concrete", 4.0, "tile", 0.012, 0.7, {}),
     "farmland":          ("farm_soil", 2.0, "stoch", 0.040, 0.55, {}),
     "forest_floor":      ("forest_ground_04", 2.0, "blend", 0.035, 0.45, {"b": "forrest_ground_01", "bm": 2.0, "cover": 0.38, "amode": "stoch"}),
     "grass_dry":         ("sparse_grass", 2.0, "stoch", 0.045, 0.5, {}),
@@ -188,6 +188,15 @@ def saturate(rgb, k):
     g = (rgb * np.array([0.3, 0.59, 0.11], dtype=np.float32)).sum(axis=2, keepdims=True)
     return g + (rgb - g) * k
 
+def punch(rgb, k):
+    """A little more local contrast: scans are flat next to the rendered props."""
+    from scipy.ndimage import uniform_filter
+    lum = rgb.mean(axis=2)
+    wide = uniform_filter(lum, size=41, mode="wrap")
+    fine = uniform_filter(lum, size=5, mode="wrap")
+    gain = 1.0 + k * (0.55 * (lum - wide) + 0.35 * (lum - fine)) / np.maximum(0.05, lum)
+    return rgb * np.clip(gain, 0.55, 1.6)[..., None]
+
 def bake(fid, spec, src_dir, px, ref):
     src, metres, mode, relief, pull, extra = spec
     rng = np.random.default_rng(sum(ord(ch) * (i + 7) for i, ch in enumerate(fid)) + int(extra.get("seed", 0)))
@@ -201,6 +210,7 @@ def bake(fid, spec, src_dir, px, ref):
         return lay_stoch(maps, px, m * ppm * 0.55, rng)
     if mode == "blend":
         a = one(src, metres, extra.get("amode", "tile"))
+        if "asat" in extra: a[0] = saturate(a[0], float(extra["asat"]))
         b = one(extra["b"], float(extra.get("bm", 2.0)), "stoch")
         cover = float(extra.get("cover", 0.4))
         nz = pnoise(px, rng, ((1, 1.0), (2, 0.8), (4, 0.6), (7, 0.4), (13, 0.25)))
@@ -219,6 +229,7 @@ def bake(fid, spec, src_dir, px, ref):
         gr = pnoise(px, rng, ((4, 1.0), (7, 0.7), (11, 0.5)))
         col *= (0.86 + 0.22 * st + 0.08 * (gr - 0.5))[..., None]
     if "sat" in extra: col = saturate(col, float(extra["sat"]))
+    col = punch(col, float(extra.get("punch", 1.0)))
     if fid in ref:
         want = np.array(ref[fid]["mean"], dtype=np.float32)
         have = col.reshape(-1, 3).mean(axis=0)

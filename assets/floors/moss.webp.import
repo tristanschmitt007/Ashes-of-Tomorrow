@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bbjcsuftjsi6t"
-path="res://.godot/imported/moss.webp-30041a9a37e5fd5325599c7b5df54955.ctex"
+path.bptc="res://.godot/imported/moss.webp-30041a9a37e5fd5325599c7b5df54955.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/floors/moss.webp"
-dest_files=["res://.godot/imported/moss.webp-30041a9a37e5fd5325599c7b5df54955.ctex"]
+dest_files=["res://.godot/imported/moss.webp-30041a9a37e5fd5325599c7b5df54955.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0

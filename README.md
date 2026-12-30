@@ -75,3 +75,8 @@ Honest limits:
 - `start_windows.bat` has not been run on a Windows machine.
 - When a building shell is closed, people on its porch are hidden; a tree can stand in front of an opened interior.
 - The new 3D trees do not yet turn transparent when you walk behind them (the painted ones do).
+
+## Credits
+
+- Ground textures: photo scans from [Poly Haven](https://polyhaven.com) (CC0), baked for this game by `tools/art_ph_floors.py`.
+- Characters, creatures, buildings and props: models generated for this project and rendered to sprites by the `tools/art_*.py` scripts.

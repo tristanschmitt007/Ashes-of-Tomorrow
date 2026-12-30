@@ -29,6 +29,9 @@ var _no_focus := false                  # the hit being applied builds no Focus 
 var ai_hooks := {}                      # brain name -> Callable(combat, actor, tok): awaited instead of the stock AI turn when it returns true (actor def key "brain")
 var dmg_hooks: Array = []               # Callables (att, tgt, dmg, res, weapon) -> int, may change the damage of a hit before it lands
 var turn_limit := 20.0                  # watchdog: no AI turn may take longer than this many seconds
+var _quiet := 0                         # rounds in a row in which nobody attacked, was hurt, joined or closed in
+var _round_progress := false            # something happened in the running round
+const QUIET_ROUNDS := 3                 # so many quiet rounds end a fight that cannot be fought (standoff)
 const FOCUS_MAX := 100                  # Focus charge needed for one DECISIVE shot
 const FOCUS_HIT := 15                   # charge for every hit the player lands
 const FOCUS_TAKEN := 10                 # charge for every hit the player takes
@@ -104,6 +107,11 @@ func start(initiator: Actor = null, by_player := false) -> void:
 	active = true
 	_ending = false
 	round_no = 0
+	_quiet = 0
+	_round_progress = false
+	if by_player:
+		for a in map.actors:
+			if a.has_meta("standoff"): a.remove_meta("standoff")      # the player came back for more
 	# the side that opens the fight acts first, and the player before the companions
 	var seq := func(x: Actor) -> int:
 		return Rules.sequence(x.c) + (100 if by_player and _is_party(x) else 0) + (100 if by_player and x == map.player else 0) - (100 if x.c.get("asleep", false) else 0)
@@ -202,6 +210,7 @@ func _next() -> void:
 		if idx >= order.size():
 			idx = 0
 		if idx == 0:
+			if round_no >= 1 and _standoff(): return
 			round_no += 1
 			_join_late()
 		var cand = order[idx]
@@ -216,6 +225,36 @@ func _next() -> void:
 		return
 	_begin_turn(current)
 
+func progress() -> void:
+	## Call when something happened that keeps a fight alive (an attack, damage, a step towards the enemy).
+	_round_progress = true
+
+func _standoff() -> bool:
+	## A fight in which for QUIET_ROUNDS rounds nobody attacked, nobody was hurt and no enemy came closer cannot be won
+	## by either side (an enemy behind a wall or on a ledge that sees the party but has no way to it). It breaks off;
+	## those enemies hold their ground until they find a way or a line of fire, or until the player attacks them.
+	if _round_progress:
+		_quiet = 0
+		_round_progress = false
+		return false
+	_quiet += 1
+	if _quiet < QUIET_ROUNDS: return false
+	for e in combatants("hostile"):
+		if not _gone(e) and not e.dead: e.set_meta("standoff", 0)
+	G.say("Nobody can get at anybody. The fight breaks off.", "combat")
+	stop()
+	return true
+
+func standoff_over(a: Actor) -> bool:
+	## True when an enemy that was left in a standoff can fight again: it can hit somebody of the party from where it
+	## stands, or it has found a way to them. A runaway stays out of it until it has recovered.
+	if a.c.get("ai_state", "") == "flee" and float(a.c.get("hp", 0)) <= Rules.max_hp(a.c) * 0.5: return false
+	for p in map.actors:
+		if p.dead or not _is_party(p): continue
+		if can_attack(a, p) == "": return true
+		if MapView.hex_dist(a.hex, p.hex) <= 30 and not map.find_path(a.hex, p.hex, a, 1).is_empty(): return true
+	return false
+
 func _join_late() -> void:
 	## Hostiles that were not part of the fight join at the start of a round once they can see the party.
 	for a in map.actors:
@@ -227,6 +266,7 @@ func _join_late() -> void:
 				a.c["ap"] = 0
 				order.append(a)
 				a.float_text("!", Color("ff5a48"))
+				_round_progress = true
 				G.say("%s joins the fight." % a.c.get("name", "Someone"), "bad")
 				break
 
@@ -353,6 +393,7 @@ func _ai_move(a: Actor, path: Array, spd := 5.5) -> int:
 	await _walk(a, path, spd)
 	if not is_instance_valid(a): return 0
 	var walked := 0 if a.hex == from else path.find(a.hex) + 1
+	if walked > 0 and not _is_party(a) and a.c.get("ai_state", "") != "flee": _round_progress = true      # an enemy on the move keeps the fight alive
 	if px != null and is_instance_valid(px): px.charge(a, path, walked)      # A14
 	else: a.c["ap"] = maxi(0, int(a.c.get("ap", 0)) - walked * Rules.move_cost(a.c))
 	changed.emit()
@@ -458,6 +499,7 @@ func _roll(att_c: Dictionary, tgt_c: Dictionary, part: String, ctx: Dictionary, 
 
 func attack(att: Actor, tgt: Actor, part := "torso", decisive := false) -> bool:
 	if att.dead or tgt.dead: return false
+	_round_progress = true
 	if not Rules.PARTS.has(part): part = "torso"
 	var c: Dictionary = att.c
 	var inst = Rules.weapon_inst(c)
@@ -670,6 +712,7 @@ func _apply_hit(att, tgt: Actor, res: Dictionary, part: String, w: Dictionary) -
 	hit.emit(att, tgt, res)
 
 func _raw_damage(tgt: Actor, dmg: int, source: String, att) -> void:
+	if att != null: _round_progress = true
 	tgt.c["hp"] = int(tgt.c["hp"]) - dmg
 	tgt.float_text("%d" % dmg, Color(0.8, 1.0, 0.4))
 	if _is_party(tgt): G.say("%s suffers %d damage from %s." % [tgt.c["name"], dmg, source], "bad")
@@ -888,7 +931,9 @@ func _ai_turn(a: Actor, tok := -1) -> void:
 		return
 	var brain := String(c.get("brain", a.def.get("brain", "")))
 	if brain != "" and ai_hooks.has(brain) and (ai_hooks[brain] as Callable).is_valid():
-		if await ai_hooks[brain].call(self, a, tok): return
+		if await ai_hooks[brain].call(self, a, tok):
+			_round_progress = true      # a boss or a special enemy did its own thing
+			return
 		if _stale(a, tok): return
 	var foes := enemies_of(a)
 	if foes.is_empty(): return

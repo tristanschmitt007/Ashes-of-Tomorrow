@@ -282,6 +282,7 @@ func _build_floor() -> void:
 			mi.mesh = m
 			mi.texture = DB.tex("floors/%s.png" % ft)
 			mi.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+			mi.material = DB.floor_mat(ft)
 			_floor_root.add_child(mi)
 
 func _quad(store: Dictionary, ft: String, x: int, y: int, a: Array) -> void:
@@ -944,6 +945,11 @@ func _explore_ai() -> void:
 				a.walk(find_path(a.hex, player.hex, a, 2))
 			continue
 		if a.hostile_now and not a.c.get("asleep", false):
+			if a.has_meta("standoff"):             # left over from a fight nobody could fight: wait for a way or a line of fire
+				var n := int(a.get_meta("standoff")) + 1
+				a.set_meta("standoff", n)
+				if n % 5 != 0 or not combat.standoff_over(a): continue
+				a.remove_meta("standoff")
 			if ext.has("pathing"):                 # A14: sight, hearing by floor noise and the detection meter live in ext/pathing.gd
 				if ext["pathing"].detect(a, party_hexes): return
 				continue
