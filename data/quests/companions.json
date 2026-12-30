@@ -1,1 +1,62 @@
-{"comp_mara": {"name": "The Surgeon", "cat": "companion", "desc": "Mara Voss travels with you.", "stages": {"10": {"log": "Mara Voss, a former Directorate surgeon, has agreed to help me find the people of Eisenheim."}}}}
+{
+ "comp_mara": {
+  "name": "The Surgeon",
+  "cat": "companion",
+  "desc": "Mara Voss travels with you.",
+  "stages": {
+   "10": {
+    "log": "Mara Voss, a former Directorate surgeon, has agreed to help me find the people of Eisenheim."
+   }
+  }
+ },
+ "comp_elias": {
+  "name": "The Deserter",
+  "cat": "companion",
+  "desc": "Elias Reed travels with you.",
+  "stages": {
+   "10": {
+    "log": "Elias Reed, who walked away from the Iron Directorate, has thrown in with me. He has not said what he is walking away from."
+   }
+  }
+ },
+ "comp_pip": {
+  "name": "Small Repairs",
+  "cat": "companion",
+  "desc": "Pip travels with you.",
+  "stages": {
+   "10": {
+    "log": "A maintenance robot that calls itself Pip is following me. It says it is looking for the rest of its shift."
+   }
+  }
+ },
+ "comp_oren": {
+  "name": "The Quiet Giant",
+  "cat": "companion",
+  "desc": "Oren travels with you.",
+  "stages": {
+   "10": {
+    "log": "Oren of the Ashborn walks beside me now. He is slow to speak and I think there is something he wants to ask."
+   }
+  }
+ },
+ "comp_brass": {
+  "name": "Good Dog",
+  "cat": "companion",
+  "desc": "Brass travels with you.",
+  "stages": {
+   "10": {
+    "log": "A scarred old dog has decided that I belong to him. The tag on his collar says BRASS and a kennel number."
+   }
+  }
+ },
+ "comp_ada": {
+  "name": "Wires and Debts",
+  "cat": "companion",
+  "desc": "Ada Flint travels with you.",
+  "stages": {
+   "10": {
+    "log": "Ada Flint, a fixer of machines and of problems, has joined me. She owes somebody, and she has not said how much."
+   }
+  }
+ }
+}

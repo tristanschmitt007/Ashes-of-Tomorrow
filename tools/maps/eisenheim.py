@@ -94,8 +94,8 @@ m.building("pumphouse", 50, 12, 5, 5, mat="concrete", floor="concrete_cracked", 
            doors=[(52, 16, "metal", {"key": "pump_key", "lock": 60, "name": "Pump house door", "req_fail": "Chained and padlocked. The Council's seal is unbroken."})],
            enter=["say('The pump is silent. Cold air rises from the hatch in the floor.', 'quest')"])
 m.prop("water_pump", 51, 13); m.prop("valve_wheel", 53, 13)
-m.prop("hatch_closed", 52, 14, name="Maintenance hatch", desc="A steel hatch stencilled E-2. It is locked from below. Something has scraped the paint on this side.",
-       use=["say('The hatch does not move. Whatever is down there, the way in is not ready yet.', 'quest')"])
+m.prop("hatch_closed", 52, 14, name="Maintenance hatch E-2", desc="A steel hatch stencilled E-2. The bolt has been drawn from below. Something has scraped the paint on this side.",
+       use=["sfx('door_metal')", "goto_map('e2_b1', 'from_top')"])
 m.prop("fence_chain", 49, 17); m.prop("barrel_toxic", 55, 13)
 # ---------------------------------------------------------------- yards, clutter, the edges
 m.prop("car_wreck", 61, 20, name="Wreck", desc="It was a wreck before your grandmother was born.")
@@ -111,9 +111,9 @@ m.scatter(["grass_tuft", "bush_dry", "grass_tuft"], 70)
 m.scatter(["barrel", "crate", "scrap_pile", "sack_pile"], 10, (8, 8, 50, 44))
 m.scatter(["water_puddle"], 8, (8, 8, 50, 44))
 # ---------------------------------------------------------------- the living
-m.actor("mara_voss", 47, 17, id="mara", face=3, dialogue="mara")
+m.actor("mara_voss", 47, 17, id="mara_voss", face=3, dialogue="mara")
 m.actor("mutant_hound", 34, 4, id="hound1", wander=2); m.actor("mutant_hound", 38, 3, id="hound2", wander=2); m.actor("mutant_hound", 40, 5, id="hound3", wander=2)
 # ---------------------------------------------------------------- ways in and out
-m.spawn("default", 56, 27); m.spawn("from_world", 62, 27); m.spawn("south", 31, 56)
+m.spawn("default", 56, 27); m.spawn("from_world", 62, 27); m.spawn("south", 31, 56); m.spawn("from_hatch", 52, 15)
 m.exit(65, 24, 1, 8, "world", name="East road"); m.exit(29, 59, 6, 1, "world", name="South road")
 m.save()

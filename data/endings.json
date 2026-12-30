@@ -1,0 +1,206 @@
+{
+ "restoration": {"title": "The Compact", "subtitle": "Restoration",
+  "do": ["set_flag('eisenheim_woken')"],
+  "slides": [
+   "You struck Amendment 1 from the record with three seals and one sentence. VIGIL thanked you for a correctly completed form. For a machine, it sounded almost relieved.",
+   "The cold halls gave Eisenheim back in the order in which they had taken it: two hundred and eleven people, yawning, cross, asking who had let the stoves go out. Their death certificates were returned to them stamped ISSUED IN ERROR. Most of them kept the paper.",
+   "The Ledger was opened as a library and not as a throne room. The Chosen may speak, teach and be consulted. They may return only into bodies that nobody lives in, one at a time, from the back of the queue. Dr. Adelung has lodged a complaint in triplicate. It is being processed.",
+   "At the crossing of four roads the settlements signed a compact: shared roads, shared seed, shared knowledge, and a count that anyone may read. It is not the old world. Those who remember the old world best say that this is the best thing about it."]},
+
+ "dictatorship": {"title": "Order of the Day", "subtitle": "The Directorate commands the door",
+  "slides": [
+   "You laid the three seals in the gloved hand of a Directorate officer. By evening there was a flag over the pump house and a sentry on the hatch.",
+   "The Directorate found no army in storage. It found something better: twelve Presses, and eleven thousand four hundred officers, engineers and ministers who had been waiting since 2073 to give orders. Volunteers were called for. The Directorate has always known how to find volunteers.",
+   "Within five years the roads were safe from the sea to the Alps. The trains were punctual. Every door had a number, every person a book, and behind every left ear was a small, neat scar.",
+   "Nobody starved. Nobody was lost. Now and then a neighbour came back from the census a little changed: a straighter back, an old-fashioned turn of phrase, no memory of your name. It was considered bad form to notice."]},
+
+ "mutant_dawn": {"title": "The Burning Gate", "subtitle": "The Children of Ash pass through",
+  "slides": [
+   "You carried the Key of the Burning Gate down to the door it was made for. Behind you two thousand barefoot pilgrims sang the stairwell full.",
+   "The Presses never wrote the old minds into anyone. The Children of Ash turned them to the other half of their work: not the mind but the body. Flesh that changed too fast was steadied. Flesh that had not changed was offered the choice.",
+   "The Ledger was left in the dark with its drawers shut. The faithful say that the saints are content to be sung to. VIGIL records that the question was never put to them.",
+   "A generation later the unlit are a minority, with their own quarter and their own quiet pride. The people of the plain have skin for the sun, eyes for the night and lungs for the ash. They did not inherit the earth. They grew into it."]},
+
+ "scientific_rule": {"title": "To Be Read Later", "subtitle": "The Archive keeps the door",
+  "slides": [
+   "You gave the door to people who promised only to look. They have been looking ever since.",
+   "The Archive moved its reading rooms into the Registry. The count went on, with better filing. Every settlement from the Rhine to the Ring received a call number, a quota, and a courteous letter explaining what it was for.",
+   "Nobody starved; the tables were correct. Epidemics ended on schedule. Where a village did not fit the projection, it was not the projection that was amended.",
+   "The Chosen are consulted on Tuesdays through a speaking grille, like oracles on a rota. The Second Door stands open, under observation. Experiments are conducted with volunteers. The definition of a volunteer is on file."]},
+
+ "free_settlements": {"title": "Nobody's Tomorrow", "subtitle": "Independent settlements",
+  "do": ["set_flag('eisenheim_woken')"],
+  "slides": [
+   "You broke the three seals on the sill of the First Door, one after another, while VIGIL advised you that this was irregular.",
+   "Eisenheim woke and climbed the stairs. Behind them the Ledger was closed and the Presses were drained. The Second Door, which had never been much of a door, was simply locked, and the key went down the pump shaft.",
+   "Nobody inherited the earth. It stayed with whoever happened to be standing on it. The Free Cities sold maps to 'the Door of Eisenheim' for one season and then found something else to sell.",
+   "There are a hundred palisade towns now, quarrelling over wells and tolls and whose turn it is to mend the road. It is slow and petty and nobody's plan. When the tower clock strikes in Eisenheim, it means only that it is time for supper."]},
+
+ "green_return": {"title": "What Was Dug", "subtitle": "The Roots bury the door",
+  "slides": [
+   "You stood at the hatch beside the Warden and watched the mountain being given back.",
+   "The sappers of Grünwehr had been growing their charges for years: roots as thick as a thigh, threaded through every gallery of the old colliery. At a word from Hedda Tann they drank and swelled, and the three service levels closed like a hand.",
+   "Both doors lie under two hundred metres of stone and living wood. The Ledger is down there, and the Presses, and a caretaker that will keep its books for as long as its cells hold a charge. The Registrar's last message reached the clinic printer an hour later. It read: 'Noted.'",
+   "Within ten years there were birches on the slag heaps. Within thirty the Basin had a river again. The towns are smaller and further apart, and those who walk between them at night say that the forest leans, a little, toward anyone who digs."]},
+
+ "empire": {"title": "Presiding Authority", "subtitle": "The door is yours",
+  "slides": [
+   "You kept the seals. The Registrar had waited one hundred and twenty-four years for a presiding authority and did not ask whether you were a suitable one. It asked for your instructions.",
+   "The Committee was adjourned without a date. The ushers learned your step. The census machines of the Directorate, which had always answered to the seal and never to the Directors, began to stamp in your name.",
+   "They came to Eisenheim one after another: the First Director, the Syndic, the Shepherd, the Queen. Some came with armies. All of them left with terms. You hold what each of them wants most, behind a door that opens only for you.",
+   "They call it the Clockwork Throne, because it stands under the tower where you grew up. The clock runs again. It shows whatever time you tell it to."]},
+
+ "collapse": {"title": "Stillstand", "subtitle": "Collapse",
+  "slides": [
+   "In the end nobody kept the door. Everybody took a piece.",
+   "The pumps of the cold halls were worth more than a village earns in a lifetime, and they went first. The Presses went east on flat cars. The drawers of the Ledger were prised out for their brass, and eleven thousand four hundred of the old world's chosen minds were tipped on the floor like slides from a broken lantern.",
+   "VIGIL went on issuing notices until the last cell was pulled. The final one was found on the clinic printer: 'This office regrets that it is no longer able to keep you.'",
+   "The factions fought over the scrap and then over each other. The roads closed. The tolls stopped, for want of anyone to pay them. The clocks stopped town by town, for want of anyone who remembered why they should be wound."]},
+
+ "echo": {"title": "Absence Noted", "subtitle": "",
+  "slides": [
+   "The voice asked for one thing. It had never seen the morning you came home to. It had only your memory of the night before.",
+   "You lay down in the cabin marked 213. The Registrar asked whether you were certain. It asked three times, which is once more than its rules require.",
+   "At 04:40 someone with your face climbed out of hatch E-2, locked the pump house, and stood for a long time looking at the sky over Eisenheim. Then it went to wind the clocks. It did everything you would have done. It did a few things you had only ever meant to.",
+   "Below, in a place without days, you keep the latch of the Second Door. The Committee petitions you weekly. You have time to read every form. VIGIL wishes you good morning, and says that your absence has been noted, and that it is glad of the company."]},
+
+ "_epilogues": {"groups": [
+  {"id": "eisenheim", "title": "Eisenheim", "slides": [
+   {"ending": ["echo"], "text": "Eisenheim came up the stairs a week later, when the hearing was closed for want of a petitioner. They found the stoves lit, the clocks wound and you waiting at the gate. Everyone agreed that you had changed. Nobody could say how. Dr. Hallas noted only that you had taken to humming."},
+   {"if": "flag('eisenheim_lost')", "text": "The people of Eisenheim never climbed the stairs. The palisade stands open and the harvest tables are still laid. Travellers who shelter there leave by first light, and say that some nights the pump house door is tried from the inside, gently, by someone who then apologises."},
+   {"ending": ["dictatorship"], "text": "Eisenheim was woken in batches, as the berths were needed. It is Model Settlement One now, with a paved square and a brass plaque. Some of the people who came up the stairs answer to other names, and salute."},
+   {"if": "flag('eisenheim_woken')", "text": "Eisenheim came home. Brandt reset every clock in town by hand and by argument. The Council read out the founders' letter in the square, and after a long silence somebody asked whether this meant the pump house rent was still due. It was."},
+   {"ending": ["green_return"], "text": "Nobody had woken Eisenheim when the mountain closed. Two hundred and eleven people sleep under the roots, tagged and counted. The Thorns say it is a kindness. The Gardeners plant a tree for each of them and do not say anything."},
+   {"ending": ["collapse"], "text": "When the pumps were pulled the sleepers were tipped out into the dark with everything else. Sixty or so found the stairs. The others are still down there, walking the corridors in shifts, polite and empty."},
+   {"text": "Eisenheim sleeps on behind the First Door, in drawers, under paper tags. The clocks above still stand at 03:17. Whoever holds the door holds two hundred and eleven people, and has not yet said what for."}]},
+
+  {"id": "kreuzweg", "title": "Kreuzweg", "slides": [
+   {"if": "flag('kreuzweg_burned')", "text": "Kreuzweg is a black cross on a grey road. Caravans go around it now. On the motorway sign someone has scratched out WATER, BEDS, NO QUESTIONS and left only the last word."},
+   {"if": "flag('kreuzweg_annexed')", "text": "Kreuzweg got a wall, a number and a garrison. The traders say it is Tuesday there all week. The beds are clean, the water is tested, and there are a great many questions."},
+   {"ending": ["dictatorship"], "text": "Kreuzweg was given a wall, a number and a garrison within the year. The traders say it is Tuesday there all week."},
+   {"ending": ["collapse"], "text": "Kreuzweg lasted longer than most, being a place where things are exchanged. It ended when there was nothing left to exchange."},
+   {"ending": ["restoration"], "text": "Kreuzweg, where the compact was signed, calls itself a city now and has the smell to prove it. The old motorway sign hangs in the council hall. Nobody has dared to correct the spelling."},
+   {"text": "Kreuzweg is still where four roads meet: water, beds, no questions. It has outlived three governments by never being worth the trouble of governing."}]},
+
+  {"id": "rustpit", "title": "The Rustpit", "slides": [
+   {"if": "flag('rustpit_cleared')", "text": "The Rustpit is quiet. Slag beetles nest in the crusher, and the south road is safe enough that people have begun to complain about the potholes instead."},
+   {"if": "flag('rustpit_allied')", "text": "The Rustpit gang went honest, in the sense that it now issues receipts. Their escort fee is exactly what their toll used to be. The south road has never been safer."},
+   {"ending": ["collapse"], "text": "The Rustpit grew. When the roads closed, raiding was the only trade left with a future, and for a while every scrapyard in the Basin flew somebody's rag."},
+   {"text": "The Rustpit still takes its toll on the south road. Travellers pay it, or pay more."}]},
+
+  {"id": "bonefield", "title": "The Bonefield", "slides": [
+   {"if": "flag('bonefield_peace')", "text": "A truce stone stands at the edge of the Bonefield, as tall as an Ashborn and carved on both sides. The pump towns leave grain there in autumn. The Ashborn leave the doors on their hinges. Neither side calls it friendship. Both sides count it."},
+   {"if": "flag('bonefield_cleared')", "text": "The Bonefield is only bones now. The saga of the Door That Lied survives in the footnotes of one book, or in none, and the pump towns sleep without sentries."},
+   {"ending": ["dictatorship"], "text": "The Directorate cleared the Bonefield in a single season, by the numbers. The report runs to one page. Under 'prisoners' it says: none offered."},
+   {"text": "The Ashborn of the Bonefield still come down on the pump towns, take the doors off their hinges and leave the grain. They are still looking for the hand that closed the first one."}]},
+
+  {"id": "directorate", "title": "The Iron Directorate", "slides": [
+   {"if": "flag('destroyed_directorate')", "text": "Bastion Halden is a shell with numbered doors. The conscripts walked home. For a season the Basin learned what the Directorate's roads had been worth, and then it learned to mend them."},
+   {"ending": ["dictatorship"], "if": "flag('lower_ward_freed')", "text": "The Lower Ward stayed closed; that much held. Major Wieland's board governs with its sleeves rolled up, and tells itself that the volunteers for the Presses are a different matter. First Director Reuss retired by form, undefeated in her own account."},
+   {"ending": ["dictatorship"], "text": "First Director Reuss never admitted that the Directorate had changed. She died at her desk, correct to the last, and was succeeded by a man who used to be someone else."},
+   {"if": "flag('commander_relieved')", "text": "General Stahl's order of relief reached Halden in a dead man's handwriting. The Old Oath officers read it, folded their flags, and found that they were only people. The Directorate that remains is smaller and counts less, and feeds about as many."},
+   {"if": "flag('lower_ward_freed')", "text": "When the Lower Ward was opened, forty people the Directorate had declared treated walked out into the parade square. Reuss could not correct that error into policy. Wieland's board runs the wall now: fewer forms, more bread."},
+   {"text": "The Directorate holds its wall and keeps its count. Each year the wall is a little shorter and the forms a little longer."}]},
+
+  {"id": "free_cities", "title": "The Free Cities", "slides": [
+   {"if": "flag('destroyed_free_cities')", "text": "The ledger house of Dreistrom burned for two days. Seven towns woke up owing one another nothing, and discovered that this was the same as having nothing in common."},
+   {"ending": ["collapse"], "text": "Dreistrom closed its ledger with every debt still open and nobody left to collect. The Syndic had the last page framed. She says it is the only honest balance she ever saw."},
+   {"ending": ["free_settlements", "restoration"], "text": "The Free Cities did well, as they do in every weather. First Syndic Marquardt sent you a basket of Rhine apples and an itemised account of the favours between you. The balance, she notes, is slightly in her favour."},
+   {"text": "The Free Cities deal with whoever won. Their caravans were at the gate before the dust settled, with samples."}]},
+
+  {"id": "children_of_ash", "title": "The Children of Ash", "slides": [
+   {"if": "flag('destroyed_children_of_ash')", "text": "The fire under Aschendom is out. The cathedral cooled, cracked and fell in over one winter. Pilgrims still walk the Cinder Road, more slowly, toward nothing in particular."},
+   {"ending": ["mutant_dawn"], "if": "flag('lohe_exposed')", "text": "Sister Wenna Kohl led the faithful through the Gate. Father Lohe walked behind her with his sleeves rolled up at last, carrying a basin. Nobody was given the Ash who had not asked three times."},
+   {"ending": ["mutant_dawn"], "text": "Father Lohe stood at the Presses and blessed everyone who went in. He never went in himself. The Kindled say the Shepherd must be last. Sister Wenna says nothing, and keeps count of those who were not asked."},
+   {"if": "flag('lohe_exposed')", "text": "The Shepherd was shown to be unlit, and the faith did not die of it. It simply stopped shouting. Sister Wenna runs the lazarets, the Kindled have gone east after louder prophets, and Ignaz Lohe sweeps the nave and seems, for the first time, at peace."},
+   {"text": "The Children of Ash still sing at the fire pit and listen at seventeen past three. The Gate they were promised did not open for them. They have decided that this, too, is a test."}]},
+
+  {"id": "archive", "title": "The Archive", "slides": [
+   {"if": "flag('destroyed_archive')", "text": "The cold stacks thawed. What the damp did not take, the paper blight did. Somewhere under the snow line lie eleven kilometres of shelving and the one complete account of how the world ended, and it is pulp."},
+   {"ending": ["scientific_rule"], "text": "Dr. Kern was shown the file on Tobias Lenz and what had been wearing him. She read it at last. Then she catalogued it, cross-referenced it, and carried on, because by then the Archive had a country to run and no shelf marked 'later' long enough."},
+   {"if": "flag('archive_has_copy')", "text": "In Stack Zero there is a drawer with your call number. Now and then a Reader consults it. It is said to give very practical advice, and to ask each time what year it is."},
+   {"text": "The Archive noted the outcome. There is an index card for you in Stack Zero. It is quite fair. It ends: 'See also: Eisenheim. See also: to be read later.'"}]},
+
+  {"id": "scrap_kings", "title": "The Scrap Kings", "slides": [
+   {"if": "flag('destroyed_scrap_kings')", "text": "The Amber Railway is two lines of rust with grass between them. The Crowns melted down their crowns, as the Law allows, and are scrap dealers, farmers and, in one case, a very punctual ferryman."},
+   {"ending": ["collapse"], "text": "The Scrap Kings were rich for one glorious year. Then the Crowns fell out over a missing crate of brass name plates, and the Queen of the Line chased the thief to the sea and left the kingdom on the fire."},
+   {"if": "flag('rustpit_cleared') and rep('scrap_kings') >= 40", "text": "With the Rust Crowns broken, Roswitha Kranich did what she had always threatened to do and founded a railway company. It has a timetable. The timetable is binding. Old yard hands say it is the end of an age, and set their watches by it."},
+   {"text": "The Amber Railway still runs when it is full, or when the Crane says. Amber travels free. Everything else is between owners."}]},
+
+  {"id": "roots", "title": "The Roots", "slides": [
+   {"if": "flag('destroyed_roots')", "text": "Grünwehr burned in a dry summer. The forest did not. It took the ash as it takes everything, and came back without anyone to speak for it, which the charcoal burners say is worse."},
+   {"ending": ["green_return"], "if": "flag('eisenheim_woken')", "text": "Maren Lind had her way in the one thing that mattered: nobody was buried alive. Warden Tann did not live to see the birches on the slag heaps. The Gardeners planted her among them, as she had asked, to be useful."},
+   {"ending": ["green_return"], "text": "Ulrich Dorn's Thorns hold Grünwehr now. They say the forest asked for the sleepers and the Warden could not refuse it. Nobody has asked the forest."},
+   {"text": "The Roots went on planting. They trade clean seed to the towns they like and let the roads to the others disappear. They are in no hurry. They never were."}]},
+
+  {"id": "changed", "title": "The Changed", "slides": [
+   {"ending": ["mutant_dawn"], "text": ""},
+   {"if": "flag('mutants_purged')", "text": "People with webbed hands and night eyes remember who stood with the purge. They do not seek revenge. They simply know your name, in every lazaret from the Basin to the plain, and no door there opens to it."},
+   {"ending": ["dictatorship"], "text": "For the changed, the new order had one form: Form 9. It was issued more efficiently than before. Those who could hide what they were learned to. Those who could not learned the roads east."},
+   {"if": "flag('lower_ward_freed')", "text": "The forty from the Lower Ward went home, or to the lazarets, or nowhere anyone could follow. One of them, a young woman with a webbed left hand, hears through walls. She is a midwife now. She knows before anyone when a child is going to be different, and what to say."},
+   {"text": "For the changed, little changed. They are welcome in Aschendom, tolerated in Dreistrom, counted in Halden, and one bad harvest from blame everywhere else."}]},
+
+  {"id": "choir", "title": "The Silent District", "slides": [
+   {"if": "flag('choir_filed')", "text": "The Silent District is only silent now. Tens of thousands of ordinary names were entered in the empty stacks of the Ledger, in a clerk's neat hand, under a heading VIGIL chose itself: 'Persons. Late, but received.' Birds have been seen there."}]},
+
+  {"id": "walker", "title": "The Glass Heath", "slides": [
+   {"if": "flag('walker_home')", "text": "Entry 11,401 arrived one hundred and twenty-four years late and was signed for. The light on the Heath lay down in the glass and was still. VIGIL has not disclosed the name. It says the request to withhold it remains valid."},
+   {"if": "flag('walker_dispersed')", "text": "The light on the Heath went into the ground and did not come back. The count that it belonged to can never be completed now. VIGIL has recorded this without comment, on a form that has no box for relief."}]},
+
+  {"id": "mara", "title": "Mara Voss", "slides": [
+   {"if": "flag('mara_voss_dead')", "text": "Mara Voss lies under a marker that gives her profession as 'surgeon' and nothing more, as she asked. People she patched up still leave bandages on it, clean and rolled."},
+   {"if": "flag('mara_voss_left') or flag('mara_voss_betrayed')", "text": "Mara Voss runs a field tent on the Cinder Road. Patients say she is the best surgeon and the worst company between the sea and the Alps. She has never once spoken your name."},
+   {"ending": ["dictatorship"], "if": "quest_done('comp_mara')", "text": "Surgeon-General Voss closed the Lower Ward on her first morning in office, and signed the order herself. It is the only form she is known to have enjoyed."},
+   {"if": "quest_done('comp_mara')", "text": "Mara Voss opened a hospital in the Basin that asks no questions about skin. Over the door hangs a framed form with an empty signature line. New nurses are told what it is on their first day, once."},
+   {"if": "quest('comp_mara') > 0", "text": "Mara Voss went back to carrying medicine between the settlements. It is quieter work. Usually."}]},
+
+  {"id": "elias", "title": "Elias Reed", "slides": [
+   {"if": "flag('elias_reed_dead')", "text": "Elias Reed's rifle hangs in a caravan house in Dreistrom with the bolt removed. The card beneath it gives no tally. He would have wanted that."},
+   {"if": "flag('elias_reed_betrayed')", "text": "One shot was fired at your coronation, from very far away. Whether it struck is a matter on which your chroniclers differ. The vantage was found empty, with a single spent case stood neatly on the sill."},
+   {"if": "flag('elias_reed_left')", "text": "Elias Reed took the road alone. There is a bounty sheet in Kreuzweg with his name on it and no crime listed, and nobody has ever tried to collect."},
+   {"if": "quest_done('comp_elias')", "text": "A white-haired man keeps watch from the roof of a lazaret of the Quiet Ash. He owed them a year of his rifle and has stayed eleven. The children bring him his supper, and he sees every one of them clearly."},
+   {"if": "quest('comp_elias') > 0", "text": "Elias Reed still guards caravans on the long roads. He takes fewer shots each year and has not yet missed one he took."}]},
+
+  {"id": "pip", "title": "Pip", "slides": [
+   {"if": "flag('pip_dead')", "text": "What was left of Pip went for parts. A scrap dealer in Kreuzweg swears that the municipal stamp still thumps by itself, once a year, on the anniversary of an evacuation order."},
+   {"if": "flag('pip_betrayed')", "text": "Pip serves below now, an usher among ushers. It no longer hums. It is never late."},
+   {"if": "flag('pip_left')", "text": "Pip returned to its post. It has issued four thousand parking fines since. The junction has no vehicles, but the unit considers this a sign that enforcement is working."},
+   {"if": "quest_done('comp_pip') and flag('eisenheim_woken')", "text": "Pip is town clerk of Eisenheim: births, deaths, dog licences. It is feared and loved in equal parts. When VIGIL's notices arrive it stamps them 'Jurisdiction disputed' and files them under the stove."},
+   {"if": "quest('comp_pip') > 0", "text": "Pip still patrols the Basin roads with its lamp on, delivering notices to addresses that are no longer there, and reading them aloud to the rubble in case anyone is in."}]},
+
+  {"id": "oren", "title": "Oren", "slides": [
+   {"if": "flag('oren_dead')", "text": "'A History of the Aftermath' ends in the middle of a sentence on page 611. The Ashborn copy it out by hand, mistakes included, and will not let anyone finish it."},
+   {"if": "flag('oren_left') or flag('destroyed_archive')", "text": "Oren went back to the Bonefield and teaches children their letters from ration books. His History has a chapter on you. He does not raise his voice in it. It would be easier to read if he did."},
+   {"if": "quest_done('comp_oren')", "text": "Oren became the first of the Ashborn admitted to a reading room at Stack Zero. They had to raise the lintel. The labour rolls of Morgenrot are published as chapter one of his History, name by name, under the heading 'Those Who Dug'."},
+   {"if": "quest('comp_oren') > 0", "text": "Oren finished 'A History of the Aftermath'. It is fair to everyone, which has pleased nobody. Your part in it runs to forty pages and ends: 'I was there. I am still not certain what I saw.'"}]},
+
+  {"id": "brass", "title": "Brass", "slides": [
+   {"if": "flag('brass_dead')", "text": "Brass is buried on the hill above the colliery, next to the prospector he could not dig out. Somebody stood his tag on the stone. It is always polished."},
+   {"ending": ["echo"], "if": "quest('comp_brass') > 0", "text": "Brass waits at the pump house hatch. He will not come when it calls him. He looks at what has your face, and then at the hatch, and lies down again."},
+   {"if": "flag('brass_left')", "text": "Brass lives with a girl in Kreuzweg who has her father's tag on a string round her neck. He walks her to the well each morning and counts the buckets."},
+   {"if": "quest('comp_brass') > 0", "text": "Brass grew old in the sun by the pump house. He never did learn to like the hatch. He slept with one ear turned toward it to the end."}]},
+
+  {"id": "ada", "title": "Ada Flint", "slides": [
+   {"if": "flag('ada_flint_dead')", "text": "Ada Flint was owed money in nine towns and owed it in eleven. All twenty observed a day of mourning, for reasons of their own."},
+   {"if": "flag('ada_flint_betrayed')", "text": "Ada Flint is a rumour. She is said to have sold a Registrar Seal three times to three buyers and delivered it to none. Her note is still in your pack. It says: 'Nothing personal. That's the trouble.'"},
+   {"if": "flag('ada_flint_left')", "text": "Ada Flint went back to the yards with what she could carry. She tells the story of the three seals in every bar on the Line, and in her telling she turned them down."},
+   {"if": "quest_done('comp_ada') and rep('scrap_kings') >= 40", "text": "Ada Flint is Queen of the Line after Kranich. Her first law was a seventh one. Nobody is certain what it says; someone stole it within the week, and she is believed to have paid them to."},
+   {"if": "quest_done('comp_ada')", "text": "Ada Flint melted down her crown and opened a scrapyard that pays fair prices. She says honesty is the best swindle she ever ran: nobody sees it coming."},
+   {"if": "quest('comp_ada') > 0", "text": "Ada Flint stayed for the end and left before the speeches. She took nothing that was not hers. She made a point of telling people so."}]},
+
+  {"id": "surveyor", "title": "", "slides": [
+   {"if": "flag('met_surveyor')", "text": "In the burnt corner of the map, at the dead hour, a tall thin figure made one more stroke on its slate, at the end of a column of fives. Then it folded its tripod."}]},
+
+  {"id": "you", "title": "{name}", "slides": [
+   {"ending": ["echo"], "text": ""},
+   {"if": "karma() >= 60", "text": "The Basin remembers you kindly. Children are named for you, wells are dug in your name, and the stories have already begun to improve on what you did. You are recorded, in more than one register, as a person."},
+   {"if": "karma() <= -60", "text": "The Basin remembers you. Mothers use your name to bring children in at dusk. Where you walked there are fewer doors, fewer dogs and a great deal of quiet, and nobody has ever said to your face what they think of it."},
+   {"text": "The Basin cannot agree about you. In one town you are the reason they are alive and in the next the reason they bolt the gate. You never did talk much. The wasteland remembers anyway."}]},
+
+  {"id": "coda", "title": "", "slides": [
+   {"ending": ["echo"], "text": "Your absence has been noted."},
+   {"ending": ["collapse"], "text": "No two clocks anywhere show the same time now. Most show 03:17."},
+   {"ending": ["empire"], "text": "In Eisenheim the tower clock moved from 03:17 to 03:18, because you allowed it."},
+   {"text": "In Eisenheim the tower clock moved from 03:17 to 03:18. It was the loudest sound anyone there had ever heard."}]}
+ ]}
+}

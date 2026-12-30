@@ -1,0 +1,26 @@
+{
+ "rp_q_leverage": {"name": "Six Numbers", "cat": "side", "giver": "Krall", "loc": "rustpit", "desc": "Krall of Rustpit wants the combination of a caravan pay chest. The only person who knows it sits in his cage.",
+  "stages": {
+   "10": {"log": "Krall, the boss of Rustpit, keeps the mechanic of the Haas caravan from Kreuzweg in a cage near his shack: Ilse Brandner. She is not one of the hostages he is selling back. She knows the six numbers that open the pay chest in his stash, and a wrong guess burns what is inside. He wants the numbers and does not care how I get them. He pays 120 tokens."},
+   "20": {"log": "Ilse wrote the combination on a toll receipt for me. Krall is waiting for it. Then again, the chest stands in his stash, and for the moment I am the only free person who knows the numbers."},
+   "30": {"log": "I gave Krall the combination. He paid what he promised. Nobody said what happens to Ilse Brandner, now that she is worth nothing.", "xp": 150, "done": true},
+   "40": {"log": "I gave Krall six numbers. They were not Ilse's. With luck I will be a long way off when he turns the dial.", "xp": 100, "done": true},
+   "90": {"log": "Krall is dead. Nobody pays for numbers any more.", "failed": true},
+   "91": {"log": "Ilse Brandner is dead and the combination died with her. The chest stays shut.", "failed": true},
+   "92": {"log": "I let Ilse Brandner out of the cage. Krall's leverage walked out through the hole in his own fence.", "failed": true}
+  }},
+ "rp_q_cage": {"name": "The Cage", "cat": "side", "giver": "Ilse Brandner", "loc": "rustpit", "desc": "A caravan mechanic from Kreuzweg is held in a cage in Rustpit. She wants out before the raiders learn what she knows.",
+  "stages": {
+   "10": {"log": "Ilse Brandner, mechanic of the Haas caravan from Kreuzweg, sits in a cage in Rustpit and wants out. The key to the padlock lies in the footlocker in Krall's shack; the lock could also be picked. She will not go near the gate: there is a hole in the west fence, behind a parked wreck. At night, or with somebody quiet beside her, she can reach it unseen."},
+   "20": {"log": "The cage stands open. Ilse is waiting for my word."},
+   "30": {"log": "Ilse Brandner is out of Rustpit. She left me the combination of the pay chest in Krall's stash, and said that Kreuzweg pays its debts: I should ask for Brandner at the caravan yard.", "xp": 200, "done": true},
+   "90": {"log": "Ilse Brandner died in Rustpit.", "failed": true},
+   "91": {"log": "I sold Ilse's six numbers to Krall. She knows it. Whatever happens to her now is on me.", "failed": true}
+  }},
+ "bf_q_count": {"name": "The Long Count", "cat": "side", "giver": "Hask Bonecounter", "loc": "bonefield", "desc": "The raiders of Rustpit took the Ashborn clan's record of its dead. The chief wants it back.",
+  "stages": {
+   "10": {"log": "Hask Bonecounter, chief of the Ashborn in the Bonefield, wants the Long Count back: a string of cattle bones, one scratched mark for every Brute who died since the ash fell. The raiders of Rustpit took it on the road, and their boss keeps it on a shelf in his shack. Hask does not care whether I buy it, steal it or take it from a corpse."},
+   "30": {"log": "I brought the Long Count back to the Bonefield. Hask counted every bone before he said a word. He says I am counted now too: not on the string, but in his head.", "xp": 250, "done": true},
+   "90": {"log": "Hask Bonecounter is dead. There is nobody left who can read the Long Count.", "failed": true}
+  }}
+}

@@ -1,0 +1,7 @@
+{
+ "rp_cage_key": {"name": "Cage Key", "type": "quest", "icon": "key", "weight": 0, "value": 0, "desc": "A new brass padlock key on a loop of fuel hose. It opens the prisoner cage in Rustpit."},
+ "rp_strongbox_code": {"name": "Strongbox Combination", "type": "quest", "icon": "document", "weight": 0, "value": 0, "desc": "Six numbers for the Kreuzweg caravan pay chest, written on the back of a toll receipt.",
+   "text": "HAAS CARAVAN YARD, KREUZWEG - PAY CHEST No. 4\n\n31 - 7 - 19 - 3 - 17 - 44\n\nLeft, right, left. Stop dead on every number.\n\nUnderneath, in Ilse's cramped hand: 'A wrong turn lights the thermite. Do not let a raider do it. Do not do it drunk.'"},
+ "bf_tally": {"name": "The Long Count", "type": "quest", "icon": "bones", "weight": 1.5, "value": 0, "desc": "A string of cattle vertebrae as long as you are tall, each bone scratched with a different mark. The Bonefield clan's record of its dead.",
+   "text": "You turn the bones over one by one. Every mark is different: a hand, a wheel, three wavy lines, a door.\n\nThere are a great many doors near the old end of the string. After them the string has a knot in it, and then the marks start again, fewer, and for a long while none of them is a door."}
+}

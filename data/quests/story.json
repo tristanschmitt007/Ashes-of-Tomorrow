@@ -1,0 +1,45 @@
+{
+ "main_seals": {"name": "Three Seals", "cat": "main", "loc": "eisenheim",
+  "desc": "The First Door below Eisenheim opens only to three Registrar Seals. They left this place 124 years ago.",
+  "stages": {
+   "10": {"log": "Three floors under the pump house I reached the First Door. Everyone from Eisenheim is on the other side of it: asleep, counted and, according to the machine that keeps this place, 'registered'. It calls itself VIGIL, or the Registrar. It was very polite. It noted my absence and regretted that it cannot admit me without three Registrar Seals: the Seal of the Census, the Seal of the Record and the Seal of the Passage. The plate beside the door has three round sockets, all empty. The seals were issued to three officials in 2072, and VIGIL told me where its files last saw them. The files are older than my grandparents, but it is a start. I can go after them in any order.", "xp": 200,
+    "do": ["quest_set('seal_census', 10)", "quest_set('seal_record', 10)", "quest_set('seal_passage', 10)", "discover('bastion_halden')", "quest_set('main_seals', 10 + 10 * int(num('seals')))"]},
+   "20": {"log": "One Registrar Seal is in my pack. It is heavier than it looks and never quite warms up. Two sockets of the First Door are still empty, and by now the people who hold the other seals will have heard that someone is collecting.", "xp": 400},
+   "30": {"log": "I hold two of the three Registrar Seals. Strangers have started to know my name before I give it. One seal is still missing.", "xp": 600},
+   "40": {"log": "I have the third seal. Census, Record, Passage: all three lie on the table in front of me like stopped watches. Everyone who ever wanted the Second Door now wants me.", "xp": 800,
+    "do": ["quest_set('main_seals', 50)"]},
+   "50": {"log": "Time to go home. I must take the three seals down hatch E-2 under the Eisenheim pump house, through the service levels, and set them into the plate of the First Door. Whatever I promised to anyone on the way here will come due at that door."},
+   "100": {"log": "I set the three seals into the plate. They turned by themselves, one after another, like the hands of a clock being put right. The First Door is open.", "xp": 1000, "done": true,
+    "do": ["quest_set('main_second_door', 10)"]}
+  }},
+
+ "seal_census": {"name": "The Seal of the Census", "cat": "main", "loc": "bastion_halden",
+  "desc": "A lead on the first Registrar Seal: the one that decides who is counted.",
+  "stages": {
+   "10": {"log": "VIGIL's files say the Seal of the Census was issued in 2072 to the civil defence garrison at Halden. The garrison never left: Bastion Halden is the fortress of the Iron Directorate now, half a day west of Eisenheim. If the seal still exists, the Directorate has it, and the Directorate does not give things away. I could ask to serve them, look for someone they owe, or find a way that needs no permission."},
+   "100": {"log": "The Seal of the Census is mine. On its face is a row of small figures, each one struck through with a line.", "xp": 300, "done": true,
+    "do": ["add_num('seals', 1)", "quest_set('main_seals', mini(1, quest('main_seals')) * (10 + 10 * int(num('seals'))))"]}
+  }},
+
+ "seal_record": {"name": "The Seal of the Record", "cat": "main", "loc": "stack_zero",
+  "desc": "A lead on the second Registrar Seal: the one that decides what is written.",
+  "stages": {
+   "10": {"log": "VIGIL's files say the Seal of the Record went with the Keeper of Records when his division was evacuated to a federal depository in the Alps, listed as 'Vault 0'. I have never been further south than the slag heaps. People who trade in old books and tapes speak of buyers in the mountains who pay well and call themselves the Archive. That is where I would start asking."},
+   "100": {"log": "The Seal of the Record is mine. On its face is an open book with nothing on its pages.", "xp": 300, "done": true,
+    "do": ["add_num('seals', 1)", "quest_set('main_seals', mini(1, quest('main_seals')) * (10 + 10 * int(num('seals'))))"]}
+  }},
+
+ "seal_passage": {"name": "The Seal of the Passage", "cat": "main", "loc": "aschendom",
+  "desc": "A lead on the third Registrar Seal: the one that decides who may pass.",
+  "stages": {
+   "10": {"log": "VIGIL's files say the Seal of the Passage was signed out to a Transport Officer Thiele, whose convoy left eastbound on the last night and never returned the receipt. Its last signal came from the lignite road at 03:17. East of here that road runs into the Ash Plains, where the pits still burn and the Children of Ash keep their cathedral. Pilgrims pick up everything the fire leaves. Somebody out there may know what became of a convoy."},
+   "100": {"log": "The Seal of the Passage is mine. On its face is a door standing open, drawn no larger than a keyhole. It still smells of smoke.", "xp": 300, "done": true,
+    "do": ["add_num('seals', 1)", "quest_set('main_seals', mini(1, quest('main_seals')) * (10 + 10 * int(num('seals'))))"]}
+  }},
+
+ "main_second_door": {"name": "The Second Door", "cat": "main", "loc": "eisenheim",
+  "desc": "Behind the First Door lies the Registry, and at its far end a second door. The voice on the radio begged me not to let them open it.",
+  "stages": {
+   "10": {"log": "The First Door stands open. Cold air comes out of it, and a sound like a great many people breathing slowly. Somewhere in there are two hundred and eleven sleepers, a voice that is mine, and a second door that someone has already tried to open. VIGIL informs me that a hearing has been waiting for its last witness, and that I am expected."}
+  }}
+}

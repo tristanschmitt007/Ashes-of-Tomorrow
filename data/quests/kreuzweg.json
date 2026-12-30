@@ -1,0 +1,231 @@
+{
+ "kw_late_caravan": {
+  "name": "Six Wagons West",
+  "cat": "side",
+  "giver": "Bruno Haas",
+  "loc": "kreuzweg",
+  "desc": "A Kreuzweg caravan was due at the Eisenheim gate on the night of 03:17. It never arrived, and it never came home.",
+  "stages": {
+   "10": {
+    "log": "Bruno Haas, caravan master in Kreuzweg, sent six wagons to Eisenheim under his daughter Jette. They were due at my own gate before dawn on the night everything stopped. None of them came back, except one teamster, Rika Doll, who walked in alone and will not speak to him. Bruno wants me to get the story out of her. She sits by the tents in the caravan yard."
+   },
+   "20": {
+    "log": "Rika talked. The wagons stood on the ridge above Eisenheim at 03:17. The mules lay down in harness and for sixty-one heartbeats there was no sound in the world. Jette turned the caravan round, and at the old weigh station men from Rustpit were waiting as if they had known the hour. Jette and two drivers are alive, 'three for the book'. In Kreuzweg, Rustpit's book is kept by a man called Nadel, in the alley behind the caravan yard.",
+    "xp": 120
+   },
+   "30": {
+    "log": "Nadel named Rustpit's price for Jette Haas and her two drivers: 300 tokens, his handling included. I could pay it. I could find someone else to pay it. I could find out why he is so sure of his numbers. Or I could stop being polite.",
+    "xp": 40
+   },
+   "100": {
+    "log": "I paid Nadel. He counted it twice, without hurry. Jette Haas and her drivers will be walked to the west gate within two days. Rustpit is richer, Nadel is richer, and three people are alive. I have made worse trades.",
+    "xp": 300,
+    "done": true,
+    "do": [
+     "set_flag('kw_jette_free')",
+     "set_flag('kw_jette_day', day() + 2)",
+     "rep_add('free_cities', 4)",
+     "rep_add('scrap_kings', 3)",
+     "karma_add(3)"
+    ]
+   },
+   "110": {
+    "log": "Tollmaster Weiss paid the Haas ransom out of the toll chest and entered it in the day book as 'road maintenance'. Jette and her drivers come home within two days, and the Free Cities have bought three lives without once using the word.",
+    "xp": 320,
+    "done": true,
+    "do": [
+     "set_flag('kw_jette_free')",
+     "set_flag('kw_jette_day', day() + 2)",
+     "rep_add('free_cities', 8)",
+     "karma_add(3)"
+    ]
+   },
+   "120": {
+    "log": "I showed Nadel his own tally book: he sold Rustpit the route and the hour, and half the ransom was his. He will have Jette Haas and her drivers at the west gate in two days, free, and I keep the book in my pocket. He was very polite about it. I should watch my back in this town.",
+    "xp": 380,
+    "done": true,
+    "do": [
+     "set_flag('kw_jette_free')",
+     "set_flag('kw_jette_day', day() + 2)",
+     "set_flag('kw_nadel_leashed')",
+     "rep_add('scrap_kings', -4)",
+     "karma_add(2)"
+    ]
+   },
+   "130": {
+    "log": "I gave Nadel's tally book to Sergeant Dietz. The watch took him out of his alley in irons, and Rustpit will get its broker back when Kreuzweg gets its drivers: Jette Haas and the others, at the west gate in two days. The alley behind the containers is empty now. Somebody else will fill it.",
+    "xp": 380,
+    "done": true,
+    "do": [
+     "set_flag('kw_jette_free')",
+     "set_flag('kw_jette_day', day() + 2)",
+     "set_flag('kw_nadel_gone')",
+     "remove_actor('kw_nadel')",
+     "take('kw_ransom_note')",
+     "rep_add('free_cities', 8)",
+     "rep_add('scrap_kings', -10)",
+     "give('coin', 60)",
+     "karma_add(5)"
+    ]
+   },
+   "140": {
+    "log": "Lieutenant Stahl's patrol hit the Rustpit handover at the weigh station. Jette Haas and the driver Anselm were brought out alive. Till Brenninger, Marta's son, was shot in the first volley; nobody can say by whom. The Directorate calls it a success. Nadel vanished from his alley the same night.",
+    "xp": 260,
+    "done": true,
+    "do": [
+     "set_flag('kw_jette_free')",
+     "set_flag('kw_jette_day', day() + 2)",
+     "set_flag('kw_till_dead')",
+     "set_flag('kw_nadel_gone')",
+     "remove_actor('kw_nadel')",
+     "rep_add('directorate', 5)",
+     "rep_add('scrap_kings', -10)",
+     "karma_add(-3)"
+    ]
+   },
+   "150": {
+    "log": "The Children of Ash paid the Haas ransom from their collection plate. Jette and her drivers come home in two days. Sister Vesna asked nothing of me in return. She asked it of Jette: one evening at the Cinder, to tell what she saw on the ridge.",
+    "xp": 260,
+    "done": true,
+    "do": [
+     "set_flag('kw_jette_free')",
+     "set_flag('kw_jette_day', day() + 2)",
+     "set_flag('kw_jette_ash')",
+     "rep_add('children_of_ash', 5)"
+    ]
+   },
+   "190": {
+    "log": "Nadel is dead, and with him the only voice Rustpit had in Kreuzweg. Nobody is left to carry a price. Bruno Haas took his rifle and two mules and went west alone to fetch his daughter himself. The yard is very quiet.",
+    "failed": true,
+    "do": [
+     "set_flag('kw_bruno_gone')",
+     "remove_actor('kw_bruno')",
+     "rep_add('scrap_kings', -8)"
+    ]
+   }
+  }
+ },
+ "kw_missing_minute": {
+  "name": "Sixty-One Seconds",
+  "cat": "side",
+  "giver": "Tollmaster Weiss",
+  "loc": "kreuzweg",
+  "desc": "On the night Eisenheim emptied, the Kreuzweg toll clock stood still for one minute. Somebody is going to be blamed for it.",
+  "stages": {
+   "10": {
+    "log": "The Kreuzweg toll clock stood still for one minute at 03:17 on the night Eisenheim emptied. Under Free Cities law a toll day with a broken hour is void, and Tollmaster Weiss means to enter it as negligence and hang the debt on the clock's keeper: Tilda Marek, apprentice of old Brandt of Eisenheim. She says the movement is clean, and that there is a riveted plate at the back of the case her master forbade her to open. Somebody should look behind it."
+   },
+   "20": {
+    "log": "Behind the plate in the toll clock sat a pre-war device Brandt never spoke of: a synchroniser, wired to a buried line that runs west under the motorway, toward Eisenheim. The clock did not fail. At 03:17 something on that line told it to hold, and it obeyed for sixty-one seconds. In Eisenheim nobody ever told the clocks to go on. I have the device.",
+    "xp": 150
+   },
+   "100": {
+    "log": "I laid the synchroniser on the Tollmaster's desk. He entered the minute in the day book as 'line fault, western, not of this station', stamped it, and struck Tilda Marek's name from the debt. He paid me what he promised and did not ask what is at the other end of the wire. I think he would rather not have it in the book.",
+    "xp": 350,
+    "done": true,
+    "do": [
+     "set_flag('kw_tilda_cleared')",
+     "set_flag('kw_ledger_clean')",
+     "give('coin', 120)",
+     "rep_add('free_cities', 6)",
+     "karma_add(4)"
+    ]
+   },
+   "110": {
+    "log": "Nadel's pen made the minute disappear. The day book for the 14th now runs 03:16, 03:17, 03:18 in a clerk's hand that never wrote it. Tilda keeps her post, the tolls stand, and a Scrap Kings fixer owns the one page of the Free Cities' books that is a lie.",
+    "xp": 280,
+    "done": true,
+    "do": [
+     "set_flag('kw_ledger_forged')",
+     "set_flag('kw_ledger_clean')",
+     "rep_add('scrap_kings', 6)",
+     "karma_add(-1)"
+    ]
+   },
+   "120": {
+    "log": "I told Weiss what he wanted to hear: neglect. Tilda Marek was dismissed with a void day charged to her name, a debt she could not pay in ten years. She was gone from Kreuzweg by morning. A barrier guard winds the toll clock now, with a key and no idea.",
+    "xp": 150,
+    "done": true,
+    "do": [
+     "set_flag('kw_tilda_gone')",
+     "set_flag('kw_ledger_clean')",
+     "remove_actor('kw_tilda')",
+     "give('coin', 150)",
+     "rep_add('free_cities', 3)",
+     "karma_add(-8)"
+    ]
+   }
+  }
+ },
+ "kw_two_sermons": {
+  "name": "What Happened to Eisenheim",
+  "cat": "side",
+  "giver": "",
+  "loc": "kreuzweg",
+  "desc": "Kreuzweg has heard that Eisenheim is empty. Now it wants to be told why, and two people are eager to do the telling.",
+  "stages": {
+   "10": {
+    "log": "I told Kreuzweg that Eisenheim is empty, and now my story has buyers. Lieutenant Stahl of the Iron Directorate wants me to stand up at his muster and say 'raiders'. Sister Vesna of the Children of Ash wants me at her fire to say 'taken up'. The Tollmaster would pay me to say nothing at all. It is my town. I should decide what is said about it. I could also tell the Slip Road the plain truth, if anybody would believe it."
+   },
+   "100": {
+    "log": "I stood on Stahl's table and gave Kreuzweg a story with an enemy in it. Fourteen signed before the lamps were lit. The Directorate's banner hangs over the west gate now, and Sister Vesna took her fire east the same night.",
+    "xp": 300,
+    "done": true,
+    "do": [
+     "set_flag('kw_town_directorate')",
+     "set_flag('kw_vesna_gone')",
+     "remove_actor('kw_vesna')",
+     "remove_actor('kw_convert1')",
+     "remove_actor('kw_convert2')",
+     "give('coin', 150)",
+     "give('ammo_9mm', 24)",
+     "rep_add('directorate', 10)",
+     "rep_add('children_of_ash', -6)",
+     "rep_add('free_cities', -3)"
+    ]
+   },
+   "110": {
+    "log": "I knelt at the Cinder and told them about the open doors and the warm stew. Vesna did the rest. Half the square wears ash on the brow now, and the first pilgrims have already taken the east road. Lieutenant Stahl packed his forms and rode for Bastion Halden to report a town lost to superstition.",
+    "xp": 300,
+    "done": true,
+    "do": [
+     "set_flag('kw_town_ash')",
+     "set_flag('kw_stahl_gone')",
+     "remove_actor('kw_stahl')",
+     "give('coin', 60)",
+     "give('stim', 2)",
+     "give('antirad', 2)",
+     "rep_add('children_of_ash', 10)",
+     "rep_add('directorate', -6)",
+     "rep_add('free_cities', -3)"
+    ]
+   },
+   "120": {
+    "log": "I told the Slip Road all of it, plainly: no blood, no fire, stopped clocks, and paper with our names on it. No enemy to enlist against and no heaven to walk to. They did not like it. But they believed it, and Kreuzweg now keeps its own night watch on the west road, answering to nobody but Kreuzweg. Stahl has gone to find an easier town. Otto Ramm says my bunk is paid for as long as the inn stands.",
+    "xp": 400,
+    "done": true,
+    "do": [
+     "set_flag('kw_town_truth')",
+     "set_flag('kw_free_bed')",
+     "set_flag('kw_stahl_gone')",
+     "remove_actor('kw_stahl')",
+     "rep_add('free_cities', 8)",
+     "rep_add('directorate', -4)",
+     "rep_add('children_of_ash', -4)",
+     "karma_add(6)"
+    ]
+   },
+   "130": {
+    "log": "I took the Tollmaster's tokens, and Eisenheim became 'a sickness; the west road is closed; enquiries to the toll office'. Trade goes on. Stahl and Vesna have nothing to preach on. I am the only one in Kreuzweg who knows what I sold.",
+    "xp": 200,
+    "done": true,
+    "do": [
+     "set_flag('kw_town_hush')",
+     "give('coin', 120)",
+     "rep_add('free_cities', 5)",
+     "karma_add(-4)"
+    ]
+   }
+  }
+ }
+}

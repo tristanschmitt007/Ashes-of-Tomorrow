@@ -1,1 +1,103 @@
-{}
+{
+ "directorate": {
+  "name": "The Iron Directorate", "short": "Directorate", "hq": "bastion_halden", "leader": "First Director Henrike Reuss",
+  "hostile": false, "mut_attitude": -2,
+  "desc": "The old garrison of Halden never stood down; it became a government. Five Directors count, feed and post everyone inside their wall, and the roads they hold are the safest in the Basin. Nobody starves in the Directorate. Nobody does anything else without a form either, and a visible mutation is a matter for the Health Directorate.",
+  "motto": "Counted, fed, posted.",
+  "door": "They say the Second Door is a command bunker with an army in storage, and that it is theirs by right of succession.",
+  "colors": {"main": "#5f6b76", "accent": "#b5402f"},
+  "allies": [], "enemies": ["children_of_ash", "scrap_kings", "roots"],
+  "ranks": [[-100, "Enemy of the Directorate"], [-60, "Listed"], [-25, "Under Consideration"], [0, "Civilian"], [20, "Auxiliary"], [40, "Corporal of the Count"], [60, "Adjutant"], [80, "Director's Hand"]]
+ },
+ "free_cities": {
+  "name": "The Free Cities", "short": "Free Cities", "hq": "dreistrom", "leader": "First Syndic Ottilie Marquardt",
+  "hostile": false, "mut_attitude": 0,
+  "desc": "Seven river towns on the Rhine, seven councils and one ledger. They keep the old motorways swept and the tolls high, and their caravans reach every market that can pay. A contract signed in Dreistrom is honoured from the sea to the Alps. A contract broken there follows you just as far.",
+  "motto": "We hold receipts.",
+  "door": "They say the Second Door is the richest salvage in Europe, and that a thing like that should have shareholders.",
+  "colors": {"main": "#c9a227", "accent": "#274a7a"},
+  "allies": ["archive"], "enemies": ["scrap_kings"],
+  "ranks": [[-100, "Defaulter"], [-60, "Bad Debt"], [-25, "Cash Only"], [0, "Customer"], [20, "Known Hand"], [40, "Licensed Trader"], [60, "Citizen by Letter"], [80, "Friend of the Ledger"]]
+ },
+ "children_of_ash": {
+  "name": "The Children of Ash", "short": "Children of Ash", "hq": "aschendom", "leader": "Father Ignaz Lohe, the Ashen Shepherd",
+  "hostile": false, "mut_attitude": 2,
+  "desc": "To the Children the war was a baptism and mutation is its sacrament. They walk the burning plain barefoot, tend the changed in their lazarets, and sing to voices that they say answer from beyond the Burning Gate. They turn nobody away. The unlit are pitied, fed and placed last in every queue.",
+  "motto": "The fire asked everything.",
+  "door": "They say the Second Door is the Burning Gate, and that the saints behind it are waiting to be let into the faithful.",
+  "colors": {"main": "#8a8a84", "accent": "#e0662a"},
+  "allies": [], "enemies": ["directorate", "archive"],
+  "ranks": [[-100, "Quencher"], [-60, "Cold Heart"], [-25, "Doubter"], [0, "Unlit"], [20, "Pilgrim"], [40, "Ember"], [60, "Kindled"], [80, "Bearer of the Key"]]
+ },
+ "archive": {
+  "name": "The Archive", "short": "Archive", "hq": "stack_zero", "leader": "Head Archivist Dr. Sibylle Kern",
+  "hostile": false, "mut_attitude": -1,
+  "desc": "Somewhere in the Alps the last library of the old world is kept cold and in order. Its Readers pay well for books, tapes and data cores and ask no questions about where they were found. They take no side in any quarrel. They take notes, and it is said that they have a file on everyone who ever sold them a page.",
+  "motto": "Nothing may be lost.",
+  "door": "They say very little about the Second Door, and ask a great many questions of anyone else who mentions it.",
+  "colors": {"main": "#d8d2bd", "accent": "#2c6e6a"},
+  "allies": ["free_cities"], "enemies": ["children_of_ash", "roots"],
+  "ranks": [[-100, "Struck from the Index"], [-60, "Vandal"], [-25, "Unreliable Source"], [0, "Stranger"], [20, "Supplier"], [40, "Reader"], [60, "Indexer"], [80, "Keeper of a Stack"]]
+ },
+ "scrap_kings": {
+  "name": "The Scrap Kings", "short": "Scrap Kings", "hq": "kingsyard", "leader": "Roswitha Kranich, Queen of the Line",
+  "hostile": false, "mut_attitude": 0,
+  "desc": "One line of track still runs from the sea to the mountains, and seven Crowns and a Queen own every sleeper of it. Their armoured trains carry amber, guns and passengers, and their yards will buy anything that is not bolted down and unbolt the rest. Some Crowns are smugglers who dream of a railway company. Some are raiders who do not dream at all.",
+  "motto": "It's not stolen. It's between owners.",
+  "door": "They say the Second Door is a great deal of copper behind a small lock.",
+  "colors": {"main": "#a8642a", "accent": "#e8c547"},
+  "allies": [], "enemies": ["directorate", "free_cities"],
+  "ranks": [[-100, "Marked for the Crusher"], [-60, "Short-Changer"], [-25, "Stranger on the Platform"], [0, "Paying Passenger"], [20, "Yard Hand"], [40, "Trusted Wrench"], [60, "Rail Knight"], [80, "Crown's Own"]]
+ },
+ "roots": {
+  "name": "The Roots", "short": "Roots", "hq": "gruenwehr", "leader": "Warden Hedda Tann",
+  "hostile": false, "mut_attitude": 1,
+  "desc": "The Black Forest came back darker than anyone planned and the Roots came back with it. They plant, heal poisoned ground and trade clean seed to those who ask politely. They also break pumps, fell pylons and let roads disappear. They say the land is healing and people are the fever, and they are not all agreed on the cure.",
+  "motto": "We outlast.",
+  "door": "They say the Second Door should never have been dug and should be given back to the mountain with everything in it.",
+  "colors": {"main": "#3f6b3a", "accent": "#b8a66a"},
+  "allies": [], "enemies": ["directorate", "archive"],
+  "ranks": [[-100, "Blight"], [-60, "Axe-Hand"], [-25, "Loud Walker"], [0, "Guest of the Wood"], [20, "Planter"], [40, "Leafsworn"], [60, "Warden's Shade"], [80, "Voice of the Wood"]]
+ },
+
+ "ashborn": {
+  "name": "The Ashborn", "short": "Ashborn", "minor": true, "hq": "bonefield", "leader": "the chief of each camp", "mut_attitude": 2,
+  "desc": "Townsfolk call them Brutes. They are a head taller than any man, live in camps of bone and scrap, and raid the palisade towns of the Basin with a patience that looks like a grudge. Their own sagas say their forefathers dug a great door for the old world and were left outside it.",
+  "colors": {"main": "#7d8a5a", "accent": "#d8d0b8"}, "allies": [], "enemies": ["directorate"]
+ },
+ "hollow_court": {
+  "name": "The Hollow Court", "short": "Hollow Court", "minor": true, "hq": "", "leader": "the Hollow King", "mut_attitude": 0,
+  "desc": "The emptied people of the Berlin tunnels do not wander at random. They queue, they wait at doors, and deep under the old ministries they are said to stand in rows before one of their own who sits in a chair and is never contradicted.",
+  "colors": {"main": "#9aa0a6", "accent": "#3a3f46"}, "allies": [], "enemies": []
+ },
+ "line_south": {
+  "name": "Line Command South", "short": "the Line", "minor": true, "hq": "", "leader": "General Albrecht Stahl, the Last Commander", "mut_attitude": -1,
+  "desc": "An army that never got the order to stand down still holds a line across the Bavarian Dead Zone. Its patrols are mostly machines now. They challenge in correct pre-war form, and they do not accept that the war is over from anyone below the rank of general.",
+  "colors": {"main": "#4f5b3f", "accent": "#c7c1a0"}, "allies": [], "enemies": []
+ },
+ "salt_kings": {
+  "name": "The Salt Kings", "short": "Salt Kings", "minor": true, "hq": "", "leader": "a dozen, at the last count", "mut_attitude": 0,
+  "desc": "Every shaft of the Salt Kingdoms has a king with a miner's lamp for a crown. Salt keeps meat and meat keeps armies, so they are courted by everyone and at peace with nobody, least of all one another.",
+  "colors": {"main": "#e6e6e0", "accent": "#6a7fa0"}, "allies": [], "enemies": []
+ },
+ "ferrymen": {
+  "name": "The Ferrymen of the Elbe", "short": "Ferrymen", "minor": true, "hq": "", "leader": "the Reeve of the Long Ferry", "mut_attitude": 0,
+  "desc": "Where the Elbe forgot its bed, the ferry guilds decide who crosses and what it costs. They are neutral in every war, which means they have carried both armies and been paid twice.",
+  "colors": {"main": "#5b7f8c", "accent": "#c9b37a"}, "allies": ["free_cities"], "enemies": []
+ },
+ "heron_folk": {
+  "name": "The Heron Folk", "short": "Heron Folk", "minor": true, "hq": "", "leader": "none that outsiders have met", "mut_attitude": 1,
+  "desc": "The people who stayed in the Sunken Lowlands live on stilts and flat boats among the drowned roofs. They are still, patient and armed, and many of them breathe water as easily as air.",
+  "colors": {"main": "#6f8f86", "accent": "#d9dccf"}, "allies": [], "enemies": []
+ },
+ "orchard_keepers": {
+  "name": "The Orchard Keepers", "short": "Keepers", "minor": true, "hq": "", "leader": "the Eldest Picker", "mut_attitude": 1,
+  "desc": "The farmers of the Red Orchard are generous with fruit, cider and beds for the night. They ask only that guests do not dig, do not follow the pipes, and do not ask what the orchard is grateful to.",
+  "colors": {"main": "#a83232", "accent": "#e7d9a8"}, "allies": [], "enemies": []
+ },
+ "ridge_watch": {
+  "name": "The Ridge Watch", "short": "Ridge Watch", "minor": true, "hq": "", "leader": "the Watch Mothers", "mut_attitude": 0,
+  "desc": "The hill villages around the Bohemian plain keep fires on the ridge and a tally of everything that walks out of the dead factories at night. Lately most of it walks west.",
+  "colors": {"main": "#7a5f4a", "accent": "#f0a04a"}, "allies": [], "enemies": []
+ }
+}

@@ -2209,5 +2209,104 @@
    1
   ],
   "height": 1.48
+ },
+ "t_car": {
+  "anchor": [
+   163,
+   202
+  ],
+  "size": [
+   5,
+   2
+  ],
+  "height": 2.01
+ },
+ "t_car_r": {
+  "anchor": [
+   163,
+   202
+  ],
+  "size": [
+   2,
+   5
+  ],
+  "height": 2.01
+ },
+ "t_stall": {
+  "anchor": [
+   127,
+   236
+  ],
+  "size": [
+   2,
+   3
+  ],
+  "height": 2.9
+ },
+ "t_stall_r": {
+  "anchor": [
+   127,
+   236
+  ],
+  "size": [
+   3,
+   2
+  ],
+  "height": 2.9
+ },
+ "t_bunker": {
+  "anchor": [
+   233,
+   275
+  ],
+  "size": [
+   5,
+   5
+  ],
+  "height": 2.65
+ },
+ "t_bunker_r": {
+  "anchor": [
+   233,
+   275
+  ],
+  "size": [
+   5,
+   5
+  ],
+  "height": 2.65
+ },
+ "t_ruin": {
+  "anchor": [
+   276,
+   523
+  ],
+  "size": [
+   6,
+   5
+  ],
+  "height": 6.52
+ },
+ "t_ruin_r": {
+  "anchor": [
+   276,
+   523
+  ],
+  "size": [
+   5,
+   6
+  ],
+  "height": 6.52
+ },
+ "t_carousel": {
+  "anchor": [
+   388,
+   635
+  ],
+  "size": [
+   8,
+   8
+  ],
+  "height": 7.47
  }
 }

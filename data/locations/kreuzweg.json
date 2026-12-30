@@ -1,0 +1,16 @@
+{
+ "kreuzweg": {
+  "name": "Kreuzweg",
+  "region": "iron_basin",
+  "x": 512,
+  "y": 528,
+  "type": "town",
+  "map": "kreuzweg",
+  "spawn": "from_world",
+  "known": true,
+  "faction": "free_cities",
+  "tier": 1,
+  "danger": 1,
+  "desc": "A walled market town in the wreck of a motorway junction, seventy kilometres east of Eisenheim. Toll Station Nine of the Free Cities: beds, soup, guns, a doctor, and a clock that everybody swears by."
+ }
+}

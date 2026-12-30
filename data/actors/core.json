@@ -3,8 +3,8 @@
    "skills": {"pistols": 62, "medicine": 85, "science": 55, "melee": 40, "unarmed": 40}, "eq": {"weapon": "pistol_9mm", "armor": "jacket"}, "inv": [["ammo_9mm", 30], ["medkit", 2], ["bandage", 4]],
    "team": "neutral", "ai": "guard", "tags": ["human"], "sfx": {"hurt": "hurt_f", "die": "death_f"}, "dialogue": "mara",
    "desc": "A former military surgeon of the Iron Directorate. Steady hands, tired eyes.", "barks": ["Not now."]},
- "mutant_hound": {"name": "Ash Hound", "sprite": "tp_hound", "portrait": "brass", "level": 2, "hp_max": 22, "ap_max": 8, "ac_base": 7, "attrs": {"STR": 5, "PER": 8, "END": 5, "AGI": 8},
-   "skills": {"unarmed": 60}, "natural": {"name": "Bite", "dmg": [4, 9], "ap": 4, "skill": "unarmed", "range": 1, "sfx": "creature_growl", "status": "bleeding", "status_chance": 20},
+ "mutant_hound": {"name": "Ash Hound", "sprite": "tp_hound", "portrait": "brass", "level": 2, "hp_max": 18, "ap_max": 8, "ac_base": 5, "attrs": {"STR": 5, "PER": 8, "END": 5, "AGI": 8},
+   "skills": {"unarmed": 60}, "natural": {"name": "Bite", "dmg": [3, 8], "ap": 5, "skill": "unarmed", "range": 1, "sfx": "creature_growl", "status": "bleeding", "status_chance": 20},
    "team": "beasts", "ai": "beast", "morale": 60, "xp": 55, "tags": ["animal", "mutant"], "sfx": {"hurt": "creature_growl", "die": "creature_die"}, "loot": "hound",
    "light": {"color": "#6dff5a", "r": 1.6, "e": 0.5}, "flags": ["night_vision"],
    "desc": "A dog, once. Generations of fallout have left it hairless, green-veined and permanently hungry. They hunt in packs and they are not afraid of fire."}

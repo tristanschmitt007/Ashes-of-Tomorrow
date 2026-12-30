@@ -35,7 +35,7 @@
    "after": {"speaker": "", "text": "The dial goes dark. The set is cold to the touch, as if it had never been on.", "do": ["quest_set('main_silence', 30)"], "options": [{"text": "Step away.", "any": true, "to": "end"}]},
    "dead": {"speaker": "", "text": "Nothing. Not even static.", "options": [{"text": "Step away.", "any": true, "to": "end"}]}
   }},
- "mara": {"name": "Mara Voss", "portrait": "mara_voss", "start": [{"if": "companion('mara')", "to": "hub_c"}, {"if": "flag('mara_met')", "to": "hub"}, {"to": "first"}],
+ "mara": {"name": "Mara Voss", "portrait": "mara_voss", "start": [{"if": "companion('mara_voss')", "to": "hub_c"}, {"if": "flag('mara_met')", "to": "hub"}, {"to": "first"}],
   "nodes": {
    "first": {"text": "Hands where I can see them. Good. You live here? Then tell me where two hundred people go in one night, because I walked nine hours to deliver insulin to a doctor who is not in her clinic.", "do": ["set_flag('mara_met')"], "options": [
      {"text": "I came back from patrol an hour ago. It was already like this.", "to": "hub"},
@@ -47,20 +47,20 @@
    "left": {"text": "Because I was asked to sign something. That is all you get today.", "options": [{"text": "Fair enough.", "to": "hub"}]},
    "hub": {"text": [{"if": "quest('main_silence') >= 30", "text": "You look like you have seen your own grave. Talk."}, {"text": "No blood. No drag marks. Food on the tables. I have seen villages emptied by raiders, by plague, by the Directorate. None of them looked like this."}], "options": [
      {"text": "The clinic computer printed death certificates. For everyone. One of them is mine.", "if": "quest('main_silence') >= 20", "once": true, "to": "cert"},
-     {"text": "A voice on the radio said it is below the town. It was my voice.", "if": "quest('main_silence') >= 30 and not companion('mara')", "to": "join"},
-     {"text": "[Persuade] You came for a patient. There are two hundred of them somewhere. Help me find them.", "skill": ["persuasion", 35], "if": "not companion('mara') and quest('main_silence') < 30", "to": "join"},
+     {"text": "A voice on the radio said it is below the town. It was my voice.", "if": "quest('main_silence') >= 30 and not companion('mara_voss')", "to": "join"},
+     {"text": "[Persuade] You came for a patient. There are two hundred of them somewhere. Help me find them.", "skill": ["persuasion", 35], "if": "not companion('mara_voss') and quest('main_silence') < 30", "to": "join"},
      {"text": "Can you patch me up?", "if": "player['hp'] < 20", "to": "heal"},
      {"text": "Let me see what you carry.", "to": "barter"},
      {"text": "Later.", "any": true, "to": "end"}]},
    "cert": {"text": "Show me. ...Cause of death: 'see file E-2'. Certified by 'automatic'. I have signed four hundred of these in my life and I have never seen one issued before the body. Somebody is keeping books on you.", "options": [{"text": "That is what frightens me.", "to": "hub"}]},
    "heal": {"text": "Sit. Don't talk. This will hurt less than what did it.", "do": ["heal(40)", "sfx('heal')", "add_time(0.5)"], "options": [{"text": "Thanks.", "to": "hub"}]},
    "join": {"text": "Below the town. Of course it is below the town; everything bad in this country is below something. Fine. I go where the wounded are. But I give the medical orders, and if I say run, we run.", "options": [
-     {"text": "Agreed. Come with me.", "do": ["add_companion('mara')", "quest_set('comp_mara', 10)"], "to": "end"},
+     {"text": "Agreed. Come with me.", "do": ["add_companion('mara_voss')", "quest_set('comp_mara', 10)"], "to": "end"},
      {"text": "Not yet. Wait here.", "to": "end"}]},
    "hub_c": {"text": "Yes?", "options": [
      {"text": "How are you holding up?", "to": "c_how"},
      {"text": "Patch me up.", "if": "player['hp'] < 25", "to": "heal_c"},
-     {"text": "Wait here. I'll go on alone.", "do": ["remove_companion('mara')"], "to": "end"},
+     {"text": "Wait here. I'll go on alone.", "do": ["remove_companion('mara_voss')"], "to": "end"},
      {"text": "Never mind.", "any": true, "to": "end"}]},
    "c_how": {"text": "I have slept in worse places with worse people. Keep walking.", "options": [{"text": "Right.", "to": "hub_c"}]},
    "heal_c": {"text": "Hold still.", "do": ["heal(40)", "sfx('heal')", "add_time(0.5)"], "options": [{"text": "Thanks.", "to": "hub_c"}]}

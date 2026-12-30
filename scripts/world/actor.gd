@@ -121,7 +121,19 @@ func face_hex(h: Vector2i) -> void:
 	face_to(MapView.hex_center(h))
 
 func _process(dt: float) -> void:
-	if _body == null: return
+	if _body == null:
+		# no sprite sheet (missing art): still move and finish animations, otherwise everything waiting on this actor hangs
+		if _lock:
+			_lock = false
+			var cb0 := _on_done
+			_on_done = Callable()
+			if cb0.is_valid(): cb0.call()
+		if moving:
+			_mt += dt * speed
+			if _mt >= 1.0:
+				position = _to; moving = false; step_done.emit(); _next_step()
+			else: position = _from.lerp(_to, _mt)
+		return
 	var a: Array = ANIMS[_anim]
 	_t += dt
 	var fi := int(_t * float(a[2]))

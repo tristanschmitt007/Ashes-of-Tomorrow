@@ -3,6 +3,12 @@
   "stages": {
    "10": {"log": "I came back from night patrol and Eisenheim was empty. No bodies, no blood, every door open. I should search the town. The clinic lamp is still on."},
    "20": {"log": "The clinic computer printed a death certificate for everyone in Eisenheim. The last one is mine: time of death 03:17.", "xp": 100},
-   "30": {"log": "The emergency radio spoke in my own voice: 'If you can hear this, I'm still below the town. Don't let them open the second door.' The only way below is the pump house hatch, marked E-2.", "xp": 150}
+   "30": {"log": "The emergency radio spoke in my own voice: 'If you can hear this, I'm still below the town. Don't let them open the second door.' The only way below is the pump house hatch, marked E-2.", "xp": 150},
+   "40": {"log": "I climbed down hatch E-2 into a pump works under the town. The dust on the floor is trodden flat in a narrow line, two abreast. All of Eisenheim was walked through here, and nobody ran. I should follow the line to the stairs marked STAIR 2 and find the way further down.", "xp": 50},
+   "50": {"log": "Under the pump works lies an office: a registry with a waiting hall and a ticket machine, lit and swept as if it had opened this morning. The way further down is the lower access door beside a checkpoint in the staff area, and that door has no power. I need to get it open or find a way round it. The plant room, the staff quarters and the filing rooms are worth searching.", "xp": 100},
+   "60": {"log": "The lower access is open to me. Stair 3 leads down to what the signs call the antechamber. The signs also say: registered persons only.", "xp": 100},
+   "70": {"log": "The lowest level. A hall, a yellow line across the floor, a machine the old staff called the Warden, and behind it a door bigger than any house in Eisenheim. An intercom post stands on my side of the line. I should talk first, or make ready for a hard fight before I cross.", "xp": 100},
+   "80": {"log": "I am standing in front of the First Door. There is a bronze plate on it and a terminal beside it. I should read both.", "xp": 150},
+   "90": {"log": "The First Door will not open for me. It needs three Registrar Seals, Census, Record and Passage, handed out before the war and scattered since. Everyone I know is asleep behind that door, 'in keeping'. The thing that keeps them says it will wait for me. I have to go back up and find the seals.", "xp": 400, "done": true}
   }}
 }

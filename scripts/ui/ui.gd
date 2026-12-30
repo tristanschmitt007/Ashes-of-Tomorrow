@@ -279,16 +279,18 @@ func item_tooltip(inst: Dictionary) -> String:
 		var w := Rules.weapon_of(inst)
 		lines.append("Damage %d-%d %s   AP %d   Range %d" % [w["dmg"][0], w["dmg"][1], w["dtype"], w["ap"], w["range"]])
 		lines.append("Skill: %s%s" % [DB.skills.get(w["skill"], {}).get("name", w["skill"]), ("   Ammo: %s (%d)" % [DB.item(w["ammo"]).get("name", w["ammo"]), w["mag"]]) if String(w["ammo"]) != "" else ""])
+		lines.append_array(Rules.weapon_notes(w))      # weapons agent: burst, piercing, blast, statuses, bonus versus ...
 	if d.has("armor"):
 		var a: Dictionary = d["armor"].get("mods", {})
 		var parts: Array = []
-		for k in a: parts.append("%s %s%s" % [mod_name(k), "+" if float(a[k]) >= 0 else "", str(a[k])])
+		for k in a: parts.append("%s %s%s" % [mod_name(k), "+" if float(a[k]) >= 0 else "", str(snappedf(float(a[k]), 0.1)).trim_suffix(".0")])
 		lines.append(", ".join(parts))
+		lines.append_array(Rules.armor_notes(d))       # weapons agent: armour flags (night vision, eye protection)
 	for af in inst.get("affixes", []):
 		lines.append("* %s: %s" % [DB.affixes.get(af, {}).get("name", af), DB.affixes.get(af, {}).get("desc", "")])
 	if inst.has("cond"): lines.append("Condition %d%%" % int(inst["cond"]))
 	if d.has("desc"): lines.append(d["desc"])
-	lines.append("Weight %.1f   Value %d" % [float(d.get("weight", 0)), Rules.item_value(inst)])
+	lines.append("Weight %.1f   Value %d" % [Rules.item_weight(inst), Rules.item_value(inst)])
 	return "\n".join(lines)
 
 func mod_name(k: String) -> String:

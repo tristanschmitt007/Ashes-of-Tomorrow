@@ -1,0 +1,17 @@
+{
+ "ammo_22": {"name": ".22 rounds", "short": ".22", "type": "ammo", "icon": "ammo_9mm", "weight": 0.005, "value": 1, "desc": "Small-bore target rounds. Cheap, common, and politely lethal."},
+ "ammo_357": {"name": ".357 rounds", "short": ".357", "type": "ammo", "icon": "ammo_357", "weight": 0.015, "value": 5, "desc": "Fat revolver cartridges. Lever guns take them too."},
+ "ammo_45": {"name": ".45 rounds", "short": ".45", "type": "ammo", "icon": "ammo_357", "weight": 0.02, "value": 6, "desc": "Slow, heavy pistol rounds in Directorate grease paper."},
+ "ammo_556": {"name": "5.56 rounds", "short": "5.56", "type": "ammo", "icon": "ammo_rifle", "weight": 0.012, "value": 6, "desc": "Light military rifle rounds on stripper clips."},
+ "ammo_762": {"name": "7.62 belt", "short": "7.62", "type": "ammo", "icon": "ammo_heavy", "weight": 0.025, "value": 7, "desc": "Linked machine-gun rounds. Every fifth tip is painted, though the tracer compound died long ago."},
+ "ammo_50": {"name": ".50 rounds", "short": ".50", "type": "ammo", "icon": "ammo_heavy", "weight": 0.11, "value": 28, "rarity": "uncommon", "desc": "Each one is as long as a hand and costs a week's bread."},
+ "ammo_bolt": {"name": "Crossbow bolts", "short": "bolts", "type": "ammo", "icon": "ammo_rifle", "weight": 0.05, "value": 3, "desc": "Sharpened rod, tin fletching. Half of them can be pulled out and used again by an optimist."},
+ "ammo_nail": {"name": "Framing nails", "short": "nails", "type": "ammo", "icon": "ammo_9mm", "weight": 0.01, "value": 1, "desc": "A coil of collated nails. Also hardened rivets, if the tool is big enough."},
+ "ammo_flare": {"name": "Signal flares", "short": "flares", "type": "ammo", "icon": "ammo_shells", "weight": 0.08, "value": 8, "desc": "Red magnesium cartridges. They burn for half a minute wherever they land."},
+ "ammo_fuel": {"name": "Burner fuel", "short": "fuel", "type": "ammo", "icon": "fuel_can", "weight": 0.3, "value": 9, "desc": "Thickened fuel in half-litre flasks. Do not smoke near it. Do not think about smoking near it."},
+ "ammo_40mm": {"name": "40mm grenades", "short": "40mm", "type": "ammo", "icon": "grenade_frag", "weight": 0.23, "value": 55, "rarity": "uncommon", "desc": "Stubby launcher shells with a soft copper nose."},
+ "ammo_rocket": {"name": "Rockets", "short": "rockets", "type": "ammo", "icon": "launcher", "weight": 2.2, "value": 160, "rarity": "rare", "desc": "Shaped charge, folding fins, a motor that has waited a century to burn for one second."},
+ "ammo_cell": {"name": "Energy cells", "short": "cells", "type": "ammo", "icon": "ammo_cell", "weight": 0.05, "value": 12, "rarity": "uncommon", "desc": "Weapon-grade charge packs, each good for one discharge. Lasers and arc weapons drink them."},
+ "ammo_core": {"name": "Plasma cores", "short": "cores", "type": "ammo", "icon": "battery", "weight": 0.15, "value": 40, "rarity": "rare", "desc": "Sealed fuel ampoules for plasma weapons. Warm to the touch, and they should not be."},
+ "ammo_coil": {"name": "Coil darts", "short": "darts", "type": "ammo", "icon": "ammo_heavy", "weight": 0.03, "value": 30, "rarity": "rare", "desc": "Finned ferrite darts for coil weapons. No powder, no casing, nothing to go wrong except the target."}
+}

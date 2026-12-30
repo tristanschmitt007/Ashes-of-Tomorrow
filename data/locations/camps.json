@@ -1,0 +1,6 @@
+{
+ "rustpit": {"name": "Rustpit", "region": "iron_basin", "x": 486, "y": 566, "type": "camp", "map": "rustpit", "spawn": "from_world", "known": false, "tier": 1, "danger": 3,
+   "desc": "A scrapyard south-east of Eisenheim, walled with crushed cars. Boss Krall's raiders charge a toll at the gate and rob whoever will not pay it somewhere quieter."},
+ "bonefield": {"name": "The Bonefield", "region": "iron_basin", "x": 424, "y": 508, "type": "camp", "map": "bonefield", "spawn": "from_world", "known": false, "tier": 2, "danger": 4,
+   "desc": "A plain of bleached cattle bones around a convoy that never arrived. A clan of Brutes, the Ashborn, keeps its fires here. Travellers say they will talk before they hit, if you talk short."}
+}

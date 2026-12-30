@@ -1,0 +1,38 @@
+{
+  "motorcycle": {
+    "name": "Motorcycle",
+    "desc": "A pre-war two-stroke kept alive with wire, prayer and somebody else's piston rings. Fast, light on fuel, and it goes almost anywhere a goat would.",
+    "speed": 45, "fuel_per_100km": 4.0, "tank": 18, "cargo": 20, "seats": 2,
+    "terrain": {"plain": 1.0, "waste": 0.9, "hills": 0.75, "forest": 0.55, "ruins": 0.5, "swamp": 0.3, "mountain": 0.35, "water": 0.0},
+    "encounter_mult": 0.7, "flee_bonus": 0.3
+  },
+  "car": {
+    "name": "Repaired Car",
+    "desc": "Four doors, three of them original. It needs something close to a road and sulks in mud, but it carries a whole party and their loot.",
+    "speed": 60, "fuel_per_100km": 9.0, "tank": 45, "cargo": 120, "seats": 4,
+    "terrain": {"plain": 1.0, "waste": 0.8, "hills": 0.6, "forest": 0.35, "ruins": 0.4, "swamp": 0.0, "mountain": 0.0, "water": 0.0},
+    "encounter_mult": 0.6, "flee_bonus": 0.3
+  },
+  "armoured_truck": {
+    "name": "Armoured Truck",
+    "desc": "A six-wheeled Directorate hauler under welded plate. Slow, loud and visible from the next valley; nothing short of a mine argues with it.",
+    "speed": 38, "fuel_per_100km": 28.0, "tank": 160, "cargo": 400, "seats": 6,
+    "terrain": {"plain": 1.0, "waste": 0.9, "hills": 0.7, "forest": 0.3, "ruins": 0.5, "swamp": 0.0, "mountain": 0.0, "water": 0.0},
+    "encounter_mult": 0.9, "flee_bonus": 0.1
+  },
+  "rail_cart": {
+    "name": "Rail Cart",
+    "desc": "A flatbed draisine with a coughing little engine. It runs only where the old eastern lines still hold together, but there it never gets lost.",
+    "speed": 35, "fuel_per_100km": 2.5, "tank": 20, "cargo": 150, "seats": 4,
+    "terrain": {"plain": 1.0, "waste": 1.0, "hills": 0.9, "forest": 0.9, "ruins": 0.8, "swamp": 0.7, "mountain": 0.5, "water": 0.0},
+    "regions": ["amber_railway", "ash_plains", "berlin_hollows", "elbe_march", "bohemian_ring"],
+    "encounter_mult": 0.8, "flee_bonus": 0.2
+  },
+  "boat": {
+    "name": "Boat",
+    "desc": "A flat-bottomed river launch with a patched hull. Useless on dry land, at home on the drowned coast and the flooded lowlands.",
+    "speed": 18, "fuel_per_100km": 6.0, "tank": 40, "cargo": 200, "seats": 5,
+    "terrain": {"plain": 0.0, "waste": 0.0, "hills": 0.0, "forest": 0.0, "ruins": 0.0, "swamp": 0.6, "mountain": 0.0, "water": 1.0},
+    "water": true, "encounter_mult": 0.5, "flee_bonus": 0.2
+  }
+}

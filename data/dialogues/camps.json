@@ -1,0 +1,331 @@
+{
+ "rp_gate": {"name": "Schrott", "portrait": "m_raider", "start": [{"if": "flag('rp_gate_pass')", "to": "pass_again"}, {"to": "stop"}],
+  "nodes": {
+   "stop": {"text": [{"if": "flag('rp_toll_up')", "text": "You again. Toll is thirty now. Wasting my time costs extra."}, {"text": "Stop there. This is Rustpit. Toll is twenty tokens a head, iron stays in its holster, and nobody walks past me until I say so. Step through without paying and Bolzen shoots you in the back. He likes backs. So. What do you want?"}],
+    "do": ["set_flag('rp_gate_met')"], "options": [
+     {"text": "Here. Twenty tokens.", "cost": 20, "if": "not flag('rp_toll_up')", "do": ["set_flag('rp_gate_paid')"], "to": "paid"},
+     {"text": "Thirty, then.", "cost": 30, "if": "flag('rp_toll_up')", "do": ["set_flag('rp_gate_paid')"], "to": "paid"},
+     {"text": "Krall sent for me. Go and ask him, if you enjoy interrupting him.", "tag": "LIE", "skill": ["persuasion", 40], "once": true, "do": ["set_flag('rp_gate_bluffed')"], "to": "bluffed", "fail": "bluff_fail", "fail_do": ["set_flag('rp_toll_up')"]},
+     {"text": "Count my rounds. Then count your friends. Then step aside.", "tag": "THREAT", "skill": ["intimidation", 45], "once": true, "do": ["set_flag('rp_gate_scared')"], "to": "scared", "fail": "threat_fail", "fail_do": ["set_flag('rp_toll_up')"]},
+     {"text": "I fix engines. You have a yard full of dead ones.", "skill": ["engineering", 35], "do": ["set_flag('rp_useful')"], "to": "useful"},
+     {"text": "I'm a medic. Somebody in there has a wound going bad. I can smell it from here.", "skill": ["medicine", 40], "do": ["set_flag('rp_useful')"], "to": "useful"},
+     {"text": "What is this place?", "to": "about"},
+     {"text": "ME GO IN. PLEASE.", "dumb": true, "do": ["set_flag('rp_gate_dumb')"], "to": "dumb_in"},
+     {"text": "YOU IN WAY. ME HIT.", "dumb": true, "tag": "ATTACK", "to": "fight"},
+     {"text": "I'm not paying. Draw.", "tag": "ATTACK", "to": "fight"},
+     {"text": "I'll go.", "any": true, "to": "end"}]},
+   "about": {"text": "A scrapyard. Boss Krall's scrapyard. We buy, we sell, we collect the toll on the south track. You are standing on the south track.", "speaker": "Bolzen", "options": [
+     {"text": "Back to business.", "to": "stop"}]},
+   "paid": {"text": "(He counts the tokens twice, moving his lips.) Good. Mess is straight on, Elster buys and sells by the tents, the boss is in the shack with the tin roof. Stay away from the cage and the stash, and we stay friends.", "do": ["set_flag('rp_gate_pass')"], "options": [
+     {"text": "Understood.", "any": true, "to": "end"}]},
+   "bluffed": {"text": "(The two of them look at each other. Nobody at this gate wants to be the one who kept the boss waiting.) ...Shack with the tin roof. If he asks, I searched you.", "do": ["set_flag('rp_gate_pass')"], "options": [
+     {"text": "Naturally.", "to": "end"}]},
+   "bluff_fail": {"text": "Krall doesn't send for people. He has them brought. Nice try. Toll just went up to thirty.", "options": [
+     {"text": "Fine. Let's talk again.", "to": "stop"}, {"text": "I'll go.", "to": "end"}]},
+   "scared": {"text": "(Schrott looks at your hands, then at your eyes, and decides that twenty tokens is not worth finding out.) ...Go on, then. You never talked to me.", "do": ["set_flag('rp_gate_pass')"], "options": [
+     {"text": "I never did.", "to": "end"}]},
+   "threat_fail": {"text": "(Bolzen laughs first. Schrott joins in a moment later, slower, like a door closing.) That's good. Do the voice again. No? Thirty tokens, hero.", "options": [
+     {"text": "Fine. Let's talk again.", "to": "stop"}, {"text": "I'll go.", "to": "end"}]},
+   "useful": {"text": "(He scratches his neck with the machete.) Boss said anyone who can mend things or people comes straight to him, no toll. Shack with the tin roof. Don't make me look stupid.", "do": ["set_flag('rp_gate_pass')"], "options": [
+     {"text": "I'll find it.", "to": "end"}]},
+   "dumb_in": {"text": "Bolzen. Bolzen, look at this one. (They look at you for a while.) ...Go on. No toll. The boss likes a jester, and you can't steal what you can't count. Don't eat anything that is still moving.", "do": ["set_flag('rp_gate_pass')"], "options": [
+     {"text": "THANK YOU, SCRAP MAN.", "dumb": true, "to": "end"}]},
+   "fight": {"text": "(Schrott sighs like a man picking up a shovel.) Bolzen. Wake up.", "do": ["set_flag('rp_alarm')", "start_combat('rustpit')"], "options": [
+     {"text": "[Fight]", "any": true, "to": "end"}]},
+   "pass_again": {"text": "You're counted. Go in, go out, don't make noise.", "options": [
+     {"text": "Right.", "any": true, "to": "end"},
+     {"text": "On second thought: draw.", "tag": "ATTACK", "to": "fight"}]}
+  }},
+
+ "rp_caught": {"name": "Raider", "portrait": "m_raider", "start": "start",
+  "nodes": {
+   "start": {"text": "Hold it. I know every ugly face in this pit, and yours is new. Who let you in?", "options": [
+     {"text": "Schrott did. Go and ask him. He loves being asked.", "tag": "LIE", "skill": ["persuasion", 35], "to": "ok", "fail": "bad"},
+     {"text": "Nobody. Here: the toll, doubled, for the inconvenience.", "cost": 40, "to": "ok"},
+     {"text": "ME CAME THROUGH HOLE.", "dumb": true, "to": "dumb"},
+     {"text": "Nobody. And nobody is going to hear about it.", "tag": "ATTACK", "any": true, "to": "fight"}]},
+   "ok": {"text": "...Fine. But I'm watching you. Mess is over there. Hands off the stash.", "do": ["set_flag('rp_gate_pass')"], "options": [{"text": "Wouldn't dream of it.", "any": true, "to": "end"}]},
+   "bad": {"text": "Schrott is on the gate and you didn't come through the gate. HEY! WALK-IN!", "do": ["set_flag('rp_alarm')", "start_combat('rustpit')"], "options": [{"text": "[Fight]", "any": true, "to": "end"}]},
+   "dumb": {"text": "...What hole? (A long pause.) No. Don't tell me. If I know about a hole I have to tell the boss, and then I have to fix it. You came through the gate. Say it.", "do": ["set_flag('rp_gate_pass')", "set_flag('rp_gate_dumb')"], "options": [{"text": "ME CAME THROUGH GATE.", "dumb": true, "to": "end"}]},
+   "fight": {"text": "WALK-IN! WALK-IN IN THE YARD!", "do": ["set_flag('rp_alarm')", "start_combat('rustpit')"], "options": [{"text": "[Fight]", "any": true, "to": "end"}]}
+  }},
+
+ "rp_krall": {"name": "Krall", "portrait": "m_raider", "start": [{"if": "flag('rp_false_code') and day() > num('rp_false_day')", "to": "burnt"}, {"if": "flag('rp_ilse_free') and not flag('rp_free_settled')", "to": "gone"},
+    {"if": "flag('rp_ilse_dead') and not flag('rp_dead_settled')", "to": "ilse_dead"}, {"if": "flag('rp_tally_taken') and not flag('rp_tally_ok')", "to": "thief"}, {"if": "flag('rp_krall_met')", "to": "hub"}, {"to": "first"}],
+  "nodes": {
+   "first": {"text": [{"if": "flag('rp_useful')", "text": "So you're the one who mends things. Sit. I'm Krall. Everything inside the wall is mine, and I have something that needs mending which is not an engine."},
+      {"if": "flag('rp_gate_dumb')", "text": "They told me a fool had walked in. I collect fools. They are the only honest people left. I'm Krall. This is my pit."},
+      {"text": "You paid, or you lied well enough. Either is fine by me. I'm Krall. Everything inside the wall is mine. Say what you want, and say it short."}],
+    "do": ["set_flag('rp_krall_met')"], "options": [
+     {"text": "What needs mending?", "to": "job"},
+     {"text": "I'm only looking around.", "to": "hub"},
+     {"text": "YOU BOSS? YOU HAVE BIG COAT.", "dumb": true, "to": "hub"}]},
+   "hub": {"text": "Well?", "options": [
+     {"text": "You mentioned work.", "if": "quest('rp_q_leverage') == 0 and alive('rp_ilse') and not flag('rp_ilse_free')", "to": "job"},
+     {"text": "ME WANT WORK.", "dumb": true, "if": "quest('rp_q_leverage') == 0 and alive('rp_ilse') and not flag('rp_ilse_free')", "to": "job"},
+     {"text": "I have your six numbers. [Hand over the combination.]", "if": "has_item('rp_strongbox_code') and quest('rp_q_leverage') >= 10 and not quest_done('rp_q_leverage')", "to": "code"},
+     {"text": "ME HAVE PAPER WITH NUMBERS.", "dumb": true, "if": "has_item('rp_strongbox_code') and quest('rp_q_leverage') >= 10 and not quest_done('rp_q_leverage')", "to": "code"},
+     {"text": "I have your six numbers. [Give him six numbers you made up.]", "tag": "LIE", "skill": ["persuasion", 40], "once": true, "if": "quest('rp_q_leverage') >= 10 and not quest_done('rp_q_leverage')", "to": "code_false", "fail": "code_false_fail"},
+     {"text": "That string of bones on your shelf.", "if": "not flag('rp_tally_ok') and not flag('rp_tally_taken')", "to": "tally"},
+     {"text": "BONES ON WALL PRETTY. ME WANT.", "dumb": true, "if": "not flag('rp_tally_ok') and not flag('rp_tally_taken')", "to": "tally"},
+     {"text": "What do you know about Eisenheim?", "to": "eisenheim"},
+     {"text": "Tell me about the Brutes.", "to": "brutes"},
+     {"text": "I'm done.", "to": "end"},
+     {"text": "BYE BOSS.", "dumb": true, "to": "end"}]},
+   "job": {"text": "There is a woman in my cage. Ilse Brandner, mechanic on the Kreuzweg caravan we stopped at the old weigh station. The Haas woman and her two drivers I am selling back to their town: that is ordinary business, and they are kept somewhere else. This one I keep. She came with the pay chest: six weeks of wages for forty people, steel, with a dial. Dial it wrong and it burns what is inside. She knows the six numbers, and she is being very brave about it. My people have the wrong kind of faces for this. You have a face she has not learnt to hate yet. Get me the numbers. A hundred and twenty tokens, and your face is good at my gate from then on.", "options": [
+     {"text": "I'll get your numbers.", "do": ["quest_set('rp_q_leverage', 10)"], "to": "job_yes"},
+     {"text": "OKAY BOSS. ME ASK LADY.", "dumb": true, "do": ["quest_set('rp_q_leverage', 10)"], "to": "job_yes"},
+     {"text": "And when you have them? What happens to her?", "to": "job_fate"},
+     {"text": "Not my kind of work.", "any": true, "to": "hub"}]},
+   "job_fate": {"text": "Then she is a mouth. I am a businessman: I do not feed mouths that earn nothing. She walks home, without her boots, or the Brutes get a present. I have not decided. Why? Are you buying?", "options": [
+     {"text": "Just asking. I'll get your numbers.", "do": ["quest_set('rp_q_leverage', 10)"], "to": "job_yes"},
+     {"text": "Not my kind of work.", "to": "hub"}]},
+   "job_yes": {"text": "The cage is behind the shack. Talk soft. If she screams I will know you did it the stupid way, and the price goes down.", "options": [
+     {"text": "I'll be back.", "any": true, "to": "end"}]},
+   "code": {"text": "(He reads the receipt once, folds it, and puts it inside his coat, against the skin.) Thirty-one. I would never have guessed thirty-one. OX! Fetch the wheelbarrow. (He counts tokens onto the desk without looking at them.) A hundred and twenty. You are good at my gate.",
+    "do": ["take('rp_strongbox_code')", "give('coin', 120)", "quest_set('rp_q_leverage', 30)", "set_flag('rp_friend')", "set_flag('rp_gate_pass')", "set_flag('rp_ilse_betrayed')", "karma_add(-10)"], "options": [
+     {"text": "[Take the money.]", "if": "quest('rp_q_cage') > 0", "do": ["quest_set('rp_q_cage', 91)"], "to": "end"},
+     {"text": "[Take the money.]", "any": true, "if": "quest('rp_q_cage') == 0", "to": "end"},
+     {"text": "ME RICH!", "dumb": true, "if": "quest('rp_q_cage') > 0", "do": ["quest_set('rp_q_cage', 91)"], "to": "end"}]},
+   "code_false": {"text": "(He reads your six numbers, and his lips move.) Hm. Sixty now. The other sixty when the lid is up. I am a careful man. I will dial it tonight, after supper.",
+    "do": ["give('coin', 60)", "quest_set('rp_q_leverage', 40)", "set_flag('rp_false_code')", "set_flag('rp_false_day', day())"], "options": [
+     {"text": "Careful is good. [Leave. Quickly.]", "to": "end"}]},
+   "code_false_fail": {"text": "(He looks at the numbers, then at you, for a long time.) A caravan mechanic writes her sevens with a bar through them. You wrote these on the way here. Get out. Come back with hers, or do not come back.", "options": [
+     {"text": "[Leave.]", "to": "end"}]},
+   "tally": {"text": "Brute bookkeeping. One bone for every dead one, they say. My boys took it off one of their pickers on the road. While it hangs on my shelf, the big ones think twice before they walk down here: it is worth more to me than bones. Why?", "options": [
+     {"text": "Sell it to me.", "cost": 120, "do": ["set_flag('rp_tally_ok')"], "to": "tally_ok"},
+     {"text": "It only protects you until they come for it. Sixty, and your problem leaves with me.", "skill": ["trading", 45], "cost": 60, "do": ["set_flag('rp_tally_ok')"], "to": "tally_ok"},
+     {"text": "You owe me for six numbers. I'll take the bones.", "if": "flag('rp_friend')", "do": ["set_flag('rp_tally_ok')"], "to": "tally_ok"},
+     {"text": "ME GIVE SHINY. YOU GIVE BONES.", "dumb": true, "cost": 40, "do": ["set_flag('rp_tally_ok')"], "to": "tally_ok"},
+     {"text": "Forget it.", "any": true, "to": "hub"}]},
+   "tally_ok": {"text": "Take it off the shelf yourself. I am not touching the thing again. It rattles at night, and there is no draught in here.", "options": [{"text": "Done.", "any": true, "to": "hub"}]},
+   "thief": {"text": "You have my bones in your pack. I can hear them. Nobody takes from my shelf.", "options": [
+     {"text": "Then I am buying them. Here.", "cost": 120, "do": ["set_flag('rp_tally_ok')"], "to": "tally_ok"},
+     {"text": "The Brutes know where it hangs. I am carrying your trouble out of the door for you.", "tag": "LIE", "skill": ["persuasion", 50], "do": ["set_flag('rp_tally_ok')"], "to": "tally_ok", "fail": "thief_fight"},
+     {"text": "BONES WANTED TO COME WITH ME.", "dumb": true, "do": ["set_flag('rp_tally_ok')"], "to": "thief_dumb"},
+     {"text": "Come and take them back.", "tag": "ATTACK", "any": true, "to": "thief_fight"}]},
+   "thief_dumb": {"text": "(Krall opens his mouth, closes it again.) ...It rattles at you too? Then it is yours. Take it far away. Ox, he was never here.", "options": [{"text": "BYE BOSS.", "dumb": true, "to": "end"}]},
+   "thief_fight": {"text": "OX!", "do": ["set_flag('rp_alarm')", "start_combat('rustpit')"], "options": [{"text": "[Fight]", "any": true, "to": "end"}]},
+   "gone": {"text": "The cage is empty. A funny thing. It was full before you came to my pit.", "do": ["set_flag('rp_free_settled')"], "options": [
+     {"text": "Look at your west fence. There is a hole a child could find. Your own people left it there.", "tag": "LIE", "skill": ["persuasion", 50], "to": "gone_ok", "fail": "gone_fight"},
+     {"text": "She is gone and so are the numbers. A hundred and fifty, for the trouble.", "cost": 150, "to": "gone_paid"},
+     {"text": "LADY WENT FOR WALK.", "dumb": true, "to": "gone_dumb"},
+     {"text": "Yes. I let her out.", "tag": "ATTACK", "any": true, "to": "gone_fight"}]},
+   "gone_ok": {"text": "(He is very still for a moment.) A hole. In MY fence. OX! Who parked that wreck on the west side? Bring him. Bring a hammer. (To you, without looking:) Out.", "options": [{"text": "[Leave.]", "to": "end"}]},
+   "gone_paid": {"text": "(He weighs the tokens.) A hundred and fifty for a mechanic and six numbers I never had. I have made worse trades. Do not come back with empty hands.", "options": [{"text": "[Leave.]", "to": "end"}]},
+   "gone_dumb": {"text": "Ox. Was it him? (He looks at you. You smile.) ...No. Look at him. It was not him. Find me the one who left the door.", "options": [{"text": "BYE BOSS.", "dumb": true, "to": "end"}]},
+   "gone_fight": {"text": "Then you owe me one mechanic. I will take it in meat. OX!", "do": ["set_flag('rp_alarm')", "start_combat('rustpit')"], "options": [{"text": "[Fight]", "any": true, "to": "end"}]},
+   "ilse_dead": {"text": "The mechanic is dead. Dead people cannot count to six.", "do": ["set_flag('rp_dead_settled')"], "options": [
+     {"text": "I got the numbers out of her first.", "if": "has_item('rp_strongbox_code')", "to": "hub"},
+     {"text": "Then the chest stays shut.", "if": "quest('rp_q_leverage') > 0 and not has_item('rp_strongbox_code')", "do": ["quest_set('rp_q_leverage', 91)"], "to": "hub"},
+     {"text": "Not my problem.", "any": true, "if": "quest('rp_q_leverage') == 0 or has_item('rp_strongbox_code')", "to": "hub"},
+     {"text": "LADY SLEEPING. VERY SLEEPING.", "dumb": true, "if": "quest('rp_q_leverage') > 0 and not has_item('rp_strongbox_code')", "do": ["quest_set('rp_q_leverage', 91)"], "to": "hub"}]},
+   "burnt": {"text": "I dialled your six numbers after supper. (His left hand is bandaged to the elbow.) The pay burnt white for an hour. Forty people's wages, and the smell is still in my coat. OX. Shut the door.", "do": ["set_flag('rp_alarm')", "start_combat('rustpit')"], "options": [
+     {"text": "[Fight]", "any": true, "to": "end"}]},
+   "eisenheim": {"text": "Your town. We were out on other business that night, and my lookout had it in his glass when the clocks stopped. He says the lamps stayed on and nobody came out. He says he heard something like a big door, far down. I rob the living. I do not send my people into a place that can swallow two hundred and leave the washing on the line.", "options": [
+     {"text": "A door. Underground.", "to": "eisenheim2"}, {"text": "Enough.", "any": true, "to": "hub"}]},
+   "eisenheim2": {"text": "That is what he said, and he does not drink on watch. Ask the Brutes if you want old stories about what is under the Basin. They were here before any of us, and they forget nothing. They write it on bones.", "do": ["discover('bonefield')"], "options": [
+     {"text": "Thanks.", "any": true, "to": "hub"}]},
+   "brutes": {"text": [{"if": "flag('bf_tally_returned')", "text": "The Ashborn have their bones back, I hear. Carried up there by somebody with small feet. So now nothing keeps them off my wall except good manners. I will remember who did that."},
+      {"text": "The Ashborn. Big, grey, slow, and not half as stupid as they let you think. They camp in the Bonefield, north-west, past your town. They do not raid. They do not need to. I leave them alone and I keep something of theirs on my shelf so they return the favour."}],
+    "do": ["discover('bonefield')"], "options": [{"text": "I see.", "any": true, "to": "hub"}]}
+  }},
+
+ "rp_ilse": {"name": "Ilse Brandner", "portrait": "f_villager", "start": [{"if": "flag('rp_cage_open')", "to": "open"}, {"if": "flag('rp_ilse_met')", "to": "hub"}, {"to": "first"}],
+  "nodes": {
+   "first": {"text": "Don't look at me when you talk. Look at the fire, like you are bored. ...You are not one of his. Your boots are wrong: somebody mended them. Ilse Brandner, mechanic, Haas caravan, Kreuzweg. In this cage since the night they took the wagons. Jette Haas and the two drivers he is selling back to the town for three hundred. I am not on that bill. Whatever Krall told you, the short version is that I know six numbers and he does not.", "do": ["set_flag('rp_ilse_met')"], "options": [
+     {"text": "What six numbers?", "to": "numbers"},
+     {"text": "How do I get you out?", "to": "out"},
+     {"text": "WHY LADY IN BOX?", "dumb": true, "to": "dumb"},
+     {"text": "I can't help you.", "any": true, "to": "end"}]},
+   "dumb": {"text": "(She studies you with her one good eye, and something in her shoulders comes down.) ...Because the lady knows numbers, and the bad man wants them. You are not going to remember six numbers, are you. Good. That makes you the only safe person in this yard. Can you open a lock? Or find a key?", "options": [
+     {"text": "ME FIND KEY. WHERE KEY?", "dumb": true, "to": "out"},
+     {"text": "ME GO NOW.", "dumb": true, "to": "end"}]},
+   "hub": {"text": "The fire. Look at the fire.", "options": [
+     {"text": "Tell me about the six numbers.", "to": "numbers"},
+     {"text": "How do I get you out?", "if": "quest('rp_q_cage') == 0", "to": "out"},
+     {"text": "WHERE KEY AGAIN?", "dumb": true, "to": "out"},
+     {"text": "Krall sent me to get the combination out of you.", "if": "quest('rp_q_leverage') >= 10", "to": "sent"},
+     {"text": "Give me the numbers now. If this goes wrong, at least they get out of Rustpit.", "skill": ["persuasion", 45], "once": true, "if": "not flag('rp_code_given')", "to": "code_now", "fail": "code_no"},
+     {"text": "The numbers. Or I tell Krall you offered to sell them to me.", "tag": "THREAT", "skill": ["intimidation", 40], "once": true, "if": "not flag('rp_code_given')", "do": ["karma_add(-5)", "set_flag('rp_ilse_threatened')"], "to": "code_now", "fail": "code_no"},
+     {"text": "Later.", "any": true, "to": "end"}]},
+   "numbers": {"text": "Company pay chest number four. Six weeks of wages for forty people, steel, with a dial and a thermite charge for wrong guesses. He hauled it here in a wheelbarrow and has been afraid of it ever since. The day he has the numbers I am a mouth to feed. So I have forgotten them. Very firmly.", "options": [
+     {"text": "How do I get you out?", "to": "out"}, {"text": "I'll think about it.", "any": true, "to": "end"}]},
+   "sent": {"text": "Of course he did. A new face and a kind voice. And what did he say happens to me afterwards? ...He did not say. There is your answer.", "options": [
+     {"text": "Then let's talk about getting you out instead.", "to": "out"}, {"text": "I'll think about it.", "any": true, "to": "end"}]},
+   "out": {"text": "The padlock key is in the footlocker in his shack, and Krall sleeps light. Or the lock picks, if you have the hands. After that I do not go near the gate: there is a hole in the west fence, behind the wreck they parked there to hide it from the boss. At night, or with someone who knows how to be quiet, I am gone in a minute. In daylight, across the open yard... I would rather not find out.", "options": [
+     {"text": "I'll get you out.", "do": ["quest_set('rp_q_cage', 10)"], "to": "deal"},
+     {"text": "ME GET LADY OUT OF BOX.", "dumb": true, "do": ["quest_set('rp_q_cage', 10)"], "to": "deal"},
+     {"text": "What's in it for me?", "to": "reward"},
+     {"text": "I have to go.", "any": true, "to": "end"}]},
+   "reward": {"text": "The numbers. The chest stands in his stash. Once I am through that fence I do not care who opens it, so long as it is not him. And Kreuzweg pays its debts. Ask for me at the caravan yard.", "options": [
+     {"text": "I'll get you out.", "do": ["quest_set('rp_q_cage', 10)"], "to": "deal"}, {"text": "I have to go.", "any": true, "to": "end"}]},
+   "deal": {"text": "Then stop standing here. People who stand at the cage get remembered.", "options": [{"text": "[Leave.]", "any": true, "to": "end"}]},
+   "code_no": {"text": "No. You get the numbers when I am through the fence. Not before. I have had nothing to do in here but think about the order of things.", "options": [{"text": "All right.", "to": "hub"}]},
+   "code_now": {"text": [{"if": "flag('rp_ilse_threatened')", "text": "(She looks at you for a long moment, and then writes, fast, on the back of a toll receipt.) There. Now you are exactly like him, only cheaper."},
+      {"text": "(She thinks. Then she writes, fast, on the back of a toll receipt, and pushes it through the wire.) Thirty-one, seven, the rest is there. Left, right, left. Now it is your neck as well as mine."}],
+    "do": ["give('rp_strongbox_code')", "set_flag('rp_code_given')"], "options": [
+     {"text": "[Pocket the receipt.]", "if": "quest('rp_q_leverage') >= 10", "do": ["quest_set('rp_q_leverage', 20)"], "to": "end"},
+     {"text": "[Pocket the receipt.]", "if": "quest('rp_q_leverage') < 10", "to": "end"}]},
+   "open": {"text": "It is open. Don't hold the door like a gentleman. Watch the yard. Tell me when.", "options": [
+     {"text": "Now. Stay in my shadow.", "tag": "NIGHT or Stealth 40", "if": "night() or check('stealth', 40)", "to": "quiet"},
+     {"text": "LADY GO NOW. QUIET LIKE MOUSE.", "dumb": true, "if": "night() or check('stealth', 40)", "to": "quiet"},
+     {"text": "Go. Run for the fence.", "to": "loud"},
+     {"text": "LADY RUN!", "dumb": true, "to": "loud"},
+     {"text": "Not yet. Wait.", "any": true, "to": "end"}]},
+   "quiet": {"speaker": "", "text": "She goes along the scrap wall like a cat along a shelf, and you walk between her and the fires. Nobody looks up. At the parked wreck she stops and grips your arm, hard.", "options": [
+     {"text": "[She pushes a folded receipt into your hand.]", "if": "not flag('rp_code_given')", "do": ["give('rp_strongbox_code')", "set_flag('rp_code_given')"], "to": "gone_q"},
+     {"text": "[She nods once.]", "if": "flag('rp_code_given')", "to": "gone_q"}]},
+   "gone_q": {"text": "Don't let him be the one who opens it. And if you ever come through Kreuzweg: the caravan yard. Ask for Brandner. (Then she is through the fence, and gone between the wrecks.)", "do": ["set_flag('rp_ilse_free')", "remove_actor('rp_ilse')", "quest_set('rp_q_cage', 30)", "karma_add(10)"], "options": [
+     {"text": "[Leave.]", "if": "quest('rp_q_leverage') >= 10", "do": ["quest_set('rp_q_leverage', 92)"], "to": "end"},
+     {"text": "[Leave.]", "if": "quest('rp_q_leverage') < 10", "to": "end"}]},
+   "loud": {"speaker": "", "text": "She runs. She is fast, for somebody who has sat folded up in a cage. Halfway across the yard she throws something small and white back at you. Then a scav at the mess stands up with his mouth full and points.", "options": [
+     {"text": "[Catch the folded receipt.]", "if": "not flag('rp_code_given')", "do": ["give('rp_strongbox_code')", "set_flag('rp_code_given')"], "to": "gone_l"},
+     {"text": "[It is only a pebble. A goodbye.]", "if": "flag('rp_code_given')", "to": "gone_l"}]},
+   "gone_l": {"speaker": "", "text": "THE DIAL-WOMAN! THE CAGE! Every head in Rustpit turns: first to the fence, where she is already gone, and then to you.", "do": ["set_flag('rp_ilse_free')", "set_flag('rp_free_settled')", "remove_actor('rp_ilse')", "quest_set('rp_q_cage', 30)", "karma_add(10)", "set_flag('rp_alarm')"], "options": [
+     {"text": "[Fight]", "if": "quest('rp_q_leverage') >= 10", "do": ["quest_set('rp_q_leverage', 92)", "start_combat('rustpit')"], "to": "end"},
+     {"text": "[Fight]", "if": "quest('rp_q_leverage') < 10", "do": ["start_combat('rustpit')"], "to": "end"}]}
+  }},
+
+ "rp_elster": {"name": "Elster", "portrait": "m_raider", "start": [{"if": "not flag('rp_gate_pass')", "to": "nopass"}, {"to": "hub"}],
+  "nodes": {
+   "nopass": {"text": "I don't know you, and I don't sell to people the gate has not counted. Go away before somebody else notices you.", "options": [{"text": "[Leave.]", "any": true, "to": "end"}]},
+   "hub": {"text": "Elster. I buy, I sell, I do not ask. Looking is free. Touching is a purchase.", "options": [
+     {"text": "Show me what you have.", "to": "barter"},
+     {"text": "SHINY!", "dumb": true, "to": "barter"},
+     {"text": "Who is the woman in the cage?", "to": "cage"},
+     {"text": "Is there a quiet way out of this place?", "cost": 10, "once": true, "do": ["set_flag('rp_hole_known')"], "to": "hole"},
+     {"text": "Nothing today.", "any": true, "to": "end"}]},
+   "cage": {"text": "Caravan mechanic. The boss thinks she is worth a chest of wages. The padlock on that cage cost more than anything else in Rustpit, and the key sleeps in his footlocker. I only mention it because you look like somebody who collects facts.", "options": [{"text": "I do.", "any": true, "to": "hub"}]},
+   "hole": {"text": "(The tokens vanish.) West fence. Behind the wreck that is parked a little too neatly. I use it when I do not want the gate counting what I carry. You did not hear it from me, and if the boss finds it, I heard it from you.", "options": [{"text": "Fair.", "any": true, "to": "hub"}]}
+  }},
+
+ "bf_sentry": {"name": "Lugg", "portrait": "brute", "start": [{"if": "flag('bf_guest')", "to": "again"}, {"to": "stop"}],
+  "nodes": {
+   "stop": {"text": "Stop. Small one. This is Bonefield. Ashborn ground. You walk on our dead. Why?", "options": [
+     {"text": "I want to speak with your chief.", "to": "chief"},
+     {"text": "I came to trade. I carry things your clan cannot make.", "skill": ["persuasion", 30], "do": ["set_flag('bf_trade_ok')"], "to": "trade", "fail": "trade_no"},
+     {"text": "They say the Ashborn respect strength. I came to be tested.", "attr": ["STR", 7], "do": ["set_flag('bf_challenger')"], "to": "strong", "fail": "weak"},
+     {"text": "What are you?", "to": "what"},
+     {"text": "ME FRIEND. YOU BIG!", "dumb": true, "do": ["set_flag('bf_dumb_friend')"], "to": "dumb"},
+     {"text": "WHY SO MANY BONES?", "dumb": true, "to": "dumb_bones"},
+     {"text": "Out of my way, freak.", "tag": "ATTACK", "to": "fight"},
+     {"text": "I'm leaving.", "any": true, "to": "end"}]},
+   "chief": {"text": "Chief talks to who he wants. You go in. Hands empty. Touch no bone that has a mark. Touch no hoard. Then nobody hits. Chief sits at the car-chair, north, between the two fires.", "do": ["set_flag('bf_guest')"], "options": [{"text": "Hands empty. Understood.", "any": true, "to": "end"}]},
+   "trade": {"text": "Hm. Picker likes small-people things. He is by the big wagons on the road. Go in. Hands empty. Touch no hoard.", "do": ["set_flag('bf_guest')"], "options": [{"text": "Thank you.", "any": true, "to": "end"}]},
+   "trade_no": {"text": "Small ones always say trade. Then things are gone in the morning. No. Say a true reason.", "options": [{"text": "[Start again.]", "to": "stop"}]},
+   "strong": {"text": "(He looks at your arms the way a butcher looks at a carcass, and grunts, not unkindly.) Maybe. Drum is in the ring of stones. Ask him. If you still stand after, chief will hear you. Go in.", "do": ["set_flag('bf_guest')"], "options": [{"text": "I'll find him.", "any": true, "to": "end"}]},
+   "weak": {"text": "(He looks at your arms. He keeps looking. The runt beside him starts to giggle and is cuffed for it.) No. But funny. Say a true reason.", "options": [{"text": "[Start again.]", "to": "stop"}]},
+   "what": {"text": "Ashborn. You say Brutes. We drove the cattle on this road when the ash fell. Cattle died in one day. We did not. Ash made us more. That is all. Why are you here?", "options": [{"text": "[Go on.]", "any": true, "to": "stop"}]},
+   "dumb": {"text": "(Lugg blinks, slowly.) ...Yes. Big. You small. But you talk straight. Small ones talk round and round, like flies on meat. You talk like clan. Come. Eat at the fire. Chief will like you. Touch no hoard, friend. Hoard is not for friends either.", "do": ["set_flag('bf_guest')"], "options": [{"text": "ME EAT!", "dumb": true, "to": "end"}]},
+   "dumb_bones": {"text": "Cows. Old. All died on one day, when ash fell. We keep them tidy. (He nods, slowly.) Good question. Small ones never ask. They only look sick.", "options": [{"text": "ME FRIEND. YOU BIG!", "dumb": true, "do": ["set_flag('bf_dumb_friend')"], "to": "dumb"}, {"text": "ME GO.", "dumb": true, "to": "end"}]},
+   "fight": {"text": "(Lugg sighs. It sounds like a tyre going down.) Runt. Fetch the others.", "do": ["set_flag('bf_hostile')", "start_combat('bonefield')"], "options": [{"text": "[Fight]", "any": true, "to": "end"}]},
+   "again": {"text": "You again. Rules same. Hands empty. Touch no hoard.", "options": [
+     {"text": "Understood.", "any": true, "to": "end"},
+     {"text": "I have changed my mind about you people.", "tag": "ATTACK", "to": "fight"}]}
+  }},
+
+ "bf_hask": {"name": "Hask Bonecounter", "portrait": "brute_chief", "start": [{"if": "has_item('bf_tally') and not quest_done('bf_q_count')", "to": "tally_back"}, {"if": "flag('bf_hask_met')", "to": "hub"}, {"to": "first"}],
+  "nodes": {
+   "first": {"text": [{"if": "flag('bf_duel_won')", "text": "You put Drum on the ground. I watched. I am Hask. I count the bones, so I am chief. You have my ear. Both, even."},
+      {"if": "flag('bf_dumb_friend')", "text": "Lugg says you talk straight. Good. I am Hask. I count the bones, so I am chief. Sit. Not there. That one is my mother."},
+      {"text": "Small one. I am Hask. I count the bones, so I am chief. You have until the fat burns down on that fire. Talk short."}],
+    "do": ["set_flag('bf_hask_met')"], "options": [
+     {"text": "[Go on.]", "to": "hub"},
+     {"text": "HELLO BIG CHIEF.", "dumb": true, "to": "hub"}]},
+   "hub": {"text": "Speak.", "options": [
+     {"text": "Who are the Ashborn?", "to": "ashborn"},
+     {"text": "Why do you count bones?", "to": "count"},
+     {"text": "I come from Eisenheim. Everybody there vanished in a single night.", "if": "not flag('bf_cold_doors') and (flag('bf_respect') or quest_done('bf_q_count'))", "to": "doors"},
+     {"text": "I come from Eisenheim. Everybody there vanished in a single night.", "if": "not flag('bf_cold_doors') and not (flag('bf_respect') or quest_done('bf_q_count'))", "to": "doors_no"},
+     {"text": "WHERE MY PEOPLE GO? TOWN EMPTY.", "dumb": true, "if": "not flag('bf_cold_doors')", "to": "doors_dumb"},
+     {"text": "Tell me again about the cold doors.", "any": true, "if": "flag('bf_cold_doors')", "to": "doors3"},
+     {"text": "Is there something I can do for the clan?", "if": "quest('bf_q_count') == 0", "to": "quest"},
+     {"text": "ME HELP BIG CHIEF?", "dumb": true, "if": "quest('bf_q_count') == 0", "to": "quest"},
+     {"text": "I want to trade with your clan.", "attr": ["CHA", 6], "if": "not flag('bf_trade_ok')", "do": ["set_flag('bf_trade_ok')"], "to": "trade_ok", "fail": "trade_no"},
+     {"text": "I want to stand in the ring against your champion.", "if": "not flag('bf_duel_started')", "do": ["set_flag('bf_challenger')"], "to": "duel"},
+     {"text": "ME FIGHT DRUM!", "dumb": true, "if": "not flag('bf_duel_started')", "do": ["set_flag('bf_challenger')"], "to": "duel"},
+     {"text": "I came for your head.", "tag": "ATTACK", "to": "fight"},
+     {"text": "I'll go.", "to": "end"},
+     {"text": "BYE BIG CHIEF.", "dumb": true, "to": "end"}]},
+   "ashborn": {"text": "We were people of the cattle road. Drivers. Butchers. Ash fell, the herd died in one day, we did not. We grew. Small ones say curse. We say the ash chose who to keep. You call us Brutes because we are big and you are afraid. Fine. Fear is a cheap fence.", "options": [{"text": "[Go on.]", "any": true, "to": "hub"}]},
+   "count": {"text": "Every bone is one who died. I scratch the mark. I keep the name. When I die the next chief learns all of it, or is not chief. Thinking is the hard work here, small one. Hitting, any runt can do.", "options": [{"text": "[Go on.]", "any": true, "to": "hub"}]},
+   "doors_no": {"text": "Iron town. Hm. I know a thing about iron town. An old thing. It is not for strangers. Stand in the ring with Drum and stay standing. Or bring back what the scrap men took from us. Then I tell.", "options": [
+     {"text": "My people are gone, Hask. All of them. You count your dead so they are not lost. Help me count mine.", "skill": ["persuasion", 55], "to": "doors", "fail": "doors_no2"},
+     {"text": "Then I will earn it.", "any": true, "to": "hub"}]},
+   "doors_no2": {"text": "Good words. Small ones are good at words. Earn it.", "options": [{"text": "[Go on.]", "to": "hub"}]},
+   "doors": {"text": "Iron town. You call it Eisenheim. Listen, then. Under iron town are doors. Cold doors. Cold comes off them like off river ice. In the long winter after the ash, my mother's mother's people went there. Hungry. They knocked. A voice came out of the wall. A polite voice. It counted them. All of them, by name. Names they had not told it. Then it said: 'You are not on the list. Your absence has been noted.' The door stayed shut. Half the clan died on that step. That is the knot in the Long Count.", "options": [
+     {"text": "A voice that counts people?", "to": "doors2"}]},
+   "doors2": {"text": "It counts. I count. Maybe that is why I do not like it. I count the dead, so they are not lost. It counts the living. Why does a thing count the living, small one? Think on that. I have, for thirty winters, and I do not like where the thinking goes.", "options": [
+     {"text": "Has anything changed there lately?", "to": "doors3"}]},
+   "doors3": {"text": "The ground hums over there. It always did. Hurlers feel it in their feet when the wind is wrong. Some nights ago the hum stopped, for one breath. Then it came back, deeper. In the morning Picker stood on the ridge and saw your town: lamps on, nobody. So the polite voice opened its door after all. Not for us. For yours. One more thing the old ones kept: the voice asked them for marks. Three marks, pressed in metal. 'Present three seals.' They had no seals. They had hunger. If you go down there, bring what it asks for. It does not open for knocking.",
+    "do": ["set_flag('bf_cold_doors')", "note('Hask Bonecounter of the Ashborn: under Eisenheim are cold doors and a polite voice that counts people by name. It turned his ancestors away (not on the list) and asked for three seals. The hum under the town stopped for a moment on the night everybody vanished.')"], "options": [
+     {"text": "Thank you, Hask.", "any": true, "to": "hub"}]},
+   "doors_dumb": {"text": "(Hask leans down until his face fills the sky, and speaks slowly, the way he would to a runt he likes.) I tell you so you keep it. Under your town: big cold doors. Behind doors: a voice. Voice counts people, like I count bones. Long ago it would not let my people in. Now it took your people in. All of them. One night. It wants three metal marks before it opens. Seals. Find three seals, the door opens. And keep this one, it is the important one: the voice is polite. Polite is not kind.", "do": ["set_flag('bf_respect')"], "options": [
+     {"text": "POLITE IS NOT KIND. ME KEEP IT.", "dumb": true, "to": "doors3"}]},
+   "quest": {"text": "You want a thing from me, do a thing for me. Scrap men. South-east, in the pit where the dead cars are. They caught Picker on the road and took the Long Count: a string of bones, a mark on each. Every Ashborn who died since the ash. Their boss hangs it on his wall like a rat skin. Without it I cannot count, and a chief who cannot count is only a big one with a cleaver. Bring it back. Buy it, steal it, take it off his corpse. I do not care which.", "options": [
+     {"text": "I'll bring it back.", "do": ["quest_set('bf_q_count', 10)", "discover('rustpit')"], "to": "quest_yes"},
+     {"text": "ME BRING BONES BACK!", "dumb": true, "do": ["quest_set('bf_q_count', 10)", "discover('rustpit')"], "to": "quest_yes"},
+     {"text": "Not now.", "any": true, "to": "hub"}]},
+   "quest_yes": {"text": "Then go. The scrap men take a toll at their gate. Small ones and their tolls. Do not let them count you too many times.", "options": [{"text": "[Go on.]", "any": true, "to": "hub"}]},
+   "tally_back": {"text": "(He takes the string in both hands and runs it through his fingers, bone by bone. His lips move. It takes a long time, and nobody around the fires makes a sound.) ...All here. Even the knot. Now you are counted too, small one. Not on the string. In here. (He taps his skull with a finger like a hammer handle.) Picker! Bring the good blade. And meat. Ask what you want.",
+    "do": ["take('bf_tally')", "quest_set('bf_q_count', 30)", "set_flag('bf_hask_met')", "set_flag('bf_respect')", "set_flag('bf_guest')", "set_flag('bf_trade_ok')", "set_flag('bf_tally_returned')", "give('leather', 4)", "give('meat_dried', 4)", "give_random('sword_scrap', 'rare')", "karma_add(5)"], "options": [
+     {"text": "It belongs with you.", "to": "hub"},
+     {"text": "BONES HOME NOW.", "dumb": true, "to": "hub"}]},
+   "trade_ok": {"text": "You have a face that swaps well. Fine. Picker trades, by the wagons. Tell him Hask said yes. If you cheat him, he tells me, and then we talk again, shorter.", "options": [{"text": "[Go on.]", "to": "hub"}]},
+   "trade_no": {"text": "No. You have a face that takes. Do a thing for the clan first.", "options": [{"text": "[Go on.]", "to": "hub"}]},
+   "duel": {"text": "Ring is there. Drum is in it. It goes to the ground: clubs, fists, your little fire-stick, I do not care. Nobody else steps in. If you stand after, you are heard here. If you do not stand, I scratch a small mark on a small bone. Go and tell him.", "options": [{"text": "[Go on.]", "any": true, "to": "hub"}]},
+   "fight": {"text": "(Hask stands up. It takes a while, and there is more of him every moment.) Then come and get it.", "do": ["set_flag('bf_hostile')", "start_combat('bonefield')"], "options": [{"text": "[Fight]", "any": true, "to": "end"}]}
+  }},
+
+ "bf_drum": {"name": "Drum", "portrait": "brute", "start": [{"if": "flag('bf_duel_started')", "to": "ring"}, {"to": "first"}],
+  "nodes": {
+   "first": {"text": "Drum. (He hits his chest. It sounds like one.) You want ring? Or you want talk? Drum is bad at talk.", "options": [
+     {"text": "The ring. You and me.", "attr": ["STR", 6], "if": "not flag('bf_challenger')", "to": "ready", "fail": "small"},
+     {"text": "The chief knows. The ring. You and me.", "if": "flag('bf_challenger')", "to": "ready"},
+     {"text": "ME FIGHT YOU! ME STRONG!", "dumb": true, "to": "ready_dumb"},
+     {"text": "What are the rules?", "to": "rules"},
+     {"text": "Never mind.", "any": true, "to": "end"}]},
+   "rules": {"text": "One rule. Nobody else steps in. Ends when one does not get up. Drum always got up.", "options": [{"text": "[Go on.]", "to": "first"}]},
+   "small": {"text": "(Drum looks at your arms for a long moment. Then, very gently, he pats you on the head.) No. You break. Chief gets angry when small ones break in his ring. Eat more. Or ask chief.", "options": [{"text": "[Leave.]", "to": "end"}]},
+   "ready_dumb": {"text": "HAH! (It is the first time you have heard a Brute laugh. Birds leave the dead trees.) Small one has big heart and no fear. Like clan. Good. Come.", "options": [{"text": "[Go on.]", "dumb": true, "to": "ready"}]},
+   "ready": {"text": "(Around the fires the talking stops. Brutes drift over and sit down outside the stones, one by one, like boulders settling. Drum rolls his shoulders.) Ready when small one is ready.", "options": [
+     {"text": "[Step into the ring.]", "tag": "FIGHT", "any": true, "do": ["set_flag('bf_duel_started')", "start_combat('bf_duel')"], "to": "end"},
+     {"text": "Wait. Not yet.", "any": true, "to": "end"}]},
+   "ring": {"text": "Not finished. Drum is up. You are up. So.", "options": [
+     {"text": "[Step into the ring.]", "tag": "FIGHT", "any": true, "do": ["start_combat('bf_duel')"], "to": "end"},
+     {"text": "Later.", "any": true, "to": "end"}]}
+  }},
+
+ "bf_vey": {"name": "Ash-Mother Vey", "portrait": "brute", "start": "start",
+  "nodes": {
+   "start": {"text": "(She does not turn round. The bird bones in her hair click.) You smell of doors, small one.", "options": [
+     {"text": "What do you mean, I smell of doors?", "to": "doors"},
+     {"text": "ME SMELL? ME WASHED. LAST MONTH.", "dumb": true, "to": "doors"},
+     {"text": "Can you treat wounds?", "if": "flag('bf_respect') or flag('bf_dumb_friend')", "to": "heal"},
+     {"text": "Can you treat wounds? I can pay.", "cost": 15, "if": "not (flag('bf_respect') or flag('bf_dumb_friend'))", "to": "heal"},
+     {"text": "ME HURT. FIX?", "dumb": true, "to": "heal"},
+     {"text": "What goes into your pitch pots?", "skill": ["medicine", 40], "once": true, "do": ["train('medicine', 2)"], "to": "pitch"},
+     {"text": "Nothing. Forgive the disturbance.", "any": true, "to": "end"}]},
+   "doors": {"text": "Cold iron. Old air. Paper. It is on you like smoke is on me. You were near the cold doors under the iron town, or they were near you, long ago, when you were small-small. It does not wash off. It marks what it has counted. Ask Hask. He keeps the story. I only keep the smell.", "options": [{"text": "[Go on.]", "any": true, "to": "start"}]},
+   "heal": {"text": "Sit. Hold still. This stings. (It does. She packs the worst of it with something grey that smells of pine tar and old cellars, and binds it with sinew.) There. Do not pick at it.", "do": ["heal(25)", "cure('bleeding')", "add_time(1)", "sfx('heal')"], "options": [{"text": "Thank you.", "any": true, "to": "end"}]},
+   "pitch": {"text": "Hm. A small one who asks before sniffing. Pine tar. Tallow. Ash of bitterroot, so it clings. A spoon from the glow barrel, so it burns in rain. The same paste, without the barrel, closes a wound. Everything that kills also mends, if you change one thing. Remember which thing.", "options": [{"text": "I will.", "to": "start"}]}
+  }},
+
+ "bf_picker": {"name": "Nokk the Picker", "portrait": "brute", "start": [{"if": "flag('bf_trade_ok') or flag('bf_respect') or flag('bf_dumb_friend')", "to": "yes"}, {"to": "no"}],
+  "nodes": {
+   "no": {"text": "Picker swaps only with ones the clan knows. Talk to chief. Or be very nice.", "options": [
+     {"text": "Look at this face. Would it cheat you?", "attr": ["CHA", 6], "do": ["set_flag('bf_trade_ok')"], "to": "yes", "fail": "no2"},
+     {"text": "I know what your goods fetch in Kreuzweg. You are being robbed. Let me show you.", "skill": ["trading", 40], "do": ["set_flag('bf_trade_ok')"], "to": "yes", "fail": "no2"},
+     {"text": "Fine.", "any": true, "to": "end"}]},
+   "no2": {"text": "Yes. It would. Picker knows faces. Picker has eleven watches from faces like that.", "options": [{"text": "[Leave.]", "to": "end"}]},
+   "yes": {"text": "Picker has things. Small-people things. You have things? We swap. No tokens is fine. Tokens is also fine. They are round.", "options": [
+     {"text": "Let's swap.", "to": "barter"},
+     {"text": "SWAP!", "dumb": true, "to": "barter"},
+     {"text": "What happened on the road with the scrap men?", "to": "road"},
+     {"text": "You saw Eisenheim from the ridge?", "any": true, "if": "flag('bf_cold_doors')", "to": "ridge"},
+     {"text": "Not now.", "any": true, "to": "end"}]},
+   "road": {"text": "Picker was carrying the Long Count to the south stones. For the airing. Scrap men came, six, with fire-sticks. They took it because Picker held it careful, so they thought it was worth things. It is. Not their kind of worth. Chief has not shouted. That is worse than shouting.", "options": [{"text": "[Go on.]", "any": true, "to": "yes"}]},
+   "ridge": {"text": "Lamps on. Doors open. No smoke. No dogs. Picker picks dead places. Not that one. That one is not dead. It is emptied. That is different. Dead places do not leave the soup warm.", "options": [{"text": "[Go on.]", "any": true, "to": "yes"}]}
+  }}
+}

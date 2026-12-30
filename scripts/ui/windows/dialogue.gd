@@ -96,6 +96,7 @@ func _goto(node_id: String) -> void:
 	var sp: String = n.get("speaker", _name.text)
 	_history += ("\n\n" if _history != "" else "") + ((UI.col(sp.to_upper() + ":", UI.BRASS) + " ") if sp != "" else "") + txt
 	_text.text = _history
+	G.type_out(_text)                        # settings: text speed (types the new lines out)
 	if n.has("goto"):
 		_goto(n["goto"]); return
 	for c in _opts.get_children(): c.queue_free()

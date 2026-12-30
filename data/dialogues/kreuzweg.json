@@ -1,0 +1,761 @@
+{
+ "kw_dietz": {"name": "Sergeant Hanne Dietz", "portrait": "f_soldier", "start": [{"if": "not flag('kw_met_dietz')", "to": "first"}, {"if": "num('kw_thefts') >= 2 and not flag('kw_theft_settled')", "to": "thefts"}, {"to": "hub"}],
+  "nodes": {
+   "first": {"text": "That's far enough.\n\nWest road. Nobody has come in on the west road for three days, and the last one was running. Toll is five tokens a head, animals half, lies double. Name, and where from.", "do": ["set_flag('kw_met_dietz')"], "options": [
+     {"text": "{name}. From Eisenheim.", "to": "from_eis"},
+     {"text": "A scavenger. From nowhere in particular.", "to": "lie_ok", "skill": ["persuasion", 30], "tag": "LIE", "fail": "lie_fail"},
+     {"text": "ME {name}. HOME EMPTY. EVERYBODY GONE.", "to": "dumb1", "dumb": true}]},
+   "from_eis": {"text": "Eisenheim. Good. Then you can tell me why six Haas wagons that left here for your gate are three days overdue, and why my west road has gone as quiet as a held breath.", "options": [
+     {"text": "Eisenheim is empty. Two hundred people, gone in one night. No bodies. No fight.", "to": "news"},
+     {"text": "I'd rather pay my toll and keep my business to myself.", "to": "toll"}]},
+   "news": {"text": "She does not laugh. She looks at the dust on your boots, at your hands, at whatever is in your face.\n\n\"You're not drunk and you're not selling anything. All right.\" Quieter: \"Listen to me, because nobody else in there will say it to you straight. In this town a story like that is worth money to three people, and none of them is you. The grey lieutenant on the square will want raiders in it. The ash sister in the north-east corner will want a miracle. And Tollmaster Weiss will want it never to have happened at all. Decide who you tell before they decide for you.\"\n\n\"And go and see Bruno Haas in the caravan yard. His daughter was on that road.\"", "do": ["set_flag('kw_told_dietz')"], "options": [
+     {"text": "What do you think happened?", "to": "think"},
+     {"text": "About the toll.", "to": "toll"}]},
+   "think": {"text": "\"I think I have eleven guards and four kilometres of crash barrier. I think whatever can empty a town of two hundred without a shot fired does not care about either. So I think about the toll, because the toll I can do something about.\"\n\nShe holds out her hand. \"Five tokens.\"", "options": [
+     {"text": "About the toll.", "to": "toll"}]},
+   "lie_ok": {"text": "\"Nowhere in particular.\" She writes it in the gate book exactly like that. \"Popular place. Half my entries come from there.\"", "options": [
+     {"text": "About the toll.", "to": "toll"}]},
+   "lie_fail": {"text": "\"Scavengers come in with a sack. You came in with a watchman's walk and nothing on your back, on a road nobody uses.\" She writes something in the gate book that is longer than what you said. \"Lies are double. Ten tokens, or the truth for five.\"", "options": [
+     {"text": "The truth, then. I'm from Eisenheim.", "to": "from_eis"},
+     {"text": "Ten it is.", "to": "in", "cost": 10, "do": ["set_flag('kw_toll_paid')"]}]},
+   "dumb1": {"text": "She starts to say something sharp and stops.\n\n\"Home empty,\" she repeats. \"Everybody gone.\" She looks past you, up the west road, for a long moment. \"God help us. It's true, isn't it. You couldn't make it up. You wouldn't know where to start.\"\n\nShe crouches a little, the way people do with children and horses. \"Toll's five, big one. Have you got five? Show me on your fingers.\"", "options": [
+     {"text": "FIVE. (pay)", "to": "in", "dumb": true, "cost": 5, "do": ["set_flag('kw_toll_paid')", "set_flag('kw_told_dietz')"]},
+     {"text": "NO GOT.", "to": "broke_dumb", "dumb": true, "do": ["set_flag('kw_told_dietz')"]}]},
+   "broke_dumb": {"text": "\"Then you sweep the gatehouse tomorrow, and we're square. Go on in. Marta on the square will feed you; tell her Hanne said. And don't talk to the man in grey. He collects people like you.\"", "options": [
+     {"text": "OKAY HANNE.", "to": "end", "dumb": true, "do": ["set_flag('kw_toll_paid')"]}]},
+   "toll": {"text": "\"Five tokens. It pays for the wall, and the wall is why there is a market.\"", "options": [
+     {"text": "Pay the toll.", "to": "in", "cost": 5, "do": ["set_flag('kw_toll_paid')"]},
+     {"text": "I just lost my whole town. Kreuzweg can spare five tokens' worth of mercy.", "to": "waive", "skill": ["persuasion", 35]},
+     {"text": "I stood night watch on the Eisenheim wall. One gate to another.", "to": "waive", "if": "bg('watchman')"},
+     {"text": "I haven't got five tokens.", "to": "broke", "if": "money() < 5"}, {"text": "Not today. I'll be on my way.", "to": "end"}]},
+   "waive": {"text": "She looks at you for a while, then closes the gate book on her thumb.\n\n\"The book says you paid. Don't make me a liar by telling Weiss.\"", "options": [
+     {"text": "Thank you, Sergeant.", "to": "in", "do": ["set_flag('kw_toll_paid')"]}]},
+   "broke": {"text": "\"Then you owe the book, and Weiss will have it out of you with interest; he always does. Go on. I'm not turning anybody back up that road tonight.\"", "options": [
+     {"text": "Thanks.", "to": "in", "do": ["set_flag('kw_toll_owed')"]}]},
+   "in": {"text": "\"Welcome to Kreuzweg. Beds at the Slip Road, soup on the square, guns at Kranz and Niece, patching at Dr. Falk's. The Tollmaster keeps the book and the clock keeps the Tollmaster. Keep it holstered inside the barriers and we'll get on.\"", "options": [
+     {"text": "[Go in.]", "to": "end", "any": true}]},
+   "hub": {"text": [{"if": "flag('kw_town_directorate')", "text": "\"Banner's up. I take my orders off a lieutenant's clipboard now, and my watch salutes. I hope you're pleased with your muster.\""}, {"if": "flag('kw_town_ash')", "text": "\"Half my watch came on duty with grey on their foreheads this morning. They still shoot straight. I checked.\""}, {"if": "flag('kw_town_truth')", "text": "\"I've got six volunteers for a night picket on the west road. Volunteers. In Kreuzweg. I don't know what you said in that inn, but say it again some time.\""}, {"if": "flag('kw_nadel_gone') and quest('kw_late_caravan') == 130", "text": "\"Alley's swept. First time in six years I can walk behind those containers without counting my fingers afterwards.\""}, {"text": "\"West gate's quiet. I don't like it quiet.\""}], "options": [
+     {"text": "I have proof that Nadel sold the Haas caravan to Rustpit. His own tally book.", "to": "arrest", "if": "has_item('kw_ransom_note') and quest('kw_late_caravan') >= 20 and not quest_done('kw_late_caravan') and not flag('kw_nadel_dead') and not flag('kw_nadel_gone')"},
+     {"text": "Eisenheim is empty, Sergeant. Two hundred people, gone in one night.", "to": "news", "if": "not flag('kw_told_dietz')"},
+     {"text": "What should I know about Kreuzweg?", "to": "about"},
+     {"text": "Tell me about the roads.", "to": "roads"},
+     {"text": "About those thefts.", "to": "thefts", "if": "num('kw_thefts') >= 2 and not flag('kw_theft_settled')"},
+     {"text": "Goodbye.", "to": "end", "any": true}]},
+   "about": {"text": "\"Toll Station Nine of the Free Cities. We sit on the only good road between the Basin and the east, so everybody who hates everybody else has to walk through my gate to do it.\"\n\n\"Weiss runs the toll office, north side of the square. Otto Ramm has the inn. Greta Lindner sells everything, Kranz sells what goes bang, Dr. Falk sews up what it went bang at. The Haas yard is south-east, behind the containers. And behind the yard there is an alley. If you have business in the alley, I don't want to know. If you don't, stay out of it.\"", "options": [
+     {"text": "Who is in the alley?", "to": "alley"},
+     {"text": "Something else.", "to": "hub"}]},
+   "alley": {"text": "\"A man called Nadel. He speaks for the Scrap Kings and he has never, in six years, done one thing I could write in the book. Things simply happen near him.\" She spits. \"Bring me one page of proof and I'll bring the irons.\"", "do": ["set_flag('kw_hint_nadel')"], "options": [
+     {"text": "Something else.", "to": "hub"}]},
+   "roads": {"text": "\"South-west, a day on foot: Rustpit. A scrapyard behind a fence of car doors, and sixty people who think a toll is something you take. West is your Eisenheim. Past it, north-west in the hills, the Bonefield: a dry lake full of something's ribs, where the Brutes camp. Ashborn, they call themselves. They trade when it suits them.\"\n\n\"Further west on the old motorway is Bastion Halden, the Directorate's fortress. That's where the grey lieutenant gets his boots polished. East is the long road to the Salt Kingdoms, and I have never been further than that and don't mean to.\"", "do": ["discover('rustpit')", "discover('bonefield')", "discover('bastion_halden')"], "options": [
+     {"text": "Something else.", "to": "hub"}]},
+   "arrest": {"text": "She reads the tally book once, quickly, and then again slowly, moving her lips at the numbers.\n\n\"Six wagons. A clock at four. The car door. A hundred and fifty, a hundred and fifty.\" She closes it very gently. \"Six years I have wanted this man, and he hands it to me in his own arithmetic.\"\n\n\"Here is how it goes. I take four of the watch down that alley, now, before he hears. Rustpit wants its broker back a good deal more than it wants three drivers to feed. We trade. Nobody pays anybody.\"", "options": [
+     {"text": "Do it.", "to": "arrest_done", "do": ["quest_set('kw_late_caravan', 130)"]},
+     {"text": "Not yet. I may have another use for it.", "to": "hub"}]},
+   "arrest_done": {"text": "It takes less time than lacing a boot. Four guards go down the alley from the ramp end and Dietz from the yard; there is one shout, a clatter of dice, and Nadel walks out between them with his hands in irons and his face perfectly composed, like a man being shown to a table.\n\nHe inclines his head to you as he passes.\n\n\"Watch fund's share of the reward,\" Dietz says afterwards, and counts tokens into your hand. \"Haas will have his people at the west gate in two days. I'll see to the handover myself.\"", "options": [
+     {"text": "Good work, Sergeant.", "to": "end", "any": true}]},
+   "thefts": {"text": "\"A word. Three households have come to me about things gone missing from boxes since you walked in. I can't prove it. I don't have to. I'm the gate.\"\n\n\"Forty tokens to the watch fund and it stays between us. Or you can do your shopping in some other town.\"", "options": [
+     {"text": "Pay the forty.", "to": "theft_paid", "cost": 40, "do": ["set_flag('kw_theft_settled')"]},
+     {"text": "Three households, in a town with an alley full of Scrap Kings, and you come to the stranger?", "to": "theft_talk", "skill": ["persuasion", 50], "do": ["set_flag('kw_theft_settled')"]},
+     {"text": "Prove it or drop it, Sergeant.", "to": "theft_hard", "skill": ["intimidation", 55], "tag": "THREAT", "fail": "theft_marked", "fail_do": ["set_flag('kw_theft_settled')", "rep_add('free_cities', -6)"], "do": ["set_flag('kw_theft_settled')"]},
+     {"text": "I'm not paying for what you can't prove.", "to": "theft_marked", "do": ["set_flag('kw_theft_settled')", "rep_add('free_cities', -6)"]}]},
+   "theft_paid": {"text": "\"Paid.\" She makes a note that is not in the gate book. \"Whatever it was for, don't let there be a fourth household.\"", "options": [
+     {"text": "Understood.", "to": "hub"}]},
+   "theft_talk": {"text": "A pause. \"...That's fair. It's not right, but it's fair.\" She tucks the gate book under her arm. \"I'll ask in the alley first. Mind your hands all the same.\"", "options": [
+     {"text": "Always.", "to": "hub"}]},
+   "theft_hard": {"text": "She weighs you for a second and decides you are more trouble than three footlockers. \"Dropped. For now.\"", "options": [
+     {"text": "Good.", "to": "hub"}]},
+   "theft_marked": {"text": "\"Then it goes in the book as 'suspected', with your name, and the book goes to Dreistrom at the month's end. The Free Cities have long memories and very neat handwriting.\"", "options": [
+     {"text": "So be it.", "to": "hub"}]}
+  }},
+ "kw_guard": {"name": "Barrier Guard", "portrait": "m_soldier", "start": [{"to": "hub"}],
+  "nodes": {
+   "hub": {"text": [{"if": "flag('kw_town_directorate')", "text": "\"Citizen.\" He tries a salute. It needs work. \"Lieutenant says we get proper boots by winter.\""}, {"if": "flag('kw_town_ash')", "text": "There is a smudge of grey on his forehead. \"Sister says the wall is only a slower kind of fire. I'm still standing on it, mind.\""}, {"if": "flag('kw_town_truth')", "text": "\"You're the one from the inn. I'm on the west picket tonight. Volunteered.\" He sounds surprised at himself."}, {"text": "\"Tolls to the Sergeant, complaints to the Tollmaster, prayers to whoever's listening.\""}], "options": [
+     {"text": "Where can I find things here?", "to": "where"},
+     {"text": "Anything happening on the roads?", "to": "roads"},
+     {"text": "YOU GOT BIG GUN.", "to": "dumbg", "dumb": true},
+     {"text": "Carry on.", "to": "end", "any": true}]},
+   "where": {"text": "\"Inn's the long brick shed north-west of the square. Toll office is the concrete box with the clock in front. Store's east of that, doctor's north of it. Kranz the gunsmith is south-west, the clock girl next door to him. Caravan yard's behind the containers, south-east.\"", "options": [
+     {"text": "Thanks.", "to": "end", "any": true}]},
+   "roads": {"text": "\"Haas wagons went west and didn't come back. Rustpit's been taking more than its usual, and taking it cleverer. And the mules won't face west. Ask any teamster.\" He shrugs. \"I just watch the bit of road I can see.\"", "do": ["discover('rustpit')"], "options": [
+     {"text": "Thanks.", "to": "end", "any": true}]},
+   "dumbg": {"text": "\"I have.\" He holds it a little further away from you. \"And it's staying over here, with me. Off you go.\"", "options": [
+     {"text": "BYE GUN.", "to": "end", "dumb": true}]}
+  }},
+ "kw_ramm": {"name": "Otto Ramm", "portrait": "m_merchant", "start": [{"if": "not flag('kw_met_ramm')", "to": "first"}, {"to": "hub"}],
+  "nodes": {
+   "first": {"text": "\"Sit anywhere that isn't moving. Soup's two tokens, a bunk is fifteen, and the news is free because I can't stop people giving it away.\"\n\nHe wipes a mug with a cloth that makes it dirtier, and looks you over. \"West gate, the Sergeant says. Long walk. Longer face.\"", "do": ["set_flag('kw_met_ramm')"], "options": [
+     {"text": "What have you got?", "to": "hub"},
+     {"text": "FOOD?", "to": "dumb1", "dumb": true}]},
+   "dumb1": {"text": "He looks at you for a moment, then ladles a bowl without being asked and pushes it across the bar.\n\n\"First one's on the house, friend. Blow on it. It's hot. Hot means it hurts.\"", "options": [
+     {"text": "HOT MEANS HURTS. (eat)", "to": "hub", "dumb": true, "do": ["give('soup', 1)"]}]},
+   "hub": {"text": [{"if": "flag('kw_town_truth')", "text": "\"There he is. Your bunk's made up and it stays made up. What'll it be?\""}, {"if": "flag('kw_town_directorate')", "text": "\"The lieutenant's lads drink on credit now. Directorate credit. I've framed the first chit; I don't expect to see a second.\""}, {"if": "flag('kw_town_ash')", "text": "\"Half my regulars have taken the ash and given up drink. The other half are drinking for two. It evens out.\""}, {"if": "flag('kw_town_hush')", "text": "\"Weiss was in. Says Eisenheim's a 'sickness' and the road's shut. Funny sort of sickness that he's so cheerful about.\" He looks at you a moment too long."}, {"text": "\"What'll it be?\""}], "options": [
+     {"text": "A bunk for the night.", "to": "sleep", "if": "not flag('kw_free_bed')", "cost": 15},
+     {"text": "My bunk, Otto.", "to": "sleep", "if": "flag('kw_free_bed')"},
+     {"text": "Let me see the kitchen.", "to": "barter"},
+     {"text": "What's the talk?", "to": "talk"},
+     {"text": "Eisenheim is empty. I'm from there. Two hundred people vanished in one night.", "to": "told", "if": "not flag('kw_told_ramm')"},
+     {"text": "[Stand on a chair.] Listen, all of you. I'm going to tell you what happened to Eisenheim. All of it.", "to": "truth", "if": "quest('kw_two_sermons') == 10"},
+     {"text": "Who's the old man with the cap?", "to": "hart"},
+     {"text": "Later, Otto.", "to": "end", "any": true}]},
+   "sleep": {"text": "\"Bunkhouse, across the lane. Yours is the one without the greatcoat on it; the greatcoat's the lieutenant's and he counts the buttons.\"\n\nThe straw is clean and the stove is still warm. For the first time since Eisenheim you sleep behind a wall with other people breathing on the same side of it.", "do": ["rest(8)", "heal(15)"], "options": [
+     {"text": "[Morning.]", "to": "hub"}]},
+   "told": {"text": "The mug stops. So does the room: you had not realised how many people were listening until all of them did it at once.\n\n\"Empty,\" Ramm says. \"Not burnt. Not raided. Empty.\" He puts the mug down as if it might go off. \"The Haas run. Bruno's girl.\" Then, lower: \"You've just said that in a public house, friend. By supper the grey lieutenant will have it, and the ash sister, and Weiss. Each of them is going to want to tell it for you. I'd think about which, or whether.\"", "do": ["set_flag('kw_told_ramm')", "set_flag('kw_news_out')", "quest_set('kw_two_sermons', 10)"], "options": [
+     {"text": "What would you do?", "to": "told2"},
+     {"text": "Something else.", "to": "hub"}]},
+   "told2": {"text": "\"Me? I'd say it once, here, plain, to people with a drink in their hand, and let them carry it home themselves. A thing you hear in an inn you can argue with. A thing you hear from a table with a flag on it, or from beside a green fire, you can only swallow.\" He shrugs. \"But I sell soup. Nobody asks the soup.\"", "options": [
+     {"text": "Something else.", "to": "hub"}]},
+   "truth": {"text": "You get up on the chair. Ramm, after a second, bangs a ladle on the bar until the room is quiet.\n\nTwenty faces. Teamsters, a toll clerk, two of the watch off duty, an ash pilgrim by the door, and in the corner a grey sleeve that might be the lieutenant's orderly.\n\nThey are waiting to be told what to be afraid of.", "options": [
+     {"text": "Tell it plainly and make them believe it: no blood, no fire, stopped clocks, certificates with our names on.", "to": "truth_ok", "skill": ["persuasion", 45], "fail": "truth_fail"},
+     {"text": "Rika. Stand up. Tell them what you saw from the ridge.", "to": "truth_rika", "if": "flag('kw_rika_trust')"},
+     {"text": "[Hold up the synchroniser.] This was inside your toll clock. It took an order from Eisenheim, over a wire, at 03:17.", "to": "truth_sync", "if": "has_item('kw_sync_unit')", "skill": ["science", 30], "fail": "truth_fail"},
+     {"text": "[Lay Stahl's quota order and Vesna's letter side by side on the bar.] Read these first. Then I'll tell you what I actually saw.", "to": "truth_papers", "if": "has_item('kw_enlist_papers') and has_item('kw_ash_letter')"},
+     {"text": "EVERYBODY GONE. SOUP STILL WARM. CLOCKS STOP. PAPER SAY ME DEAD. ME NOT DEAD. ME NOT KNOW WHY.", "to": "truth_dumb", "dumb": true},
+     {"text": "[Get down.] Not tonight.", "to": "hub", "any": true}]},
+   "truth_fail": {"text": "You tell it. It comes out in the wrong order, and somewhere around the death certificates a teamster laughs, not unkindly, and somebody says \"he's had a knock on the head\" and the room turns back to its soup.\n\nRamm refills your mug without charging. \"They want it to be raiders or angels,\" he says. \"You gave them paperwork. Try again when you've something to show them, or someone to say it with you.\"", "options": [
+     {"text": "...", "to": "hub"}]},
+   "truth_ok": {"text": "You tell it in the order it happened. The open gate. The warm stew. The tower at 03:17 and every clock under it. The printer in the clinic working through the town in alphabetical order, and your own name on the last sheet.\n\nNobody laughs. When you finish, the silence goes on long enough to have weather in it.\n\n\"So it's not raiders,\" a teamster says at last. \"No,\" says somebody else. \"And it's not heaven.\" \"No.\" A long breath. \"Then we'd better put somebody on the west road at night,\" says one of the watch, \"hadn't we,\" and that, absurdly, is what does it: twenty people start arguing about a rota.", "options": [
+     {"text": "[Get down.]", "to": "truth_done", "do": ["quest_set('kw_two_sermons', 120)"]}]},
+   "truth_rika": {"text": "For a moment you think she will not. Then Rika Doll stands up at the back, both hands round her cup, and says in a voice with no decoration in it at all: \"The mules lay down. There was no sound for sixty-one heartbeats. The lamps stayed on and nothing moved.\"\n\nShe sits down again.\n\nYou tell the rest: the clocks, the certificates. But the room was already yours. Everybody in Kreuzweg knows Rika, and everybody knows she has never in her life said a thing she did not have to.", "options": [
+     {"text": "[Get down.]", "to": "truth_done", "do": ["quest_set('kw_two_sermons', 120)"]}]},
+   "truth_sync": {"text": "You hold the grey block up to the lamp and explain it the way you would to an apprentice: master and slave, a line in the road bed, one word sent down it at 03:17. Hold.\n\n\"That was in OUR clock?\" says the toll clerk, appalled. Old Hartmann, by the stove, starts to laugh and cannot stop. \"Sixty-one,\" he wheezes. \"I told them. I told them it was holding its breath.\"\n\nThe grey sleeve in the corner leaves quickly. The pilgrim by the door stays, and for once has nothing to say.", "options": [
+     {"text": "[Get down.]", "to": "truth_done", "do": ["quest_set('kw_two_sermons', 120)"]}]},
+   "truth_papers": {"text": "Ramm reads them aloud, because Ramm reads everything aloud. \"'Attribute it to raiders and recruit on it.'\" A pause. \"'Do not trouble yourself whether it is true.'\"\n\nHe lays the two sheets down next to each other, squares the edges with one thick finger, and looks up. \"Well. That's the pair of them, then. Now let's hear the one who was actually there.\"\n\nYou have never had a quieter audience.", "options": [
+     {"text": "[Tell it.]", "to": "truth_done", "do": ["quest_set('kw_two_sermons', 120)"]}]},
+   "truth_dumb": {"text": "It is the longest speech of your life and you get through it without stopping.\n\nNobody in the Slip Road has ever heard anything so obviously not a lie. There is no shape to it and no advantage in it. A man who wanted you to enlist would have put in raiders. A woman who wanted you to kneel would have put in light.\n\n\"He doesn't know why,\" a teamster says slowly. \"Nobody knows why.\" \"That's the worst thing I ever heard,\" says another, with respect. Ramm puts a bowl in front of you and does not ask for two tokens.", "options": [
+     {"text": "[EAT SOUP.]", "to": "truth_done", "dumb": true, "do": ["quest_set('kw_two_sermons', 120)"]}]},
+   "truth_done": {"text": "By morning it is all over Kreuzweg, and it is the same story in every mouth, which never happens. Lieutenant Stahl folds his table before noon. Otto Ramm tells you, gruffly, that your money is no good for the bunk.", "options": [
+     {"text": "[Later.]", "to": "end", "any": true}]},
+   "hart": {"text": "\"Old Hartmann. Night clerk at the toll office for forty years, till his eyes went. He was on the stool the night the clock... the night Weiss says nothing happened to the clock.\" Ramm lowers his voice. \"Buy him a vodka and ask him how long a minute is.\"", "options": [
+     {"text": "Something else.", "to": "hub"}]},
+   "talk": {"text": "\"Pick a direction. I've got bad news from all of them.\"", "options": [
+     {"text": "South-west. Rustpit.", "to": "t_rust"},
+     {"text": "The Brutes.", "to": "t_bone"},
+     {"text": "The Directorate.", "to": "t_hald"},
+     {"text": "Further off.", "to": "t_world"},
+     {"text": "Kreuzweg itself.", "to": "t_town"},
+     {"text": "Something else.", "to": "hub"}]},
+   "t_rust": {"text": "\"Rustpit. Scrapyard a day south-west, fenced with car doors. Used to be they'd take a wagon a season and we called it weather. This year somebody's doing their sums for them: they hit the right wagon at the right hour, every time.\" He glances, not quite by accident, toward the south-east of town. \"Makes you wonder who tells them the hour.\"", "do": ["discover('rustpit')", "set_flag('kw_hint_nadel')"], "options": [
+     {"text": "Another direction.", "to": "talk"}]},
+   "t_bone": {"text": "\"Ashborn, they call themselves, and so would I if one was listening. Big as doors. They camp in the Bonefield, north-west past Eisenheim: a dry lake full of the ribs of something nobody wants to meet the rest of. They come to market twice a year, pay in hides and scrap, and never haggle. You don't haggle either. That's the whole etiquette.\"", "do": ["discover('bonefield')"], "options": [
+     {"text": "Another direction.", "to": "talk"}]},
+   "t_hald": {"text": "\"Bastion Halden. Out west along the old motorway, past your Eisenheim. Walls, drill, ration cards, and a vault under the keep they say hasn't been opened since the war. The Iron Directorate will protect anybody, whether they like it or not. Their recruiter's on the square with a tin of sweets. I'd count my fingers after shaking his hand.\"", "do": ["discover('bastion_halden')"], "options": [
+     {"text": "Another direction.", "to": "talk"}]},
+   "t_world": {"text": "\"East road goes to the Salt Kingdoms, and past them the Ash Plains, where the sister's people have their cathedral. West, far west, the Rhine and Dreistrom, where our tolls go and our rules come from. South there's a forest that's said to be eating its own villages, and under the mountains, people who collect books and don't lend them. North is sea.\" He turns a mug over. \"I've been as far as the east gate. It was plenty.\"", "do": ["discover('dreistrom')"], "options": [
+     {"text": "Another direction.", "to": "talk"}]},
+   "t_town": {"text": [{"if": "quest_done('kw_missing_minute') and quest('kw_missing_minute') == 120", "text": "\"The Marek girl's gone. Kranz hasn't opened his shutters to speak of since. And the toll clock's three minutes out by my watch, which it never was in eleven years. That's the talk.\""}, {"text": "\"The toll clock. Weiss says it never missed a tick; Hartmann says it stood still for sixty-one seconds on the night of the fourteenth; and the Marek girl who keeps it has gone the colour of candle wax. Under Dreistrom's code a day with a bad hour in it doesn't count. Somebody's going to have to pay for a day that didn't happen.\""}], "options": [
+     {"text": "Another direction.", "to": "talk"}]}
+  }},
+ "kw_hartmann": {"name": "Old Hartmann", "portrait": "m_old", "start": [{"if": "flag('kw_hartmann_plate')", "to": "after"}, {"if": "flag('kw_met_hartmann')", "to": "hub"}, {"to": "first"}],
+  "nodes": {
+   "first": {"text": "The old man turns his face toward you the way a sunflower turns, by warmth rather than sight. He wears a toll collector's cap, brushed until the nap is gone.\n\n\"New boots. West road dust. Sit down, west road. I was night clerk at Station Nine for forty years and I know every sound that gate makes. It hasn't made that one in a long while.\"", "do": ["set_flag('kw_met_hartmann')"], "options": [
+     {"text": "They say you were on duty when the clock stopped.", "to": "minute"},
+     {"text": "CLOCK SLEEP?", "to": "dumbh", "dumb": true},
+     {"text": "Another time, grandfather.", "to": "end", "any": true}]},
+   "hub": {"text": "\"West road. Still here? Good. So am I.\"", "options": [
+     {"text": "Tell me again about the minute.", "to": "minute"},
+     {"text": "[Give him a vodka.] How do you know it wasn't just a tired clock?", "to": "plate", "if": "has_item('vodka')", "do": ["take('vodka', 1)"]},
+     {"text": "You've known that clock all your life. What's inside it that shouldn't be?", "to": "plate", "skill": ["persuasion", 35]},
+     {"text": "Rest well.", "to": "end", "any": true}]},
+   "minute": {"text": "\"Fourteenth of October. I can't see the dial any more, so I do it by ear: I've sat under that tick for forty years, I know it like my wife's breathing, God rest her.\"\n\n\"Sixteen minutes past three, a man on foot, five tokens, stamp. Then the tick stopped. Not ran down. Stopped, between one tooth and the next, like a held breath. I counted. You count; it's the job. Sixty-one. Then it went on as if nothing had happened, and so did everybody else.\"\n\n\"Weiss says it never happened. The girl says the movement's clean. They're both right. That's what frightens me.\"", "do": ["set_flag('kw_hartmann_told')"], "options": [
+     {"text": "Go on.", "to": "hub"}]},
+   "dumbh": {"text": "He beams. Nobody has understood him so quickly in years.\n\n\"Yes! Exactly that! It went to sleep for one minute, with its eyes open. Sixty-one seconds. And do you know the queer thing, west road? A clock that's tired, you can hear it getting tired. This one wasn't tired. Somebody told it to shut its eyes.\"\n\nHe pats your hand. \"You tell the girl that. Tell her old Hartmann says: look behind the plate.\"", "options": [
+     {"text": "LOOK BEHIND PLATE. OKAY.", "to": "end", "dumb": true, "do": ["set_flag('kw_hartmann_told')", "set_flag('kw_hartmann_plate')"]}]},
+   "plate": {"text": "\"Ah.\" He turns the cap round on his knee.\n\n\"Thirty years back. A winter night. Josef Brandt comes up from Eisenheim, a young man then, with a box under his coat, and he and the old Tollmaster shut themselves in with the clock till morning. 'A regulating element,' they said. There's been a riveted plate on the back of the case ever since, and nobody has had it off.\"\n\n\"The girl has the key. She doesn't know it. Little brass one on her ring that fits nothing in her shop; I've heard it jingle against the others. Josef gave it to her the day he went home. You tell her old Hartmann says it's time.\"", "do": ["set_flag('kw_hartmann_plate')", "set_flag('kw_hartmann_told')", "xp(40)"], "options": [
+     {"text": "I will.", "to": "after"}]},
+   "after": {"text": [{"if": "quest('kw_missing_minute') >= 100", "text": "\"I hear the clock has a new voice. Looser. Keeps its own time now, they tell me.\" He listens toward the square. \"I don't know that I like it. But it's honest.\""}, {"if": "quest('kw_missing_minute') >= 20", "text": "\"You had the plate off. I heard the rivets from here. Well? Was I counting right?\""}, {"text": "\"Behind the plate, west road. The girl has the key.\""}], "options": [
+     {"text": "Sixty-one seconds. You counted right.", "to": "right", "if": "quest('kw_missing_minute') >= 20", "once": true},
+     {"text": "Rest well.", "to": "end", "any": true}]},
+   "right": {"text": "He sits very straight for a moment, an old clerk whose book has balanced.\n\n\"Forty years,\" he says. \"Never a token out.\"", "options": [
+     {"text": "Never a token out.", "to": "end", "any": true}]}
+  }},
+ "kw_weiss": {"name": "Tollmaster Konrad Weiss", "portrait": "m_scientist", "start": [{"if": "flag('kw_weiss_hostile')", "to": "hostile"}, {"if": "flag('kw_robbed_toll') and not flag('kw_robbery_settled')", "to": "robbed"}, {"if": "not flag('kw_met_weiss')", "to": "first"}, {"to": "hub"}],
+  "nodes": {
+   "hostile": {"text": "He does not look up. \"The Toll Station has no business with you. The gate book has your name and your description, and Dreistrom will have both by the month's end. Good day.\"", "options": [
+     {"text": "[Leave.]", "to": "end", "any": true}]},
+   "robbed": {"text": "Weiss is standing by the strongbox with the broken lead seal in his palm, as if it were a dead bird.\n\n\"Two hundred and fifty tokens of Dreistrom's money. Eleven years without a token out, and then a stranger comes through the west gate.\" He looks at you. \"I am a fair man. I will hear what you have to say before I write it down.\"", "options": [
+     {"text": "Look at who holds a key before you look at strangers. Your night clerk plays cards in the alley.", "to": "rob_lie", "skill": ["persuasion", 55], "tag": "LIE", "fail": "rob_fail", "fail_do": ["set_flag('kw_robbery_settled')", "set_flag('kw_weiss_hostile')", "rep_add('free_cities', -10)"]},
+     {"text": "[Put 250 tokens on the desk.] Count it. It was a mistake.", "to": "rob_paid", "cost": 250},
+     {"text": "Prove it.", "to": "rob_fail", "do": ["set_flag('kw_robbery_settled')", "set_flag('kw_weiss_hostile')", "rep_add('free_cities', -10)"]},
+     {"text": "BOX WAS SHINY. ME SORRY. (give back 250)", "to": "rob_paid", "dumb": true, "cost": 250},
+     {"text": "NOT ME.", "to": "rob_fail", "dumb": true, "do": ["set_flag('kw_robbery_settled')", "set_flag('kw_weiss_hostile')", "rep_add('free_cities', -10)"]}]},
+   "rob_lie": {"text": "Something behind his spectacles shifts. \"...Cards. In the alley.\" He sits down slowly. \"I had wondered why he asked for the night stool.\" The seal goes into a drawer. \"I shall look into my own house first. You may go.\"", "options": [
+     {"text": "[Go.]", "to": "hub", "do": ["set_flag('kw_robbery_settled')", "karma_add(-2)"]}]},
+   "rob_paid": {"text": "He counts it. Twice. Then he re-seals the box with fresh lead, presses the scales into it, and only then looks at you again.\n\n\"The book will say: 'seal replaced'. Nothing else. I do not want to know which kind of mistake it was. Do not make another in my station.\"", "options": [
+     {"text": "Understood.", "to": "hub", "do": ["set_flag('kw_robbery_settled')", "rep_add('free_cities', -2)"]}]},
+   "rob_fail": {"text": "\"I do not have to prove it,\" Weiss says, quite gently. \"I only have to enter it.\" He dips his pen.", "options": [
+     {"text": "[Leave.]", "to": "end", "any": true}]},
+   "first": {"text": "\"Toll Station Nine. If it is a stamp you want, the clerk is at lunch. If it is the clock, the clock was not wrong.\"\n\nHe looks up over his spectacles. Ink on both cuffs; a rubber stamp hangs on a chain round his neck where another man might wear a saint.\n\n\"West gate, this morning. I read the gate book. What does Eisenheim want with the Free Cities?\"", "do": ["set_flag('kw_met_weiss')"], "options": [
+     {"text": "What is this about the clock?", "to": "clock1"},
+     {"text": "Eisenheim wants nothing. Eisenheim is empty: two hundred people, gone in one night.", "to": "eis"},
+     {"text": "CLOCK BROKE?", "to": "dumbclock", "dumb": true},
+     {"text": "Nothing. Good day.", "to": "end", "any": true}]},
+   "dumbclock": {"text": "\"The clock,\" says Weiss, with the patience of a man explaining tariffs to a goat, \"was. Not. Wrong. It stopped. For one minute. Which is a different thing, in law.\"\n\nHe takes off his spectacles. \"Someone must have made it stop. I say the girl who winds it. If you, of all people, can show me it was not the girl, I will give you a great many tokens and be glad of it. Do you understand 'tokens'?\"", "options": [
+     {"text": "TOKENS GOOD. ME LOOK IN CLOCK.", "to": "end", "dumb": true, "do": ["quest_set('kw_missing_minute', 10)"]}]},
+   "clock1": {"text": "\"On the night of the fourteenth the toll clock stood still for one minute. Under the Dreistrom Toll Code, article nine: 'a day whose hours cannot be certified is no day.' Every toll stamped on a void day is refundable on demand. Four hundred and twelve tokens, which went east in the strongbox a week ago.\"\n\n\"Unless the fault lies with a person. Then it is negligence, and the negligent party carries the debt. The clock's keeper is the Marek girl. I take no pleasure in it. But an auditor rides in from Dreistrom at the month's end, and the book must say something.\"", "do": ["quest_set('kw_missing_minute', 10)"], "options": [
+     {"text": "And if it wasn't her fault?", "to": "clock2"},
+     {"text": "You'd ruin a girl of nineteen to balance a page?", "to": "clock3"}]},
+   "clock3": {"text": "\"I would ruin myself to balance a page; I have, more than once. The page is the only reason a salt trader from the east will hand his goods to a mule driver from the west without either of them drawing a knife.\" He straightens the stamp on its chain. \"But I do not have to like which name goes on it.\"", "options": [
+     {"text": "And if it wasn't her fault?", "to": "clock2"}]},
+   "clock2": {"text": "\"Then show me what it was. Here, on this desk, in a form I can enter. I will pay a hundred and twenty tokens for a cause that is not a nineteen-year-old girl, and I will pay it gladly.\"\n\nA pause. \"And if you look and find that it was her after all, I will pay a hundred and fifty to have an outsider say so. The town will not take it from me.\"", "options": [
+     {"text": "I'll look inside the clock.", "to": "hub"},
+     {"text": "We'll see.", "to": "end", "any": true}]},
+   "eis": {"text": "He hears you out without moving. Then he takes a clean sheet, writes four lines, blots them, and turns the sheet face down.\n\n\"Eisenheim paid its dues in full every quarter for thirty years. I am sorry. I mean that.\" He folds his hands. \"Now consider what happens to this market when the caravans hear that towns on the Basin road simply stop. They will go round by the south. In one season Kreuzweg is a wall around nothing.\"\n\n\"A sickness. The west road is closed until further notice; enquiries to this office. That is a thing people can hear and still unload their wagons. I would pay a hundred and twenty tokens for it to be the only thing they hear.\"", "do": ["set_flag('kw_told_weiss')", "set_flag('kw_news_out')", "quest_set('kw_two_sermons', 10)"], "options": [
+     {"text": "I'll think about it.", "to": "hub"},
+     {"text": "You want to buy my town's silence.", "to": "eis2"}]},
+   "eis2": {"text": "\"I want to buy this town's breakfast,\" says Weiss. \"Yours is past helping. I am sorry for it. That one is not.\"", "options": [
+     {"text": "I'll think about it.", "to": "hub"}]},
+   "hub": {"text": [{"if": "quest('kw_missing_minute') == 100", "text": "\"The book is clean and no one was ruined to clean it. I had forgotten that was possible. What can the Station do for you?\""}, {"if": "quest('kw_missing_minute') == 110", "text": "\"It appears the night clerk miscounted. The fourteenth is in perfect order; I have checked it four times.\" He frowns at the page as if it had flattered him. \"What can the Station do for you?\""}, {"if": "quest('kw_missing_minute') == 120", "text": "\"The matter of the clock is closed.\" He does not meet your eye. \"What can the Station do for you?\""}, {"if": "flag('kw_town_hush')", "text": "\"A sickness. The road is closed. You see how calmly they take it.\" He almost smiles. \"What can the Station do for you?\""}, {"text": "\"Yes?\""}], "options": [
+     {"text": "This was behind a plate in the toll clock. It took an order over a buried wire and held the hands for one minute.", "to": "truth", "if": "has_item('kw_sync_unit') and quest('kw_missing_minute') == 20"},
+     {"text": "I looked. It was neglect. The girl let it run down.", "to": "blame", "if": "quest('kw_missing_minute') >= 10 and not quest_done('kw_missing_minute')"},
+     {"text": "What is this about the clock?", "to": "clock1", "if": "quest('kw_missing_minute') == 0"},
+     {"text": "Rustpit holds Jette Haas and two drivers for 300 tokens. The Free Cities should pay it.", "to": "ransom", "if": "quest('kw_late_caravan') == 30"},
+     {"text": "What is it worth to you if Eisenheim stays a 'sickness'?", "to": "hush", "if": "quest('kw_two_sermons') == 10"},
+     {"text": "Eisenheim is empty, Tollmaster. Two hundred people, gone in one night.", "to": "eis", "if": "not flag('kw_told_weiss')"},
+     {"text": "I owe the gate book five tokens.", "to": "owed", "if": "flag('kw_toll_owed')", "cost": 5},
+     {"text": "What are the Free Cities, exactly?", "to": "fc"},
+     {"text": "Good day.", "to": "end", "any": true}]},
+   "owed": {"text": "\"With one token of interest, which I waive, because you came by yourself.\" He stamps something. \"Paid.\"", "do": ["set_flag('kw_toll_owed', false)", "rep_add('free_cities', 1)"], "options": [
+     {"text": "Something else.", "to": "hub"}]},
+   "fc": {"text": "\"Nine cities on the Rhine and one idea: that a contract is cheaper than a war. Dreistrom is the first of them. We keep the roads, the weights and the hours, and we take a toll for it. People call that greed, generally while using the road.\"", "do": ["discover('dreistrom')"], "options": [
+     {"text": "Something else.", "to": "hub"}]},
+   "truth": {"text": "Weiss looks at the grey block on his blotter the way he would look at a coin of unfamiliar mint.\n\n\"Explain it to me. Not as a story. As an entry.\"", "options": [
+     {"text": "A slave clock: it obeys a master somewhere west, down a line in the road bed. At 03:17 the master sent 'hold'. Sixty-one seconds later it sent 'go'. Your keeper could not have stopped it or started it.", "to": "truth_done", "skill": ["science", 35], "fail": "truth_weak"},
+     {"text": "Send for Tilda Marek. She can name every wire in it, and she'll tell you who fitted it: Josef Brandt, thirty years ago, with your predecessor's signature.", "to": "truth_done", "if": "flag('kw_tilda_backs')"},
+     {"text": "Old Hartmann will swear to the plate, the night it was fitted, and the count. Forty years on your stool, never a token out.", "to": "truth_done", "if": "flag('kw_hartmann_plate')", "skill": ["persuasion", 40], "fail": "truth_weak"},
+     {"text": "CLOCK HAS EAR INSIDE. EAR HEARD 'STOP'. THEN EAR HEARD 'GO'. GIRL NOT SAY STOP. WIRE SAY STOP.", "to": "truth_dumb", "dumb": true},
+     {"text": "I need to be surer of it first.", "to": "hub", "any": true}]},
+   "truth_weak": {"text": "\"That is a description of a box,\" Weiss says, not unkindly. \"I need a cause. Bring me someone who can swear to what it does, or learn to say it so that an auditor cannot pick it apart.\"", "options": [
+     {"text": "I'll be back.", "to": "hub"}]},
+   "truth_dumb": {"text": "Weiss opens his mouth. Closes it. Picks up the block, turns it over, finds the two cut wires and the maker's tag, and puts it down again with great care.\n\n\"That,\" he says, \"is, God help me, the clearest technical report this office has received all year.\"", "options": [
+     {"text": "TOKENS NOW?", "to": "truth_done", "dumb": true}]},
+   "truth_done": {"text": "He writes for some time. When he turns the day book round for you to see, the red line through 03:17 has a note beside it in a clerk's upright hand:\n\n'Line fault, western, not of this station. Keeper not at fault. K.W.'\n\nThe stamp comes down like a small door closing.\n\n\"A hundred and twenty tokens, as agreed. The Marek girl owes nothing.\" He hesitates over the grey block, and pushes it back across the blotter toward you with one finger. \"Take that with you. I do not want to have to enter what is at the other end of the wire.\"", "options": [
+     {"text": "Good day, Tollmaster.", "to": "end", "do": ["quest_set('kw_missing_minute', 100)"]}]},
+   "blame": {"text": "Weiss lays down his pen.\n\n\"You are certain. You will sign to it, as a disinterested party: that the clock was let run down by its keeper.\" He does not sound like a man who has won. \"Once it is stamped, it is so. She will carry four hundred and twelve tokens of debt out of this town on her back.\"", "options": [
+     {"text": "I'll sign.", "to": "blame_done", "do": ["quest_set('kw_missing_minute', 120)"]},
+     {"text": "No. Let me look again.", "to": "hub"}]},
+   "blame_done": {"text": "You sign. He stamps. A hundred and fifty tokens cross the desk in three neat stacks.\n\nThrough the window you can see the toll clock on its post, ticking, right to the second.\n\n\"Thank you,\" says Weiss, to the blotter. \"That will be all.\"", "options": [
+     {"text": "[Leave.]", "to": "end", "any": true}]},
+   "ransom": {"text": [{"if": "quest('kw_missing_minute') == 100", "text": "\"Haas. Thirty years of dues, never late.\" He looks at the day book, and at the line you helped him write in it. \"Three hundred tokens. Entered as 'road maintenance, western'. I find that after this week I have the stomach for one more creative entry.\""}, {"if": "quest_done('kw_missing_minute')", "text": "\"The chest is open again, now that the fourteenth is in order. But three hundred tokens to raiders is a precedent, and Dreistrom dislikes precedents.\" He taps the desk. \"Convince me it is cheaper than the alternative.\""}, {"text": "\"I cannot. The chest is sealed until the fourteenth of October is certified; every token in it may be owed back. Settle my missing minute, one way or the other, and then talk to me about Haas.\""}], "options": [
+     {"text": "Thank you, Tollmaster.", "to": "ransom_done", "if": "quest('kw_missing_minute') == 100", "do": ["quest_set('kw_late_caravan', 110)"]},
+     {"text": "Haas pays you more than 300 a year in tolls. A dead caravan master pays nothing.", "to": "ransom_done", "if": "quest_done('kw_missing_minute') and quest('kw_missing_minute') != 100", "skill": ["trading", 40], "do": ["quest_set('kw_late_caravan', 110)"]},
+     {"text": "If Kreuzweg lets its own drivers rot in Rustpit, which caravan signs on here next spring?", "to": "ransom_done", "if": "quest_done('kw_missing_minute') and quest('kw_missing_minute') != 100", "skill": ["persuasion", 45], "do": ["quest_set('kw_late_caravan', 110)"]},
+     {"text": "I'll find another way.", "to": "hub", "any": true}]},
+   "ransom_done": {"text": "He counts three hundred tokens into a canvas bag, seals it with lead, and rings for the clerk.\n\n\"This goes to the alley, and I do not wish to be told which alley. Tell Bruno Haas that the Free Cities keep their roads.\"", "options": [
+     {"text": "I'll tell him.", "to": "end", "any": true}]},
+   "hush": {"text": "\"A hundred and twenty tokens, and your word that when the lieutenant or the sister asks you to stand up and tell it, you remember nothing worth the telling. A sickness. A closed road.\"", "options": [
+     {"text": "Done.", "to": "hush_done", "do": ["quest_set('kw_two_sermons', 130)"]},
+     {"text": "My town is worth more than a hundred and twenty. A hundred and eighty.", "to": "hush_done", "skill": ["trading", 35], "do": ["quest_set('kw_two_sermons', 130)", "give('coin', 60)"]},
+     {"text": "No. Not for that.", "to": "hub"}]},
+   "hush_done": {"text": "The tokens are counted out on the blotter. Weiss enters them under 'sanitary measures'.\n\n\"You have done a sensible thing,\" he says. \"I do not say a good one. I have never been sure the Station can afford those.\"", "options": [
+     {"text": "[Leave.]", "to": "end", "any": true}]}
+  }},
+ "kw_tilda": {"name": "Tilda Marek", "portrait": "f_villager", "start": [{"if": "quest('kw_missing_minute') >= 100", "to": "done"}, {"if": "flag('kw_met_tilda')", "to": "hub"}, {"to": "first"}],
+  "nodes": {
+   "first": {"text": "\"If it's a watch, leave it on the felt and write your name on the slate. If it's the toll clock: it has lost one minute in eleven years, and I can tell you which one. Nobody wants to know which one.\"\n\nShe has not looked up. She is nineteen, perhaps, with a loupe screwed into one eye and oil to the wrists.", "do": ["set_flag('kw_met_tilda')"], "options": [
+     {"text": "Which one?", "to": "minute"},
+     {"text": "You were Brandt's apprentice? Josef Brandt, of Eisenheim?", "to": "brandt"},
+     {"text": "TICK TOCK?", "to": "dumbt", "dumb": true},
+     {"text": "Sorry to disturb you.", "to": "end", "any": true}]},
+   "dumbt": {"text": "That gets the loupe out of her eye.\n\n\"...Tick tock,\" she agrees, cautiously. Then, because you are still standing there, and because nobody else has asked her anything kindly all week: \"The big one outside went tick, and then it didn't go tock for a whole minute. They say I made it do that. I didn't. There's a little door on its back I'm not allowed to open.\" She holds up a ring of keys and shakes it. One small brass one. \"I think this opens it. I'm frightened to. You're not frightened of much, are you?\"", "options": [
+     {"text": "ME OPEN LITTLE DOOR.", "to": "end", "dumb": true, "do": ["give('kw_clock_key', 1)", "quest_set('kw_missing_minute', 10)"]}]},
+   "minute": {"text": "\"03:17 to 03:18, night of the fourteenth. I was asleep; Hartmann counted it. I had the dial off before breakfast: no dirt, no slack, mainspring at two-thirds. A clock does not stop for one minute and start again by itself. Something stopped it and something let it go.\"\n\n\"There is a plate on the back of the case. Riveted. Master Brandt fitted it himself, before I was born, and when I asked he said: 'Not until I say. And I won't say.' Weiss thinks I am making excuses. He's going to put a void day on my name. Four hundred and twelve tokens. I earn nine a week.\"", "do": ["quest_set('kw_missing_minute', 10)"], "options": [
+     {"text": "Your master: Josef Brandt, of Eisenheim?", "to": "brandt"},
+     {"text": "I'll see what I can find out.", "to": "hub"}]},
+   "brandt": {"text": "\"Four years at his bench. He went home last winter; he said the tower needed him more than I did. He writes on the first of every month.\" A small frown. \"This month's is late.\"\n\nNow she looks at you properly, for the first time.\n\n\"Why do you say his name like that?\"", "options": [
+     {"text": "Because I'm from Eisenheim. The tower clock stopped at 03:17 that night. He's gone, Tilda. Everyone is gone.", "to": "told"},
+     {"text": "[Show her the certificate.] The clinic machine printed one of these for every person in the town. His was near the top. 03:17.", "to": "told", "if": "has_item('death_certificate')"},
+     {"text": "No reason. I heard he was the best.", "to": "hub", "tag": "LIE"}]},
+   "told": {"text": "She sits down on the bench without looking for it.\n\n\"03:17,\" she says, after a while. \"The same minute. Then it was never my clock.\" She is not crying; she is doing sums. \"He told me the toll clock was 'set by the tower', and I thought he meant he walked up the road and checked his watch. He meant set. From there. And when the tower stopped...\"\n\nShe pulls a ring of keys out of her apron and works one loose: small, brass, worn bright. \"This fits nothing in my shop. He gave it to me the day he left and said, 'You'll know.' I think I know.\"\n\n\"Take it. I can't be seen with my hands in that case; Weiss would have me in irons before the dial was back on. Open the plate. Tell me what my master was keeping in my clock.\"", "do": ["set_flag('kw_told_tilda')", "quest_set('kw_missing_minute', 10)"], "options": [
+     {"text": "I'll open it.", "to": "hub", "do": ["give('kw_clock_key', 1)", "give('kw_brandt_letter', 1)", "say('Tilda presses a folded letter into your hand with the key.', 'dim')"]}]},
+   "hub": {"text": [{"if": "flag('kw_tilda_backs')", "text": "\"Put it on Weiss's desk and send for me. I'll say it wire by wire.\""}, {"if": "flag('kw_told_tilda')", "text": "\"Have you opened it?\""}, {"text": "\"Yes?\""}], "options": [
+     {"text": "I opened the plate. This was behind it.", "to": "sync", "if": "has_item('kw_sync_unit') and not flag('kw_tilda_backs')"},
+     {"text": "Tell me about the minute.", "to": "minute", "if": "quest('kw_missing_minute') < 20"},
+     {"text": "Old Hartmann says the little brass key on your ring opens the plate. He says it's time.", "to": "key_h", "if": "flag('kw_hartmann_plate') and not has_item('kw_clock_key') and quest('kw_missing_minute') < 20"},
+     {"text": "Lend me the key to the clock case. If there's a cause behind that plate, it's your only defence.", "to": "key_p", "if": "not has_item('kw_clock_key') and quest('kw_missing_minute') >= 10 and quest('kw_missing_minute') < 20", "skill": ["persuasion", 40]},
+     {"text": "Your master: Josef Brandt, of Eisenheim?", "to": "brandt", "if": "not flag('kw_told_tilda')"},
+     {"text": "What's it like, keeping the town's time?", "to": "keeping"},
+     {"text": "I'll be back.", "to": "end", "any": true}]},
+   "key_h": {"text": "She stares at the ring as if it had spoken. \"The little one. I thought it was for a music box.\" She twists it off. \"Hartmann counted that minute when nobody else would. If he says it's time, it's time. Go at night, or go with this in your hand where people can see it; nobody stops a man with the keeper's key.\"", "options": [
+     {"text": "I'll open it.", "to": "hub", "do": ["give('kw_clock_key', 1)"]}]},
+   "key_p": {"text": "\"He said never.\" She turns the ring over. \"He also said a clockmaker who is afraid to look inside a clock should take up gardening.\" The small brass key comes off the ring. \"Don't force anything. If it resists, stop.\"", "options": [
+     {"text": "I'll be careful.", "to": "hub", "do": ["give('kw_clock_key', 1)"]}]},
+   "keeping": {"text": "\"It's the only honest thing in Kreuzweg. Weiss can shade a weight and Ramm can water a soup, but nobody can argue with the clock. A salt trader and a mule driver who hate each other will both shut up and look at it.\" She shrugs. \"That's why they need it to be somebody's fault. If the clock can be wrong for no reason, then nothing here is nailed down.\"", "options": [
+     {"text": "Something else.", "to": "hub"}]},
+   "sync": {"text": "She takes it in both hands, and for a full minute she is not a frightened girl at all.\n\n\"Slave unit. Pre-war. There's a master clock somewhere, and this listens to it down a line: that's what the two wires were. See the little arm? That's a detent. It can't drive the hands. It can only hold them, or let them go.\" She turns it to the lamp. \"The line went down the post into the road bed and west. West. So 'set by the tower' wasn't... no. The tower's the same. The tower listens too. They all listen to something under Eisenheim.\"\n\nVery quietly: \"At 03:17 it said hold. And to the tower, it never said go.\"", "do": ["set_flag('kw_tilda_backs')", "xp(60)"], "options": [
+     {"text": "Will you say that to Weiss?", "to": "sync2"}]},
+   "sync2": {"text": "\"Every wire of it. Put it on his desk and tell him to send for me.\" She gives it back, reluctantly. \"And when this is over, if you don't need it, bring it to me. There are numbers on the tag. If I can work out the interval it ticks at, I can tell you how far away the master is.\"", "options": [
+     {"text": "I'll remember.", "to": "hub"}]},
+   "done": {"text": [{"if": "quest('kw_missing_minute') == 110", "text": "\"Weiss says the clerk miscounted and there never was a minute.\" She looks at you steadily. \"There was a minute. I don't know what you did, and I'm keeping my post, so I shan't ask. But I know there was a minute.\""}, {"if": "flag('kw_sync_tilda')", "text": "\"Four seconds. That's the interval. Something under your town is counting in fours.\" She has not slept. \"I'll have a distance for you when I've had more time with it.\""}, {"text": "\"'Keeper not at fault.' He stamped it. I watched him do it.\" She almost smiles. \"The clock's running eleven seconds a day slow without that thing in it. I'm correcting by hand. It's the first time it has ever actually been mine.\""}], "options": [
+     {"text": "[Give her the synchroniser.] You said you could work out where the master is.", "to": "give_sync", "if": "has_item('kw_sync_unit') and quest('kw_missing_minute') == 100"},
+     {"text": "What will you do now?", "to": "now"},
+     {"text": "Take care, Tilda.", "to": "end", "any": true}]},
+   "give_sync": {"text": "She clears the bench with one sweep of her arm and sets the grey block down in the middle of the felt, under the lamp, like a patient.\n\n\"It'll take me weeks. I'll write down everything.\" Then she remembers herself, pulls open a drawer and pushes a handful of her better stock across to you. \"That's not payment. That's so you come back.\"", "options": [
+     {"text": "I'll come back.", "to": "done", "do": ["take('kw_sync_unit', 1)", "set_flag('kw_sync_tilda')", "give('gears', 3)", "give('electronics', 2)", "give('lockpick', 1)", "xp(80)"]}]},
+   "now": {"text": "\"Wind it. Every morning at six, the same as he did.\" She glances at the photograph propped against the lamp. \"And on the first of the month I'll write to Eisenheim. Somebody ought to still be writing to Eisenheim.\"", "options": [
+     {"text": "Take care, Tilda.", "to": "end", "any": true}]}
+  }},
+ "kw_toll_clock": {"name": "Toll clock", "portrait": "computer", "start": [{"if": "flag('kw_sync_taken')", "to": "empty"}, {"to": "start"}],
+  "nodes": {
+   "start": {"text": "The toll clock ticks behind its cage of welded mesh: a deliberate, municipal sound. The case door is locked.\n\nLow on the back, under four coats of paint, a riveted plate the size of a hand has its own small keyhole.", "options": [
+     {"text": "Use the small brass key.", "to": "open", "if": "has_item('kw_clock_key')", "any": true},
+     {"text": "Pick the lock on the plate.", "to": "open", "if": "night() and not has_item('kw_clock_key')", "skill": ["lockpicking", 45]},
+     {"text": "Take the back off the case with your tools.", "to": "open", "if": "night() and not has_item('kw_clock_key')", "skill": ["engineering", 40]},
+     {"text": "Try the plate.", "to": "watched", "if": "not night() and not has_item('kw_clock_key')"},
+     {"text": "HIT CLOCK.", "to": "force", "dumb": true, "attr": ["STR", 6], "fail": "force_fail"},
+     {"text": "Leave it.", "to": "end", "any": true}]},
+   "watched": {"text": "A barrier guard across the square is watching you with the mild, complete attention of a man who has nothing else to look at.\n\nNot in daylight. Not without the keeper's key in your hand.", "options": [
+     {"text": "Step away.", "to": "end", "any": true}]},
+   "force_fail": {"text": "You hit the clock. The clock, being iron, does not mind. Your hand minds.", "options": [
+     {"text": "OW.", "to": "end", "dumb": true, "do": ["hurt(2)"]}]},
+   "force": {"text": "You hit the clock.\n\nThe clock, being iron, does not mind; but the plate at the back gives up two rivets, and something that was nested inside drops into your palm like an egg from a startled hen. It is grey and it has two wires hanging off it.\n\nAcross the square a guard shouts \"Oi!\" The clock goes on ticking, a little looser than before.", "options": [
+     {"text": "[KEEP GREY EGG.]", "to": "end", "dumb": true, "do": ["give('kw_sync_unit', 1)", "set_flag('kw_sync_taken')", "set_flag('kw_clock_dented')", "rep_add('free_cities', -2)", "quest_set('kw_missing_minute', 20)"]}]},
+   "open": {"text": "The plate comes away.\n\nBehind it, in a nest of waxed cloth, sits something that is not clockwork: a sealed grey block with a brass tag, EISENHEIM WERKE 2068 - SLAVE UNIT 9, and two braided wires that run down inside the post and into the ground. A small steel arm reaches from the block and rests against the escape wheel, like a finger on a pulse.\n\nA paper label in a careful old hand: 'Do not wind. Do not oil. It keeps itself. J.B.'", "options": [
+     {"text": "Study it before you touch anything.", "to": "study", "skill": ["science", 40]},
+     {"text": "Take the unit out.", "to": "take"},
+     {"text": "Close the plate.", "to": "end", "any": true}]},
+   "study": {"text": "The arm is a detent: it cannot move the hands, only stop them. The wires carry a signal, not power; the insulation is rated for something very faint and very regular. Somewhere along that line is a master clock, and this is one of its slaves. Unit nine. There will be others.\n\nYou find the last thing it was told. A wax-paper strip has been inching past a stylus for thirty years, one tick every four seconds. On the night of the fourteenth the trace goes flat for sixty-one seconds. A pause, held open.\n\nAfter that the ticks resume, but fainter. As if the master had turned most of its attention elsewhere.", "do": ["set_flag('kw_sync_studied')", "xp(60)"], "options": [
+     {"text": "Take the unit out.", "to": "take"}]},
+   "take": {"text": "It comes free with a click and two snipped wires.\n\nThe toll clock goes on ticking, a fraction more loosely, like a man who has put down a suitcase. For the first time in thirty years it is keeping its own time.", "do": ["give('kw_sync_unit', 1)", "set_flag('kw_sync_taken')", "quest_set('kw_missing_minute', 20)"], "options": [
+     {"text": "[Pocket the synchroniser.]", "to": "end", "any": true}]},
+   "empty": {"text": [{"if": "flag('kw_tilda_gone')", "text": "The toll clock ticks. It is three minutes out, and nobody in Kreuzweg can say in which direction."}, {"text": "The toll clock ticks, a little unevenly. It is keeping its own time now."}], "options": [
+     {"text": "Step away.", "to": "end", "any": true}]}
+  }},
+ "kw_kranz": {"name": "Ivo Kranz", "portrait": "m_old", "start": [{"if": "flag('kw_tilda_gone')", "to": "closed"}, {"if": "quest('kw_missing_minute') == 100 and not flag('kw_kranz_thanked')", "to": "thanks"}, {"if": "flag('kw_stole_kranz') and not flag('kw_kranz_settled')", "to": "robbed"}, {"if": "not flag('kw_met_kranz')", "to": "first"}, {"to": "hub"}],
+  "nodes": {
+   "closed": {"text": "He does not look up from the vice.\n\n\"Shop's shut.\"\n\nThe door was open and there are rifles on the wall. He tightens the vice a quarter turn. \"To you. It's shut to you. She was nineteen, she could strip a regulator blind, and you sold her to a rubber stamp for a hundred and fifty tokens. Get out before I find something in here that's loaded.\"", "options": [
+     {"text": "[Leave.]", "to": "end", "any": true}]},
+   "thanks": {"text": "Kranz puts down the file when you come in, which you gather is a considerable honour.\n\n\"You're the one who put that grey box on Weiss's desk.\" He wipes his hands, slowly, finger by finger. \"She's my sister's girl. She's all there is. I don't do thank you well. I do prices well.\"\n\nHe unhooks a box of cartridges from under the counter. \"That's not for sale; that's yours. And anything on these walls, from today, you pay what I paid.\"", "do": ["set_flag('kw_kranz_thanked')", "ctx['actor']['barter'].merge({'markup': 1.1}, true)", "give('ammo_9mm', 24)", "say('Kranz will sell to you near cost from now on.', 'good')"], "options": [
+     {"text": "That's generous, Kranz.", "to": "hub"}]},
+   "robbed": {"text": "\"Somebody's been in my gun locker. Picked, not forced: a professional, or a talented guest.\" He looks at your hands, not your face. \"I don't know it was you. I do know what I'm charging you until I'm sure it wasn't.\"", "do": ["set_flag('kw_kranz_settled')", "ctx['actor']['barter'].merge({'markup': 1.9}, true)", "say('Kranz has raised his prices for you.', 'bad')"], "options": [
+     {"text": "...", "to": "hub"}]},
+   "first": {"text": "\"Kranz. The sign says the rest. If it shoots, I can mend it. If it doesn't shoot, I can make it. And if you point it at anything in here, you'll be shopping for a hand.\"\n\nBurn scars to both elbows; a loupe pushed up into grey hair.", "do": ["set_flag('kw_met_kranz')"], "options": [
+     {"text": "Show me what's on the wall.", "to": "barter"},
+     {"text": "'Kranz and Niece'?", "to": "niece"},
+     {"text": "GUN GO BANG?", "to": "dumbk", "dumb": true},
+     {"text": "Just looking.", "to": "end", "any": true}]},
+   "dumbk": {"text": "\"That end,\" says Kranz, turning the rifle round in your hands without any change of expression. \"Bang comes out of that end. You keep the other end. Good. You'd be surprised how many clever men I've had to tell.\"", "options": [
+     {"text": "SHOW GUNS.", "to": "barter", "dumb": true},
+     {"text": "BYE.", "to": "end", "dumb": true}]},
+   "hub": {"text": [{"if": "flag('kw_kranz_thanked')", "text": "\"At cost. I said it and I meant it. What do you need?\""}, {"if": "flag('kw_town_directorate')", "text": "\"The lieutenant's ordered forty rifles on Directorate credit. I've quoted him double and he hasn't blinked. What do you need?\""}, {"text": "\"What do you need?\""}], "options": [
+     {"text": "Show me what's on the wall.", "to": "barter"},
+     {"text": "'Kranz and Niece'?", "to": "niece", "if": "not quest_done('kw_missing_minute')"},
+     {"text": "What do you know about Rustpit's guns?", "to": "rust"},
+     {"text": "That's a Directorate service pistol in pieces on your bench. Worn sear?", "to": "shop", "skill": ["engineering", 35], "once": true},
+     {"text": "Nothing just now.", "to": "end", "any": true}]},
+   "niece": {"text": "\"Tilda. My sister's girl. Clock repairs, next door; best hands in the Basin and I'm including mine.\" The file stops. \"Weiss means to hang a void day round her neck because his precious clock hiccuped. Four hundred tokens. If I sold every barrel on that wall I couldn't cover it.\"\n\nHe looks at you sideways. \"You've an outsider's face. Weiss listens to outsiders; he thinks they're impartial. If you were to find out what really ailed that clock, there'd be a gunsmith in your debt. That's worth having, in this country.\"", "options": [
+     {"text": "I'll look into it.", "to": "hub", "do": ["quest_set('kw_missing_minute', 10)"]},
+     {"text": "Something else.", "to": "hub"}]},
+   "rust": {"text": "\"Better than they should be, this year. Somebody's selling them sound barrels and good powder, and it isn't me. And they've learnt to be where the wagon is. That's not a gun. That's information, and it costs more.\" He jerks his head toward the south-east. \"There's one man in this town who sells that.\"", "do": ["set_flag('kw_hint_nadel')", "discover('rustpit')"], "options": [
+     {"text": "Something else.", "to": "hub"}]},
+   "shop": {"text": "For the first time he looks at you with interest.\n\n\"Sear and disconnector both. The lieutenant's. He cleans the outside every night and has never once had the slide off.\" He pushes a stool toward you with his foot. \"Sit. Tell me how you'd stone it.\"\n\nYou talk shop for half an hour. When you leave he has pressed a roll of tape and a handful of gears on you 'for the road', which from Kranz is a declaration of friendship.", "options": [
+     {"text": "Thanks, Kranz.", "to": "hub", "do": ["give('duct_tape', 1)", "give('gears', 2)", "add_time(0.5)"]}]}
+  }},
+ "kw_bruno": {"name": "Bruno Haas", "portrait": "m_villager", "start": [{"if": "quest_done('kw_late_caravan') and not flag('kw_bruno_paid')", "to": "reward"}, {"if": "quest_done('kw_late_caravan')", "to": "after"}, {"if": "quest('kw_late_caravan') >= 10", "to": "hub"}, {"to": "first"}],
+  "nodes": {
+   "first": {"text": "He is on his feet before you have finished crossing the yard.\n\n\"You came in from the west. Sergeant says from Eisenheim itself. Six wagons, mule-drawn, blue tilts, HAAS on the doors. A woman in charge: tall, shouts a lot. They were due at your gate before dawn on the fourteenth. Tell me you saw them.\"", "options": [
+     {"text": "No wagons, and no tracks at the gate. And nobody in the town to receive them. Eisenheim is empty.", "to": "q1"},
+     {"text": "I was on night patrol south of the walls. Nothing came up the road while I could see it.", "to": "q1"},
+     {"text": "NO WAGONS. NO PEOPLE. NO NOTHING. SORRY BIG MAN.", "to": "q1", "dumb": true}]},
+   "q1": {"text": "He sits down on the wagon step, all at once, like something unhitched.\n\n\"Then she never got in. Good. That's good. Whatever happened inside your walls, she wasn't inside them.\" He rubs his face with both hands. \"One came back. Rika Doll, my third driver. Walked in two nights ago with her boots cut to ribbons, and she hasn't said ten words since. She's by the tents. She won't talk to me. I'm the father; I'm the one she'd have to tell.\"\n\n\"Maybe she'll talk to someone who was there. Find out where my wagons are. I'll pay what I have.\"", "do": ["quest_set('kw_late_caravan', 10)", "set_flag('kw_told_bruno')"], "options": [
+     {"text": "I'll talk to her.", "to": "end"}]},
+   "hub": {"text": [{"if": "quest('kw_late_caravan') >= 30", "text": "\"Three hundred. I've been round the yard twice with my hat. Tell me there's a way.\""}, {"if": "quest('kw_late_caravan') == 20", "text": "\"You've spoken to her. I can see it. Say it quickly.\""}, {"text": "\"Has she said anything? Rika?\""}], "options": [
+     {"text": "Rustpit took the wagons at the old weigh station. Jette is alive, with Till and Anselm. They're being held for ransom, through Nadel.", "to": "b20", "if": "quest('kw_late_caravan') >= 20 and not flag('kw_bruno_gave')"},
+     {"text": "What did Rika see, on the ridge?", "to": "ridge", "if": "quest('kw_late_caravan') >= 20"},
+     {"text": "Not yet.", "to": "end", "if": "quest('kw_late_caravan') < 20"},
+     {"text": "Tell me about the Eisenheim run.", "to": "run"},
+     {"text": "I'm working on it.", "to": "end", "any": true}]},
+   "b20": {"text": "\"Alive.\" He breathes, for what looks like the first time in three days. Then the caravan master comes back into his face. \"Nadel. Of course, Nadel. And he'll want... no, don't tell me, I can guess to the token.\"\n\nHe goes to the wagon, lifts a floorboard, and comes back with a leather bag. \"Ninety. It's the mule money for spring. Take it; put it toward whatever he asks. I'd go down that alley myself, but I'd kill him, and then where is she?\"", "options": [
+     {"text": "I'll get her back.", "to": "end", "do": ["give('coin', 90)", "set_flag('kw_bruno_gave')"]}]},
+   "ridge": {"text": "\"She told you about the quiet.\" He nods slowly. \"Mules know. Thirty years I've driven them, and I've seen them refuse a bridge an hour before it fell. I never saw one lie down in the traces.\" He looks west. \"Whatever it was, my girl looked at it and turned six wagons round on a ridge road in the dark. That's how I know she was in her right mind. Getting her back is the easy part. It's only money, and bad men.\"", "options": [
+     {"text": "Something else.", "to": "hub"}]},
+   "run": {"text": "\"Every Tuesday for thirty years. Salt, lamp oil and letters out; turnips, tools and gossip back. Your Dr. Hallas orders glass from me. Old Brandt sends a parcel to the Marek girl every month and pretends it isn't food.\" He stops. \"Sent. Orders.\" He doesn't correct it any further.", "options": [
+     {"text": "Something else.", "to": "hub"}]},
+   "reward": {"text": [{"if": "quest('kw_late_caravan') == 140", "text": "\"She's coming home. Anselm's coming home.\" He is holding a teamster's scarf, folded small. \"Till isn't. Somebody has to walk across that square and tell Marta, and it's going to be me, because I hired him.\"\n\nHe puts a bag in your hand without looking at it. \"You did what you thought would work. I asked you to. Take it. Don't say anything.\""}, {"if": "quest('kw_late_caravan') == 150", "text": "\"The ash woman paid. Every token.\" He turns a bent mule-nail ring over and over in his fingers. \"So my daughter comes home owing a preacher an evening. I know how that goes. First it's an evening.\" He breathes out. \"She's alive. I'm not such a fool that I can't be grateful. Here.\""}, {"text": "\"The west gate, two days. The Sergeant told me herself.\" He takes your hand in both of his and nearly breaks it. \"I haven't got what it's worth. I've got this.\" A leather bag, heavier than the last one. \"And this: bent it myself.\" A mule-shoe nail, hammered into a ring and stamped H&D. \"Show that to any Haas wagon on any road. You ride, you eat, nobody asks.\""}], "options": [
+     {"text": "Thank you, Bruno.", "to": "after", "if": "quest('kw_late_caravan') < 140", "do": ["set_flag('kw_bruno_paid')", "give('coin', 160)", "give('kw_caravan_token', 1)", "set_flag('kw_caravan_pass')"]},
+     {"text": "...", "to": "after", "if": "quest('kw_late_caravan') == 140", "do": ["set_flag('kw_bruno_paid')", "give('coin', 80)"]},
+     {"text": "Thank you, Bruno.", "to": "after", "if": "quest('kw_late_caravan') == 150", "do": ["set_flag('kw_bruno_paid')", "give('coin', 100)", "give('kw_caravan_token', 1)", "set_flag('kw_caravan_pass')"]}]},
+   "after": {"text": [{"if": "quest('kw_late_caravan') == 140", "text": "\"Marta's shut her kitchen. Thirty years, and the pot's cold.\" He does not say anything else."}, {"if": "alive('kw_jette') and flag('kw_jette_free') and day() >= num('kw_jette_day')", "text": "\"She's been home one day and she's already told me I'm loading the wagons wrong.\" He is smiling like a split melon. \"No run goes west until we understand what's out there. But east, we roll on Tuesday.\""}, {"text": "\"Two days, the Sergeant says. I've swept her wagon out twice.\" He keeps looking at the west gate."}], "options": [
+     {"text": "What did Rika see, on the ridge?", "to": "ridge2"},
+     {"text": "Good luck, Bruno.", "to": "end", "any": true}]},
+   "ridge2": {"text": "\"Ask Jette, when she's rested. She saw more than Rika did; she was looking through the glass.\" He hesitates. \"She won't tell me. She says I don't need it in my head.\"", "options": [
+     {"text": "I'll ask her.", "to": "end", "any": true}]}
+  }},
+ "kw_rika": {"name": "Rika Doll", "portrait": "f_raider", "start": [{"if": "flag('kw_rika_talked') and flag('kw_rika_scared')", "to": "after_scared"}, {"if": "flag('kw_rika_talked')", "to": "after"}, {"to": "first"}],
+  "nodes": {
+   "first": {"text": "She sits with her back against the tent pole and both hands round a tin cup she is not drinking from. Her feet are bound in strips of blue tilt cloth.\n\n\"Not now.\"", "options": [
+     {"text": "Bruno sent me. He needs to know where his daughter is.", "to": "r1"},
+     {"text": "I'm from Eisenheim. I came home at 04:40 that morning. I need to know what you saw.", "to": "r_eis"},
+     {"text": "YOU SAD. ME SIT HERE TOO. (sit down)", "to": "r_dumb", "dumb": true},
+     {"text": "[Leave her be.]", "to": "end", "any": true}]},
+   "r1": {"text": "\"Then he can go on needing.\"", "options": [
+     {"text": "You walked forty kilometres on cut feet to get here. Nobody does that in order to say nothing.", "to": "s1", "skill": ["persuasion", 40]},
+     {"text": "[Hand her a vodka.] Drink first. Talk after, or don't.", "to": "s1", "if": "has_item('vodka')", "do": ["take('vodka', 1)"]},
+     {"text": "Let me see to those feet. Talk or don't, while I work.", "to": "s1", "skill": ["medicine", 35], "do": ["add_time(0.5)"]},
+     {"text": "[Sit down beside her and say nothing for a while.]", "to": "s1", "if": "flag('kw_falk_advice')", "do": ["add_time(0.5)"]},
+     {"text": "I'm from Eisenheim. I was on patrol that night. I need to know what you saw.", "to": "r_eis"},
+     {"text": "Three people are in a hole somewhere because you ran. Talk.", "to": "s1_scared", "skill": ["intimidation", 45], "tag": "THREAT"},
+     {"text": "[Leave her be.]", "to": "end", "any": true}]},
+   "r_eis": {"text": "The cup stops halfway.\n\n\"From inside.\" She looks at you as if you had climbed out of the ground. \"You were inside the walls.\"\n\n\"Outside. Night patrol. I came back to it.\"\n\n\"Then you saw it after.\" She nods, slowly, several times. \"I saw it during. Sit down. I'm only going to say this once, and I want it said to somebody who can't tell me I dreamt it.\"", "options": [
+     {"text": "[Sit.]", "to": "s1"}]},
+   "r_dumb": {"text": "You sit. The ground is cold. A mule looks at you both.\n\nAfter a long time Rika says, to the cup: \"You're not going to ask me anything, are you.\"\n\nYou shake your head. You had not thought of any questions.\n\n\"No.\" Something in her shoulders comes down an inch. \"That's the first restful thing that's happened to me this week. All right. I'll tell you, then. It's easier to say it to somebody who won't make it into anything.\"", "options": [
+     {"text": "OKAY.", "to": "s1", "dumb": true}]},
+   "s1": {"text": "\"We were on the ridge road above Eisenheim, a kilometre out. Ten past three by Jette's watch; she wanted to be at your gate for first light. You could see the town. Lamps on the square. A light in the clinic. Ordinary.\"\n\n\"Then the mules stopped. All of them, at once, as if they'd come to a wall. Till's lead mule lay down in the traces. Have you ever seen a mule lie down in harness? No. Nobody has.\"", "options": [
+     {"text": "Go on.", "to": "s2"}]},
+   "s2": {"text": "\"And then it went quiet. Not night-quiet. The wind was moving the tilt cover over my head and it made no sound. I was shouting at the team and I couldn't hear me. I put my hand on my own throat to feel if I was making any noise. I counted my pulse, because you have to do something. Sixty-one.\"\n\n\"Then everything came back at once, the mules screaming, the harness, Jette swearing. And down in the town the lamps were all still lit, and nothing was moving. I don't mean nobody. I mean nothing. There's a difference, and I can't say it better than that.\"", "options": [
+     {"text": "And then?", "to": "s3"}]},
+   "s3": {"text": "\"Jette turned us round. Six wagons on a ridge road in the dark, and nobody argued. We ran the teams till the sky went grey. And at the old weigh station, where the road dips, there was a tree down across it and men behind car-door shields. Rustpit. Waiting. As if they'd had the hour from somebody.\"\n\n\"I was last wagon. I went over the side into the ditch and lay in the water and listened to them count my friends. Jette, Till, Anselm. 'Three for the book,' one of them said. 'Alive, mind. The needle wants them walking.'\"\n\nShe looks at you for the first time. \"The needle. Nadel. Alley behind our own containers. Everybody knows whose book he keeps. Nobody says.\"", "do": ["set_flag('kw_rika_talked')", "set_flag('kw_rika_trust')", "quest_set('kw_late_caravan', 20)", "discover('rustpit')"], "options": [
+     {"text": "Thank you, Rika.", "to": "s4"}]},
+   "s4": {"text": "\"Don't thank me. Get them out.\" She finally drinks from the cup, and makes a face, because it has been cold for hours.\n\n\"And if you ever need someone to stand up and say what was on that ridge. Out loud, in front of people. I will. Once.\"", "options": [
+     {"text": "I'll remember that.", "to": "end", "any": true}]},
+   "s1_scared": {"text": "She flinches as if you had raised a hand, and then it all comes out of her in one flat rush, addressed to the ground:\n\nThe ridge above Eisenheim, ten past three. The mules lying down in harness. A silence you could put your hand into, for sixty-one heartbeats, and afterwards the town with all its lamps lit and nothing moving. Jette turning the wagons. The weigh station, the tree across the road, Rustpit's car-door shields. Three taken alive: Jette, Till, Anselm. 'Three for the book. The needle wants them walking.'\n\n\"Nadel,\" she says. \"Behind the containers. Now get away from me.\"", "do": ["set_flag('kw_rika_talked')", "set_flag('kw_rika_scared')", "quest_set('kw_late_caravan', 20)", "discover('rustpit')", "karma_add(-2)"], "options": [
+     {"text": "[Go.]", "to": "end", "any": true}]},
+   "after": {"text": [{"if": "quest('kw_late_caravan') == 140", "text": "\"Till.\" She says it to the fire. \"I lay in a ditch and listened to them count him alive.\""}, {"if": "quest_done('kw_late_caravan')", "text": "\"They're coming home.\" She is drinking the tea hot now. \"I'll be at the gate. I want Jette to see me standing up.\""}, {"text": "\"Have you been down the alley yet?\""}], "options": [
+     {"text": "Tell me again what the town looked like, after the quiet.", "to": "again"},
+     {"text": "I'm going to tell the Slip Road what happened to Eisenheim. Will you stand up with me?", "to": "stand", "if": "quest('kw_two_sermons') == 10"},
+     {"text": "Rest, Rika.", "to": "end", "any": true}]},
+   "again": {"text": "\"Like a painted plate. Every lamp lit, every door open, and nothing moving. Not even the washing on the lines, and there was wind.\" She shakes her head. \"Jette had the glass. Ask Jette what she saw in the square. She wouldn't tell me, and I didn't press.\"", "options": [
+     {"text": "Rest, Rika.", "to": "end", "any": true}]},
+   "stand": {"text": "\"I said once.\" She nods. \"Get up on Otto's chair and call my name. I'll be at the back.\"", "options": [
+     {"text": "Thank you.", "to": "end", "any": true}]},
+   "after_scared": {"text": [{"if": "flag('kw_town_ash')", "text": "There is ash on her forehead, carefully applied. \"Sister Vesna says what I saw was the hem of a blessing. She doesn't make me say it over and over. She doesn't call me a coward.\" She turns her face away."}, {"text": "She sees you coming and gets up, awkwardly, on her bound feet, and goes into the tent."}], "options": [
+     {"text": "I was wrong to speak to you like that. I'm sorry.", "to": "sorry", "skill": ["persuasion", 50], "once": true},
+     {"text": "[Leave her.]", "to": "end", "any": true}]},
+   "sorry": {"text": "A long silence from inside the tent. Then: \"You were. Go away.\"\n\nBut the flap moves, and a tin cup is pushed out onto the gravel beside the fire, the way you might leave a saucer out for a dog you had not yet decided about.", "do": ["set_flag('kw_rika_scared', false)", "karma_add(2)"], "options": [
+     {"text": "[Go.]", "to": "end", "any": true}]}
+  }},
+ "kw_jette": {"name": "Jette Haas", "portrait": "f_villager", "start": [{"if": "flag('kw_met_jette')", "to": "hub"}, {"to": "first"}],
+  "nodes": {
+   "first": {"text": [{"if": "flag('kw_jette_ash')", "text": "A tall woman with rope burns on both wrists and a thumbprint of ash, already smudged, on her forehead. She sees you looking at it.\n\n\"I owe an evening. I pay what I owe. It doesn't mean I believe it.\" She holds out a hand like a plank. \"Jette Haas. They tell me you're the reason I'm not still in a car boot in Rustpit.\""}, {"if": "flag('kw_till_dead')", "text": "A tall woman with rope burns on both wrists is checking a mule's hooves, very thoroughly, one after another, and then starting again.\n\n\"Jette Haas.\" She does not offer a hand. \"They say you sent the grey coats. They shot Till before he'd stood up. I know it wasn't you on the trigger. Give me a month and I'll be able to say thank you.\""}, {"text": "A tall woman with rope burns on both wrists and a split lip looks you up and down as if estimating your load.\n\n\"Jette Haas. They tell me you're the reason I'm not still in a car boot in Rustpit.\" She grips your hand like a wheel nut. \"I don't forget a freight bill.\""}], "do": ["set_flag('kw_met_jette')"], "options": [
+     {"text": "Rika says you had the glass on Eisenheim, that night. What did you see in the square?", "to": "square"},
+     {"text": "How was Rustpit?", "to": "rustpit"},
+     {"text": "Glad you're home.", "to": "end", "any": true}]},
+   "hub": {"text": "\"Give me a week and a wagon and I'll be worth talking to. What?\"", "options": [
+     {"text": "What did you see in the square, through the glass?", "to": "square"},
+     {"text": "How was Rustpit?", "to": "rustpit"},
+     {"text": "Where will the Haas wagons go now?", "to": "roads"},
+     {"text": "Rest.", "to": "end", "any": true}]},
+   "square": {"text": "She takes her time.\n\n\"People. I'd tell my father it was too far to see. It wasn't. They came out of the houses, all of them, in their night things. Nobody ran. Nobody carried anything. They stood in the square in rows, the way you stand for a count. Children as well, and not one of them crying; that's what I can't get past. Then the quiet came down and I couldn't hold the glass steady.\"\n\n\"When I got it back up, the square was empty and every lamp was still lit. Sixty-one heartbeats, Rika says. Two hundred people don't walk anywhere in sixty-one heartbeats.\" She looks at you. \"Somebody counted them. And then somebody put them away.\"", "do": ["set_flag('kw_jette_told')", "xp(60)"], "options": [
+     {"text": "'They count us at 03:17.'", "to": "square2", "if": "quest('main_silence') >= 30"},
+     {"text": "Thank you for telling me.", "to": "hub"}]},
+   "square2": {"text": "\"Who said that?\"\n\n\"I did. On a radio. I don't remember saying it.\"\n\nJette Haas, who turned six wagons round on a ridge road in the dark, takes one step back from you. Then, deliberately, she takes it forward again. \"Well,\" she says. \"Then you'd better go and find out who's doing the counting. And when you know: the Haas wagons will carry whatever you need carried, as far as there's road.\"", "options": [
+     {"text": "I'll hold you to that.", "to": "hub"}]},
+   "rustpit": {"text": "\"A scrapyard with opinions. Sixty of them, give or take, behind a fence of car doors. They kept us in a van with no wheels. Fed us. Didn't touch us; 'the needle wants them walking.' They've a boss who likes to be thought clever, and somebody feeding them wagon times from here.\" Her jaw sets. \"I counted rifles because there was nothing else to do, and I stopped at fifty. Don't go in by the front. That's all I'd swear to.\"", "do": ["discover('rustpit')", "set_flag('kw_rustpit_intel')"], "options": [
+     {"text": "Useful.", "to": "hub"}]},
+   "roads": {"text": "\"East. Salt Kingdoms and back, till somebody tells me what's sitting on the west road.\" She glances at the token ring, if you are wearing it. \"You've got our nail. Any Haas tilt, any road. I'll tell the drivers your face.\"", "options": [
+     {"text": "Good.", "to": "hub"}]}
+  }},
+ "kw_nadel": {"name": "Nadel", "portrait": "m_raider", "start": [{"if": "flag('kw_nadel_leashed')", "to": "leashed"}, {"if": "flag('kw_met_nadel')", "to": "hub"}, {"to": "first"}],
+  "nodes": {
+   "first": {"text": "He is trimming his nails with a very clean knife, by the light of a fire barrel, at a card table made of a door.\n\n\"Good day. You're new, so I'll save us both an hour. I'm Nadel. I arrange things. I don't own a weapon, a wagon or an opinion; I merely know where they are kept. Is something of yours in the wrong place?\"", "do": ["set_flag('kw_met_nadel')"], "options": [
+     {"text": "What sort of things do you arrange?", "to": "what"},
+     {"text": "Rustpit took the Haas wagons. I'm told you keep Rustpit's book.", "to": "ransom1", "if": "quest('kw_late_caravan') == 20"},
+     {"text": "YOU BAD MAN?", "to": "dumbn", "dumb": true},
+     {"text": "Not today.", "to": "end", "any": true}]},
+   "dumbn": {"text": "He considers it honestly, head on one side.\n\n\"Middling. I'm a middling man. The truly bad ones are the people I talk to, so that you don't have to.\" He folds the knife. \"You, on the other hand, are a rarity: somebody in this town who says exactly what he's thinking. I'd keep that quiet. It frightens people.\"", "options": [
+     {"text": "OKAY MIDDLING MAN.", "to": "hub", "dumb": true}]},
+   "what": {"text": "\"A lock that sticks. A debt that won't sit still. A page in a book that says one thing and would be happier saying another. A wagon that's late.\" The knife moves on to the next nail. \"I'm what a town has instead of a second gate. The Scrap Kings pay me a retainer for the view.\"", "options": [
+     {"text": "The Scrap Kings?", "to": "kings"},
+     {"text": "Let's talk business.", "to": "hub"}]},
+   "kings": {"text": "\"Kingsyard. Far east, on the Amber Railway: the biggest heap of other people's property in Europe, with a crown on top. Smugglers, mercenaries, and now and then, I'm told, a raider.\" He smiles without his eyes. \"They strip things. Wrecks, bunkers, towns that have had bad luck. If you ever find something very old and very locked, they'd pay you to stand aside.\"", "do": ["discover('kingsyard')"], "options": [
+     {"text": "Let's talk business.", "to": "hub"}]},
+   "hub": {"text": [{"if": "quest('kw_missing_minute') == 110", "text": "\"My favourite customer. How is the Tollmaster's handwriting?\""}, {"text": "\"Business hours are whenever you're worried. Are you worried?\""}], "options": [
+     {"text": "Rustpit took the Haas wagons. I'm told you keep Rustpit's book.", "to": "ransom1", "if": "quest('kw_late_caravan') == 20"},
+     {"text": "About Jette Haas and her drivers.", "to": "ransom", "if": "quest('kw_late_caravan') == 30"},
+     {"text": "Could a page of the toll day book be persuaded to say something different?", "to": "forge", "if": "quest('kw_missing_minute') >= 10 and not quest_done('kw_missing_minute')"},
+     {"text": "What would Kingsyard give for this? Pre-war, sealed. It was inside the toll clock.", "to": "sync", "if": "has_item('kw_sync_unit') and quest_done('kw_missing_minute')"},
+     {"text": "Show me what's fallen off a wagon lately.", "to": "barter"},
+     {"text": "The Scrap Kings?", "to": "kings"},
+     {"text": "No. Not worried.", "to": "end", "any": true}]},
+   "ransom1": {"text": "\"I keep nobody's book. I carry messages for people who find it awkward to visit.\" He lays the knife down, exactly parallel to the edge of the table.\n\n\"Three hundred tokens. For that: Jette Haas, the Brenninger boy and a driver called Anselm, walking, talking, most of their teeth, delivered to the west gate within two days of payment. That's Rustpit's price. My handling is included, because I am a patriot.\"", "do": ["quest_set('kw_late_caravan', 30)"], "options": [
+     {"text": "Let's talk about that price.", "to": "ransom"},
+     {"text": "I'll be back.", "to": "end", "any": true}]},
+   "ransom": {"text": "\"Three hundred. It's a round number. Round numbers are restful.\"", "options": [
+     {"text": "Pay the three hundred.", "to": "paid", "cost": 300, "do": ["quest_set('kw_late_caravan', 100)"]},
+     {"text": "Two hundred. From today Rustpit feeds three mouths that earn it nothing, and you know what a prisoner eats.", "to": "paid", "cost": 200, "skill": ["trading", 40], "do": ["quest_set('kw_late_caravan', 100)"]},
+     {"text": "There's a page of Weiss's day book in your pocket, and I paid you to put it there. A hundred and fifty, between partners.", "to": "paid", "if": "flag('kw_ledger_forged')", "cost": 150, "do": ["quest_set('kw_late_caravan', 100)"]},
+     {"text": "[Lay his tally book on the card table.] Six wagons. A clock at four. A car door. 150 over 150.", "to": "black", "if": "has_item('kw_ransom_note')"},
+     {"text": "Half. Or Sergeant Dietz hears a theory about who told Rustpit the hour.", "to": "paid_half", "cost": 150, "skill": ["intimidation", 55], "tag": "THREAT", "do": ["quest_set('kw_late_caravan', 100)"]},
+     {"text": "I'd sooner take it out of your hide.", "to": "fight", "tag": "ATTACK"},
+     {"text": "ME GIVE 300 SHINY. YOU GIVE PEOPLE BACK.", "to": "paid", "dumb": true, "cost": 300, "do": ["quest_set('kw_late_caravan', 100)"]},
+     {"text": "ME HIT YOU UNTIL PEOPLE COME BACK.", "to": "fight", "dumb": true},
+     {"text": "I'll be back.", "to": "end", "any": true}]},
+   "paid": {"text": "He counts it. Twice, without hurry, stacking by tens. Then he sweeps it into a bag that was somehow already open under the table.\n\n\"West gate. Two days. I'd tell the father to bring a blanket; Rustpit's hospitality runs to water and not much else.\" He picks the knife up again. \"A pleasure. People so seldom simply pay.\"", "options": [
+     {"text": "Two days, Nadel.", "to": "end", "any": true}]},
+   "paid_half": {"text": "The knife stops.\n\n\"A theory.\" He looks at you for some time. \"You have nothing. But you have the kind of face that people listen to, and the Sergeant has wanted a theory for six years.\" He takes the hundred and fifty. \"Rustpit will be told the Haas family had a bad season. West gate, two days. Do not make a habit of this.\"", "options": [
+     {"text": "Two days, Nadel.", "to": "end", "any": true}]},
+   "black": {"text": "For the first time since you met him, Nadel blinks.\n\n\"That was in a box,\" he says. \"The box was in concrete.\"\n\n\"It was.\"\n\n\"Yes. Well.\" He folds the knife and puts it away in his coat, which is somehow worse than if he had kept it out. \"I underestimated the newcomer. It's a professional failing and I shall reflect on it. What do you want?\"", "options": [
+     {"text": "All three home, free, at the west gate in two days. And this stays in my pocket.", "to": "black_done", "do": ["quest_set('kw_late_caravan', 120)"]},
+     {"text": "All three home, free. And a hundred tokens for my trouble.", "to": "black_done", "skill": ["intimidation", 40], "do": ["quest_set('kw_late_caravan', 120)", "give('coin', 100)"]},
+     {"text": "Nothing from you. This goes to the Sergeant.", "to": "end"}]},
+   "black_done": {"text": "\"Done.\" No haggling at all; that is how you know how badly it frightened him.\n\n\"West gate, two days. Rustpit will be told their broker has had a change of heart.\" He looks at the tally book in your hand the way a man looks at his own tooth in a dentist's dish. \"We'll speak again, you and I. I arrange things. Sooner or later I shall arrange this.\"", "options": [
+     {"text": "Two days, Nadel.", "to": "end", "any": true}]},
+   "fight": {"text": "\"Ah,\" says Nadel, sadly. \"One of those.\"\n\nThe card table goes over. The clean little knife is already in his hand, and it turns out he has another.", "options": [
+     {"text": "[Fight.]", "to": "end", "any": true, "do": ["set_flag('kw_nadel_attacked')", "start_combat('kw_nadel')"]}]},
+   "forge": {"text": "\"The fourteenth?\" He smiles for the first time, and you wish he had not. \"I've been waiting for somebody to ask.\"\n\n\"Weiss's night clerk owes me for a matter of cards. One page, one minute, in a hand even Weiss will take for the clerk's. The clock was never wrong. The girl keeps her post, the Tollmaster keeps his tolls. And I keep the original page, somewhere dry, for a rainy day. Everybody wins. Some of us merely win later.\"\n\n\"Eighty tokens.\"", "options": [
+     {"text": "Do it.", "to": "forge_done", "cost": 80, "do": ["quest_set('kw_missing_minute', 110)"]},
+     {"text": "You did well out of me over the Haas business. Forty.", "to": "forge_done", "if": "quest('kw_late_caravan') == 100", "cost": 40, "do": ["quest_set('kw_missing_minute', 110)"]},
+     {"text": "You already own the clerk. This page puts the Tollmaster in your pocket as well. You should be paying me.", "to": "forge_done", "skill": ["trading", 50], "do": ["quest_set('kw_missing_minute', 110)"]},
+     {"text": "No. Not like that.", "to": "hub", "any": true}]},
+   "forge_done": {"text": "\"By morning.\" He makes a small tally mark in a book with no words in it.\n\nAnd by morning it is so: you hear Weiss telling the whole square, with enormous relief, that the night clerk had simply miscounted. The clerk, you notice, does not look relieved at all.", "options": [
+     {"text": "[Leave.]", "to": "end", "any": true}]},
+   "sync": {"text": "He does not touch it. He looks at it for a while with his hands behind his back, like a man at an exhibition.\n\n\"Sealed. Pre-war. Still ticking.\" A long breath through the nose. \"Kingsyard would have that open by Friday to see what makes it talk, and by Saturday they'd want to know where the other end of the wire comes up. Two hundred tokens, and I never ask where you got it.\"", "options": [
+     {"text": "Sold.", "to": "sync_done", "do": ["take('kw_sync_unit', 1)", "give('coin', 200)", "rep_add('scrap_kings', 5)", "set_flag('kw_sync_sold')"]},
+     {"text": "No. I think I'll keep it.", "to": "hub"}]},
+   "sync_done": {"text": "The grey block goes into a tin lined with wool, and the tin goes somewhere you do not quite see.\n\n\"If the Kings find what it listens to,\" says Nadel pleasantly, \"I'll see that you get a finder's share of whatever they strip out of it. I'm scrupulous about finders.\"", "do": ["discover('kingsyard')"], "options": [
+     {"text": "[Leave.]", "to": "end", "any": true}]},
+   "leashed": {"text": "\"You.\" He is entirely polite. He is always entirely polite. \"The Haas people come home on schedule; I keep my word, particularly when I've no choice. Is there anything else you'd like to take from me today?\"", "options": [
+     {"text": "Show me what you're selling. At a friend's price.", "to": "barter", "do": ["ctx['actor']['barter'].merge({'markup': 1.25}, true)"]},
+     {"text": "Could a page of the toll day book be persuaded to say something different? No charge, I think.", "to": "forge_free", "if": "quest('kw_missing_minute') >= 10 and not quest_done('kw_missing_minute')"},
+     {"text": "Not today.", "to": "end", "any": true}]},
+   "forge_free": {"text": "A very small pause.\n\n\"No charge,\" Nadel agrees. \"Naturally. By morning the clock was never wrong.\" He makes a tally mark; you have the feeling it is in a different column from the others.", "options": [
+     {"text": "[Leave.]", "to": "end", "any": true, "do": ["quest_set('kw_missing_minute', 110)"]}]}
+  }},
+ "kw_stahl": {"name": "Lieutenant Viktor Stahl", "portrait": "m_soldier", "start": [{"if": "quest('kw_two_sermons') == 100", "to": "won"}, {"if": "flag('kw_met_stahl')", "to": "hub"}, {"to": "first"}],
+  "nodes": {
+   "first": {"text": "He stands as you approach: a courtesy, and a way of letting you see the pistol.\n\n\"Lieutenant Stahl, Iron Directorate, Recruiting Command. Sit, citizen. Have a sweet; the children won't miss one.\" Pressed grey, polished boots, an easy smile. \"You have the look of someone who has walked a long way with nobody watching his back. The Directorate watches backs. Three meals, boots, a rifle, and a wall with people on it. What's your trade?\"", "do": ["set_flag('kw_met_stahl')"], "options": [
+     {"text": "Watchman. On the wall at Eisenheim, until four nights ago.", "to": "eis", "if": "bg('watchman')"},
+     {"text": "I'm from Eisenheim. The whole town vanished in a single night.", "to": "eis", "if": "not bg('watchman')"},
+     {"text": "My trade's my own. What do you want with Kreuzweg?", "to": "want"},
+     {"text": "ME WANT SWEET.", "to": "dumbs", "dumb": true},
+     {"text": "Not interested.", "to": "end", "any": true}]},
+   "dumbs": {"text": "He gives you two.\n\n\"Take a form as well. No, citizen, don't eat the form.\" He watches you for a while. \"Can you make a mark? A thumb will do.\" A longer while. \"On reflection: the Directorate has standards, and I have a quota, and I shall have to think carefully about which of those matters more this month. Enjoy your sweet.\"", "options": [
+     {"text": "SWEET GOOD. HOME EMPTY THOUGH.", "to": "eis", "dumb": true},
+     {"text": "BYE GREY MAN.", "to": "end", "dumb": true}]},
+   "want": {"text": "\"What I want for every town: that it should still be here next year.\" He turns a boiled sweet over in its paper. \"Kreuzweg has eleven guards and a clock. Rustpit has sixty rifles. The Brutes in the Bonefield do not trouble to count theirs. One bad night, citizen. That is all it ever takes.\"\n\n\"I am authorised to offer a garrison of twenty, in exchange for recruits and a voice at the gate. The Tollmaster says no, on behalf of merchants who live four hundred kilometres away and have never stood a night watch.\"", "options": [
+     {"text": "I've seen a bad night. I'm from Eisenheim. It's empty.", "to": "eis"},
+     {"text": "We'll see.", "to": "hub"}]},
+   "eis": {"text": "He goes very still.\n\n\"Eisenheim. Two hundred. Say that again, slowly, and tell me who else has heard it.\"\n\nYou tell him. He listens the way a quartermaster listens to an inventory.\n\n\"Then I am sorry for your loss; I mean it, I have written those letters. Now attend. By tomorrow that town on the west road is either a ghost story or a lesson. A ghost story empties this market inside a week. A lesson fills my forms and puts twenty rifles on that barrier.\"\n\n\"Raiders did it. Rustpit, up from the south, at night, because Eisenheim had refused a garrison. You saw the tracks. Stand on my table at evening muster and say so, and I pay you a hundred and fifty tokens and enter you as a friend of the Directorate. Does it matter whether it is true? A wall is true.\"", "do": ["set_flag('kw_told_stahl')", "set_flag('kw_news_out')", "quest_set('kw_two_sermons', 10)"], "options": [
+     {"text": "I saw no tracks. I saw death certificates, printed before anybody had died.", "to": "cert"},
+     {"text": "I'll think about it.", "to": "hub"},
+     {"text": "I am not your witness. Put my town's name in your mouth at muster and I'll be standing in the front row.", "to": "warned", "skill": ["intimidation", 50], "tag": "THREAT"}]},
+   "cert": {"text": "\"Paper.\" He very nearly smiles. \"I have a drawer full of paper. Nobody ever enlisted against paper, citizen. They enlist against a face at the window.\" He taps the stack of forms. \"Give them a face. It is the kindest thing you can do for them.\"", "options": [
+     {"text": "I'll think about it.", "to": "hub"}]},
+   "warned": {"text": "The easy smile stays exactly where it is, which tells you a good deal about how often it has been tested.\n\n\"Noted,\" says Stahl. \"I shall recruit on Rustpit's general reputation, then, and leave your dead out of it. For the present.\"", "do": ["set_flag('kw_stahl_warned')"], "options": [
+     {"text": "See that you do.", "to": "hub"}]},
+   "hub": {"text": [{"if": "flag('kw_town_hush')", "text": "\"'A sickness.' The Tollmaster has been busy.\" He looks at you with frank professional respect. \"I hope he paid you properly. I would have.\""}, {"if": "quest('kw_two_sermons') == 10", "text": "\"Muster is at dusk. My table will bear your weight; I've tested it.\""}, {"text": "\"Citizen. Changed your mind about those three meals?\""}], "options": [
+     {"text": "I'll stand on your table. Raiders.", "to": "muster", "if": "quest('kw_two_sermons') == 10"},
+     {"text": "[Lay the quota order on his table.] 'Forms 12-B may be completed on behalf of volunteers who cannot write.' Thirty thumbs, Lieutenant. All yours?", "to": "exposed", "if": "has_item('kw_enlist_papers')"},
+     {"text": "Rustpit holds three Haas drivers for ransom. You said the Directorate watches backs.", "to": "raid", "if": "quest('kw_late_caravan') == 30"},
+     {"text": "This was inside the toll clock. Pre-war. It took an order from Eisenheim over a buried wire.", "to": "sync", "if": "has_item('kw_sync_unit') and quest_done('kw_missing_minute')"},
+     {"text": "I'm from Eisenheim. The whole town vanished in a single night.", "to": "eis", "if": "not flag('kw_told_stahl')"},
+     {"text": "Tell me about Bastion Halden.", "to": "halden"},
+     {"text": "No.", "to": "end", "any": true}]},
+   "halden": {"text": "\"The last place in the Basin where the lights come on because somebody ordered them to. Four hundred under arms. A keep built on a pre-war command post, and under the keep a vault that the Marshal alone holds the key to.\" He says it like a catechism. \"West along the old motorway, three days. Tell the gate I sent you and they will only search you once.\"", "do": ["discover('bastion_halden')"], "options": [
+     {"text": "Something else.", "to": "hub"}]},
+   "muster": {"text": "\"Good.\" He is already squaring the stack of forms. \"This is the point at which it becomes true, citizen. Once you have said it from that table, it is what happened to Eisenheim; in a year it will be what you remember. I mention it because I am, in my way, an honest man.\"", "options": [
+     {"text": "Do it.", "to": "muster_done", "do": ["quest_set('kw_two_sermons', 100)"]},
+     {"text": "Wait. Not yet.", "to": "hub"}]},
+   "muster_done": {"text": "Dusk. The lamps are not lit yet. You climb onto the folding table and Stahl calls the square to order in a parade-ground voice he has been hiding all week.\n\nYou give them raiders. Tracks at the south gate. Doors kicked in. You are surprised how easy it is; the true version never had a shape, and this one comes with one already fitted.\n\nFourteen sign before the lamps are lit. One of them is a boy from the watch. Marta, at her pot, is looking at you and has stopped stirring.\n\nBy morning there is a grey banner over the west gate, and the corner by the Cinder is cold.", "options": [
+     {"text": "[Step down.]", "to": "end", "any": true}]},
+   "won": {"text": "\"Friend of the Directorate.\" He actually salutes. \"The garrison marches in within the week. If you ever present yourself at Bastion Halden, give my name at the gate.\"", "options": [
+     {"text": "Rustpit holds three Haas drivers for ransom. Kreuzweg is your town now.", "to": "raid", "if": "quest('kw_late_caravan') == 30"},
+     {"text": "This was inside the toll clock. Pre-war. It took an order from Eisenheim over a buried wire.", "to": "sync", "if": "has_item('kw_sync_unit') and quest_done('kw_missing_minute')"},
+     {"text": "Tell me about Bastion Halden.", "to": "halden2"},
+     {"text": "Lieutenant.", "to": "end", "any": true}]},
+   "halden2": {"text": "\"West on the old motorway, three days. A keep on a pre-war command post, and a vault beneath it that only the Marshal opens. They will have heard of you before you arrive.\"", "do": ["discover('bastion_halden')"], "options": [
+     {"text": "Lieutenant.", "to": "end", "any": true}]},
+   "raid": {"text": [{"if": "flag('kw_town_directorate')", "text": "\"Kreuzweg is a Directorate town now, and Directorate towns do not pay ransoms.\" He unrolls a map across the forms. \"I have a patrol two hours out. Rustpit will bring them to a handover. Tell me where, and I shall have them back by morning. There is always some risk to the hostages. I say so in advance; I find it saves argument afterwards.\""}, {"text": "\"Regrettable. And not my jurisdiction.\" He spreads his hands. \"If this were a garrison town, citizen, it would be a different conversation. You might reflect on that before you decide where to stand at muster.\""}], "options": [
+     {"text": "The old weigh station on the west road. Go.", "to": "raid_done", "if": "flag('kw_town_directorate')", "do": ["quest_set('kw_late_caravan', 140)"]},
+     {"text": "I'll find another way.", "to": "hub", "any": true}]},
+   "raid_done": {"text": "He writes three lines and hands them to an orderly you had not noticed.\n\nYou hear about it the next morning, from a teamster who heard it from the patrol. Rifle fire at the weigh station before dawn. Two prisoners brought out alive. One who stood up at the wrong moment.\n\nStahl enters it on a form. There is a box for it.", "options": [
+     {"text": "[Leave.]", "to": "end", "any": true}]},
+   "exposed": {"text": "He does not snatch at it. He reads it where it lies, upside down, as if seeing it for the first time, and you watch him decide in the space of one breath not to deny his own handwriting.\n\n\"That footlocker was locked.\"\n\n\"It was.\"\n\n\"Then you are a thief, and I am a man who met his quota with his own thumb. Neither of us will enjoy being discussed at the Slip Road.\" The easy smile is gone, and what is under it is tired. \"What do you want?\"", "options": [
+     {"text": "Be gone from Kreuzweg by morning. Or Otto Ramm reads it aloud, and he reads everything aloud.", "to": "exposed_done", "do": ["set_flag('kw_stahl_exposed')", "set_flag('kw_stahl_gone')", "take('kw_enlist_papers', 1)", "remove_actor('kw_stahl')", "rep_add('directorate', -8)", "xp(150)"]},
+     {"text": "A hundred tokens, and it goes back where I found it.", "to": "exposed_paid", "skill": ["trading", 40], "do": ["set_flag('kw_stahl_exposed')", "take('kw_enlist_papers', 1)", "give('coin', 100)", "karma_add(-2)"]},
+     {"text": "Nothing yet. I wanted to see your face.", "to": "hub"}]},
+   "exposed_done": {"text": "\"By morning,\" Stahl agrees. He begins to fold the table. He does it neatly, legs first, the way he must have done it in forty other squares.\n\n\"For what it is worth, citizen: the rifles would have been real. That was the only part that was.\"", "options": [
+     {"text": "[Watch him pack.]", "to": "end", "any": true}]},
+   "exposed_paid": {"text": "He counts out a hundred tokens with the face of a man paying a toll. The order goes back inside his tunic.\n\n\"I shall remember this,\" says Stahl. He does not say how.", "options": [
+     {"text": "I'm sure.", "to": "hub"}]},
+   "sync": {"text": "He does not touch it at first.\n\n\"A slaved timepiece. Still live.\" His voice has changed; this is no longer the recruiter. \"Bastion Halden has a room for objects like this, and people whose whole duty is to sit and listen to them. A hundred and fifty tokens. And you never had it, and it was never in the toll clock.\"", "options": [
+     {"text": "Take it.", "to": "sync_done", "do": ["take('kw_sync_unit', 1)", "give('coin', 150)", "rep_add('directorate', 8)", "set_flag('kw_sync_directorate')"]},
+     {"text": "No. It stays with me.", "to": "hub"}]},
+   "sync_done": {"text": "It goes into a dispatch case with a lock. He writes the receipt in a different hand from the one he uses on the forms.\n\n\"If that line runs where I think it runs,\" he says, mostly to himself, \"then the Marshal has been asking the wrong question for ten years.\"", "options": [
+     {"text": "[Leave.]", "to": "end", "any": true}]}
+  }},
+ "kw_vesna": {"name": "Sister Vesna", "portrait": "f_cultist", "start": [{"if": "quest('kw_two_sermons') == 110", "to": "won"}, {"if": "flag('kw_met_vesna')", "to": "hub"}, {"to": "first"}],
+  "nodes": {
+   "first": {"text": "She is feeding the fire grey dust out of a pouch, a pinch at a time. Each pinch burns green for one breath. Her left hand has six fingers, and she uses it for everything.\n\n\"You've come from the west. You carry it on you like smoke.\" She pats the bench. \"Sit, child of somebody. You have lost a great many people, and nobody has yet told you that you are allowed to be glad for them.\"", "do": ["set_flag('kw_met_vesna')"], "options": [
+     {"text": "Glad?", "to": "eis"},
+     {"text": "I'm from Eisenheim. They're gone. All of them, in one night.", "to": "eis"},
+     {"text": "Copper salts. That's what makes it burn green.", "to": "salts", "skill": ["science", 35]},
+     {"text": "FIRE GREEN. PRETTY.", "to": "dumbv", "dumb": true},
+     {"text": "I don't kneel.", "to": "end", "any": true}]},
+   "salts": {"text": "She is delighted.\n\n\"Of course it is! Scraped off old wire and ground in a mortar; I do it myself on Thursdays.\" She leans in. \"And who put copper in the ground, and taught it to burn green, and gave you eyes that find green beautiful? You know the name of the pigment. I am talking about the painting.\"", "options": [
+     {"text": "I'm from Eisenheim. They're gone. All of them, in one night.", "to": "eis"},
+     {"text": "Hm.", "to": "hub"}]},
+   "dumbv": {"text": "She takes your hand in her six-fingered one, without the smallest hesitation.\n\n\"Yes. You see it plainly. The clever ones stand there naming salts.\" She studies your face with real tenderness. \"You are closer to the ash than any of them, do you know that? The fire burnt away everything in you that argues. Sit with me. Tell me where you have come from.\"", "options": [
+     {"text": "HOME. HOME EMPTY NOW. ALL GONE ONE NIGHT.", "to": "eis", "dumb": true}]},
+   "eis": {"text": "\"In one night. No blood. Every door open, and every clock stopped at the same minute.\" Her eyes are wet and shining. \"Do you know what you are describing? You are describing what we pray for.\"\n\n\"The body is a coal. Most of us smoulder for sixty years and go out. And once in an age a whole hearth catches at once, and rises. They were not taken from you, {name}. They were taken up. Chosen. And you were left behind to carry it, as every fire leaves one coal to light the next.\"\n\n\"Come to the Cinder at dusk. Kneel; you need not believe, only kneel. Tell them what you saw. The open doors. The warm stew. Leave the meaning to me. The plate will be generous, and it will be yours.\"", "do": ["set_flag('kw_told_vesna')", "set_flag('kw_news_out')", "quest_set('kw_two_sermons', 10)"], "options": [
+     {"text": "They weren't taken up. A machine printed their death certificates.", "to": "cert"},
+     {"text": "You don't believe a word of this. You need pilgrims.", "to": "honest", "skill": ["persuasion", 45]},
+     {"text": "I'll think about it.", "to": "hub"},
+     {"text": "ME THINK ABOUT IT.", "to": "hub", "dumb": true}]},
+   "cert": {"text": "\"A machine that knows the hour of every death before it comes.\" She smiles at you with enormous patience. \"And you do not call that a god. You have a very narrow idea of machines, child. Or of gods.\"", "options": [
+     {"text": "I'll think about it.", "to": "hub"}]},
+   "honest": {"text": "A long look. The shining goes out of her eyes, and what is left is older and a great deal more interesting.\n\n\"I believe that frightened people must have a shape to pour their fear into, or it runs all over the floor. I believe mine is kinder than the lieutenant's. His has a rifle in it.\" She feeds the fire another pinch. \"And I believe that when two hundred people leave the world without a mark on it, 'taken up' is nearer the truth than 'raiders'. Isn't it?\"", "options": [
+     {"text": "...Nearer. Not near.", "to": "hub", "do": ["set_flag('kw_vesna_honest')"]}]},
+   "hub": {"text": [{"if": "flag('kw_vesna_humbled')", "text": "\"No Eisenheim. I have kept to it.\" She feeds the fire an ordinary stick. \"It is harder work, being merely kind. Sit.\""}, {"if": "flag('kw_town_hush')", "text": "\"'A sickness.' Weiss would stamp a receipt for the Last Day.\" She shrugs her thin shoulders. \"No matter. The ash is patient.\""}, {"if": "quest('kw_two_sermons') == 10", "text": "\"Dusk, at the Cinder. There is a place beside me.\""}, {"text": "\"Sit. Be warm. Nobody is counted here.\""}], "options": [
+     {"text": "I'll kneel at your fire and tell them what I saw.", "to": "vigil", "if": "quest('kw_two_sermons') == 10 and not flag('kw_vesna_humbled')"},
+     {"text": "[Show her the letter from Aschendom.] 'Find us a wonder on the toll road. Do not trouble yourself whether it is true.'", "to": "exposed", "if": "has_item('kw_ash_letter')"},
+     {"text": "Rustpit holds three Haas drivers for 300 tokens. How generous is your plate?", "to": "ransom", "if": "quest('kw_late_caravan') == 30"},
+     {"text": "This was inside the toll clock. It held the hands still for one minute, at 03:17.", "to": "sync", "if": "has_item('kw_sync_unit') and quest_done('kw_missing_minute')"},
+     {"text": "I'm from Eisenheim. They're gone. All of them, in one night.", "to": "eis", "if": "not flag('kw_told_vesna')"},
+     {"text": "What do the Children of Ash believe?", "to": "creed"},
+     {"text": "Stay warm, Sister.", "to": "end", "any": true}]},
+   "creed": {"text": [{"if": "visible_mut()", "text": "\"You know already; you wear it.\" She touches, very lightly, the place where your body stopped being ordinary. \"The world burnt, and what rose out of the ash was not a mistake. It was an answer. We are the ones who have stopped apologising for it.\"\n\n\"East, on the Ash Plains, stands the Cinder Cathedral, and in it a relic older than the fire: the Passage. Those who have changed enough may one day go through.\""}, {"text": "\"That the world burnt, and what rose out of the ash was not a mistake. It was an answer.\" She holds up the six-fingered hand. \"My mother wept when she counted these. I have buried four husbands with them, and baptised nine hundred.\"\n\n\"East, on the Ash Plains, stands the Cinder Cathedral, and in it a relic older than the fire: the Passage. Those who have changed enough may one day go through.\""}], "options": [
+     {"text": "Where is this cathedral?", "to": "where"},
+     {"text": "Something else.", "to": "hub"}]},
+   "where": {"text": "\"Aschendom. Six weeks' walk east, where the plain is still grey at noon. You will know it by the smoke; we have not let the great fire go out in ninety years.\" She draws the road for you in the dust with one of her spare fingers.", "do": ["discover('aschendom')"], "options": [
+     {"text": "Something else.", "to": "hub"}]},
+   "vigil": {"text": "\"Then come.\" She rises, and takes your arm as if you were the frail one. \"Say only what you saw. I shall not put a single word in your mouth. I never need to.\"", "options": [
+     {"text": "Kneel.", "to": "vigil_done", "do": ["quest_set('kw_two_sermons', 110)"]},
+     {"text": "Wait. Not yet.", "to": "hub"}]},
+   "vigil_done": {"text": "Dusk at the Cinder. Forty people: more than you thought the corner would hold.\n\nYou kneel and say what you saw. The open gate. The stew still warm. The tower at 03:17. You do not mention the certificates; somehow there is never a place for them.\n\nVesna says nothing at all until you have finished. Then she throws a whole handful into the fire, and in the green light she says: \"Not one drop of blood.\" That is the entire sermon. It is enough. People are weeping, and they are the comfortable kind of tears.\n\nBy morning half the square has ash on its brow, the first pilgrims have taken the east road, and the folding table outside the gunsmith's is gone.", "options": [
+     {"text": "[Rise.]", "to": "end", "any": true}]},
+   "won": {"text": "\"The coal that was left.\" She says it to the pilgrims, not to you; you have become part of the service. To you, more quietly: \"You gave them somewhere to put it. Whatever else is true, that was a mercy.\"", "options": [
+     {"text": "Rustpit holds three Haas drivers for 300 tokens. How generous is your plate now?", "to": "ransom", "if": "quest('kw_late_caravan') == 30"},
+     {"text": "This was inside the toll clock. It held the hands still for one minute, at 03:17.", "to": "sync", "if": "has_item('kw_sync_unit') and quest_done('kw_missing_minute')"},
+     {"text": "Where is your cathedral?", "to": "where2"},
+     {"text": "Stay warm, Sister.", "to": "end", "any": true}]},
+   "where2": {"text": "\"Aschendom, six weeks east, where the plain is grey at noon. Say that Vesna of the toll road sent the coal that was left. They will open the inner doors.\"", "do": ["discover('aschendom')", "set_flag('kw_ash_welcome')"], "options": [
+     {"text": "Stay warm, Sister.", "to": "end", "any": true}]},
+   "ransom": {"text": [{"if": "flag('kw_town_ash')", "text": "\"Since the vigil? Generous.\" She tips the offering bowl toward the firelight; it is heavy. \"Three hundred tokens to bring three frightened people home. There is no better use for it. I ask nothing of you.\" A small pause. \"Of the Haas girl I shall ask one evening by this fire, to say what she saw from the ridge. Witness is all the ash ever asks.\""}, {"text": "\"The plate holds forty tokens and a button.\" She shows you. It is a nice button. \"Bring me a town that kneels, and I will empty it for them gladly.\""}], "options": [
+     {"text": "Pay it.", "to": "ransom_done", "if": "flag('kw_town_ash')", "do": ["quest_set('kw_late_caravan', 150)"]},
+     {"text": "I'll find another way.", "to": "hub", "any": true}]},
+   "ransom_done": {"text": "Two pilgrims carry the bowl down to the alley between them, like a font. You are told Nadel counted it twice, and said that he had never been paid by a religion before and found it restful.", "options": [
+     {"text": "[Leave.]", "to": "end", "any": true}]},
+   "exposed": {"text": "She reads it through, though she must know it by heart.\n\n\"'The ash makes true whatever it settles on.'\" She folds the letter along its old creases. \"The Voice at Aschendom writes a very cold hand. I have always thought so.\"\n\nShe does not seem frightened; only tired, the way Stahl's forms would look tired if forms could. \"Well. You have read my orders. What will you do with them?\"", "options": [
+     {"text": "Take your fire east tonight. Or this goes up on the notice board beside the toll hours.", "to": "exposed_done", "do": ["set_flag('kw_vesna_exposed')", "set_flag('kw_vesna_gone')", "take('kw_ash_letter', 1)", "remove_actor('kw_vesna')", "remove_actor('kw_convert1')", "remove_actor('kw_convert2')", "rep_add('children_of_ash', -8)", "xp(150)"]},
+     {"text": "Stay. But preach it as comfort, not as fact. And leave Eisenheim's name out of it.", "to": "humbled", "skill": ["persuasion", 40], "do": ["set_flag('kw_vesna_exposed')", "set_flag('kw_vesna_humbled')", "xp(120)", "karma_add(2)"]},
+     {"text": "Nothing yet.", "to": "hub"}]},
+   "exposed_done": {"text": "\"Tonight,\" she agrees. She kneels and begins, with great care, to bank the Cinder into a clay pot; it seems they carry it.\n\n\"You are wrong about one thing, child. I did trouble myself whether it was true. Every night.\" She lifts the pot. \"I simply preached it anyway. That is what a preacher is.\"", "options": [
+     {"text": "[Watch her go.]", "to": "end", "any": true}]},
+   "humbled": {"text": "She looks at you for a long moment, and then, astonishingly, laughs: a short, real laugh that takes ten years off her.\n\n\"Comfort, not fact. Do you know, that is very nearly what I was ordained to do, before Aschendom began to count heads.\" The letter goes into the fire. It burns an ordinary yellow. \"Very well. No Eisenheim. I shall have to make do with being kind.\"", "options": [
+     {"text": "That'll do.", "to": "hub", "do": ["take('kw_ash_letter', 1)"]}]},
+   "sync": {"text": "She will not take it from your hand. She makes you lay it on the bench, and then she kneels to look at it.\n\n\"The Held Minute,\" she says. She has named it already. \"The breath the world took before it called them up. And it is still ticking.\"\n\n\"Give it to the Children. It will lie in Aschendom beside the Passage itself, and pilgrims will walk six weeks to put an ear to it. I have little to give in return. What I have is yours.\"", "options": [
+     {"text": "Take it.", "to": "sync_done", "do": ["take('kw_sync_unit', 1)", "give('stim', 2)", "give('antirad', 2)", "give('coin', 40)", "rep_add('children_of_ash', 8)", "set_flag('kw_sync_ash')", "discover('aschendom')"]},
+     {"text": "No. It's not a relic. It's evidence.", "to": "hub"}]},
+   "sync_done": {"text": "She wraps it in a square of burnt-edged cloth, and for a moment holds it to her ear.\n\nHer face changes.\n\n\"It is counting,\" she says slowly. \"That is not a heartbeat. Something is counting.\" Then the preacher comes back down over her like a hood. \"A wonder. A true one, for once. Go in warmth.\"", "options": [
+     {"text": "[Leave.]", "to": "end", "any": true}]}
+  }},
+ "kw_greta": {"name": "Greta Lindner", "portrait": "f_merchant", "start": [{"if": "flag('kw_stole_store') and not flag('kw_greta_settled')", "to": "robbed"}, {"if": "flag('kw_met_greta')", "to": "hub"}, {"to": "first"}],
+  "nodes": {
+   "robbed": {"text": "\"My stock crate's been opened. Nails drawn, and put back, which is how I know it wasn't one of mine: they'd never have troubled.\" She does not raise her voice. \"I can't say who. So everybody pays a little more this month, and the new face pays a little more than everybody.\"", "do": ["set_flag('kw_greta_settled')", "ctx['actor']['barter'].merge({'markup': 1.75}, true)", "say('Greta has raised her prices for you.', 'bad')"], "options": [
+     {"text": "...", "to": "hub"}]},
+   "first": {"text": "\"Lindner's Sundries. If we haven't got it you don't need it, and if you need it anyway, ask.\" She has priced your boots, your coat and your holster before you reach the counter. \"West road dust. You'll want water, bandages and someone to tell you who to avoid. The first two cost.\"", "do": ["set_flag('kw_met_greta')"], "options": [
+     {"text": "Let me see the shelves.", "to": "barter"},
+     {"text": "And the third?", "to": "who"},
+     {"text": "ME WANT THINGS.", "to": "dumbg", "dumb": true},
+     {"text": "Just looking.", "to": "end", "any": true}]},
+   "dumbg": {"text": "\"Everybody wants things, love. That's what keeps the roof on.\" She comes round the counter, takes you gently by the elbow, and walks you along the shelves, naming each thing and its price, slowly. She does not cheat you by so much as a token. It would, she feels, be like short-changing weather.", "options": [
+     {"text": "ME LOOK.", "to": "barter", "dumb": true},
+     {"text": "BYE NICE LADY.", "to": "end", "dumb": true}]},
+   "hub": {"text": [{"if": "flag('kw_town_directorate')", "text": "\"Twenty soldiers to feed and they pay in chits. I've put up a sign: NO CHITS. They can read; I've checked. What do you need?\""}, {"if": "flag('kw_town_ash')", "text": "\"I've sold more grey cloth this week than in the last three years. Piety's good for trade; I'll say that for it. What do you need?\""}, {"if": "flag('kw_till_dead')", "text": "\"Marta's pot is cold. I took her bread and she wouldn't open the door.\" She straightens a row of tins that was already straight. \"What do you need?\""}, {"text": "\"What do you need?\""}], "options": [
+     {"text": "Let me see the shelves.", "to": "barter"},
+     {"text": "Who should I avoid in Kreuzweg?", "to": "who"},
+     {"text": "Eisenheim is empty, Greta. I'm from there. The whole town, in one night.", "to": "eis", "if": "not flag('kw_told_greta')"},
+     {"text": "You must hear everything in here. What actually sells in this town?", "to": "sells", "skill": ["trading", 35], "once": true},
+     {"text": "A shop this tidy in a country this untidy. You must be the only person in Kreuzweg who knows where everything is.", "to": "charm", "attr": ["CHA", 7], "once": true},
+     {"text": "Nothing just now.", "to": "end", "any": true}]},
+   "who": {"text": "\"The lieutenant, unless you fancy a uniform. The sister, unless you fancy ash in your hair. Weiss, if you owe him; Kranz, before his breakfast. And the gentleman in the alley behind the Haas yard at all hours, but particularly if he's being pleasant.\" She counts them on her fingers. \"That leaves Otto, Marta, the doctor and me. We're the nice ones. We'll still charge you.\"", "options": [
+     {"text": "Something else.", "to": "hub"}]},
+   "eis": {"text": "She stops with a tin in each hand.\n\n\"My turnips come from Eisenheim. My lamp wicks. Frau Okafor sends me a jar of plum butter every autumn and I send her buttons.\" She puts the tins down very carefully, as if they had become fragile. \"Two hundred people. I knew forty of them by what they bought.\"\n\nThen the shopkeeper comes back, because it has to. \"Don't say it loudly on the square. There's two in this town who'll sell it by the yard.\"", "do": ["set_flag('kw_told_greta')"], "options": [
+     {"text": "So I've been told.", "to": "hub"}]},
+   "sells": {"text": "\"Information,\" says Greta at once. \"Then bullets, then salt. But information first. There's a man behind the caravan yard who never buys a thing from me except harness buckles. Rustpit-pattern buckles, the heavy sort. Now, what does a man with no wagon want with forty harness buckles, unless he's supplying somebody who has just come into six wagons?\"\n\nShe taps the side of her nose. \"He keeps his sums in a tin box, they say. Set in concrete. Whoever read those sums could ask him for anything.\"", "do": ["set_flag('kw_hint_nadel')", "set_flag('kw_hint_nadel_box')"], "options": [
+     {"text": "Interesting.", "to": "hub"}]},
+   "charm": {"text": "She is far too sharp to be flattered, and she is flattered anyway.\n\n\"Flannel. Pure flannel.\" But she is smiling, and something comes off a hook behind the counter. \"Friends' rate, then, for as long as you keep your hands where I can see them. And take this; it's been on the shelf a year and I'm tired of dusting it.\"", "options": [
+     {"text": "You're a pearl, Greta.", "to": "hub", "do": ["ctx['actor']['barter'].merge({'markup': 1.2}, true)", "give('duct_tape', 1)", "say('Greta will give you a better price from now on.', 'good')"]}]}
+  }},
+ "kw_falk": {"name": "Dr. Irina Falk", "portrait": "f_scientist", "start": [{"if": "flag('kw_stole_medic') and not flag('kw_falk_settled')", "to": "robbed"}, {"if": "flag('kw_met_falk')", "to": "hub"}, {"to": "first"}],
+  "nodes": {
+   "robbed": {"text": "\"My dispensary cabinet is short.\" She says it without heat. \"I am not interested in who. I am interested in the two people who will die this winter of what is missing. Everything costs more until I have replaced it. If that seems unjust to you, reflect.\"", "do": ["set_flag('kw_falk_settled')", "ctx['actor']['barter'].merge({'markup': 1.9}, true)", "say('Dr. Falk has raised her prices.', 'bad')"], "options": [
+     {"text": "...", "to": "hub"}]},
+   "first": {"text": "\"Sit down or get out of the light.\"\n\nShe finishes tying off a bandage on a teamster's forearm before she looks at you: a spare, exact woman with instruments in her coat that are a great deal better than this town.\n\n\"You've walked two days on one day's water and you favour the left knee. Twenty tokens and I'll have you fit. Or you can buy what you need and do it badly yourself.\"", "do": ["set_flag('kw_met_falk')"], "options": [
+     {"text": "Patch me up.", "to": "heal", "cost": 20},
+     {"text": "Let me see your stock.", "to": "barter"},
+     {"text": "YOU DOCTOR? ME GOT OWIE.", "to": "dumbf", "dumb": true},
+     {"text": "I'm all right.", "to": "end", "any": true}]},
+   "dumbf": {"text": "\"Show me.\" She is entirely unsurprised. She examines the owie with the same attention she would give a general's lung, cleans it, dresses it, and ties the bandage off in a bow, because she has learnt that it stops people picking at it.\n\n\"Don't eat anything that's blue. Come back if it smells.\" She waves away your tokens. \"That one was for the practice.\"", "options": [
+     {"text": "THANK DOCTOR.", "to": "hub", "dumb": true, "do": ["heal(30)", "sfx('heal')"]}]},
+   "hub": {"text": [{"if": "flag('kw_town_ash')", "text": "\"The sister tells burnt children that their scars are sacraments. I dress the scars regardless. We have agreed to despise each other courteously.\""}, {"if": "flag('kw_till_dead')", "text": "\"They brought the Brenninger boy to me afterwards. I am a physician, not a miracle.\" She washes her hands, which were already clean. \"What do you need?\""}, {"text": "\"What do you need?\""}], "options": [
+     {"text": "Patch me up.", "to": "heal", "cost": 20},
+     {"text": "I've taken a dose of something. Rads.", "to": "rad", "cost": 30},
+     {"text": "Let me see your stock.", "to": "barter"},
+     {"text": "Eisenheim is empty, Doctor. No bodies, no blood. Two hundred people in one night.", "to": "eis", "if": "not flag('kw_told_falk')"},
+     {"text": "Rika Doll, in the caravan yard, hasn't spoken in two days. Is that shock?", "to": "rika", "if": "quest('kw_late_caravan') >= 10 and not flag('kw_rika_talked')"},
+     {"text": "Where did you train? Those aren't village instruments.", "to": "archive"},
+     {"text": "Nothing.", "to": "end", "any": true}]},
+   "heal": {"text": "\"Hold still. This will hurt less than whatever did it.\"\n\nIt does. Just.", "do": ["heal(60)", "sfx('heal')", "add_time(0.5)"], "options": [
+     {"text": "Thanks, Doctor.", "to": "hub"}]},
+   "rad": {"text": "She holds a clicking instrument near your throat and listens to it with her head on one side, like a piano tuner.\n\n\"You'll live. Drink this, all of it, and don't stand near anyone you're fond of till morning.\"", "do": ["rads(-60)", "add_time(1)"], "options": [
+     {"text": "Thanks, Doctor.", "to": "hub"}]},
+   "eis": {"text": "She puts down what she is holding.\n\n\"No bodies. Not 'none found'. None.\" She thinks, visibly, quickly. \"Then it is not plague, plague leaves the last to die. Not raiders; raiders leave what they cannot carry. Not gas, not in the open. Two hundred people can only be removed without trace by something that had them counted beforehand and knew exactly where each one slept.\"", "do": ["set_flag('kw_told_falk')"], "options": [
+     {"text": "[Show her the certificate.] The clinic machine printed one of these for every name in the town. Mine too.", "to": "cert", "if": "has_item('death_certificate')"},
+     {"text": "That's what frightens me.", "to": "hub"}]},
+   "cert": {"text": "She reads it with a magnifying lens, and then without, and then holds it up against the lamp.\n\n\"'Cause: see file E-2. Certified by: automatic.' The form is pre-war. Civil Defence pattern, nobody has printed these in a hundred and twenty years.\" She lowers it. \"A death certificate is the last line of a patient's file. Somebody has not killed your town. Somebody has closed its file. That is a different act, and I do not know which is worse.\"\n\nShe hands it back by the edges. \"There are people in the south, under the mountains, who would give a year's rations to see that paper. I used to be one of them.\"", "do": ["set_flag('kw_falk_cert')", "xp(60)"], "options": [
+     {"text": "The Archive?", "to": "archive"},
+     {"text": "Thank you, Doctor.", "to": "hub"}]},
+   "rika": {"text": "\"It is not shock. She walked forty kilometres and bound her own feet; that is not a mind that has stopped.\" Falk shakes her head. \"She is rationing. She has one telling of it in her and she will not waste it on someone who will argue. Do not question her. Sit down. Be useful, or be silent. She will spend it on you when she is sure you won't haggle.\"", "do": ["set_flag('kw_falk_advice')"], "options": [
+     {"text": "I'll try that.", "to": "hub"}]},
+   "archive": {"text": "\"I trained with the Archive. I left with a crate of their instruments. I do not discuss the order of those two events.\" The ghost of a smile. \"They collect everything and share nothing. If your paper matters, they already know more about it than you do. And they will let your town stay lost for a century if it keeps the record tidy.\"", "options": [
+     {"text": "Something else.", "to": "hub"}]}
+  }},
+ "kw_marta": {"name": "Marta Brenninger", "portrait": "f_old", "start": [{"if": "flag('kw_till_dead')", "to": "grief"}, {"if": "quest_done('kw_late_caravan') and not flag('kw_marta_thanked')", "to": "thanks"}, {"if": "flag('kw_met_marta')", "to": "hub"}, {"to": "first"}],
+  "nodes": {
+   "grief": {"text": "The pot is cold. Marta sits on an upturned crate beside it with a teamster's scarf in her lap, folded small.\n\n\"Kitchen's shut,\" she says. Not unkindly. Not anything.", "options": [
+     {"text": "I'm sorry, Marta.", "to": "grief2"},
+     {"text": "[Leave her.]", "to": "end", "any": true}]},
+   "grief2": {"text": "\"They tell me it was quick. They always tell you that.\" She smooths the scarf. \"You wanted him home. I know that. So did the lieutenant, on his form. Everybody wanted him home.\"\n\nShe does not look up again.", "options": [
+     {"text": "[Leave her.]", "to": "end", "any": true}]},
+   "thanks": {"text": "She sees you coming, puts down the ladle, comes round the stall, and holds your face in both floury hands for a moment without saying anything.\n\n\"Till's coming home. Two days.\" Then, briskly, wiping her eyes with her wrist: \"You don't pay at this pot. Not this year, not next. Sit. You're a fence post. Eat.\"", "do": ["set_flag('kw_marta_thanked')", "set_flag('kw_marta_free')", "give('soup', 2)", "give('bread', 2)"], "options": [
+     {"text": "Thank you, Marta.", "to": "hub"}]},
+   "first": {"text": "\"Eat something. You look like a fence post.\"\n\nA broad woman at a pot that has been simmering, by all accounts, since before the last Tollmaster. \"Soup's two tokens. It's turnip. It's always turnip. The turnips come from... well. They did.\"", "do": ["set_flag('kw_met_marta')"], "options": [
+     {"text": "A bowl of soup.", "to": "soup", "cost": 2},
+     {"text": "You know about Eisenheim?", "to": "know"},
+     {"text": "SOUP.", "to": "soup_dumb", "dumb": true},
+     {"text": "Later.", "to": "end", "any": true}]},
+   "soup_dumb": {"text": "\"Soup,\" Marta agrees, and fills the biggest bowl. When you start counting tokens out one at a time, getting it wrong, she closes your hand over them. \"Hanne Dietz sent word. Gatehouse account. Eat.\"", "options": [
+     {"text": "[EAT.]", "to": "hub", "dumb": true, "do": ["give('soup', 1)", "feed(40)"]}]},
+   "hub": {"text": "\"Back again. Good. That's how I know it's edible.\"", "options": [
+     {"text": "A bowl of soup.", "to": "soup", "if": "not flag('kw_marta_free')", "cost": 2},
+     {"text": "A bowl, Marta.", "to": "soup", "if": "flag('kw_marta_free')"},
+     {"text": "You know about Eisenheim?", "to": "know", "if": "not flag('kw_told_marta')"},
+     {"text": "Your son drives for Haas?", "to": "till", "if": "not quest_done('kw_late_caravan')"},
+     {"text": "Later.", "to": "end", "any": true}]},
+   "soup": {"text": "It is turnip. It is hot, and salt, and somebody has been at pains over it for thirty years, and you had forgotten that food could be a thing a person did for you.", "do": ["give('soup', 1)", "feed(40)", "quench(20)"], "options": [
+     {"text": "[Finish the bowl.]", "to": "hub"}]},
+   "know": {"text": "\"The Sergeant told me. She tells me things so that I don't hear them worse from somebody else.\" Marta stirs. \"My Till drives the third Haas wagon. He was on that road. So I'm not thinking about your town, love. I'm sorry. I haven't room. When he's home I'll cry for Eisenheim properly; I knew the baker there.\"", "do": ["set_flag('kw_told_marta')"], "options": [
+     {"text": "I hope he comes home.", "to": "hub"}]},
+   "till": {"text": "\"Third wagon. Twenty-two and thinks mules are a calling.\" She nods across at the caravan yard. \"Rika Doll came back and he didn't. I take her a bowl every evening. She doesn't eat it and I don't mention it. If you can get one word out of that girl about my son, you'll never pay at this pot again.\"", "options": [
+     {"text": "I'll try.", "to": "hub"}]}
+  }},
+ "kw_finch": {"name": "Finch", "portrait": "m_villager", "start": [{"if": "flag('kw_met_finch')", "to": "hub"}, {"to": "first"}],
+  "nodes": {
+   "first": {"text": "A boy of twelve or so materialises at your elbow, in the way of someone who has been there for some time.\n\n\"You're the one off the west road. Everybody's talking about you and nobody's talking to you. I'm Finch. I know where everything is and who's looking at it. Five tokens a question. Bread also works.\"", "do": ["set_flag('kw_met_finch')"], "options": [
+     {"text": "What do you know worth five tokens?", "to": "hub"},
+     {"text": "YOU SMALL.", "to": "dumbf", "dumb": true},
+     {"text": "Not now, kid.", "to": "end", "any": true}]},
+   "dumbf": {"text": "\"You're big,\" says Finch, with the air of completing a transaction. He looks you over shrewdly and decides, for reasons of his own, that you are the one person on the square he will never be able to cheat. \"Tell you what. You stand next to me when the baker's boy comes round, and I'll tell you things for nothing. Deal?\"", "options": [
+     {"text": "DEAL. TELL THINGS.", "to": "hub", "dumb": true, "do": ["set_flag('kw_finch_free')"]}]},
+   "hub": {"text": "\"Five a question. What'll it be?\"", "options": [
+     {"text": "The lieutenant.", "to": "q_stahl", "if": "not flag('kw_finch_free')", "cost": 5, "once": true},
+     {"text": "The ash sister.", "to": "q_vesna", "if": "not flag('kw_finch_free')", "cost": 5, "once": true},
+     {"text": "The man in the alley.", "to": "q_nadel", "if": "not flag('kw_finch_free')", "cost": 5, "once": true},
+     {"text": "The toll clock.", "to": "q_clock", "if": "not flag('kw_finch_free')", "cost": 5, "once": true},
+     {"text": "[Give him bread.] All four. And eat it slowly.", "to": "q_all", "if": "has_item('bread') and not flag('kw_finch_free')", "once": true, "do": ["take('bread', 1)"]},
+     {"text": "TELL THINGS.", "to": "q_all", "if": "flag('kw_finch_free')", "once": true, "any": true},
+     {"text": "You could tell me for nothing. Think what a friend with a gun is worth on this square.", "to": "q_all", "attr": ["CHA", 7], "once": true},
+     {"text": "That's all.", "to": "end", "any": true}]},
+   "q_stahl": {"text": "\"Sleeps in the bunkhouse. Bunk with the greatcoat. Grey box at the foot with a new padlock; the old one wasn't good enough for whatever he got in the post last week.\" Finch holds up his thumb. \"And he fills in his forms at night. With his own thumb. Over and over. I watched through the knot-hole.\"", "do": ["set_flag('kw_hint_stahl_box')"], "options": [
+     {"text": "Something else.", "to": "hub"}]},
+   "q_vesna": {"text": "\"The green in the fire's off old wire; she scrapes it Thursdays. She's got a black chest with wire round it, by the benches, and a letter in it that came with a pilgrim from out east. She read it three times and then she didn't preach that night.\" He shrugs. \"She gives me bread, though. No ash, no bread, mind.\"", "do": ["set_flag('kw_hint_vesna_box')"], "options": [
+     {"text": "Something else.", "to": "hub"}]},
+   "q_nadel": {"text": "Finch lowers his voice, which he has not done for anybody else.\n\n\"Tin box. In the concrete, east end of the alley. He does his sums at night, drawings and scratches, no words, 'cause words can be read. The night before the Haas wagons went west he drew six little wagons and a clock.\" He swallows. \"I never told nobody that. He knows I sleep on the containers.\"", "do": ["set_flag('kw_hint_nadel')", "set_flag('kw_hint_nadel_box')"], "options": [
+     {"text": "Something else.", "to": "hub"}]},
+   "q_clock": {"text": "\"Stopped for a minute, night of the fourteenth. I was on the toll office roof.\" He looks, for the first time, like a child. \"The mules in the Haas yard all lay down. All of them at once. And every dog in town was looking the same way. West. Then it started up again and they all just... got up.\"", "do": ["set_flag('kw_finch_clock')"], "options": [
+     {"text": "Something else.", "to": "hub"}]},
+   "q_all": {"text": "He tells it fast, between mouthfuls or not:\n\nThe lieutenant keeps a grey box with a new padlock at the foot of his bunk, and signs his own forms with his own thumb. The sister has a wired black chest by the benches and a letter from out east that stopped her preaching for a night. Nadel keeps a tin box in the concrete at the east end of the alley and does his sums in little drawings; the night before the Haas run he drew six wagons and a clock.\n\n\"And when the big clock stopped,\" Finch finishes, \"every mule in the yard lay down and every dog looked west. That's everything. That's the whole town.\"", "do": ["set_flag('kw_hint_stahl_box')", "set_flag('kw_hint_vesna_box')", "set_flag('kw_hint_nadel')", "set_flag('kw_hint_nadel_box')", "set_flag('kw_finch_clock')"], "options": [
+     {"text": "You've earned it.", "to": "hub"}]}
+  }}
+}

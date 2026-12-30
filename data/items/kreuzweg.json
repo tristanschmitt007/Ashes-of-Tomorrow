@@ -1,0 +1,63 @@
+{
+ "kw_clock_key": {
+  "name": "Small Brass Key",
+  "type": "quest",
+  "icon": "key",
+  "weight": 0,
+  "value": 0,
+  "desc": "A worn brass key on a loop of clock cord. Tilda Marek carried it for a year without knowing what it opened: the riveted plate at the back of the Kreuzweg toll clock."
+ },
+ "kw_sync_unit": {
+  "name": "Brandt's Synchroniser",
+  "type": "quest",
+  "icon": "clock_part",
+  "weight": 1,
+  "value": 0,
+  "desc": "A sealed grey block the size of a fist, tagged EISENHEIM WERKE 2068 - SLAVE UNIT 9. Two cut wires. It was hidden inside the Kreuzweg toll clock and listened to a buried line running west. Held to the ear, it still ticks: not seconds, something slower.",
+  "text": "A paper tag is tied to the unit with clock cord, in a careful old hand:\n\n'Do not wind. Do not oil. It keeps itself.\nIf it ever holds the hands, do not force them. Count, and write down the count.\nJ.B.'\n\nOn the back of the tag, much smaller, in pencil:\n\n'They told my grandfather it was for the trains.'"
+ },
+ "kw_brandt_letter": {
+  "name": "Brandt's Last Letter",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "A letter from Josef Brandt, clockmaker of Eisenheim, to his apprentice in Kreuzweg. Dated the first of October.",
+  "text": "Eisenheim, 1 October\n\nTilda,\n\nthe tower is running four seconds fast and I cannot find why. I have had the movement out twice. It is not the movement. It is as if the day itself had been shortened by four seconds and nobody told the clock.\n\nThe Council has closed the pump house because of the noise. I have heard the noise. It is not a pump. It keeps better time than I do.\n\nYou will remember the plate I told you never to open. I did not build what is behind it; my master's master was handed it in a sealed crate with a form to sign. We keep it wound, that is all we have ever done. If the tower should ever stop, and I mean stop, not run down, then use the small key. Not before. And do not come looking for me. A clockmaker who goes to see why the clock stopped is only one more thing that has stopped.\n\nEat properly. Charge Weiss double.\n\nJ. Brandt"
+ },
+ "kw_ransom_note": {
+  "name": "Nadel's Tally Book",
+  "type": "quest",
+  "icon": "book",
+  "weight": 0,
+  "value": 0,
+  "desc": "A fixer's ledger without a single word in it: tally marks, dates and little drawings. Whoever can read it can hang him.",
+  "text": "No words. Dates down the margin, and against each a row of small drawings and tally marks.\n\nAgainst the 13th of October: six little wagons. An arrow pointing west. A clock face with the hands at four. A car door (the sign Rustpit paints on its shields).\n\nAgainst the 15th: three stick figures in a box. The number 300. Under it a line, and under the line: 150 / 150.\n\nHe did not only carry Rustpit's price to Kreuzweg. He sold Rustpit the route and the hour, and half the ransom is his."
+ },
+ "kw_enlist_papers": {
+  "name": "Directorate Quota Order",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "A typed order from Bastion Halden to Lieutenant V. Stahl, clipped to a sheaf of enlistment forms that are already signed with thumbprints. All the thumbprints look alike.",
+  "text": "IRON DIRECTORATE - BASTION HALDEN - RECRUITING COMMAND\nTo: Lt. V. Stahl, detached, Toll Station Nine (\"Kreuzweg\")\n\n1. Quota for the eastern Basin before first frost: THIRTY able adults. Method at the officer's discretion.\n2. Settlements that decline a garrison are to be reported as AT RISK. A settlement reported AT RISK three times may be entered as LOST without further inspection.\n3. Eisenheim has declined twice. Should an incident at any declined settlement become known locally, you will attribute it to raiders and recruit on it.\n4. Forms 12-B may be completed on behalf of volunteers who cannot write.\n\nORDER REMEMBERS.\n\nThe order is dated the ninth of October."
+ },
+ "kw_ash_letter": {
+  "name": "Letter from Aschendom",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "A letter on grey paper, sealed with a thumbprint of ash. From the Cinder Cathedral to Sister Vesna.",
+  "text": "Sister,\n\nthe roads bring us fewer every season. The Passage is venerated by the same faces, and old faces do not carry a faith east.\n\nThe Basin is frightened of something this autumn; our walkers all say so. Frightened people will kneel to whoever names the fear first. Find us a wonder on the toll road. It need not be large and it need not be ours: a sickness that spared a child, a fire that burnt green, a town that went quiet. Name it before the grey coats do, and send the kneelers east with ash on their brows and a coin for the plate.\n\nDo not trouble yourself whether it is true. The ash makes true whatever it settles on.\n\nIn the warmth,\nThe Voice at Aschendom"
+ },
+ "kw_caravan_token": {
+  "name": "Haas Passage Token",
+  "type": "quest",
+  "icon": "coin",
+  "weight": 0,
+  "value": 0,
+  "desc": "A mule-shoe nail bent into a ring and stamped H&D. Any Haas wagon on any road will carry the bearer and feed them, no questions and no fare."
+ }
+}

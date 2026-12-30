@@ -114,6 +114,7 @@ func load_map(map_id: String, spawn := "default") -> void:
 	_build_zones()
 	_build_astar()
 	_spawn_actors(saved, spawn)
+	_load_seen(saved)
 	var first: bool = not saved.get("visited", false)
 	if not G.state["maps"].has(map_id): G.state["maps"][map_id] = {}
 	G.state["maps"][map_id]["visited"] = true
@@ -323,6 +324,11 @@ func _build_props(saved: Dictionary) -> void:
 		if pd.get("removed", false): continue
 		if pd.has("if") and not G.eval(pd["if"]): continue
 		_add_prop(pd)
+	for pid in sp.keys():                       # bags of dropped items (see drop_items); empty ones are forgotten
+		var bd = sp[pid]
+		if not (bd is Dictionary) or not bd.get("dyn", false) or not (bd.get("container") is Dictionary) or props.has(pid): continue
+		if (bd["container"].get("inv", []) as Array).is_empty(): sp.erase(pid)
+		else: _add_prop(bd)
 
 func _add_prop(pd: Dictionary) -> void:
 	var man: Dictionary = DB.manifests["props"]
@@ -335,12 +341,15 @@ func _add_prop(pd: Dictionary) -> void:
 	var flat: bool = pd.get("flat", false)
 	if me.has("anchor"):
 		var tex := DB.tex("props/%s.png" % name)
-		var tl := w2s(x + size.x * 0.5, y + size.y * 0.5) - Vector2(me["anchor"][0], me["anchor"][1])
-		var node := _make_sprite(tex, tl, x, y, size.x, size.y, flat, float(pd.get("zb", 0.0)))
-		if pd.has("tint"): node.modulate = Color(pd["tint"])
-		p["node"] = node
-		p["tex"] = tex
-		p["rect"] = Rect2(tl, tex.get_size())
+		if tex == null:
+			push_warning("prop texture missing: %s" % name)
+		else:
+			var tl := w2s(x + size.x * 0.5, y + size.y * 0.5) - Vector2(me["anchor"][0], me["anchor"][1])
+			var node := _make_sprite(tex, tl, x, y, size.x, size.y, flat, float(pd.get("zb", 0.0)))
+			if pd.has("tint"): node.modulate = Color(pd["tint"])
+			p["node"] = node
+			p["tex"] = tex
+			p["rect"] = Rect2(tl, tex.get_size())
 	var solid: bool = pd.get("solid", not flat)
 	for dy in size.y:
 		for dx in size.x:
@@ -475,6 +484,7 @@ func _spawn_actors(saved: Dictionary, spawn: String) -> void:
 	player.add_child(_player_light)
 	player.step_done.connect(_on_player_step)
 	player.arrived.connect(_on_player_arrived)
+	if G.player.get("statuses", {}).has("sneaking"): player.sneaking = true; player.modulate.a = 0.6    # sneaking survives map changes and loading
 	for c in G.state["companions"]:
 		if int(c.get("hp", 1)) <= 0 and c.get("perma_dead", false): continue
 		_add_actor(c, free_hex_near(ph, 1), {"id": c["id"]}, 2)
@@ -554,6 +564,7 @@ func store_state() -> void:
 		if pd.get("dyn", false): e = pd
 		if not e.is_empty(): sp[pid] = e
 	st["props"] = sp
+	if seen_tiles.size() == w * h and w * h > 0: st["seen"] = Marshalls.raw_to_base64(seen_tiles.compress(FileAccess.COMPRESSION_DEFLATE))
 	G.state["maps"][id] = st
 	G.state["pos"] = [player.hex.x, player.hex.y]
 	G.state["weather"] = weather
@@ -845,6 +856,7 @@ func _explore_ai() -> void:
 
 func _on_player_step() -> void:
 	_update_cutaway()
+	mark_seen()
 	var ft: String = floor_type[ti(player.hex)] if inside(player.hex) else "dirt"
 	Audio.step(STEP.get(ft, "dirt"))
 	_check_triggers()
@@ -958,7 +970,7 @@ func hover_info() -> Dictionary:
 		if in_combat and a.hostile_now and not a.dead:
 			var d := hex_dist(player.hex, a.hex)
 			var wpn := Rules.weapon(G.player)
-			info["chance"] = Rules.hit_chance(G.player, a.c, d, combat.aim_part, {"cover": cover_between(player.hex, a.hex), "dark": darkness()}) if (d <= int(wpn["range"]) and los(player.hex, a.hex)) else 0
+			info["chance"] = (combat.chance(player, a, combat.aim_part) if combat.has_method("chance") else Rules.hit_chance(G.player, a.c, d, combat.aim_part, {"cover": cover_between(player.hex, a.hex), "dark": darkness()})) if (d <= int(wpn["range"]) and los(player.hex, a.hex)) else 0
 			info["hp"] = "%d/%d" % [int(a.c["hp"]), Rules.max_hp(a.c)]
 		return info
 	if hover_prop != null:
@@ -1164,6 +1176,27 @@ func _open_container(p: Dictionary) -> void:
 	Audio.sfx("footlocker")
 	G.request.emit("loot", {"name": p["def"].get("name", "Container"), "inv": cd["inv"]})
 
+func drop_items(hx: Vector2i, items: Array) -> bool:
+	## Leaves a lootable bag with `items` (item instances) on or next to a hex (inventory window: DROP).
+	## Bags are dynamic props ("dyn"), saved with the map. Returns false when there is no room for a bag.
+	if items.is_empty(): return false
+	var cand: Array = [hx]
+	cand.append_array(neighbors(hx))
+	var p = null
+	for t in cand:
+		if props.has("bag_%d_%d" % [t.x, t.y]):
+			p = props["bag_%d_%d" % [t.x, t.y]]; break
+	if p == null:
+		for t in cand:
+			if not inside(t) or is_blocked(t) or prop_tile.has(t): continue
+			_add_prop({"id": "bag_%d_%d" % [t.x, t.y], "prop": "sack_pile", "x": t.x, "y": t.y, "solid": false, "dyn": true, "name": "Dropped Items",
+				"desc": "A bundle of things somebody left lying here.", "container": {"inv": []}})
+			p = props.get("bag_%d_%d" % [t.x, t.y])
+			break
+	if p == null: return false
+	p["def"]["container"]["inv"].append_array(items)
+	return true
+
 # ---------------------------------------------------------------- world requests from scripts
 func _on_request(what: String, arg) -> void:
 	match what:
@@ -1220,10 +1253,17 @@ func _on_request(what: String, arg) -> void:
 			if a:
 				for c in G.state["companions"]:
 					if c["id"] == String(arg):
+						# the person who joins is the one standing here: keep their pack, wounds and gear
+						for k in ["inv", "eq", "hp", "statuses", "name", "portrait", "sprite"]:
+							if a.c.has(k): c[k] = a.c[k]
 						c.merge(a.c, false)
 						a.c = c
-						for k in ["inv", "eq", "hp", "statuses"]: c[k] = a.c[k]
 				a.hostile_now = false
+			else:
+				# recruited by a script while not standing on this map: they walk in beside the player
+				for c in G.state["companions"]:
+					if c["id"] == String(arg) and player != null:
+						_add_actor(c, free_hex_near(player.hex, 1), {"id": c["id"]}, 2)
 		"companion_left":
 			var a = actor_by_id(String(arg))
 			if a:
@@ -1258,6 +1298,35 @@ func reach_hexes(a: Actor, ap: int) -> Dictionary:
 			out[n] = cc + cost
 			q.append(n)
 	return out
+
+# ---------------------------------------------------------------- exploration memory (local map window)
+var seen_tiles := PackedByteArray()     # per tile: 1 = the player has looked at it; saved as G.state["maps"][id]["seen"]
+
+func _load_seen(saved: Dictionary) -> void:
+	seen_tiles = PackedByteArray()
+	if saved.has("seen"): seen_tiles = Marshalls.base64_to_raw(String(saved["seen"])).decompress(w * h, FileAccess.COMPRESSION_DEFLATE)
+	if seen_tiles.size() != w * h:
+		seen_tiles.resize(w * h); seen_tiles.fill(0)
+	mark_seen()
+
+func mark_seen(radius := 10) -> void:
+	## Marks what the player sees from the current hex: rays to the rim of a circle, stopped by opaque tiles
+	## (the opaque tile itself counts as seen). About 1700 cheap steps; runs once per player step, never per frame.
+	if player == null or seen_tiles.size() != w * h or not inside(player.hex): return
+	var o := Vector2(player.hex.x + 0.5, player.hex.y + 0.5)
+	seen_tiles[ti(player.hex)] = 1
+	var n := radius * 2
+	for i in range(-radius, radius + 1):
+		for e in [Vector2(i, -radius), Vector2(i, radius), Vector2(-radius, i), Vector2(radius, i)]:
+			var d: Vector2 = e.normalized() * (float(radius) / n)
+			var p := o
+			for s in n:
+				p += d
+				var tx := int(floor(p.x))
+				var ty := int(floor(p.y))
+				if tx < 0 or ty < 0 or tx >= w or ty >= h: break
+				seen_tiles[ty * w + tx] = 1
+				if opaque[ty * w + tx] == 1: break
 
 class _Ring extends Node2D:
 	func _draw() -> void:

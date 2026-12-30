@@ -39,6 +39,7 @@ func enter_map(map_id: String, spawn := "default") -> void:
 	if not d.is_empty(): hud.banner(d.get("name", map_id), DB.regions.get(d.get("region", ""), {}).get("name", ""))
 	var tw := create_tween()
 	tw.tween_property(_fade, "modulate:a", 0.0, 0.7)
+	if spawn != "_saved": G.autosave_soon(map_id)      # autosave after entering a map (not after loading a save)
 
 func open_window(name: String, arg = null) -> void:
 	if window != null:

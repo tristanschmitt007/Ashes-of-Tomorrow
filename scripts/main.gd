@@ -12,7 +12,10 @@ func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	for a in args:
 		if a.begins_with("--test="):
-			var t: Node = load("res://tests/%s.gd" % a.substr(7)).new()
+			var ts = load("res://tests/%s.gd" % a.substr(7))
+			if ts == null or not ts.can_instantiate():
+				printerr("TEST SCRIPT FAILED TO LOAD: %s" % a.substr(7)); get_tree().quit(1); return
+			var t: Node = ts.new()
 			t.set("main", self)
 			add_child(t)
 			return

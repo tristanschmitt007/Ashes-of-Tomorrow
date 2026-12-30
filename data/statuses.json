@@ -19,5 +19,13 @@
  "stimmed": {"name": "Stimulated", "icon": "defending", "desc": "Chemically sharpened.", "dur": 8, "mods": {"ap": 1, "to_hit": 5}},
  "drunk": {"name": "Drunk", "icon": "addicted", "desc": "Braver, clumsier.", "dur": 30, "mods": {"attr_CHA": 1, "attr_PER": -1, "attr_AGI": -1}},
  "exhausted_jump": {"name": "Winded", "icon": "tired", "desc": "Tendon Coil recoil: fewer action points.", "dur": 2, "mods": {"ap": -2}},
- "disarmed": {"name": "Disarmed", "icon": "crippled", "desc": "Weapon knocked away.", "dur": 1}
+ "disarmed": {"name": "Disarmed", "icon": "crippled", "desc": "Weapon knocked away.", "dur": 1},
+ "nauseous": {"name": "Nauseous", "icon": "poisoned", "desc": "Something you ate is fighting back.", "dur": 6, "mods": {"attr_STR": -1, "attr_END": -1, "ap": -1}},
+ "well_fed": {"name": "Well fed", "icon": "hungry", "desc": "A hot meal in the belly. Wounds close a little faster.", "dur": 40, "mods": {"regen": 1, "max_hp": 5}},
+ "caffeinated": {"name": "Wide awake", "icon": "defending", "desc": "Alert and a little jittery.", "dur": 12, "mods": {"sequence": 2, "attr_PER": 1}},
+ "focused": {"name": "Focused", "icon": "defending", "desc": "Everything is sharp and slow.", "dur": 10, "mods": {"attr_PER": 1, "attr_INT": 1, "to_hit": 5}},
+ "fury": {"name": "Red Mist", "icon": "burning", "desc": "Hits harder, thinks less, guards nothing.", "dur": 6, "mods": {"melee_dmg": 4, "dmg_pct": 15, "ac": -3, "attr_INT": -2}},
+ "numb": {"name": "Numb", "icon": "defending", "desc": "Pain is something happening to somebody else.", "dur": 8, "mods": {"dr_all": 15, "attr_PER": -1}},
+ "rad_shield": {"name": "Iodine-saturated", "icon": "irradiated", "desc": "The body absorbs far less radiation.", "dur": 40, "mods": {"rad_resist": 40}},
+ "night_sight": {"name": "Night sight", "icon": "blind", "desc": "The dark is no obstacle.", "dur": 20, "mods": {"sight": 3}, "flags": ["night_vision"]}
 }

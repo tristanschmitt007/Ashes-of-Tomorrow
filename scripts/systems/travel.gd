@@ -1,0 +1,285 @@
+extends RefCounted
+## World travel rules: distance, speed, time, fuel, discovery and encounter rolls.
+## Static functions only, no game state of their own (the world-map window drives them).
+## Load with: const Travel = preload("res://scripts/systems/travel.gd")
+##
+## World positions are pixels on assets/ui/worldmap.png (1500x1250, 1.25 px per km).
+## Terrain classes: plain, hills, forest, ruins, waste, swamp, mountain, water.
+## Vehicle definition (data/vehicles.json): {name, desc, speed (km/h on good ground), fuel_per_100km (litres),
+##   tank (litres), cargo (kg bonus), seats, terrain {class: speed factor, 0 = cannot drive there},
+##   regions? [region ids it is limited to], water? (may cross the sea), encounter_mult?, flee_bonus?}
+
+const PX_PER_KM := 1.25
+const MAP_SIZE := Vector2(1500, 1250)
+const MAP_MARGIN := 24.0
+const WALK_KMH := 4.0
+const STEP_KM := 5.0             # one "stretch of road": an encounter is rolled once per stretch
+const ARRIVE_PX := 5.0           # standing this close to a location counts as being there
+const TERRAIN_SPEED := {"plain": 1.0, "waste": 0.9, "hills": 0.85, "forest": 0.8, "ruins": 0.8, "swamp": 0.6, "mountain": 0.5, "water": 0.5}
+const TERRAIN_NAME := {"plain": "open country", "waste": "wasteland", "hills": "hill country", "forest": "forest", "ruins": "ruins",
+	"swamp": "swamp", "mountain": "mountains", "water": "open water"}
+const _TERRAIN_WORDS := [
+	["mountain", ["mountain", "alpine", "alps", "peak", "glacier", "summit"]],
+	["swamp", ["swamp", "marsh", "bog", "fen", "sunken", "drowned", "flood", "wetland", "mire", "lowland"]],
+	["forest", ["forest", "wood", "orchard", "jungle", "thicket"]],
+	["ruins", ["ruin", "urban", "city", "hollows", "rubble"]],
+	["hills", ["hill", "highland", "ridge", "upland"]],
+	["waste", ["ash", "waste", "glass", "dead", "desert", "salt", "heath", "burnt", "scorch", "crater", "silent"]]]
+
+# ---------------------------------------------------------------- geometry
+static func km(a: Vector2, b: Vector2) -> float:
+	return a.distance_to(b) / PX_PER_KM
+
+static func clamp_to_map(p: Vector2) -> Vector2:
+	return Vector2(clampf(p.x, MAP_MARGIN, MAP_SIZE.x - MAP_MARGIN), clampf(p.y, MAP_MARGIN, MAP_SIZE.y - MAP_MARGIN))
+
+static func seg_dist(p: Vector2, a: Vector2, b: Vector2) -> float:
+	## distance from point p to the segment a-b
+	var ab := b - a
+	var l2 := ab.length_squared()
+	if l2 <= 0.000001: return p.distance_to(a)
+	var t := clampf((p - a).dot(ab) / l2, 0.0, 1.0)
+	return p.distance_to(a + ab * t)
+
+static func loc_pos(loc: Dictionary) -> Vector2:
+	return Vector2(float(loc.get("x", 0)), float(loc.get("y", 0)))
+
+# ---------------------------------------------------------------- regions and terrain
+static func region_at(pos: Vector2, regions: Dictionary) -> String:
+	## the region whose centre is nearest ("" when no region has a centre)
+	var best := ""
+	var bd := INF
+	for id in regions:
+		var c = regions[id].get("center") if regions[id] is Dictionary else null
+		if not (c is Array) or c.size() < 2: continue
+		var d := pos.distance_squared_to(Vector2(float(c[0]), float(c[1])))
+		if d < bd:
+			bd = d; best = id
+	return best
+
+static func terrain_of(region_id: String, region: Dictionary) -> String:
+	## terrain class from the region's biome text (falls back to the region id)
+	for src in [String(region.get("biome", "")).to_lower(), region_id.to_lower()]:
+		if src == "": continue
+		for e in _TERRAIN_WORDS:
+			for word in e[1]:
+				if src.find(word) >= 0: return e[0]
+	return "plain"
+
+static func is_water(img: Image, pos: Vector2) -> bool:
+	## sea test on the map picture: most samples around pos are blue-green (rivers are too thin to count)
+	if img == null or img.is_empty(): return false
+	var hits := 0
+	var n := 0
+	for o in [Vector2.ZERO, Vector2(5, 0), Vector2(-5, 0), Vector2(0, 5), Vector2(0, -5), Vector2(4, 4), Vector2(-4, 4), Vector2(4, -4), Vector2(-4, -4)]:
+		var q: Vector2 = pos + o
+		var x := int(q.x); var y := int(q.y)
+		if x < 0 or y < 0 or x >= img.get_width() or y >= img.get_height(): continue
+		n += 1
+		var c := img.get_pixel(x, y)
+		if c.g > c.r + 0.012 and c.b > c.r - 0.02: hits += 1
+	return n > 0 and hits * 2 > n
+
+static func clip_to_land(img: Image, a: Vector2, b: Vector2) -> Vector2:
+	## the last point on the way from a to b before the sea begins (b itself when the way is dry)
+	if img == null or img.is_empty(): return b
+	var d := a.distance_to(b)
+	var steps := int(d / 3.0)
+	var last := a
+	for i in range(1, steps + 1):
+		var p := a.lerp(b, float(i) / float(steps))
+		if is_water(img, p): return last
+		last = p
+	return b
+
+# ---------------------------------------------------------------- vehicles, speed, time, fuel
+static func vehicle_of(world: Dictionary, vehicles: Dictionary) -> Dictionary:
+	var id := String(world.get("vehicle", ""))
+	if id == "" or not vehicles.has(id) or not (vehicles[id] is Dictionary): return {}
+	return vehicles[id]
+
+static func vehicle_factor(v: Dictionary, terrain: String, region_id := "") -> float:
+	## speed factor of a vehicle on this ground; 0 = it cannot be used here
+	if v.is_empty(): return 0.0
+	if v.has("regions") and v["regions"] is Array and not v["regions"].has(region_id): return 0.0
+	var t = v.get("terrain", {})
+	return float(t.get(terrain, 1.0)) if t is Dictionary else 1.0
+
+static func cargo_bonus(world: Dictionary, vehicles: Dictionary) -> float:
+	return float(vehicle_of(world, vehicles).get("cargo", 0.0))
+
+static func walk_kmh(c: Dictionary, terrain: String, cargo := 0.0) -> float:
+	var v := WALK_KMH * float(TERRAIN_SPEED.get(terrain, 1.0))
+	if not c.is_empty():
+		v *= 1.0 + 0.15 * clampf(Rules.skill(c, "survival") / 100.0, 0.0, 1.0)
+		if c.get("statuses", {}).has("tired"): v *= 0.85
+		if c.has("inv") and Rules.inv_weight(c) > Rules.carry_cap(c) + cargo: v *= 0.6
+	return maxf(0.5, v)
+
+static func speed_kmh(c: Dictionary, terrain: String, world: Dictionary, vehicles: Dictionary, region_id := "") -> float:
+	## current travel speed: the vehicle if one is owned, fuelled and usable on this ground, else walking
+	var v := vehicle_of(world, vehicles)
+	var walk := walk_kmh(c, terrain, float(v.get("cargo", 0.0)))
+	var f := vehicle_factor(v, terrain, region_id)
+	if f <= 0.0: return walk
+	if float(v.get("fuel_per_100km", 0.0)) > 0.0 and float(world.get("fuel", 0.0)) <= 0.0: return walk
+	return maxf(walk, float(v.get("speed", WALK_KMH)) * f)
+
+static func travel_minutes(dist_km: float, kmh: float) -> float:
+	return dist_km / maxf(0.1, kmh) * 60.0
+
+static func fuel_used(v: Dictionary, dist_km: float) -> float:
+	return float(v.get("fuel_per_100km", 0.0)) * dist_km / 100.0
+
+static func advance(world: Dictionary, c: Dictionary, terrain: String, dist_km: float, vehicles: Dictionary, region_id := "") -> Dictionary:
+	## Covers dist_km. Burns fuel from world["fuel"]; when the tank runs dry the rest is walked.
+	## Returns {minutes, fuel (used), mode: "walk"|"vehicle"|"mixed", dry: bool}.
+	var out := {"minutes": 0.0, "fuel": 0.0, "mode": "walk", "dry": false}
+	var v := vehicle_of(world, vehicles)
+	var walk := walk_kmh(c, terrain, float(v.get("cargo", 0.0)))
+	var left := maxf(0.0, dist_km)
+	var f := vehicle_factor(v, terrain, region_id)
+	if f > 0.0:
+		var per_km := float(v.get("fuel_per_100km", 0.0)) / 100.0
+		var fuel := float(world.get("fuel", 0.0))
+		var can := left
+		if per_km > 0.0: can = minf(left, fuel / per_km)
+		if can > 0.0:
+			out["minutes"] += travel_minutes(can, maxf(walk, float(v.get("speed", WALK_KMH)) * f))
+			out["fuel"] = can * per_km
+			world["fuel"] = maxf(0.0, fuel - can * per_km)
+			if float(world["fuel"]) < 0.0001: world["fuel"] = 0.0
+			left -= can
+			out["mode"] = "vehicle"
+		if left > 0.00001 and per_km > 0.0: out["dry"] = true
+	if left > 0.00001:
+		out["minutes"] += travel_minutes(left, walk)
+		out["mode"] = "mixed" if out["mode"] == "vehicle" else "walk"
+	return out
+
+# ---------------------------------------------------------------- sight and discovery
+static func sight_km(c: Dictionary, night := false) -> float:
+	## how far off the route a place is noticed; grows with Perception and the survival skill
+	var v := 6.0
+	if not c.is_empty(): v += Rules.attr(c, "PER") * 1.2 + Rules.skill(c, "survival") * 0.08
+	return v * (0.6 if night else 1.0)
+
+static func discover_along(a: Vector2, b: Vector2, locations: Dictionary, known: Dictionary, range_km: float) -> Array:
+	## ids of unknown locations within range of the stretch a-b (a location with "hidden": true is never found this way)
+	var out: Array = []
+	var r := range_km * PX_PER_KM
+	for id in locations:
+		var loc = locations[id]
+		if known.has(id) or not (loc is Dictionary) or not loc.has("x") or not loc.has("y"): continue
+		if loc.get("hidden", false): continue
+		if seg_dist(loc_pos(loc), a, b) <= r: out.append(id)
+	out.sort()
+	return out
+
+static func location_at(pos: Vector2, locations: Dictionary, known: Dictionary, radius_px := ARRIVE_PX) -> String:
+	## the nearest known location within radius_px of pos ("" if none)
+	var best := ""
+	var bd := radius_px
+	for id in known:
+		var loc = locations.get(id)
+		if not (loc is Dictionary) or not loc.has("x"): continue
+		var d := pos.distance_to(loc_pos(loc))
+		if d <= bd:
+			bd = d; best = id
+	return best
+
+# ---------------------------------------------------------------- encounters
+static func is_night(hour: int) -> bool:
+	return hour >= 21 or hour < 6
+
+static func encounter_chance(danger: int, hour: int, survival: int, stretch_km := STEP_KM, mult := 1.0) -> float:
+	## chance (0..0.6) of an encounter on one stretch: region danger, time of day and the survival skill
+	var d := clampi(danger, 0, 5)
+	var p := 0.015 + 0.015 * d
+	if is_night(hour): p *= 1.5
+	elif hour < 8 or hour >= 19: p *= 1.2
+	p *= 1.0 - clampf(survival, 0, 150) / 300.0
+	p *= maxf(0.0, stretch_km) / STEP_KM
+	return clampf(p * maxf(0.0, mult), 0.0, 0.6)
+
+static func encounter_fits(enc: Dictionary, region_id: String) -> bool:
+	var r = enc.get("region", "any")
+	if r is Array: return r.has(region_id) or r.has("any")
+	return String(r) == "any" or String(r) == region_id
+
+static func pick_encounter(encounters: Dictionary, region_id: String, roll: float, cond := Callable(), max_danger := 99) -> String:
+	## weighted pick among the encounters of a region; roll is 0..1 (pass randf()); cond tests an "if" string
+	var ids: Array = []
+	var total := 0.0
+	var keys := encounters.keys()
+	keys.sort()
+	for id in keys:
+		var e = encounters[id]
+		if not (e is Dictionary) or not encounter_fits(e, region_id): continue
+		if int(e.get("danger", 1)) > max_danger: continue
+		var w := float(e.get("weight", 1.0))
+		if w <= 0.0: continue
+		if e.has("if") and String(e["if"]) != "" and cond.is_valid() and not cond.call(e["if"]): continue
+		ids.append(id)
+		total += w
+	if ids.is_empty(): return ""
+	var r := clampf(roll, 0.0, 0.999999) * total
+	for id in ids:
+		r -= float(encounters[id].get("weight", 1.0))
+		if r < 0.0: return id
+	return ids[ids.size() - 1]
+
+static func roll_group(enc: Dictionary) -> Array:
+	## fixes the numbers of an encounter: [[tpl, n, team?], ...] with n rolled from [a, b]
+	var out: Array = []
+	for a in enc.get("actors", []):
+		if not (a is Array) or a.is_empty(): continue
+		var n = a[1] if a.size() > 1 else 1
+		if n is Array: n = randi_range(int(n[0]), int(n[1])) if n.size() > 1 else int(n[0])
+		if int(n) <= 0: continue
+		var e: Array = [a[0], int(n)]
+		if a.size() > 2: e.append(a[2])
+		out.append(e)
+	return out
+
+static func spot_first_chance(c: Dictionary) -> float:
+	## the player notices the others first (and may simply go around them)
+	return clampf(0.08 + Rules.skill(c, "survival") / 220.0 + Rules.attr(c, "PER") * 0.025, 0.05, 0.9)
+
+static func sneak_chance(c: Dictionary, danger: int) -> float:
+	return clampf(0.2 + Rules.skill(c, "stealth") / 120.0 + Rules.attr(c, "AGI") * 0.015 - danger * 0.05, 0.05, 0.95)
+
+static func flee_chance(c: Dictionary, danger: int, bonus := 0.0) -> float:
+	return clampf(0.4 + Rules.attr(c, "AGI") * 0.04 + Rules.skill(c, "survival") / 300.0 - danger * 0.05 + bonus, 0.1, 0.95)
+
+static func fmt_hours(minutes: float) -> String:
+	var m := int(round(minutes))
+	if m < 60: return "%d min" % m
+	if m < 48 * 60: return "%d h %02d min" % [m / 60, m % 60]
+	return "%d days %d h" % [m / 1440, (m % 1440) / 60]
+
+# ---------------------------------------------------------------- window helper
+static func reopen_later(gs) -> void:
+	## Used by the world-map window when another window (a text, a dialogue) replaces it while the party is out
+	## in the open: as soon as that window closes, the world map opens again. Stops by itself when the game
+	## screen is gone, the map changed or the party is no longer marked "away".
+	var tree: SceneTree = gs.get_tree()
+	if tree == null: return
+	var m0 = gs.get("map")
+	var map_iid: int = m0.get_instance_id() if m0 != null else 0
+	var h: Array = []
+	h.append(func():
+		var stop := false
+		if not is_instance_valid(gs):
+			stop = true
+		else:
+			var m = gs.get("map")
+			var world: Dictionary = gs.get_node("/root/G").state["world"]
+			if m == null or not is_instance_valid(m) or m.get_instance_id() != map_iid or not world.get("away", false):
+				world.erase("away")
+				stop = true
+			elif gs.get("window") == null:
+				stop = true
+				gs.open_window("worldmap")
+		if stop: tree.process_frame.disconnect(h[0]))
+	tree.process_frame.connect(h[0])

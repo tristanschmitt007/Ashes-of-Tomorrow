@@ -211,3 +211,47 @@ walls, buildings with roofs and zones, doors, containers, lights, props, actors,
 | enemies | `bonefield` The Bonefield, camp of the Brutes | 424, 508 | bonefield | `bf_` |
 Existing quest: `main_silence` ("03:17", stages 10, 20, 30; stage 30 = the player heard the radio and must go down hatch E-2).
 Currency: item `coin` ("ration tokens"). Existing items: see `data/items/core.json`.
+
+## 9. World canon shared by all content (binding)
+
+World map pixels (1500x1250, 1.25 px per km). North edge = sea, south edge = high Alps, the burnt lower right corner of the
+map is The Silent District. **Region centres** (id, name, centre):
+`iron_basin` The Iron Basin 455,540 · `drowned_coast` The Drowned Coast 360,235 · `glass_heath` The Glass Heath 575,335 ·
+`berlin_hollows` The Berlin Hollows 955,330 · `elbe_march` The Elbe March 745,300 · `salt_kingdoms` The Salt Kingdoms 760,560 ·
+`black_forest` The Black Forest 310,900 · `rhine_republics` The Rhine Republics 235,610 · `bavarian_dead_zone` The Bavarian
+Dead Zone 820,930 · `alpine_vaults` The Alpine Vaults 610,1110 · `bohemian_ring` The Bohemian Ring 1090,760 ·
+`amber_railway` The Amber Railway 1240,450 · `sunken_lowlands` The Sunken Lowlands 150,360 · `red_orchard` The Red Orchard
+590,760 · `ash_plains` The Ash Plains 1010,560 · `silent_district` The Silent District 1350,1060.
+
+**Faction ids and headquarters** (location id, name, region, x,y):
+`directorate` The Iron Directorate: `bastion_halden` Bastion Halden, iron_basin, 388,566 ·
+`free_cities` The Free Cities: `dreistrom` Dreistrom, rhine_republics, 236,628 ·
+`children_of_ash` The Children of Ash: `aschendom` Aschendom (the Cinder Cathedral), ash_plains, 1010,575 ·
+`archive` The Archive: `stack_zero` Stack Zero, alpine_vaults, 640,1118 ·
+`scrap_kings` The Scrap Kings: `kingsyard` Kingsyard, amber_railway, 1235,470 ·
+`roots` The Roots: `gruenwehr` Grünwehr, black_forest, 318,905.
+
+**The three Registrar Seals** needed for the First Door: the *Seal of the Census* lies in the Directorate vault at Bastion
+Halden; the *Seal of the Record* is kept by the Archive in Stack Zero; the *Seal of the Passage* was carried off by the
+Children of Ash and is venerated as a relic in Aschendom. Free Cities, Scrap Kings and Roots each offer another way to
+get at them (buy, steal, bury). Item ids: `seal_census`, `seal_record`, `seal_passage`. Quest ids: `main_silence` (Eisenheim
+and the way down; its last stage hands over to) `main_seals` (the three seals, any order), later `main_second_door`.
+
+**Creature and character sprites** (ids for `sprite`; some are still rendering while you work, the ids are final):
+humans `tp_player, tp_player_f, tp_mara, tp_elias, tp_ada, tp_oren (mutant historian, 2.15 m), tp_raider, tp_soldier, tp_villager_m,
+tp_villager_f, tp_merchant, tp_cultist, tp_scientist, tp_hollow`; creatures `tp_hound, tp_rat (giant rat), tp_beetle (slag beetle),
+tp_tusker (mutated boar), tp_bear (ash bear), tp_lurker (tunnel lurker), tp_brass (dog)`; brutes `tp_brute` (2.3 m, club),
+`tp_brute_chief` (2.55 m, cleaver); machines `tp_secbot` (security robot, 2 m), `tp_pip` (small tracked robot), `tp_drone`
+(hovering combat drone), `tp_foreman` (boss, four-legged crane mech, 3.6 m); `tp_alien`. Variation: `tint` ("#rrggbb") and `scale`.
+Portrait ids (`assets/portraits`): player_m1, player_f1, mara_voss, elias_reed, ada_flint, oren, m_raider, m_soldier, m_villager,
+f_villager, m_merchant, m_cultist, f_scientist, hollow, brute, brute_chief, alien, secbot, brass, pip, foreman, computer, radio.
+New large props and buildings: props `t_car, t_car_r` (car wreck), `t_stall, t_stall_r` (market stall), `t_bunker, t_bunker_r` (bunker
+entrance, door on +x / +y side), `t_ruin, t_ruin_r` (ruined brick house), `t_carousel`, `t_ferris, t_ferris_r`, `t_tower` (clock
+tower), `t_pc`, `t_radio`; building exteriors (zone `roof`): `t_house` 6x7, `t_houseb` 7x6, `t_clinic` 9x7, `t_fachwerk` 5x6,
+`t_fachwerkb` 6x5 (half-timbered house). Check `assets/props/manifest.json` and `assets/roofs/manifest.json` for what is ready.
+
+**Actor template namespaces** (generic templates anyone may *use*, only the owner defines them):
+wildlife and travellers (world generation): `giant_rat, slag_beetle, tusker, ash_bear, tunnel_lurker, wild_dog, combat_drone,
+scavenger_*, caravan_*, pilgrim_*, traveller_*`; enemies of the camps: `raider_*, brute_*`; dungeon: `hollow_*, secbot_*`, `e2_*`;
+existing: `mara_voss`, `mutant_hound` (Ash Hound). Teams hostile by default: `raiders, beasts, hollows, machines, hostile`.
+A camp or group that should talk first uses its own team name (for example `rustpit`) and turns hostile with `set_hostile`.

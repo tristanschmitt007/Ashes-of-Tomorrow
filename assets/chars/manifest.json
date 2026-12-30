@@ -613,5 +613,38 @@
   "bare_head": false,
   "flash": false,
   "tripo": true
+ },
+ "tp_brute": {
+  "frame": 192,
+  "anchor": [
+   96,
+   149
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true
+ },
+ "tp_secbot": {
+  "frame": 176,
+  "anchor": [
+   88,
+   137
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true
+ },
+ "tp_rat": {
+  "frame": 176,
+  "anchor": [
+   88,
+   137
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true
  }
 }
