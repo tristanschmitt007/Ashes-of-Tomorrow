@@ -58,6 +58,7 @@ var attrs := {}             # base values without traits
 var traits: Array = []
 var tags: Array = []
 var notice := ""            # why the last click was refused
+var refused := 0            # how often a click was refused: the notice blinks again each time, also when it says the same
 var desc_title := ""        # what the description panel shows right now
 var desc_text := ""
 
@@ -313,8 +314,13 @@ func _accept() -> bool:
 
 func _refuse(why: String) -> bool:
 	notice = why
+	refused += 1
 	Audio.sfx("ui_error")
 	_refresh()
+	# the same refusal twice in a row must not look like a dead button: the status line blinks every time
+	if status_lbl != null and is_instance_valid(status_lbl) and status_lbl.is_inside_tree():
+		status_lbl.modulate = Color(1.9, 1.5, 1.4)
+		create_tween().tween_property(status_lbl, "modulate", Color.WHITE, 0.45)
 	return false
 
 # ================================================================ sprite preview
