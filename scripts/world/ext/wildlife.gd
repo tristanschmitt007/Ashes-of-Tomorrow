@@ -289,7 +289,7 @@ func _deer_tick(a, fighting: bool) -> void:
 	var st := _state(a)
 	if float(st["spook_at"]) >= 0.0 and _now >= float(st["spook_at"]):
 		st["spook_at"] = -1.0
-		if String(st["mode"]) != "flee": _bolt(a, st, st["spook_from"], false)
+		if String(st["mode"]) != "flee" or not a.moving: _bolt(a, st, st["spook_from"], false)      # "or not moving": the start of a fight stops everybody, a doe already in flight too
 		return
 	var th = _threat(a)
 	match String(st["mode"]):

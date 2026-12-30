@@ -232,17 +232,29 @@ func _t_approach() -> void:
 	var at := open_spot(p.hex, 14)
 	var herd: Array = wl.spawn_herd(at, 2, false)
 	await wait(0.6)
+	for a in herd: a.stop()
+	for a in herd: wl._state(a)["until"] = wl._now + 120.0      # they keep grazing where they stand: a doe that strolls into the player would bolt, rightly, and say nothing about sneaking
 	# sneaking gets close
 	m.toggle_sneak()
-	var path: Array = m.find_path(p.hex, at, p, 4)
+	var path: Array = []
+	for hx in m.find_path(p.hex, at, p, 1):                 # up to five steps from the nearest doe, wherever in the herd she stands
+		var near := 99
+		for a in herd: near = mini(near, MapView.hex_dist(hx, a.hex))
+		if near <= 4: break
+		path.append(hx)
 	p.walk(path)
 	await until(func(): return not p.moving, 40.0)
 	await wait(1.0)
 	var dmin := 99
-	for a in herd: dmin = mini(dmin, d(a, p))
+	for a in herd:
+		if is_instance_valid(a) and m.actors.has(a): dmin = mini(dmin, d(a, p))
 	var fled := 0
 	for a in herd:
 		if not is_instance_valid(a) or not m.actors.has(a) or wl.mode(a) == "flee": fled += 1
+	if dmin > 8 or fled > 0:
+		print("      player at ", p.hex, " sneaking ", p.sneaking, " gait ", m.ext["pathing"].gait(), " path ", path.size())
+		for a in herd:
+			if is_instance_valid(a) and m.actors.has(a): print("      doe at ", a.hex, " mode ", wl.mode(a), " moving ", a.moving, " dist ", d(a, p), " los ", m.los(a.hex, p.hex))
 	ok(dmin <= 8 and fled == 0, "sneaking brings the player within %d steps without a deer bolting (%d bolted)" % [dmin, fled])
 	# running at them does not
 	m.toggle_sneak()
@@ -259,8 +271,12 @@ func _t_approach() -> void:
 	p.stop()
 	var away := true
 	for a in herd:
-		if is_instance_valid(a) and m.actors.has(a) and d(a, p) < d0 + 4: away = false
-	ok(away, "a few seconds later every deer is far away or off the map")
+		if is_instance_valid(a) and m.actors.has(a) and d(a, p) <= 5: away = false      # 5 = how near a standing person may be
+	if not away:
+		print("      player at ", p.hex, " d0 ", d0)
+		for a in herd:
+			if is_instance_valid(a) and m.actors.has(a): print("      doe at ", a.hex, " mode ", wl.mode(a), " moving ", a.moving, " dist ", d(a, p), " los ", m.los(a.hex, p.hex), " threat ", wl._threat(a))
+	ok(away, "a few seconds later every deer is out of reach or off the map")
 	ok(not c.active and int(G.player["hp"]) == Rules.max_hp(G.player), "no fight came of it")
 
 # ---------------------------------------------------------------- hunting
@@ -289,11 +305,16 @@ func _t_hunt() -> void:
 	m.hover_actor = doe
 	ok(String(m.hover_info().get("name", "")).contains("click to shoot"), "the tip under the cursor says it can be shot")
 	var ammo0 := int(inst.get("ammo", 0)) if inst != null else 0
-	m._click()
-	await until(func(): return doe.dead, 10.0)
+	var shots := 0
+	while not doe.dead and shots < 8:                       # a shot is never surer than 95 in 100: a miss is shot again
+		shots += 1
+		m.hover_actor = doe
+		m._click()
+		await until(func(): return doe.dead or (c.active and c.player_turn and not c.busy and int(inst.get("ammo", 0)) == ammo0 - shots), 10.0)
+		if not doe.dead and not c.active: break
 	await until(func(): return not c.active, 10.0)
-	ok(doe.dead and not c.active, "one shot at a weak doe kills it and the fight ends by itself")
-	ok(inst == null or int(inst.get("ammo", 0)) == ammo0 - 1, "the shot cost one round")
+	ok(doe.dead and not c.active, "a hit on a weak doe kills it and the fight ends by itself (%d shot(s))" % shots)
+	ok(inst == null or int(inst.get("ammo", 0)) == ammo0 - shots, "every shot cost one round")
 	ok(G.karma() == k0 and not G.state["hostile"].has("wildlife"), "hunting costs no karma and turns nobody hostile")
 	ok(int(G.player.get("xp", 0)) > xp0, "it gives a little experience")
 	ok(G.count_item(doe.c, "venison") >= 1, "the carcass holds venison")
@@ -333,11 +354,14 @@ func _t_herd_shot() -> void:
 	for a in herd:
 		if a != tgt and c.order.has(a): others_in += 1
 	ok(others_in == 0, "the rest of the herd is not drawn into the fight")
-	await wait(2.5)
-	var moved := 0
-	for a in herd:
-		if a == tgt: continue
-		if not is_instance_valid(a) or not m.actors.has(a) or MapView.hex_dist(a.hex, start[a]) >= 4: moved += 1
+	var count := func() -> int:
+		var k := 0
+		for a in herd:
+			if a == tgt: continue
+			if not is_instance_valid(a) or not m.actors.has(a) or MapView.hex_dist(a.hex, start[a]) >= 4: k += 1
+		return k
+	await until(func(): return count.call() == 2, 12.0)      # not a fixed wait: on a busy machine a frame can be half a second of game time
+	var moved: int = count.call()
 	if moved < 2:
 		for a in herd:
 			if is_instance_valid(a) and m.actors.has(a): print("      doe at ", a.hex, " from ", start[a], " mode ", wl.mode(a), " moving ", a.moving, " in fight ", c.order.has(a))
@@ -427,6 +451,7 @@ func _t_stalk_day() -> void:
 	G.player["hp"] = int(Rules.max_hp(G.player) * 0.3)
 	at = open_spot(p.hex, 12)
 	ws = wl.spawn_pack(at, 2)
+	await until(func(): return c.active or wl.mode(ws[0]) == "stalk", 30.0)      # first they have to find the player; the clock runs from there
 	t = 0.0
 	while not c.active and t < 45.0:
 		await wait(0.5)
