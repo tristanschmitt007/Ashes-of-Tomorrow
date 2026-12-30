@@ -203,12 +203,43 @@ func _test_see_through() -> void:
 	ok(_thin(clinic["roof"]), "behind the clinic its roof is slightly see-through with the window")
 	ok(wn > 10 and wthin == wn, "and so are its %d wall pieces (%d)" % [wn, wthin])
 	ok(is_equal_approx(clinic["roof"].modulate.a, 1.0), "the roof is not taken off: he is not inside")
+	# the window is not a look into the rooms: furniture and people inside are not drawn meanwhile
+	var furn := 0
+	var shown := 0
+	for pid in m.props:
+		var p: Dictionary = m.props[pid]
+		if p.get("node") == null or p["def"].has("door") or bool(p["def"].get("flat", false)) or (p["tiles"] as Array).is_empty() or not rect.has_point(p["tiles"][0]): continue
+		furn += 1
+		if p["node"].visible: shown += 1
+	ok(furn >= 6 and shown == 0, "none of the %d pieces of furniture inside is drawn (%d are)" % [furn, shown])
+	var guest: Actor = null
+	for a in m.actors:
+		if a != m.player and not a.dead and not rect.has_point(a.hex) and guest == null: guest = a
+	var was: Vector2i = guest.hex if guest != null else Vector2i.ZERO
+	if guest != null:
+		guest.teleport(Vector2i(41, 14))
+		await _wait(0.4)
+		ok(guest.veiled and guest.visible and not guest._body.visible, "somebody inside is not drawn either, and stays what the game calls visible")
+		ok(amb.people(true).size() >= 1 and not amb._hole_at.has(guest), "no window opens on him")
+		guest.teleport(was)
+		await _wait(0.4)
+		ok(not guest.veiled and guest._body.visible, "out of the house he is drawn again")
 	m.player.teleport(Vector2i(31, 27))
 	await _wait(1.0)
 	var back := 0
 	for t in m.walls:
 		if rect.has_point(t) and is_equal_approx(m.walls[t]["s"].modulate.a, 1.0) and m.walls[t]["s"].material == null: back += 1
 	ok(_whole(clinic["roof"]) and back == wn, "away from it roof and walls are solid again")
+	shown = 0
+	for pid in m.props:
+		var p: Dictionary = m.props[pid]
+		if p.get("node") != null and not p["def"].has("door") and not (p["tiles"] as Array).is_empty() and rect.has_point(p["tiles"][0]) and p["node"].visible: shown += 1
+	ok(shown >= furn and amb._in_hidden.is_empty(), "and the furniture is back (%d)" % shown)
+	m.player.teleport(Vector2i(36, 11))
+	await _wait(0.6)
+	m.player.teleport(Vector2i(41, 15))
+	await _wait(0.5)
+	ok(amb._in_hidden.is_empty(), "stepping inside from behind shows the room at once")
 	m.player.teleport(Vector2i(28, 22))
 	await _wait(1.0)
 	var thin_solid := 0

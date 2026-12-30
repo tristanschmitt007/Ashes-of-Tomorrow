@@ -38,6 +38,7 @@ var _mt := 0.0
 var _lock := false                     # one-shot animation playing
 var _bar: Node2D
 var _on_done: Callable
+var veiled := false                    # not drawn: inside a house that is shown thin from outside (ext/ambient.gd). Logic is untouched.
 
 func setup(m, chr: Dictionary, h: Vector2i, placement: Dictionary = {}) -> void:
 	map = m; c = chr; hex = h; def = placement
@@ -86,6 +87,9 @@ func _build() -> void:
 	_bar.position = Vector2(0, -_frame * 0.78)
 	add_child(_bar)
 	_set_frame(0)
+	if veiled:
+		veiled = false
+		set_veiled(true)
 
 func _mk(sheet: String, anchor: Vector2) -> Sprite2D:
 	var t := DB.tex("chars/%s.png" % sheet)
@@ -103,6 +107,14 @@ func _mk(sheet: String, anchor: Vector2) -> Sprite2D:
 	add_child(s)
 	_layers.append(s)
 	return s
+
+func set_veiled(on: bool) -> void:
+	## Stops drawing the figure without touching "visible", which hover, quest marks and the bosses read: somebody in a
+	## house is covered by its roof, and stays unseen when that roof is shown thin for a person standing behind the house.
+	if veiled == on: return
+	veiled = on
+	for ch in get_children():
+		if ch is CanvasItem and not ch.is_queued_for_deletion(): (ch as CanvasItem).visible = not on
 
 func rebuild() -> void:
 	var f := _cur_frame

@@ -42,6 +42,7 @@ var _wall_a := {}                                       # wall or door tile -> a
 var _wall_t := {}                                       # wall or door tile -> true while it should be see-through
 var _hole_mat: ShaderMaterial                           # shared by everything that is in the way of somebody
 var _hole_at: Array = []                                # the people the window opens for (actors)
+var _in_hidden := {}                                    # instance id -> {n, p}: furniture and people in a house that is shown thin
 var _fade_t := 0.0
 var _last_hex := Vector2i(-99, -99)
 var _soft: Texture2D
@@ -112,6 +113,7 @@ func attach(m) -> void:
 	_refresh()
 
 func _exit_tree() -> void:
+	_hide_inside({})
 	for n in _world_nodes:
 		if is_instance_valid(n): n.queue_free()
 	_world_nodes.clear()
@@ -297,6 +299,37 @@ func _window(node, on: bool) -> void:
 	for ch in node.get_children():
 		if ch is Sprite2D and (ch as Sprite2D).material != m and ((ch as Sprite2D).material == null or (ch as Sprite2D).material == _hole_mat): (ch as Sprite2D).material = m
 
+func _inside_of(rc: Rect2i, want: Dictionary) -> void:
+	for pid in map.props:
+		var p: Dictionary = map.props[pid]
+		var n = p.get("node")
+		if n == null or not is_instance_valid(n) or p["def"].has("door") or bool(p["def"].get("flat", false)) or (p["tiles"] as Array).is_empty(): continue
+		if rc.has_point(p["tiles"][0]): want[n.get_instance_id()] = {"n": n, "p": p}
+	for a in map.actors:
+		if a != map.player and is_instance_valid(a) and rc.has_point(a.hex): want[a.get_instance_id()] = {"n": a, "p": null}
+
+func _hide_inside(want: Dictionary) -> void:
+	## Props are switched off, people are veiled (Actor.set_veiled: hover, quest marks and bosses read "visible").
+	for iid in want:
+		if _in_hidden.has(iid): continue
+		var n = want[iid]["n"]
+		if n is Actor:
+			(n as Actor).set_veiled(true)
+			_in_hidden[iid] = want[iid]
+		elif (n as CanvasItem).visible:
+			(n as CanvasItem).visible = false
+			_in_hidden[iid] = want[iid]
+	var back: Array = []
+	for iid in _in_hidden:
+		if not want.has(iid): back.append(iid)
+	for iid in back:
+		var r: Dictionary = _in_hidden[iid]
+		_in_hidden.erase(iid)
+		var n = r["n"]
+		if not is_instance_valid(n): continue
+		if n is Actor: (n as Actor).set_veiled(false)
+		elif r["p"] == null or not (r["p"]["tiles"] as Array).is_empty(): (n as CanvasItem).visible = true      # (a puzzle may have taken it away meanwhile)
+
 func _strip_over(node: Node, at: Vector2) -> bool:
 	## Is a big picture drawn over a person whose feet are at `at`? MapView._make_sprite cuts big pictures into 24 px
 	## strips, each with its own depth (and ext/shells.gd moves those of a building to its real walls): the strip at
@@ -376,6 +409,7 @@ func _fade_tall(dt: float) -> void:
 	# ---- roofs and whole-building pictures: the strips carry this alpha, the roof node itself belongs to MapView
 	# (it fades the roof out completely while the player is inside)
 	if check: _wall_t.clear()
+	var want := {}                                       # what is inside the houses that are thin right now
 	for e in _roofs:
 		var z: Dictionary = e["z"]
 		var roof = z.get("roof")
@@ -400,6 +434,10 @@ func _fade_tall(dt: float) -> void:
 						hide = true
 						break
 			e["t"] = SOLID_ALPHA if hide else 1.0
+			e["in"] = inside
+			# The window is for whoever stands behind the house, not a look into its rooms: furniture and people inside
+			# are not drawn while the roof is thin (a shell hides its own inside, ext/shells.gd).
+			if shell.is_empty() and not inside and (hide or float(e["a"]) < 0.995): _inside_of(z["rect"], want)
 			if hide and shell.is_empty():                # the house goes thin as a whole: its walls and doors with the roof
 				for y in range(rc.position.y, rc.end.y):
 					for x in range(rc.position.x, rc.end.x):
@@ -412,6 +450,7 @@ func _fade_tall(dt: float) -> void:
 			else:
 				for ch in roof.get_children(): ch.modulate.a = float(e["a"])
 			_window(roof, float(e["a"]) < 0.995)
+	if check: _hide_inside(want)
 	# ---- loose walls (palisades, ruins, yard walls): the tiles that stand right in front of somebody
 	if check:
 		for wi in who.size():

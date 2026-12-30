@@ -50,9 +50,9 @@ m.prop("t_stall_r", 34, 20, name="Market stall", desc="Candles, lamp oil, a tray
 m.container("crate", 25, 20, items=[["canned_food", 2], ["water_clean", 1]], name="Market crate")
 m.prop("crate_large", 25, 19); m.prop("sack_pile", 33, 20); m.prop("barrel", 33, 21)
 m.prop("bench", 26, 32); m.prop("bench", 28, 30, 1)    # at the well: one along its south side, one at its east side
-m.fl[28][35] = "dirt"; m.fl[30][23] = "dirt"           # the square's trees stand in their own beds, one with a bench under it
+m.fl[30][23] = "dirt"                                  # the tree at the edge of the square stands in its own bed
 m.fill(52, 38, 2, 2, "dirt")                           # the foot of Okafor's mast
-m.prop("bench", 34, 29)
+m.prop("bench", 32, 29)                                # at the foot of the clock tower, back to its wall, beside the notice board
 m.prop("notice_board", 30, 29, name="Notice board", text="NOTICES\n\n- Night patrol this week: {name}. Report to the gate at dusk.\n- Clinic hours unchanged. Dr. Hallas asks again that NOBODY drink from the east cistern.\n- The pump house is closed until the Council decides about the noise below. Do not go down. This means you, Jonas.\n- The pump house key hangs behind the bar of the Anvil, as always. Whoever takes it signs for it.\n- Harvest dance postponed.")      # A38 fix: says where the key is
 m.prop("wall_clock_post", 38, 24, name="Standing clock", desc="A standing clock from before the war. Stopped. 03:17.")
 # the cooking fire of the Anvil, on its forecourt
@@ -145,7 +145,7 @@ m.row("grave_marker", 34, 4, 2, 0, 2, name="Grave", desc="A cross made of pipe. 
 m.prop("grave_marker", 40, 4, name="Fresh grave", desc="The earth is fresh. The plate says only: 03:17.")
 m.row("grave_marker", 42, 4, 2, 0, 1, name="Grave", desc="A cross made of pipe. The name plate is too weathered to read.")
 # trees people left standing: by the well, along the lanes, one in every yard
-for x, y in ((35, 28), (23, 30), (11, 25), (20, 31), (44, 21), (47, 31), (40, 45), (56, 47), (9, 9), (25, 9), (36, 9), (47, 9), (56, 9), (9, 36), (34, 36)):
+for x, y in ((23, 30), (11, 25), (20, 31), (44, 21), (47, 31), (40, 45), (56, 47), (9, 9), (25, 9), (36, 9), (47, 9), (56, 9), (9, 36), (34, 36)):
     if m.free(x, y): m.prop("tree_dead" if (x + y) % 3 else "tree_pine_sick", x, y)
 # the wild edge outside the wall: dead wood, stone, scrub
 for x in range(47, 55):                                # the hounds' clearing in the north wood, and the way out of it, stay open
