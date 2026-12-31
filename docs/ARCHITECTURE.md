@@ -544,7 +544,8 @@ fights; fights count hexes and action points as before.
 - **Giving the figure back.** `Actor.walk()`, `shift_to()` and `teleport()` call `free_end()`; the extension notices and
   lets go. `Actor.stop()` counts in `stop_n`: a trigger or a script that halts the player halts this walk, and the
   keys must be let go once. When a fight starts the figure glides onto the middle of its hex.
-- **Aiming.** `MapView._unhandled_input` asks `aim_press()` on the right button (true only with a weapon equipped),
+- **Aiming.** `MapView._unhandled_input` asks `aim_press()` on the right button (true only when `aims()`: something
+  that shoots or is thrown is equipped; with blades, clubs and fists the right button only looks),
   `aim_release()` when it comes up (true if it was a tap under `TAP` seconds: then the old "look at" happens) and
   `fire()` on a left click while aiming. The figure faces the cursor (measured from its chest, `AIM_H`), stands in
   `Actor.aim_pose` (column `AIM_COL`, the first frame of the shot), and `_Ov` draws the reticle with

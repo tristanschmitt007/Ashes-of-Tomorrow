@@ -23,7 +23,7 @@ The help window in the game (menu, HELP) lists everything; this is the same list
 | Hold left button | keep walking towards the cursor |
 | `W` `A` `S` `D` | walk yourself: up, left, down, right on the screen; two keys together go along the tiles |
 | `Shift` | the other pace while held, or for one click (walk if you run, run if you walk) |
-| Right click | look at what is under the cursor |
+| Right click | look at what is under the cursor; held with a gun or something to throw in the hand: aim |
 | Hold right button | with a weapon in the hand: raise it and aim at the cursor, also while walking; a left click then attacks who is under the cursor and starts the fight |
 | Mouse wheel | zoom |
 | Middle button drag, arrow keys | move the camera; `Home` brings it back |

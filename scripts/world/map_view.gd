@@ -1132,7 +1132,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 			else: _click()
 		elif ev.button_index == MOUSE_BUTTON_RIGHT:
 			_update_hover()
-			if not (ext.has("freemove") and ext["freemove"].aim_press()): _examine()      # with a weapon in the hand the button aims while held
+			if not (ext.has("freemove") and ext["freemove"].aim_press()): _examine()      # with a gun or something to throw in the hand the button aims while held
 
 func _update_hover() -> void:
 	var mp := mouse_world()
