@@ -6,6 +6,7 @@ import json, os, random, math, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 PROPS = json.load(open(os.path.join(ROOT, 'assets/props/manifest.json')))
 ROOFS = json.load(open(os.path.join(ROOT, 'assets/roofs/manifest.json'))) if os.path.exists(os.path.join(ROOT, 'assets/roofs/manifest.json')) else {}
+DATA = json.load(open(os.path.join(ROOT, 'data/props.json')))          # what a prop is by nature: flat things and things one walks over
 FLOORS = ["dirt", "grass_dry", "mud", "ash", "sand", "rubble", "rock", "gravel", "asphalt", "concrete", "concrete_cracked", "tiles_clinic", "tiles_dark",
           "metal_plate", "metal_grate", "wood_planks", "carpet_red", "cobble", "water", "toxic"]
 WALLS = ["concrete", "brick", "scrap", "plaster", "bunker", "wood", "rock"]
@@ -106,6 +107,9 @@ class Map:
         if r: p["r"] = 1
         if prop in FLAT: p["flat"] = True
         if prop in NON_SOLID: p["solid"] = False
+        by_nature = DATA.get(prop, {})
+        if by_nature.get("flat"): p["flat"] = True
+        if by_nature.get("solid") is False: p["solid"] = False
         if prop in LIGHTS and "light" not in kw and not kw.pop("unlit", False): p["light"] = dict(LIGHTS[prop])
         p.update(kw)
         return self._add(p)
@@ -196,6 +200,11 @@ class Map:
                         if self.inside(p["x"] + i, p["y"] + j): b[p["y"] + j][p["x"] + i] = True
         return b
     def validate(self):
+        keep = self.fl; self.fl = [list(r) for r in keep]           # as the map is when everything that can happen to its floor has
+        for q in self.meta.get("patches", []): self.fill(q["x"], q["y"], q["w"], q["h"], q["floor"])
+        try: return self._validate()
+        finally: self.fl = keep
+    def _validate(self):
         b = self.blocked(); ok = True
         if "default" not in self.spawns: print("  ! no default spawn"); return False
         sx, sy = self.spawns["default"]

@@ -186,6 +186,8 @@ func _a39_prefetch(saved: Dictionary) -> void:
 			if String(row).contains(String(ch)):
 				want["floors/%s.png" % String(fk[ch])] = true
 				break
+	for q in _floor_patches():
+		if not Ground.WET.has(String(q["floor"])): want["floors/%s.png" % String(q["floor"])] = true
 	var pm: Dictionary = DB.manifests["props"]
 	for pd in def.get("props", []):
 		var n := String(pd.get("prop", ""))
@@ -206,7 +208,7 @@ func _a39_prefetch(saved: Dictionary) -> void:
 
 ## Map extensions: every script res://scripts/world/ext/<name>.gd (extends Node) is added as a child named <name>
 ## after the map is built and gets attach(map) called. Order as listed. A missing file is skipped.
-const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep"]      # caravans first: no grass grows through a trader's cart
+const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer"]      # caravans first: no grass grows through a trader's cart
 var ext := {}
 func _load_ext() -> void:
 	for n in EXT:
@@ -276,6 +278,13 @@ func _build_grids() -> void:
 			var ft: String = fk.get(ch, "")
 			floor_type[y * w + x] = ft
 			if ft == "" or ft == "water" or ft == "toxic_deep": blocked[y * w + x] = 1
+	for q in _floor_patches():
+		for y in range(int(q["y"]), int(q["y"]) + int(q["h"])):
+			for x in range(int(q["x"]), int(q["x"]) + int(q["w"])):
+				var t := Vector2i(x, y)
+				if not inside(t): continue
+				floor_type[ti(t)] = q["floor"]
+				blocked[ti(t)] = 1 if q["floor"] in ["", "water", "toxic_deep"] else 0
 	lake_tile = Lakes.tiles(def)                       # ponds and lakes with modelled banks: their water and rocks
 	for t: Vector2i in lake_tile:
 		if not inside(t): continue
@@ -283,6 +292,11 @@ func _build_grids() -> void:
 		if lk != ",": blocked[ti(t)] = 1
 		if lk == "H": opaque[ti(t)] = 1
 		elif lk == "#": coverg[ti(t)] = 25
+
+func _floor_patches() -> Array:
+	## "patches": [{x, y, w, h, floor, if?}] lay another floor where something has happened: water that has run off, a fire
+	## that has passed. Looked at when the map is built, like "if" on props.
+	return def.get("patches", []).filter(func(q): return not q.has("if") or bool(G.eval(q["if"])))
 
 func is_water(t: Vector2i) -> bool:
 	## Water a person cannot walk on: the floor of that name, and the middle of ponds and lakes.
@@ -319,11 +333,11 @@ func _build_floor() -> void:
 		for ft in used:
 			if DB.tex("floors/%s.png" % ft) != null: DB.floor_mat(ft).set_shader_parameter("tone", floor_tones.get(ft, Vector3.ONE))
 		_center_cam(true)
-		stream.start_ground(-ring, -ring, w + ring, h + ring, [FLOOR_ORDER, HARD, type_at, is_wall])
+		stream.start_ground(-ring, -ring, w + ring, h + ring, [FLOOR_ORDER, HARD, type_at, is_wall, is_sewer()])
 		stream.refresh(true)
 		_water_weather()
 		return
-	var res: Dictionary = Ground.build(-ring, -ring, w + ring, h + ring, FLOOR_ORDER, HARD, type_at, wall_at)
+	var res: Dictionary = Ground.build(-ring, -ring, w + ring, h + ring, FLOOR_ORDER, HARD, type_at, wall_at, is_sewer())
 	floor_tones = Ground.tones(res["area"], HARD, DB.floor_rgb())
 	for pd in [res["base"], res["over"]]:
 		for ft in pd: DB.floor_mat(ft).set_shader_parameter("tone", floor_tones.get(ft, Vector3.ONE))
@@ -375,7 +389,11 @@ func water_look() -> String:
 	## Which of the waters of data/water.json lies on this map: the map says so ("water_look"), or its biome.
 	var b := String(def.get("biome", ""))
 	if b == "": b = String(DB.regions.get(String(def.get("region", "")), {}).get("biome", "wasteland"))
-	return String(def.get("water_look", DB.water_of_biome(b)))
+	return String(def.get("water_look", "sewage" if String(def.get("theme", "")) == "sewer" else DB.water_of_biome(b)))
+
+func is_sewer() -> bool:
+	## Dirty water between walls: channels with straight sides, and what ext/sewer.gd does in them.
+	return not def.get("outdoor", true) and water_look() == "sewage"
 
 func _water_weather() -> void:
 	DB.water_rain(1.0 if def.get("outdoor", true) and (weather == "rain" or weather == "radstorm") else 0.0)
@@ -580,7 +598,7 @@ func _door_state(p: Dictionary) -> void:
 	var locked: bool = int(d.get("lock", 0)) > 0 or String(d.get("key", "")) != "" and not d.get("unlocked", false)
 	if int(d.get("lock", 0)) == 0 and d.get("unlocked", false): locked = false
 	blocked[ti(t)] = 1 if (not open and locked) else 0
-	opaque[ti(t)] = 0 if open else 1
+	opaque[ti(t)] = 0 if open or d.get("type", "") == "grate" else 1          # one sees through bars
 	_swap_tex(p, _prop_sprite_name(pd))
 	if _astar.has_point(ti(t)): _astar.set_point_disabled(ti(t), blocked[ti(t)] == 1)
 
@@ -1455,7 +1473,7 @@ func _use_door(p: Dictionary) -> void:
 		if p["def"].has("use") and not p["def"].get("used", false):
 			p["def"]["used"] = true
 			G.run(p["def"]["use"])
-	Audio.sfx("door_" + {"wood": "wood", "metal": "metal", "blast": "blast"}.get(d.get("type", "wood"), "wood"))
+	Audio.sfx("door_" + {"wood": "wood", "metal": "metal", "blast": "blast", "grate": "metal"}.get(d.get("type", "wood"), "wood"))
 	_door_state(p)
 	_update_cutaway()
 

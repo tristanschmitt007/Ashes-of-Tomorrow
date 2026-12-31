@@ -21,6 +21,7 @@ extends RefCounted
 
 const FIRM := ["concrete", "concrete_cracked", "asphalt", "asphalt_overgrown", "cobble"]
 const WET := ["water", "toxic", "toxic_deep"]
+const SOFT := ["mud", "dirt", "sand", "rock", "gravel", "rubble", "ash", "grass_dry"]      # what still makes a shore in a channel of masonry
 const M := 3                                   # tiles around the area that are read
 const TW := 48.0
 const TH := 24.0
@@ -28,7 +29,7 @@ const TONE_K := 0.3                            # how far a ground is drawn towar
 const TONE_MIN := 0.86
 const TONE_MAX := 1.16
 
-static func build(x0: int, y0: int, x1: int, y1: int, order: Array, hard: Array, type_at: Callable, wall_at: Callable, rim := M) -> Dictionary:
+static func build(x0: int, y0: int, x1: int, y1: int, order: Array, hard: Array, type_at: Callable, wall_at: Callable, walled := false, rim := M) -> Dictionary:
 	var base := {}
 	var over := {}
 	var area := {}
@@ -172,7 +173,39 @@ static func build(x0: int, y0: int, x1: int, y1: int, order: Array, hard: Array,
 								var wk: int = (wj + o[1]) * gw + wi + o[0]
 								if kind[wk] == 1 and lv[wk] >= q: aw[c] = 1.0
 						_quad(over, names[q], x, y, aw)
-	return {"base": base, "over": over, "water": _water(types, kind, gx, gy, gw, gh, x0, y0, x1, y1) if kind.has(4) else {}, "area": area}
+	_feet(base, types, kind, under, gx, gy, gw, x0, y0, x1, y1, wall_at, walled)
+	return {"base": base, "over": over, "water": _water(types, kind, gx, gy, gw, gh, x0, y0, x1, y1, walled) if kind.has(4) else {}, "area": area}
+
+static func _feet(base: Dictionary, types: PackedStringArray, kind: PackedByteArray, under: Dictionary, gx: int, gy: int, gw: int, x0: int, y0: int, x1: int, y1: int, wall_at: Callable, walled := false) -> void:
+	## A wall stands in the middle of its tile. Where that tile has no ground of its own (dungeons: nothing lies outside), the
+	## floor of the room is drawn on to the foot of the wall, a quarter of the tile for each corner that touches the room.
+	for y in range(y0, y1):
+		for x in range(x0, x1):
+			var k := (y - gy) * gw + x - gx
+			if kind[k] != 0 or not bool(wall_at.call(x, y)): continue
+			for qy in 2:
+				for qx in 2:
+					var sx := qx * 2 - 1
+					var sy := qy * 2 - 1
+					for o: int in [sy * gw, sx, sy * gw + sx]:
+						var kn := kind[k + o]
+						if kn == 0 or kn == 3: continue
+						var ft := String(under.get(k + o, "")) if kn == 4 else types[k + o]
+						if ft == "" and walled: ft = "concrete"           # the ledge between a channel and the wall behind it
+						if ft != "": _piece(base, ft, x + qx * 0.5, y + qy * 0.5, 0.5)
+						break
+
+static func _piece(store: Dictionary, ft: String, fx: float, fy: float, size: float) -> void:
+	var arr := _store(store, ft)
+	var vs: PackedVector2Array = arr[0]
+	var us: PackedVector2Array = arr[1]
+	var cs: PackedColorArray = arr[2]
+	for c in [0, 1, 2, 0, 2, 3]:
+		var px: float = fx + float([0, 1, 1, 0][c]) * size
+		var py: float = fy + float([0, 0, 1, 1][c]) * size
+		vs.append(Vector2((px - py) * TW, (px + py) * TH))
+		us.append(Vector2(px, py) / 8.0)
+		cs.append(Color(1, 1, 1, 1))
 
 static func _under(types: PackedStringArray, kind: PackedByteArray, lv: PackedInt32Array, gw: int, gh: int) -> Dictionary:
 	## What lies under the water: every tile of water takes the ground of the nearest dry tile. A ground that blends goes
@@ -198,8 +231,9 @@ static func _under(types: PackedStringArray, kind: PackedByteArray, lv: PackedIn
 		todo = next
 	return out
 
-static func _water(types: PackedStringArray, kind: PackedByteArray, gx: int, gy: int, gw: int, gh: int, x0: int, y0: int, x1: int, y1: int) -> Dictionary:
-	## The meshes of the water: nine vertices a tile, alpha = the field of the shore, red = the depth.
+static func _water(types: PackedStringArray, kind: PackedByteArray, gx: int, gy: int, gw: int, gh: int, x0: int, y0: int, x1: int, y1: int, walled := false) -> Dictionary:
+	## The meshes of the water: nine vertices a tile, alpha = the field of the shore, red = the depth. `walled`: a channel
+	## of masonry (sewers): it is deep up to its sides and ends at them in a straight line; only MUD_BANK still has a shore.
 	var out := {}
 	var n := gw * gh
 	var kinds := {}
@@ -211,7 +245,7 @@ static func _water(types: PackedStringArray, kind: PackedByteArray, gx: int, gy:
 		var src := PackedFloat32Array()
 		src.resize(n)
 		for k in n:
-			wt[k] = 0.0 if kind[k] == 0 or kind[k] == 3 else 1.0      # walls and the void do not count: water runs up to them
+			wt[k] = 0.0 if kind[k] == 0 or kind[k] == 3 or (walled and kind[k] != 4 and not SOFT.has(types[k])) else 1.0      # walls and the void do not count: water runs up to them
 			src[k] = 1.0 if kind[k] == 4 and types[k] == ft else 0.0
 		var den := _blur(wt, gw, gh)
 		var num := _blur(src, gw, gh)

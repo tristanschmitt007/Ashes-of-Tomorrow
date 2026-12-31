@@ -1,0 +1,17 @@
+{
+ "sew_high_water": {
+  "name": "High Water",
+  "cat": "side",
+  "giver": "Irmel Sasse",
+  "loc": "eisenheim",
+  "desc": "The big pump under Eisenheim has stopped, and the water it held down is coming up through the drains.",
+  "stages": {
+   "10": {"log": "There is somebody left in Eisenheim after all, though not in any book. Irmel Sasse, drain warden, has been dead on paper for nine years and lives behind a green door in the sewer. The pump that stopped at 03:17 was what held the ground water down. It is rising. In a week it will be in the cellars, and after that in the graves. Two sluices would let it out through the south wall, but the wheels are bolted, and the sluice key hangs in the tool store.", "obj": "Take the sluice key from the tool store, then open the west and the east sluice", "mark": [{"prop": "sew_sluice_w", "on": "eisenheim_sewer"}, {"prop": "sew_sluice_e", "on": "eisenheim_sewer"}]},
+   "20": {"log": "One sluice under Eisenheim is up. The channel fell by a hand's breadth while I stood there, and left a strip of black mud and a line of bottles behind it. The other gate still holds.", "obj": "Open the other sluice", "xp": 60, "mark": [{"prop": "sew_sluice_w", "on": "eisenheim_sewer"}, {"prop": "sew_sluice_e", "on": "eisenheim_sewer"}]},
+   "30": {"log": "Both gates are up and the drains are running out through the south wall. The basin is a floor of mud now, with things lying on it. Somebody will want to know. She will have heard it already.", "obj": "Talk to the drain warden behind the green door", "xp": 120, "mark": [{"actor": "sew_irmel", "on": "eisenheim_sewer"}]},
+   "100": {"log": "The water is down, and Irmel Sasse is still dead. I told her I had never seen her. She gave me her gaff, which is more than she ever gave the Council. If the people of Eisenheim come home, their cellars will be dry, and they will never know why.", "xp": 240, "done": true, "do": ["give('sew_gaff', 1)", "karma_add(2)", "set_flag('sew_secret')"]},
+   "110": {"log": "I told Sergeant Raabe that a woman lives in the drains under Eisenheim and is not on the roll. She thanked me, wrote for some time, and paid me what the regulations allow for the correction of a record. Two people went down the manhole that evening with a lantern. They came up with three.", "done": true, "do": ["rep_add('directorate', 5)", "karma_add(-4)", "give('coin', 80)", "set_flag('sew_irmel_gone')", "set_flag('sew_told')", "actor_leave('eisenheim_sewer', 'sew_irmel')"]},
+   "120": {"log": "Irmel Sasse has come up. She stood in the square for a while with her hand over her eyes, and then went to look at the pump house as if somebody had left it to her. There are two of us in Eisenheim now. She says the first thing she will do is pull every chain in every house, to let the drains know.", "xp": 280, "done": true, "do": ["give('sew_gaff', 1)", "karma_add(3)", "set_flag('sew_irmel_gone')", "set_flag('sew_irmel_up')", "actor_leave('eisenheim_sewer', 'sew_irmel')"]}
+  }
+ }
+}

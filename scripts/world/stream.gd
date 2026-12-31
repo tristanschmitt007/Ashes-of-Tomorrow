@@ -84,7 +84,7 @@ func _exit_tree() -> void:
 
 # ---------------------------------------------------------------- ground
 func start_ground(x0: int, y0: int, x1: int, y1: int, args: Array) -> void:
-	## args: order, hard, type_at, wall_at (Ground.build). Both callables only read.
+	## args: order, hard, type_at, wall_at, walled (Ground.build). Both callables only read.
 	_args = args
 	for y in range(y0, y1, PATCH):
 		for x in range(x0, x1, PATCH):
@@ -142,4 +142,4 @@ func _make(r: Rect2i) -> Dictionary:
 				m = 11                                    # ... and for the depth of water
 				break
 		if m > 6: break
-	return Ground.build(r.position.x, r.position.y, r.end.x, r.end.y, _args[0], _args[1], type_at, _args[3], m)
+	return Ground.build(r.position.x, r.position.y, r.end.x, r.end.y, _args[0], _args[1], type_at, _args[3], _args[4], m)

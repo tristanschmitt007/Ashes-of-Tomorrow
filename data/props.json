@@ -493,5 +493,17 @@
  "g_vending": {"name": "Vending machine", "container": {"loot": "pool_drink"}, "desc": "A red vending machine with its front levered open. Somebody restocks it, or somebody forgot to empty it."},
  "g_terminal": {"name": "Terminal", "light": {"color": "#5aff8a", "r": 2.5, "e": 0.5, "flicker": 0.12, "z": 1.2, "always": true}, "look": "A terminal on an iron pedestal. The tube is cracked across, and under the crack a green cursor is still waiting for an answer."},
  "g_gas_pump": {"name": "Fuel pump", "see_through": true, "look": "A fuel pump with two sight glasses, both dry. The price on the dial is in a money nobody has."},
- "pump_island": {"name": "Pump island", "solid": false, "see_through": true, "look": "A raised kerb of poured concrete, a hand high. Forty years of tyres have rounded its corners."}
+ "pump_island": {"name": "Pump island", "solid": false, "see_through": true, "look": "A raised kerb of poured concrete, a hand high. Forty years of tyres have rounded its corners."},
+ "sw_outlet": {"name": "Pipe mouth", "see_through": true, "solid": false, "desc": "An iron pipe with a beard of slime. It carries what a town would rather not discuss."},
+ "sw_bars": {"name": "Bars", "see_through": true, "desc": "Iron bars as thick as a thumb, set in the brick."},
+ "sw_rib": {"name": "Vault rib", "solid": false, "see_through": true, "desc": "A rib of the vault, brick on brick. It has carried a street for two hundred years and has never once been thanked."},
+ "sw_sluice": {"name": "Sluice", "see_through": true, "desc": "An iron plate in an iron frame, and a wheel to lift it."},
+ "sw_sluice_open": {"name": "Open sluice", "see_through": true, "desc": "The gate is up. The water goes through under it."},
+ "sw_manhole": {"name": "Manhole", "flat": true, "solid": false, "desc": "A cast iron cover in the street."},
+ "sw_manhole_open": {"name": "Open manhole", "flat": true, "solid": false, "desc": "A hole in the street with rungs in it."},
+ "sw_sludge_a": {"name": "Sludge", "flat": true, "solid": false, "desc": "Black, soft and older than you are."},
+ "sw_sludge_b": {"name": "Sludge", "flat": true, "solid": false, "desc": "Black, soft and older than you are."},
+ "sw_litter_a": {"name": "Washed-up litter", "flat": true, "solid": false, "desc": "A bottle, a tin, a brick with a maker's name. High water sorts everything by weight and by nothing else."},
+ "sw_litter_b": {"name": "Washed-up litter", "flat": true, "solid": false, "desc": "Glass, rust and leaves, left behind in a neat line where the water stood."},
+ "sw_nest": {"name": "Nest", "solid": false, "desc": "Straw, rags and small bones, trodden into a bowl. It is warm."}
 }

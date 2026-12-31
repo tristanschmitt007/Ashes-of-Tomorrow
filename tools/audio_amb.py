@@ -81,6 +81,34 @@ def radio_static():
     for i, n in enumerate([0, 7, 8, 3, 2]): m = secs(.5); T.add(np.sin(TAU*hz(74+n)*tt(m))*adsr(m, .01, r=.1), 34+i*.55, .012, 0, 0)     # numbers station plays the motif
     for t in rnd(T, 60): T.add(fade(bp(r.standard_normal(secs(.02)), 600, 6000)*decay(secs(.02), .015)), t, r.exponential(.07), 0, 0)
     return fin(T, -24, wet=0., low=250, air=5000)
-ALL = dict(wind=wind, bunker_hum=bunker_hum, cave_drips=cave_drips, town_day=town_day, night=night, geiger_storm=geiger_storm, machinery=machinery, radio_static=radio_static)
+# ---------------------------------------------------------------- weather: played over the ambience of the place (scripts/world/ext/sky.gd)
+def patter(T, n, lo, hi, g, send=.15, dur=.03):
+    """single drops hitting things: leaves, tin, stone; short, each with its own pitch and place"""
+    r = T.rng; m = secs(dur)
+    for t in r.uniform(0, T.T, n):
+        f = np.exp(r.uniform(np.log(lo), np.log(hi))); y = (np.sin(TAU*f*tt(m)*(1+.25*tt(m)/dur))*.5+bp(r.standard_normal(m), f*.7, min(f*1.6, 15000)))*decay(m, dur*r.uniform(.4, .9))
+        T.add(y, t, g*r.exponential(.6), r.uniform(-1, 1), send)
+def rain_light():
+    T = Track(40, 41); T.layer(T.noise(2600, 11000, .45), .055*T.lfo(3, .75, 1), .1); T.layer(T.noise(500, 2600, .5), .03*T.lfo(2, .7, 1), .15); T.layer(T.noise(70, 300, .6), .02*T.lfo(3, .5, 1), .1)
+    patter(T, 900, 1100, 5200, .055); patter(T, 160, 420, 1300, .06, .3, .05); return fin(T, -27, rt=1.2, wet=.4, dark=5200)
+def rain_heavy():
+    T = Track(44, 43); T.layer(T.noise(900, 9500, .5), .16*T.lfo(3, .72, 1), .12); T.layer(T.noise(220, 1100, .5), .085*T.lfo(4, .6, 1), .15); T.layer(T.noise(45, 220, .5), .05*T.lfo(3, .5, 1), .1); gust(T, 700, 5200, 5, .06)
+    patter(T, 1500, 900, 4200, .07); patter(T, 420, 300, 950, .085, .3, .06); return fin(T, -21, rt=1.4, wet=.45, dark=4600)
+def rain_roof():
+    """rain as one hears it under a roof: the drumming overhead, a gutter, nothing of the hiss"""
+    T = Track(40, 47); T.layer(T.noise(90, 520, .4), .10*T.lfo(3, .75, 1), .3); T.layer(T.noise(520, 1500, .8), .028*T.lfo(4, .6, 1), .3); patter(T, 1100, 190, 620, .075, .4, .06)
+    for i in range(34): T.add(drip(T.rng, T.rng.uniform(420, 700), .16), i*40/34+T.rng.normal(0, .06), .05, .6, .9)
+    return fin(T, -26, rt=1.1, wet=.7, dark=1900)
+def sandstorm():
+    T = Track(48, 53); r = T.rng; T.layer(T.noise(45, 260, .5), .16*T.lfo(3, .5, 1), .1); gust(T, 180, 900, 5, .20); gust(T, 500, 2100, 7, .13); gust(T, 3000, 11000, 6, .10)
+    for f, k in [(310, 5), (465, 7), (700, 4), (1040, 9)]: T.layer(T.noise(f*.95, f*1.05), .075*(T.lfo(k)*T.lfo(k+3))**2, .4)
+    for t in rnd(T, 60): n = secs(r.uniform(.5, 1.4)); T.add(fade(bp(r.standard_normal(n), 3500, 11000)*np.clip(smooth_rand(r, n, 45), 0, 3)*np.hanning(n)), t, r.uniform(.03, .09), r.uniform(-.9, .9), .1)
+    for t in rnd(T, 7): T.add(clank(r, r.uniform(150, 380), 1.4, 1.5), t, .04, r.uniform(-.9, .9), 1.)
+    return fin(T, -20, rt=1.8, low=38, dark=5000)
+def snow_wind():
+    T = Track(44, 59); T.layer(T.noise(60, 320, .6), .09*T.lfo(3, .45, 1), .2); gust(T, 240, 800, 4, .07); T.layer(T.noise(2500, 8000, .7), .010*T.lfo(5, .3, 1), .2)
+    for f, k in [(380, 4), (560, 6)]: T.layer(T.noise(f*.97, f*1.03), .035*(T.lfo(k)*T.lfo(k+3))**2, .6)
+    return fin(T, -26, rt=2.4, dark=2600)
+ALL = dict(rain_light=rain_light, rain_heavy=rain_heavy, rain_roof=rain_roof, sandstorm=sandstorm, snow_wind=snow_wind, wind=wind, bunker_hum=bunker_hum, cave_drips=cave_drips, town_day=town_day, night=night, geiger_storm=geiger_storm, machinery=machinery, radio_static=radio_static)
 if __name__ == '__main__':
     for k in sys.argv[1:] or ALL: save('amb', k, ALL[k](), 4)

@@ -268,7 +268,7 @@
    "down": "ladder_down",
    "floors": {"squat": "dirt", "storage": "concrete"},
    "rooms": {"cistern": 3, "pump": 3, "sludge": 2, "storage": 2, "workshop": 1.5, "squat": 2, "nest": 2, "generator": 1, "office": 0.7},
-   "litter": ["water_puddle", "water_puddle", "bone_pile", "blood_stain"],
+   "litter": ["water_puddle", "sw_sludge_a", "sw_sludge_b", "sw_litter_a", "sw_litter_b", "bone_pile", "blood_stain"],
    "litter_density": 0.035,
    "enemies": {"1": ["giant_rat"], "2": ["giant_rat", "slag_beetle", "scavenger_desperate"], "3": ["slag_beetle", "mutant_hound", "tunnel_lurker"], "4": ["mutant_hound", "tunnel_lurker", "hollow_usher"], "5": ["tunnel_lurker", "brute_warrior", "mutant_hound"]},
    "enter": ["The ladder ends in ankle-deep water and a smell you will be carrying for days.", "Brick vaults, older than the war. The water still knows which way is down."],

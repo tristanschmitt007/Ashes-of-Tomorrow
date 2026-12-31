@@ -11,6 +11,6 @@
   "clear": {"shallow": "#5d7f80", "deep": "#14343f", "sky": "#a8bcc4", "murk": 0.40, "mirror": 0.34},
   "toxic": {"shallow": "#48521f", "deep": "#171e0d", "sky": "#7c8a5e", "murk": 0.84, "mirror": 0.16, "scum": 0.42, "scum_col": "#5a6227", "glow": 0.10, "speed": 0.7},
   "toxic_deep": {"shallow": "#3d4d1c", "deep": "#0f1807", "sky": "#738550", "murk": 0.90, "mirror": 0.18, "scum": 0.35, "scum_col": "#525d22", "glow": 0.10, "speed": 0.7},
-  "sewage": {"shallow": "#4a4326", "deep": "#15150c", "sky": "#5f6650", "murk": 0.86, "mirror": 0.20, "scum": 0.55, "scum_col": "#5a5a2a", "speed": 1.2}
+  "sewage": {"shallow": "#40351b", "deep": "#1b170c", "sky": "#64624b", "murk": 0.92, "mirror": 0.22, "scum": 0.10, "scum_col": "#3f3717", "speed": 1.3}
  }
 }

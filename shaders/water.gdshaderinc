@@ -35,12 +35,13 @@ float w_ring(vec2 p, float t) {
 	return (1.0 - smoothstep(0.0, 0.045, abs(d - ph * 0.30))) * (1.0 - ph) * (1.0 - ph);
 }
 
-vec4 water(vec2 p, float depth, float cover, float now) {
+vec4 water(vec2 p, float depth, float cover, float now, out vec2 slope) {
 	float t = now * speed;
 	const float ST = 0.10;
 	vec2 q = vec2(p.x - p.y, p.x + p.y) * 0.7071;
 	float h = w_h(q, t);
 	vec2 g = vec2(w_h(q + vec2(ST, 0.0), t) - h, w_h(q + vec2(0.0, ST), t) - h) / ST;		// slope of the surface, mostly within +-0.4
+	slope = g;
 	float far = w_n(p * 0.031 + 0.21);
 	float d = clamp(depth + (far - 0.5) * 0.22 + g.y * 0.10, 0.0, 1.0);
 	vec3 c = mix(shallow, deep, smoothstep(0.0, 1.0, d));
@@ -61,4 +62,10 @@ vec4 water(vec2 p, float depth, float cover, float now) {
 	if (rain > 0.0) c += sky * 0.30 * rain * (w_ring(p * 1.6, now) + w_ring(p * 2.3 + 0.5, now + 0.4));
 	c += shallow * glow * (0.35 + 0.65 * smoothstep(0.35, 0.7, h * 0.6));
 	return vec4(c, cover * mix(murk, 0.985, smoothstep(0.0, 0.42, d)));
+}
+
+// What a lamp does on it: the crests that lean towards us throw its light back in short bright dashes.
+vec3 glitter(vec3 water_col, vec3 lamp, vec2 slope, float cover) {
+	float k = smoothstep(0.02, 0.42, slope.y) * (1.0 - 0.6 * smoothstep(0.10, 0.45, abs(slope.x)));
+	return water_col * lamp + lamp * k * cover * (0.09 + 0.55 * mirror);
 }

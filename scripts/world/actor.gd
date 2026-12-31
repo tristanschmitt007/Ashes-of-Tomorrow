@@ -3,6 +3,7 @@ extends Node2D
 ## A character on the map: layered sprite sheet, hex position, movement and animation.
 
 const Hands = preload("res://scripts/systems/hands.gd")
+const HELD := preload("res://shaders/held.gdshader")
 
 signal arrived
 signal step_done
@@ -15,6 +16,15 @@ const ANIMS := {"idle": [0, 4, 3.0, true], "walk": [4, 8, 11.0, true], "melee": 
 	"draw": [[26, 27, 28, 27], 4, 9.0, false], "holster": [[27, 28, 27, 26], 4, 9.0, false],
 	"reload": [[29, 30, 31, 30, 29], 5, 7.0, false], "use": [[32, 33, 34, 33, 32], 5, 6.0, false], "throw": [12, 4, 10.0, false]}
 const XCOL := 26                        # first column of the extra poses
+const XN := 21                          # columns of the sheet <id>_x
+# Movements by kind of weapon (hands.json "anims", sheet <id>_y): the frames in the order they are shown, counted from
+# the movement's first column, the frames a second, the plain movement a figure without them plays instead, and the
+# moment the blow lands or the shot breaks (seconds; combat waits that long before it resolves the attack).
+const HIT_T := 0.22
+const MOVES := {"shoot1": [[0, 0, 1, 2], 10.0, "shoot", 0.22], "stab": [[0, 1, 1, 2], 10.0, "melee", 0.22], "thrust": [[0, 1, 1, 2], 10.0, "melee", 0.22],
+	"swing2": [[0, 0, 1, 2, 2, 3], 9.0, "melee", 0.36], "hip": [[0, 1, 0, 1, 0], 12.0, "shoot", 0.22], "shoulder": [[0, 0, 1, 1, 0], 9.0, "shoot", 0.22]}
+# Reloading by kind of weapon (data/hands.json "reload"): the same three poses, in another rhythm.
+const RELOADS := {"shells": [[29, 30, 31, 30, 31, 30, 31, 30, 29], 9.0], "quick": [[29, 30, 31, 29], 9.0], "slow": [[29, 30, 30, 31, 31, 30, 31, 31, 30, 29], 6.0]}
 const AIM_COL := 16                     # the weapon held up and pointed: the first frame of "shoot"
 
 var c: Dictionary = {}                 # character data
@@ -59,7 +69,20 @@ var _hand_inf: Dictionary = {}
 var _hand_tile := 0
 var _idle2: Array = []                 # hands.json "anims": [first column, frames] of standing with a long gun in both hands
 var _walk2: Array = []                 # the same for walking
-var _two := false                      # what is in the hand is carried with both hands (hand model "hold": "gun2")
+var _hidle: Array = []                 # those two for what is in the hand now: a spear, hammer or axe across the body
+var _hwalk: Array = []                 # ("idle3", "walk3"), a tube on the shoulder ("shoulder", "walk_tube")
+var _st := 4                           # numbers a frame in the tracks of the hands (hands.json "st"; 6: with depth and turn)
+var _held: ShaderMaterial              # puts the weapon between the fingers and the palm (shaders/held.gdshader), null: no depth sheets
+var _lheld: ShaderMaterial             # the same for the flashlight
+var _sheet := ""                       # the sheet the body shows, the first column it holds and how many
+var _sfirst := 0
+var _sn := 26
+var _held_key: Array = []
+var _anchor := Vector2(72, 112)
+var _two := false                      # what is in the hand is carried with both hands (hand model "hold": "gun2" or "melee2")
+var _more: Array = []                  # further sheets of poses (<id>_y, _z, _w): [first column, columns, name, texture or null]
+var _mv := ""                          # the movement of MOVES the thing in the hand is used with, "" = the plain one
+var _ov: Array = []                    # the frames of that movement while it plays: [columns, frames, frames a second, false]
 var _hand_t := 0.0
 var _trk: Dictionary = {}              # hand, head and chest of this figure in every frame
 var _grip: Array = []                  # the part of _trk the model in the hand follows
@@ -102,6 +125,7 @@ func _build() -> void:
 	_run = man.get("run", [])
 	_graze = man.get("graze", [])
 	var anchor := Vector2(man["anchor"][0], man["anchor"][1])
+	_anchor = anchor
 	_body = _mk(sprite_id, anchor)
 	sh.r = _frame * 0.11 * float(c.get("scale", 1.0))
 	if _body == null:
@@ -122,16 +146,29 @@ func _build() -> void:
 	_btex = _body.texture
 	_xtex = null
 	_xname = ""
+	_more = []
+	_mv = ""
+	_ov = []
 	_hand = null
 	_helm = null
 	_vest = null
 	_top = _body
 	_trk = Hands.track(sprite_id)
+	_st = int(_trk.get("st", 4))
+	_held = null
+	_lheld = null
+	_held_key = []
+	_sheet = sprite_id
+	_sfirst = 0
+	_sn = maxi(1, int(round(_body.texture.get_width() / (_frame * float(_body.get_meta("k", 1.0))))))
 	if not _trk.is_empty():
 		_xname = (sprite_id + "_x") if DB.manifests["chars"].has(sprite_id + "_x") else ""
 		var an2: Dictionary = _trk.get("anims", {})
 		_idle2 = an2.get("idle2", []) if _xname != "" else []
 		_walk2 = an2.get("walk2", []) if _xname != "" else []
+		for suf in ["_y", "_z", "_w"]:
+			var xe = DB.manifests["chars"].get(sprite_id + suf)
+			if xe is Dictionary: _more.append([int(xe.get("first", 0)), int(xe.get("n", 0)), sprite_id + suf, null])
 		var gear := Hands.worn(c, sprite_id)
 		_gear = gear["head"] + "/" + gear["body"]
 		if gear["body"] != "":
@@ -234,16 +271,52 @@ func show_hand(hid: String) -> void:
 	_hand_inf = Hands.info(hid) if hid != "" else {}
 	_grip = Hands.grip(_trk, hid) if hid != "" else []
 	_two = false
+	_mv = ""
 	if _hand_inf.is_empty() or _grip.is_empty():
 		_hand_id = ""
 		_hand.texture = null
 		return
 	# a rifle, a shotgun, a launcher: both hands, standing and walking too; a pistol, a knife, a club: one hand
-	_two = String(_hand_inf.get("hold", "")) == "gun2" and _idle2.size() == 2 and _walk2.size() == 2
+	_two = ["gun2", "melee2"].has(String(_hand_inf.get("hold", ""))) and _idle2.size() == 2 and _walk2.size() == 2
+	_mv = Hands.move(hid)
+	if _mv != "" and cols_of(_mv).is_empty(): _mv = ""
+	_hidle = _idle2
+	_hwalk = _walk2
+	if _two and String(_hand_inf.get("hold", "")) == "melee2" and not cols_of("walk3").is_empty():
+		_hidle = cols_of("idle3")
+		_hwalk = cols_of("walk3")
+	elif _two and _mv == "shoulder" and not cols_of("walk_tube").is_empty():
+		_hidle = [int(cols_of("shoulder")[0]), 1]
+		_hwalk = cols_of("walk_tube")
 	_hand.texture = DB.tex("hands/%s.png" % hid)
 	var k := float(_hand_inf.get("s", 1))
 	_hand.scale = Vector2(1.0 / k, 1.0 / k)
+	_held = _held_for(hid, _hand_inf)
+	_hand.material = _held
+	_held_key = []
 	_place_hand(_cur_frame)
+
+func _held_for(hid: String, inf: Dictionary) -> ShaderMaterial:
+	## The material that hides what the hand and the body cover of a thing in the hand, or null: a figure or a thing
+	## without a depth sheet is laid over the figure or behind it as a whole.
+	if _st < 6 or not inf.has("dz"): return null
+	var t := DB.tex("hands/%s_d.png" % hid)
+	if t == null: return null
+	var m := ShaderMaterial.new()
+	m.shader = HELD
+	m.set_shader_parameter("held_d", t)
+	m.set_shader_parameter("dz", float(inf["dz"]))
+	m.set_shader_parameter("k", 1.0 / float(inf.get("s", 1)))
+	m.set_shader_parameter("fr", Vector3(_anchor.x, _anchor.y, _frame))
+	return m
+
+func _held_set(m: ShaderMaterial, col: int, tr: Array, i: int, turn: float) -> void:
+	## Tells that material which frame the body shows and where in it the thing is.
+	m.set_shader_parameter("body_d", DB.tex("chars/%s_d.png" % _sheet))
+	m.set_shader_parameter("cell", Vector4(col - _sfirst, facing, _sn, 8))
+	m.set_shader_parameter("at", Vector2(float(tr[i]), float(tr[i + 1])) * 0.1)
+	m.set_shader_parameter("wz", float(tr[i + 4]) * 0.001)
+	m.set_shader_parameter("turn", turn)
 
 func show_lamp(on: bool) -> void:
 	## A burning flashlight in the left hand. With a long gun in both hands it lies under the barrel, where that hand is.
@@ -263,6 +336,8 @@ func show_lamp(on: bool) -> void:
 	_lamp.modulate = _body.modulate
 	var k := float(_lamp_inf.get("s", 1))
 	_lamp.scale = Vector2(1.0 / k, 1.0 / k)
+	_lheld = _held_for("lamp", _lamp_inf)
+	_lamp.material = _lheld
 	add_child(_lamp)
 	_place_lamp(_cur_frame)
 
@@ -272,32 +347,61 @@ func has_lamp() -> bool:
 func _place_lamp(col: int) -> void:
 	## Where the left hand is, pointing where a long gun would point from this stance: ahead and a little down.
 	var cols := int(_trk.get("cols", XCOL))
-	var i := (facing * cols + (col if col < cols else 0)) * 4
+	var i := (facing * cols + (col if col < cols else 0)) * _st
 	var lf: Array = _trk["left"]
-	var g2: Array = _trk.get("gun2", [])
+	var g2: Array = lf if _st >= 6 else _trk.get("gun2", [])
 	if i + 3 >= lf.size() or i + 3 >= g2.size(): return
 	_lamp.position = Vector2(float(lf[i]), float(lf[i + 1])) * 0.1
 	var tile := int(g2[i + 2])
 	var t := float(_lamp_inf["tile"]) * float(_lamp_inf.get("s", 1))
 	_lamp.region_rect = Rect2((tile % Hands.YAWS) * t, (tile / Hands.YAWS) * t, t, t)
+	var turn := deg_to_rad(float(lf[i + 5])) if _st >= 6 else 0.0
+	_lamp.rotation = turn
+	if _lheld != null: _held_set(_lheld, col, lf, i, turn)
 	var front := int(lf[i + 3]) == 1
 	var li := _lamp.get_index()
 	if front and li < _top.get_index(): move_child(_lamp, _top.get_index())
-	elif not front and li > _body.get_index(): move_child(_lamp, _body.get_index())
+	elif not front and _lheld != null and li < _body.get_index(): move_child(_lamp, _body.get_index())
+	elif not front and _lheld != null and li > _body.get_index() + 1: move_child(_lamp, _body.get_index() + 1)
+	elif not front and _lheld == null and li > _body.get_index(): move_child(_lamp, _body.get_index())
 
 func _place_hand(col: int) -> void:
 	var cols := int(_trk.get("cols", XCOL))
-	var i := (facing * cols + (col if col < cols else 0)) * 4
-	if i + 3 >= _grip.size(): return
+	var i := (facing * cols + (col if col < cols else 0)) * _st
+	if i + _st - 1 >= _grip.size(): return
 	_hand.position = Vector2(float(_grip[i]), float(_grip[i + 1])) * 0.1
 	_hand_tile = int(_grip[i + 2])
 	var t := float(_hand_inf["tile"]) * float(_hand_inf.get("s", 1))
 	_hand.region_rect = Rect2((_hand_tile % Hands.YAWS) * t, (_hand_tile / Hands.YAWS) * t, t, t)
-	# before or behind the body: by the order of the children, so that the figure stays one thing for the map's sorting
+	# the pictures point in steps of 15 and 30 degrees; the rest is made up by turning the picture
+	var turn := deg_to_rad(float(_grip[i + 5])) if _st >= 6 else 0.0
+	_hand.rotation = turn
 	var front := int(_grip[i + 3]) == 1
 	var hi := _hand.get_index()
+	if _held != null:
+		var key := [col, facing, _sheet]
+		if key != _held_key:
+			_held_key = key
+			_held_set(_held, col, _grip, i, turn)
+			var gun: bool = String(_hand_inf.get("hold", "")) == "gun2" and _mv != "shoulder"
+			_held.set_shader_parameter("butt", -Hands.tip(_hand_id, _hand_tile).normalized().rotated(turn) if gun else Vector2.ZERO)
+		# always over the body, whose depth sheet says what of the thing it covers; behind it all the same means under the vest and the helmet
+		if front and hi < _top.get_index(): move_child(_hand, _top.get_index())
+		elif not front and hi < _body.get_index(): move_child(_hand, _body.get_index())
+		elif not front and hi > _body.get_index() + 1: move_child(_hand, _body.get_index() + 1)
+		return
+	# before or behind the body: by the order of the children, so that the figure stays one thing for the map's sorting
 	if front and hi < _top.get_index(): move_child(_hand, _top.get_index())
 	elif not front and hi > _body.get_index(): move_child(_hand, _body.get_index())
+
+func _plain_col(col: int) -> int:
+	## The frame of the main sheet that comes closest to one of the further poses.
+	var an: Dictionary = _trk.get("anims", {})
+	for nm in ["walk2", "walk3", "walk_aim2", "walk_aim1", "walk_tube", "idle2", "idle3"]:
+		var e: Array = an.get(nm, [])
+		if e.size() == 2 and col >= int(e[0]) and col < int(e[0]) + int(e[1]):
+			return int(ANIMS["walk" if String(nm).begins_with("walk") else "idle"][0]) + col - int(e[0])
+	return 0
 
 func _place_gear(col: int) -> void:
 	## The helmet goes where the head is and turns with it; the vest is a sheet of its own with one picture a frame.
@@ -316,10 +420,7 @@ func _place_gear(col: int) -> void:
 		var vc := int(_vest_inf.get("cols", XCOL))
 		var rc: Array = _vest_inf.get("rects", [])
 		var wc := col
-		if wc >= vc:                                    # a vest sheet made before the two-handed poses: the plain standing or walking frame
-			if _walk2.size() == 2 and wc >= int(_walk2[0]) and wc < int(_walk2[0]) + int(_walk2[1]): wc = int(ANIMS["walk"][0]) + wc - int(_walk2[0])
-			elif _idle2.size() == 2 and wc >= int(_idle2[0]) and wc < int(_idle2[0]) + int(_idle2[1]): wc = wc - int(_idle2[0])
-			else: wc = 0
+		if wc >= vc: wc = _plain_col(wc)                # a vest sheet that lacks the further poses
 		var j := (facing * vc + wc) * 6
 		var q := float(_vest_inf.get("s", 1)) / float(_vest_inf.get("s0", _vest_inf.get("s", 1)))      # texture detail "low": half the pixels
 		if j + 5 < rc.size():
@@ -339,10 +440,50 @@ func _sync_hand(at_once := false) -> void:
 	else:
 		play("draw", Callable(), [[0, ""], [1, want]])
 
-func strike(w: Dictionary) -> void:
+func strike(w: Dictionary) -> float:
 	## The movement of an attack with weapon "w": a blow, a shot, or a throw whose missile leaves the hand halfway.
-	if (w.get("flags", []) as Array).has("thrown"): play("throw", Callable(), [[2, ""]])
-	else: play("melee" if w.get("melee", false) else "shoot")
+	## Returns after how many seconds the blow lands or the shot breaks.
+	if (w.get("flags", []) as Array).has("thrown"):
+		play("throw", Callable(), [[2, ""]])
+		return HIT_T
+	var plain := "melee" if w.get("melee", false) else "shoot"
+	var mv := _mv
+	if _hand_id == "" and plain == "melee" and String(w.get("skill", "")) == "unarmed" and not cols_of("stab").is_empty(): mv = "stab"      # a bare fist or a glove: a straight punch
+	play(plain)
+	if mv == "" or String(MOVES[mv][2]) != plain: return HIT_T
+	_play_cols(cols_of(mv), MOVES[mv][0], float(MOVES[mv][1]))
+	return float(MOVES[mv][3])
+
+func reload_move() -> void:
+	## The movement of reloading what is in the hand: shells go in one by one, a pistol's magazine is quick, a belt is slow.
+	play("reload")
+	var k := Hands.reload_kind(_hand_id)
+	if RELOADS.has(k) and _xname != "": _play_cols([0, 1], RELOADS[k][0], float(RELOADS[k][1]))
+
+func cols_of(mv: String) -> Array:
+	## [first column, frames] of a movement by kind of weapon, [] when this figure's sheets do not hold it.
+	var a: Array = _trk.get("anims", {}).get(mv, [])
+	if a.size() != 2: return []
+	for e in _more:
+		if int(a[0]) >= int(e[0]) and int(a[0]) + int(a[1]) <= int(e[0]) + int(e[1]): return a
+	return []
+
+func _play_cols(at: Array, order: Array, fps: float) -> void:
+	## Replaces the frames of the movement that has just been started: `order` counted from the column at[0].
+	if at.is_empty(): return
+	var cs: Array = []
+	for i in order: cs.append(int(at[0]) + int(i))
+	_ov = [cs, cs.size(), fps, false]
+
+func aim_cols() -> Array:
+	## [column, frames] of holding up what is in the hand: one-handed for a pistol, at the hip or on the shoulder for
+	## heavy guns, drawn back for a blade; walking: with the gun up, where the figure has those frames.
+	if _anim == "walk":
+		if _mv == "shoulder": return cols_of("walk_tube")
+		return cols_of("walk_aim1" if _mv == "shoot1" else "walk_aim2") if (_mv == "shoot1" or (_mv == "" and String(_hand_inf.get("hold", "")) == "gun2")) else []
+	if _mv != "": return [int(cols_of(_mv)[0]), 1]
+	if ["melee", "melee2", "fist", "palm"].has(String(_hand_inf.get("hold", ""))): return [int(ANIMS["melee"][0]), 1]
+	return [AIM_COL, 1]
 
 func use_item(item_id: String) -> void:
 	## Shows the figure using something: a bottle, a tin or a dressing comes up in its hands, then the weapon is back.
@@ -351,7 +492,7 @@ func use_item(item_id: String) -> void:
 
 func muzzle() -> Vector2:
 	## Where a shot leaves, in the actor's own coordinates: the tip of the weapon in the hand, else chest height.
-	if _hand != null and _hand_id != "": return _hand.position + Hands.tip(_hand_id, _hand_tile)
+	if _hand != null and _hand_id != "": return _hand.position + Hands.tip(_hand_id, _hand_tile).rotated(_hand.rotation)
 	var dirv := MapView.w2s(cos(facing * PI / 4.0), sin(facing * PI / 4.0)).normalized()
 	return Vector2(0, -_frame * 0.42) + dirv * 30.0
 
@@ -368,13 +509,34 @@ func _set_frame(col: int) -> void:
 	for s in _layers:
 		var k: float = s.get_meta("k", 1.0)
 		s.region_rect = Rect2(bc * _frame * k, facing * _frame * k, _frame * k, _frame * k)
-	if x and _xtex == null and _xname != "" and _body != null: _xtex = DB.tex("chars/%s.png" % _xname)
-	if _xtex != null and _body != null:
-		var want: Texture2D = _xtex if x else _btex
-		if _body.texture != want: _body.texture = want
-		if x:
+	if _body != null:
+		# the sheet that holds this column: the figure's own, <id>_x or one of the further ones; each is loaded when first shown
+		var want: Texture2D = _btex
+		var first := -1
+		_sheet = String(c.get("sprite", "m_villager"))
+		_sfirst = 0
+		if x and col < XCOL + XN:
+			if _xtex == null and _xname != "": _xtex = DB.tex("chars/%s.png" % _xname)
+			if _xtex != null:
+				want = _xtex
+				first = XCOL
+				_sheet = _xname
+				_sfirst = first
+		elif x:
+			for e in _more:
+				if col >= int(e[0]) and col < int(e[0]) + int(e[1]):
+					if e[3] == null: e[3] = DB.tex("chars/%s.png" % String(e[2]))
+					if e[3] != null:
+						want = e[3]
+						first = int(e[0])
+						_sheet = String(e[2])
+						_sfirst = first
+		if want != null and _body.texture != want:
+			_body.texture = want
+			_sn = maxi(1, int(round(want.get_width() / (_frame * float(_body.get_meta("k", 1.0))))))
+		if first >= 0:
 			var k: float = _body.get_meta("k", 1.0)
-			_body.region_rect = Rect2((col - XCOL) * _frame * k, facing * _frame * k, _frame * k, _frame * k)
+			_body.region_rect = Rect2((col - first) * _frame * k, facing * _frame * k, _frame * k, _frame * k)
 	if _helm != null or _vest != null: _place_gear(col)
 	if _hand != null and _hand_id != "": _place_hand(col)
 	if _lamp != null: _place_lamp(col)
@@ -383,6 +545,7 @@ func play(anim: String, on_done := Callable(), plan: Array = []) -> void:
 	if dead and anim != "death": return
 	if _plan.size() > 0: show_hand(String(_plan[-1][1]))      # a movement that is cut short still ends with the right thing in the hand
 	_anim = anim; _t = 0.0
+	_ov = []
 	_lock = not ANIMS[anim][3]
 	_on_done = on_done
 	_plan = plan
@@ -412,9 +575,12 @@ func _process(dt: float) -> void:
 			else: position = _from.lerp(_to, _mt)
 		return
 	var a: Array = ANIMS[_anim]
-	if aim_pose and _anim == "idle" and _hand_id != "": a = [AIM_COL, 1, 1.0, true]
-	elif _two and _anim == "idle": a = [_idle2[0], _idle2[1], a[2], true]
-	elif _two and _anim == "walk": a = [_walk2[0], _walk2[1], a[2], true]
+	var aw: Array = aim_cols() if (aim_pose and _hand_id != "" and (_anim == "idle" or _anim == "walk")) else []
+	if not _ov.is_empty() and _lock: a = _ov
+	elif aw.size() == 2: a = [aw[0], aw[1], a[2], true]
+	elif _two and _anim == "idle": a = [_hidle[0], _hidle[1], a[2], true]
+	elif _two and _anim == "walk": a = [_hwalk[0], _hwalk[1], a[2], true]
+	elif _two and _anim == "hit" and String(_hand_inf.get("hold", "")) == "gun2" and not cols_of("hit2").is_empty(): a = [cols_of("hit2")[0], a[1], a[2], false]
 	if _anim == "walk" and moving and _run.size() == 2 and speed * pace >= RUN_FROM: a = [_run[0], _run[1], 12.0, true]
 	elif _anim == "graze" and _graze.size() == 2: a = [_graze[0], _graze[1], 1.5, true]
 	if _anim == "walk" and moving:
@@ -433,6 +599,7 @@ func _process(dt: float) -> void:
 		fi = int(a[1]) - 1
 		if _lock:
 			_lock = false
+			_ov = []
 			var cb := _on_done
 			_on_done = Callable()
 			_plan = []

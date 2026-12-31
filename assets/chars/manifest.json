@@ -459,7 +459,7 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2
+  "s": 3
  },
  "tp_mara": {
   "frame": 144,
@@ -495,7 +495,7 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2
+  "s": 3
  },
  "tp_villager_m": {
   "frame": 144,
@@ -507,7 +507,7 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2
+  "s": 3
  },
  "tp_villager_f": {
   "frame": 144,
@@ -627,7 +627,7 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2
+  "s": 3
  },
  "tp_brute": {
   "frame": 192,
@@ -933,8 +933,9 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2,
-  "first": 26
+  "s": 3,
+  "first": 26,
+  "n": 21
  },
  "tp_player_f_x": {
   "frame": 144,
@@ -946,8 +947,9 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2,
-  "first": 26
+  "s": 3,
+  "first": 26,
+  "n": 21
  },
  "tp_cultist_x": {
   "frame": 144,
@@ -998,8 +1000,9 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2,
-  "first": 26
+  "s": 3,
+  "first": 26,
+  "n": 21
  },
  "tp_elias_x": {
   "frame": 144,
@@ -1038,7 +1041,8 @@
   "flash": false,
   "tripo": true,
   "s": 2,
-  "first": 26
+  "first": 26,
+  "n": 21
  },
  "tp_villager_m_x": {
   "frame": 144,
@@ -1050,8 +1054,9 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2,
-  "first": 26
+  "s": 3,
+  "first": 26,
+  "n": 21
  },
  "tp_oren_x": {
   "frame": 176,
@@ -1077,7 +1082,8 @@
   "flash": false,
   "tripo": true,
   "s": 2,
-  "first": 26
+  "first": 26,
+  "n": 21
  },
  "tp_alien_x": {
   "frame": 160,
@@ -1103,6 +1109,231 @@
   "flash": false,
   "tripo": true,
   "s": 2,
-  "first": 26
+  "first": 26,
+  "n": 21
+ },
+ "tp_player_y": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 47,
+  "n": 17
+ },
+ "tp_raider_y": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 47,
+  "n": 17
+ },
+ "tp_player_z": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 64,
+  "n": 14
+ },
+ "tp_raider_z": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 64,
+  "n": 14
+ },
+ "tp_player_w": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 78,
+  "n": 24
+ },
+ "tp_player_f_y": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 47,
+  "n": 17
+ },
+ "tp_player_f_z": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 64,
+  "n": 14
+ },
+ "tp_soldier_y": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2,
+  "first": 47,
+  "n": 17
+ },
+ "tp_player_f_w": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 78,
+  "n": 24
+ },
+ "tp_soldier_z": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2,
+  "first": 64,
+  "n": 14
+ },
+ "tp_villager_m_y": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 47,
+  "n": 17
+ },
+ "tp_villager_f_y": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2,
+  "first": 47,
+  "n": 17
+ },
+ "tp_villager_m_z": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 64,
+  "n": 14
+ },
+ "tp_villager_f_z": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2,
+  "first": 64,
+  "n": 14
+ },
+ "tp_merchant_y": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2,
+  "first": 47,
+  "n": 17
+ },
+ "tp_merchant_z": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2,
+  "first": 64,
+  "n": 14
  }
 }

@@ -1,0 +1,5 @@
+{
+ "sew_keys": {"name": "Warden's Keys", "type": "quest", "icon": "key", "weight": 0.2, "value": 0, "desc": "Irmel Sasse's ring: the tool store, the outfall grate, and one that she says fits nothing any more. That is the one worn smooth."},
+ "sew_sluice_key": {"name": "Sluice Key", "type": "quest", "icon": "t_wrench", "weight": 3.0, "value": 0, "desc": "A T of black iron as long as an arm. It draws the bolts of the sluice gates under Eisenheim and is of no use for anything else, except in an argument."},
+ "sew_gaff": {"name": "The Warden's Gaff", "type": "weapon", "icon": "spear", "weight": 2.2, "value": 420, "rarity": "unique", "fixed": true, "desc": "An ash pole with a hook and a spike, black with forty years of hands. It has pulled out of the drains of Eisenheim one cow, two wedding rings and a mayor. Unique: long reach, and beasts of the dark feel it.", "weapon": {"skill": "melee", "dmg": [8, 17], "ap": 3, "range": 2, "pen": 15, "crit": 5, "vs": {"beast": 25}, "sfx": "swing", "sprite": "w_blade"}}
+}
