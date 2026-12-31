@@ -56,6 +56,8 @@ static func sources(c: Dictionary) -> Array:
 		for a in wi.get("affixes", []):
 			var amods = DB.affixes.get(a, {}).get("mods")
 			if amods is Dictionary: out.append({"mods": amods})
+		var smods = DB.specials.get(DB.items[wi["id"]].get("special", ""), {}).get("mods")
+		if smods is Dictionary: out.append({"mods": smods})
 	if c.has("mods") or c.has("flags"): out.append(c)
 	return out
 
@@ -219,8 +221,10 @@ static func weapon_of(inst: Dictionary) -> Dictionary:
 	var w: Dictionary = _wdefault(d.get("weapon", {}))
 	w["name"] = DB.item_name(inst)
 	var base_ap := int(w["ap"])
-	for a in inst.get("affixes", []):
-		var ad: Dictionary = DB.affixes.get(a, {})
+	var extras: Array = []                      # what changes the plain weapon: its special property, then its affixes
+	if d.has("special"): extras.append(DB.specials.get(d["special"], {}))
+	for a in inst.get("affixes", []): extras.append(DB.affixes.get(a, {}))
+	for ad in extras:
 		var wm: Dictionary = ad.get("weapon", {})
 		for k in wm:
 			match k:
@@ -253,6 +257,7 @@ static func weapon_of(inst: Dictionary) -> Dictionary:
 					w["range"] = int(w["range"]) + int(wm[k])
 				_:
 					w[k] = float(w.get(k, 0)) + float(wm[k])
+	if int(w.get("blast", 0)) > 0: w["radius"] = int(w["blast"])
 	# an affix never brings an attack below 2 AP (or below the base cost of weapons that are faster anyway)
 	w["ap"] = maxi(mini(2, base_ap), int(w["ap"]))
 	w["range"] = maxi(1, int(w["range"]))
@@ -403,6 +408,24 @@ static func hit_chance(att: Dictionary, def: Dictionary, dist: int, part: String
 	if def.get("statuses", {}).has("defending"): ch -= 15.0
 	return clampi(int(ch), 5, 95)
 
+static func special_damage(att: Dictionary, def: Dictionary, w: Dictionary, ctx: Dictionary) -> float:
+	## Extra damage in % from the special properties of rare weapons (data/specials.json).
+	var v := 0.0
+	var hp := float(def.get("hp", 0))
+	var top := float(max_hp(def)) if w.has("vs_unhurt") or w.has("vs_wounded") else 0.0
+	if w.has("vs_unhurt") and hp >= top: v += float(w["vs_unhurt"])
+	if w.has("vs_wounded") and hp < top * 0.5: v += float(w["vs_wounded"])
+	if w.has("desperate"): v += float(w["desperate"]) * clampf(1.0 - float(att.get("hp", 0)) / max_hp(att), 0.0, 1.0)
+	if w.has("streak"): v += float(w["streak"]) * mini(5, int(ctx.get("streak", 0)))      # hits in a row, counted by combat
+	return v
+
+static func extra_shots(w: Dictionary, shots: int) -> int:
+	## "rate": % chance for each shot of an attack to be followed by one more.
+	var n := 0
+	for i in shots:
+		if randf() * 100.0 < float(w.get("rate", 0)): n += 1
+	return n
+
 static func roll_damage(att: Dictionary, def: Dictionary, part: String, ctx: Dictionary = {}) -> Dictionary:
 	## Returns {dmg, crit, status, absorbed, dtype, leech (health the attacker gains, applied by combat)}
 	var w: Dictionary = ctx.get("weapon", weapon(att))
@@ -416,6 +439,7 @@ static func roll_damage(att: Dictionary, def: Dictionary, part: String, ctx: Dic
 			if has_tag(def, t): mult += float(vs[t]) / 100.0
 	for t in VS_TAGS:
 		if has_tag(def, t): mult += mod(att, "dmg_vs_" + t) / 100.0
+	mult += special_damage(att, def, w, ctx) / 100.0
 	if ctx.get("sneak", false): mult += 0.5 + mod(att, "sneak_dmg_pct") / 100.0
 	mult = maxf(0.05, mult)
 	var pd: Dictionary = PARTS.get(part, PARTS["torso"])

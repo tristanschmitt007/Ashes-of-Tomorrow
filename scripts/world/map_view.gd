@@ -5,6 +5,7 @@ extends Node2D
 
 const Facing = preload("res://scripts/systems/facing.gd")
 const Ground = preload("res://scripts/world/ground.gd")
+const RareWeapons = preload("res://scripts/systems/rare_weapons.gd")
 const Lakes = preload("res://scripts/systems/lakes.gd")
 const Stream = preload("res://scripts/world/stream.gd")
 var stream: Stream                          # what is near the screen (scripts/world/stream.gd)
@@ -1185,7 +1186,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 			else: _click()
 		elif ev.button_index == MOUSE_BUTTON_RIGHT:
 			_update_hover()
-			if not (ext.has("freemove") and ext["freemove"].aim_press()): _examine()      # with a weapon in the hand the button aims while held
+			if not (ext.has("freemove") and ext["freemove"].aim_press()): _examine()      # with a gun or something to throw in the hand the button aims while held
 
 func _update_hover() -> void:
 	var mp := mouse_world()
@@ -1472,7 +1473,7 @@ func _open_container(p: Dictionary) -> void:
 			# (278 rounds in the hand-made maps, 107 of them in E-2). Parts are left alone: a quest may count them.
 			if String(DB.item(e[0]).get("type", "")) == "ammo": n = G._scarce(e[0], int(n))
 			if DB.items.has(e[0]): inv.append(G.make_item(e[0], int(n), e[2] if e.size() > 2 else ""))
-		if cd.has("loot"): inv.append_array(G.roll_loot(cd["loot"]))
+		if cd.has("loot"): inv.append_array(RareWeapons.upgrade(G.roll_loot(cd["loot"])))
 		cd["inv"] = inv
 		if p["def"].has("use") and not p["def"].get("used", false):
 			p["def"]["used"] = true

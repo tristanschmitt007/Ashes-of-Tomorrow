@@ -203,7 +203,7 @@ static func detail_text(c: Dictionary, inst: Dictionary) -> String:
 		var l: String = lines[i]
 		if i == 0 or l == "": continue
 		if i == 1: l = UI.col(l, Rules.RARITY_COLOR.get(Rules.item_rarity(inst), UI.GREEN))
-		elif l.begins_with("* "): l = UI.col(l, UI.AMBER)
+		elif l.begins_with("* ") or l.begins_with("\u2605"): l = UI.col(l, UI.AMBER)
 		elif l.begins_with("Condition "):
 			var cd := float(inst.get("cond", 100))
 			l = UI.col(l, GOOD if cd >= 60.0 else (UI.AMBER if cd >= 30.0 else BAD))

@@ -23,7 +23,7 @@ The help window in the game (menu, HELP) lists everything; this is the same list
 | Hold left button | keep walking towards the cursor |
 | `W` `A` `S` `D` | walk yourself: up, left, down, right on the screen; two keys together go along the tiles |
 | `Shift` | the other pace while held, or for one click (walk if you run, run if you walk) |
-| Right click | look at what is under the cursor |
+| Right click | look at what is under the cursor; held with a gun or something to throw in the hand: aim |
 | Hold right button | with a weapon in the hand: raise it and aim at the cursor, also while walking; a left click then attacks who is under the cursor and starts the fight |
 | Mouse wheel | zoom |
 | Middle button drag, arrow keys | move the camera; `Home` brings it back |
@@ -52,8 +52,8 @@ The game window scales to the screen; switch to fullscreen in the settings for t
 
 The full picture, phase by phase, is in `docs/ROADMAP.md`. In short:
 
-In the game and covered by automated tests (`tools/run_tests.sh`, 38 suites): character creation, character sheet
-with level-up and 68 perks, inventory, barter, crafting, weapons and armour with random perks on rare finds,
+In the game and covered by automated tests (`tools/run_tests.sh`, 39 suites): character creation, character sheet
+with level-up and 68 perks, inventory, barter, crafting, weapons and armour with random perks on rare finds, a rare variant with a special property for each of the 82 normal weapons (marked with a star),
 turn-based combat with aimed shots and the FOCUS mode, save and load, settings, journal with quest tracking, the map
 of the area, the world map with free travel and random encounters. Every one of the 161 world locations can be
 entered (10 with hand-made maps, 151 generated, with generated dungeon levels below them). Eleven biomes with their own
@@ -85,4 +85,5 @@ Honest limits:
 - Ground textures: photo scans from [Poly Haven](https://polyhaven.com) (CC0), baked for this game by `tools/art_ph_floors.py`.
 - Characters, creatures, buildings and props: models generated for this project and rendered to sprites by the `tools/art_*.py` scripts.
 - Wolf, stag and doe: models made for this project, rendered to sprites by `tools/art_tripo_chars.py --beast`; their calls are synthesised by `tools/audio_sfx.py`.
+- The star glyph (`assets/fonts/AshesStar.ttf`) was drawn for this project.
 - Footsteps: recordings from Kenney's "Impact Sounds" and "RPG Audio" packs (CC0, www.kenney.nl), cut and levelled by `tools/audio_steps.py`.

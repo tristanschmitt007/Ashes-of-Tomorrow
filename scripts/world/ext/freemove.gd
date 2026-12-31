@@ -17,12 +17,13 @@ extends Node
 ## walks (slower, AIM_K; against the way it faces the legs step backwards), the camera leans towards the cursor, and a
 ## reticle shows the chance to hit whoever is under it. A left click then attacks that one, hostile or not, which
 ## opens the fight in turns as every first shot does; a click on nothing does nothing. A short right click (under TAP
-## seconds) still looks at what is under the cursor, and without a weapon the right button only looks.
+## seconds) still looks at what is under the cursor. Only what shoots or is thrown can be aimed (aims()): with a blade, a
+## club or bare hands the right button only looks; attack mode (B) and FOCUS (V) strike somebody who is not hostile.
 ##
 ## E (use_near) uses what is nearest in reach, things in front of the figure first: a thing, a body, somebody to talk to.
 ##
 ## Public: active, aiming, keys(), world_dir(keys), lead() (camera), aim_press() / aim_release() / fire() (MapView's
-## mouse buttons), use_near(), armed(), pos() (where the feet are, metres), step(dt) (tests drive it by hand),
+## mouse buttons), use_near(), armed(), aims(), pos() (where the feet are, metres), step(dt) (tests drive it by hand),
 ## test_keys / test_mouse (tests: the keys and the cursor).
 
 const Hands = preload("res://scripts/systems/hands.gd")
@@ -45,7 +46,7 @@ const AIM_H := 46.0            # pixels from the feet to the chest
 
 var map
 var active := false            # the keys steer the figure now
-var aiming := false            # right button held with a weapon in the hand
+var aiming := false            # right button held with something in the hand that can be aimed
 var test_keys = null           # tests: Vector2(right - left, down - up) instead of the keyboard
 var test_mouse = null          # tests: the cursor, in map coordinates (pixels)
 var bumps := 0                 # how often a hex could not be entered on this map (tests)
@@ -89,6 +90,12 @@ func mouse() -> Vector2:
 func armed() -> bool:
 	return Rules.weapon_inst(G.player) != null
 
+func aims() -> bool:
+	## Can what is in the hand be aimed? Guns, bows and everything that is thrown; not knives, clubs, spears and fists.
+	if not armed(): return false
+	var w: Dictionary = Rules.weapon(G.player)
+	return not bool(w.get("melee", false)) or (w.get("flags", []) as Array).has("thrown")
+
 func pos() -> Vector2:
 	return _w if active else MapView.s2w(map.player.position)
 
@@ -106,7 +113,7 @@ func lead() -> Vector2:
 # ---------------------------------------------------------------- aiming
 func aim_press() -> bool:
 	## Right button down. True: the weapon goes up, and the caller does not look at things yet.
-	if map == null or map.player == null or map.in_combat or map.paused or map.player.dead or not armed(): return false
+	if map == null or map.player == null or map.in_combat or map.paused or map.player.dead or not aims(): return false
 	aiming = true
 	_aim_t = 0.0
 	return true
@@ -214,7 +221,7 @@ func step(dt: float) -> void:
 		k = Vector2.ZERO
 	if aiming:
 		_aim_t += dt
-		if not armed() or (test_mouse == null and test_keys == null and _aim_t > 0.1 and not Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)):
+		if not aims() or (test_mouse == null and test_keys == null and _aim_t > 0.1 and not Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT)):
 			aim_release()                      # the release went to a window, or the weapon was put away
 	var px = m.ext.get("pathing")
 	if not active:
