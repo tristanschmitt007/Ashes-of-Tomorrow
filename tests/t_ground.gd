@@ -212,6 +212,7 @@ func _test_game() -> void:
 	var m: MapView = await _enter("eisenheim")
 	var fl = m.ext.get("flora")
 	ok(fl != null and int(fl.ring()) == int(fl.BORDER), "outdoors the land beyond the edge is part of the ground (%d tiles)" % int(fl.BORDER))
+	m.stream.finish_ground()                       # a wide map makes its ground in squares, the far ones later
 	var meshes := 0
 	var beyond := false
 	for ch in m._floor_root.get_children():

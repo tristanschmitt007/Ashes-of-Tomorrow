@@ -158,6 +158,7 @@ func _ready() -> void:
 	# beyond the edge
 	ok(fl.floor_at(-3, 10) != "" and fl.floor_at(m.w + 5, m.h + 5) != "" and fl.floor_at(-fl.BORDER - 1, 0) == "", "ground continues %d tiles past every edge" % fl.BORDER)
 	ok(fl.floor_at(m.w, 27) == String(m.floor_type[27 * m.w + m.w - 1]) and fl.floor_at(m.w + 9, 27) == fl.floor_at(m.w, 27), "the east road runs on beyond the edge")
+	m.stream.finish_ground()                    # a wide map makes its far ground later
 	var far_ground := false                     # the ground beyond the edge is drawn by the map together with its own
 	for ch in m._floor_root.get_children():
 		if ch is MeshInstance2D and ch.mesh.get_aabb().position.y < -200.0: far_ground = true

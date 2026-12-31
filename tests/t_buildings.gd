@@ -223,7 +223,10 @@ func test_engine() -> void:
 	await go("roadhouse")
 	if not ok(m != null and m.ext.has("shells"), "the roadhouse starts the shells extension"): return
 	var e = m.ext["shells"]
-	ok(e.count() == 4, "four shells on the roadhouse (%d)" % e.count())
+	var own := 0                               # its own four; more stand in the land around
+	for z in m.zones:
+		if m.def["core"][2] > z["rect"].position.x and m.def["core"][3] > z["rect"].position.y and not e.info(String(z["def"].get("id", ""))).is_empty(): own += 1
+	ok(own == 4 and e.count() >= 4, "four shells on the roadhouse (%d, %d with the land around)" % [own, e.count()])
 	await stand(Vector2i(13, 17))
 	var wilma = m.actor_by_id("rh_wilma")
 	var wall: Sprite2D = m.walls[Vector2i(4, 12)]["s"]

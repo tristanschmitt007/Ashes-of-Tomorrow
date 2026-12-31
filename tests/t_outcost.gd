@@ -46,8 +46,9 @@ func _ready() -> void:
 		for i in 240:
 			m.cam_free = true
 			m.cam.position += dir * 1.0
+			var u0 := Time.get_ticks_usec()
 			await get_tree().process_frame
-			var ms := Performance.get_monitor(Performance.TIME_PROCESS) * 1000.0
+			var ms := (Time.get_ticks_usec() - u0) / 1000.0
 			pr += ms
 			worst = maxf(worst, ms)
 		RenderingServer.render_loop_enabled = true

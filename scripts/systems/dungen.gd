@@ -1814,6 +1814,7 @@ static func _enemies(c: Ctx) -> void:
 	var occ := float(c.tier.get("occupancy", 0.5))
 	var grp: Array = c.tier.get("group", [1, 2])
 	var area_f := clampf(float(c.w * c.h) / 2304.0, 0.5, 3.0)
+	if area_f > 1.0: area_f = pow(area_f, 0.45)      # a level three times as large holds about 1.6 times as many: room to breathe and to look around
 	var cap := int(round(float(c.tier.get("max_enemies", 10)) * area_f))
 	var maxd := 1
 	for nd in c.nodes: maxd = maxi(maxd, int(nd["depth"]))

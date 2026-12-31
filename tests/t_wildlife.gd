@@ -95,7 +95,8 @@ func open_spot(from: Vector2i, dist: int, need_los := true) -> Vector2i:
 
 func centre_player() -> void:
 	## Puts the player on open ground near the middle of the map, where there is room in every direction.
-	var mid := Vector2i(m.w / 2, m.h / 2)
+	var cr: Array = m.def.get("core", [0, 0, m.w, m.h])      # the heart of the wide map: open country, no camp in the way
+	var mid := Vector2i(int(cr[0]) + int(cr[2]) / 2, int(cr[1]) + int(cr[3]) / 2)
 	var best := mid
 	var bn := -1
 	for dy in range(-8, 9, 2):
@@ -510,7 +511,7 @@ func _t_wolves_hunt() -> void:
 	wl.oblivious = true                                    # this is about the pack and the deer; the player only watches
 	for attempt in tries:
 		await clear()
-		p.teleport(m.free_hex_near(Vector2i(4, 4)))        # the player sits in a corner
+		p.teleport(m.free_hex_near(Vector2i(int(m.def["core"][0]) + 4, int(m.def["core"][1]) + 4)))        # the player sits in a corner
 		m.toggle_sneak()
 		var doe: Actor = wl.spawn_herd(mid, 1, false)[0]
 		var wat := Vector2i(-1, -1)
@@ -544,7 +545,7 @@ func _t_places() -> void:
 	wl.populate(true)
 	var dn: int = wl.deer().size()
 	var wn: int = wl.wolves().size()
-	ok(dn >= 1 and dn <= 4 and wn >= 2, "a forest map with the dice loaded gets a herd (%d) and a pack (%d)" % [dn, wn])
+	ok(dn >= 1 and dn <= 16 and wn >= 2, "a wide forest map with the dice loaded gets its herds (%d) and a pack (%d)" % [dn, wn])
 	var okd := true
 	for a in wl.deer() + wl.wolves():
 		if not a.c.get("amb", false) or not a.def.get("dyn", false) or d(a, p) < 12: okd = false

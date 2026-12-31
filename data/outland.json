@@ -1,44 +1,44 @@
 {
  "_doc": "Hand-made outdoor maps that grow to the south and east (scripts/systems/outland.gd). w, h: full size in tiles; danger 1 to 5 and groups: what waits out there.",
  "eisenheim": {
-  "w": 208,
-  "h": 208,
+  "w": 288,
+  "h": 288,
   "danger": 1,
   "groups": 2
  },
  "kreuzweg": {
-  "w": 224,
-  "h": 224,
+  "w": 304,
+  "h": 304,
   "danger": 2,
   "groups": 3
  },
  "rustpit": {
-  "w": 208,
-  "h": 200,
+  "w": 288,
+  "h": 280,
   "danger": 2,
   "groups": 4
  },
  "bonefield": {
-  "w": 208,
-  "h": 208,
+  "w": 288,
+  "h": 288,
   "danger": 3,
   "groups": 5
  },
  "roadhouse": {
-  "w": 208,
-  "h": 208,
+  "w": 288,
+  "h": 288,
   "danger": 2,
   "groups": 3
  },
  "seebad_luna": {
-  "w": 208,
-  "h": 208,
+  "w": 288,
+  "h": 288,
   "danger": 2,
   "groups": 4
  },
  "fallen_star": {
-  "w": 192,
-  "h": 192,
+  "w": 256,
+  "h": 256,
   "danger": 3,
   "groups": 4
  }

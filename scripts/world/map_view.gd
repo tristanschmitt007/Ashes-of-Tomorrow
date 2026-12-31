@@ -129,7 +129,7 @@ func _tidy_stored() -> void:
 
 func _grow_stored() -> void:
 	## A place an older save knows from the time when maps were small gets its wide land now, to the south and east.
-	if int(def.get("lvl", 0)) > 0: return
+	if int(def.get("lvl", 0)) > 0 or not (def.has("loc") or id.begins_with("wild_") or id.begins_with("enc_")): return
 	load("res://scripts/systems/outland.gd").for_saved(def)
 
 func load_map(map_id: String, spawn := "default") -> void:

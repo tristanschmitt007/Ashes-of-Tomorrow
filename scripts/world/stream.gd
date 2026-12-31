@@ -85,11 +85,13 @@ func _exit_tree() -> void:
 # ---------------------------------------------------------------- ground
 func start_ground(x0: int, y0: int, x1: int, y1: int, args: Array) -> void:
 	## args: order, hard, type_at, wall_at, walled (Ground.build). Both callables only read.
+	for p in _jobs: WorkerThreadPool.wait_for_task_completion(_jobs[p]["task"])
+	_jobs.clear()
+	_ground.clear()
 	_args = args
 	for y in range(y0, y1, PATCH):
 		for x in range(x0, x1, PATCH):
 			_ground[Vector2i(x, y)] = Rect2i(x, y, mini(PATCH, x1 - x), mini(PATCH, y1 - y))
-	map.cam.reset_smoothing()
 
 func ground_left() -> int: return _ground.size()
 

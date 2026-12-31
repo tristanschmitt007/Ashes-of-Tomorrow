@@ -11,9 +11,9 @@ extends RefCounted
 ## only grow to the south and east, so that their coordinates stay what they were.
 ## The result carries "core": [x, y, w, h], "grown": true and "places": [{name, x, y, w, h}..].
 
-const WILD := Vector2i(192, 192)         # open country
-const SITE := Vector2i(208, 208)         # villages, camps, ruins, landmarks, entrances
-const TOWN := Vector2i(224, 224)         # towns and parks
+const WILD := Vector2i(256, 256)         # open country
+const SITE := Vector2i(288, 288)         # villages, camps, ruins, landmarks, entrances
+const TOWN := Vector2i(304, 304)         # towns and parks
 const STEP := 36                         # one thing to find per square of this size
 const CONF := "res://data/outland.json"  # sizes, danger and enemy groups of the hand-made maps
 const ROADS := ["asphalt", "asphalt_overgrown", "cobble", "gravel", "concrete", "concrete_cracked"]
@@ -30,9 +30,10 @@ const NAMES := {"farm": ["Abandoned farm", "Hollow Acre", "The old homestead", "
 	"stones": ["Standing rocks", "Boulder ring", "Wolf Stones"], "rest": ["Old well", "Wayside well", "Pilgrims' well"],
 	"crater": ["Impact crater", "Scorched hollow", "Shell field"], "dump": ["Scrap heap", "Old tip", "Refuse hollow"],
 	"orchard": ["Overgrown orchard", "Lost orchard", "Bitter orchard"], "mast": ["Relay mast", "Old listening post", "Signal hut"]}
+const MORE := ["Far", "Lower", "Upper", "Northern", "Southern", "Little", "Lonely", "Last", "Second", "Outer", "Bleak", "Windy"]      # when a map has more places than names
 const MIX := {"": {"farm": 3, "station": 2, "street": 3, "camp": 3, "traders": 1.2, "graves": 1.4, "yard": 1.6, "stones": 1.6, "rest": 1.4, "crater": 1, "dump": 1.4, "orchard": 0.8, "mast": 1.2},
 	"ruins": {"street": 8, "station": 5, "yard": 3, "dump": 3, "farm": 0.4, "orchard": 0, "stones": 0.2}, "overgrown": {"street": 7, "station": 5, "yard": 3, "farm": 1, "stones": 0.4},
-	"mountains": {"stones": 5, "camp": 4, "street": 1.5, "station": 0.8, "farm": 1.5, "orchard": 0, "mast": 3}, "deadzone": {"crater": 5, "graves": 3, "dump": 3, "farm": 1.5, "orchard": 0, "traders": 0.4},
+	"snowfield": {"stones": 5, "camp": 4, "street": 1, "station": 0.8, "farm": 1, "orchard": 0, "mast": 3}, "mountains": {"stones": 5, "camp": 4, "street": 1.5, "station": 0.8, "farm": 1.5, "orchard": 0, "mast": 3}, "deadzone": {"crater": 5, "graves": 3, "dump": 3, "farm": 1.5, "orchard": 0, "traders": 0.4},
 	"forest": {"stones": 3, "camp": 4, "farm": 2, "station": 1.2, "street": 2, "graves": 2}, "orchard": {"orchard": 6, "farm": 5}, "plains": {"farm": 5, "orchard": 1.5},
 	"swamp": {"camp": 4, "graves": 3, "station": 1, "orchard": 0.2, "crater": 0.5}, "heath": {"stones": 3, "graves": 2.5}, "coast": {"camp": 4, "dump": 2.5, "orchard": 0.2}}
 const AT_FOES := ["camp", "street", "station", "farm", "yard", "stones", "dump", "crater", "mast"]
@@ -139,10 +140,11 @@ static func grow(def: Dictionary, c: Dictionary, rng_seed: int, size: Vector2i, 
 	for p in ctx["sites"]: _build(ctx, p)
 	var sp: Array = b.spawns.get("from_world", b.spawns.get("default", [ox + cw / 2, oy + ch / 2]))
 	var from := Vector2i(int(sp[0]), int(sp[1]))
-	_foes(ctx, from, int(opt.get("groups", 2)), bool(opt.get("settled", false)))
+	_foes(ctx, from, int(round(int(opt.get("groups", 2)) * W * H / 43000.0)), bool(opt.get("settled", false)))
 	_road_life(ctx)
 	var lakes := _lakes(ctx, def, rng_seed)
 	S()._wild(b, bio, core)
+	_turned(b, first_prop)
 	_prune(b, from, first_prop, first_actor, lakes)
 	_emit(ctx, def, lakes, first_prop, first_actor)
 
@@ -381,6 +383,9 @@ static func _choose(ctx: Dictionary, _def: Dictionary) -> void:
 				if names.has(nm):
 					for alt in NAMES[kind]:
 						if not names.has(alt): nm = alt
+					for k in 12:
+						if not names.has(nm): break
+						nm = "%s %s" % [MORE[rng.randi() % MORE.size()], String(NAMES[kind][rng.randi() % (NAMES[kind] as Array).size()]).trim_prefix("The ").to_lower()]
 				names[nm] = true
 				(ctx["sites"] as Array).append({"kind": kind, "r": r, "name": nm, "hub": r.position + bx / 2, "foes": false})
 				last = kind
@@ -618,8 +623,13 @@ static func _foes(ctx: Dictionary, from: Vector2i, groups: int, settled: bool) -
 		cand[i] = cand[j]
 		cand[j] = tmp
 	cand.sort_custom(func(a, z): return a["kind"] == "camp" and z["kind"] != "camp")      # a camp is never empty for long
+	var apart: Array = []                    # never two bands so close that one fight brings both (Combat pulls in what is within 22 hexes)
+	for p in cand:
+		if apart.all(func(q) -> bool: return Vector2((q["hub"] as Vector2i) - (p["hub"] as Vector2i)).length() >= 48.0): apart.append(p)
+	cand = apart
 	var list: Array = S()._foes({"danger": ctx["danger"], "region": ctx["c"].get("region", "")}, rng, mini(groups, cand.size()))
 	for i in mini(list.size(), cand.size()):
+		(list[i] as Array).resize(mini((list[i] as Array).size(), 2 + int(ctx["danger"]) / 2 + rng.randi() % 2))
 		S()._group(b, list[i], (cand[i]["hub"] as Vector2i) + Vector2i(1, 2))
 		cand[i]["foes"] = true
 
@@ -683,6 +693,25 @@ static func _lakes(ctx: Dictionary, def: Dictionary, rng_seed: int) -> Array:
 					for d in [Vector2i(i, i), Vector2i(i + 1, i), Vector2i(i, i + 1)]: b.keep[t + d] = true
 		out.append({"id": id, "x": at.x, "y": at.y})
 	return out
+
+static func _turned(b, first_prop: int) -> void:
+	## Furniture with a front that ended up with its back to the open room (a wall of the ruin is missing there) goes.
+	var man: Dictionary = DB.manifests["props"]
+	for i in range(b.props.size() - 1, first_prop - 1, -1):
+		var pd: Dictionary = b.props[i]
+		var nm := String(pd.get("prop", ""))
+		var front := String(DB.props.get(nm, {}).get("front", ""))
+		if front == "" or nm.begins_with("f_table"): continue
+		var r := int(pd.get("r", 0))
+		var sz: Vector2i = b.size(nm, r)
+		var x := int(pd["x"])
+		var y := int(pd["y"])
+		var west := 0
+		var north := 0
+		for j in sz.y: west += 1 if b.is_wall(x - 1, y + j) else 0
+		for k in sz.x: north += 1 if b.is_wall(x + k, y - 1) else 0
+		var faces := ("x" if r == 0 else "y") if front == "x" else ("y" if r == 0 else "back")
+		if faces == "back" or (faces == "x" and north == sz.x and west == 0) or (faces == "y" and west == sz.y and north == 0): b.props.remove_at(i)
 
 static func _prune(b, from: Vector2i, first_prop: int, first_actor: int, _lakes_: Array) -> void:
 	## Takes back what the arrival point cannot walk to. The core is left alone.
@@ -795,6 +824,10 @@ static func _emit(ctx: Dictionary, def: Dictionary, lakes: Array, first_prop: in
 			q["x"] = int(q["x"]) + o.x
 			q["y"] = int(q["y"]) + o.y
 			exits.append(q)
+	# in the order the author gave them, then what is new
+	var rank := {}
+	for i in old_exits.size(): rank[S().Borders.edge_of(old_exits[i], core.size.x, core.size.y)] = i
+	exits.sort_custom(func(p, q) -> bool: return int(rank.get(S().Borders.edge_of(p, b.w, b.h), 99)) < int(rank.get(S().Borders.edge_of(q, b.w, b.h), 99)))
 	res["exits"] = exits
 	res["edge_busy"] = ctx["busy"]
 	if not lakes.is_empty(): res["lakes"] = (def.get("lakes", []) as Array) + lakes

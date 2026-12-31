@@ -449,6 +449,7 @@ func t_morale() -> void:
 	c.started.disconnect(count)
 	ok(begun[0] == 0 and not c.active, "a wounded runaway that sees the player starts no fight (%d begun)" % begun[0])
 	ok(not cw.dead and dist(p, cw) > d1, "it keeps away instead (distance %d -> %d)" % [d1, dist(p, cw)])
+	p.teleport(m.free_hex_near(cw.hex + Vector2i(-4, 0)))      # on wide land it has got far away by now
 	c.start(null, true)
 	ok(c.active, "attacking it starts a fight as always")
 	c.stop()

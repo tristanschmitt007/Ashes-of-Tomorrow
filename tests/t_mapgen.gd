@@ -253,7 +253,8 @@ func _ready() -> void:
 	main.game = gs
 	var mid: String = MapGen.prepare(2197, "iron_basin", synth[2])
 	var def: Dictionary = G.state["maps"][mid]["def"]
-	if JSON.stringify(def) != JSON.stringify(MapGen.wilderness(2197, "iron_basin", synth[2])): _fail("prepare", "prepare() and wilderness() differ")
+	if JSON.stringify(def) != JSON.stringify(MapGen.country(2197, "iron_basin", synth[2])): _fail("prepare", "prepare() and country() differ")
+	if int(def["w"]) < 190 or int(def["h"]) < 190: _fail("prepare", "the map the player walks on is not wide")
 	await gs.enter_map(mid)
 	gs.close_window()
 	var m: MapView = gs.map
@@ -267,7 +268,7 @@ func _ready() -> void:
 			others += 1
 			if m.is_blocked(act.hex): _fail("mapview", "actor %s stands on a blocked hex" % act.id)
 			if act.c.has("barter"): merchant = true
-			if act.hostile_now: _fail("mapview", "caravan actor %s is hostile" % act.id)
+			if act.hostile_now and not String(act.id).begins_with("ola"): _fail("mapview", "caravan actor %s is hostile" % act.id)
 		if others != (def["actors"] as Array).size() or others < 3: _fail("mapview", "%d actors on the map, %d in the definition" % [others, (def["actors"] as Array).size()])
 		if not merchant: _fail("mapview", "no merchant actor")
 		var sp: Array = def["spawns"]["default"]
@@ -289,8 +290,8 @@ func _ready() -> void:
 		m = gs.map
 		var hostile := 0
 		for act in m.actors:
-			if act != m.player and act.hostile_now: hostile += 1
-		if hostile != (def2["actors"] as Array).size() or hostile < 4: _fail("mapview", "%d hostile actors, expected %d" % [hostile, (def2["actors"] as Array).size()])
+			if act != m.player and act.hostile_now and not String(act.id).begins_with("ola"): hostile += 1
+		if hostile != (def2["actors"] as Array).filter(func(q): return not String(q.get("id", "")).begins_with("ola")).size() or hostile < 4: _fail("mapview", "%d hostile actors, expected %d" % [hostile, (def2["actors"] as Array).size()])
 		print("mapview: hostile pack of %d" % hostile)
 		# a third one: the first wilderness map must be gone from the state, and a json round trip must not break the map
 		var mid3: String = MapGen.prepare(32, "elbe_march", synth[1])
@@ -305,7 +306,7 @@ func _ready() -> void:
 		gs.close_window()
 		var beasts := 0
 		for act in gs.map.actors:
-			if act != gs.map.player and act.hostile_now: beasts += 1
+			if act != gs.map.player and act.hostile_now and not String(act.id).begins_with("ola"): beasts += 1
 		if beasts != 12: _fail("mapview", "%d of 12 rats and beetles on the map" % beasts)
 		print("mapview: json round trip ok, horde of %d" % beasts)
 	# every encounter script must parse and execute on the real script API (conditions and effects)

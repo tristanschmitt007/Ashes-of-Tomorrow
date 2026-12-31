@@ -1745,7 +1745,7 @@ func _clear_level() -> int:
 		var foe: Actor = null
 		var fd := 99999
 		for a in mm.actors:
-			if not is_instance_valid(a) or a.dead or a == mm.player or not a.hostile_now: continue
+			if not is_instance_valid(a) or a.dead or a == mm.player or not a.hostile_now or Quests.roams(a.id): continue      # what roams the wide land around is not part of the job
 			var path: Array = mm.find_path(mm.player.hex, a.hex, mm.player, 1)
 			if not path.is_empty() and path.size() < fd and not _gassed(a.hex):
 				fd = path.size(); foe = a
@@ -1756,7 +1756,7 @@ func _clear_level() -> int:
 			mm.combat.start(null, true)
 	var left := 0
 	for a in mm.actors:
-		if is_instance_valid(a) and not a.dead and a != mm.player and a.hostile_now: left += 1
+		if is_instance_valid(a) and not a.dead and a != mm.player and a.hostile_now and not Quests.roams(a.id): left += 1
 	return left
 
 func _loot_level(limit := 12) -> int:

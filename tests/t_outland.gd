@@ -67,6 +67,33 @@ func _look(def: Dictionary, nm: String, ms: int, want_places := 12, known: Array
 	ok(msg.is_empty(), nm + ": check " + str(msg.slice(0, 4)))
 	_png(def, nm)
 
+func _seams() -> void:
+	## Ground made in squares (scripts/world/stream.gd) is the same ground as made in one piece.
+	print("ground in squares")
+	var Ground = load("res://scripts/world/ground.gd")
+	var d := DB.map("kreuzweg")
+	var fk: Dictionary = d["floor_key"]
+	var rows: Array = d["floor"]
+	var type_at := func(x: int, y: int) -> String: return String(fk.get(String(rows[y])[x], ""))
+	var no := func(_x: int, _y: int) -> bool: return false
+	var whole: Dictionary = Ground.build(70, 70, 118, 118, MapView.FLOOR_ORDER, MapView.HARD, type_at, no, false, 12)
+	var a := {}
+	var b := {}
+	_alphas(whole, a)
+	for y in [70, 94]:
+		for x in [70, 94]: _alphas(Ground.build(x, y, x + 24, y + 24, MapView.FLOOR_ORDER, MapView.HARD, type_at, no, false, 6), b)
+	var off := 0
+	for k in a:
+		if not b.has(k) or absf(float(a[k]) - float(b[k])) > 0.004: off += 1
+	ok(a.size() > 1000 and a.size() == b.size() and off == 0, "squares: %d of %d corners differ" % [off, a.size()])
+
+func _alphas(res: Dictionary, into: Dictionary) -> void:
+	for pass_n in ["base", "over"]:
+		for ft in res[pass_n]:
+			var vs: PackedVector2Array = res[pass_n][ft][0]
+			var cs: PackedColorArray = res[pass_n][ft][2]
+			for i in vs.size(): into["%s %s %d %d" % [pass_n, ft, roundi(vs[i].x), roundi(vs[i].y)]] = cs[i].a
+
 func _ready() -> void:
 	G.reset()
 	G.state["player"] = G.new_player({"name": "Kessler", "background": "watchman", "tags": ["pistols", "medicine", "persuasion"]})
@@ -120,5 +147,6 @@ func _ready() -> void:
 		Outland.for_saved(small)
 		_look(small, "saved", 0)
 		ok(int(small["props"][0]["x"]) == int(prop0["x"]) and String(small["props"][0].get("prop", "")) == String(prop0.get("prop", "")), "saved: its things moved")
+	if only == "": _seams()
 	print("OUTLAND %s: %d ok, %d failed" % ["OK" if bad == 0 else "FAILED", n_ok, bad])
 	get_tree().quit(0 if bad == 0 else 1)
