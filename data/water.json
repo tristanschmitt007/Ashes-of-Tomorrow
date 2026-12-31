@@ -1,0 +1,16 @@
+{
+ "_doc": "How the waters look (shaders/water.gdshaderinc). biomes: biome -> look, maps may name another one with \"water_look\"; floors: floors that always have a look of their own. shallow, deep: colour at the shore and in the middle; sky: what the surface mirrors; murk: how much of the ground is hidden in the shallows (0-1); mirror: how strongly it mirrors; scum: film and dirt on it; glow: light of its own; speed: how fast it drifts.",
+ "biomes": {"wasteland": "muddy", "plains": "muddy", "ruins": "muddy", "heath": "peat", "swamp": "swamp", "coast": "sea", "forest": "peat", "orchard": "pond", "overgrown": "pond", "mountains": "clear", "deadzone": "toxic"},
+ "floors": {"toxic": "toxic", "toxic_deep": "toxic_deep"},
+ "looks": {
+  "muddy": {"shallow": "#5d4f36", "deep": "#26231a", "sky": "#8d9190", "murk": 0.66, "mirror": 0.19, "scum": 0.12, "scum_col": "#5b5238"},
+  "peat": {"shallow": "#4a3d25", "deep": "#14150f", "sky": "#87908c", "murk": 0.62, "mirror": 0.22, "scum": 0.10, "scum_col": "#4c4a26"},
+  "swamp": {"shallow": "#4b4a26", "deep": "#191d10", "sky": "#7f8a78", "murk": 0.74, "mirror": 0.20, "scum": 0.62, "scum_col": "#5d6a2a", "speed": 0.6},
+  "sea": {"shallow": "#5f6a57", "deep": "#1b2a2c", "sky": "#98a4a6", "murk": 0.52, "mirror": 0.34, "speed": 1.5},
+  "pond": {"shallow": "#4c5330", "deep": "#16211a", "sky": "#8b9892", "murk": 0.60, "mirror": 0.28, "scum": 0.26, "scum_col": "#57702c", "speed": 0.8},
+  "clear": {"shallow": "#5d7f80", "deep": "#14343f", "sky": "#a8bcc4", "murk": 0.40, "mirror": 0.34},
+  "toxic": {"shallow": "#48521f", "deep": "#171e0d", "sky": "#7c8a5e", "murk": 0.84, "mirror": 0.16, "scum": 0.42, "scum_col": "#5a6227", "glow": 0.10, "speed": 0.7},
+  "toxic_deep": {"shallow": "#3d4d1c", "deep": "#0f1807", "sky": "#738550", "murk": 0.90, "mirror": 0.18, "scum": 0.35, "scum_col": "#525d22", "glow": 0.10, "speed": 0.7},
+  "sewage": {"shallow": "#4a4326", "deep": "#15150c", "sky": "#5f6650", "murk": 0.86, "mirror": 0.20, "scum": 0.55, "scum_col": "#5a5a2a", "speed": 1.2}
+ }
+}

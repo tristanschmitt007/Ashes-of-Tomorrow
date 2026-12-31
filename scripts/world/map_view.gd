@@ -5,6 +5,7 @@ extends Node2D
 
 const Facing = preload("res://scripts/systems/facing.gd")
 const Ground = preload("res://scripts/world/ground.gd")
+const Lakes = preload("res://scripts/systems/lakes.gd")
 var floor_tones := {}                      # floor -> Vector3: how this map tints its grounds towards each other (Ground.tones)
 const FLOOR_ORDER := ["tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "metal_grate", "concrete", "concrete_cracked", "asphalt", "asphalt_overgrown", "cobble",
 	"gravel", "rock", "alpine_rock", "glass_ground", "salt_flat", "sand", "sand_wet", "dirt", "farmland", "mud", "swamp_mud", "grass_dry", "heather_ground", "leaf_litter", "forest_floor",
@@ -21,6 +22,7 @@ var h := 0
 var blocked := PackedByteArray()        # per tile: 1 = cannot stand here
 var opaque := PackedByteArray()         # per tile: 1 = blocks line of sight
 var coverg := PackedByteArray()         # per tile: cover value given by a prop
+var lake_tile := {}                     # tile -> what of a pond or lake lies there (scripts/systems/lakes.gd)
 var floor_type: Array = []
 var actors: Array = []
 var occ := {}                           # hex -> Actor
@@ -168,6 +170,7 @@ func _a39_prefetch(saved: Dictionary) -> void:
 	var want := {}                 # in the order the map is built: the small ones first, so that the build never waits long
 	var fk: Dictionary = def.get("floor_key", {})
 	for ch in fk:
+		if Ground.WET.has(String(fk[ch])): continue              # water is painted by its shader, without a picture
 		for row in def.get("floor", []):
 			if String(row).contains(String(ch)):
 				want["floors/%s.png" % String(fk[ch])] = true
@@ -176,6 +179,8 @@ func _a39_prefetch(saved: Dictionary) -> void:
 	for pd in def.get("props", []):
 		var n := String(pd.get("prop", ""))
 		if n != "" and not (pd.has("if") and not G.eval(pd["if"])): want["props/%s.png" % _prop_sprite_name(pd)] = true
+	for l in def.get("lakes", []):
+		for suffix in ["", "_w", "_t"]: want["lakes/%s%s.png" % [l["id"], suffix]] = true
 	for zd in def.get("zones", []):
 		if zd.has("roof"): want["roofs/%s_%dx%d.png" % [zd["roof"], int(zd["w"]), int(zd["h"])]] = true
 	var sa: Dictionary = saved.get("actors", {})
@@ -190,7 +195,7 @@ func _a39_prefetch(saved: Dictionary) -> void:
 
 ## Map extensions: every script res://scripts/world/ext/<name>.gd (extends Node) is added as a child named <name>
 ## after the map is built and gets attach(map) called. Order as listed. A missing file is skipped.
-const EXT := ["caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep"]      # caravans first: no grass grows through a trader's cart
+const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep"]      # caravans first: no grass grows through a trader's cart
 var ext := {}
 func _load_ext() -> void:
 	for n in EXT:
@@ -259,6 +264,17 @@ func _build_grids() -> void:
 			var ft: String = fk.get(ch, "")
 			floor_type[y * w + x] = ft
 			if ft == "" or ft == "water" or ft == "toxic_deep": blocked[y * w + x] = 1
+	lake_tile = Lakes.tiles(def)                       # ponds and lakes with modelled banks: their water and rocks
+	for t: Vector2i in lake_tile:
+		if not inside(t): continue
+		var lk: String = lake_tile[t]
+		if lk != ",": blocked[ti(t)] = 1
+		if lk == "H": opaque[ti(t)] = 1
+		elif lk == "#": coverg[ti(t)] = 25
+
+func is_water(t: Vector2i) -> bool:
+	## Water a person cannot walk on: the floor of that name, and the middle of ponds and lakes.
+	return inside(t) and (floor_type[ti(t)] == "water" or lake_tile.get(t, "") == "~")
 
 func _build_floor() -> void:
 	## The ground as meshes, one per floor type and pass (scripts/world/ground.gd). Built after the extensions are
@@ -299,6 +315,30 @@ func _build_floor() -> void:
 			mi.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 			mi.material = DB.floor_mat(ft)
 			_floor_root.add_child(mi)
+	for ft in res["water"]:
+		var wa: Array = res["water"][ft]
+		if (wa[0] as PackedVector2Array).is_empty(): continue
+		var wm := ArrayMesh.new()
+		var warr := []
+		warr.resize(Mesh.ARRAY_MAX)
+		warr[Mesh.ARRAY_VERTEX] = wa[0]
+		warr[Mesh.ARRAY_TEX_UV] = wa[1]
+		warr[Mesh.ARRAY_COLOR] = wa[2]
+		wm.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, warr)
+		var wi := MeshInstance2D.new()
+		wi.mesh = wm
+		wi.material = DB.water_mat(ft, water_look())
+		_floor_root.add_child(wi)
+	_water_weather()
+
+func water_look() -> String:
+	## Which of the waters of data/water.json lies on this map: the map says so ("water_look"), or its biome.
+	var b := String(def.get("biome", ""))
+	if b == "": b = String(DB.regions.get(String(def.get("region", "")), {}).get("biome", "wasteland"))
+	return String(def.get("water_look", DB.water_of_biome(b)))
+
+func _water_weather() -> void:
+	DB.water_rain(1.0 if def.get("outdoor", true) and (weather == "rain" or weather == "radstorm") else 0.0)
 
 func _wall_mat(x: int, y: int) -> String:
 	if x < 0 or y < 0 or x >= w or y >= h: return ""
@@ -802,6 +842,7 @@ func set_weather(kind: String) -> void:
 	weather = kind
 	G.state["weather"] = kind
 	_apply_weather()
+	_water_weather()
 	_update_ambient()
 
 func _apply_weather() -> void:

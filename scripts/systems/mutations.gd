@@ -478,7 +478,7 @@ static func smoke_at(map) -> bool:
 	return false
 
 static func _water(map, t: Vector2i) -> bool:
-	return map.inside(t) and String(map.floor_type[map.ti(t)]) == "water"
+	return map.is_water(t)
 
 static func dry_heat(map) -> bool:
 	## Clear sky around midday, outdoors, no water within three tiles: bad for gills.

@@ -12,9 +12,12 @@ extends RefCounted
 ##   * Built ground outdoors (FIRM) weighs a little more in the smoothing, so what grows beside a road stays off it,
 ##     and a strip one tile wide (a track, a path, a bed in a garden) much more, so that it keeps its place.
 ##   * Laid floors (MapView.HARD) stay whole tiles with a clean edge; under a wall the ground from outside runs up to
-##     the wall and the ground under the wall itself never spreads. Water keeps a shore one tile wide.
-## build() returns {"base": {floor: [vertices, uvs, colours]}, "over": {...}, "area": {floor: tiles}}; base first, then
-## over, each in FLOOR_ORDER. tones() says how the grounds of a map are tinted towards each other.
+##     the wall and the ground under the wall itself never spreads.
+##   * Water (WET) lies over everything else in a mesh of its own (shaders/water.gdshader): the ground nearest to it runs
+##     on under it, a smoothed field puts the shore between the last dry and the first wet tile, a wider one is the depth.
+##     The middle of a tile of water is always wet and the middle of a dry tile always dry, whatever the noise does.
+## build() returns {"base": {floor: [vertices, uvs, colours]}, "over": {...}, "water": {...}, "area": {floor: tiles}}; base
+## first, then over, each in FLOOR_ORDER, then water. tones() says how the grounds of a map are tinted towards each other.
 
 const FIRM := ["concrete", "concrete_cracked", "asphalt", "asphalt_overgrown", "cobble"]
 const WET := ["water", "toxic", "toxic_deep"]
@@ -60,6 +63,7 @@ static func build(x0: int, y0: int, x1: int, y1: int, order: Array, hard: Array,
 				prs[lv[k]] = ft
 			else:
 				kind[k] = 4 if WET.has(ft) else 2
+	var under := _under(types, kind, lv, gw, gh) if kind.has(4) else {}
 	var levels: Array = prs.keys()
 	levels.sort()
 	var nl := levels.size()
@@ -139,7 +143,9 @@ static func build(x0: int, y0: int, x1: int, y1: int, order: Array, hard: Array,
 			var ft := types[k]
 			var m := near[k]
 			if kd == 1: area[ft] = int(area.get(ft, 0)) + 1
-			if kd == 1:
+			if kd == 4 and lv[k] < 0:
+				_plain(base, String(under.get(k, ft)), x, y)      # water in a laid floor, or nothing but water
+			elif kd == 1 or kd == 4:
 				var lo := 0
 				while (m >> lo) & 1 == 0: lo += 1
 				_plain(base, names[lo], x, y)
@@ -166,26 +172,72 @@ static func build(x0: int, y0: int, x1: int, y1: int, order: Array, hard: Array,
 								var wk: int = (wj + o[1]) * gw + wi + o[0]
 								if kind[wk] == 1 and lv[wk] >= q: aw[c] = 1.0
 						_quad(over, names[q], x, y, aw)
-			if kd == 2: continue
-			# water lies over its shore one tile wide, as it always did
-			var seen := {}
-			for dy in [-1, 0, 1]:
-				for dx in [-1, 0, 1]:
-					if dx == 0 and dy == 0: continue
-					var nk: int = (j + dy) * gw + i + dx
-					if kind[nk] != 4: continue
-					var nt := types[nk]
-					if nt == ft or seen.has(nt) or int(prio.get(nt, 0)) <= int(prio.get(ft, 0)): continue
-					seen[nt] = true
-					var al := [0.0, 0.0, 0.0, 0.0]
-					for c in 4:
-						var ci: int = i + cdx[c]
-						var cj: int = j + cdy[c]
-						for o in [[-1, -1], [0, -1], [-1, 0], [0, 0]]:
-							var tk: int = (cj + o[1]) * gw + ci + o[0]
-							if kind[tk] == 4 and types[tk] == nt: al[c] = 1.0
-					_quad(over, nt, x, y, al)
-	return {"base": base, "over": over, "area": area}
+	return {"base": base, "over": over, "water": _water(types, kind, gx, gy, gw, gh, x0, y0, x1, y1) if kind.has(4) else {}, "area": area}
+
+static func _under(types: PackedStringArray, kind: PackedByteArray, lv: PackedInt32Array, gw: int, gh: int) -> Dictionary:
+	## What lies under the water: every tile of water takes the ground of the nearest dry tile. A ground that blends goes
+	## into `lv` (it then takes part in everything the ground does), a laid floor is returned: tile -> floor.
+	var out := {}
+	var todo: Array = []
+	for k in kind.size():
+		if kind[k] == 1 or kind[k] == 2: todo.append(k)
+	var done := {}
+	while not todo.is_empty():
+		var next: Array = []
+		for k in todo:
+			for o in [[-1, 0], [1, 0], [0, -1], [0, 1]]:
+				var i: int = k % gw + o[0]
+				var j: int = k / gw + o[1]
+				if i < 0 or j < 0 or i >= gw or j >= gh: continue
+				var q := j * gw + i
+				if kind[q] != 4 or done.has(q): continue
+				done[q] = true
+				lv[q] = lv[k]
+				if lv[k] < 0: out[q] = out.get(k, types[k])
+				next.append(q)
+		todo = next
+	return out
+
+static func _water(types: PackedStringArray, kind: PackedByteArray, gx: int, gy: int, gw: int, gh: int, x0: int, y0: int, x1: int, y1: int) -> Dictionary:
+	## The meshes of the water: nine vertices a tile, alpha = the field of the shore, red = the depth.
+	var out := {}
+	var n := gw * gh
+	var kinds := {}
+	for k in n:
+		if kind[k] == 4: kinds[types[k]] = true
+	for ft in kinds:
+		var wt := PackedFloat32Array()
+		wt.resize(n)
+		var src := PackedFloat32Array()
+		src.resize(n)
+		for k in n:
+			wt[k] = 0.0 if kind[k] == 0 or kind[k] == 3 else 1.0      # walls and the void do not count: water runs up to them
+			src[k] = 1.0 if kind[k] == 4 and types[k] == ft else 0.0
+		var den := _blur(wt, gw, gh)
+		var num := _blur(src, gw, gh)
+		var f := PackedFloat32Array()
+		f.resize(n)
+		var wide := src.duplicate()
+		var wd := wt.duplicate()
+		for r in 3:
+			wide = _blur(wide, gw, gh)
+			wd = _blur(wd, gw, gh)
+			for k in n:
+				wide[k] /= 256.0
+				wd[k] /= 256.0
+		for k in n:
+			f[k] = num[k] / den[k] if den[k] > 0.0001 and wt[k] > 0.0 else -1.0
+			if src[k] > 0.0: f[k] = maxf(f[k], 0.70)
+			elif f[k] >= 0.0: f[k] = minf(f[k], 0.30)
+			wide[k] = wide[k] / wd[k] if wd[k] > 0.0001 else 0.0
+		for y in range(y0, y1):
+			for x in range(x0, x1):
+				var i := x - gx
+				var j := y - gy
+				var k := j * gw + i
+				if wt[k] <= 0.0 or (src[k] <= 0.0 and num[k] <= 0.0): continue
+				_patch(out, ft, x, y, f, gw, gh, i, j, wide)
+	return out
 
 static func tones(area: Dictionary, hard: Array, rgb: Dictionary) -> Dictionary:
 	## floor -> Vector3 the ground's colour is multiplied by, so that the grounds of one map lie closer together: every
@@ -256,10 +308,14 @@ static func _quad(store: Dictionary, ft: String, x: int, y: int, a: Array) -> vo
 		us.append(Vector2(px, py) / 8.0)
 		cs.append(Color(1, 1, 1, a[c]))
 
-static func _patch(store: Dictionary, ft: String, x: int, y: int, g: PackedFloat32Array, gw: int, gh: int, i: int, j: int) -> void:
-	## One tile of a ground that lies over another: nine vertices, the smoothed field as alpha.
+static func _patch(store: Dictionary, ft: String, x: int, y: int, g: PackedFloat32Array, gw: int, gh: int, i: int, j: int, wide := PackedFloat32Array()) -> void:
+	## One tile of a ground that lies over another: nine vertices, the smoothed field as alpha. `wide`: a second field
+	## that goes into red (the depth of water).
 	var v := PackedFloat32Array()
 	v.resize(9)
+	var r := PackedFloat32Array()
+	r.resize(9)
+	r.fill(1.0)
 	var mn := 1.0
 	var mx := 0.0
 	for b in 3:
@@ -270,18 +326,21 @@ static func _patch(store: Dictionary, ft: String, x: int, y: int, g: PackedFloat
 			var i1 := i + 1 if a == 2 else i
 			var s := 0.0
 			var c := 0
+			var z := 0.0
 			for jj in range(j0, j1 + 1):
 				for ii in range(i0, i1 + 1):
 					var f := g[jj * gw + ii]
 					if f >= 0.0:
 						s += f
+						if not wide.is_empty(): z += wide[jj * gw + ii]
 						c += 1
+			if not wide.is_empty(): r[b * 3 + a] = z / c if c > 0 else 0.0
 			var val := s / c if c > 0 else 0.0
 			v[b * 3 + a] = val
 			mn = minf(mn, val)
 			mx = maxf(mx, val)
 	if mx < 0.012: return
-	if mn > 0.995:
+	if mn > 0.995 and wide.is_empty():
 		_plain(store, ft, x, y)
 		return
 	var arr := _store(store, ft)
@@ -297,4 +356,4 @@ static func _patch(store: Dictionary, ft: String, x: int, y: int, g: PackedFloat
 				var py := y + ub * 0.5
 				vs.append(Vector2((px - py) * TW, (px + py) * TH))
 				us.append(Vector2(px, py) / 8.0)
-				cs.append(Color(1, 1, 1, v[ub * 3 + ua]))
+				cs.append(Color(r[ub * 3 + ua], 1, 1, v[ub * 3 + ua]))
