@@ -419,7 +419,17 @@ A figure is one sheet. What it holds or wears is laid over it at run time from t
 `assets/chars/hands.json` holds the tracks of every figure that has hands: flat arrays, four numbers a frame, index
 `(facing * cols + column) * 4`. `gun1`, `gun2`, `melee`, `fist`, `left` are `[x*10, y*10, picture 0-167, before the body 0/1]`;
 `head` and `chest` are `[x*10, y*10, heading 0-35, pitch 0-12]` (pitch 6 is level). `tools/art_tripo_chars.py --hands`
-computes them from the rig; `--extra` renders the poses for drawing, reloading and using (`<figure>_x.webp`, columns 26-34).
+computes them from the rig; `--extra` renders the poses for drawing, reloading and using (`<figure>_x.webp`, columns 26-34)
+and for carrying a long gun with both hands (columns 35-38 standing, 39-46 walking; `anims.idle2`, `anims.walk2` in the
+track). The carrying poses are the body of the standing or walking clip with the two arms of the aiming pose, swung down
+by `--carry-low` degrees (50) about the line through the shoulders. `--add` keeps the columns a sheet already has and
+renders only the ones after them (`--keep n`: keep n and redo the rest); it works for `--extra` and `--wear`.
+
+**One hand or two** is decided by the hand model, not the item: a model with `"hold": "gun2"` (rifles, shotguns,
+machine guns, launchers, flamers, crossbows, submachine guns) is carried with both hands. `Actor` then plays `idle2`
+and `walk2` instead of the plain standing and walking frames (`_two`); pistols, blades, clubs and grenades keep the
+plain frames. A figure whose track has no `idle2` (commander, Brute, Brute chief) carries as before. A vest sheet made
+before these poses shows its plain standing or walking frame in them.
 
 Which item shows which model: `data/hands.json` (weapons and things used) and `data/wear.json` (head items and body armour).
 Coats, jackets and whole suits are in neither: they would need figures of their own. Only the player's party is dressed

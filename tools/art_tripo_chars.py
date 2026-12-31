@@ -301,7 +301,37 @@ if (HANDS or EXTRA or WEAR) and not (BEAST or QUAD or STATIC) and has('fire') an
     for t in (0.34, 0.68, 1.0): plan.append(('@', blend(t), None))                            # draw (holster: backwards)
     for t in (0.45, 0.0, 0.55): plan.append(('@', blend(t, LARM, P_AIM), None))                # reload: the left hand goes to the belt and comes back
     for t in (0.55, 0.9, 0.6): plan.append(('@', blend(t), None))                              # use: both hands come up in front of the chest
-    XCOLS = 9
+    # Carrying a long gun with both hands (columns 35-38 standing, 39-46 walking): the body of the standing or walking
+    # clip with the two arms of the aiming pose, swung down about the line through the shoulders. Both hands turn about
+    # the same line, so they keep their place on the gun: the butt stays at the shoulder and the muzzle points at the
+    # ground ahead (a low ready).
+    ARMS = [b.name for b in arm.pose.bones if b.name[:2] in ('L_', 'R_') and any(t in b.name for t in ('Clavicle', 'Upperarm', 'Forearm', 'Hand', 'Thumb', 'Index', 'Mid', 'Ring', 'Pinky', 'Elbow'))]
+    CARRY_LOW = float(opt('--carry-low', 50))
+    def carry(clip, f):
+        def fn():
+            set_clip(clip); sc.frame_set(int(f), subframe=f - int(f)); bpy.context.view_layer.update()
+            base = {b.name: b.matrix_basis.copy() for b in arm.pose.bones}
+            ad.action = None
+            for b in arm.pose.bones: b.matrix_basis = P_AIM[b.name] if b.name in ARMS else base[b.name]
+            bpy.context.view_layer.update()
+            pb = arm.pose.bones
+            lu, ru, rh = pb.get('L_Upperarm'), pb.get('R_Upperarm'), pb.get('R_Hand')
+            if not (lu and ru and rh) or CARRY_LOW == 0: return
+            ax = (ru.head - lu.head).normalized()
+            def swing(deg):
+                for b in (lu, ru):
+                    h = b.head.copy()
+                    b.matrix = Matrix.Translation(h) @ Matrix.Rotation(math.radians(deg), 4, ax) @ Matrix.Translation(-h) @ b.matrix
+                    bpy.context.view_layer.update()
+            z0 = rh.head.z
+            swing(CARRY_LOW)
+            if rh.head.z > z0: swing(-2 * CARRY_LOW)                                           # that was upwards: the other way
+        return fn
+    _ilo2 = set_clip('idle')[0]
+    for t in (0, 14, 28, 14): plan.append(('@', carry('idle', _ilo2 + t), None))
+    _wa, _wb = analyse_walk()
+    for i in range(8): plan.append(('@', carry('walk', _wa + (_wb - _wa) * i / 8), None))
+    XCOLS = 21
     _pose0 = pose
     def pose(clip, f, yaw_k, extra=None):
         if clip != '@': return _pose0(clip, f, yaw_k, extra)
@@ -448,7 +478,7 @@ if HANDS:
     lu, ru = bn('L_Upperarm'), bn('R_Upperarm')
     sw = ((MW @ arm.pose.bones[lu].head) - (MW @ arm.pose.bones[ru].head)).length if lu and ru else 0.36
     entry = {'cols': cols, 'frame': FRAME, 'head_h': round(top - head_z, 3), 'shoulders': round(sw, 3), 'height': round(S * h0, 3)}
-    if XCOLS: entry['anims'] = {'draw': [NCOL, 3], 'reload': [NCOL + 3, 3], 'use': [NCOL + 6, 3]}; entry['x'] = [NCOL, XCOLS]
+    if XCOLS: entry['anims'] = {'draw': [NCOL, 3], 'reload': [NCOL + 3, 3], 'use': [NCOL + 6, 3], 'idle2': [NCOL + 9, 4], 'walk2': [NCOL + 13, 8]}; entry['x'] = [NCOL, XCOLS]
     for name in rows:
         flat = []
         for k_ in range(8):
@@ -578,6 +608,18 @@ if WEAR:
         for v2, (root, vm) in roots.items():
             for o in vm: o.hide_render = v2 != vid
     cols_w = [0, 6, 13, 17, 24, NCOL + 2, NCOL + 7][:5 + (2 if XCOLS else 0)] if TEST else list(range(NCOL + XCOLS))
+    # --add: the frames a vest's sheet already holds are taken from it, only the columns after them are rendered
+    WOUT = os.path.join(ROOT, 'assets', 'wear'); keepc = 0; oldw = {}
+    if opt('--add', False) and not TEST:
+        Image.MAX_IMAGE_PIXELS = None
+        man0 = json.load(open(os.path.join(WOUT, 'manifest.json'))) if os.path.exists(os.path.join(WOUT, 'manifest.json')) else {}
+        for vid in want:
+            e0 = man0.get('%s__%s' % (vid, out_id)); p0 = os.path.join(WOUT, '%s__%s.webp' % (vid, out_id))
+            if e0 and os.path.exists(p0): oldw[vid] = (e0, Image.open(p0).convert('RGBA'))
+        if len(oldw) == len(want):
+            keepc = min([int(opt('--keep', 99)), NCOL + XCOLS] + [int(e0['cols']) for e0, _ in oldw.values()])
+            cols_w = list(range(keepc, NCOL + XCOLS))
+        print('kept %d columns of %d vest sheet(s) of %s' % (keepc, len(oldw), out_id), flush=True)
     F2 = FRAME * SS
     tmpw = '/tmp/tripo_wear_%s.png' % out_id
     frames = {vid: {} for vid in want}
@@ -606,13 +648,18 @@ if WEAR:
                     bg.alpha_composite(frames[vid][(k_, c)], (ci * F2, k_ * F2))
             bg.convert('RGB').save('/tmp/tripo_wear_test_%s__%s.jpg' % (vid, out_id), quality=88)
         print('done wear test', out_id); sys.exit(0)
-    WOUT = os.path.join(ROOT, 'assets', 'wear'); os.makedirs(WOUT, exist_ok=True)
+    os.makedirs(WOUT, exist_ok=True)
     ncol = NCOL + XCOLS; PAD = 4; MAXW = 4096
     entries = {}
     for vid in want:
         cuts = []
         for k_ in range(8):
             for c in range(ncol):
+                if c < keepc:                                                              # as it lies in the sheet that exists
+                    e0, sh0 = oldw[vid]; r0 = e0['rects'][(k_ * int(e0['cols']) + c) * 6:(k_ * int(e0['cols']) + c) * 6 + 6]
+                    if r0[:4] == [0, 0, 4, 4]: cuts.append(None)
+                    else: cuts.append((sh0.crop((r0[0], r0[1], r0[0] + r0[2], r0[1] + r0[3])), int(r0[4]), int(r0[5])))
+                    continue
                 im = frames[vid][(k_, c)]; a = np.asarray(im)[:, :, 3] > 6
                 if not a.any(): cuts.append(None); continue
                 ys_, xs_ = np.where(a); x0, x1, y0, y1 = xs_.min(), xs_.max() + 1, ys_.min(), ys_.max() + 1
@@ -648,7 +695,15 @@ if EXTRA:
     if not XCOLS: raise SystemExit('%s has no idle and fire clip to build the extra poses from' % glb)
     tmp = '/tmp/tripo_%s_x.png' % out_id
     xs = Image.new('RGBA', (FRAME * SS * XCOLS, FRAME * SS * 8), (0, 0, 0, 0))
-    for ci in range(XCOLS):
+    x0_ = 0
+    xpath = os.path.join(OUT, out_id + '_x.webp')
+    if opt('--add', False) and os.path.exists(xpath) and not TEST:                             # --add: columns the sheet has stay as they are
+        Image.MAX_IMAGE_PIXELS = None
+        oldx = Image.open(xpath).convert('RGBA'); x0_ = min(XCOLS, oldx.width // (FRAME * SS), int(opt('--keep', 99)))   # --keep 9: redo the carrying poses
+        xs.paste(oldx.crop((0, 0, x0_ * FRAME * SS, FRAME * SS * 8)), (0, 0))
+        print('kept %d extra columns of %s' % (x0_, out_id), flush=True)
+    xcols = [int(c_) for c_ in str(opt('--cols')).split(',')] if opt('--cols', None) else list(range(x0_, XCOLS))
+    for ci in xcols:
         clip, f, extra = plan[NCOL + ci]
         for k_ in range(8):
             pose(clip, f, k_, extra)

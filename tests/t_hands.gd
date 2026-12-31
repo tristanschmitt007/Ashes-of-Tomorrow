@@ -8,6 +8,8 @@ extends Node
 ##    covers it, is put away when unequipped; reloading and using an item play their own poses, a thrown weapon leaves
 ##    the hand, a shot starts at the muzzle; guards and enemies carry openly, civilians only in a fight; the dead and
 ##    figures without hands (animals, old sheets) show nothing and still finish every animation.
+##  * Both hands: a long gun (hand model "hold": "gun2") is carried with both hands while standing and walking, in
+##    frames of their own in which the other hand lies on the gun; pistols, blades, clubs and grenades in one hand.
 const Hands = preload("res://scripts/systems/hands.gd")
 var main
 var fails := 0
@@ -242,6 +244,137 @@ func _test_player() -> void:
 	ok(p.hand_model() == "pistol" and not p._lock, "on the move the weapon appears without stopping the walk")
 	p.moving = false
 
+func _on_gun(g2: Array, lf: Array, i: int) -> bool:
+	## Does the left hand lie on the long gun in this frame: no further from the line between grip and muzzle than a hand is wide?
+	var grip := Vector2(float(g2[i]), float(g2[i + 1])) * 0.1
+	var hand := Vector2(float(lf[i]), float(lf[i + 1])) * 0.1
+	var tip := Hands.tip("rifle", int(g2[i + 2]))
+	var near := Geometry2D.get_closest_point_to_segment(hand, grip - tip * 0.25, grip + tip)
+	return hand.distance_to(near) <= 10.0
+
+func _test_two_hands() -> void:
+	print("both hands")
+	# data: every figure with extra poses can carry a long gun with both hands, standing and walking, and in those
+	# frames the other hand lies on the gun, along its barrel
+	var tracks: Dictionary = DB.read_json("res://assets/chars/hands.json", {})
+	var without: Array = []
+	var off: Array = []
+	var plain_on := 0
+	var plain_n := 0
+	var n := 0
+	for sid in tracks:
+		var tr: Dictionary = tracks[sid]
+		var an: Dictionary = tr.get("anims", {})
+		if not an.has("draw"): continue
+		n += 1
+		var cols := int(tr["cols"])
+		if not (an.get("idle2") is Array and an.get("walk2") is Array and int(an["idle2"][1]) == 4 and int(an["walk2"][1]) == 8
+				and int(an["idle2"][0]) + 4 == int(an["walk2"][0]) and int(an["walk2"][0]) + 8 <= cols):
+			without.append(sid)
+			continue
+		var g2: Array = tr["gun2"]
+		var lf: Array = tr["left"]
+		var bad := 0
+		var seen := 0
+		for f in 8:
+			for c in range(0, 4):                          # the plain standing frames, for comparison
+				plain_n += 1
+				if _on_gun(g2, lf, (f * cols + c) * 4): plain_on += 1
+			for c in range(int(an["idle2"][0]), int(an["walk2"][0]) + 8):
+				seen += 1
+				if not _on_gun(g2, lf, (f * cols + c) * 4): bad += 1
+		if seen != 96 or bad * 10 > seen: off.append("%s %d of %d" % [sid, bad, seen])
+	ok(n >= 14 and without.is_empty(), "%d figures have the poses for carrying a long gun with both hands %s" % [n, str(without)])
+	ok(off.is_empty(), "in them the left hand lies on the gun %s" % str(off))
+	ok(plain_n > 100 and plain_on * 2 < plain_n, "which it does not in most plain standing frames (%d of %d)" % [plain_on, plain_n])
+	var two: Array = []
+	var one: Array = []
+	for hid in DB.manifests["hands"]:
+		var hold := String(DB.manifests["hands"][hid].get("hold", ""))
+		if hold == "gun2": two.append(hid)
+		elif hold != "head": one.append(hid)
+	ok(two.has("sniper") and two.has("hunting") and two.has("rifle") and two.has("shotgun") and two.has("lmg") and two.has("launcher") and two.has("smg"), "rifles, shotguns, machine guns and launchers are two-handed")
+	ok(one.has("pistol") and one.has("revolver") and one.has("knife") and one.has("club") and one.has("grenade"), "pistols, knives, clubs and grenades are one-handed")
+	# in the game
+	var m: MapView = main.game.map
+	var p: Actor = m.player
+	p.stop()
+	_equip(m, "rifle_sniper")
+	await _wait(1.2)
+	var i2: Array = p._idle2
+	var w2: Array = p._walk2
+	ok(p.hand_model() == "sniper" and p._two, "a sniper rifle is carried with both hands")
+	ok(p._anim == "idle" and p._cur_frame >= int(i2[0]) and p._cur_frame < int(i2[0]) + 4 and p._body.texture == p._xtex, "standing: the two-handed frames (column %d)" % p._cur_frame)
+	var cols_seen := {}
+	var to: Vector2i = m.free_hex_near(p.hex + Vector2i(5, 1))
+	p.walk(m.find_path(p.hex, to, p))
+	var all_two := true
+	for i in 30:
+		await _wait(0.05)
+		if not p.moving: break
+		cols_seen[p._cur_frame] = true
+		if p._cur_frame < int(w2[0]) or p._cur_frame >= int(w2[0]) + 8: all_two = false
+	ok(cols_seen.size() >= 4 and all_two, "walking: the two-handed walk, %d of its frames seen" % cols_seen.size())
+	p.stop()
+	await _wait(0.5)
+	ok(p._anim == "idle" and p._cur_frame >= int(i2[0]) and p._cur_frame < int(i2[0]) + 4, "standing again: both hands stay on the rifle (column %d)" % p._cur_frame)
+	var on_gun := 0
+	for f in 8:
+		p.facing = f
+		p._set_frame(int(i2[0]))
+		var tr: Dictionary = Hands.track(String(p.c.get("sprite", "")))
+		var k := (f * int(tr["cols"]) + int(i2[0])) * 4
+		if p._hand.position.is_equal_approx(Vector2(float(tr["gun2"][k]), float(tr["gun2"][k + 1])) * 0.1): on_gun += 1
+	ok(on_gun == 8, "the rifle follows the hand in the two-handed frames of all eight facings")
+	p.play("shoot")
+	await _wait(0.12)
+	ok(p._cur_frame >= 16 and p._cur_frame <= 18, "a shot still uses the aiming frames (column %d)" % p._cur_frame)
+	await _wait(0.6)
+	for wid in ["rifle_hunting", "shotgun_pump", "machinegun", "smg_9mm", "crossbow", "launcher", "flamer"]:
+		_equip(m, wid)
+		p.show_hand(Hands.of(G.player))
+		if not p._two: all_two = false; print("      one hand: ", wid)
+	ok(all_two, "hunting rifle, shotgun, machine gun, submachine gun, crossbow, launcher and flamer: both hands")
+	var all_one := true
+	for wid in ["pistol_9mm", "revolver", "knife", "club_wood", "grenade_frag"]:
+		if not DB.items.has(wid): continue
+		_equip(m, wid)
+		p.show_hand(Hands.of(G.player))
+		if p._two: all_one = false; print("      two hands: ", wid)
+	ok(all_one, "pistol, revolver, knife, club and grenade: one hand")
+	_equip(m, "pistol_9mm")
+	await _wait(1.2)
+	ok(not p._two and p._anim == "idle" and p._cur_frame < 4 and p._body.texture == p._btex, "standing with a pistol: the plain frames (column %d)" % p._cur_frame)
+	to = m.free_hex_near(p.hex + Vector2i(-4, 0))
+	p.walk(m.find_path(p.hex, to, p))
+	await _wait(0.3)
+	ok(p.moving and p._cur_frame >= 4 and p._cur_frame < 12, "walking with a pistol: the plain walk (column %d)" % p._cur_frame)
+	p.stop()
+	await _wait(0.4)
+	# a vest is shown in the two-handed frames too
+	var vest := G.make_item("flak_vest", 1) if DB.items.has("flak_vest") else {}
+	if not vest.is_empty():
+		G.add_item(G.player, vest)
+		G.equip(G.player, vest, "armor")
+	_equip(m, "rifle_hunting")
+	await _wait(1.2)
+	if p._vest != null:
+		ok(p._two and p._vest.region_rect.size.x > 8.0 and p._vest.region_rect.size.y > 8.0, "a vest is shown while the rifle is carried with both hands")
+		var vc := int(p._vest_inf.get("cols", 0))
+		ok(vc >= int(w2[0]) + 8, "its sheet has the two-handed frames (%d columns)" % vc)
+	else: ok(vest.is_empty(), "the flak vest shows on the player")
+	# a figure without those poses carries as before and still animates
+	var c: Dictionary = G.player.duplicate(true)
+	c["id"] = "two_test"
+	c["sprite"] = "tp_commander"
+	var a := Actor.new()
+	a.setup(m, c, m.free_hex_near(p.hex + Vector2i(2, 2)), {"face": 2})
+	m._ysort.add_child(a)
+	a._sync_hand(true)
+	await _wait(0.3)
+	ok(a.hand_model() == "hunting" and not a._two and a._cur_frame < 4, "a figure without the two-handed poses carries the rifle as before")
+	a.queue_free()
+
 func _test_people() -> void:
 	print("other people")
 	var m: MapView = main.game.map
@@ -252,6 +385,7 @@ func _test_people() -> void:
 	if guard == null or civ == null or bandit == null: return
 	await _wait(0.4)
 	ok(guard.hand_model() == "shotgun", "the guard carries his coach gun openly (%s)" % guard.hand_model())
+	ok(guard._two and guard._cur_frame >= int(guard._idle2[0]), "  with both hands (column %d)" % guard._cur_frame)
 	ok(civ.hand_model() == "", "the mechanic keeps his wrench put away")
 	ok(civ._hand != null and Hands.of(civ.c) == "wrench", "  although he has one")
 	# he stands in his workshop: from outside he is not seen, so the wrench is simply there, without a movement
@@ -316,6 +450,7 @@ func _ready() -> void:
 	G.state["player"] = G.new_player({"name": "Kessler", "background": "watchman", "tags": ["pistols", "medicine", "persuasion"]})
 	_test_data()
 	await _test_player()
+	await _test_two_hands()
 	await _test_people()
 	if fails == 0: print("HANDS OK")
 	else: print("HANDS FAILED: ", fails)

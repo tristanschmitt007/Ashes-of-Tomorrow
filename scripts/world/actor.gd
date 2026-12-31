@@ -51,6 +51,9 @@ var _hand: Sprite2D
 var _hand_id := ""                     # hand model shown now, "" = empty hand
 var _hand_inf: Dictionary = {}
 var _hand_tile := 0
+var _idle2: Array = []                 # hands.json "anims": [first column, frames] of standing with a long gun in both hands
+var _walk2: Array = []                 # the same for walking
+var _two := false                      # what is in the hand is carried with both hands (hand model "hold": "gun2")
 var _hand_t := 0.0
 var _trk: Dictionary = {}              # hand, head and chest of this figure in every frame
 var _grip: Array = []                  # the part of _trk the model in the hand follows
@@ -118,6 +121,9 @@ func _build() -> void:
 	_trk = Hands.track(sprite_id)
 	if not _trk.is_empty():
 		_xname = (sprite_id + "_x") if DB.manifests["chars"].has(sprite_id + "_x") else ""
+		var an2: Dictionary = _trk.get("anims", {})
+		_idle2 = an2.get("idle2", []) if _xname != "" else []
+		_walk2 = an2.get("walk2", []) if _xname != "" else []
 		var gear := Hands.worn(c, sprite_id)
 		_gear = gear["head"] + "/" + gear["body"]
 		if gear["body"] != "":
@@ -214,10 +220,13 @@ func show_hand(hid: String) -> void:
 	_hand_id = hid
 	_hand_inf = Hands.info(hid) if hid != "" else {}
 	_grip = Hands.grip(_trk, hid) if hid != "" else []
+	_two = false
 	if _hand_inf.is_empty() or _grip.is_empty():
 		_hand_id = ""
 		_hand.texture = null
 		return
+	# a rifle, a shotgun, a launcher: both hands, standing and walking too; a pistol, a knife, a club: one hand
+	_two = String(_hand_inf.get("hold", "")) == "gun2" and _idle2.size() == 2 and _walk2.size() == 2
 	_hand.texture = DB.tex("hands/%s.png" % hid)
 	var k := float(_hand_inf.get("s", 1))
 	_hand.scale = Vector2(1.0 / k, 1.0 / k)
@@ -253,7 +262,12 @@ func _place_gear(col: int) -> void:
 		# (x, y, w, h, dx, dy in the sheet's own pixels; nothing to see = the empty corner of the sheet)
 		var vc := int(_vest_inf.get("cols", XCOL))
 		var rc: Array = _vest_inf.get("rects", [])
-		var j := (facing * vc + (col if col < vc else 0)) * 6
+		var wc := col
+		if wc >= vc:                                    # a vest sheet made before the two-handed poses: the plain standing or walking frame
+			if _walk2.size() == 2 and wc >= int(_walk2[0]) and wc < int(_walk2[0]) + int(_walk2[1]): wc = int(ANIMS["walk"][0]) + wc - int(_walk2[0])
+			elif _idle2.size() == 2 and wc >= int(_idle2[0]) and wc < int(_idle2[0]) + int(_idle2[1]): wc = wc - int(_idle2[0])
+			else: wc = 0
+		var j := (facing * vc + wc) * 6
 		var q := float(_vest_inf.get("s", 1)) / float(_vest_inf.get("s0", _vest_inf.get("s", 1)))      # texture detail "low": half the pixels
 		if j + 5 < rc.size():
 			_vest.region_rect = Rect2(float(rc[j]) * q, float(rc[j + 1]) * q, float(rc[j + 2]) * q, float(rc[j + 3]) * q)
@@ -344,6 +358,8 @@ func _process(dt: float) -> void:
 			else: position = _from.lerp(_to, _mt)
 		return
 	var a: Array = ANIMS[_anim]
+	if _two and _anim == "idle": a = [_idle2[0], _idle2[1], a[2], true]
+	elif _two and _anim == "walk": a = [_walk2[0], _walk2[1], a[2], true]
 	if _anim == "walk" and moving and _run.size() == 2 and speed * pace >= RUN_FROM: a = [_run[0], _run[1], 12.0, true]
 	elif _anim == "graze" and _graze.size() == 2: a = [_graze[0], _graze[1], 1.5, true]
 	if _anim == "walk" and moving:
