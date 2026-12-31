@@ -234,6 +234,128 @@ All weapons of `data/items/core.json` and `data/items/weapons.json`, sorted by t
 | `u_handshake` | Handshake | unarmed | 11-19 | 3 | 1 | - | 5.0 | electric, stunned 35%, +50% vs machine, wielder skill_trading +10 |
 
 
+### Rare weapons (one variant of every normal weapon)
+
+`data/items/rare_weapons.json`, 82 items. "base" names the normal weapon, "special" its one special property from
+`data/specials.json` (written like an affix), "tier" the dungeon tier it belongs to. All deal about 25% more damage than
+the normal weapon, have one more value raised, and give an attribute bonus while they are in the main hand. Their names
+carry a star. `scripts/systems/rare_weapons.gd` hands each out once in a game: 6% + half a percent per point of Luck that
+a normal weapon rolled in a container is its rare variant, 15-35% per dungeon reward by tier, 75% with a boss. Loot
+tables, and with them shops, never contain one.
+
+| Property | Effect |
+|---|---|
+| Twin Shot | Every shot fires 1 additional projectile at 60% damage, for the same ammunition. |
+| Volley | Every shot fires 3 additional projectiles at 25% damage each, for the same ammunition. |
+| Rapid Fire | 26% higher rate of fire: every shot has a 26% chance to be followed by another at no action point cost. |
+| Flurry | 26% higher attack speed: every blow has a 26% chance to be followed by another at no action point cost. |
+| Lucky Strike | +15% critical chance. |
+| Ruinous | Critical hits deal 100% more damage, +5% critical chance. |
+| First Blood | +60% damage to targets that are unhurt. |
+| Finisher | +50% damage to targets below half health. |
+| Last Stand | The less health you have, the more damage it deals: up to +75%. |
+| Relentless | Every enemy brought down gives back 3 action points. |
+| Building Fury | Every hit in a row on the same target adds 15% damage, up to +75%. |
+| Armor Breaker | Ignores a further 35% of armor. |
+| Bottomless | The magazine holds twice as many rounds. |
+| Marksman | Aimed attacks cost 1 action point less and lose 40% less accuracy. |
+| Sentinel | You take 15% less damage while you hold it. |
+| Swift | +2 action points every turn while you hold it. |
+| Vampiric | Heals you for 15% of the damage dealt to living targets. |
+| Wounding | A further 40% chance to cause bleeding. |
+| Hunter | +50% damage to beasts. |
+| Exterminator | +50% damage to mutants. |
+| Assassin | +40% damage to humans. |
+| Scrapper | +60% damage to machines. |
+| Wide Blast | The blast reaches 1 hex further. |
+| Returning | 50% chance that a throw does not use it up. |
+
+| id | Name | Normal weapon | Tier | Damage (normal) | Property | Attribute |
+|---|---|---|---|---|---|---|
+| `r_pistol_9mm` | ★ Night Clerk | 9mm Service Pistol | 2 | 8-15 (6-12) | Lucky Strike | PER +1 |
+| `r_pistol_makeshift` | ★ Second Opinion | Pipe Pistol | 1 | 5-11 (4-9) | Twin Shot | LCK +1 |
+| `r_rifle_hunting` | ★ Widow Brandt | Hunting Rifle | 3 | 13-25 (10-20) | Hunter | PER +2 |
+| `r_shotgun_sawn` | ★ Short Goodbye | Sawn-off Shotgun | 2 | 15-30 (12-24) | Volley | CHA +1 |
+| `r_knife` | ★ Bread and Butter | Knife | 1 | 4-10 (3-8) | Flurry | AGI +1 |
+| `r_pipe` | ★ Water Rights | Lead Pipe | 1 | 5-13 (4-10) | Building Fury | STR +1 |
+| `r_machete` | ★ Green Season | Machete | 2 | 8-18 (6-14) | Wounding | END +1 |
+| `r_e2_crowbar` | ★ Shift's End | Fitter's Crowbar | 1 | 5-11 (4-9) | Scrapper | STR +1 |
+| `r_bat_baseball` | ★ Ninth Inning | Ash Bat | 1 | 8-16 (6-13) | Lucky Strike | LCK +1 |
+| `r_club_wood` | ★ Grandfather | Knotted Cudgel | 1 | 6-12 (4-9) | Sentinel | WIL +1 |
+| `r_grenade_plasma` | ★ Bottled Dawn | Glow Flask | 3 | 43-73 (34-58) | Wide Blast | INT +2 |
+| `r_grenade_smoke` | ★ Polite Exit | Smoke Canister | 1 | 2-3 (1-2) | Returning | AGI +1 |
+| `r_pistol_22` | ★ Little Sister | Sparrow .22 Target Pistol | 1 | 5-10 (4-8) | Rapid Fire | AGI +1 |
+| `r_pistol_flare` | ★ Last Ferry | Flare Pistol | 1 | 6-15 (5-12) | Twin Shot | LCK +1 |
+| `r_revolver` | ★ Sunday Constable | Constable's Revolver | 2 | 10-18 (8-14) | Lucky Strike | CHA +1 |
+| `r_pistol_silenced` | ★ Lullaby | Whisper 9mm | 3 | 8-14 (6-11) | First Blood | AGI +2 |
+| `r_pistol_heavy` | ★ Paperweight | Halden .45 Sidearm | 3 | 11-20 (9-16) | Armor Breaker | STR +2 |
+| `r_revolver_long` | ★ Straight Answer | Long-Barrel Revolver | 3 | 14-25 (11-20) | Marksman | PER +2 |
+| `r_pistol_machine` | ★ Chatterbox | Stutter Pistol | 3 | 6-11 (5-9) | Rapid Fire | AGI +2 |
+| `r_nail_driver` | ★ Coffin Trade | Nail Driver | 1 | 6-13 (5-10) | Wounding | END +1 |
+| `r_smg_makeshift` | ★ Tin Choir | Pipe Rattler | 2 | 5-10 (4-8) | Bottomless | LCK +1 |
+| `r_smg_9mm` | ★ Kessel Number Nine | Kessel Submachine Gun | 3 | 6-13 (5-10) | Rapid Fire | AGI +2 |
+| `r_smg_45` | ★ Broom of Kolb Street | Trench Sweeper | 4 | 9-15 (7-12) | Relentless | STR +2 |
+| `r_rifle_22` | ★ Rat Tax | Varmint Rifle | 2 | 6-14 (5-11) | First Blood | PER +1 |
+| `r_rifle_pipe` | ★ Plumber's Mate | Pipe Rifle | 1 | 10-20 (8-16) | Twin Shot | INT +1 |
+| `r_crossbow` | ★ Quiet Neighbour | Scrap Crossbow | 2 | 11-23 (9-18) | First Blood | AGI +1 |
+| `r_rifle_lever` | ★ Seven Good Reasons | Lever-Action Carbine | 3 | 11-21 (9-17) | Rapid Fire | CHA +2 |
+| `r_rifle_carbine` | ★ Standing Order | Militia Carbine | 3 | 11-20 (9-16) | Last Stand | END +2 |
+| `r_rifle_assault` | ★ Border Weather | Grenzwacht Assault Rifle | 4 | 9-15 (7-12) | Rapid Fire | PER +2 |
+| `r_rifle_battle` | ★ Cornerstone | Bastion Battle Rifle | 4 | 16-30 (13-24) | Sentinel | STR +2 |
+| `r_rifle_sniper` | ★ Long Division | Marksman's Rifle | 4 | 20-38 (16-30) | Ruinous | PER +2 |
+| `r_rifle_amr` | ★ Cathedral | Anti-Materiel Rifle | 5 | 35-60 (28-48) | Armor Breaker | WIL +3 |
+| `r_shotgun_pipe` | ★ Door Money | Slam-Fire Shotgun | 1 | 11-25 (9-20) | Volley | CHA +1 |
+| `r_shotgun_double` | ★ Mail Coach | Coach Gun | 3 | 16-31 (13-25) | Volley | LCK +2 |
+| `r_shotgun_pump` | ★ House Rules | Pump Shotgun | 3 | 18-33 (14-26) | Relentless | END +2 |
+| `r_shotgun_combat` | ★ Riot of One | Riot Autoloader | 4 | 18-33 (14-26) | Rapid Fire | AGI +2 |
+| `r_rivet_gun` | ★ Shipwright | Rivet Cannon | 3 | 15-28 (12-22) | Twin Shot | STR +2 |
+| `r_flamer_makeshift` | ★ Controlled Burn | Weed Burner | 2 | 10-20 (8-16) | Bottomless | END +1 |
+| `r_flamer` | ★ Mother Lantern | Flamethrower | 4 | 18-33 (14-26) | Exterminator | WIL +2 |
+| `r_machinegun_light` | ★ Second Shift | Light Support Gun | 4 | 9-15 (7-12) | Bottomless | STR +2 |
+| `r_machinegun` | ★ Long Sermon | Belt-Fed Machine Gun | 5 | 10-18 (8-14) | Building Fury | END +3 |
+| `r_minigun` | ★ Harvester | Rotary Cannon | 5 | 9-15 (7-12) | Assassin | STR +3 |
+| `r_launcher_grenade` | ★ Post Office | Thumper | 4 | 28-50 (22-40) | Twin Shot | INT +2 |
+| `r_launcher` | ★ Final Notice | Rocket Launcher | 5 | 44-88 (35-70) | Wide Blast | PER +3 |
+| `r_arc_pistol` | ★ Static Cling | Spark Pistol | 3 | 8-15 (6-12) | Scrapper | INT +2 |
+| `r_laser_cutter` | ★ Fine Print | Industrial Cutter | 3 | 13-23 (10-18) | Armor Breaker | INT +2 |
+| `r_laser_pistol` | ★ Red Pencil | Laser Pistol | 3 | 11-19 (9-15) | Lucky Strike | PER +2 |
+| `r_laser_carbine` | ★ Metronome | Pulse Carbine | 4 | 9-14 (7-11) | Rapid Fire | AGI +2 |
+| `r_laser_rifle` | ★ Clear Conscience | Laser Rifle | 4 | 18-30 (14-24) | Marksman | PER +2 |
+| `r_arc_projector` | ★ Thunder on Loan | Arc Projector | 5 | 15-28 (12-22) | Swift | INT +3 |
+| `r_plasma_pistol` | ★ Little Sun | Plasma Pistol | 5 | 18-33 (14-26) | Twin Shot | INT +3 |
+| `r_coil_pistol` | ★ Needle's Eye | Coil Pistol | 5 | 16-28 (13-22) | Lucky Strike | PER +3 |
+| `r_plasma_caster` | ★ Glassblower | Plasma Thrower | 5 | 30-53 (24-42) | Exterminator | END +3 |
+| `r_coil_rifle` | ★ Distant Relative | Coil Rifle | 5 | 28-48 (22-38) | Ruinous | PER +3 |
+| `r_shiv` | ★ Window Seat | Glass Shiv | 1 | 3-8 (2-6) | Vampiric | LCK +1 |
+| `r_cleaver` | ★ Best Before | Butcher's Cleaver | 1 | 8-16 (6-13) | Finisher | STR +1 |
+| `r_knife_combat` | ★ Trench Letter | Trench Knife | 2 | 6-14 (5-11) | Last Stand | WIL +1 |
+| `r_sword_scrap` | ★ Officer Material | Leaf-Spring Sabre | 2 | 11-21 (9-17) | Assassin | CHA +1 |
+| `r_axe_fire` | ★ Station Four | Fire Axe | 2 | 11-23 (9-18) | Finisher | END +1 |
+| `r_chainblade` | ★ Slow Waltz | Chainblade | 4 | 20-38 (16-30) | Vampiric | AGI +2 |
+| `r_blade_mono` | ★ Clean Break | Whetless Blade | 5 | 21-38 (17-30) | Flurry | AGI +3 |
+| `r_club_nail` | ★ Notice Board | Nail Board | 1 | 5-13 (4-10) | Wounding | CHA +1 |
+| `r_wrench` | ★ Night Fitter | Pipe Wrench | 1 | 6-14 (5-11) | Scrapper | INT +1 |
+| `r_tire_iron` | ★ Roadside Assistance | Tire Iron | 1 | 6-15 (5-12) | Flurry | LCK +1 |
+| `r_rebar` | ★ Load Bearing | Rebar Club | 1 | 10-20 (8-16) | First Blood | END +1 |
+| `r_baton` | ★ Crowd Favourite | Riot Truncheon | 1 | 6-13 (5-10) | Swift | CHA +1 |
+| `r_mace_gear` | ★ Quarter Past | Cogwheel Mace | 2 | 14-25 (11-20) | Building Fury | WIL +1 |
+| `r_shock_baton` | ★ Bedside Manner | Shock Baton | 3 | 10-18 (8-14) | Swift | INT +2 |
+| `r_sledgehammer` | ★ Wall Street | Sledgehammer | 2 | 18-35 (14-28) | First Blood | STR +1 |
+| `r_hammer_power` | ★ Cold Appeal | Piston Hammer | 5 | 30-53 (24-42) | Ruinous | STR +3 |
+| `r_spear` | ★ Long Spoon | Rebar Spear | 1 | 9-19 (7-15) | Sentinel | PER +1 |
+| `r_spear_boar` | ★ Old Bristleback | Boar Pike | 2 | 13-24 (10-19) | Hunter | END +1 |
+| `r_knuckles` | ★ Four Brothers | Brass Knuckles | 1 | 5-11 (4-9) | Building Fury | STR +1 |
+| `r_knuckles_spiked` | ★ Rose Garden | Spiked Knuckles | 2 | 8-15 (6-12) | Flurry | CHA +1 |
+| `r_claw_glove` | ★ Good Dog | Hound-Claw Gauntlet | 3 | 9-18 (7-14) | Vampiric | AGI +2 |
+| `r_shock_glove` | ★ Live Wire | Shock Glove | 4 | 11-20 (9-16) | Flurry | AGI +2 |
+| `r_power_fist` | ★ Open Door Policy | Piston Fist | 5 | 20-35 (16-28) | Relentless | STR +3 |
+| `r_knife_throwing` | ★ Homing Pigeons | Throwing Knife | 1 | 6-14 (5-11) | Returning | AGI +1 |
+| `r_molotov` | ★ Aunt Hedwig's Reserve | Fire Bottle | 1 | 13-25 (10-20) | Wide Blast | LCK +1 |
+| `r_grenade_frag` | ★ Exact Change | Fragmentation Grenade | 1 | 25-48 (20-38) | Lucky Strike | LCK +1 |
+| `r_grenade_emp` | ★ Lights Out | Static Charge | 2 | 30-55 (24-44) | Wide Blast | INT +1 |
+| `r_dynamite` | ★ Quarry Anthem | Blasting Bundle | 2 | 38-69 (30-55) | Wide Blast | END +1 |
+
+
 ## 5. Ammunition
 
 | id | Name | Used by |

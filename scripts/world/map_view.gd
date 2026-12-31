@@ -5,6 +5,7 @@ extends Node2D
 
 const Facing = preload("res://scripts/systems/facing.gd")
 const Ground = preload("res://scripts/world/ground.gd")
+const RareWeapons = preload("res://scripts/systems/rare_weapons.gd")
 const Lakes = preload("res://scripts/systems/lakes.gd")
 var floor_tones := {}                      # floor -> Vector3: how this map tints its grounds towards each other (Ground.tones)
 const FLOOR_ORDER := ["tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "metal_grate", "concrete", "concrete_cracked", "asphalt", "asphalt_overgrown", "cobble",
@@ -1419,7 +1420,7 @@ func _open_container(p: Dictionary) -> void:
 			# (278 rounds in the hand-made maps, 107 of them in E-2). Parts are left alone: a quest may count them.
 			if String(DB.item(e[0]).get("type", "")) == "ammo": n = G._scarce(e[0], int(n))
 			if DB.items.has(e[0]): inv.append(G.make_item(e[0], int(n), e[2] if e.size() > 2 else ""))
-		if cd.has("loot"): inv.append_array(G.roll_loot(cd["loot"]))
+		if cd.has("loot"): inv.append_array(RareWeapons.upgrade(G.roll_loot(cd["loot"])))
 		cd["inv"] = inv
 		if p["def"].has("use") and not p["def"].get("used", false):
 			p["def"]["used"] = true

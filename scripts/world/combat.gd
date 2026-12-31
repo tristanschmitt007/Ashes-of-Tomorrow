@@ -533,6 +533,11 @@ func attack(att: Actor, tgt: Actor, part := "torso", decisive := false) -> bool:
 	var shots := 1
 	if int(w.get("burst", 0)) > 1 and inst != null:
 		shots = mini(int(w["burst"]), int(inst.get("ammo", 1)))
+	# special properties of rare weapons: a higher rate of fire adds shots, "projectiles" adds hits to every shot
+	var planned := shots
+	shots += Rules.extra_shots(w, shots)
+	if inst != null and String(w["ammo"]) != "": shots = mini(shots, int(inst.get("ammo", 1)))
+	var per_shot := 1 + int(w.get("projectiles", 0))
 	# surprise: the first blow of a fight the player opened hits a target that did not see it coming
 	var sneak: bool = is_player and (not tgt.aware or _unaware.has(tgt))
 	if is_player: _unaware = []
@@ -560,18 +565,21 @@ func attack(att: Actor, tgt: Actor, part := "torso", decisive := false) -> bool:
 		if inst.has("cond"):
 			inst["cond"] = maxf(0.0, float(inst["cond"]) - randf_range(0.2, 0.7) * shots * maxf(0.0, 1.0 - Rules.mod(c, "wear_pct") / 100.0))
 			if float(inst["cond"]) <= 0.0 and is_player: G.say("Your %s breaks." % w["name"], "bad")
-		# weapons agent: "thrown" weapons (grenades, fire bottles, throwing knives) are used up; the next one is drawn
-		if (w.get("flags", []) as Array).has("thrown"): Rules.consume_thrown(c, inst)
-	for s in shots:
+	for i in shots * per_shot:
+		var s := i / per_shot                       # the shot; i counts projectiles
 		if _gone(att) or _gone(tgt) or tgt.dead or tgt.c.get("unconscious", false): break
 		var ctx := shot_ctx(att, tgt, w)
-		ctx["sneak"] = sneak and s == 0
+		ctx["sneak"] = sneak and i == 0
+		if w.has("streak"): ctx["streak"] = _streak(att, tgt)
 		var ch := Rules.hit_chance(c, tgt.c, d, part, ctx)
-		if s > 0: ch = maxi(5, ch - 10 * s)
-		ch = G.Mut.hit_mod(self, att, tgt, ch, w, s)      # A08: Future Twitch (0 = foreseen), Static Veil
+		if s > 0: ch = maxi(5, ch - 10 * mini(s, planned - 1))
+		ch = G.Mut.hit_mod(self, att, tgt, ch, w, i)      # A08: Future Twitch (0 = foreseen), Static Veil
 		if not w["melee"]: _tracer(att, tgt, w)
 		if randi() % 100 < ch:
-			var res := _roll(c, tgt.c, part, ctx, decisive and s == 0)
+			var res := _roll(c, tgt.c, part, ctx, decisive and i == 0)
+			if i % per_shot > 0:
+				for k in ["dmg", "leech"]: res[k] = int(ceil(float(res[k]) * float(w.get("projectile_pct", 100)) / 100.0))
+			if w.has("streak"): att.set_meta("streak", [tgt.get_instance_id(), _streak(att, tgt) + 1])
 			_no_focus = decisive
 			_apply_hit(att, tgt, res, part, w)
 			_no_focus = false
@@ -580,15 +588,22 @@ func attack(att: Actor, tgt: Actor, part := "torso", decisive := false) -> bool:
 			if is_player or _is_party(tgt): G.say("%s misses %s." % [c["name"], tgt.c["name"]], "dim")
 			Audio.sfx("miss", 0.1, -6.0)
 			if not w["melee"]: _stray(att, tgt, w)
-		if shots > 1: await get_tree().create_timer(0.09).timeout
+		if shots * per_shot > 1: await get_tree().create_timer(0.09).timeout
 	if not _gone(att) and not _gone(tgt) and (int(w.get("blast", 0)) > 0 or w.get("flags", []).has("explosive") or w.get("flags", []).has("blast")):
 		_blast(att, tgt.hex, w)
+	# weapons agent: "thrown" weapons (grenades, fire bottles, throwing knives) are used up; the next one is drawn
+	if inst != null and (w.get("flags", []) as Array).has("thrown") and randf() * 100.0 >= float(w.get("keep", 0)): Rules.consume_thrown(c, inst)
 	await get_tree().create_timer(0.38).timeout
 	busy = false
 	G.changed.emit()
 	changed.emit()
 	_check_end()
 	return true
+
+func _streak(att: Actor, tgt: Actor) -> int:
+	## Hits in a row by att on this target ("streak" of a rare weapon). A miss does not end the row, another target does.
+	var st: Array = att.get_meta("streak", [0, 0])
+	return int(st[1]) if int(st[0]) == tgt.get_instance_id() else 0
 
 func _provoke(tgt: Actor) -> void:
 	## The party attacked someone who was not hostile: their whole team turns on the player.
@@ -732,6 +747,10 @@ func _raw_damage(tgt: Actor, dmg: int, source: String, att) -> void:
 func _down(tgt: Actor, att, w: Dictionary) -> void:
 	var tc: Dictionary = tgt.c
 	if G.Mut.cheat_death(self, tgt): return      # A08: Spare Heart
+	var back := int(w.get("refund", 0))          # rare weapons: action points back for a downed enemy
+	if back > 0 and active and att != null and att != tgt and is_instance_valid(att) and not tc.get("unconscious", false):
+		att.c["ap"] = mini(Rules.max_ap(att.c), int(att.c.get("ap", 0)) + back)
+		att.float_text("+%d AP" % back, Color("ffd24a"))
 	var soft: bool = nonlethal and att == map.player and (w.get("melee", false)) and not Rules.has_flag(tc, "mechanical")
 	if soft and not _is_party(tgt):
 		tc["hp"] = 1

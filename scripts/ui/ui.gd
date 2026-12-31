@@ -24,6 +24,10 @@ func _ready() -> void:
 	f_condb = load("res://assets/fonts/BarlowCondensed-SemiBold.ttf")
 	f_stencil = load("res://assets/fonts/SairaStencilOne-Regular.ttf")
 	f_crt = load("res://assets/fonts/VT323-Regular.ttf")
+	# the star of the rare weapons is in none of these fonts
+	var star: FontFile = load("res://assets/fonts/AshesStar.ttf")
+	if star != null:
+		for f in [f_mono, f_cond, f_condb, f_stencil, f_crt]: f.fallbacks = [star]
 	theme = _build()
 
 func sb(name: String, margin: int, content := -1, modulate := Color.WHITE) -> StyleBox:
@@ -288,6 +292,10 @@ func item_tooltip(inst: Dictionary) -> String:
 		lines.append("Damage %d-%d %s   AP %d   Range %d" % [w["dmg"][0], w["dmg"][1], w["dtype"], w["ap"], w["range"]])
 		lines.append("Skill: %s%s" % [DB.skills.get(w["skill"], {}).get("name", w["skill"]), ("   Ammo: %s (%d)" % [DB.item(w["ammo"]).get("name", w["ammo"]), w["mag"]]) if String(w["ammo"]) != "" else ""])
 		lines.append_array(Rules.weapon_notes(w))      # weapons agent: burst, piercing, blast, statuses, bonus versus ...
+		if d.has("special"):
+			var sp: Dictionary = DB.specials.get(d["special"], {})
+			lines.append("\u2605 %s: %s" % [sp.get("name", ""), sp.get("desc", "")])
+		if d.has("base"): lines.append("Rare variant of: %s" % DB.item(String(d["base"])).get("name", ""))
 	if d.has("armor"):
 		var a: Dictionary = d["armor"].get("mods", {})
 		var parts: Array = []

@@ -532,6 +532,7 @@ func unequip(c: Dictionary, slot: String) -> void:
 		add_item(c, old)
 	if slot == "weapon" and c["eq"].get("weapon2") is Dictionary:
 		c["eq"]["weapon"] = c["eq"]["weapon2"]; c["eq"].erase("weapon2")
+	c["hp"] = mini(int(c["hp"]), Rules.max_hp(c))      # a weapon or armour may have carried a bonus to health
 	changed.emit()
 
 func swap_weapons(c: Dictionary) -> void:
@@ -541,6 +542,7 @@ func swap_weapons(c: Dictionary) -> void:
 	else: c["eq"].erase("weapon")
 	if a is Dictionary: c["eq"]["weapon2"] = a
 	else: c["eq"].erase("weapon2")
+	c["hp"] = mini(int(c["hp"]), Rules.max_hp(c))
 	changed.emit()
 
 func use_item(c: Dictionary, it: Dictionary) -> bool:
