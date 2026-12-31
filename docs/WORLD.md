@@ -127,6 +127,9 @@ const MapGen = preload("res://scripts/systems/mapgen.gd")
 G.goto_map(MapGen.prepare(rng_seed, region_id, DB.encounters[enc_id]))     # generate, store in G.state["maps"], enter
 var def: Dictionary = MapGen.wilderness(rng_seed, region_id, enc)          # only the map definition
 ```
+`prepare()` stores the map the player walks on: `country()`, which lays the result of `wilderness()` (the heart with the
+encounter) into 256 x 256 tiles of land, see *The wide land* below.
+
 `wilderness()` returns a complete outdoor map definition (44 x 44 tiles) in exactly the format of `data/maps/*.json`:
 `id, name (the encounter title), w, h, outdoor, music, amb, region, weather, spawn_face, floor, floor_key, walls, wall_key, zones,
 props, actors, exits, spawns, triggers`, plus the informative keys `generated, seed, biome, kind, focus [x, y], campfire,
@@ -182,3 +185,25 @@ survival of a JSON round trip as in a save game).
 - Wilderness actors have no dialogues, only barks; the two merchants trade through their `barter` block.
 - A save made on a generated map shows the map id (`wild_<seed>`) as the place name in the save list, because the save
   code looks the name up in `data/maps`.
+
+## The wide land (`scripts/systems/outland.gd`)
+
+Every outdoor map is a small **core** (what a generator of `sites.gd`, `mapgen.gd` or an author in `data/maps` makes) inside
+wide land: open country 256 x 256 tiles, villages, camps, ruins and entrances 288 x 288, towns 304 x 304. The seven hand-made
+outdoor maps have their size, danger and number of enemy bands in `data/outland.json`. Running straight across takes about
+a minute (4.8 hexes a second); before, 44 to 74 tiles took 10 to 15 seconds.
+
+* `Outland.grow(def, conf, seed, size, stick, opt)` works on a finished definition. Generated places are shifted (always by
+  an even number of rows, or the hexes change their neighbours); hand-made maps and places of older saves only grow to the
+  **south and east**, so no coordinate in a quest, script or save changes.
+* The ground runs on without a seam because the generators hand over their noise fields (`def["gn"]`, `def["gbase"]`) and
+  roads (`def["ways"]`); these keys are gone from the result.
+* One thing to find per square of 36 tiles: farm, filling station, ruined street, camp, travellers' fire, graveyard,
+  breakers' yard, standing rocks, well, crater, scrap heap, orchard, relay mast. `NAMES`, `BOX` and `MIX` (weights per
+  biome) are at the top of the file. Each has a path to the road network, a trigger that names it (5 XP), and an entry in `def["places"]`
+  that the automap shows once somebody has been there.
+* Enemy bands: at most 2 to 5 heads, 38 tiles or more from the arrival point, 48 tiles from each other (a fight pulls in what is
+  within 22 hexes). Their ids begin with `ola`; `Quests.roams()` keeps them out of clearance jobs and of "its people are all dead".
+  Props have ids `ol<n>`.
+* `def["core"]` = `[x, y, w, h]` of the heart, `def["grown"]` = true.
+* Underground levels have 70 to 96 tiles a side (`Sites.level_spec`) and about 1.6 times the enemies of the old ones.

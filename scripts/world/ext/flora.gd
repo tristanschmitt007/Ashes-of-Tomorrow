@@ -29,6 +29,7 @@ const FOG0 := 2.5                  # tiles past the edge where the haze begins .
 const FOG1 := 12.5                 # ... and where nothing shows through any more
 const PLANT_REACH := 12            # no plants further out than this
 const LEVEL_MULT := [0.0, 0.45, 1.0]
+const KEEP := 5200.0               # px from the middle of the screen within which plants of a wide map stay built
 const HAZE := Color(0.62, 0.61, 0.58)
 const DRY_SETS := ["grass_tall", "grass_dry", "dead_grass"]
 const GREEN_FLOORS := ["lush", "meadow", "moss", "orchard", "forest", "swamp", "overgrown"]
@@ -817,11 +818,20 @@ func _update_view() -> void:
 			c["on"] = on
 			if c["low"] != null: c["low"].visible = on
 			if c["tall"] != null: c["tall"].visible = on
+		elif not on and c["built"] and _chunks.size() > 400 and (c["rect"] as Rect2).get_center().distance_squared_to(c0) > KEEP * KEEP:
+			_drop_chunk(c)                                # a wide map: what lies far behind is grown again when somebody comes back
 		elif on and c["built"]:
 			if c["low"] != null and not c["low"].visible: c["low"].visible = true
 			if c["tall"] != null and not c["tall"].visible: c["tall"].visible = true
 	_pending.sort()
 	_build_pending(1)
+
+func _drop_chunk(c: Dictionary) -> void:
+	c["built"] = false
+	_n_built -= 1
+	(c["low"] as MeshInstance2D).mesh = null
+	if c["tall"] != null and is_instance_valid(c["tall"]): c["tall"].queue_free()
+	c["tall"] = null
 
 func _build_pending(n: int) -> void:
 	while n > 0 and _pending.size() > 0:

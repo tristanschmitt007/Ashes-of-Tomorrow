@@ -131,6 +131,7 @@ func test_data() -> void:
 	var seen_ids := {}
 	for a in def.get("actors", []):
 		var tpl: String = a.get("tpl", "")
+		if String(a.get("id", "")).begins_with("ola"): continue      # what roams the land around (scripts/systems/outland.gd)
 		ok(not seen_ids.has(a.get("id", "")), "unique actor id " + str(a.get("id", "")))
 		seen_ids[a.get("id", "")] = true
 		if not ok(DB.actors.has(tpl), "actor template exists: " + tpl): continue
@@ -252,7 +253,7 @@ func test_scripts() -> void:
 	for e in def.get("first_enter", []) + def.get("on_enter", []): ev(e, "map.first_enter"); n_expr += 1
 	for p in def.get("props", []):
 		if p.has("if"): ev(p["if"], "prop.if"); n_expr += 1
-		for e in p.get("use", []): ev(e, "prop.use " + str(p.get("id", ""))); n_expr += 1
+		for e in (p["use"] if p.get("use") is Array else ([p["use"]] if p.has("use") else [])): ev(e, "prop.use " + str(p.get("id", ""))); n_expr += 1
 		if p.has("door") and p["door"].has("req"): ev(p["door"]["req"], "door.req"); n_expr += 1
 	for a in def.get("actors", []):
 		if a.has("if"): ev(a["if"], "actor.if"); n_expr += 1
@@ -277,7 +278,7 @@ func test_map() -> void:
 	ok(G.state["world"]["known"].has("kreuzweg"), "first_enter marks Kreuzweg on the world map")
 	var def: Dictionary = m.def
 	for a in def.get("actors", []):
-		if a.has("if"): continue
+		if a.has("if") or String(a.get("id", "")).begins_with("ola"): continue
 		var act = m.actor_by_id(a["id"])
 		if not ok(act != null, "actor spawned: " + str(a["id"])): continue
 		ok(not act.hostile_now, "actor is not hostile: " + str(a["id"]))

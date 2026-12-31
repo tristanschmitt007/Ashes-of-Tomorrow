@@ -112,6 +112,8 @@ func _test_game(found: Dictionary) -> void:
 	var f: Array = found[best]
 	var mid: String = MapGen.prepare(int(f[1]), String(f[0]), {"kind": "event"})
 	var m: MapView = await _enter(mid)
+	m.stream.refresh(true)
+	if not (m.def.get("lakes", []) as Array).is_empty(): best = String(m.def["lakes"][0]["id"])      # the lakes of a wide map lie in the land around
 	print("    ", best, " in ", f[0])
 	var wrong: Array = []; var free := 0; var seen_bad := 0
 	for t: Vector2i in m.lake_tile:
@@ -131,7 +133,9 @@ func _test_game(found: Dictionary) -> void:
 		if s.material == DB.water_mat("", m.water_look(), "lake"): mats += 1
 		if s.region_enabled and s.texture == DB.tex("lakes/%s_t.png" % best): slices += 1
 	ok(mats == m.def["lakes"].size(), "every lake has its moving water (%d)" % mats)
-	ok(slices == DB.manifests["lakes"][best]["slices"].size(), "and what stands on its bank (%d slices)" % slices)
+	var same := 0
+	for l in m.def["lakes"]: same += 1 if String(l["id"]) == best else 0
+	ok(slices == same * DB.manifests["lakes"][best]["slices"].size(), "and what stands on its bank (%d slices)" % slices)
 	var fl = m.ext["flora"]
 	var grass := 0
 	for t in m.lake_tile:

@@ -350,6 +350,9 @@ Data keys of the factions: item `faction` (a uniform), prop `owner` (taking from
 actor `faction`, `greets`. Quest stage keys `obj`, `count`, `next`, `hours`, `late`, `mark`, `loc` are explained at the top
 of `quests.gd`. A quest with `"template": true` is a job template: `quests.gd` copies it for the notice board.
 
+**The wide land** around every outdoor map: `scripts/systems/outland.gd` and `scripts/world/stream.gd`, see docs/WORLD.md
+and docs/PERFORMANCE.md.
+
 **Generated places** (`scripts/systems/sites.gd`, `data/sites.json`). `Sites.conf(loc_id)` merges, later wins: the
 generator of the location type (`types`), the location's own keys, `places[loc_id]` of sites.json, the location's `site`
 block. `Sites.build(loc_id)` returns a map definition; generators (`gen`): village, town, camp, ruin, landmark, park,

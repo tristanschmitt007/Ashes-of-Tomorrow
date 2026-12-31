@@ -352,6 +352,20 @@ func _t_kept_saves():
 		for o in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
 			if m.inside(m.player.hex + o) and m.blocked[m.ti(m.player.hex + o)] == 0: ways += 1
 		ok(ways > 0, "%s: and can walk away" % f)
+		ok(m.w >= 250 and m.h >= 250 and (m.def.get("exits", []) as Array).size() > 0, "%s: the place has its wide land now (%d x %d)" % [f, m.w, m.h])
+		var way_out := false
+		for e in m.def["exits"]:
+			var mid := Vector2i(int(e["x"]) + int(e.get("w", 1)) / 2, int(e["y"]) + int(e.get("h", 1)) / 2)
+			if not m.find_path(m.player.hex, m.free_hex_near(mid)).is_empty(): way_out = true
+		ok(way_out, "%s: and a way out" % f)
+		var rm: Dictionary = raw["maps"].get(raw["map"], {})
+		if rm.has("seen"):
+			var cr: Array = m.def["core"]
+			var old := Marshalls.base64_to_raw(String(rm["seen"])).decompress(int(cr[2]) * int(cr[3]), FileAccess.COMPRESSION_DEFLATE)
+			var gone := 0
+			for i in old.size():
+				if old[i] == 1 and m.seen_tiles[(i / int(cr[2])) * m.w + i % int(cr[2])] == 0: gone += 1
+			ok(old.count(1) > 0 and gone == 0, "%s: what was seen stays seen (%d tiles, %d lost)" % [f, old.count(1), gone])
 		var lost: Array = []
 		for it in raw["player"]["inv"]:
 			if G.count_item(G.player, String(it["id"])) < int(it.get("n", 1)): lost.append(it["id"])

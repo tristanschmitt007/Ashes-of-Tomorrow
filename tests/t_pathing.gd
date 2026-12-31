@@ -939,6 +939,7 @@ func s_real() -> void:
 		var pr: Dictionary = m.props[pid]
 		var pd: Dictionary = pr["def"]
 		if not pd.has("container") or int(pd["container"].get("lock", 0)) > 0 or String(pd["container"].get("key", "")) != "": continue
+		if absi(int(pd["x"]) - p.hex.x) + absi(int(pd["y"]) - p.hex.y) > 90: continue      # not across the whole wide map
 		var path: Array = px.path_to_prop(pr, p)
 		var closed := 0
 		for hx in path:

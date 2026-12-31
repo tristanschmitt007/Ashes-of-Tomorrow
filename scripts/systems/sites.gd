@@ -17,8 +17,10 @@ extends RefCounted
 const MapGen = preload("res://scripts/systems/mapgen.gd")
 const Travel = preload("res://scripts/systems/travel.gd")
 const Buildings = preload("res://scripts/systems/buildings.gd")      # A40: Tristan's 3D building shells (data/buildings.json)
+const Lakes = preload("res://scripts/systems/lakes.gd")
 const Borders = preload("res://scripts/systems/borders.gd")
 const Placement = preload("res://scripts/systems/placement.gd")      # A40: placement rules for generated places
+const Outland = preload("res://scripts/systems/outland.gd")          # the wide land around every place
 const DUNGEN := "res://scripts/systems/dungen.gd"
 const WALL_CH := {"concrete": "C", "brick": "B", "scrap": "S", "plaster": "P", "bunker": "K", "wood": "W", "rock": "R"}
 const GENS := ["village", "town", "camp", "ruin", "landmark", "park", "facility", "entrance", "farm"]
@@ -137,7 +139,7 @@ static func enter(loc_id: String, level := 0) -> bool:
 static func seed_of(loc_id: String, salt := 0) -> int:
 	return int((loc_id.hash() + salt * 7919) & 0x7fffffff)
 
-static func build(loc_id: String) -> Dictionary:
+static func build(loc_id: String, grow := true) -> Dictionary:
 	## The surface map of a location (pure: nothing is stored). {} when the type has no generator.
 	var c := conf(loc_id)
 	var gen := String(c.get("gen", ""))
@@ -159,7 +161,6 @@ static func build(loc_id: String) -> Dictionary:
 		def["id"] = map_id(loc_id)
 		def["loc"] = loc_id
 		last_attempt = attempt
-		Borders.for_site(def, seed_of(loc_id, 77), biome(c))      # rock, fences and trees close the edges nothing leads out of
 		# placement rules (scripts/systems/placement.gd): no tree against a house wall or in front of a sign, benches and
 		# lamps where they make sense. If carrying a bench somewhere cuts a way off, only the plants are tidied.
 		var before: Array = (def.get("props", []) as Array).duplicate(true)
@@ -169,7 +170,17 @@ static func build(loc_id: String) -> Dictionary:
 			def["props"] = before
 			Placement.tidy(def, false, false)
 		def["tidy"] = true
-		if check(def).is_empty(): return def
+		if check(def).is_empty(): break
+	if def.is_empty(): return def
+	if grow:
+		Outland.for_site(def, c, seed_of(loc_id, 55))
+		def["id"] = map_id(loc_id)
+	else:
+		for k in ["ways", "gn", "gbase"]: def.erase(k)
+	Borders.for_site(def, seed_of(loc_id, 77), biome(c))      # rock, fences and trees close the edges nothing leads out of
+	if grow and not check(def).is_empty():
+		push_warning("Outland: %s stays small (%s)" % [loc_id, String(check(def)[0])])
+		return build(loc_id, false)
 	return def
 
 # ================================================================ underground levels
@@ -197,7 +208,7 @@ static func level_spec(loc_id: String, n: int) -> Dictionary:
 			if enemies.has(e) or int(DB.actors[e].get("level", 1)) > top + 1: continue
 			enemies.append(e)
 			extra += 1
-	var size := 40 + 4 * mini(danger, 4) + (6 if n == total and total > 1 else 0)
+	var size := 64 + 6 * mini(danger, 4) + (8 if n == total and total > 1 else 0)
 	var spec := {"id": map_id(loc_id, n), "seed": seed_of(loc_id, n), "theme": th, "w": size, "h": size, "danger": danger, "level": n, "levels": total,
 		"name": String(c.get("name", loc_id)), "region": String(c.get("region", "")), "enemies": enemies, "boss": "",
 		"up": {"map": map_id(loc_id, n - 1), "spawn": "entrance" if n == 1 else "from_down"},
@@ -362,20 +373,10 @@ static func check(def: Dictionary, lenient := false) -> Array:
 		if pd.has("door"): blocked[int(pd["y"]) * w + int(pd["x"])] = 0
 	var sp := Vector2i(int(spawns["default"][0]), int(spawns["default"][1]))
 	if sp.x < 0 or sp.y < 0 or sp.x >= w or sp.y >= h or blocked[sp.y * w + sp.x] == 1: return ["default spawn blocked"]
-	var seen := PackedByteArray()
-	seen.resize(w * h); seen.fill(0)
-	seen[sp.y * w + sp.x] = 1
-	var q: Array = [sp]
-	var qi := 0
-	while qi < q.size():
-		var cur: Vector2i = q[qi]
-		qi += 1
-		for n in MapGen.neighbors(cur):
-			if n.x < 0 or n.y < 0 or n.x >= w or n.y >= h: continue
-			var i: int = n.y * w + n.x
-			if seen[i] == 1 or blocked[i] == 1: continue
-			seen[i] = 1
-			q.append(n)
+	for lt in [Lakes.tiles(def)]:
+		for t: Vector2i in lt:
+			if lt[t] != "," and t.x >= 0 and t.y >= 0 and t.x < w and t.y < h: blocked[t.y * w + t.x] = 1
+	var seen := Outland.flood(w, h, blocked, sp)
 	for sn in spawns:
 		var s := Vector2i(int(spawns[sn][0]), int(spawns[sn][1]))
 		if s.x < 0 or s.y < 0 or s.x >= w or s.y >= h or seen[s.y * w + s.x] == 0: out.append("spawn %s unreachable" % sn)
@@ -486,6 +487,7 @@ class B extends RefCounted:
 	var soil: Array = []          # floors that plants may stand on
 	var margin := 1               # the outermost ring belongs to the exits
 	var _has := {}
+	var gn: Array = []            # the noise fields of the ground (Outland carries them on beyond the edge)
 
 	func setup(pw: int, ph: int, rng_seed: int, floor_id: String) -> void:
 		w = pw; h = ph
@@ -834,6 +836,18 @@ class B extends RefCounted:
 				if t.y >= h - 2: busy["s"] = true
 				if t.x >= w - 2: busy["e"] = true
 			def["edge_busy"] = busy
+			if not gn.is_empty(): def["gn"] = gn
+			var ways: Array = []                          # the roads that reach an edge: Outland leads them on
+			for e in ["n", "e", "s", "w"]:
+				var run := 0
+				var span := w if e == "n" or e == "s" else h
+				for i in span + 1:
+					var t: Vector2i = {"n": Vector2i(i, 0), "s": Vector2i(i, h - 1), "w": Vector2i(0, i), "e": Vector2i(w - 1, i)}[e]
+					if i < span and keep.has(t): run += 1
+					else:
+						if run > 0: ways.append({"e": e, "p": i - run, "n": run})
+						run = 0
+			if not def.has("ways"): def["ways"] = ways
 		for z in zones:                                  # A40: building shells need their map extension (scripts/world/ext/shells.gd)
 			if String(z.get("roof", "")).begins_with("tb_"):
 				Buildings.hook(def)
@@ -935,6 +949,7 @@ static func _start(loc_id: String, c: Dictionary, W: int, H: int, attempt: int) 
 			var th: float = sorted[clampi(int((1.0 - share) * W * H), 0, W * H - 1)]
 			for i in W * H:
 				if vals[i] > th: b.fl[i] = String(g[k][0])
+			b.gn.append({"s": nz.seed, "f": nz.frequency, "o": 2, "th": th, "fl": String(g[k][0])})
 	return {"b": b, "bio": bio}
 
 static func _wild(b: B, bio: Dictionary, skip: Rect2i, mult := 1.0) -> void:
@@ -1684,7 +1699,7 @@ static func _gen_camp(loc_id: String, c: Dictionary, attempt: int) -> Dictionary
 	var focus := Vector2i(int(def.get("focus", [22, 22])[0]), int(def.get("focus", [22, 22])[1]))
 	var sp := Vector2i(int(def["spawns"]["default"][0]), int(def["spawns"]["default"][1]))
 	var meta := {}
-	for k in ["name", "outdoor", "music", "amb", "region", "weather", "spawn_face", "biome"]:
+	for k in ["name", "outdoor", "music", "amb", "region", "weather", "spawn_face", "biome", "gn", "gbase", "ways"]:
 		if def.has(k): meta[k] = def[k]
 	var b := B.new()
 	b.load_def(def, seed_of(loc_id, attempt + 11))
