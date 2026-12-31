@@ -19,6 +19,7 @@ extends RefCounted
 const DATA_PATH := "res://data/dungeon_events.json"
 const AVOID_KINDS := ["boss", "secret", "entry", "start", "stairs", "exit", "vault"]
 const TRAP_GAP := 5                     # hexes between two traps
+const RareWeapons = preload("res://scripts/systems/rare_weapons.gd")
 static var _data := {}
 
 static func data() -> Dictionary:
@@ -810,6 +811,7 @@ static func reward(tier: int, theme := "", boss := false) -> Array:
 	if u != "":
 		G.state["flags"]["de_u_" + u] = true
 		out.append(G.make_item(u, 1))
+	out.append_array(RareWeapons.dungeon_find(t, boss))
 	return out
 
 static func grant(tier: int, theme := "", into_container := false, boss := false) -> Array:

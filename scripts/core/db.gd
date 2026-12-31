@@ -10,6 +10,7 @@ var perks := {}
 var mutations := {}
 var items := {}
 var affixes := {}
+var specials := {}        # data/specials.json: the one special property of a rare weapon (item key "special"), written like an affix
 var actors := {}
 var loot := {}
 var dialogues := {}
@@ -34,7 +35,7 @@ var _maps := {}
 var map_adds := {}       # data/map_adds/*.json, see map()
 var _tex := {}
 
-const CATS := ["skills", "attrs", "traits", "backgrounds", "perks", "mutations", "items", "affixes", "actors", "loot",
+const CATS := ["skills", "attrs", "traits", "backgrounds", "perks", "mutations", "items", "affixes", "specials", "actors", "loot",
 	"dialogues", "quests", "factions", "locations", "regions", "encounters", "recipes", "lore", "statuses", "endings", "events", "vehicles", "props", "biomes", "sites", "bosses", "puzzles"]
 
 func _ready() -> void:
@@ -417,7 +418,7 @@ func item(id: String) -> Dictionary:
 func item_name(inst: Dictionary) -> String:
 	var d: Dictionary = items.get(inst.get("id", ""), {})
 	var n: String = d.get("name", inst.get("id", "?"))
-	var pre := ""
+	var pre := "\u2605 " if d.has("special") else ""      # rare weapons carry a star
 	var suf := ""
 	for a in inst.get("affixes", []):
 		var ad: Dictionary = affixes.get(a, {})

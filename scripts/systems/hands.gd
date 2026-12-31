@@ -39,6 +39,7 @@ static func model(item_id: String) -> String:
 	## Hand model of an item, "" when it shows nothing (fists, knuckles) or its pictures are missing.
 	_load()
 	var hid := String(_map.get("items", {}).get(item_id, ""))
+	if hid == "" and DB.item(item_id).has("base"): return model(String(DB.item(item_id)["base"]))      # a rare variant looks like its normal weapon
 	if hid == "":
 		var d: Dictionary = DB.item(item_id)
 		var w = d.get("weapon")
