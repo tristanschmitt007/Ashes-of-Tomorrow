@@ -367,6 +367,20 @@ func people(fight: bool = map.in_combat) -> Array:
 				out.append({"pos": a.position, "seen": map.los(map.player.hex, a.hex), "actor": a})
 	return out
 
+var _tall_near: Array = []                              # the part of _tall around the player
+var _tall_hex := Vector2i(-9999, -9999)
+var _tall_n := -1
+func _near_tall() -> void:
+	## On a wide map only what stands around the player is looked at; the list is renewed when he has gone some way.
+	var ph: Vector2i = map.player.hex
+	if _tall_n == _tall.size() and maxi(absi(ph.x - _tall_hex.x), absi(ph.y - _tall_hex.y)) < 6: return
+	_tall_hex = ph
+	_tall_n = _tall.size()
+	_tall_near.clear()
+	var around := Rect2(map.player.position - Vector2(2400, 1700), Vector2(4800, 3400))
+	for e in _tall:
+		if float(e["a"]) < 1.0 or around.intersects(e["p"].get("rect", around)): _tall_near.append(e)
+
 func _fade_tall(dt: float) -> void:
 	## What stands between the camera and the player turns see-through while he is behind it: trees, tall bushes and
 	## signs nearly all the way, and houses (roof, walls and all), wrecks, containers and towers only slightly, so the
@@ -397,6 +411,7 @@ func _fade_tall(dt: float) -> void:
 		hm.set_shader_parameter("hole", hp)
 		hm.set_shader_parameter("holes", n_holes)
 	for e in _tall:
+	_near_tall()
 		var p: Dictionary = e["p"]
 		var node = p.get("node")
 		if node == null or not is_instance_valid(node): continue

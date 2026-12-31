@@ -107,7 +107,8 @@ func open(gs, _arg) -> void:
 		return
 	if _map.has_method("mark_seen"): _map.mark_seen()
 	_collect()
-	if _full: info.text = "You know this place. The whole layout is drawn; people and containers appear once you have seen them."
+	if bool(d.get("grown", false)): info.text = "The lie of the land is drawn. Ground you have walked is brighter; places get their names, people and containers appear once you have seen them. Explored: %d%%." % _walked_percent()
+	elif _full: info.text = "You know this place. The whole layout is drawn; people and containers appear once you have seen them."
 	else: info.text = "Only what you have seen is drawn. Explored: %d%% of this level." % explored_percent()
 	_status.text = _default_status()
 	fit()
@@ -178,6 +179,9 @@ func _collect() -> void:
 	var x0 := _w; var y0 := _h; var x1 := -1; var y1 := -1
 	_explored = 0
 	var walkable := 0
+	var dim: bool = _full and bool(d.get("grown", false))
+	var cr: Array = d.get("core", [0, 0, 0, 0])
+	var core := Rect2i(int(cr[0]), int(cr[1]), int(cr[2]), int(cr[3]))
 	for y in _h:
 		for x in _w:
 			var i := y * _w + x
@@ -196,6 +200,7 @@ func _collect() -> void:
 				elif ROADS.has(ft): c = Color(0.05, 0.20, 0.11)
 				else: c = Color(0.025, 0.115, 0.06)
 				if _map.blocked[i] == 1 and ft != "water" and not _map.prop_tile.get(Vector2i(x, y), {}).get("def", {}).has("door"): c = c.lerp(WALL, 0.22)
+			if dim and not _seen_raw(Vector2i(x, y)) and not core.has_point(Vector2i(x, y)): c = c.darkened(0.35)      # wide land nobody has walked yet
 			img.set_pixel(x, y, c)
 			x0 = mini(x0, x); y0 = mini(y0, y); x1 = maxi(x1, x); y1 = maxi(y1, y)
 	_tex = ImageTexture.create_from_image(img)
@@ -206,6 +211,10 @@ func _collect() -> void:
 		var zd: Dictionary = z["def"]
 		if String(zd.get("name", "")) == "": continue
 		if _any_seen(z["rect"]): _zones.append({"rect": Rect2(z["rect"]), "name": String(zd["name"])})
+	# what lies out in the land around (scripts/systems/outland.gd): named once somebody has been there
+	for q in d.get("places", []):
+		var qr := Rect2i(int(q["x"]), int(q["y"]), int(q["w"]), int(q["h"]))
+		if _any_seen(qr, true): _zones.append({"rect": Rect2(qr), "name": String(q["name"])})
 	# exits
 	for e in d.get("exits", []):
 		var r := Rect2i(int(e["x"]), int(e["y"]), int(e.get("w", 1)), int(e.get("h", 1)))
@@ -224,7 +233,7 @@ func _collect() -> void:
 		var pname := String(pd.get("name", String(pd.get("prop", "door")).replace("_", " ").capitalize()))
 		var prop: String = pd.get("prop", "")
 		if pd.has("door"):
-			if not _any_seen(rect): continue
+			if not _any_seen(rect, dim and not core.has_point(rect.position)): continue
 			var dd: Dictionary = pd["door"]
 			var locked: bool = (int(dd.get("lock", 0)) > 0 or String(dd.get("key", "")) != "") and not dd.get("unlocked", false)
 			var kind := "door_open" if dd.get("open", false) else ("door_locked" if locked else "door_closed")
@@ -285,6 +294,10 @@ func exit_labels() -> Array:
 	for e in _exits: out.append(e["label"])
 	return out
 
+func _walked_percent() -> int:
+	var n := 0
+	for v in (_map.seen_tiles as PackedByteArray): n += v
+	return int(round(100.0 * n / float(_walkable)))
 func explored_tiles() -> int: return _explored
 func explored_percent() -> int: return int(round(100.0 * _explored / float(_walkable)))
 

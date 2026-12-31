@@ -385,7 +385,7 @@ static func on_kill(tgt, att, map) -> void:
 				i += 1
 				if not (c is Dictionary) or not c.has("kill") or not kill_matches(c["kill"], tc): continue
 				var where_ok: bool = not c.has("at") or String(c["at"]) == mid or (loc != "" and String(c["at"]) == loc)
-				if not where_ok: continue
+				if not where_ok or (c.has("at") and String(c["kill"]) == "*" and roams(String(tc.get("id", "")))): continue
 				var key := String(c.get("id", str(i)))
 				var need := int(c.get("n", 1))
 				var have := int(e["cnt"].get(key, 0))
@@ -408,16 +408,21 @@ static func kill_matches(spec, tc: Dictionary) -> bool:
 	if s.begins_with("team:"): return String(tc.get("team", "")) == s.substr(5)
 	return String(tc.get("tpl", "")) == s or String(tc.get("id", "")) == s
 
+static func roams(aid: String) -> bool:
+	## Somebody out in the wide land around a place (scripts/systems/outland.gd), who does not belong to the place itself:
+	## not counted when a place is to be cleared, nor when the question is whether its people are all dead.
+	return aid.begins_with("ola")
+
 static func _wipe_check(tc: Dictionary, loc: String, map) -> void:
 	## A place whose people were all killed: remembered in questsys.wiped, and told to the epilogues.
 	var team := String(tc.get("team", "neutral"))
-	if loc == "" or NO_TEAM.has(team) or WILD_TEAMS.has(team): return
+	if loc == "" or NO_TEAM.has(team) or WILD_TEAMS.has(team) or roams(String(tc.get("id", ""))): return
 	var s := sys()
 	if s["wiped"].has(loc): return
 	var total := 0
 	var others := {}
 	for a in map.actors:
-		if a == map.player or a.c.get("companion", false): continue
+		if a == map.player or a.c.get("companion", false) or roams(a.id): continue
 		var t := String(a.c.get("team", "neutral"))
 		if t != team:
 			if not NO_TEAM.has(t) and not WILD_TEAMS.has(t): others[t] = int(others.get(t, 0)) + 1
@@ -1149,7 +1154,7 @@ static func _census(map) -> int:
 	## Living people and creatures on a map that a clearance job counts: everybody who belongs to some side.
 	var n := 0
 	for a in map.actors:
-		if a == map.player or a.dead or a.c.get("companion", false): continue
+		if a == map.player or a.dead or a.c.get("companion", false) or roams(a.id): continue
 		if a.c.get("surrendered", false) or a.c.get("unconscious", false): continue      # A38 fix: who gave up is put down; the job used to wait for his death
 		if not NO_TEAM.has(String(a.c.get("team", "neutral"))): n += 1
 	return n
@@ -1216,6 +1221,9 @@ static func far_hex(map, rng: RandomNumberGenerator) -> Vector2i:
 	## A free hex the player can walk to, as far from the player as the map allows. (-1, -1) when there is none.
 	var start: Vector2i = map.player.hex
 	var dist := {start: 0}
+	var area := Rect2i(0, 0, map.w, map.h)          # the place itself, not the wide land around it
+	var cr: Array = map.def.get("core", [])
+	if cr.size() == 4: area = Rect2i(int(cr[0]), int(cr[1]), int(cr[2]), int(cr[3])).grow(12)
 	var q: Array = [start]
 	var order: Array = []
 	var qi := 0
@@ -1223,7 +1231,7 @@ static func far_hex(map, rng: RandomNumberGenerator) -> Vector2i:
 		var cur: Vector2i = q[qi]
 		qi += 1
 		for nb in MapView.neighbors(cur):
-			if dist.has(nb) or map.is_blocked(nb): continue
+			if dist.has(nb) or map.is_blocked(nb) or not (area.has_point(nb) or not area.has_point(start)): continue
 			dist[nb] = int(dist[cur]) + 1
 			q.append(nb)
 			order.append(nb)

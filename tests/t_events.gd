@@ -804,7 +804,7 @@ func _park() -> void:
 			if cd.has("loot"): ok(DB.loot.has(cd["loot"]), "loot table exists: %s" % cd["loot"])
 			for it in cd.get("items", []): ok(DB.items.has(it[0]), "item exists: %s" % it[0])
 		if pd.has("dialogue"): ok(DB.dialogues.has(pd["dialogue"]), "dialogue exists: %s" % pd["dialogue"])
-		for e in pd.get("use", []): ok(parses(e), "prop effect parses: %s" % e)
+		for e in (pd["use"] if pd.get("use") is Array else ([pd["use"]] if pd.has("use") else [])): ok(parses(e), "prop effect parses: %s" % e)
 	ok(int(count.get("t_carousel", 0)) == 1, "one carousel")
 	ok(int(count.get("t_ferris", 0)) + int(count.get("t_ferris_r", 0)) == 1, "one big wheel")
 	ok(int(count.get("t_stall", 0)) + int(count.get("t_stall_r", 0)) >= 8, "a midway of stalls (%d)" % (int(count.get("t_stall", 0)) + int(count.get("t_stall_r", 0))))

@@ -1745,7 +1745,7 @@ func _clear_level() -> int:
 		var foe: Actor = null
 		var fd := 99999
 		for a in mm.actors:
-			if not is_instance_valid(a) or a.dead or a == mm.player or not a.hostile_now: continue
+			if not is_instance_valid(a) or a.dead or a == mm.player or not a.hostile_now or Quests.roams(a.id): continue      # what roams the wide land around is not part of the job
 			var path: Array = mm.find_path(mm.player.hex, a.hex, mm.player, 1)
 			if not path.is_empty() and path.size() < fd and not _gassed(a.hex):
 				fd = path.size(); foe = a
@@ -1756,7 +1756,7 @@ func _clear_level() -> int:
 			mm.combat.start(null, true)
 	var left := 0
 	for a in mm.actors:
-		if is_instance_valid(a) and not a.dead and a != mm.player and a.hostile_now: left += 1
+		if is_instance_valid(a) and not a.dead and a != mm.player and a.hostile_now and not Quests.roams(a.id): left += 1
 	return left
 
 func _loot_level(limit := 12) -> int:
@@ -1849,7 +1849,7 @@ func _stage_dungeon() -> void:
 		await _calm()
 		var left := await _clear_level()
 		if left < 0: return
-		opened += await _loot_level(10)
+		opened += await _loot_level(36)      # a key may lie in any of them, and the levels are wide
 		await _loot_bodies(40)
 		_say("%s level %d of %d: %d hostile left, %d containers opened so far, health %d/%d, %d rounds" % [site, lv, total, left, opened, int(G.player["hp"]), Rules.max_hp(G.player), _ammo_total()])
 	_ok(Sites.level_of(m.id) == total, "dungeon: the last level was not reached (on level %d of %d)" % [Sites.level_of(m.id), total])

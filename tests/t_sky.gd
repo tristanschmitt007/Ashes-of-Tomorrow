@@ -291,6 +291,8 @@ func _snow() -> void:
 	var plain := 0
 	for pid in m.props:
 		var pn = m.props[pid].get("node")
+		var pat := Vector2i(int(m.props[pid]["def"]["x"]), int(m.props[pid]["def"]["y"]))
+		if m.inside(pat) and not sky.open_at(pat): continue      # furniture under a roof: the wide land has houses
 		if pn is Sprite2D and pn.material == null and not bool(m.props[pid]["def"].get("flat", false)): plain += 1
 	ok(plain == 0, "on every one of them (%d without)" % plain)
 	var p := m.player

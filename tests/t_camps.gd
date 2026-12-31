@@ -311,7 +311,7 @@ func _fight(m: MapView, team: String, at: Vector2i, min_foes: int) -> void:
 	m.player.teleport(m.free_hex_near(at))
 	var before := 0
 	for a in m.actors:
-		if a != m.player and not a.dead and a.hostile_now: before += 1
+		if a != m.player and not a.dead and a.hostile_now and not a.id.begins_with("ola"): before += 1
 	_ok(before == 0, "%s: %d actors are hostile before set_hostile" % [team, before])
 	G.set_hostile(team)
 	m.refresh_hostility()
@@ -381,7 +381,7 @@ func _ready() -> void:
 		_ok(m.actor_by_id(aid) != null, "rustpit: actor %s missing" % aid)
 	var hostile0 := 0
 	for a in m.actors:
-		if a != m.player and a.hostile_now: hostile0 += 1
+		if a != m.player and a.hostile_now and not a.id.begins_with("ola"): hostile0 += 1
 	_ok(hostile0 == 0, "rustpit: %d actors hostile on arrival" % hostile0)
 	# the guards stop the player
 	m.player.teleport(Vector2i(52, 27)); m._check_triggers()
@@ -484,7 +484,7 @@ func _ready() -> void:
 		_ok(m.actor_by_id(aid) != null, "bonefield: actor %s missing" % aid)
 	hostile0 = 0
 	for a in m.actors:
-		if a != m.player and a.hostile_now: hostile0 += 1
+		if a != m.player and a.hostile_now and not a.id.begins_with("ola"): hostile0 += 1
 	_ok(hostile0 == 0, "bonefield: %d actors hostile on arrival" % hostile0)
 	m.player.teleport(Vector2i(30, 47)); m._check_triggers()
 	_ok(gs.window_name == "dialogue" and gs.window._id == "bf_sentry", "bonefield: the sentries do not stop the player")
@@ -515,7 +515,7 @@ func _ready() -> void:
 	await _dlg("bf_drum", ["The ring. You and me.", "[Step into the ring.]"], "bf_drum")
 	var hn := 0
 	for a in m.actors:
-		if a != m.player and a.hostile_now: hn += 1
+		if a != m.player and a.hostile_now and not a.id.begins_with("ola"): hn += 1
 	_ok(G.flag("bf_duel_started") and m.combat.active and hn == 1 and m.actor_by_id("bf_drum").hostile_now, "duel: expected exactly the champion to be hostile, found %d" % hn)
 	if m.combat.active:
 		m.combat.kill(m.actor_by_id("bf_drum"), m.player)

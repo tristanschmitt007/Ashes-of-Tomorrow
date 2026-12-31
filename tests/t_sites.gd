@@ -179,6 +179,7 @@ func _type_checks(id: String, type: String, loc: Dictionary, def: Dictionary) ->
 	var actors: Array = def.get("actors", [])
 	var doors := _count(def, "door")
 	var boxes := _count(def, "container")
+	actors = actors.filter(func(q): return not String(q.get("id", "")).begins_with("ola"))      # who lives here, not who roams the land around
 	match type:
 		"settlement", "town":
 			var town := type == "town"

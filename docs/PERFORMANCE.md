@@ -270,3 +270,19 @@ frame times and video memory, `--perf=same` and `--perf=bc7 --map=kreuzweg --png
 Modes and options are listed at the top of `tests/t_perf.gd`. Budgets the quick run enforces: first map of a
 session under 12 s, later maps under 8 s (wide, because the test machines are shared), unused art inside the keep
 budget, a path under 25 ms, save and load under 3 s, no node growth over map changes.
+
+## Wide maps (`scripts/world/stream.gd`)
+
+Outdoor maps have 65,000 to 92,000 tiles and up to 8,000 props. What keeps them cheap:
+
+* Props, walls, roofs and flat things hang in y-sorted cells of 16 x 16 tiles under `MapView._ysort` and `_decals`; only cells
+  near the screen are visible. Do not rely on the parent of a static sprite.
+* The ground is made in squares of 24 tiles: those on screen while loading, the rest on worker threads afterwards
+  (`stream.finish_ground()` makes everything at once, for tests and pictures). Maps up to 6,400 tiles are made in one piece.
+* Hover, cutaway, fading trees and the search for burning camps only look at what is near; people more than 64 tiles away
+  stand still; plants far behind the player are dropped and grown again.
+* In a save file the definitions of generated maps are packed (`defz`, zstd); in memory they stay `def`.
+
+Measured on the build machine (`tests/t_outcost.gd`, no graphics card, so only the game's own part): 0.6 to 2.6 ms a frame while the
+camera crosses Kreuzweg (304 x 304) or the Black Forest (256 x 256), 240 to 700 draw calls, 3.6 to 5.1 s to enter with a cold cache under
+the software renderer. After visiting 40 places a save has 5 MB, takes 0.25 s to write and 1.2 s to load.
