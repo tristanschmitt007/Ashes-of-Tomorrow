@@ -150,12 +150,13 @@ func populate(force := false) -> void:
 	var foes := 0
 	for a in map.actors:
 		if a == map.player or a.dead or a.c.get("companion", false) or _is_deer(a) or _is_wolf(a): continue
-		if a.hostile_now: foes += 1
+		if a.hostile_now: foes += 1 if map.hex_dist(a.hex, map.player.hex) <= 34 else 0      # a camp far away does not keep the wolves off
 		else: folk.append(a.hex)
 	var settled := folk.size() >= 4
-	if rng.randf() < p_deer * (0.5 if settled else 1.0):
-		var at := _spot(16, folk, 12)
-		if at.x >= 0: spawn_herd(at, rng.randi_range(1, 3), rng.randf() < 0.45)
+	for i in (4 if int(map.w) * int(map.h) > 20000 else 1):      # wide country has room for several herds
+		if rng.randf() < p_deer * (0.5 if settled and i == 0 else 1.0):
+			var at := _spot(16, folk, 12)
+			if at.x >= 0: spawn_herd(at, rng.randi_range(1, 3), rng.randf() < 0.45)
 	if not settled and foes == 0 and rng.randf() < p_wolf:
 		var at := _spot(22, folk, 16)
 		if at.x >= 0:

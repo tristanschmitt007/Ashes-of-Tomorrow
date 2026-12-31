@@ -6,6 +6,10 @@ extends Node2D
 const Facing = preload("res://scripts/systems/facing.gd")
 const Ground = preload("res://scripts/world/ground.gd")
 const Lakes = preload("res://scripts/systems/lakes.gd")
+const Stream = preload("res://scripts/world/stream.gd")
+var stream: Stream                          # what is near the screen (scripts/world/stream.gd)
+var _doors: Array = []                     # runtime props with a door
+var _low_walls := {}                       # walls cut down right now
 var floor_tones := {}                      # floor -> Vector3: how this map tints its grounds towards each other (Ground.tones)
 const FLOOR_ORDER := ["tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "metal_grate", "concrete", "concrete_cracked", "asphalt", "asphalt_overgrown", "cobble",
 	"gravel", "rock", "alpine_rock", "glass_ground", "salt_flat", "sand", "sand_wet", "dirt", "farmland", "mud", "swamp_mud", "grass_dry", "heather_ground", "leaf_litter", "forest_floor",
@@ -122,6 +126,11 @@ func _tidy_stored() -> void:
 		Placement.tidy(def, true, false)
 	def["tidy"] = true
 
+func _grow_stored() -> void:
+	## A place an older save knows from the time when maps were small gets its wide land now, to the south and east.
+	if int(def.get("lvl", 0)) > 0: return
+	load("res://scripts/systems/outland.gd").for_saved(def)
+
 func load_map(map_id: String, spawn := "default") -> void:
 	id = map_id
 	var saved: Dictionary = G.state["maps"].get(map_id, {})
@@ -130,6 +139,7 @@ func load_map(map_id: String, spawn := "default") -> void:
 		push_error("Map not found: " + map_id)
 		return
 	if saved.has("def") and not bool(def.get("tidy", false)): _tidy_stored()
+	if saved.has("def") and bool(def.get("outdoor", true)) and not bool(def.get("grown", false)): _grow_stored()
 	w = int(def["w"]); h = int(def["h"])
 	G.mapview = self
 	G.state["map"] = map_id
@@ -219,6 +229,7 @@ func _build_nodes() -> void:
 	_decals = Node2D.new(); _decals.z_index = -10; add_child(_decals)
 	_overlay = _Overlay.new(); _overlay.map = self; _overlay.z_index = -5; add_child(_overlay)
 	_ysort = Node2D.new(); _ysort.y_sort_enabled = true; add_child(_ysort)
+	stream = Stream.new(); stream.map = self; add_child(stream)
 	fx = Node2D.new(); fx.z_index = 60; add_child(fx)
 	_modulate = CanvasModulate.new(); add_child(_modulate)
 	cam = Camera2D.new(); add_child(cam); cam.make_current()
@@ -288,14 +299,43 @@ func _build_floor() -> void:
 	if ring > 0: type_at = fl.floor_at
 	var wall_at := func(x: int, y: int) -> bool:
 		return _wall_mat(x, y) != ""
+	if w * h > Stream.WHOLE:                                       # a wide map: in squares, those on screen first
+		var walled := PackedByteArray()
+		walled.resize(w * h)
+		var area := {}
+		var used := {}
+		for y in range(-ring, h + ring):
+			for x in range(-ring, w + ring):
+				var ft: String = type_at.call(x, y)
+				if ft == "": continue
+				used[ft] = true
+				if x >= 0 and y >= 0 and x < w and y < h and _wall_mat(x, y) != "": walled[y * w + x] = 1
+				elif not Ground.WET.has(ft) and not HARD.has(ft): area[ft] = int(area.get(ft, 0)) + 1
+		var ww := w
+		var hh := h
+		var is_wall := func(x: int, y: int) -> bool: return x >= 0 and y >= 0 and x < ww and y < hh and walled[y * ww + x] == 1
+		floor_tones = Ground.tones(area, HARD, DB.floor_rgb())
+		for ft in used:
+			if DB.tex("floors/%s.png" % ft) != null: DB.floor_mat(ft).set_shader_parameter("tone", floor_tones.get(ft, Vector3.ONE))
+		_center_cam(true)
+		stream.start_ground(-ring, -ring, w + ring, h + ring, [FLOOR_ORDER, HARD, type_at, is_wall])
+		stream.refresh(true)
+		_water_weather()
+		return
 	var res: Dictionary = Ground.build(-ring, -ring, w + ring, h + ring, FLOOR_ORDER, HARD, type_at, wall_at)
+	floor_tones = Ground.tones(res["area"], HARD, DB.floor_rgb())
+	for pd in [res["base"], res["over"]]:
+		for ft in pd: DB.floor_mat(ft).set_shader_parameter("tone", floor_tones.get(ft, Vector3.ONE))
+	add_ground(res)
+	_water_weather()
+
+func add_ground(res: Dictionary) -> void:
+	## The meshes of one result of Ground.build().
+	if res.is_empty(): return
 	var order: Array = FLOOR_ORDER.duplicate()
 	for pass_d in [res["base"], res["over"]]:
 		for ft in pass_d:
 			if not order.has(ft): order.append(ft)
-	floor_tones = Ground.tones(res["area"], HARD, DB.floor_rgb())
-	for ft in order:
-		if res["base"].has(ft) or res["over"].has(ft): DB.floor_mat(ft).set_shader_parameter("tone", floor_tones.get(ft, Vector3.ONE))
 	for pass_d in [res["base"], res["over"]]:
 		for ft in order:
 			if not pass_d.has(ft): continue
@@ -329,7 +369,6 @@ func _build_floor() -> void:
 		wi.mesh = wm
 		wi.material = DB.water_mat(ft, water_look())
 		_floor_root.add_child(wi)
-	_water_weather()
 
 func water_look() -> String:
 	## Which of the waters of data/water.json lies on this map: the map says so ("water_look"), or its biome.
@@ -382,7 +421,7 @@ func _build_walls() -> void:
 			s.centered = false
 			s.position = w2s(x + 0.5, y + 0.5)
 			_set_spr(s, "walls", fn)
-			_ysort.add_child(s)
+			stream.put(s, x, y, Rect2(s.position - Vector2(60, 200), Vector2(120, 240)), false)
 			walls[Vector2i(x, y)] = {"s": s, "full": fn, "low": ln, "low_on": false}
 			blocked[y * w + x] = 1
 			opaque[y * w + x] = 1
@@ -491,6 +530,8 @@ func _add_prop(pd: Dictionary) -> void:
 		var L: Dictionary = pd["light"]
 		_add_light(w2s(x + size.x * 0.5, y + size.y * 0.5) + Vector2(0, -float(L.get("z", 1.0)) * 58.8), Color(L.get("color", "#ffc070")), float(L.get("r", 5)), float(L.get("e", 1.0)), float(L.get("flicker", 0.0)), L.get("always", false), p)
 	props[pd["id"]] = p
+	if p["node"] != null: stream.cell(x, y)["props"].append(pd["id"])
+	if pd.has("door"): _doors.append(p)
 
 func _make_sprite(tex: Texture2D, tl: Vector2, x: int, y: int, sw: int, sh: int, flat := false, zb := 0.0, k := 1.0) -> CanvasItem:
 	## Sprite whose image top-left is at `tl`. Big footprints are cut into vertical strips with their own
@@ -502,12 +543,11 @@ func _make_sprite(tex: Texture2D, tl: Vector2, x: int, y: int, sw: int, sh: int,
 		s.position = w2s(x + sw * 0.5, y + sh * 0.5) + Vector2(0, zb)
 		s.scale = Vector2(1.0 / k, 1.0 / k)
 		s.offset = (tl - s.position) * k
-		if flat: _decals.add_child(s)
-		else: _ysort.add_child(s)
+		stream.put(s, x, y, Rect2(tl, tex.get_size() / k), flat)
 		return s
 	var g := Node2D.new()
 	g.y_sort_enabled = true
-	_ysort.add_child(g)
+	stream.put(g, x, y, Rect2(tl, tex.get_size() / k), false)
 	var tw := int(tex.get_width() / k)      # logical size; k = texture pixels per logical pixel
 	var th := int(tex.get_height() / k)
 	var d0 := float(x + sw - y - sh)
@@ -930,8 +970,18 @@ func _update_cutaway() -> void:
 	var all_cut: bool = def.get("cutaway", "zone") == "all"
 	var ps := pt.x + pt.y
 	var man: Dictionary = DB.manifests["walls"]
-	for t in walls:
-		var wd: Dictionary = walls[t]
+	var near := {}                            # walls that may have to change: those down now, and those of the room or around the player
+	for t in _low_walls: near[t] = true
+	var zr := Rect2i()
+	if all_cut: zr = Rect2i(pt.x - 11, pt.y - 11, 23, 23)
+	elif zin != null: zr = zin["rect"]
+	for y in range(zr.position.y, zr.end.y):
+		for x in range(zr.position.x, zr.end.x):
+			var t := Vector2i(x, y)
+			if walls.has(t): near[t] = true
+	for t in near:
+		var wd = walls.get(t)
+		if wd == null: continue
 		var low := false
 		if all_cut:
 			low = (t.x + t.y) > ps and absi(t.x - pt.x) <= 11 and absi(t.y - pt.y) <= 11
@@ -939,11 +989,12 @@ func _update_cutaway() -> void:
 			low = (t.x + t.y) > ps
 		if low != wd["low_on"]:
 			wd["low_on"] = low
+			if low: _low_walls[t] = true
+			else: _low_walls.erase(t)
 			var nm: String = wd["low"] if low else wd["full"]
 			_set_spr(wd["s"], "walls", nm)
-	for pid in props:
-		var p: Dictionary = props[pid]
-		if p["def"].has("door") and p["node"]:
+	for p in _doors:
+		if p["node"] and is_instance_valid(p["node"]):
 			var t := Vector2i(int(p["def"]["x"]), int(p["def"]["y"]))
 			var cut := false
 			if all_cut: cut = (t.x + t.y) > ps and absi(t.x - pt.x) <= 11 and absi(t.y - pt.y) <= 11
@@ -1008,6 +1059,7 @@ func _a39_lights(dt: float) -> void:
 	near.sort()
 	for i in near.size(): near[i][2].visible = i < 8
 
+const FAR := 64                           # tiles from the player beyond which people do not wander and enemies do not look around
 func _explore_ai() -> void:
 	_ambient_bark()                          # A27
 	var party_hexes: Array = []
@@ -1015,6 +1067,7 @@ func _explore_ai() -> void:
 		if a.c.get("team", "") == "player" and not a.dead: party_hexes.append(a.hex)
 	for a in actors:
 		if a.dead or a == player: continue
+		if absi(a.hex.x - player.hex.x) + absi(a.hex.y - player.hex.y) > FAR and not a.c.get("companion", false): continue      # too far to matter: they stand and wait
 		if a.c.get("companion", false):
 			if ext.has("companions"): ext["companions"].follow(a)      # A24: following, waiting, making way
 			elif hex_dist(a.hex, player.hex) > 3 and not a.moving:
@@ -1145,9 +1198,9 @@ func _update_hover() -> void:
 	var hp = null
 	if ha == null:
 		var bestp := -1e9
-		for pid in props:
-			var p: Dictionary = props[pid]
-			if not _interactive(p["def"]) or p["node"] == null: continue
+		for pid in stream.near_props():
+			var p = props.get(pid)
+			if p == null or p["node"] == null or not _interactive(p["def"]): continue
 			var r: Rect2 = p["rect"]
 			if r.has_point(mp) and r.end.y > bestp:
 				if _alpha_at(p["tex"], (mp - r.position) * float(p.get("k", 1.0))):
@@ -1577,6 +1630,15 @@ var seen_tiles := PackedByteArray()     # per tile: 1 = the player has looked at
 func _load_seen(saved: Dictionary) -> void:
 	seen_tiles = PackedByteArray()
 	if saved.has("seen"): seen_tiles = Marshalls.base64_to_raw(String(saved["seen"])).decompress(w * h, FileAccess.COMPRESSION_DEFLATE)
+	var cr: Array = def.get("core", [])
+	if saved.has("seen") and seen_tiles.size() != w * h and cr.size() == 4 and int(cr[0]) == 0 and int(cr[1]) == 0:
+		# an older save, from the time when this map was its core only: what was seen stays seen
+		var cw := int(cr[2])
+		var old := Marshalls.base64_to_raw(String(saved["seen"])).decompress(cw * int(cr[3]), FileAccess.COMPRESSION_DEFLATE)
+		seen_tiles = PackedByteArray()
+		seen_tiles.resize(w * h); seen_tiles.fill(0)
+		if old.size() == cw * int(cr[3]):
+			for i in old.size(): seen_tiles[(i / cw) * w + i % cw] = old[i]
 	if seen_tiles.size() != w * h:
 		seen_tiles.resize(w * h); seen_tiles.fill(0)
 	mark_seen()

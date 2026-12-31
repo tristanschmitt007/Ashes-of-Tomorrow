@@ -658,7 +658,7 @@ func save_game(slot: String, label := "", quiet := false) -> bool:
 	state["version"] = VERSION
 	state["meta"] = {"name": player.get("name", ""), "level": int(player.get("level", 1)), "time": time_text(), "day": day(), "map": mdef.get("name", mid), "map_id": mid,
 		"real": Time.get_datetime_string_from_system(false, true), "unix": int(Time.get_unix_time_from_system()), "label": label, "play": play_seconds(), "version": VERSION}
-	if not _write_file(save_path(slot), JSON.stringify(state)):
+	if not _write_file(save_path(slot), JSON.stringify(_packed_state())):
 		if not quiet: say("The game could not be saved: the save folder cannot be written.", "bad")
 		return false
 	_write_file(meta_path(slot), JSON.stringify(state["meta"]))
@@ -666,6 +666,46 @@ func save_game(slot: String, label := "", quiet := false) -> bool:
 		Audio.sfx("save")
 		say("Game saved.", "info")
 	return true
+
+# ---- the definitions of generated places are large (a map of 200 by 200 tiles, thousands of things): in the file they are
+# packed ("defz"), in memory they stay what they are ("def"). Files of older versions with a plain "def" load as before.
+var _pack_cache := {}                       # map id -> [hash of the definition, packed text]
+
+func _packed_state() -> Dictionary:
+	var out: Dictionary = state.duplicate(false)
+	var maps := {}
+	var cache := {}
+	for mid in state["maps"]:
+		var m = state["maps"][mid]
+		if not (m is Dictionary) or not (m.get("def") is Dictionary):
+			maps[mid] = m
+			continue
+		var q: Dictionary = (m as Dictionary).duplicate(false)
+		var hs: int = (m["def"] as Dictionary).hash()
+		var had: Array = _pack_cache.get(mid, [])
+		if had.is_empty() or int(had[0]) != hs: had = [hs, pack_def(m["def"])]
+		cache[mid] = had
+		q.erase("def")
+		q["defz"] = had[1]
+		maps[mid] = q
+	_pack_cache = cache
+	out["maps"] = maps
+	return out
+
+static func pack_def(def: Dictionary) -> String:
+	var raw := var_to_bytes(def)
+	return "%d:%s" % [raw.size(), Marshalls.raw_to_base64(raw.compress(FileAccess.COMPRESSION_ZSTD))]
+
+static func unpack_def(txt: String) -> Dictionary:
+	## {} when the text is broken.
+	var at := txt.find(":")
+	if at < 1: return {}
+	var n := int(txt.substr(0, at))
+	if n <= 0 or n > 64 * 1024 * 1024: return {}
+	var raw := Marshalls.base64_to_raw(txt.substr(at + 1)).decompress(n, FileAccess.COMPRESSION_ZSTD)
+	if raw.size() != n: return {}
+	var v = bytes_to_var(raw)
+	return v if v is Dictionary else {}
 
 func autosave_soon(map_id := "") -> void:
 	## Called by GameScreen after a map was entered (not after loading). Waits a moment so that the scripts started
@@ -752,6 +792,10 @@ func load_game(slot: String) -> bool:
 	d["companions"] = comps
 	for mid in d["maps"].keys():
 		if not (d["maps"][mid] is Dictionary): d["maps"].erase(mid)
+		elif d["maps"][mid].has("defz"):
+			var md := unpack_def(String(d["maps"][mid]["defz"]))
+			d["maps"][mid].erase("defz")
+			if not md.is_empty(): d["maps"][mid]["def"] = md
 	var cur := String(d["map"])
 	if cur == "" or (not d["maps"].get(cur, {}).has("def") and DB.map(cur).is_empty()):
 		d["map"] = String(DB.read_json("res://data/start.json", {}).get("map", "eisenheim"))    # the saved map is gone: wake up at the start

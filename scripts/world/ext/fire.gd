@@ -436,6 +436,8 @@ func _put_out(t: Vector2i) -> void:
 		if is_instance_valid(n): n.queue_free()
 	_ground.erase(t)
 
+var _camps: Array = []
+var _camp_n := -1
 func _process(dt: float) -> void:
 	if map == null: return
 	if not map.in_combat and not map.paused and not _ground.is_empty():
@@ -449,7 +451,13 @@ func _process(dt: float) -> void:
 	_poll = 0.25
 	# wood that is gone
 	var now := int(G.state["time"])
-	for pid in map.props.keys():
+	if map.props.size() != _camp_n:                      # only fires somebody built burn down: remember which those are
+		_camp_n = map.props.size()
+		_camps.clear()
+		for pid in map.props:
+			if map.props[pid]["def"].get("camp", false): _camps.append(pid)
+	for pid in _camps:
+		if not map.props.has(pid): continue
 		var pd: Dictionary = map.props[pid]["def"]
 		if pd.get("camp", false) and pd.get("lit", true) and now >= int(pd.get("fuel", 0)):
 			_go_cold(map.props[pid], true)

@@ -55,7 +55,7 @@ var _mv := PackedFloat32Array()        # per tile: time factor
 var _noise := PackedFloat32Array()
 var _wt := PackedFloat32Array()        # per tile: A* weight (>= 1)
 var _bhash := 0
-var _thash := 0                       # map.blocked as it was when the tile costs were last worked out
+var _thash := 0                       # map.floor_type as it was when the tile costs were last worked out
 var _nprops := -1
 var _doors: Array = []                 # runtime props that are doors
 var _at_target := false
@@ -125,7 +125,7 @@ func attach(m) -> void:
 	_ap.resize(_n); _mv.resize(_n); _noise.resize(_n); _wt.resize(_n)
 	_wt.fill(1.0)
 	_calc_tiles(true)
-	_thash = hash(m.blocked)
+	_thash = hash(m.floor_type)
 	# markers are drawn on a layer of their own that moves with the camera: night and weather tint do not darken them
 	var layer := CanvasLayer.new()
 	layer.layer = 1
@@ -175,8 +175,9 @@ func _sync() -> void:
 	## Keeps A* in step with map.blocked (props and hazards added while the map runs) and knows the doors.
 	var hsh := hash(map.blocked)
 	if hsh != _bhash:
-		if hsh != _thash:
-			_thash = hsh
+		var fh := hash(map.floor_type)      # the costs hang on the floor alone: a wide map is not worked out again for every crate
+		if fh != _thash:
+			_thash = fh
 			_calc_tiles(false)
 		_bhash = hsh
 		var ast: AStar2D = map._astar

@@ -94,6 +94,7 @@ func map(id: String) -> Dictionary:
 		var adds: Dictionary = map_adds.get(id, {})
 		for k in adds:
 			if adds[k] is Array: d[k] = (d.get(k, []) as Array) + (adds[k] as Array)
+		if not d.is_empty(): load("res://scripts/systems/outland.gd").for_hand(d, id)      # the wide land around it
 		_maps[id] = d
 	return _maps[id]
 

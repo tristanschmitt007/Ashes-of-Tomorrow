@@ -28,16 +28,16 @@ const TONE_K := 0.3                            # how far a ground is drawn towar
 const TONE_MIN := 0.86
 const TONE_MAX := 1.16
 
-static func build(x0: int, y0: int, x1: int, y1: int, order: Array, hard: Array, type_at: Callable, wall_at: Callable) -> Dictionary:
+static func build(x0: int, y0: int, x1: int, y1: int, order: Array, hard: Array, type_at: Callable, wall_at: Callable, rim := M) -> Dictionary:
 	var base := {}
 	var over := {}
 	var area := {}
 	var prio := {}
 	for q in order.size(): prio[order[q]] = q
-	var gx := x0 - M
-	var gy := y0 - M
-	var gw := x1 - x0 + 2 * M
-	var gh := y1 - y0 + 2 * M
+	var gx := x0 - rim                         # rim: tiles read around the area; more than M when the area is one square of a larger map
+	var gy := y0 - rim
+	var gw := x1 - x0 + 2 * rim
+	var gh := y1 - y0 + 2 * rim
 	var n := gw * gh
 	var types := PackedStringArray()
 	types.resize(n)

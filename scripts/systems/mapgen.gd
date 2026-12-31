@@ -140,7 +140,7 @@ static func _trail(rng: RandomNumberGenerator, a: Vector2, b: Vector2, wobble: f
 # ---------------------------------------------------------------- the generator
 static func prepare(rng_seed: int, region_id: String, enc: Dictionary) -> String:
 	## Generates a wilderness map, stores it in the game state and returns its map id for G.goto_map(id).
-	var def := wilderness(rng_seed, region_id, enc)
+	var def := country(rng_seed, region_id, enc)
 	var cur := String(G.state.get("map", ""))
 	if String(def["id"]) == cur: def["id"] = cur + "b"
 	var maps: Dictionary = G.state["maps"]
@@ -148,6 +148,16 @@ static func prepare(rng_seed: int, region_id: String, enc: Dictionary) -> String
 		if String(k).begins_with("wild_") and k != cur: maps.erase(k)       # the one being left is dropped on the next call
 	maps[def["id"]] = {"def": def}
 	return def["id"]
+
+static func country(rng_seed: int, region_id: String, enc: Dictionary) -> Dictionary:
+	## The map the player walks on: wilderness() is its heart with the encounter, the land around it comes from Outland.
+	var e2 := enc.duplicate(true)
+	e2["no_border"] = true                           # edges are closed when the map has its full size
+	var def := wilderness(rng_seed, region_id, e2)
+	var bd := biome_data(region_id, enc)
+	load("res://scripts/systems/outland.gd").for_wild(def, enc, rng_seed)
+	Borders.for_site(def, rng_seed, bd)
+	return def
 
 static func wilderness(rng_seed: int, region_id: String, enc: Dictionary) -> Dictionary:
 	var def := _build(rng_seed, region_id, enc, false)
@@ -234,18 +244,21 @@ static func _build(rng_seed: int, region_id: String, enc: Dictionary, bare: bool
 		var row: Array = []
 		for x in W: row.append(String(ground[0][0]))
 		fl.append(row)
+	var gn: Array = []                               # the noise fields, for the land around (scripts/systems/outland.gd)
 	var total_w := 0.0
 	for g in ground: total_w += float(g[1])
 	for gi in range(1, ground.size()):
 		var nz: FastNoiseLite = noise[0] if gi <= 2 else (noise[3] if gi == 3 else noise[1])
 		var sc := 0.8 if gi <= 2 else (0.7 if gi == 3 else 0.45)      # read coarser than the noise is: patches of ten tiles and more, the last ones of five
 		var th := _quantile(nz, 137.0 * gi, -91.0 * gi, float(ground[gi][1]) / maxf(total_w, 0.001), sc)
+		gn.append({"s": nz.seed, "f": nz.frequency, "o": nz.fractal_octaves, "k": sc, "dx": 137.0 * gi, "dy": -91.0 * gi, "th": th, "fl": String(ground[gi][0])})
 		for y in H:
 			for x in W:
 				if nz.get_noise_2d((x + 137.0 * gi) * sc, (y - 91.0 * gi) * sc) > th: fl[y][x] = String(ground[gi][0])
 	var pool: String = "" if bare else String(BD.get("water", ""))
 	if pool != "" and float(BD.get("water_density", 0.0)) > 0.0:
 		var pth := _quantile(noise[2], 0.0, 0.0, float(BD["water_density"]))
+		gn.append({"s": noise[2].seed, "f": noise[2].frequency, "o": noise[2].fractal_octaves, "th": pth, "fl": pool})
 		for y in H:
 			for x in W:
 				if not keep.has(Vector2i(x, y)) and noise[2].get_noise_2d(x, y) > pth: fl[y][x] = pool
@@ -458,6 +471,9 @@ static func _build(rng_seed: int, region_id: String, enc: Dictionary, bare: bool
 			{"x": 0, "y": 1, "w": 1, "h": H - 2, "to": "world", "name": "West"}, {"x": W - 1, "y": 1, "w": 1, "h": H - 2, "to": "world", "name": "East"}],
 		"spawns": {"default": [spawn.x, spawn.y]}, "triggers": []}
 	if not lakes.is_empty(): out["lakes"] = lakes
+	out["gn"] = gn
+	out["gbase"] = String(ground[0][0])
+	out["ways"] = [{"e": EDGE_ID[(edge + 2) % 4], "p": far_along, "n": 2}, {"e": EDGE_ID[edge], "p": along, "n": 2}]
 	out["road_edges"] = [EDGE_ID[edge], EDGE_ID[(edge + 2) % 4]]      # the two edges the road leaves by: they never close
 	Borders.apply(out, bplan, rng_seed, BD)
 	return out
