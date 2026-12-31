@@ -37,7 +37,11 @@ TONE = {'helm_goggles': 0.80, 'hood': 0.78}     # how much of its brightness a p
 
 MODELS = {
     # id            source                              tip in the file   length  hold     grip            tile
-    'pistol':      ('make:pistol',                      None,             0.25,  'gun1',  (0.20, -0.20),   48),
+    'pistol':      ('eigen_11_pistole_9mm',             (0, 1, 0),        0.24,  'gun1',  (0.17, -0.14),   48),
+    'pistol_heavy': ('eigen_12_pistole_45',             (0, -1, 0),       0.26,  'gun1',  (0.20, -0.12),   48),
+    'pistol_makeshift': ('eigen_13_eigenbau_pistole',   (0, -1, 0),       0.28,  'gun1',  (0.22, -0.12),   56),
+    'shotgun_sawn': ('eigen_14_abgesaegte_flinte',      (0, -1, 0),       0.45,  'gun1',  (0.10, -0.10),   72),
+    'laser_pistol': ('eigen_17_laserpistole',           (0, -1, 0),       0.30,  'gun1',  (0.18, -0.15),   56),
     'revolver':    ('eigen_01_revolver',                (0, -1, 0),       0.27,  'gun1',  (0.14, -0.20),   48),
     'ball_pistol': ('38_kugelpistole',                  (0, 1, 0),        0.27,  'gun1',  (0.20, -0.14),   48),
     'plasma_pistol': ('37_plasmapistole',               (0, 1, 0),        0.30,  'gun1',  (0.17, -0.16),   56),
@@ -52,7 +56,9 @@ MODELS = {
     'lmg':         ('eigen_05_lmg',                     (0, 1, 0),        1.15,  'gun2',  (0.33, -0.09),  120),
     'laser':       ('eigen_06_lasergewehr',             (0, -1, 0),       0.95,  'gun2',  (0.34, -0.10),  104),
     'coil':        ('eigen_07_spulengewehr',            (0, 1, 0),        1.05,  'gun2',  (0.27, -0.04),  120),
-    'launcher':    ('make:launcher',                    None,             1.10,  'gun2',  (0.42, -0.08),  104),
+    'launcher':    ('eigen_19_raketenwerfer',           (0, 1, 0),        1.10,  'gun2',  (0.45, 0.02),   128),
+    'mg':          ('eigen_18_maschinengewehr',         (0, -1, 0),       1.20,  'gun2',  (0.14, -0.02),  136),
+    'arc':         ('eigen_20_lichtbogenwerfer',        (0, 1, 0),        0.90,  'gun2',  (0.12, -0.12),  112),
     'chainblade':  ('eigen_08_kettenklinge',            (1, 0, 0),        0.85,  'melee', (0.08, 0.0),    120),
     'power_fist':  ('eigen_09_powerfaust',              (1, 0, 0),        0.42,  'fist',  (0.70, 0.0),     64),
     'mace':        ('eigen_10_zahnradkeule',            (0, -1, 1),       0.80,  'melee', (0.12, 0.0),    112),
@@ -60,11 +66,18 @@ MODELS = {
     'crowbar':     ('30_brecheisen',                    (0, 1, 0.35),     0.72,  'melee', (0.14, 0.0),    104),
     'wrench':      ('31_rohrzange',                     (0, 1, 1),        0.50,  'melee', (0.15, 0.0),     72),
     'club':        ('32_knueppel',                      (0, 1, 0.6),      0.75,  'melee', (0.12, 0.0),    104),
-    'machete':     ('make:machete',                     None,             0.62,  'melee', (0.10, 0.0),     88),
-    'knife':       ('make:knife',                       None,             0.32,  'melee', (0.18, 0.0),     48),
-    'axe':         ('make:axe',                         None,             0.80,  'melee', (0.14, 0.0),    112),
-    'spear':       ('make:spear',                       None,             1.85,  'melee', (0.42, 0.0),    160),
-    'hammer':      ('make:hammer',                      None,             0.95,  'melee', (0.14, 0.0),    128),
+    'machete':     ('eigen_16_machete',                 (0, -1, 0),       0.65,  'melee', (0.12, 0.0),     88),
+    'knife':       ('eigen_15_messer',                  (0, -1, 0),       0.32,  'melee', (0.17, 0.0),     48),
+    'axe':         ('eigen_21_feueraxt',                (0, -1, 0),       0.88,  'melee', (0.14, 0.02),   120),
+    'spear':       ('eigen_25_speer',                   (0, -1, 0),       1.80,  'melee', (0.42, 0.0),    160),
+    'hammer':      ('eigen_24_vorschlaghammer',         (0, -1, 0),       0.95,  'melee', (0.14, 0.0),    128),
+    'pipe':        ('eigen_22_rohr',                    (0, 1, 0),        0.70,  'melee', (0.14, 0.07),   104),
+    'shock_baton': ('eigen_23_schockstab',              (0, 1, 0),        0.62,  'melee', (0.14, 0.04),    88),
+    # brass knuckles lie across the fist: "length" is their thickness along the arm (the piece is 11 cm wide), and the
+    # grip is the middle of the hand, behind them
+    'knuckles':    ('eigen_26_schlagring',              (1, 0, 0),        0.0132, 'fist', (-3.5, 0.3),     32),
+    'molotov':     ('eigen_27_brandflasche',            (0, 0, 1),        0.28,  'melee', (0.30, 0.0),     48),
+    'charge':      ('eigen_28_sprengladung',            (0, 1, 0),        0.25,  'fist',  (0.50, 0.0),     48),
     'grenade':     ('33_splittergranate',               (0, 0, 1),        0.11,  'fist',  (0.45, 0.0),     32),
     'grenade_plasma': ('34_plasmagranate',              (0, 0, 1),        0.12,  'fist',  (0.45, 0.0),     32),
     'grenade_emp': ('35_impulsgranate',                 (0, 0, 1),        0.12,  'fist',  (0.45, 0.0),     32),
@@ -109,34 +122,6 @@ def cyl(name, r, length, loc, m, axis='X', r2=None, verts=12):
     o = bpy.context.active_object; o.name = name; o.data.materials.append(m); return o
 STEEL = lambda: mat('steel', (0.10, 0.10, 0.11), 0.58, 0.55)      # dark: the lamps of the figures' scene are strong
 BRIGHT = lambda: mat('bright', (0.26, 0.27, 0.28), 0.42, 0.8)
-WOOD = lambda: mat('wood', (0.24, 0.13, 0.06), 0.7)
-WRAP = lambda: mat('wrap', (0.30, 0.26, 0.19), 0.9)
-RUST = lambda: mat('rust', (0.28, 0.14, 0.08), 0.8, 0.5)
-def make_pistol():
-    # a little broader than a real one: at 68 px a metre a true pistol is two pixels thick and cannot be seen in the hand
-    s, g = STEEL(), mat('grip', (0.22, 0.14, 0.08), 0.8)
-    box('slide', (0.20, 0.038, 0.044), (0.10, 0, 0.022), s); box('frame', (0.14, 0.034, 0.022), (0.08, 0, -0.008), s)
-    box('grip', (0.052, 0.038, 0.10), (0.024, 0, -0.06), g, rot=(0, math.radians(-14), 0)); box('guard', (0.045, 0.012, 0.034), (0.076, 0, -0.03), s)
-    box('sight', (0.012, 0.01, 0.01), (0.19, 0, 0.048), s)
-def make_launcher():
-    s, o = mat('tube', (0.19, 0.22, 0.15), 0.7, 0.3), STEEL()
-    cyl('tube', 0.055, 1.1, (0.55, 0, 0), s); cyl('muzzle', 0.068, 0.1, (1.05, 0, 0), o); cyl('rear', 0.066, 0.14, (0.07, 0, 0), o)
-    box('grip', (0.04, 0.03, 0.11), (0.46, 0, -0.09), o, rot=(0, math.radians(-12), 0)); box('fore', (0.04, 0.03, 0.10), (0.68, 0, -0.085), o)
-    box('sight', (0.06, 0.02, 0.07), (0.52, 0.03, 0.075), o)
-def make_machete():
-    b, w = BRIGHT(), WRAP()
-    box('blade', (0.47, 0.009, 0.062), (0.385, 0, 0.004), b, taper=(1.0, 0.62)); box('guard', (0.012, 0.022, 0.07), (0.142, 0, 0), STEEL())
-    cyl('handle', 0.015, 0.14, (0.07, 0, 0), w)
-def make_knife():
-    box('blade', (0.17, 0.008, 0.034), (0.205, 0, 0.002), BRIGHT(), taper=(1.0, 0.3)); box('guard', (0.01, 0.016, 0.045), (0.115, 0, 0), STEEL())
-    cyl('handle', 0.013, 0.11, (0.055, 0, 0), WRAP())
-def make_axe():
-    cyl('handle', 0.016, 0.78, (0.39, 0, 0), WOOD()); box('head', (0.07, 0.03, 0.17), (0.72, 0, 0.055), mat('axered', (0.5, 0.08, 0.06), 0.6, 0.4), taper=(1.0, 1.0))
-    box('bit', (0.05, 0.006, 0.2), (0.72, 0, 0.14), BRIGHT())
-def make_spear():
-    cyl('shaft', 0.015, 1.6, (0.8, 0, 0), WOOD()); cyl('head', 0.03, 0.26, (1.72, 0, 0), BRIGHT(), r2=0.0, verts=4); cyl('bind', 0.02, 0.08, (1.58, 0, 0), WRAP())
-def make_hammer():
-    cyl('handle', 0.018, 0.9, (0.45, 0, 0), WOOD()); box('head', (0.11, 0.09, 0.22), (0.88, 0, 0), RUST()); cyl('wrap', 0.021, 0.2, (0.12, 0, 0), WRAP())
 def make_bottle():
     g = mat('glass', (0.10, 0.22, 0.10), 0.25)
     cyl('body', 0.036, 0.16, (0.08, 0, 0), g); cyl('neck', 0.036, 0.09, (0.2, 0, 0), g, r2=0.013); cyl('rag', 0.014, 0.06, (0.265, 0, 0), mat('rag', (0.75, 0.68, 0.55), 0.95))

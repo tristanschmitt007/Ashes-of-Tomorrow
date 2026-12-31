@@ -14,13 +14,22 @@ SRC = '/mnt/project-files/assets/tripo/ausruestung/'
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'assets', 'ui', 'icons')
 MAP = {  # model prefix -> [item ids]; the first id names the icon
- 'eigen_01': ['revolver'], 'eigen_02': ['shotgun_pump'], 'eigen_03': ['crossbow'], 'eigen_04': ['flamer_makeshift'], 'eigen_05': ['machinegun_light'],
- 'eigen_06': ['laser_rifle'], 'eigen_07': ['coil_rifle'], 'eigen_08': ['chainblade'], 'eigen_09': ['power_fist'], 'eigen_10': ['mace_gear'],
+ 'eigen_01': ['revolver', 'revolver_long'], 'eigen_02': ['shotgun_pump', 'shotgun_combat', 'u_kingmaker'], 'eigen_03': ['crossbow'], 'eigen_04': ['flamer_makeshift', 'flamer', 'u_cinder_psalm'], 'eigen_05': ['machinegun_light'],
+ 'eigen_06': ['laser_rifle', 'laser_carbine', 'u_halden_lance'], 'eigen_07': ['coil_rifle'], 'eigen_08': ['chainblade'], 'eigen_09': ['power_fist'], 'eigen_10': ['mace_gear'],
+ # the second batch of own designs: each stands for the weapons that shared one of the old drawn pictures
+ 'eigen_11': ['pistol_9mm', 'pistol_22', 'pistol_silenced', 'u_last_patrol'], 'eigen_12': ['pistol_heavy', 'pistol_machine'],
+ 'eigen_13': ['pistol_makeshift', 'pistol_flare', 'nail_driver', 'smg_makeshift'], 'eigen_14': ['shotgun_sawn', 'shotgun_pipe', 'shotgun_double'],
+ 'eigen_15': ['knife', 'shiv', 'knife_combat', 'knife_throwing', 'u_nest_tooth'], 'eigen_16': ['machete', 'cleaver', 'sword_scrap', 'blade_mono'],
+ 'eigen_17': ['laser_pistol', 'laser_cutter', 'coil_pistol', 'u_footnote'], 'eigen_18': ['machinegun', 'rivet_gun', 'minigun'],
+ 'eigen_19': ['launcher', 'launcher_grenade'], 'eigen_20': ['arc_projector', 'plasma_caster', 'alien_emitter'],
+ 'eigen_21': ['axe_fire'], 'eigen_22': ['pipe', 'club_nail', 'rebar'], 'eigen_23': ['shock_baton', 'baton'],
+ 'eigen_24': ['sledgehammer', 'hammer_power', 'u_registrar_stamp', 'u_grudge'], 'eigen_25': ['spear', 'spear_boar', 'u_thornmother'],
+ 'eigen_26': ['knuckles', 'knuckles_spiked', 'claw_glove', 'shock_glove', 'u_handshake'], 'eigen_27': ['molotov'], 'eigen_28': ['dynamite'],
  '01_': ['overalls'], '02_': ['medic_armor'], '03_': ['frame_harness'], '04_': ['diver_cuirass'], '05_': ['helmet'], '06_': ['helmet_combat'],
  '07_': ['gasmask'], '08_': ['helmet_visor'], '09_': ['flak_vest'], '10_': ['jacket'], '11_': ['combat_armor'], '12_': ['combat_armor_mk2'],
  '13_': ['power_frame_assault'], '14_': ['hazmat_heavy'], '15_': ['power_frame'], '16_': ['medic_frame'], '17_': ['helmet_riot'], '18_': ['gasmask_sealed'],
  '19_': ['welding_mask'], '20_': ['hazmat_hood'], '21_': ['leather_armor'], '22_': ['leather_reinforced'], '23_': ['utility_vest'], '24_': ['apron_armor'],
- '25_': ['rifle_assault'], '26_': ['rifle_carbine'], '27_': ['rifle_hunting'], '28_': ['rifle_sniper'], '29_': ['bat_baseball'], '30_': ['tire_iron', 'e2_crowbar'],
+ '25_': ['rifle_assault', 'rifle_battle', 'smg_9mm', 'smg_45'], '26_': ['rifle_carbine'], '27_': ['rifle_hunting'], '28_': ['rifle_sniper', 'rifle_amr', 'u_three_seventeen'], '29_': ['bat_baseball'], '30_': ['tire_iron', 'e2_crowbar'],
  '31_': ['wrench'], '32_': ['club_wood'], '33_': ['grenade_frag'], '34_': ['grenade_plasma'], '35_': ['grenade_emp'], '36_': ['grenade_smoke'],
  '37_': ['plasma_pistol'], '38_': ['arc_pistol'],
  'muni_01': ['ammo_22'], 'muni_02': ['ammo_9mm'], 'muni_03': ['ammo_357'], 'muni_04': ['ammo_45'], 'muni_05': ['ammo_556'], 'muni_06': ['ammo_rifle'],

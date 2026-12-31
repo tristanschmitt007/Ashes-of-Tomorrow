@@ -49,7 +49,7 @@ func _test_data() -> void:
 		if Hands.model(id) == "" and String(d["weapon"].get("skill", "")) != "unarmed": none.append(id)
 	ok(n > 100, "%d weapons looked at" % n)
 	ok(none.is_empty(), "every weapon that is not a fist weapon has a hand model %s" % str(none))
-	ok(Hands.model("knuckles") == "" and Hands.model("power_fist") == "power_fist", "knuckles show nothing, the piston fist is worn")
+	ok(Hands.model("knuckles") == "knuckles" and Hands.model("claw_glove") == "" and Hands.model("power_fist") == "power_fist", "brass knuckles sit on the fist, a glove shows nothing, the piston fist is worn")
 	var man: Dictionary = DB.manifests["hands"]
 	ok(man.size() >= 34, "%d models for the hand and the head" % man.size())
 	var bad: Array = []
@@ -234,8 +234,11 @@ func _test_player() -> void:
 	ok(p._anim == "idle" and p.hand_model() == "", "then the hand is empty")
 	# knuckles
 	_equip(m, "knuckles")
-	await _wait(0.5)
-	ok(p.hand_model() == "" and p._anim == "idle", "brass knuckles show nothing and play nothing")
+	await _wait(0.9)
+	ok(p.hand_model() == "knuckles" and p._grip == tr["fist"] and p._anim == "idle", "brass knuckles sit on the fist (%s, %s)" % [p.hand_model(), p._anim])
+	_equip(m, "claw_glove")
+	await _wait(0.9)
+	ok(p.hand_model() == "" and p._anim == "idle", "a glove shows nothing and plays nothing")
 	G.unequip(G.player, "weapon")
 	# walking is never interrupted by taking a weapon out
 	_equip(m, "pistol_9mm")
@@ -426,7 +429,7 @@ func _test_people() -> void:
 	await _wait(0.9)
 	ok(civ.hand_model() == "" and civ._anim != "holster", "  and his hand is empty")
 	# raiders and other enemies: armed, but the gun comes out only when they attack or are attacked
-	ok(Hands.of(bandit.c) == "shotgun" and bandit.hand_model() == "", "the tax collector, a raider with a sawn-off, has it put away while nobody fights")
+	ok(Hands.of(bandit.c) == "shotgun_sawn" and bandit.hand_model() == "", "the tax collector, a raider with a sawn-off, has it put away while nobody fights")
 	bandit.hostile_now = true
 	bandit._hand_t = 0.0
 	await _wait(0.4)
@@ -434,8 +437,8 @@ func _test_people() -> void:
 	if not m.in_combat: m.combat.start(bandit, true)
 	bandit._hand_t = 0.0
 	await _wait(1.4)
-	ok(m.in_combat and m.combat.order.has(bandit) and bandit.hand_model() == "shotgun", "  attacked, he takes it out (%s)" % bandit.hand_model())
-	ok(bandit._two and bandit._anim == "idle" and bandit._cur_frame >= int(bandit._idle2[0]), "  and holds it in both hands (column %d)" % bandit._cur_frame)
+	ok(m.in_combat and m.combat.order.has(bandit) and bandit.hand_model() == "shotgun_sawn", "  attacked, he takes it out (%s)" % bandit.hand_model())
+	ok(not bandit._two and bandit._anim == "idle" and bandit._cur_frame < int(Actor.ANIMS["idle"][1]), "  and holds it in one hand, a sawn-off is short (column %d)" % bandit._cur_frame)
 	m.combat.stop()
 	bandit.hostile_now = false
 	bandit._hand_t = 0.0

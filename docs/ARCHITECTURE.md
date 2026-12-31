@@ -425,8 +425,17 @@ track). The carrying poses are the body of the standing or walking clip with the
 by `--carry-low` degrees (50) about the line through the shoulders. `--add` keeps the columns a sheet already has and
 renders only the ones after them (`--keep n`: keep n and redo the rest); it works for `--extra` and `--wear`.
 
+**Where the models come from.** `tools/art_hands.py` `MODELS` names a source file for every hand model: the weapon
+and equipment models made with Tripo (`/mnt/project-files/assets/tripo/ausruestung`, the `_godot.glb` files), with the
+direction the muzzle or tip points in that file, the real length, the hold and the grip. Only the bottle, the
+flashlight, the can, the bandage, the bucket helmet and the cap are still built from boxes in the tool. The inventory
+picture of an item is cut from the preview of the same model (`tools/art_tripo_icons.py`, `assets/ui/icons/t_*.png`);
+`tools/apply_equipment.py` writes the icon ids into `data/items`. Which item uses which hand model is `data/hands.json`:
+gloves show nothing, brass knuckles sit on the fist (hold `fist`).
+
 **One hand or two** is decided by the hand model, not the item: a model with `"hold": "gun2"` (rifles, shotguns,
-machine guns, launchers, flamers, crossbows, submachine guns) is carried with both hands. `Actor` then plays `idle2`
+machine guns, launchers, flamers, crossbows, submachine guns) is carried with both hands; a sawn-off shotgun is
+`gun1`, one hand. `Actor` then plays `idle2`
 and `walk2` instead of the plain standing and walking frames (`_two`); pistols, blades, clubs and grenades keep the
 plain frames. A figure whose track has no `idle2` (commander, Brute, Brute chief) carries as before. A vest sheet made
 before these poses shows its plain standing or walking frame in them.
