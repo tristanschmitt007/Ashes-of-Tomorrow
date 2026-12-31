@@ -195,7 +195,7 @@
   {"prop": "lamp_floor", "x": 44, "y": 13, "light": {"color": "#ffd9a0", "r": 5, "e": 0.9, "flicker": 0.03, "z": 1.5}, "id": "p44"},
   {"x": 25, "y": 25, "door": {"type": "wood", "open": true}, "name": "Door", "id": "p45"},
   {"prop": "bed", "x": 21, "y": 22, "name": "Your bed", "desc": "You have not slept in it tonight.", "use": ["rest(8)"], "id": "p46"},
-  {"prop": "footlocker", "x": 21, "y": 26, "container": {"items": [["ammo_9mm", 12], ["bandage", 2], ["coin", 35], ["canned_food", 1], ["photo_family", 1]]}, "name": "Your footlocker", "id": "p47"},
+  {"prop": "footlocker", "x": 21, "y": 26, "container": {"items": [["ammo_9mm", 12], ["bandage", 2], ["coin", 35], ["canned_food", 1], ["photo_family", 1], ["flashlight", 1]]}, "name": "Your footlocker", "id": "p47"},
   {"prop": "table", "x": 23, "y": 24, "id": "p48"},
   {"prop": "chair", "x": 23, "y": 23, "solid": false, "id": "p49"},
   {"prop": "stove", "x": 24, "y": 22, "id": "p50"},

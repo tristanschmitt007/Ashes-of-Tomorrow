@@ -130,6 +130,8 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 		KEY_A: hud.toggle_attack()
 		KEY_S:
 			if not map.in_combat: map.toggle_sneak()
+		KEY_L, KEY_F:
+			if map.ext.has("flashlight"): map.ext["flashlight"].toggle()
 		KEY_X:
 			G.swap_weapons(G.player); map.player.rebuild()
 		KEY_V, KEY_Q: hud.focus_hover()

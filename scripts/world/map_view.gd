@@ -188,7 +188,7 @@ func _a39_prefetch(saved: Dictionary) -> void:
 
 ## Map extensions: every script res://scripts/world/ext/<name>.gd (extends Node) is added as a child named <name>
 ## after the map is built and gets attach(map) called. Order as listed. A missing file is skipped.
-const EXT := ["caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns"]      # caravans first: no grass grows through a trader's cart
+const EXT := ["caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight"]      # caravans first: no grass grows through a trader's cart
 var ext := {}
 func _load_ext() -> void:
 	for n in EXT:
@@ -588,6 +588,7 @@ func _spawn_actors(saved: Dictionary, spawn: String) -> void:
 	_player_light.texture_scale = 2.6
 	_player_light.scale = Vector2(1, 0.62)
 	_player_light.position = Vector2(0, -40)
+	_player_light.set_meta("keep", true)              # Actor.rebuild() leaves it alone
 	player.add_child(_player_light)
 	player.step_done.connect(_on_player_step)
 	player.footfall.connect(_on_player_footfall)
@@ -738,9 +739,24 @@ func cover_between(from: Vector2i, target: Vector2i) -> int:
 		best = maxi(best, int(coverg[ti(t)]))
 	return best
 
+func lamp_shines() -> bool:
+	## A flashlight burns in the dark (ext/flashlight.gd): the party sees what it shows and is seen from far away.
+	return ext.has("flashlight") and ext["flashlight"].shines()
+
+func dark_for(att, tgt) -> int:
+	## The darkness that counts for an attack: none on what a burning flashlight shows, none on whoever carries it.
+	return ext["flashlight"].dark_for(att, tgt) if ext.has("flashlight") else darkness()
+
+func sight_k(a) -> float:
+	## Factor on how far `a` sees the party: less in the dark, more when the party carries a light through it.
+	if ext.has("flashlight"): return ext["flashlight"].sight_k(a)
+	return 0.75 if darkness() > 12 and not Rules.has_flag(a.c, "night_vision") else 1.0
+
 func darkness() -> int:
 	if def.get("outdoor", true): return int((1.0 - daylight()) * 25.0)
-	return int(def.get("dark", 15))
+	var d = def.get("dark", 15)
+	if d is bool: return 14 if d else 0              # generated levels only say that they are dark
+	return int(d)
 
 func daylight() -> float:
 	var hr := float(int(G.state["time"]) % 1440) / 60.0
@@ -995,7 +1011,7 @@ func _explore_ai() -> void:
 			if ext.has("pathing"):                 # A14: sight, hearing by floor noise and the detection meter live in ext/pathing.gd
 				if ext["pathing"].detect(a, party_hexes): return
 				continue
-			var rng := float(Rules.sight(a.c)) * (0.75 if darkness() > 12 and not Rules.has_flag(a.c, "night_vision") else 1.0)
+			var rng := float(Rules.sight(a.c)) * sight_k(a)
 			if player.sneaking: rng *= clampf(1.0 - Rules.skill(G.player, "stealth") / 130.0, 0.15, 1.0)
 			for ph in party_hexes:
 				if hex_dist(a.hex, ph) <= int(rng) and los(a.hex, ph):

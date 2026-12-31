@@ -693,7 +693,7 @@ func detect(a, party: Array) -> bool:
 	## Called for every waking hostile about three times a second. True: it found the party and the fight has begun.
 	var m := map
 	var p := m.player
-	var rng := float(Rules.sight(a.c)) * (0.75 if m.darkness() > 12 and not Rules.has_flag(a.c, "night_vision") else 1.0)
+	var rng := float(Rules.sight(a.c)) * m.sight_k(a)
 	var st: Dictionary = _det.get(a, {})
 	if st.is_empty():
 		st = {"m": 0.0, "src": a.hex, "shown": false, "inv_t": 0.0, "away": false}
@@ -703,7 +703,7 @@ func detect(a, party: Array) -> bool:
 	var sees := false
 	var turn := false                      # what is seen from the side or heard makes it turn its head, a shape behind its back does not
 	var sk := clampf(1.0 - Rules.skill(G.player, "stealth") / 130.0, 0.15, 1.0)
-	var lightk := clampf(1.0 - float(m.darkness()) / 45.0, 0.4, 1.0)
+	var lightk := 1.3 if m.lamp_shines() else clampf(1.0 - float(m.darkness()) / 45.0, 0.4, 1.0)      # a burning flashlight gives the sneaker away
 	for ph in party:
 		var d := MapView.hex_dist(a.hex, ph)
 		if d > int(rng) or not m.los(a.hex, ph): continue

@@ -27,6 +27,7 @@ The help window in the game (menu, HELP) lists everything; this is the same list
 | Middle button drag, arrow keys | move the camera; `Home` brings it back |
 | `W` | walk or run |
 | `S` | sneak on or off |
+| `L` or `F` | flashlight on or off (you need one in the pack) |
 | `A` | attack mode: the next click attacks anyone |
 | `V` or `Q` | FOCUS: aimed shots at the target under the cursor |
 | `R`, `X` | reload; swap between your two weapons |

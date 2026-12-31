@@ -9,7 +9,7 @@ extends Control
 const POLL := 0.5
 const SHOW_TIME := 24.0           # a hint closes by itself after this many seconds
 const GAP := 5.0                  # quiet time between two hints
-const ORDER := ["combat", "focus", "ammo", "hurt", "worldmap", "search", "move", "interact", "inventory", "level", "needs", "save", "exit"]
+const ORDER := ["combat", "focus", "ammo", "hurt", "worldmap", "search", "move", "interact", "lamp", "inventory", "level", "needs", "save", "exit"]
 const IN_WINDOW := {"worldmap": "worldmap", "search": "loot"}      # hints that belong to an open window
 
 static var muted := false         # test runs start muted (main.gd); tests/t_intro.gd turns hints on for itself
@@ -145,6 +145,7 @@ func wanted() -> Dictionary:
 		if seen("interact") and _on_map > 40.0: out["save"] = true
 		if seen("save") and _near_exit(m, 9): out["exit"] = true
 		if float(p.get("hp", 1)) <= Rules.max_hp(p) * 0.5: out["hurt"] = true
+		if seen("interact") and m.darkness() > 12 and G.count_item(p, "flashlight") > 0 and not bool(G.state.get("lamp_on", false)): out["lamp"] = true
 		if int(p.get("unspent_skill", 0)) > 0 or int(p.get("unspent_perk", 0)) > 0: out["level"] = true
 		var a10: Dictionary = gs.hud._a10
 		for k in ["food", "water", "rest"]:

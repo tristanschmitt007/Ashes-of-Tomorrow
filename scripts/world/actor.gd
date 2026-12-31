@@ -80,7 +80,9 @@ func setup(m, chr: Dictionary, h: Vector2i, placement: Dictionary = {}) -> void:
 	if dead: _set_frame(25)
 
 func _build() -> void:
-	for ch in get_children(): ch.queue_free()
+	for ch in get_children():
+		if not ch.has_meta("keep"): ch.queue_free()      # what the map hung on the figure (the player's light) stays
+	_lamp = null
 	_layers.clear()
 	var sh := _Shadow.new()
 	sh.z_index = -1
@@ -155,6 +157,7 @@ func _build() -> void:
 		var keep := _hand_id                          # a rebuild keeps what was in the hand; _sync_hand() then draws the new thing
 		_hand_id = "-"
 		show_hand(keep)
+		if _lamp_on: show_lamp(true)
 	_bar = _Bar.new()
 	_bar.actor = self
 	_bar.position = Vector2(0, -_frame * 0.78)
@@ -200,6 +203,9 @@ func rebuild() -> void:
 
 # ---------------------------------------------------------------- the thing in the hand
 var _hand_known := false
+var _lamp: Sprite2D                     # a burning flashlight in the other hand (ext/flashlight.gd)
+var _lamp_inf: Dictionary = {}
+var _lamp_on := false
 
 func carried() -> String:
 	## Hand model of what the figure has in its hand: the player, companions and guards carry their weapon openly.
@@ -232,6 +238,46 @@ func show_hand(hid: String) -> void:
 	var k := float(_hand_inf.get("s", 1))
 	_hand.scale = Vector2(1.0 / k, 1.0 / k)
 	_place_hand(_cur_frame)
+
+func show_lamp(on: bool) -> void:
+	## A burning flashlight in the left hand. With a long gun in both hands it lies under the barrel, where that hand is.
+	_lamp_on = on
+	if not on or _hand == null or _trk.is_empty() or dead:
+		if _lamp != null:
+			_lamp.queue_free()
+			_lamp = null
+		return
+	if _lamp != null: return
+	_lamp_inf = Hands.info("lamp")
+	var lf = _trk.get("left")
+	if _lamp_inf.is_empty() or not (lf is Array) or (lf as Array).is_empty(): return
+	_lamp = Sprite2D.new()
+	_lamp.region_enabled = true
+	_lamp.texture = DB.tex("hands/lamp.png")
+	_lamp.modulate = _body.modulate
+	var k := float(_lamp_inf.get("s", 1))
+	_lamp.scale = Vector2(1.0 / k, 1.0 / k)
+	add_child(_lamp)
+	_place_lamp(_cur_frame)
+
+func has_lamp() -> bool:
+	return _lamp != null
+
+func _place_lamp(col: int) -> void:
+	## Where the left hand is, pointing where a long gun would point from this stance: ahead and a little down.
+	var cols := int(_trk.get("cols", XCOL))
+	var i := (facing * cols + (col if col < cols else 0)) * 4
+	var lf: Array = _trk["left"]
+	var g2: Array = _trk.get("gun2", [])
+	if i + 3 >= lf.size() or i + 3 >= g2.size(): return
+	_lamp.position = Vector2(float(lf[i]), float(lf[i + 1])) * 0.1
+	var tile := int(g2[i + 2])
+	var t := float(_lamp_inf["tile"]) * float(_lamp_inf.get("s", 1))
+	_lamp.region_rect = Rect2((tile % Hands.YAWS) * t, (tile / Hands.YAWS) * t, t, t)
+	var front := int(lf[i + 3]) == 1
+	var li := _lamp.get_index()
+	if front and li < _top.get_index(): move_child(_lamp, _top.get_index())
+	elif not front and li > _body.get_index(): move_child(_lamp, _body.get_index())
 
 func _place_hand(col: int) -> void:
 	var cols := int(_trk.get("cols", XCOL))
@@ -325,6 +371,7 @@ func _set_frame(col: int) -> void:
 			_body.region_rect = Rect2((col - XCOL) * _frame * k, facing * _frame * k, _frame * k, _frame * k)
 	if _helm != null or _vest != null: _place_gear(col)
 	if _hand != null and _hand_id != "": _place_hand(col)
+	if _lamp != null: _place_lamp(col)
 
 func play(anim: String, on_done := Callable(), plan: Array = []) -> void:
 	if dead and anim != "death": return

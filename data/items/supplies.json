@@ -87,7 +87,7 @@
 
  "crowbar": {"name": "Crowbar", "type": "misc", "icon": "crowbar", "weight": 2.2, "value": 35, "desc": "Opens crates, doors and negotiations."},
  "geiger_counter": {"name": "Geiger Counter", "type": "tech", "icon": "geiger", "weight": 0.8, "value": 150, "desc": "Clicks when the world is trying to kill you quietly."},
- "flashlight": {"name": "Flashlight", "type": "tech", "icon": "flashlight", "weight": 0.4, "value": 60, "desc": "Hand-crank lamp in a dented tin body. Twenty turns buy a minute of light."},
+ "flashlight": {"name": "Flashlight", "type": "tech", "icon": "flashlight", "weight": 0.4, "value": 60, "desc": "Hand-crank lamp in a dented tin body. Twenty turns buy a minute of light. L or F switches it on and off: you see and hit what the beam shows, and everyone sees you."},
  "sewing_kit": {"name": "Sewing Kit", "type": "misc", "icon": "cloth", "weight": 0.2, "value": 25, "desc": "Bone needles, waxed thread, an awl. Needed for leather and cloth work."},
  "cooking_pot": {"name": "Cooking Pot", "type": "misc", "icon": "soup", "weight": 1.0, "value": 18, "desc": "Dented steel with a wire handle. Needed for anything better than meat on a stick."},
  "bedroll": {"name": "Bedroll", "type": "misc", "icon": "cloth", "weight": 1.8, "value": 40, "desc": "Two blankets and a strip of oilcloth, rolled and tied. Carried, it turns any patch of ground into a decent night's sleep (REST, key T)."},

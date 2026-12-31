@@ -20,6 +20,7 @@
  "tired": {"name": "Tired", "desc": "You need to sleep. Your aim wanders.", "dur": 99999, "mods": {"attr_AGI": -1, "to_hit": -5}, "sv": {"kind": "need"}},
  "encumbered": {"name": "Overloaded", "desc": "Carrying too much.", "dur": 99999, "mods": {"ap": -2}},
  "sneaking": {"name": "Sneaking", "desc": "Moving quietly. Harder to notice, slower to move.", "dur": 99999},
+ "lamp": {"name": "Flashlight on", "desc": "You see what the beam shows, and shoot at it as by day. Everyone else sees you from far off, and sneaking helps little. L or F switches it off.", "dur": 99999},
  "addicted": {"name": "Dependent", "desc": "Your body demands its poison. Bearable while supplied; go without and withdrawal sets in. A few hard days, a Clean Break Tonic or a doctor ends it.", "dur": 99999, "mods": {"attr_WIL": -1},
   "sv": {"kind": "addiction", "price": 90}},
  "infected": {"name": "Infected", "desc": "A wound has gone bad. Needs antibiotics or a hard wash, soon: left alone it reaches the blood.", "dur": 99999, "mods": {"max_hp_pct": -15, "attr_END": -1},

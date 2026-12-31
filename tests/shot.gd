@@ -10,7 +10,7 @@ func _arg(name: String, default := "") -> String:
 func _lineup(m: MapView, spec: String) -> void:
 	## --lineup="sprite:item:facing:column[:hand model];..."  figures standing still in rows of eight around the player,
 	## each with an item in the hand, a facing (0-7) and a column of its sheet: to look at weapons in the hand.
-	## "-" as item = nothing; "a+b" = several items (weapon, helmet, armour).
+	## "-" as item = nothing; "a+b" = several items (weapon, helmet, armour); "lamp" among them = flashlight in the left hand.
 	var i := 0
 	m.player.visible = false
 	for e in spec.split(";"):
@@ -21,8 +21,12 @@ func _lineup(m: MapView, spec: String) -> void:
 		c["sprite"] = f[0]
 		c["eq"] = {}
 		c.erase("tint")
+		var lamp := false
 		if f[1] != "-":
 			for iid in f[1].split("+"):
+				if iid == "lamp":                         # "+lamp": a burning flashlight in the other hand
+					lamp = true
+					continue
 				var it := G.make_item(iid, 1)
 				c["eq"][G.slot_for(it)] = it
 		var a := Actor.new()
@@ -32,6 +36,7 @@ func _lineup(m: MapView, spec: String) -> void:
 		m._ysort.add_child(a)
 		a._sync_hand(true)
 		if f.size() > 4: a.show_hand(f[4])           # a fifth field puts that hand model into the hand (a bottle while drinking)
+		if lamp: a.show_lamp(true)
 		a._set_frame(int(f[3]))
 		a.set_process(false)
 		i += 1
@@ -78,6 +83,11 @@ func _ready() -> void:
 		if _arg("face") != "": m.player.facing = int(_arg("face"))
 		m.player._set_frame(int(_arg("col", "0")))
 		if _arg("col") != "": m.player.set_process(false)
+	if _arg("lamp", "0") == "1":                     # --lamp=1: the player carries a burning flashlight (--face=0..7 turns the figure)
+		if G.count_item(G.player, "flashlight") == 0: G.add_item(G.player, G.make_item("flashlight", 1))
+		G.state["lamp_on"] = true
+		if _arg("face") != "": m.player.facing = int(_arg("face"))
+		m.ext["flashlight"]._sync(true)
 	if _arg("lineup") != "": _lineup(m, _arg("lineup"))
 	if _arg("caravan") != "":      # --caravan=<trader id>:<meet|raid|ambush|camp|fight|road>: a travelling trader's card, roadside camp or fight; road = put the cart on the road (--leg=n)
 		var cv := _arg("caravan").split(":")

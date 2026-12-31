@@ -471,7 +471,7 @@ func can_attack(att: Actor, tgt: Actor) -> String:
 
 func shot_ctx(att: Actor, tgt: Actor, w: Dictionary) -> Dictionary:
 	## Circumstances of an attack for Rules.hit_chance / Rules.roll_damage (the same for previews and real shots).
-	return {"weapon": w, "cover": map.cover_between(att.hex, tgt.hex), "dark": map.darkness(),
+	return {"weapon": w, "cover": map.cover_between(att.hex, tgt.hex), "dark": map.dark_for(att, tgt),
 		"bright": map.def.get("outdoor", true) and map.daylight() > 0.8}
 
 func chance(att: Actor, tgt: Actor, part := "torso") -> int:

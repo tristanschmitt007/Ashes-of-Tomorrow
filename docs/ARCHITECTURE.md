@@ -494,3 +494,23 @@ Written from the headers of `scripts/systems/caravans.gd` and `scripts/world/ext
   edge rows in the rock (`_gen_entrance`, branch `cliff`). The map extension `doorsigns` paints the two digits from
   `assets/decals/digits.png` into the plane of the door, placed by the prop's `sign` in `data/props.json`
   (`at` [x, y, z] in metres from the prop's tile, `h`, `face`, `gap`). Test: `t_borders`.
+
+## 15. The flashlight
+
+`scripts/world/ext/flashlight.gd` is the map extension `flashlight` (`G.mapview.ext["flashlight"]`). The lamp is the
+item `flashlight`; whether it burns is `G.state["lamp_on"]` (saved with the game), the status `lamp` shows it on the
+console. `GameScreen` calls `toggle()` on L and F.
+
+- The light is one `PointLight2D` with a wedge texture made in code, under a node scaled (1, 0.5): that node is the
+  ground plane, so the wedge is turned by the figure's facing as an angle on the ground (`facing * 45` degrees, plus 45
+  for the way the map lies on the screen) and one metre is 67.882 px. `_measure()` walks along the middle of the beam
+  and ends it one metre behind the first opaque tile (`MapView.is_opaque`).
+- `Actor.show_lamp(on)` puts the hand model `lamp` at the `left` track of the figure; it takes the direction of the
+  `gun2` track, so with a long gun in both hands it lies under the barrel. `Actor._build()` now keeps children that
+  carry the meta `keep` (the player's own light) and puts the lamp back after a rebuild.
+- Rules read the lamp only through three functions of `MapView`: `lamp_shines()`, `dark_for(att, tgt)` (the darkness
+  that `Combat.shot_ctx` hands to `Rules.hit_chance`) and `sight_k(a)` (factor on an enemy's sight: 0.75 in the dark,
+  `SEEN` = 1.3 under a burning lamp). `ext/pathing.gd detect()` and `Factions.witnesses()` use them. The lamp counts
+  from darkness 8 (`DARK_FROM`); by day it burns and changes nothing.
+- `MapView.darkness()` reads `"dark": true` of a generated level as 14 (it used to read it as 1).
+- `tests/shot.gd`: `--lamp=1 --face=n` for pictures, `+lamp` among the items of a line-up figure.

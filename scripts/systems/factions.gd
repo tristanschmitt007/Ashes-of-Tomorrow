@@ -457,12 +457,13 @@ static func pardon(f: String) -> bool:
 
 static func witnesses(f: String, team := "") -> Array:
 	## Actors on the map who would tell faction f what the player is doing right now: its own people (and the
-	## people of `team`), awake, who can see the player. Sneaking and darkness shorten how far they see.
+	## people of `team`), awake, who can see the player. Sneaking and darkness shorten how far they see (a burning
+	## flashlight takes the darkness away).
 	var out: Array = []
 	var mv = G.mapview
 	if mv == null or not is_instance_valid(mv) or mv.get("player") == null: return out
 	var pl = mv.player
-	var dark := 0.75 if mv.darkness() > 12 else 1.0
+	var dark := 0.75 if mv.darkness() > 12 and not mv.lamp_shines() else 1.0      # nobody is hidden by the dark under their own lamp
 	var sneak := clampf(1.0 - Rules.skill(G.player, "stealth") / 130.0, 0.15, 1.0) if pl.sneaking else 1.0
 	for a in mv.actors:
 		if a == pl or a.dead or not is_instance_valid(a): continue
@@ -482,7 +483,7 @@ static func caught_by(f: String):
 	if ws.is_empty(): return null
 	var mv = G.mapview
 	if mv.player.sneaking:
-		var miss := clampf(Rules.skill(G.player, "stealth") * 0.7 + (20.0 if mv.darkness() > 12 else 0.0), 0.0, 90.0)
+		var miss := clampf(Rules.skill(G.player, "stealth") * 0.7 + (20.0 if mv.darkness() > 12 and not mv.lamp_shines() else 0.0), 0.0, 90.0)
 		for a in ws:
 			var roll := roll_override if roll_override >= 0.0 else randf() * 100.0
 			if roll >= miss: return a

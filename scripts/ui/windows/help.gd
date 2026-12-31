@@ -59,6 +59,7 @@ func _controls() -> String:
 	t += _keys([
 		["W", "Walk or run. Walking is slower and quieter."],
 		["S", "Sneak on or off (not during a fight)."],
+		["L or F", "Flashlight on or off, if you carry one. It lights your way and gives you away."],
 		["A", "Attack mode: the next click attacks anyone, hostile or not."],
 		["V or Q", "FOCUS: aimed shots at the target under the cursor."],
 		["R", "Reload the weapon in your hands."],
