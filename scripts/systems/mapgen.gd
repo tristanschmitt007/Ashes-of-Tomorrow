@@ -237,10 +237,11 @@ static func _build(rng_seed: int, region_id: String, enc: Dictionary, bare: bool
 	for g in ground: total_w += float(g[1])
 	for gi in range(1, ground.size()):
 		var nz: FastNoiseLite = noise[0] if gi <= 2 else (noise[3] if gi == 3 else noise[1])
-		var th := _quantile(nz, 137.0 * gi, -91.0 * gi, float(ground[gi][1]) / maxf(total_w, 0.001))
+		var sc := 0.8 if gi <= 2 else (0.7 if gi == 3 else 0.45)      # read coarser than the noise is: patches of ten tiles and more, the last ones of five
+		var th := _quantile(nz, 137.0 * gi, -91.0 * gi, float(ground[gi][1]) / maxf(total_w, 0.001), sc)
 		for y in H:
 			for x in W:
-				if nz.get_noise_2d(x + 137.0 * gi, y - 91.0 * gi) > th: fl[y][x] = String(ground[gi][0])
+				if nz.get_noise_2d((x + 137.0 * gi) * sc, (y - 91.0 * gi) * sc) > th: fl[y][x] = String(ground[gi][0])
 	var pool: String = "" if bare else String(BD.get("water", ""))
 	if pool != "" and float(BD.get("water_density", 0.0)) > 0.0:
 		var pth := _quantile(noise[2], 0.0, 0.0, float(BD["water_density"]))
@@ -525,12 +526,12 @@ static func biome_data(region_id: String, enc: Dictionary = {}) -> Dictionary:
 	bd["ground"] = g
 	return bd
 
-static func _quantile(nz: FastNoiseLite, ox: float, oy: float, share: float) -> float:
-	## The noise value that the top `share` of all map tiles lie above.
+static func _quantile(nz: FastNoiseLite, ox: float, oy: float, share: float, sc := 1.0) -> float:
+	## The noise value that the top `share` of all map tiles lie above (the noise read at `sc` times the tile grid).
 	var vals := PackedFloat32Array()
 	vals.resize(W * H)
 	for y in H:
-		for x in W: vals[y * W + x] = nz.get_noise_2d(x + ox, y + oy)
+		for x in W: vals[y * W + x] = nz.get_noise_2d((x + ox) * sc, (y + oy) * sc)
 	vals.sort()
 	return vals[clampi(int((1.0 - clampf(share, 0.0, 0.95)) * W * H), 0, W * H - 1)]
 

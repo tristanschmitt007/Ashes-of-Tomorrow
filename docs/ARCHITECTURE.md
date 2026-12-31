@@ -558,3 +558,33 @@ fights; fights count hexes and action points as before.
   nothing during a fight; a gap between two tiles that touch only at their corners can be passed by a click-walk but
   not with the keys.
 - `tests/shot.gd`: `--keys=x,y` holds the keys until the picture, `--aim=x,y` holds the right button on that hex.
+
+## 17. The ground
+
+- **Where it is made.** `MapView._build_floor()` asks `scripts/world/ground.gd` (`Ground.build`) for the meshes of the
+  whole floor: one mesh per ground and pass, "base" first, then "over", each in `MapView.FLOOR_ORDER` (later lies over
+  earlier). It runs after the extensions are loaded, because outdoors the flora extension knows the land beyond the
+  edge (`ring()`, `floor_at(x, y)`): map and surroundings are built in one go, so a patch of ground crosses the edge of
+  the map without a seam. Nothing else draws ground.
+- **How two grounds meet.** Not along the tile grid. For every ground there is a field over the tiles ("this ground or
+  one above it lies here"), smoothed over five tiles; the upper ground is drawn with that field as vertex alpha and
+  `shaders/floor.gdshader` puts its edge where the field crosses one half, pushed about by noise and by the height of
+  the ground (tufts, single stones) and a little darker along the rim. The edge therefore sits where the tiles meet,
+  rounded, and wanders by up to most of a tile.
+- **What a map author has to know.** Ground is seen as areas. A single tile of another ground mostly disappears in the
+  picture (it still counts for steps, action points and plants); a strip one tile wide (a track, a path, a bed) keeps
+  its place because it weighs more in the smoothing; roads and yards (`Ground.FIRM`) weigh a little more, so what grows
+  beside them stays off them. Laid floors (`MapView.HARD`) keep whole tiles with a clean edge; under a wall the ground
+  from outside runs up to the wall. Water keeps a shore one tile wide.
+- **Tones.** `Ground.tones()` draws the grown grounds of one map towards their common mean colour, by `TONE_K` of the
+  way and never by more than about a sixth; roads, laid floors and water stay as they are and do not count.
+  `MapView.floor_tones` holds the result and sets the `tone` parameter of the floor materials (`DB.floor_mat`). The
+  average colour of each texture is in `data/floor_tones.json`: **run `tools/art_floor_tones.py` again after changing
+  or adding a ground texture** (`t_ground` fails if a texture is missing there).
+- **Generators.** Wilderness (`MapGen._build`) and generated places (`Sites`) lay the grounds of a biome
+  (`data/biomes.json` `ground`: the first is the base) as patches of ten tiles and more; a generated place shows at
+  most three of the other grounds. Maps that a save already holds keep their tiles.
+- **Cost.** The ground of Eisenheim with fourteen tiles of land around it takes about a quarter of a second to build
+  (measured in `t_ground`, which fails above 2.5 s).
+- **Open.** The ground is flat: no slopes, no height. Never looked at on a graphics card, only in software rendering.
+  The maps made by hand were not redrawn for it; where they hold single odd tiles those no longer show.

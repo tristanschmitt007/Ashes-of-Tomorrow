@@ -79,7 +79,6 @@ var _cw := 0
 var _chh := 0
 var _order: Array = []             # chunk indices back to front
 var _low_root: Node2D
-var _floor_root: Node2D
 var _fog: MeshInstance2D
 var _back: Polygon2D
 var _mat_low: ShaderMaterial
@@ -332,6 +331,10 @@ func edge_dist(fx: float, fy: float) -> float:
 	## How many tiles a point lies outside the map (0 inside).
 	return maxf(maxf(-fx, fx - map.w), maxf(maxf(-fy, fy - map.h), 0.0))
 
+func ring() -> int:
+	## How many tiles of land beyond every edge of the map are to be drawn (0: none, the map is indoors).
+	return BORDER if not _ext_ft.is_empty() else 0
+
 func floor_at(x: int, y: int) -> String:
 	## Floor id of any tile, also beyond the edge ("" where there is none).
 	if x < -PAD or y < -PAD or x >= map.w + PAD or y >= map.h + PAD: return ""
@@ -462,11 +465,7 @@ func _build_static() -> void:
 	_back.z_index = -30
 	_back.light_mask = 0      # A39: it lies under the ground everywhere a lamp can reach; lighting the whole screen once more for nothing was a quarter of the light cost
 	map.add_child(_back)
-	_floor_root = Node2D.new()
-	_floor_root.name = "FloraGround"
-	_floor_root.z_index = -20
-	map.add_child(_floor_root)
-	_build_border_floor()
+	# the ground beyond the edge is drawn by MapView._build_floor together with the map's own (see ring())
 	# haze: rings around the map, alpha in the vertex colour
 	var rings := [[FOG0, 0.0], [(FOG0 + FOG1) * 0.5, 0.5], [FOG1, 1.0], [float(BORDER) + 70.0, 1.0]]
 	var verts := PackedVector2Array()
@@ -520,76 +519,6 @@ func _build_static() -> void:
 	_wind = float(WIND.get(map.weather, 0.7))
 	_mat_low.set_shader_parameter("wind", _wind)
 	_mat_tall.set_shader_parameter("wind", _wind)
-
-func _build_border_floor() -> void:
-	## Same soft-edged floor quads as MapView._build_floor, for the ring of tiles outside the map, plus the bleed of
-	## outside ground onto the map's own edge tiles.
-	var w := map.w
-	var h := map.h
-	var prio := {}
-	for i in MapView.FLOOR_ORDER.size(): prio[MapView.FLOOR_ORDER[i]] = i
-	var base := {}
-	var over := {}
-	var ones := [1.0, 1.0, 1.0, 1.0]
-	var cdx := [0, 1, 1, 0]
-	var cdy := [0, 0, 1, 1]
-	for y in range(-BORDER, h + BORDER):
-		for x in range(-BORDER, w + BORDER):
-			var inside := x >= 0 and y >= 0 and x < w and y < h
-			if inside and x > 0 and y > 0 and x < w - 1 and y < h - 1: continue
-			var ft := floor_at(x, y)
-			if ft == "": continue
-			if not inside: _quad(base, ft, x, y, ones)
-			var seen := {}
-			for dy in range(-1, 2):
-				for dx in range(-1, 2):
-					if dx == 0 and dy == 0: continue
-					var nx := x + dx
-					var ny := y + dy
-					if inside and nx >= 0 and ny >= 0 and nx < w and ny < h: continue      # the map blended its own tiles
-					var nt := floor_at(nx, ny)
-					if nt == "" or nt == ft or seen.has(nt) or MapView.HARD.has(nt): continue
-					if int(prio.get(nt, 0)) <= int(prio.get(ft, 0)): continue
-					seen[nt] = true
-					var a := [0.0, 0.0, 0.0, 0.0]
-					for k in 4:
-						var cx: int = x + cdx[k]
-						var cy: int = y + cdy[k]
-						if floor_at(cx - 1, cy - 1) == nt or floor_at(cx, cy - 1) == nt or floor_at(cx - 1, cy) == nt or floor_at(cx, cy) == nt: a[k] = 1.0
-					_quad(over, nt, x, y, a)
-	var order: Array = MapView.FLOOR_ORDER.duplicate()
-	for d in [base, over]:
-		for ft in d:
-			if not order.has(ft): order.append(ft)
-	for d in [base, over]:
-		for ft in order:
-			if not d.has(ft): continue
-			var tex := DB.tex("floors/%s.png" % ft)
-			if tex == null: continue
-			var arr: Array = d[ft]
-			var m := ArrayMesh.new()
-			var arrays := []
-			arrays.resize(Mesh.ARRAY_MAX)
-			arrays[Mesh.ARRAY_VERTEX] = arr[0]
-			arrays[Mesh.ARRAY_TEX_UV] = arr[1]
-			arrays[Mesh.ARRAY_COLOR] = arr[2]
-			m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
-			var mi := MeshInstance2D.new()
-			mi.mesh = m
-			mi.texture = tex
-			mi.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
-			mi.material = DB.floor_mat(ft)
-			_floor_root.add_child(mi)
-
-func _quad(store: Dictionary, ft: String, x: int, y: int, a: Array) -> void:
-	if not store.has(ft): store[ft] = [PackedVector2Array(), PackedVector2Array(), PackedColorArray()]
-	var arr: Array = store[ft]
-	var cs := [Vector2(x, y), Vector2(x + 1, y), Vector2(x + 1, y + 1), Vector2(x, y + 1)]
-	for i in [0, 1, 2, 0, 2, 3]:
-		var p: Vector2 = cs[i]
-		arr[0].append(MapView.w2s(p.x, p.y))
-		arr[1].append(p / 8.0)
-		arr[2].append(Color(1, 1, 1, a[i]))
 
 # ---------------------------------------------------------------- growing
 func _tile_seed(x: int, y: int, salt: int) -> int:

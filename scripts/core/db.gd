@@ -138,6 +138,7 @@ func tex(path: String) -> Texture2D:
 ## Floors whose tile is a built pattern (setts, tiles, boards, plates): the shader must not weave a shifted copy in.
 const FLOOR_GRID := ["asphalt", "asphalt_overgrown", "carpet_red", "cobble", "concrete_cracked", "metal_grate", "metal_plate", "salt_flat",
 	"tiles_clinic", "tiles_dark", "wood_planks", "water", "toxic", "glass_ground"]
+const FLOOR_FIRM := ["concrete", "concrete_cracked", "asphalt", "asphalt_overgrown", "cobble", "tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "metal_grate"]
 var _floor_mats := {}
 var _floor_noise: Texture2D = null
 var _floor_flat: Texture2D = null
@@ -172,8 +173,18 @@ func floor_mat(ft: String) -> ShaderMaterial:
 	var h := tex("floors_h/%s.png" % ft)
 	m.set_shader_parameter("hmap", h if h != null else _floor_flat)
 	m.set_shader_parameter("mix_on", 0.0 if FLOOR_GRID.has(ft) else 1.0)
+	m.set_shader_parameter("edge_k", 0.45 if FLOOR_FIRM.has(ft) else 1.0)      # built ground keeps a straighter edge
 	_floor_mats[ft] = m
 	return m
+
+var _floor_rgb = null
+func floor_rgb() -> Dictionary:
+	## floor -> [red, green, blue]: the average colour of every ground texture (data/floor_tones.json, written by
+	## tools/art_floor_tones.py). MapView tints the grounds of a map towards each other with it.
+	if _floor_rgb == null:
+		var d = read_json("res://data/floor_tones.json", {})
+		_floor_rgb = d.get("tones", {}) if d is Dictionary else {}
+	return _floor_rgb
 
 # ---------------------------------------------------------------- A39: texture cache (docs/PERFORMANCE.md)
 ## World art is loaded when a map asks for it and freed when no node uses it any more. MapView.load_map() calls

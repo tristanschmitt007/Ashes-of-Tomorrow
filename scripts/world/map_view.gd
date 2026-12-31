@@ -4,6 +4,8 @@ extends Node2D
 ## Logical grid: hexes. Hex (c, r) lives in tile (c, r); odd rows are shifted half a tile.
 
 const Facing = preload("res://scripts/systems/facing.gd")
+const Ground = preload("res://scripts/world/ground.gd")
+var floor_tones := {}                      # floor -> Vector3: how this map tints its grounds towards each other (Ground.tones)
 const FLOOR_ORDER := ["tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "metal_grate", "concrete", "concrete_cracked", "asphalt", "asphalt_overgrown", "cobble",
 	"gravel", "rock", "alpine_rock", "glass_ground", "salt_flat", "sand", "sand_wet", "dirt", "farmland", "mud", "swamp_mud", "grass_dry", "heather_ground", "leaf_litter", "forest_floor",
 	"orchard_grass", "grass_lush", "meadow", "moss", "snow", "ash", "rubble", "water", "toxic"]      # A15: biome grounds of tools/art_biome_floors.py (later = bleeds over earlier)
@@ -132,7 +134,6 @@ func load_map(map_id: String, spawn := "default") -> void:
 	_a39_prefetch(saved)      # A39: frees art no map uses any more, loads the big art of this map on worker threads
 	_build_nodes()
 	_build_grids()
-	_build_floor()
 	_build_walls()
 	_build_props(saved)
 	_build_zones()
@@ -140,6 +141,7 @@ func load_map(map_id: String, spawn := "default") -> void:
 	_spawn_actors(saved, spawn)
 	_load_seen(saved)
 	_load_ext()
+	_build_floor()            # after the extensions: flora knows the land beyond the edge
 	DB.tex_end()              # A39
 	var first: bool = not saved.get("visited", false)
 	if not G.state["maps"].has(map_id): G.state["maps"][map_id] = {}
@@ -259,66 +261,44 @@ func _build_grids() -> void:
 			if ft == "" or ft == "water" or ft == "toxic_deep": blocked[y * w + x] = 1
 
 func _build_floor() -> void:
-	var prio := {}
-	for i in FLOOR_ORDER.size(): prio[FLOOR_ORDER[i]] = i
-	var base := {}      # type -> [verts, uvs, cols]
-	var over := {}
-	for y in h:
-		for x in w:
-			var ft: String = floor_type[y * w + x]
-			if ft == "": continue
-			_quad(base, ft, x, y, [1.0, 1.0, 1.0, 1.0])
-			# soft neighbours of higher priority bleed onto this tile. Laid floors (boards, tiles, plate) keep a clean edge:
-			# only under a wall does the ground outside run up to the wall, and the ground under a wall never creeps into
-			# the room beside it.
-			if HARD.has(ft) and _wall_mat(x, y) == "": continue
-			var seen := {}
-			for dy in [-1, 0, 1]:
-				for dx in [-1, 0, 1]:
-					if dx == 0 and dy == 0: continue
-					var nx: int = x + dx
-					var ny: int = y + dy
-					if nx < 0 or ny < 0 or nx >= w or ny >= h: continue
-					var nt: String = floor_type[ny * w + nx]
-					if nt == "" or nt == ft or seen.has(nt) or HARD.has(nt) or _wall_mat(nx, ny) != "": continue
-					if int(prio.get(nt, 0)) <= int(prio.get(ft, 0)): continue
-					seen[nt] = true
-					var a := [0.0, 0.0, 0.0, 0.0]
-					for k in 4:
-						var cx: int = x + [0, 1, 1, 0][k]
-						var cy: int = y + [0, 0, 1, 1][k]
-						for q in [[-1, -1], [0, -1], [-1, 0], [0, 0]]:
-							var tx: int = cx + q[0]
-							var ty: int = cy + q[1]
-							if tx >= 0 and ty >= 0 and tx < w and ty < h and floor_type[ty * w + tx] == nt and _wall_mat(tx, ty) == "": a[k] = 1.0
-					_quad(over, nt, x, y, a)
-	for pass_d in [base, over]:
-		for ft in FLOOR_ORDER:
+	## The ground as meshes, one per floor type and pass (scripts/world/ground.gd). Built after the extensions are
+	## loaded: where the flora extension knows the land beyond the edge, map and surroundings are made in one go, so
+	## that a patch of ground runs across the edge of the map without a seam.
+	for ch in _floor_root.get_children(): ch.queue_free()
+	var fl = ext.get("flora")
+	var ring: int = int(fl.ring()) if fl != null and fl.has_method("ring") else 0
+	var type_at := func(x: int, y: int) -> String:
+		return floor_type[y * w + x] if (x >= 0 and y >= 0 and x < w and y < h) else ""
+	if ring > 0: type_at = fl.floor_at
+	var wall_at := func(x: int, y: int) -> bool:
+		return _wall_mat(x, y) != ""
+	var res: Dictionary = Ground.build(-ring, -ring, w + ring, h + ring, FLOOR_ORDER, HARD, type_at, wall_at)
+	var order: Array = FLOOR_ORDER.duplicate()
+	for pass_d in [res["base"], res["over"]]:
+		for ft in pass_d:
+			if not order.has(ft): order.append(ft)
+	floor_tones = Ground.tones(res["area"], HARD, DB.floor_rgb())
+	for ft in order:
+		if res["base"].has(ft) or res["over"].has(ft): DB.floor_mat(ft).set_shader_parameter("tone", floor_tones.get(ft, Vector3.ONE))
+	for pass_d in [res["base"], res["over"]]:
+		for ft in order:
 			if not pass_d.has(ft): continue
+			var tex := DB.tex("floors/%s.png" % ft)
+			if tex == null: continue
 			var arr: Array = pass_d[ft]
 			var m := ArrayMesh.new()
 			var arrays := []
 			arrays.resize(Mesh.ARRAY_MAX)
-			arrays[Mesh.ARRAY_VERTEX] = PackedVector2Array(arr[0])
-			arrays[Mesh.ARRAY_TEX_UV] = PackedVector2Array(arr[1])
-			arrays[Mesh.ARRAY_COLOR] = PackedColorArray(arr[2])
+			arrays[Mesh.ARRAY_VERTEX] = arr[0]
+			arrays[Mesh.ARRAY_TEX_UV] = arr[1]
+			arrays[Mesh.ARRAY_COLOR] = arr[2]
 			m.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
 			var mi := MeshInstance2D.new()
 			mi.mesh = m
-			mi.texture = DB.tex("floors/%s.png" % ft)
+			mi.texture = tex
 			mi.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 			mi.material = DB.floor_mat(ft)
 			_floor_root.add_child(mi)
-
-func _quad(store: Dictionary, ft: String, x: int, y: int, a: Array) -> void:
-	if not store.has(ft): store[ft] = [[], [], []]
-	var arr: Array = store[ft]
-	var cs := [Vector2(x, y), Vector2(x + 1, y), Vector2(x + 1, y + 1), Vector2(x, y + 1)]
-	for i in [0, 1, 2, 0, 2, 3]:
-		var p: Vector2 = cs[i]
-		arr[0].append(w2s(p.x, p.y))
-		arr[1].append(p / 8.0)
-		arr[2].append(Color(1, 1, 1, a[i]))
 
 func _wall_mat(x: int, y: int) -> String:
 	if x < 0 or y < 0 or x >= w or y >= h: return ""

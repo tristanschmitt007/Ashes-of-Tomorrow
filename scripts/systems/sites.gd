@@ -889,23 +889,48 @@ static func _start(loc_id: String, c: Dictionary, W: int, H: int, attempt: int) 
 	var g: Array = bio["ground"]
 	for e in g: b.soil.append(String(e[0]))
 	if g.size() > 1:
-		var n1 := FastNoiseLite.new()
-		n1.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH; n1.seed = int(b.rng.randi() & 0x7fffffff); n1.frequency = 0.06
-		var n2 := FastNoiseLite.new()
-		n2.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH; n2.seed = int(b.rng.randi() & 0x7fffffff); n2.frequency = 0.11
-		var total := 0.0
-		for e in g: total += float(e[1])
-		var rest := total - float(g[0][1])
-		var t1 := 0.10 + 0.42 * float(g[0][1]) / total
-		for y in H:
-			for x in W:
-				if absf(n1.get_noise_2d(x, y)) <= t1: continue
-				var v := clampf(n2.get_noise_2d(x, y) * 1.4 + 0.5, 0.0, 0.999) * rest
-				for k in range(1, g.size()):
-					v -= float(g[k][1])
-					if v <= 0.0:
-						b.fl[y * W + x] = String(g[k][0])
-						break
+		# The first ground of the biome is the base. Of the others a place shows at most three, each as a few large
+		# patches of its own whose share of the area follows its weight: grounds lie beside each other as areas, not
+		# tile by tile. (Two numbers are drawn from the builder's dice, as before, so that everything placed
+		# afterwards stays where it was.)
+		var s1 := int(b.rng.randi() & 0x7fffffff)
+		var s2 := int(b.rng.randi() & 0x7fffffff)
+		var dice := RandomNumberGenerator.new()
+		dice.seed = s2
+		var cand: Array = range(1, g.size())
+		var chosen: Array = []
+		while chosen.size() < 3 and not cand.is_empty():
+			var sum := 0.0
+			for k in cand: sum += float(g[k][1])
+			var roll := dice.randf() * sum
+			var hit: int = cand[-1]
+			for k in cand:
+				roll -= float(g[k][1])
+				if roll <= 0.0:
+					hit = k
+					break
+			cand.erase(hit)
+			chosen.append(hit)
+		chosen.sort()
+		var total := float(g[0][1])
+		for k in chosen: total += float(g[k][1])
+		var vals := PackedFloat32Array()
+		vals.resize(W * H)
+		for ci in chosen.size():
+			var k: int = chosen[ci]
+			var nz := FastNoiseLite.new()
+			nz.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+			nz.seed = (s1 + 977 * (ci + 1)) & 0x7fffffff
+			nz.frequency = 0.04 if ci < 2 else 0.055
+			nz.fractal_octaves = 2
+			for y in H:
+				for x in W: vals[y * W + x] = nz.get_noise_2d(x, y)
+			var sorted := vals.duplicate()
+			sorted.sort()
+			var share := clampf(float(g[k][1]) / total, 0.0, 0.9)
+			var th: float = sorted[clampi(int((1.0 - share) * W * H), 0, W * H - 1)]
+			for i in W * H:
+				if vals[i] > th: b.fl[i] = String(g[k][0])
 	return {"b": b, "bio": bio}
 
 static func _wild(b: B, bio: Dictionary, skip: Rect2i, mult := 1.0) -> void:

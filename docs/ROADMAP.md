@@ -109,6 +109,7 @@ Three limits stand over everything below:
 | Portraits | Partial | some bosses share the radio portrait |
 | Translation | Open | the game is English only, by decision |
 | Ground from photo scans, compact console, slimmer windows | Done | `tools/art_ph_floors.py`, `tools/art_ui_chrome.py` |
+| Grounds that run into each other | Partial | `scripts/world/ground.gd`, `tools/art_floor_tones.py`, test `t_ground` (33 checks): where two grounds meet they no longer follow the tile grid but fade into each other in a rounded, broken band; the grounds of one map are drawn towards each other in colour (roads, floors and water are left alone); wilderness and generated places lay ground in large patches instead of tile by tile; map and the land beyond its edge are one piece. Open: the ground stays flat; single odd tiles of hand-made maps no longer show; looked at only in software rendering, never on a graphics card. Pictures 63 to 65 (before and after) |
 | Intro slides and one-time tutorial hints | Done | `scripts/ui/intro.gd`, `scripts/systems/hints.gd`, test `t_intro` |
 | Recorded footsteps | Partial | nine surfaces; steps in water have no recording yet |
 | Timed autosave | Done | every five minutes of walking about, besides the one on entering a place; test `t_save` |

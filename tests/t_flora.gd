@@ -158,7 +158,10 @@ func _ready() -> void:
 	# beyond the edge
 	ok(fl.floor_at(-3, 10) != "" and fl.floor_at(m.w + 5, m.h + 5) != "" and fl.floor_at(-fl.BORDER - 1, 0) == "", "ground continues %d tiles past every edge" % fl.BORDER)
 	ok(fl.floor_at(m.w, 27) == String(m.floor_type[27 * m.w + m.w - 1]) and fl.floor_at(m.w + 9, 27) == fl.floor_at(m.w, 27), "the east road runs on beyond the edge")
-	ok(fl._floor_root.get_child_count() > 0 and fl._fog.mesh != null and fl._back != null, "border ground, haze and backdrop exist")
+	var far_ground := false                     # the ground beyond the edge is drawn by the map together with its own
+	for ch in m._floor_root.get_children():
+		if ch is MeshInstance2D and ch.mesh.get_aabb().position.y < -200.0: far_ground = true
+	ok(fl.ring() == fl.BORDER and far_ground and fl._fog.mesh != null and fl._back != null, "border ground, haze and backdrop exist")
 	ok(not m.inside(Vector2i(-1, 5)) and m.is_blocked(Vector2i(m.w, 5)), "the land beyond the edge is not walkable")
 
 	print("SETTING")
@@ -173,7 +176,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	fl.build_all()
 	ok(_signature(fl)[0] == 0 and int(fl.stats()["low"]) + int(fl.stats()["tall"]) == 0, "off: no plants")
-	ok(fl._floor_root.get_child_count() > 0, "off: the ground beyond the edge stays (no black void)")
+	ok(far_ground and m._floor_root.get_child_count() > 0, "off: the ground beyond the edge stays (no black void)")
 	G.settings["flora"] = 2
 	await get_tree().process_frame
 	await get_tree().process_frame
