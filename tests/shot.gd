@@ -213,6 +213,7 @@ func _ready() -> void:
 			sl._process(0.03)
 		for i in 3: m._process(0.1)
 		m._center_cam(true)
+		if _arg("nohud", "0") == "1" and gs.window != null and gs.window.has_method("night_dark"): gs.window.night_dark(0.0, "")      # the camp itself, without the dark over it
 		if m.ext.has("daily"):
 			for c in m.ext["daily"]._party: print("PARTY ", c.id, " ", c.hex, " ", c.rest, " ", c.moving, " ", m.ext["daily"]._party[c]["spot"]["hex"])
 	if _arg("hurt") != "":             # --hurt=<template>:<hits>:<damage>[:dead][:<seconds>];..: people the player has just hit (ext/blood.gd)

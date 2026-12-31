@@ -1,6 +1,6 @@
 extends Node
 ## A night in the open, as it is shown (headless):  godot --headless --path . -- --test=t_sleep
-##  * The pictures exist for both player figures and hold the frames assets/fx/sleep.json names.
+##  * The pictures exist for both player figures and hold the poses the night needs (assets/fx/rest.json).
 ##  * Where the player lies down: on free ground, two metres long, beside the fire and not in it.
 ##  * SLEEP in the rest window: the player walks there, kneels, rolls out the bag, lies down; it gets dark, the hours pass
 ##    under the rules of the window, it gets light at sunrise; then everything is as before and the window is gone.
@@ -73,17 +73,29 @@ func _ready() -> void:
 
 func _test_pictures() -> void:
 	print("pictures")
-	var man: Dictionary = DB.read_json("res://assets/fx/sleep.json", {})
-	var f0 := Vector2(man["frame"][0], man["frame"][1])
-	for id in ["tp_player", "tp_player_f"]:
-		for k in ["sleep_", "bare_", "kneel_"]:
-			var e: Dictionary = man.get(k + id, {})
-			var t := DB.tex("fx/%s%s.png" % [k, id])
-			var fs := f0 * float(e.get("s", man["s"]))
-			ok(t != null and not e.is_empty() and t.get_size() == Vector2(fs.x * int(e["cols"]), fs.y * int(e["rows"])), "%s%s: %s frames" % [k, id, e])
-			if k != "kneel_": ok(int(e.get("cols", 0)) == int(man["sit"]) + int(man["breath"]), "  sitting up to lying, and breath")
-	var b := DB.tex("fx/bedroll.png")
-	ok(b != null and b.get_size() == Vector2(f0.x * int(man["bedroll"]["cols"]), f0.y * 4) * float(man["bedroll"].get("s", man["s"])), "the bag, rolled up to open")
+	const RS := preload("res://scripts/world/restsheet.gd")
+	var want := {"rest_tp_player": {"kneel": [4, 8], "in": [6, 4], "lie": [2, 4], "side": [2, 4], "bare": [7, 4]}, "rest_bedroll": {"roll": [6, 4]}}
+	want["rest_tp_player_f"] = want["rest_tp_player"]
+	for sheet in want:
+		var e: Dictionary = RS.man().get(sheet, {})
+		var t := DB.tex("fx/%s.png" % sheet)
+		ok(t != null and not e.is_empty(), "%s is there" % sheet)
+		if t == null or e.is_empty(): continue
+		var n := 0
+		for pose in want[sheet]:
+			var ps: Array = e["poses"].get(pose, [0, 0, 0])
+			ok(int(ps[1]) == want[sheet][pose][0] and int(ps[2]) == want[sheet][pose][1], "  %s: %d pictures, %d ways" % [pose, int(ps[1]), int(ps[2])])
+			n += int(ps[1]) * int(ps[2])
+		ok(n == (e["cells"] as Array).size() and (e["cells"] as Array).all(func(c): return c[0] + c[2] <= t.get_width() and c[1] + c[3] <= t.get_height() and c[2] > 60 and c[3] > 60), "  %d pictures, all on the sheet" % n)
+
+func _shows(sp: Sprite2D, pose: String) -> bool:
+	## Is it a picture of that pose?
+	const RS := preload("res://scripts/world/restsheet.gd")
+	var sheet := "rest_" + String(p.c["sprite"])
+	for f in 8: for k in RS.count(sheet, pose):
+		var c: Array = RS.cell(sheet, pose, f, k)
+		if sp.region_rect.position == Vector2(c[0], c[1]): return true
+	return false
 
 func _test_night() -> void:
 	print("a night by the fire")
@@ -119,7 +131,7 @@ func _test_night() -> void:
 	for i in 2: await get_tree().process_frame
 	ok(gs.window == null and not m.paused, "the window is gone, the world goes on")
 	ok(sl.phase == "" and is_equal_approx(p.modulate.a, a0) and m.cam.zoom.is_equal_approx(z0), "the player stands as before")
-	ok(m._ysort.get_children().filter(func(n): return n.get_child_count() == 3 and n.get_script() == null and n is Node2D and n.y_sort_enabled and n.get_child(0) is Sprite2D and String((n.get_child(0) as Sprite2D).texture.resource_path).contains("kneel_")).is_empty(), "  the bag is packed")
+	ok(sl._root == null and sl._s.is_empty(), "  the bag is packed")
 	ok(G.count_item(G.player, "bedroll") == 1, "  and still theirs")
 
 func _begin(hour: int, h: int) -> Control:
@@ -174,7 +186,7 @@ func _test_plain() -> void:
 	var w = _begin(21, 2)
 	ok(w.spot["kind"] == "ground", "bare ground")
 	var seen := _run("night")
-	ok(not seen.has("nothing") and not sl._s.has("bag") and String(sl._s["sleeper"].texture.resource_path).contains("bare_"), "no bag is rolled out")
+	ok(not seen.has("nothing") and not sl._s.has("bag") and _shows(sl._s["sleeper"], "bare"), "no bag is rolled out")
 	_run()
 	for i in 2: await get_tree().process_frame
 	gs.open_window("rest")

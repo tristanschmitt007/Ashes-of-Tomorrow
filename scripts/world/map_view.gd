@@ -522,7 +522,7 @@ func _add_prop(pd: Dictionary) -> void:
 				# a cupboard stands against its wall, not in the middle of its tile with a gap behind it
 				var push: Vector2 = Facing.push(Facing.base(String(pd["prop"])), name, x, y, man, func(tx: int, ty: int) -> bool: return _wall_mat(tx, ty) != "")
 				tl += w2s(push.x, push.y)
-			var node := _make_sprite(tex, tl, x, y, size.x, size.y, flat, float(pd.get("zb", 0.0)), k)
+			var node := _make_sprite(tex, tl, x, y, size.x, size.y, flat, float(pd.get("zb", 0.0)), k, _sat_on(String(pd.get("prop", ""))))
 			if pd.has("tint"): node.modulate = Color(pd["tint"])
 			p["node"] = node
 			p["tex"] = tex
@@ -549,9 +549,13 @@ func _add_prop(pd: Dictionary) -> void:
 	if p["node"] != null: stream.cell(x, y)["props"].append(pd["id"])
 	if pd.has("door"): _doors.append(p)
 
-func _make_sprite(tex: Texture2D, tl: Vector2, x: int, y: int, sw: int, sh: int, flat := false, zb := 0.0, k := 1.0) -> CanvasItem:
+static func _sat_on(kind: String) -> bool:
+	return kind.begins_with("bench") or kind.begins_with("bed") and kind != "bedroll" or kind.begins_with("bunk")
+
+func _make_sprite(tex: Texture2D, tl: Vector2, x: int, y: int, sw: int, sh: int, flat := false, zb := 0.0, k := 1.0, far := false) -> CanvasItem:
 	## Sprite whose image top-left is at `tl`. Big footprints are cut into vertical strips with their own
 	## depth keys so that characters in front of either visible face are drawn over the object and others behind it.
+	## far: sorted by the edge away from the camera, for what people sit and lie on: they are drawn over all of it.
 	if flat or (sw == 1 and sh == 1):
 		var s := Sprite2D.new()
 		s.centered = false
@@ -572,6 +576,7 @@ func _make_sprite(tex: Texture2D, tl: Vector2, x: int, y: int, sw: int, sh: int,
 		var wd := mini(24, tw - px)
 		var d := (tl.x + px + wd * 0.5) / 48.0
 		var key := 24.0 * ((2.0 * (x + sw) - d) if d >= d0 else (2.0 * (y + sh) + d)) - 3.0 + zb
+		if far: key = minf(24.0 * ((2.0 * y + d) if d >= float(x - y) else (2.0 * x - d)), 24.0 * (x + y + (sw + sh) * 0.5) - 1.0) + zb
 		var s := Sprite2D.new()
 		s.centered = false
 		s.texture = tex

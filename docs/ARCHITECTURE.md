@@ -681,10 +681,9 @@ fights; fights count hexes and action points as before.
 - **The place** (`find_place()`): free ground two metres long within three steps, beside a fire if one burns within four
   and a half metres: about 1.3 m from it, along its side, and so that neither hides the other on the picture. Tall grass
   under the bag is hidden while it lies there.
-- **Pictures** (`tools/art_sleep.py`, `assets/fx/sleep.json`): `bedroll` (rolled up to open), and for both player figures
-  `kneel_`, `sleep_` (sitting to lying in the bag, then breathing) and `bare_` (the same on bare ground, without a bag).
-  The cover is computed from the body under it. The tool runs the head of `tools/art_tripo_chars.py` for the model, the
-  light and the pose helpers.
+- **Pictures** (section 23): `roll` of the sheet `rest_bedroll` (rolled up to open), and for both player figures `kneel`, `in`
+  (sitting up to lying down in the bag), `lie` (breathing) and `bare` (the same on bare ground, without a bag). Between two
+  pictures both are seen, one melting into the other (`_frame()` takes a broken number).
 - **In the evening** (19:00 to 03:00) the window proposes to sleep until six when the player rests in the open. Everybody
   sets out with a bedroll (`data/backgrounds.json`).
 - **To see it:** `tools/shot.sh out.png --wild=ashlands:7 --at=30,30 --hour=22 --do="give('wood',9);campfire_build()" --sleep=fall:0.2`.
@@ -819,8 +818,18 @@ fights; fights count hexes and action points as before.
   A map with `"own_talk": true` knows only the lines with its own id under `map` (the Registry: nobody down there talks about the sky).
 - **Rain at night:** whoever would lie in the open gets two metres of floor under a roof within 15 hexes (`_roof_bed`) and keeps it till the
   morning; without one it sleeps in the rain. `sky` is attached before `daily`, so the weather is known when people are placed.
-- **Pictures:** `tools/art_sleep.py --only rest` (`sit_<sprite>`, `rest_<sprite>`, listed in `assets/fx/sleep.json`; an entry may have a `foot`
-  and `frame` of its own). A figure without them stays on its feet.
+- **Pictures:** `tools/art_sleep.py` writes one atlas `assets/fx/rest_<sprite>.webp` of cropped cells for each figure and its line in
+  `assets/fx/rest.json` (`{"s", "poses": {name: [first cell, pictures, rows]}, "cells": [[x, y, w, h, left, top]]}`);
+  `scripts/world/restsheet.gd` finds the cell for a pose, a direction and a picture. What the ground, the seat or the bars of a bunk hide is
+  cut away in the picture, and the shadow where somebody touches the ground is part of it. A figure without them stays on its feet.
+  The cloth is simulated over the body (`tools/bedding.py`): an army bag with hood and zip, a lined camp bag, a wool blanket on a
+  straw tick, patchwork on a hide; which one a figure has is `--kind`. After a new figure sheet run the tool again (about ten minutes).
+- **Poses:** on the ground `cross`, `fire`, `warm`, `back`, `doze`; on a bench or chair `seat`, `lean`, `talk`; lying `lie`, `side`, `up` (sitting up in
+  it), `bed`, `bunk`; on the way `down` and `drop`. `Actor.settle(kind, face, at, lift, quick)` slides the figure from where it stood
+  through the pictures on the way to its place; then `_rest_tick()` changes between the pictures of the pose (breath, hands, head).
+  `get_up(true)` goes the same way back, and the first step waits for it; a blow, a fight or free walking ends it at once.
+- **Sorting:** benches, beds and bunks are sorted by the edge away from the camera (`MapView._sat_on()`), so whoever is on them is
+  drawn over all of it. Beds carry people at `BED_LIFT`, bunks on the upper one at `BUNK_LIFT` (metres).
 - **To see it:** `tools/shot.sh out.png --map=eisenheim --at=12,22 --hour=21 --day=4`; a camp at night:
   `--wild=iron_basin:5:hostile:raider_scav*3 --near=campfire:3,5 --peace=1 --hour=23 --day=4`.
 

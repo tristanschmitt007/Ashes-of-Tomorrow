@@ -1,34 +1,33 @@
-"""The pictures of a night beside the fire (scripts/world/ext/sleep.gd): the figure kneels down, a sleeping bag is rolled
-out, the figure sits in it, lies back under the cover and breathes.
+"""How people sit, lie and sleep (scripts/world/restsheet.gd, actor.gd settle(), ext/daily.gd, ext/sleep.gd): the figure
+sits cross-legged, holds its hands to the fire, leans back, talks on a bench, crawls into its bed and breathes there.
 
-usage: python art_sleep.py <glb> <figure id> [--frame 144] [--test] [--only kneel|sleep|bare|bag|sit|lie|rest] [--big 1.2]
-(rest: what everybody but the player needs, sitting and lying, about 5 minutes; lie: only the lying part; --big for figures larger than a man)
-Writes to assets/fx (frames of FW x FH logical px, twice that in the file, the ground point ANCH in each):
-  sleep_<id>.webp   4 rows (the figure sits facing 0, 2, 4, 6: along the tiles), columns SIT_N from sitting up to lying, then BREATH_N
-  bare_<id>.webp    the same without a sleeping bag, on the bare ground
-  kneel_<id>.webp   8 rows (facing), columns: 1 half down, 2..KNEEL_N on the knees, the hands going forward
-  sit_<id>.webp     8 rows (facing), columns SITS: on the ground beside a fire (arms round the knees, hands to the fire, dozing) and on
-                    a seat 45 cm high (upright, leaning on the knees, talking); the ground point is under the hip
-  rest_<id>.webp    4 rows as sleep_, only the BREATH_N columns lying under the cover
-  bedroll.webp      4 rows, columns BAG_N from rolled up to flat and open (no figure; --only bag writes only this)
-and their entries into assets/fx/sleep.json. The poses are built with the arm and finger helpers of art_tripo_chars.py.
+usage: python art_sleep.py <glb> <figure id> [--frame 144] [--kind mummy|camp|blanket|rags] [--big 1.3] [--player] [--bag] [--test cross:0,seat:1]
+Writes one atlas assets/fx/rest_<id>.webp of cropped pictures and its line in assets/fx/rest.json:
+  "s": times larger than on the map, "cells": [x, y, w, h, left, top] (left, top: from the ground point, the hip or the middle of
+  the bag), "poses": {name: [first cell, pictures to move between, rows]}. Cell = first + row * pictures + number; 8 rows: the way it
+  faces, 4 rows: along the tiles only (0, 2, 4, 6), 2 rows: in a bed (0, 6).
+People: GROUND, BENCH, and lie, side, up (sitting up in it), bed, bunk (a blanket in a bed, on the upper bunk). --player: in (sitting up to lying down), lie,
+side, bare (the same without a bag), kneel. --bag: the empty bag of the players, unrolled (rest_bedroll).
+The cloth comes from bedding.py, the arms and fingers from art_tripo_chars.py. What the ground or the seat hides is left out,
+and the shadow where somebody touches it is part of the picture. About 10 minutes for one of the people.
 """
 import sys, os, json, math
 A0 = sys.argv[1:]
 HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(HERE, 'art_tripo_chars.py')).read()
-sys.argv = ['x', A0[0], A0[1], '--frame', A0[A0.index('--frame') + 1] if '--frame' in A0 else '144', '--hands', '--extra']
+def arg(n, d=None): return A0[A0.index(n) + 1] if n in A0 else d
+sys.argv = ['x', A0[0], A0[1], '--frame', arg('--frame', '144'), '--hands', '--extra']
 __file__ = os.path.join(HERE, 'art_tripo_chars.py')
 exec(compile(src[:src.index("\nif HANDS:\n    from mathutils.bvhtree")], 'chars', 'exec'), globals())      # the model, light, camera and pose helpers
 from mathutils.bvhtree import BVHTree
+from scipy import ndimage
 import bmesh
-import random
-TST = '--test' in A0; ONLY = A0[A0.index('--only') + 1] if '--only' in A0 else ''
+sys.path.insert(0, HERE); import bedding as bed
 OUTF = os.path.join(ROOT, 'assets', 'fx')
-FW, FH, ANX, ANY = 176, 144, 88, 92
-BIG = float(A0[A0.index('--big') + 1]) if '--big' in A0 else 1.0      # Oren: a larger bag, and a taller frame when he sits
-if BIG > 1 and ONLY == 'sit': FH, ANY = 176, 124
-SIT_N, BREATH_N, KNEEL_N, BAG_N = 6, 4, 4, 6
+FW, FH, ANX, ANY = 208, 188, 104, 122
+BIG = float(arg('--big', 1.0))                            # Oren: a larger bag
+KIND = arg('--kind', 'mummy')                             # what this one sleeps in
+SEAT_Z = 0.468
 
 # ---- the figure without its backpack: what stands out behind the back is pressed flat, for it lies on it
 B = arm.data.bones
@@ -53,129 +52,43 @@ for m in list(meshes):
 # ---- the ground space: metres, forward x, left y, up z, turned with the figure
 gnd = bpy.data.objects.new('gnd', None); sc.collection.objects.link(gnd); gnd.parent = pivot
 Rg = Matrix((KF, KL, KU)).transposed().to_4x4(); gnd.matrix_local = Rg
-def cloth(name, col, col2, scale=60.0, rough=0.95):
-    mt = bpy.data.materials.new(name); mt.use_nodes = True; nt = mt.node_tree; bs = nt.nodes['Principled BSDF']
-    bs.inputs['Roughness'].default_value = rough
-    if 'Specular IOR Level' in bs.inputs: bs.inputs['Specular IOR Level'].default_value = 0.1
-    tc = nt.nodes.new('ShaderNodeTexCoord'); n1 = nt.nodes.new('ShaderNodeTexNoise'); n1.inputs['Scale'].default_value = 5.0; n1.inputs['Detail'].default_value = 8.0
-    n2 = nt.nodes.new('ShaderNodeTexNoise'); n2.inputs['Scale'].default_value = scale; n2.inputs['Detail'].default_value = 3.0
-    mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.inputs[6].default_value = (*col, 1); mx.inputs[7].default_value = (*col2, 1)
-    rp = nt.nodes.new('ShaderNodeValToRGB'); rp.color_ramp.elements[0].position = 0.38; rp.color_ramp.elements[1].position = 0.66
-    nt.links.new(tc.outputs['Object'], n1.inputs['Vector']); nt.links.new(tc.outputs['Object'], n2.inputs['Vector'])
-    nt.links.new(n1.outputs['Fac'], rp.inputs['Fac']); nt.links.new(rp.outputs['Color'], mx.inputs[0]); nt.links.new(mx.outputs[2], bs.inputs['Base Color'])
-    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.35; bp.inputs['Distance'].default_value = 0.01
-    nt.links.new(n2.outputs['Fac'], bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], bs.inputs['Normal'])
-    return mt
-SHELL = cloth('shell', (0.060, 0.066, 0.040), (0.115, 0.105, 0.060)); LINER = cloth('liner', (0.115, 0.070, 0.042), (0.075, 0.046, 0.030), 90.0)
-PILLOW = cloth('sack', (0.115, 0.095, 0.065), (0.075, 0.060, 0.042), 80.0)
-STRAP = cloth('strap', (0.05, 0.035, 0.02), (0.08, 0.05, 0.03))
-L0, L1, HW = -1.02 * BIG, 1.04 * BIG, 0.37 * BIG                       # the bag: from head to foot, half its width
-
-def grid_obj(name, nx, ny, fn, mat, mat2=None, two=None):
-    """A sheet of cloth from fn(u, v) in 0..1 -> Vector (ground space); two(u, v): True where the lining shows."""
-    vs = [fn(i / (nx - 1), j / (ny - 1)) for i in range(nx) for j in range(ny)]
-    fs = [(i * ny + j, (i + 1) * ny + j, (i + 1) * ny + j + 1, i * ny + j + 1) for i in range(nx - 1) for j in range(ny - 1)]
-    me = bpy.data.meshes.new(name); me.from_pydata([tuple(v) for v in vs], [], fs); me.materials.append(mat)
-    if mat2 is not None: me.materials.append(mat2)
-    for k_, p_ in enumerate(me.polygons):
-        p_.use_smooth = True
-        if two is not None:
-            i, j = divmod(k_, ny - 1)
-            if two((i + 0.5) / (nx - 1), (j + 0.5) / (ny - 1)): p_.material_index = 1
-    o = bpy.data.objects.new(name, me); sc.collection.objects.link(o); o.parent = gnd; o.matrix_parent_inverse = Matrix.Identity(4)
-    return o
-def quilt(x, y): return 0.016 * abs(math.sin(math.pi * (x - L0) / 0.155)) ** 0.5
-random.seed(4); NS = [[random.random() for _ in range(40)] for _ in range(40)]
-def noise(x, y, f=4.0):
-    x = (x + 8) * f; y = (y + 8) * f; i, j = int(x), int(y); a, b = x - i, y - j; a = a * a * (3 - 2 * a); b = b * b * (3 - 2 * b)
-    g = lambda p, q: NS[p % 40][q % 40]
-    return (g(i, j) * (1 - a) + g(i + 1, j) * a) * (1 - b) + (g(i, j + 1) * (1 - a) + g(i + 1, j + 1) * a) * b - 0.5
-def sack():
-    """A stuffed sack for a pillow."""
-    def fn(u, v):
-        a = u * 2 * math.pi; b_ = (v - 0.5) * math.pi; sg = lambda q, e: math.copysign(abs(q) ** e, q)
-        x = 0.135 * sg(math.cos(b_), 0.7) * sg(math.cos(a), 0.75); y = 0.235 * sg(math.sin(b_), 0.8); z = 0.062 * sg(math.cos(b_), 0.7) * sg(math.sin(a), 0.9)
-        w_ = 1 + 0.10 * noise(x + z, y, 9)
-        return Vector((-0.715 * BIG + x * w_, y * w_, 0.115 + z * w_ * 1.2 - 0.02 * math.exp(-(y / 0.09) ** 2)))
-    return grid_obj('sack', 48, 24, fn, PILLOW)
 junk = []
 def drop():
     for o in junk: bpy.data.objects.remove(o, do_unlink=True)
     junk.clear()
+def into(o):
+    sc.collection.objects.link(o); o.parent = gnd; o.matrix_parent_inverse = Matrix.Identity(4); junk.append(o); return o
+def slab(x0, x1, y0, y1, z0, z1):
+    """Something that hides what lies behind it and is not drawn itself."""
+    me = bpy.data.meshes.new('b'); me.from_pydata([(x, y, z) for x in (x0, x1) for y in (y0, y1) for z in (z0, z1)], [], [(0, 1, 3, 2), (4, 6, 7, 5), (0, 4, 5, 1), (2, 3, 7, 6), (0, 2, 6, 4), (1, 5, 7, 3)])
+    into(bpy.data.objects.new('b', me)).is_holdout = True
 
-def bag(p, cover=True):
-    """The empty bag, rolled out as far as p (0 rolled up, 1 flat): the roll lies at the far (foot) end and gets thinner."""
-    ln = L1 - L0; t_ = 0.040; x1 = L0 + 0.24 + (ln - 0.24) * p if p < 1 else L1
-    if p > 0.02 or p >= 1:
-        def lower(u, v):
-            x = L0 + (x1 - L0) * u; y = HW * (2 * v - 1); e = min(1.0, (1 - abs(2 * v - 1)) * 9, u * 14 if p < 1 else min(u, 1 - u) * 16)
-            return Vector((x, y * (1 + 0.03 * noise(x, y, 3)), 0.006 + (t_ + quilt(x, y) + 0.016 * noise(x, y, 7)) * math.sqrt(max(0.0, e))))
-        junk.append(grid_obj('lower', 90, 36, lower, SHELL, LINER, lambda u, v: abs(2 * v - 1) < 0.90 and u > 0.02))
-    if p < 1:                                                      # what is left of it, rolled
-        turns = math.sqrt(max(0.05, (1 - p))); r = 0.045 + 0.095 * turns; n = 80
-        cx = x1 + r * 0.55
-        def roll(u, v):
-            a = u * 2 * math.pi * (1.0 + 2.2 * turns); rr = r * (0.35 + 0.65 * u) if turns > 0.2 else r
-            y = HW * 0.98 * (2 * v - 1); w_ = 1.0 + 0.05 * noise(a, y, 3) + 0.03 * noise(y * 3, a, 5)
-            return Vector((cx - math.sin(a - math.pi) * rr * w_, y, r + 0.004 - math.cos(a - math.pi) * rr * w_ * -1 * -1))
-        junk.append(grid_obj('roll', n * 2, 30, roll, SHELL, LINER, lambda u, v: u < 0.86))
-        for sy in (-0.55, 0.55) if p < 0.02 else ():                # two straps round it while it is tied
-            junk.append(grid_obj('strap', 48, 3, lambda u, v, s_=sy: Vector((cx + math.cos(u * 2 * math.pi) * (r + 0.008), HW * s_ + 0.018 * (2 * v - 1), r + 0.006 + math.sin(u * 2 * math.pi) * (r + 0.008))), STRAP))
-    elif cover:                                                    # flat: the upper half lies on it, its head end folded back
-        fold = L0 + 0.62
-        def upper(u, v):
-            x = fold + (L1 - 0.01 - fold) * u; y = HW * 0.985 * (2 * v - 1); e = min(1.0, (1 - abs(2 * v - 1)) * 7, (1 - u) * 14, 0.45 + u * 9)
-            return Vector((x, y, 0.045 + (0.055 + 1.6 * quilt(x, y) + 0.05 * noise(x, y, 5)) * math.sqrt(max(0.0, e))))
-        junk.append(grid_obj('upper', 80, 36, upper, SHELL, LINER, lambda u, v: u < 0.07))
-
-def cover(edge, lift=0.0, top=0.4):
-    """The upper half of the bag laid over the figure as it lies now, from the feet up to `edge` (x)."""
-    V, T = _world_verts(); G = np.array(gnd.matrix_world.inverted()); V = V @ G[:3, :3].T + G[:3, 3]
-    bvh = BVHTree.FromPolygons([Vector(v) for v in V], [tuple(int(i) for i in t) for t in T])
-    x0, dx_ = edge, 0.02; nx = int((L1 - x0) / dx_) + 1; ny = int(2 * HW / dx_) + 1
-    H = np.zeros((nx, ny))
-    for i in range(nx):
-        for j in range(ny):
-            h_ = bvh.ray_cast(Vector((x0 + i * dx_, -HW + j * dx_, 3.0)), Vector((0, 0, -1)), 6.0)[0]
-            if h_ is not None: H[i, j] = max(0.0, h_.z)
-    from scipy import ndimage
-    H = ndimage.grey_dilation(H, size=(3, 3)); H = np.minimum(H, top); raw = ndimage.grey_dilation(H, size=(3, 3))
-    # the cloth spans from height to height: a tent over the body, then eased
-    y_ = np.linspace(-1, 1, ny); drape = H.copy(); st_ = 1.05 * dx_
-    for _ in range(40):
-        q = np.pad(drape, 1, mode='edge')
-        drape = np.maximum(drape, np.maximum(np.maximum(q[:-2, 1:-1], q[2:, 1:-1]), np.maximum(q[1:-1, :-2], q[1:-1, 2:])) - st_)
-        drape = np.maximum(drape, np.maximum(np.maximum(q[:-2, :-2], q[2:, 2:]), np.maximum(q[2:, :-2], q[:-2, 2:])) - st_ * 1.41)
-    # (at its edge the cloth lies close on the chest and falls off beside it, or one looks into a tunnel)
-    cling = np.clip((np.arange(nx) * dx_) / 0.30, 0, 1)[:, None]; low = np.maximum(0.05, H.max(axis=1, keepdims=True) * np.sqrt(np.clip(1 - (y_[None, :] / 0.86) ** 2, 0, 1)))
-    H = np.maximum(H, drape * cling + np.minimum(drape, low) * (1 - cling))
-    H = ndimage.gaussian_filter(np.maximum(ndimage.gaussian_filter(H, (3.4, 2.2), mode='nearest'), raw), 1.0, mode='nearest')      # (never lower than what lies under it: no toe comes through)
-    H = np.maximum(H, raw)
-    H = np.maximum(H, 0.05) + 0.026 + lift
-    edgef = np.minimum(1.0, (1 - np.abs(y_)) * 7); H = 0.03 + (H - 0.03) * np.sqrt(np.clip(edgef, 0, 1))[None, :]
-    end = np.clip((nx - 1 - np.arange(nx)) * dx_ / 0.10, 0, 1); H = np.maximum(0.02 + (H - 0.02) * np.sqrt(end)[:, None], np.where(raw > 0.07, raw + 0.022, 0))
-    lip = np.maximum(raw[0], 0.045) + 0.006                        # its edge at the head end hangs down on whoever lies there
-    # the foot end is sewn shut: past the toes the cloth goes straight down
-    def fn(u, v):
-        i, j = u * (nx - 1), v * (ny - 1); i0, j0 = min(int(i), nx - 2), min(int(j), ny - 2); a, b_ = i - i0, j - j0
-        h_ = (H[i0, j0] * (1 - b_) + H[i0, j0 + 1] * b_) * (1 - a) + (H[i0 + 1, j0] * (1 - b_) + H[i0 + 1, j0 + 1] * b_) * a
-        x = x0 + (L1 - x0) * u; y = HW * 1.0 * (2 * v - 1)
-        if v <= 0.0 or v >= 1.0: return Vector((x, y, 0.03))          # tucked in at the sides, over a knee or an elbow too
-        if u <= 0.0: return Vector((x + 0.004 - 0.02 * noise(y, x, 6), y, min(h_, lip[j0] * (1 - b_) + lip[j0 + 1] * b_)))
-        if u >= 1.0: return Vector((x + 0.004, y, 0.02))
-        return Vector((x - 0.02 * noise(y, x, 6) * (1 - u), y, h_ + 1.5 * quilt(x, y) * min(1, edgef[j0] + 0.2) + 0.028 * noise(x, y, 6)))
-    junk.append(grid_obj('cover', nx * 2, ny * 2, fn, SHELL, LINER, lambda u, v: u < 0.055))
-    under(edge)
-def under(edge):
-    """What lies under the cover, below the ground or beside the bag is cut away: no toe, robe or pack comes through."""
-    dg = bpy.context.evaluated_depsgraph_get(); gi = gnd.matrix_world.inverted()
+def skin():
+    """The figure as it lies now, in the ground space: vertices and triangles."""
+    V, T = _world_verts(); G = np.array(gnd.matrix_world.inverted()); return V @ G[:3, :3].T + G[:3, 3], np.array([[int(i) for i in t] for t in T])
+FALLEN = {}
+def cover(key, edge, breath=0.0, top=0.40, kind=None, in_bed=False):
+    """The upper half over the figure (reckoned once for each pose)."""
+    kind = kind or KIND
+    if key not in FALLEN: V, T = skin(); FALLEN[key] = bed.fall(kind, V, T, edge, BIG, top=top, bed=in_bed)
+    for o in bed.upper(kind, FALLEN[key], BIG, breath, in_bed): into(o)
+    under(edge + 0.05, FALLEN[key], kind)
+def under(edge, sim, kind):
+    """What lies under the cloth or below the ground is cut away: no toe, robe or pack comes through."""
+    dg = bpy.context.evaluated_depsgraph_get(); gi = gnd.matrix_world.inverted(); sewn = kind in ('mummy', 'camp')
+    P = sim[0]; n, m_ = P.shape[:2]; idx = np.arange(n * m_).reshape(n, m_)
+    q4 = np.stack([idx[:-1, :-1], idx[1:, :-1], idx[1:, 1:], idx[:-1, 1:]], -1).reshape(-1, 4)
+    tree = BVHTree.FromPolygons([Vector(v) for v in P.reshape(-1, 3)], [tuple(int(i) for i in f) for f in q4]); up_ = Vector((0, 0, 1))
     for m in meshes:
         ev = m.evaluated_get(dg); me = bpy.data.meshes.new_from_object(ev, depsgraph=dg); me.transform(gi @ ev.matrix_world)
         co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3)
-        gone = (co[:, 0] > edge + 0.05) | (co[:, 2] < 0.03) | (np.abs(co[:, 1]) > HW - 0.01) & (co[:, 2] < 0.10)
+        gone = co[:, 2] < 0.012
+        gone |= (co[:, 0] > edge + (0.0 if sewn else 0.08)) & ((np.abs(co[:, 1]) < bed.half(kind, co[:, 0], BIG) + (0.07 if sewn else 0.0)) | (co[:, 0] > 0.1))
+        for i in np.flatnonzero((co[:, 0] > edge) & ~gone):
+            p_ = Vector(co[i]); gone[i] = tree.ray_cast(p_ - up_ * 0.035, up_, 1.0)[0] is not None or tree.ray_cast(p_, -up_, 1.0)[0] is not None
         bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table()
         bmesh.ops.delete(bm, geom=[f for f in bm.faces if all(gone[v.index] for v in f.verts)], context='FACES'); bm.to_mesh(me); bm.free()
-        o = bpy.data.objects.new('cut', me); sc.collection.objects.link(o); o.parent = gnd; o.matrix_parent_inverse = Matrix.Identity(4); junk.append(o); m.hide_render = True
+        into(bpy.data.objects.new('cut', me)); m.hide_render = True
 
 # ---- poses
 hipb = arm.pose.bones[hipn]
@@ -215,6 +128,23 @@ def sleeper(p, breath=0.0, bare=False):
             at = sit.lerp(prop, min(1, e * 2)) if e < 0.5 else prop.lerp(lie, (e - 0.5) * 2)
             khand(sd, at, KF * 0.8 - KU * 0.4 - KL * s_ * (0.2 + 0.5 * e), KL * -s_, KU * -0.2 + KL * s_ - KF * 0.5, 'loose')
     return fn
+def on_side(s_=1):
+    """Asleep on the side, the knees drawn up a little, one hand under the head, the other before the chest."""
+    def fn():
+        stand(); kturn(hipn, -88, KL); kturn(hipn, 76 * s_, KF)
+        fr = KL * s_ if (KL * s_).dot(hipb.matrix.to_3x3() @ (hipb.bone.matrix_local.to_3x3().inverted() @ KF)) > 0 else -KL * s_      # where the belly points now
+        for b_, d_ in (('Waist', 8), ('Spine01', 8), ('Head', 10)):
+            kturn(b_, d_ if fr.dot(KL * s_) > 0 else -d_, KU * s_)
+        kmove(W(HIPX, 0, 0.205) - hipb.head)
+        hd_ = pbn['Head'].head - hipb.head; kturn(hipn, -math.degrees(math.atan2(hd_.dot(KL), -hd_.dot(KF))) * -1, KU)                # the head comes to lie on the pillow
+        off = (pbn['Head'].head - ORG).dot(KL) * S; kmove(-KL * (off / S) - fr * (0.05 / S))
+        lo_, up_ = ('L', 'R') if (pbn['R_Upperarm'].head - pbn['L_Upperarm'].head).dot(KU) > 0 else ('R', 'L')
+        kleg(lo_, W(0.74, 0, 0.09) + fr * (0.00 / S), fr + KF * 0.2, KF * 0.6 + fr * 0.7)
+        kleg(up_, W(0.64, 0, 0.17) + fr * (0.10 / S), fr + KF * 0.1, KF * 0.6 + fr * 0.7)
+        khand(lo_, W(-0.62, 0, 0.12) + fr * (0.15 / S), -KF * 0.7 + fr * 0.2, KU, fr + KF * 0.4 - KU * 0.6, 'loose')
+        khand(up_, W(-0.50, 0, 0.10) + fr * (0.22 / S), fr * 0.5 - KU * 0.6 - KF * 0.4, KF, fr * 0.6 + KU * 0.3 + KF * 0.9, 'loose')
+    return fn
+
 def kneeler(p, reach):
     """p: 0 standing, 1 on both knees; reach: how far ahead the hands are."""
     def fn():
@@ -227,25 +157,69 @@ def kneeler(p, reach):
             khand(sd, W(0.10 + 0.25 * e + 0.32 * reach, s_ * (0.26 - 0.04 * e), 0.75 * (1 - e) + 0.20 * e), KF * 0.8 - KU * 0.6, KL * -s_, KL * s_ - KF * 0.4 + KU * 0.1, 'loose')
     return fn
 
-SITS = ['fire', 'warm', 'doze', 'seat', 'lean', 'talk']
-def sitter(how):
-    """On the ground (hip on it, knees drawn up) or on a bench or crate (how = seat, lean, talk)."""
+GROUND = {'cross': 3, 'fire': 3, 'warm': 3, 'back': 2, 'doze': 2, 'down': 2}      # how somebody sits on the ground, and how many pictures it has to move between
+BENCH = {'seat': 3, 'lean': 3, 'talk': 3, 'drop': 2}                               # the same on a bench or chair; down, drop: on the way down
+def sitter(how, k=0):
+    """Pose number k of that way to sit: the hip over the ground point, the hands where they rest."""
     def fn():
-        stand(); high = how in ('seat', 'lean', 'talk')
-        back = {'fire': 14, 'warm': 12, 'doze': 10, 'seat': 4, 'lean': -8, 'talk': 2}[how]
-        kturn(hipn, -back, KL); kmove(W(0, 0, 0.55 if high else 0.135) - hipb.head)
-        w_, s1, hd = {'fire': (24, 16, -12), 'warm': (28, 16, -16), 'doze': (30, 20, 22), 'seat': (6, 4, 0), 'lean': (26, 14, -14), 'talk': (8, 4, -2)}[how]
-        kturn('Waist', w_, KL); kturn('Spine01', s1, KL); kturn('Head', hd, KL)
-        if how == 'talk': kturn('Head', 16, KU)
-        for sd, s_ in (('L', 1), ('R', -1)):
-            if high: kleg(sd, W(0.40 + (0.05 if sd == 'L' else 0), s_ * 0.15, 0.12), KF + KU * 0.7 + KL * s_ * 0.25, KF * 0.9 + KL * s_ * 0.35 - KU * 0.1)
-            else: kleg(sd, W(0.44 - (0.05 if sd == 'L' else 0), s_ * 0.13, 0.12), KU + KF * 0.2 + KL * s_ * 0.18, KF * 0.9 + KL * s_ * 0.3 - KU * 0.12)
-            if how in ('fire', 'doze'): at = W(0.40, s_ * 0.045, 0.36 if how == 'fire' else 0.32); fd = KF * 0.35 - KL * s_ * 0.9 - KU * 0.2; pm = -KF * 0.7 - KL * s_ * 0.2
-            elif how == 'warm': at = W(0.62, s_ * 0.12, 0.44); fd = KF + KU * 0.35; pm = KF * 0.3 - KU
-            elif how == 'seat' or (how == 'talk' and sd == 'L'): at = W(0.33, s_ * 0.17, 0.665); fd = KF - KL * s_ * 0.25; pm = -KU
-            elif how == 'lean': at = W(0.52, s_ * 0.05, 0.60); fd = KF * 0.5 - KU * 0.8 - KL * s_ * 0.2; pm = -KL * s_
-            else: at = W(0.40, s_ * 0.22, 0.90); fd = KF * 0.7 + KU * 0.6; pm = KU * 0.7 + KL * 0.4
-            khand(sd, at, fd, pm, KL * s_ * 0.9 - KU * 0.5 - KF * 0.3, 'loose')
+        stand(); high = how in BENCH; h0_ = (hipb.head - ORG).dot(KU) * S
+        def torso(lean, waist, spine, head, turn=0.0, tilt=0.0):
+            kturn(hipn, lean, KL); kturn('Waist', waist, KL); kturn('Spine01', spine, KL); kturn('Head', head, KL)
+            if turn: kturn('Head', turn * 0.75, KU); kturn('Spine01', turn * 0.25, KU)
+            if tilt: kturn('Head', tilt, KF)
+        def legs(pts):                                             # (ankle x, y, z, pole forward, out, up, toe out, toe down) for the left and the right
+            for sd, s_, (x, y, z, pf, po, pu, to, td) in zip('LR', (1, -1), pts): kleg(sd, W(x, s_ * y, z), KF * pf + KL * s_ * po + KU * pu, KF * (1 - abs(to) * 0.4) + KL * s_ * to - KU * td)
+        def hands(pts):                                            # (x, y, z), fingers along, palm
+            for sd, s_, (at, fd, pm, el) in zip('LR', (1, -1), pts):
+                m_ = lambda v: KF * v[0] + KL * s_ * v[1] + KU * v[2]
+                khand(sd, W(at[0], s_ * at[1], at[2]), m_(fd), m_(pm), m_(el), 'loose')
+        hz = 0.105 if not high else SEAT_Z + 0.088
+        br = (0, 1.5, 0.5)[k]
+        if how == 'cross':                                         # cross-legged, the forearms on the thighs
+            torso(-6, 13 - br, 11 + (4 if k == 2 else 0), -6 + (6 if k == 2 else 0), (0, 24, -10)[k]); kmove(W(-0.02, 0, hz) - hipb.head)
+            legs(((0.27, -0.06, 0.075, 0.55, 1.0, 0.12, -0.9, 0.1), (0.35, -0.02, 0.07, 0.55, 1.0, 0.10, -0.9, 0.1)))
+            a = ((0.36, 0.24, 0.235), (0.6, -0.45, -0.25), (0.15, -0.2, -1.0), (-0.5, 0.8, -0.2))
+            b = ((0.30, 0.05, 0.20), (0.5, -0.8, 0.0), (0.0, -0.2, 1.0), (-0.5, 0.8, -0.2))
+            hands((a, a) if k != 2 else (a, b))
+        elif how == 'fire':                                        # the arms round the knees
+            torso(-10, 22 - br, 14, -14 + (3 if k == 2 else 0), (0, -22, 12)[k], (0, 0, 7)[k]); kmove(W(-0.03, 0, hz) - hipb.head)
+            legs(((0.40, 0.12, 0.10, 0.15, 0.16, 1.0, 0.28, 0.10), (0.46, 0.13, 0.10, 0.15, 0.20, 1.0, 0.34, 0.10)))
+            hands((((0.41, 0.03, 0.335), (0.25, -0.95, -0.15), (-0.8, -0.1, 0.1), (-0.4, 0.8, -0.4)), ((0.44, 0.03, 0.29), (0.25, -0.95, -0.15), (-0.8, -0.1, 0.1), (-0.4, 0.8, -0.4))))
+        elif how == 'warm':                                        # the hands to the flames
+            torso(-4, 22 + (3, 0, 5)[k], 16, -14, (0, 8, 0)[k]); kmove(W(-0.03, 0, hz) - hipb.head)
+            legs(((0.44, 0.17, 0.10, 0.10, 0.42, 1.0, 0.35, 0.10), (0.36, 0.18, 0.10, 0.10, 0.50, 1.0, 0.40, 0.10)))
+            y, z, x = ((0.13, 0.42, 0.56), (0.035, 0.40, 0.50), (0.15, 0.36, 0.60))[k]
+            fd = (0.9, -0.15, 0.35) if k != 1 else (0.95, -0.1, 0.25); pm = (0.35, -0.1, -0.9) if k != 1 else (0.0, -1.0, 0.0)
+            q = ((x, y, z), fd, pm, (-0.3, 0.7, -0.7)); hands((q, q))
+        elif how == 'back':                                        # leaning back on the hands, one leg stretched out
+            torso(-30, 8, 10, 10 + (0, -8)[k], (0, 26)[k]); kmove(W(0.0, 0, hz) - hipb.head)
+            legs(((0.86, 0.13, 0.085, 0.0, 0.35, 1.0, 0.45, -0.75), (0.50, 0.13, 0.10, 0.1, 0.22, 1.0, 0.30, 0.10)))
+            q = ((-0.33, 0.24, 0.075), (-0.75, 0.5, -0.1), (0, 0, -1.0), (-0.9, 0.35, 0.3)); hands((q, q if k == 0 else ((0.26, 0.17, 0.40), (0.8, -0.2, -0.45), (0.0, -0.2, -1.0), (-0.5, 0.8, -0.3))))
+        elif how == 'doze':                                        # asleep over the knees
+            torso(-8, 27 - br * 1.4, 19, 24 - br, 0, 6); kmove(W(-0.03, 0, hz) - hipb.head)
+            legs(((0.40, 0.12, 0.10, 0.15, 0.14, 1.0, 0.28, 0.10), (0.43, 0.12, 0.10, 0.15, 0.18, 1.0, 0.30, 0.10)))
+            hands((((0.37, -0.04, 0.44), (0.2, -1.0, 0.0), (0.0, 0.0, -1.0), (0.1, 1.0, -0.2)), ((0.40, -0.04, 0.47), (0.2, -1.0, 0.0), (0.0, 0.0, -1.0), (0.1, 1.0, -0.2))))
+        elif how == 'down':                                        # stooping, then a hand on the ground
+            torso((38, 16)[k], (18, 14)[k], (10, 10)[k], (-20, -10)[k]); kmove(W((-0.10, -0.10)[k], 0, (0.60, 0.33)[k]) - hipb.head)
+            legs((((0.12, 0.13, 0.11, 0.9, 0.25, 0.5, 0.25, 0.10), (0.02, 0.14, 0.13, 0.9, 0.3, 0.4, 0.25, 0.25)), ((0.30, 0.14, 0.10, 0.4, 0.25, 1.0, 0.25, 0.10), (0.24, 0.15, 0.11, 0.4, 0.3, 1.0, 0.25, 0.10)))[k])
+            kn = ((0.34, 0.17, 0.50), (0.5, -0.2, -0.8), (-0.2, -0.3, -0.9), (-0.6, 0.6, 0.2)); hands((kn, (((-0.02, 0.30, 0.38), (0.2, 0.2, -1.0), (-0.9, 0.0, -0.3), (-0.8, 0.5, 0.2)), ((-0.24, 0.30, 0.08), (0.2, 0.8, -0.3), (0, 0, -1.0), (-0.9, 0.3, 0.3)))[k]))
+        elif how == 'seat':                                        # upright, the hands on the thighs
+            torso(-5, 8 - br, 7, -2 + (0, 0, 10)[k], (0, 28, -6)[k]); kmove(W(-0.02, 0, hz) - hipb.head)
+            legs(((0.40, 0.15, 0.10, 1.0, 0.25, 0.7, 0.32, 0.10), (0.31, 0.17, 0.11, 1.0, 0.32, 0.7, 0.36, 0.13)))
+            a = ((0.29, 0.15, SEAT_Z + 0.185), (0.85, -0.35, -0.1), (0.05, -0.1, -1.0), (-0.6, 0.7, -0.1)); b = ((0.21, 0.13, SEAT_Z + 0.19), (0.7, -0.6, -0.05), (0.05, -0.1, -1.0), (-0.6, 0.7, -0.1)); hands((a, b))
+        elif how == 'lean':                                        # the elbows on the knees, the hands folded
+            torso(12 + (0, 1, -3)[k], 20 - br, 12, -22 + (0, 4, 10)[k], (0, 14, 0)[k]); kmove(W(-0.02, 0, hz) - hipb.head)
+            legs(((0.37, 0.19, 0.10, 1.0, 0.32, 0.7, 0.36, 0.10), (0.33, 0.20, 0.10, 1.0, 0.36, 0.7, 0.40, 0.10)))
+            y = (0.030, 0.030, 0.045)[k]; q = ((0.55, y, SEAT_Z + 0.11 + (0, 0, 0.03)[k]), (0.55, -0.55, -0.5), (0.1, -1.0, 0.2), (-0.5, 0.75, -0.6)); hands((q, q))
+        elif how == 'talk':                                        # turned to the neighbour, one hand speaks
+            torso(-3, 7, 6, -2, (34, 26, 38)[k], (0, 4, -3)[k]); kmove(W(-0.02, 0, hz) - hipb.head)
+            legs(((0.38, 0.17, 0.10, 1.0, 0.35, 0.7, 0.42, 0.10), (0.40, 0.13, 0.10, 1.0, 0.18, 0.7, 0.20, 0.10)))
+            a = ((0.27, 0.16, SEAT_Z + 0.185), (0.85, -0.35, -0.1), (0.05, -0.1, -1.0), (-0.6, 0.7, -0.1))
+            b = (((0.38, 0.12, SEAT_Z + 0.36), (0.8, -0.1, 0.45), (0.1, -0.5, 0.85), (-0.5, 0.6, -0.7)), ((0.34, 0.24, SEAT_Z + 0.44), (0.65, 0.35, 0.65), (0.4, -0.3, 0.8), (-0.4, 0.7, -0.7)), ((0.28, 0.12, SEAT_Z + 0.20), (0.8, -0.4, 0.0), (0.05, -0.1, -1.0), (-0.6, 0.7, -0.1)))[k]; hands((a, b))
+        elif how == 'drop':                                        # half standing, half sitting
+            torso((40, 26)[k], (12, 12)[k], 8, (-24, -16)[k]); kmove(W((-0.04, -0.03)[k], 0, (0.76, 0.62)[k]) - hipb.head)
+            legs(((0.24, 0.15, 0.10, 1.0, 0.25, 0.5, 0.30, 0.10), (0.18, 0.16, 0.11, 1.0, 0.30, 0.5, 0.34, 0.12)))
+            q = ((0.30, 0.17, (0.74, 0.68)[k]), (0.7, -0.3, -0.6), (-0.1, -0.2, -0.9), (-0.7, 0.6, 0.1)); hands((q, q))
     return fn
 
 def setpose(fn, k_):
@@ -253,52 +227,118 @@ def setpose(fn, k_):
     for b in arm.pose.bones: b.matrix_basis = Matrix.Identity(4)
     fn(); arm.location = (-S * ORG.x, -S * ORG.y, 0); arm.rotation_euler = (0, 0, 0); arm.scale = (S, S, S)
     pivot.rotation_euler = (0, 0, -math.radians(k_ * 45) + math.radians(YAW)); kupd()
-def show(fig, pil):
+def show(fig, pad=None):
     for m in meshes: m.hide_render = not fig
-    if pil: junk.append(sack())
+    if pad: into(bed.pillow(pad, BIG)); into(bed.lower(pad, BIG))
 
+# ---- pictures
 sc.render.resolution_x, sc.render.resolution_y = FW * SS, FH * SS
 cam_d.sensor_fit = 'HORIZONTAL'; cam_d.ortho_scale = FW / PX
 cam.location = up * ((ANY - FH / 2) / PX) + right * ((FW / 2 - ANX) / PX) + back * 20
 import tempfile
-tmpf = os.path.join(tempfile.gettempdir(), 'sleep_%s.png' % out_id)
-def shot():
-    sc.render.filepath = tmpf; bpy.ops.render.render(write_still=True); return Image.open(tmpf).convert('RGBA')
-def sheet(name, rows_, cols_, frame):
-    """frame(row, col) prepares the scene. In a test only every other column and row."""
-    im = Image.new('RGBA', (FW * SS * cols_, FH * SS * rows_), (0, 0, 0, 0))
-    for c in range(cols_):
-        for r in range(rows_):
-            if TST and (r % 2 or (c % 2 and c != cols_ - 1 and name[:4] not in ('bedr', 'sit_'))): continue
-            frame(r, c); im.paste(shot(), (c * FW * SS, r * FH * SS)); drop()
-        print(name, c, flush=True)
-    if TST:
-        bg = Image.new('RGBA', im.size, (92, 84, 70, 255)); bg.alpha_composite(im); bg = bg.convert('RGB').resize((im.width // 2, im.height // 2), Image.LANCZOS); bg.save('/tmp/sleep_%s.jpg' % name, quality=88); return
-    os.makedirs(OUTF, exist_ok=True); im.save(os.path.join(OUTF, name + '.webp'), 'WEBP', quality=92, method=4, alpha_quality=100)
-    mp = os.path.join(OUTF, 'sleep.json'); man = json.load(open(mp)) if os.path.exists(mp) else {}
-    man[name] = {'cols': cols_, 'rows': rows_, 's': SS}
-    if [FW, FH] == [176, 144]: man['frame'] = [FW, FH]; man['foot'] = [ANX, ANY]
-    else: man[name].update(frame=[FW, FH], foot=[ANX, ANY])                 # a frame of its own (Actor.settle reads it)
-    man.setdefault('s', SS); man['sit'] = SIT_N; man['breath'] = BREATH_N; man['sits'] = SITS
-    with open(mp, 'w') as fh: json.dump(man, fh, indent=1, sort_keys=True)
-def f_sleep(r, c):
-    p = min(1.0, c / (SIT_N - 1)); br = math.sin(2 * math.pi * (c - SIT_N) / BREATH_N) if c >= SIT_N else 0.0
-    setpose(sleeper(p), r * 2); show(True, True); bag(1.0, False); e = p * p * (3 - 2 * p)
-    cover((0.10 - 0.44 * e) * BIG, 0.007 * br, (0.47 - 0.15 * e) * BIG)
-def f_bare(r, c):
-    p = min(1.0, c / (SIT_N - 1)); br = math.sin(2 * math.pi * (c - SIT_N) / BREATH_N) if c >= SIT_N else 0.0
-    setpose(sleeper(p, br, True), r * 2); show(True, False)
-def f_kneel(r, c):
-    p, q = [(0.5, 0.0), (1.0, 0.0), (1.0, 0.5), (1.0, 1.0)][c]; setpose(kneeler(p, q), r); show(True, False)
-def f_sit(r, c):
-    setpose(sitter(SITS[c]), r); show(True, False)
-def f_rest(r, c): f_sleep(r, c + SIT_N)
-def f_bag(r, c):
-    setpose(stand, r * 2); show(False, c >= BAG_N - 1); bag(c / (BAG_N - 1))
-if ONLY in ('', 'bag'): sheet('bedroll', 4, BAG_N, f_bag)
-if ONLY in ('', 'sleep'): sheet('sleep_' + out_id, 4, SIT_N + BREATH_N, f_sleep)
-if ONLY in ('', 'bare'): sheet('bare_' + out_id, 4, SIT_N + BREATH_N, f_bare)
-if ONLY in ('', 'kneel'): sheet('kneel_' + out_id, 8, KNEEL_N, f_kneel)
-if ONLY in ('sit', 'rest'): sheet('sit_' + out_id, 8, len(SITS), f_sit)
-if ONLY in ('rest', 'lie'): sheet('rest_' + out_id, 4, BREATH_N, f_rest)
-print('done', out_id)
+tmpf = os.path.join(tempfile.gettempdir(), 'rest_%s.png' % out_id)
+def touch(P, face, planes):
+    """The soft dark where something touches the ground or the seat. planes: (height, reach above it, how dark, None or the box x0, x1, y0, y1)."""
+    st = 0.02; n = 150; out = np.zeros((FH * SS, FW * SS), np.float32); yy, xx = np.mgrid[0:FH * SS, 0:FW * SS].astype(np.float32); a = -math.radians(face * 45)
+    for z, reach, dark, lim in planes:
+        q = P[(P[:, 2] > z - 0.12) & (P[:, 2] < z + reach)]
+        if not len(q): continue
+        w_ = 1 - np.clip((q[:, 2] - z) / reach, 0, 1); H = np.zeros((n, n), np.float32); i = (q[:, 0] / st + n / 2).astype(int); j = (q[:, 1] / st + n / 2).astype(int); ok = (i >= 0) & (j >= 0) & (i < n) & (j < n)
+        np.maximum.at(H, (i[ok], j[ok]), w_[ok]); H = ndimage.grey_closing(H, size=(5, 5)); H = np.maximum(ndimage.gaussian_filter(H, 2.6), 0.75 * ndimage.gaussian_filter(H, 5.0))
+        sx = (xx / SS - ANX) / 48; sy = (yy / SS - ANY + z * 58.8) / 24; X, Y = (sx + sy) / 2, (sy - sx) / 2                                   # the map under this point of the picture
+        c, s_ = math.cos(a), math.sin(a); fx = X * c - Y * s_; fy = -(X * s_ + Y * c)                                                      # ahead of the figure and to its left
+        A = ndimage.map_coordinates(H, [fx / st + n / 2, fy / st + n / 2], order=1, cval=0.0) * dark
+        if lim is not None: A *= (fx > lim[0]) & (fx < lim[1]) & (fy > lim[2]) & (fy < lim[3])
+        out = np.maximum(out, A)
+    return np.clip(out * 1.35, 0, 0.62)
+def shot(face, planes):
+    """Renders what is set up; the contact shadow lies under it."""
+    sc.render.filepath = tmpf; bpy.ops.render.render(write_still=True); im = np.asarray(Image.open(tmpf).convert('RGBA'), np.float32) / 255
+    V = []
+    dg = bpy.context.evaluated_depsgraph_get(); gi = np.array(gnd.matrix_world.inverted())
+    for o in [m for m in meshes if not m.hide_render] + [o for o in junk if not o.is_holdout]:
+        me = o.evaluated_get(dg).to_mesh(); co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co); M = gi @ np.array(o.evaluated_get(dg).matrix_world); V.append(co.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]); o.evaluated_get(dg).to_mesh_clear()
+    sh = touch(np.concatenate(V), face, planes) if planes else np.zeros(im.shape[:2], np.float32)
+    a = im[..., 3]; al = a + sh * (1 - a); rgb = im[..., :3] * (a / np.maximum(al, 1e-4))[..., None]
+    return Image.fromarray((np.concatenate([rgb, al[..., None]], -1) * 255 + 0.5).astype(np.uint8), 'RGBA')
+
+FLOOR = (0.0, 0.16, 0.85, None)
+def p_ground(how):
+    def f(face, k): setpose(sitter(how, k), face); show(True); slab(-3, 3, -3, 3, -0.02, 0.0); return [FLOOR]
+    return f
+def p_bench(how):
+    def f(face, k):
+        setpose(sitter(how, k), face); show(True); slab(-3, 3, -3, 3, -0.02, 0.0)
+        if how != 'drop': slab(-0.29, 0.17, -1.5, 1.5, SEAT_Z - 0.05, SEAT_Z - 0.003)
+        return [FLOOR] + ([(SEAT_Z, 0.13, 0.8, (-0.29, 0.17, -0.6, 0.6))] if how != 'drop' else [])
+    return f
+def air(k): return (0.0, 0.016)[k]                        # breathing out and in
+def p_lie(face, k): setpose(sleeper(1.0), face); show(True, KIND); cover('lie', -0.36 * BIG, air(k)); return [FLOOR]
+def p_side(face, k):
+    s_ = 1 if face in (0, 6) else -1                       # the face to the camera
+    setpose(on_side(s_), face); show(True, KIND); cover('side%d' % s_, -0.34 * BIG, air(k), 0.5); return [FLOOR]
+def p_up(face, k): setpose(sleeper(0.0), face); show(True, KIND); cover('up', 0.10 * BIG, 0.0, 0.47); return [FLOOR]
+def p_bed(bars, ladder=False):
+    """Under a blanket on a mattress; the bars at both ends of the bed (post height, rails: metres above the mattress) stand before it."""
+    def f(face, k):
+        setpose(sleeper(1.0), face); show(True); cover('bed', -0.36 * BIG, air(k), 0.40, 'blanket', True)
+        for x, h, rails, w_ in bars:
+            for y in (-0.4, 0.4): slab(x - w_, x + w_, y - w_, y + w_, -0.5, h)
+            for z in rails: slab(x - 0.014, x + 0.014, -0.4, 0.4, z - 0.014, z + 0.014)
+            if len(rails) > 1:
+                for y in (-0.24, -0.08, 0.08, 0.24): slab(x - 0.009, x + 0.009, y - 0.009, y + 0.009, rails[1], rails[0])
+        if ladder:
+            for x in (0.5, 0.8): slab(x - 0.014, x + 0.014, 0.425, 0.62, -0.5, 0.21)
+        return []
+    return f
+def p_in(face, k):
+    p = k / 5.0; e = p * p * (3 - 2 * p); setpose(sleeper(p), face); show(True, KIND); cover('in%d' % k, (0.10 - 0.46 * e) * BIG, 0.0, 0.47 - 0.07 * e); return [FLOOR]
+def p_bare(face, k): setpose(sleeper(min(1.0, k / 5.0), (0, 0, 0, 0, 0, 0, 1.0)[k], True), face); show(True); slab(-3, 3, -3, 3, -0.02, 0.0); return [FLOOR]
+def p_kneel(face, k): setpose(kneeler(*[(0.5, 0.0), (1.0, 0.0), (1.0, 0.5), (1.0, 1.0)][k]), face); show(True); slab(-3, 3, -3, 3, -0.02, 0.0); return [FLOOR]
+def p_roll(face, k):
+    setpose(stand, face); show(False)
+    if k < 5:
+        for o in bed.rolled(KIND, k / 5.0, BIG): into(o)
+    else:
+        show(False, KIND)
+        if 'empty' not in FALLEN: b_ = np.array([[x, y, z] for x in (-0.2, 0.8) for y in (-0.1, 0.1) for z in (0.0, 0.05)], float); FALLEN['empty'] = bed.fall(KIND, b_, np.array([[0, 1, 3], [0, 3, 2], [4, 6, 7], [4, 7, 5], [0, 4, 5], [0, 5, 1], [2, 3, 7], [2, 7, 6], [0, 2, 6], [0, 6, 4], [1, 5, 7], [1, 7, 3]]), -0.40 * BIG, BIG)
+        for o in bed.upper(KIND, FALLEN['empty'], BIG): into(o)
+    return [FLOOR]
+PLAN = [(h, n, 8, p_ground(h)) for h, n in GROUND.items()] + [(h, n, 4, p_bench(h)) for h, n in BENCH.items()] + [('up', 1, 4, p_up), ('lie', 2, 4, p_lie), ('side', 2, 4, p_side), ('bed', 2, 2, p_bed([(-0.92, 0.47, (0.39, 0.11), 0.024), (0.92, 0.21, (0.13, -0.15), 0.024)])),
+                                                                       ('bunk', 2, 2, p_bed([(-0.94, 0.39, (0.31,), 0.025), (0.94, 0.39, (0.31,), 0.025)], True))]
+if '--player' in A0: PLAN = [('kneel', 4, 8, p_kneel), ('in', 6, 4, p_in), ('lie', 2, 4, p_lie), ('side', 2, 4, p_side), ('bare', 7, 4, p_bare)]
+if '--bag' in A0: PLAN = [('roll', 6, 4, p_roll)]
+FACES = {8: list(range(8)), 4: [0, 2, 4, 6], 2: [0, 6]}
+
+if '--test' in A0:                                        # a sheet to look at: these pictures, all their rows
+    want = [q.split(':') for q in arg('--test').split(',')]; rows_ = max(r for h, n, r, f in PLAN if h in [q[0] for q in want]); rows_ = min(rows_, int(arg('--rows', 8)))
+    im = Image.new('RGBA', (FW * SS * len(want), FH * SS * rows_), (92, 84, 70, 255))
+    for c, (h, k) in enumerate(want):
+        n, rr, f = [(n, r, f) for h_, n, r, f in PLAN if h_ == h][0]
+        for r in range(min(rr, rows_)): pl = f(FACES[rr][r], int(k)); im.alpha_composite(shot(FACES[rr][r], pl), (c * FW * SS, r * FH * SS)); drop()
+    im.convert('RGB').save('/tmp/rest_%s.jpg' % out_id, quality=90); print('done', out_id); sys.exit()
+
+cells, poses = [], {}
+for name, n, rr, f in PLAN:
+    poses[name] = [len(cells), n, rr]
+    for face in FACES[rr]:
+        for k in range(n):
+            im = shot(face, f(face, k)); drop(); a = np.asarray(im)[..., 3] > 3; ys, xs = np.flatnonzero(a.any(1)), np.flatnonzero(a.any(0))
+            x0, y0 = max(0, xs[0] - 2), max(0, ys[0] - 2); w_, h_ = (xs[-1] + 3 - x0 + 3) // 4 * 4, (ys[-1] + 3 - y0 + 3) // 4 * 4; cells.append((im.crop((x0, y0, x0 + w_, y0 + h_)), int(x0 - ANX * SS), int(y0 - ANY * SS)))
+    print(name, len(cells), flush=True)
+# side by side on one sheet, the tall ones first
+area = sum(c[0].width * c[0].height for c in cells); W_ = min(4096, max(512, int(math.sqrt(area * 1.05)) // 256 * 256 + 256)); at = [None] * len(cells); x = y = row_h = 0
+for i in sorted(range(len(cells)), key=lambda i: (-cells[i][0].height, -cells[i][0].width)):
+    c = cells[i][0]
+    if x + c.width > W_: x = 0; y += row_h; row_h = 0
+    at[i] = (x, y); x += c.width; row_h = max(row_h, c.height)
+sheet = Image.new('RGBA', (W_, (y + row_h + 3) // 4 * 4), (0, 0, 0, 0))
+for c, p in zip(cells, at): sheet.paste(c[0], p)
+name = 'rest_bedroll' if '--bag' in A0 else 'rest_' + out_id
+os.makedirs(OUTF, exist_ok=True); sheet.save(os.path.join(OUTF, name + '.webp'), 'WEBP', quality=93, method=4, alpha_quality=100)
+import fcntl
+with open(os.path.join(tempfile.gettempdir(), 'rest.lock'), 'w') as lk:
+    fcntl.flock(lk, fcntl.LOCK_EX); mp = os.path.join(OUTF, 'rest.json'); man = json.load(open(mp)) if os.path.exists(mp) else {}
+    man[name] = {'s': SS, 'poses': poses, 'cells': [[*p, c[0].width, c[0].height, c[1], c[2]] for c, p in zip(cells, at)]}
+    with open(mp, 'w') as fh: fh.write('{\n' + ',\n'.join('"%s": %s' % (k, json.dumps(man[k], separators=(',', ':'))) for k in sorted(man)) + '\n}\n')
+print('done', name, sheet.size, len(cells))

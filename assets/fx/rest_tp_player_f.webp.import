@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cyns7avvu7tjp"
-path.bptc="res://.godot/imported/kneel_tp_player_f.webp-db9ea060a17c605a411acd1eb8e36fbb.bptc.ctex"
+uid="uid://gpy5mam2yvbk"
+path.bptc="res://.godot/imported/rest_tp_player_f.webp-fff8bf3d6365b902ba56409a033704b8.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/fx/kneel_tp_player_f.webp"
-dest_files=["res://.godot/imported/kneel_tp_player_f.webp-db9ea060a17c605a411acd1eb8e36fbb.bptc.ctex"]
+source_file="res://assets/fx/rest_tp_player_f.webp"
+dest_files=["res://.godot/imported/rest_tp_player_f.webp-fff8bf3d6365b902ba56409a033704b8.bptc.ctex"]
 
 [params]
 

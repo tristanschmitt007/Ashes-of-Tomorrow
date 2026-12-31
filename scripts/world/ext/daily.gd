@@ -17,7 +17,7 @@ extends Node
 ##  * The player's companions sit down by a fire when the player stops there after dark, and lie down round the player's
 ##    bedroll (ext/sleep.gd calls party_rest, party_settle, party_up); of two or more one stays up.
 ##  * Two people near each other talk now and then: data/smalltalk.json, lines over their heads.
-## The figure sits and lies with Actor.settle() (pictures: tools/art_sleep.py --only rest); one without pictures stands.
+## The figure sits and lies with Actor.settle() (pictures: tools/art_sleep.py); one without pictures stands.
 ## Public: plan_of(actor), entry(actor), state(actor), sleepers(), fires, settle_all(), spoken_to(actor), chatter(),
 ## party_rest(at, dir), party_settle(), party_up(), resting(companion).
 const Survival = preload("res://scripts/systems/survival.gd")
@@ -30,7 +30,7 @@ const NEAR_FIRE := 8                    # hexes between somebody's place and a f
 const AWAY := 56                        # tiles from the player beyond which nobody is seen walking (MapView.FAR: people there stand still)
 const JUMP := 45.0                      # minutes that passed at once: nobody walks, everybody already is where they should be
 const WAKE_K := 0.55
-const SITS := ["fire", "fire", "warm", "warm", "doze"]
+const SITS := ["cross", "cross", "fire", "fire", "warm", "warm", "back", "doze"]
 const CHAIRS := ["seat", "seat", "lean", "talk"]
 const SHELTER := ["rain", "storm", "sandstorm", "radstorm"]
 
@@ -198,7 +198,7 @@ func _lay_out(f: Dictionary) -> void:
 		var mid := Vector2(float(pr["def"]["x"]) + sz.x * 0.5, float(pr["def"]["y"]) + sz.y * 0.5)
 		if mid.distance_to(c) > 3.4: continue
 		for s in bench_seats(pr, c): f["sits"].append(s)
-	for k in [2, 1, 3, 0, 4, 7, 5, 6]:              # the far side of the flames last seen, so filled first from the sides
+	for k in [4, 6, 2, 0, 3, 7, 5, 1]:              # first where the faces are seen, opposite each other, then the gaps
 		var dir := Vector2.from_angle(k * PI / 4.0)
 		var at := c + dir * rad
 		if not _open(at) or not _open(at + dir * 0.3): continue
@@ -286,7 +286,7 @@ func _bed_spot(pr: Dictionary, a) -> Dictionary:
 	var sz: Vector2i = pr["size"]
 	var pd: Dictionary = pr["def"]
 	var mid := Vector2(float(pd["x"]) + sz.x * 0.5, float(pd["y"]) + sz.y * 0.5)
-	var spot := {"at": mid, "face": 0 if sz.x >= sz.y else 6, "low": false, "lift": BED_LIFT, "by": a}
+	var spot := {"at": mid, "face": 0 if sz.x >= sz.y else 6, "low": false, "lift": BUNK_LIFT if String(pd.get("prop", "")).begins_with("bunk") else BED_LIFT, "by": a}
 	var hx := _stand_hex(mid, a)
 	if hx.x < 0:
 		for d in [Vector2(0, 1), Vector2(1, 0), Vector2(0, -1), Vector2(-1, 0)]:
@@ -295,7 +295,8 @@ func _bed_spot(pr: Dictionary, a) -> Dictionary:
 	if hx.x < 0: return {}
 	spot["hex"] = hx
 	return spot
-const BED_LIFT := 0.42
+const BED_LIFT := 0.47                   # the top of the mattress; of a bunk the upper one
+const BUNK_LIFT := 1.39
 
 func _wet(hx: Vector2i) -> bool:
 	var sky = map.ext.get("sky")
@@ -481,7 +482,7 @@ func settle_all() -> void:
 		if _free(a): _place(a)
 
 func _place(a) -> void:
-	if a.rest != "" or _st[a]["state"] != "": _wake(a)
+	if a.rest != "" or _st[a]["state"] != "": _wake(a, false)
 	var t := target(a)
 	_st[a]["i"] = _index(_st[a]["list"])
 	if t.is_empty(): return
@@ -491,7 +492,7 @@ func _place(a) -> void:
 	if map.hex_dist(a.hex, hx) > there and map.inside(hx):
 		var to: Vector2i = hx if (not map.is_blocked(hx) and (not map.occ.has(hx) or map.occ[hx] == a)) else map.free_hex_near(hx)
 		if map.hex_dist(to, hx) <= 3: a.teleport(to)
-	if map.hex_dist(a.hex, hx) <= maxi(1, there): _arrive(a, t)
+	if map.hex_dist(a.hex, hx) <= maxi(1, there): _arrive(a, t, true)
 
 func _arrivals() -> void:
 	## Somebody whose "if" came true while the player was here does not appear out of the air: with "arrive": [x, y] in the
@@ -517,14 +518,15 @@ func _aim(a, t: Dictionary) -> void:
 	a.home = t["hex"]
 	a.def["wander"] = int(t.get("r", 0))
 
-func _arrive(a, t: Dictionary) -> void:
+func _arrive(a, t: Dictionary, quick := false) -> void:
+	## quick: it sits or lies there already when it is first seen.
 	var s: Dictionary = _st[a]
 	s["state"] = String(t["do"])
 	s["spot"] = t
 	s["t"] = randf_range(5.0, 14.0)
 	match String(t["do"]):
 		"sleep":
-			if a.settle("lie", int(t["face"]), t["at"], float(t.get("lift", 0.0))):
+			if a.settle("lie", int(t["face"]), t["at"], float(t.get("lift", 0.0)), quick):
 				a.c["asleep"] = true
 				s["m"] = 0.0
 				if t.get("low", false): _part_grass(a, t["at"], int(t["face"]))
@@ -532,15 +534,15 @@ func _arrive(a, t: Dictionary) -> void:
 			var set_: Array = SITS if t.get("low", false) else CHAIRS
 			var k: String = set_[randi() % set_.size()]
 			if t["do"] == "watch" and k == "doze": k = "fire"
-			if t.has("at"): a.settle(k, int(t["face"]), t["at"], 0.0)
+			if t.has("at"): a.settle(k, int(t["face"]), t["at"], 0.0, quick)
 			if t.get("low", false) and t.has("at"): _part_grass(a, t["at"], int(t["face"]))
 		_:
 			if t.has("look"): a.face_to(t["look"])
 			elif int(t.get("face", -1)) >= 0 and int(t.get("r", 0)) == 0: a.turn_to(int(t["face"]))
 
-func _wake(a) -> void:
+func _wake(a, soft := true) -> void:
 	a.c.erase("asleep")
-	if a.rest != "": a.get_up()
+	if a.rest != "": a.get_up(soft and not a.hostile_now)
 	_leave(a)
 	_st[a]["state"] = ""
 
@@ -773,18 +775,18 @@ func party_settle() -> void:
 		var hx: Vector2i = _party[a]["spot"]["hex"]
 		if a.moving: a.stop()
 		if a.hex != hx and not map.is_blocked(hx) and not map.occ.has(hx): a.teleport(hx)
-		_party_down(a)
+		_party_down(a, true)
 
-func _party_down(a) -> void:
+func _party_down(a, quick := false) -> void:
 	var sp: Dictionary = _party[a]["spot"]
-	if a.settle("lie" if _party[a]["do"] == "sleep" else "fire", int(sp["face"]), sp["at"], 0.0) and sp.get("low", false):
+	if a.settle("lie" if _party[a]["do"] == "sleep" else (["cross", "fire", "warm"][randi() % 3] if sp.get("low", false) else "lean"), int(sp["face"]), sp["at"], 0.0, quick) and sp.get("low", false):
 		if not _hid.has(a): _part_grass(a, sp["at"], int(sp["face"]))
 
 func party_up() -> void:
 	_party_bed = false
 	for a in _party:
 		if is_instance_valid(a):
-			a.get_up()
+			a.get_up(true)
 			_leave(a)
 	_party = {}
 

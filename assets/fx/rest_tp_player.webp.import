@@ -2,16 +2,17 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://biwqgq611356m"
-path="res://.godot/imported/sit_tp_villager_f.webp-2a8046d22a2eee0163d35b807454f677.ctex"
+uid="uid://clc0tydltuuqw"
+path.bptc="res://.godot/imported/rest_tp_player.webp-9c10562b36ab6b9eb60ba9cb51ff1206.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
-source_file="res://assets/fx/sit_tp_villager_f.webp"
-dest_files=["res://.godot/imported/sit_tp_villager_f.webp-2a8046d22a2eee0163d35b807454f677.ctex"]
+source_file="res://assets/fx/rest_tp_player.webp"
+dest_files=["res://.godot/imported/rest_tp_player.webp-9c10562b36ab6b9eb60ba9cb51ff1206.bptc.ctex"]
 
 [params]
 

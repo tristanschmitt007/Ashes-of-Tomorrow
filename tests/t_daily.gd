@@ -7,6 +7,7 @@ extends Node
 ##  * Two near each other talk, each conversation once a day. Far away nobody walks: they are simply where they should be.
 ##  * Companions sit by the fire after dark and sleep round the player's bag.
 ##  * Eisenheim: everybody of data/daily.json finds their place at any hour; a caravan has a fire and sleeps by it.
+const RS := preload("res://scripts/world/restsheet.gd")
 var main
 var fails := 0
 var gs: GameScreen
@@ -72,6 +73,7 @@ func _ready() -> void:
 	await _test_own()
 	await _test_rain_and_arrival()
 	await _test_rain_at_night()
+	await _test_movement()
 	await _test_far()
 	await _test_party()
 	await _test_eisenheim()
@@ -207,6 +209,50 @@ func _test_rain_at_night() -> void:
 	for x in ns: d._st[x].erase("roof_bed"); d._place(x)
 	ok(ns.filter(func(x): return x.rest == "lie" and not sky.open_at(x.hex)).size() == 2, "entering the map in the rain: asleep under the roof at once")
 
+func _test_movement() -> void:
+	print("sitting down, moving, getting up")
+	var full := {"cross": 8, "fire": 8, "warm": 8, "back": 8, "doze": 8, "down": 8, "seat": 4, "lean": 4, "talk": 4, "drop": 4, "up": 4, "lie": 4, "side": 4, "bed": 2, "bunk": 2}
+	for sheet in RS.man():
+		if not RS.has(sheet, "cross"): continue
+		var e: Dictionary = RS.man()[sheet]
+		var t := DB.tex("fx/%s.png" % sheet)
+		ok(t != null and full.keys().all(func(q): return RS.count(sheet, q) >= (1 if q == "up" else 2) and int(e["poses"][q][2]) == full[q]) and (e["cells"] as Array).all(func(c): return c[0] + c[2] <= t.get_width() and c[1] + c[3] <= t.get_height()), "%s: %d pictures" % [sheet, (e["cells"] as Array).size()])
+	await _enter("t_daily_m", _field("t_daily_m", [{"id": "c", "prop": "campfire", "x": 12, "y": 12}, {"id": "b", "prop": "bed", "x": 4, "y": 4}, {"id": "k", "prop": "bunk", "x": 8, "y": 4}, {"id": "s", "prop": "bench", "x": 20, "y": 10}],
+		[{"tpl": "traveller_m", "id": "g1", "x": 14, "y": 12, "daily": [[0, "stand", 14, 12]]}]), 12.0)
+	var a := _who("g1")
+	var stood := a.position
+	ok(a.settle("cross", 4, Vector2(13.7, 12.5)) and a._rpose == "down" and (a.position + a._rest.position).distance_to(stood) < 3.0, "it goes down from where it stood (%s)" % a._rpose)
+	var seen := {}
+	for i in 40:
+		a._process(0.05)
+		seen[a._rpose] = true
+	ok(a._rpose == "cross" and seen.has("down") and (a.position + a._rest.position).distance_to(MapView.w2s(13.7, 12.5)) < 1.0, "and sits on the ground")
+	seen = {}
+	for i in 400:
+		a._process(0.1)
+		seen[a._rk] = true
+	ok(seen.size() == RS.count("rest_" + String(a.c["sprite"]), "cross"), "it moves a little now and then (%s)" % [seen.keys()])
+	a.get_up(true)
+	ok(a.rest == "" and a._rising and not a._body.visible, "on the way up")
+	a.walk([a.hex + Vector2i(1, 0)])
+	a._process(0.05)
+	ok(a._rising and a.moving, "  the first step waits for it")
+	for i in 30: a._process(0.05)
+	ok(not a._rising and a._body.visible and a._rest == null, "up and walking")
+	for i in 40: a._process(0.05)
+	a.settle("lie", 0, Vector2(5.0, 4.5), d.BED_LIFT, true)
+	ok(a._rpose == "bed" and a._ra.visible, "in a bed at once")
+	a.settle("lie", 0, Vector2(9.0, 4.5), d.BUNK_LIFT, true)
+	a._process(0.7); a._process(0.7)
+	ok(a._rpose == "bunk", "on the upper bunk (%s)" % a._rpose)
+	a.play("hit")
+	ok(a.rest == "" and not a._rising and a._body.visible, "who is hit is on their feet at once")
+	for pid in ["b", "k", "s"]:
+		var nd: Node2D = m.props[pid]["node"]
+		var pd: Dictionary = m.props[pid]["def"]
+		var mid := MapView.w2s(float(pd["x"]) + 1.0, float(pd["y"]) + 0.5).y
+		ok(nd.get_children().all(func(q): return q.position.y <= mid + 1.0), "%s is drawn before whoever is on it" % pd["prop"])
+
 func _test_rain_and_arrival() -> void:
 	print("rain, and somebody new")
 	G.set_flag("t_daily_come", false)
@@ -283,7 +329,7 @@ func _test_party() -> void:
 			if i % 8 == 0: d._process(0.4)
 			if sl.phase == "night" or sl.phase == "": break
 		var rests: Array = folk.map(func(a): return a.rest)
-		ok(rests.count("lie") == 1 and rests.count("fire") == 1, "the player sleeps: one lies down, one sits up (%s)" % [rests])
+		ok(rests.count("lie") == 1 and rests.filter(func(q): return q in d.SITS).size() == 1, "the player sleeps: one lies down, one sits up (%s)" % [rests])
 		var bag: Vector2 = sl.place.get("at", Vector2.ZERO)
 		ok(folk.all(func(a): return a.rest == "" or not d._across(a._rest_at[1], a.rest == "lie", int(a._rest_at[0]), bag, int(sl.place["dir"]))), "  beside the player's bag, not on it")
 		for i in 3000:
