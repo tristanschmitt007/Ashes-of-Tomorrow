@@ -376,6 +376,10 @@ static func _build(rng_seed: int, region_id: String, enc: Dictionary, bare: bool
 		_scatter(ctx, rng, noise[3], _table(ctx, BD.get("bushes", [])), int(float(BD.get("bush_density", 0.0)) * area), 0.30, false)
 		_scatter(ctx, rng, null, _table(ctx, BD.get("rocks", [])), int(float(BD.get("rock_density", 0.0)) * area), 0.0, false)
 		_scatter(ctx, rng, null, _table(ctx, BD.get("decals", [])), int(float(BD.get("decal_density", 0.0)) * area), 0.0, false)
+		for e in Lakes.banks(lakes, rng_seed, BD.get("banks", [])):
+			ctx["n"] = int(ctx["n"]) + 1
+			e["id"] = "g%d" % int(ctx["n"])
+			props.append(e)
 		var placed := 0
 		var tries := 0
 		var junk_n := int(B["junk_n"]) * (2 if DB.biomes.is_empty() else 1) / 2      # rocks come from the biome now

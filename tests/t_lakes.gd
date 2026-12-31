@@ -52,6 +52,11 @@ func _test_wild() -> Dictionary:
 	print("wilderness")
 	var found := {}
 	var on_trail: Array = []; var on_prop: Array = []; var cut: Array = []
+	var reeds := 0
+	var banks := {}
+	for bid in DB.biomes:
+		if DB.biomes[bid] is Dictionary:
+			for e in (DB.biomes[bid] as Dictionary).get("banks", []): banks[String(e[0])] = true
 	var maps := 0; var with := 0; var want := 0.0
 	var seeds := 12
 	for a in OS.get_cmdline_user_args():
@@ -77,6 +82,9 @@ func _test_wild() -> Dictionary:
 				var sz: Vector2i = MapGen.prop_size(String(p["prop"]), int(p.get("r", 0)))
 				for dy in sz.y:
 					for dx in sz.x:
+						if banks.has(String(p["prop"])) and not bool(p.get("solid", true)) and String(lt.get(Vector2i(int(p["x"]), int(p["y"])), "")) == ",":      # cattails at the water's edge ("banks" in data/biomes.json)
+							reeds += 1
+							continue
 						if lt.has(Vector2i(int(p["x"]) + dx, int(p["y"]) + dy)): on_prop.append("%s:%d %s" % [rid, s, p["prop"]])
 			var reach := MapGen.flood(blocked, sp)
 			for e in d["exits"]:
@@ -90,6 +98,7 @@ func _test_wild() -> Dictionary:
 	ok(with >= int(want * 0.55), "lakes come up (%d of %d wild maps, %.0f wanted)" % [with, maps, want])
 	ok(found.size() >= mini(8, DB.manifests["lakes"].size()), "and different ones (%d)" % found.size())
 	ok(on_trail.is_empty(), "never on the spawn or the meeting point %s" % [on_trail])
+	ok(reeds >= 5, "cattails grow at the banks where the biome has them (%d)" % reeds)
 	ok(on_prop.is_empty(), "nothing stands in them %s" % [on_prop.slice(0, 5)])
 	ok(cut.is_empty(), "no way out is cut off %s" % [cut])
 	return found

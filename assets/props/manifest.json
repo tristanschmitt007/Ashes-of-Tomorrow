@@ -347,6 +347,18 @@
 "height": 1.16,
 "s": 2
 },
+"bush_copperleaf": {
+"anchor": [
+48.0,
+74.0
+],
+"size": [
+1,
+1
+],
+"height": 0.97,
+"s": 2
+},
 "bush_dead_thorn": {
 "anchor": [
 48.0,
@@ -441,6 +453,18 @@
 1
 ],
 "height": 1.89,
+"s": 2
+},
+"bush_juniper_low": {
+"anchor": [
+108.0,
+84.0
+],
+"size": [
+1,
+1
+],
+"height": 0.86,
 "s": 2
 },
 "bush_rosehip": {
@@ -549,6 +573,18 @@
 1
 ],
 "height": 2.2,
+"s": 2
+},
+"bush_winterberry": {
+"anchor": [
+102.0,
+153.0
+],
+"size": [
+1,
+1
+],
+"height": 2.06,
 "s": 2
 },
 "campfire": {
@@ -2699,6 +2735,30 @@
 "height": 8.0,
 "s": 2
 },
+"g_bracken": {
+"anchor": [
+79.0,
+64.0
+],
+"size": [
+1,
+1
+],
+"height": 0.61,
+"s": 2
+},
+"g_bunchgrass": {
+"anchor": [
+48.0,
+68.0
+],
+"size": [
+1,
+1
+],
+"height": 0.95,
+"s": 2
+},
 "g_bush_berry": {
 "anchor": [
 64,
@@ -2757,6 +2817,18 @@
 1
 ],
 "height": 1.62,
+"s": 2
+},
+"g_cattails": {
+"anchor": [
+102.0,
+133.0
+],
+"size": [
+1,
+1
+],
+"height": 1.95,
 "s": 2
 },
 "g_dead_broken": {
@@ -2951,6 +3023,18 @@
 "height": 5.0,
 "s": 2
 },
+"g_teasel": {
+"anchor": [
+69.0,
+90.0
+],
+"size": [
+1,
+1
+],
+"height": 1.15,
+"s": 2
+},
 "g_terminal": {
 "anchor": [
 55,
@@ -2985,6 +3069,18 @@
 1
 ],
 "height": 0.7,
+"s": 2
+},
+"g_yucca": {
+"anchor": [
+87.0,
+104.0
+],
+"size": [
+1,
+1
+],
+"height": 1.7,
 "s": 2
 },
 "gate_big_closed": {
@@ -3429,6 +3525,30 @@
 1
 ],
 "height": 1.86,
+"s": 2
+},
+"log_fallen": {
+"anchor": [
+193.0,
+119.0
+],
+"size": [
+2,
+1
+],
+"height": 1.42,
+"s": 2
+},
+"log_fallen_b": {
+"anchor": [
+179.0,
+136.0
+],
+"size": [
+1,
+2
+],
+"height": 1.42,
 "s": 2
 },
 "machine_press": {
@@ -5675,6 +5795,18 @@
 "height": 8.0,
 "s": 2
 },
+"tree_birch_winter": {
+"anchor": [
+281.0,
+718.0
+],
+"size": [
+1,
+1
+],
+"height": 11.31,
+"s": 2
+},
 "tree_dead": {
 "anchor": [
 120.5,
@@ -5747,6 +5879,42 @@
 "height": 6.0,
 "s": 2
 },
+"tree_fir_wind": {
+"anchor": [
+267.0,
+541.0
+],
+"size": [
+1,
+1
+],
+"height": 8.61,
+"s": 2
+},
+"tree_fir_young": {
+"anchor": [
+106.0,
+270.0
+],
+"size": [
+1,
+1
+],
+"height": 4.56,
+"s": 2
+},
+"tree_fir_young_b": {
+"anchor": [
+118.0,
+275.0
+],
+"size": [
+1,
+1
+],
+"height": 4.56,
+"s": 2
+},
 "tree_joshua": {
 "anchor": [
 102.0,
@@ -5805,6 +5973,18 @@
 1
 ],
 "height": 9.16,
+"s": 2
+},
+"tree_oak_winter": {
+"anchor": [
+423.0,
+776.0
+],
+"size": [
+1,
+1
+],
+"height": 12.22,
 "s": 2
 },
 "tree_pine": {
@@ -5867,6 +6047,30 @@
 "height": 3.02,
 "s": 2
 },
+"tree_snag": {
+"anchor": [
+211.0,
+408.0
+],
+"size": [
+1,
+1
+],
+"height": 6.09,
+"s": 2
+},
+"tree_snag_b": {
+"anchor": [
+215.0,
+389.0
+],
+"size": [
+1,
+1
+],
+"height": 6.09,
+"s": 2
+},
 "tree_spruce": {
 "anchor": [
 152.0,
@@ -5877,6 +6081,18 @@
 1
 ],
 "height": 11.0,
+"s": 2
+},
+"tree_spruce_black": {
+"anchor": [
+249.0,
+769.0
+],
+"size": [
+1,
+1
+],
+"height": 13.08,
 "s": 2
 },
 "tree_spruce_sick": {

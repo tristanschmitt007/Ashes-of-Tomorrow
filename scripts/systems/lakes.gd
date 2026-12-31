@@ -79,3 +79,36 @@ static func place(rng_seed: int, conf: Dictionary, w: int, h: int, free: Callabl
 			break
 		if not found: fails += 1
 	return out
+
+static func banks(lakes: Array, rng_seed: int, table: Array) -> Array:
+	## Plants at the water's edge, in tufts of a few tiles: [{"prop", "x", "y", "solid": false}]. table: "banks" of data/biomes.json
+	## ([[prop, weight]..]); only for banks whose picture has no reeds of its own. They stand on bank tiles, where nothing else does.
+	var out: Array = []
+	var man: Dictionary = DB.manifests.get("props", {})
+	var kinds: Array = []
+	var total := 0.0
+	for e in table:
+		if not man.has(String(e[0])): continue
+		kinds.append(e)
+		total += float(e[1])
+	if kinds.is_empty(): return out
+	var rng := RandomNumberGenerator.new()
+	var nz := FastNoiseLite.new()
+	nz.seed = rng_seed & 0x7fffffff
+	nz.frequency = 0.23
+	for l in lakes:
+		rng.seed = hash("banks:%d:%d:%d" % [rng_seed, int(l["x"]), int(l["y"])])
+		var shape := plan(String(l["id"]), int(l["x"]), int(l["y"]))
+		for t: Vector2i in shape:
+			if shape[t] != ",": continue
+			var wet := false
+			for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+				if String(shape.get(t + d, "")) == "~": wet = true
+			var roll := rng.randf() * total
+			if not wet or nz.get_noise_2d(t.x, t.y) + rng.randf_range(-0.15, 0.15) < 0.02: continue
+			for e in kinds:
+				roll -= float(e[1])
+				if roll <= 0.0:
+					out.append({"prop": String(e[0]), "x": t.x, "y": t.y, "solid": false})
+					break
+	return out

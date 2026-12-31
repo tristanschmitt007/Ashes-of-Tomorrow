@@ -765,9 +765,13 @@ fights; fights count hexes and action points as before.
   ground, the ice, the lake banks and the plants, so that a tuft stands in the same drift the ground shows. Its colour does not
   depend on how dark the picture below is; `sky.glare()` brightens the light of a snowy day a little.
 - **A second picture with snow.** `assets/props/<id>_snow.png` has the same frame and anchor as `<id>.png`; `cap_prop()` mixes it in by
-  the depth of the snow (`SNOWY` in `ext/sky.gd` lists the ids). Everything without one gets its snow from the shader alone.
+  the depth of the snow as soon as the file is there. Everything without one gets its snow from the shader alone.
   Made by `tools/art_boulders.py --snow` (rocks), `tools/art_world2d.py snow` (painted trees and shrubs), and `tools/art_snow.py`
   (snow on any Blender model, by which way a face looks). Lakes have `<id>_snow.webp` and `<id>_t_snow.webp` (`tools/art_lakes.py --snow`).
+- **Winter plants** (`tree_spruce_black`, `tree_fir_wind`, `tree_fir_young`, `tree_snag`, `log_fallen`, `g_cattails` ...) come from the kit
+  Rimewood, each with its picture in the snow. Those of the dense conifers are white all over; `BURIED` in `ext/sky.gd` names them, and
+  the shader (`thin_k`) keeps only the snow that lies on top, so the needles show and more of it comes with every hour of snowfall.
+  `"banks"` of `data/biomes.json` lists what grows at the water's edge (`Lakes.banks()`), on the walkable bank tiles of ponds.
 - **Ice:** ponds, lakes and streams freeze where snow lies (`DB.water_ice(ice, snow)`, `frozen()` in `shaders/water.gdshaderinc`).
   It is a look only: nobody can walk on the ice.
 - **Prints:** everybody who walks leaves footprints in snow and in wet soil, `PRINTS` of them in one MultiMesh. New snow and

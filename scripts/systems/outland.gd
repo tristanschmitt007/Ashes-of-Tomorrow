@@ -146,6 +146,7 @@ static func grow(def: Dictionary, c: Dictionary, rng_seed: int, size: Vector2i, 
 	S()._wild(b, bio, core)
 	_turned(b, first_prop)
 	_prune(b, from, first_prop, first_actor, lakes)
+	b.props.append_array(S().MapGen.Lakes.banks(lakes, rng_seed, DB.biomes.get(String(bio["id"]), {}).get("banks", [])))
 	_emit(ctx, def, lakes, first_prop, first_actor)
 
 static func _ground(b, def: Dictionary, bio: Dictionary, core: Rect2i, rng: RandomNumberGenerator) -> void:

@@ -9,13 +9,14 @@ uniform float bark_k = 1.0;						// 1: keep it off red bark (trees)
 uniform float cap_max = 7.0;					// how far down from an upper edge the snow reaches, logical px
 uniform float cap_px = 2.0;						// texture px per logical px
 uniform float own_k = 0.0;						// 1: there is a second picture of it, painted with snow on every bough (white_tex)
+uniform float thin_k = 0.0;						// 1: that picture is buried in snow: take only the part of it that lies on top, more the more snow there is
 uniform sampler2D white_tex : filter_linear_mipmap, repeat_disable;
 
 float snow_lum(vec4 t) { return dot(t.rgb, vec3(0.3, 0.59, 0.11)) / max(t.a, 0.25); }
 
 // run: how much of the thing there is above this pixel without a gap, logical px. lum: its own brightness, near: that of what
-// surrounds it, above: that a little higher up, wide: that of the whole region.
-vec3 snow_mix(vec3 c, float run, float lum, float near, float above, float wide, vec2 world) {
+// surrounds it, above: that a little higher up, wide: that of the whole region. full: how much of the picture around it is thing.
+vec3 snow_mix(vec3 c, float run, float lum, float near, float above, float wide, float full, vec2 world) {
 	float n = fract(sin(dot(floor(world * 0.9), vec2(12.9898, 78.233))) * 43758.5453);
 	float wave = 0.5 + 0.25 * sin(world.x * 0.071 + sin(world.y * 0.093) * 1.7) + 0.25 * sin(world.y * 0.113 - world.x * 0.037 + 1.3);
 	float lump = 0.5 + 0.5 * sin(world.x * 0.31 + sin(world.y * 0.23 + world.x * 0.11) * 1.9);
@@ -28,6 +29,7 @@ vec3 snow_mix(vec3 c, float run, float lum, float near, float above, float wide,
 		float crest = (near - above) / w;																		// the upper side of a clump: darker above it
 		float t = 0.95 * crest + 0.55 * (lum / w - 1.0) + 0.30 * (near / w - 1.0) + 0.22 * (wave - 0.5) + 0.16 * (lump - 0.5);
 		k = max(k * 0.9, twig_k * smoothstep(0.30 - 0.42 * snow, 0.62 - 0.50 * snow, t) * smoothstep(0.0, 0.4, snow)
+			* mix(1.0 - smoothstep(2.0, 7.0, run), 1.0, smoothstep(0.62, 0.96, full))												// (an outline carries snow only where it faces up)
 			* (1.0 - 0.85 * bark_k * smoothstep(1.16, 1.42, c.r / max(c.g, 0.02))));												// (little on a red trunk)
 	}
 	k = max(k, flat_k * smoothstep(0.98 - snow * 1.32, 1.16 - snow * 1.32, 0.62 * wave + 0.38 * lump + (n - 0.5) * 0.14));				// bare patches only while there is little of it
@@ -41,6 +43,11 @@ vec3 snow_mix(vec3 c, float run, float lum, float near, float above, float wide,
 	if (snow > 0.0) { \
 		float s_w = 0.5 + 0.25 * sin(world.x * 0.071 + sin(world.y * 0.093) * 1.7) + 0.25 * sin(world.y * 0.113 - world.x * 0.037 + 1.3); \
 		vec4 s_c = texture(white_tex, uv); float s_k = smoothstep(s_w * 0.34, s_w * 0.34 + 0.12, snow); \
+		if (thin_k > 0.0) { \
+			float s_t = mix(0.58, 0.36, smoothstep(0.30, 1.0, snow)) + 0.10 * (s_w - 0.5);					/* what is bright enough stays white, the rest are needles */ \
+			float s_b = dot(s_c.rgb, vec3(0.3, 0.59, 0.11)); \
+			s_k *= mix(1.0, smoothstep(s_t - 0.07, s_t + 0.07, s_b), thin_k * smoothstep(0.3, 0.8, COLOR.a)); \
+		} \
 		COLOR = vec4(mix(COLOR.rgb, s_c.rgb, s_k), mix(COLOR.a, s_c.a * COLOR.a / max(texture(TEXTURE, uv).a, 0.01), s_k)); \
 	} \
 } else if (snow > 0.0 && COLOR.a > 0.02) { \
@@ -53,5 +60,5 @@ vec3 snow_mix(vec3 c, float run, float lum, float near, float above, float wide,
 		s_step *= 1.62; \
 	} \
 	COLOR.rgb = snow_mix(COLOR.rgb, s_run, snow_lum(vec4(COLOR.rgb * COLOR.a, COLOR.a)), snow_lum(textureLod(TEXTURE, uv, 1.9 + s_l)), \
-		snow_lum(textureLod(TEXTURE, uv - vec2(0.0, s_y * 9.0), 2.2 + s_l)), snow_lum(textureLod(TEXTURE, uv, 4.6 + s_l)), world); \
+		snow_lum(textureLod(TEXTURE, uv - vec2(0.0, s_y * 9.0), 2.2 + s_l)), snow_lum(textureLod(TEXTURE, uv, 4.6 + s_l)), textureLod(TEXTURE, uv, 1.4 + s_l).a, world); \
 }

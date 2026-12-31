@@ -17,7 +17,7 @@ extends Node
 
 const TILE := 96.0
 const REACH := [5.0, 8.0, 14.0, 22.0, 32.0, 46.0, 64.0, 90.0, 125.0]      # how far down snow lies on a thing, logical px: few steps, few materials
-const SNOWY := ["tree_spruce", "tree_spruce_sick", "bush_juniper", "bush_heather", "rk_alp_a", "rk_alp_b", "rk_alp_c", "rk_alp_d", "rk_alp_e", "rk_alp_f", "rk_alp_g", "rk_alp_h"]      # have a second picture with snow on them (tools/art_world2d.py snow, tools/art_boulders.py --snow)
+const BURIED := ["tree_spruce_black", "tree_fir_wind", "tree_fir_young", "tree_fir_young_b", "bush_juniper_low"]      # white all over in their second picture: the shader lets the needles show
 const OLD_SNOW := 0.42                  # snow that never melts in a biome with snow ("snow_lies" in data/biomes.json says otherwise)
 const DRY := 0.006                      # wetness lost per minute without rain (about three hours)
 const DRY_SUN := 0.012                  # the same under a clear sky by day
@@ -68,6 +68,7 @@ var _next := 0.0                        # seconds to the next flash
 var _pulses: Array = []                 # [seconds left until it starts, strength, seconds since]
 var _thunder: Array = []                # [seconds left, sound, dB]
 var _tall: Array = []                   # props a bolt may strike
+var _snowy := {}                       # prop -> it has a second picture with snow
 var _caps := {}                         # "scale|what|reach|own picture" -> material
 var _prints: MultiMeshInstance2D
 var _print_i := 0
@@ -315,7 +316,8 @@ func _is_plant(nm: String) -> bool:
 func cap_prop(node, nm: String, k: float) -> void:
 	## Snow for a prop. Seen from above, the top of a thing is the upper part of its picture: as deep as the thing is.
 	if not cold: return
-	var white := DB.tex("props/%s_snow.png" % nm) if DB.manifests.get("props", {}).has(nm) and SNOWY.has(nm) else null
+	if not _snowy.has(nm): _snowy[nm] = DB.manifests.get("props", {}).has(nm) and ResourceLoader.exists("res://assets/props/%s_snow.png" % nm)
+	var white := DB.tex("props/%s_snow.png" % nm) if _snowy[nm] else null      # a second picture with snow on it: tools/art_world2d.py snow, art_boulders.py --snow
 	if white != null or _is_plant(nm):
 		cap(node, k, "plant" if _is_plant(nm) else "thing", 5.0, nm if white != null else ("bush" if nm.contains("bush") else ""), white)
 		return
@@ -347,6 +349,7 @@ func cap(node, k: float, what: String, reach := 7.0, id := "", white: Texture2D 
 		if id.begins_with("bush"): sm.set_shader_parameter("bark_k", 0.0)
 		sm.set_shader_parameter("own_k", 1.0 if white != null else 0.0)
 		if white != null: sm.set_shader_parameter("white_tex", white)
+		sm.set_shader_parameter("thin_k", 1.0 if BURIED.has(id) else 0.0)
 		sm.set_shader_parameter("snow", maxf(_snow_s, 0.0))
 		_caps[key] = sm
 	if node is Sprite2D and (node as Sprite2D).material == null: (node as Sprite2D).material = _caps[key]

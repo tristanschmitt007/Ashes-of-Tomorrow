@@ -14,7 +14,7 @@ extends Node
 ## Other scripts: biome_id, biome (the entry, with the overrides of the region), static biome_of(def), static biome_entry(def).
 
 const MAPGEN := "res://scripts/systems/mapgen.gd"
-const FADE_PREFIX := ["tree_", "bush_", "sign_", "reed_", "g_oak", "g_birch", "g_pine", "g_acacia", "g_joshua", "g_dead", "g_sapling", "g_bush"]
+const FADE_PREFIX := ["tree_", "bush_", "sign_", "reed_", "g_cattails", "g_oak", "g_birch", "g_pine", "g_acacia", "g_joshua", "g_dead", "g_sapling", "g_bush"]
 const FADE_MIN_H := 2.4            # metres: lower things cannot hide a person
 const FADE_ALPHA := 0.2
 const SOLID_ALPHA := 0.74          # houses, roofs, walls, wrecks, towers: only slightly see-through, the house stays a house;
@@ -308,7 +308,7 @@ func _hole_for(snowy: ShaderMaterial) -> ShaderMaterial:
 	## The window for a thing with snow on it: the same window, and the snow stays where it was.
 	if not _hole_snow.has(snowy):
 		var h: ShaderMaterial = _hole_mat.duplicate()
-		for q in ["snow", "flat_k", "twig_k", "cap_max", "cap_px", "bark_k", "own_k", "white_tex"]:
+		for q in ["snow", "flat_k", "twig_k", "cap_max", "cap_px", "bark_k", "own_k", "white_tex", "thin_k"]:
 			var v = snowy.get_shader_parameter(q)
 			if v != null: h.set_shader_parameter(q, v)
 		_hole_snow[snowy] = h
