@@ -26,7 +26,7 @@
   "tint": "#f2e9da",
   "fog": 0.10,
   "lakes": {"chance": 0.38, "list": [["oed_coyote_spring", 3], ["oed_reed_pond_r", 2], ["oed_sump_nine_r", 2], ["oed_ash_hollow", 2], ["oed_ferry_lake", 2], ["oed_splitwater_r", 1]]},
-  "weather": ["overcast", "overcast", "overcast", "ash", "ash", "fog", "rain", "clear"],
+  "weather": ["overcast", "overcast", "overcast", "ash", "ash", "fog", "rain", "storm", "sandstorm", "clear"],
   "amb": "wind",
   "particles": "dust"
  },
@@ -58,7 +58,7 @@
   "tint": "#dceaf0",
   "fog": 0.45,
   "lakes": {"chance": 0.45, "list": [["kue_reed_pond", 3], ["kue_coyote_spring_r", 3], ["kue_ash_hollow_r", 2], ["kue_ferry_lake_r", 2], ["kue_salt_mirror", 1]]},
-  "weather": ["fog", "fog", "fog", "rain", "rain", "overcast", "overcast", "clear"],
+  "weather": ["fog", "fog", "fog", "rain", "rain", "storm", "overcast", "overcast", "clear"],
   "amb": "wind",
   "particles": "mist",
   "night_particles": "fireflies"
@@ -87,7 +87,7 @@
   "tint": "#eadff0",
   "fog": 0.12,
   "lakes": {"chance": 0.45, "list": [["oed_coyote_spring", 2], ["wald_coyote_spring_r", 2], ["wald_reed_pond", 3], ["oed_ferry_lake", 2], ["wald_ash_hollow", 1]]},
-  "weather": ["clear", "clear", "clear", "overcast", "overcast", "ash", "fog", "radstorm"],
+  "weather": ["clear", "clear", "clear", "overcast", "overcast", "sandstorm", "sandstorm", "fog", "radstorm"],
   "amb": "wind",
   "particles": "glints"
  },
@@ -114,7 +114,7 @@
   "tint": "#dfe4ea",
   "fog": 0.22,
   "lakes": {"chance": 0.25, "list": [["oed_sump_nine_r", 3], ["oed_coyote_spring", 2], ["oed_ash_hollow", 1]]},
-  "weather": ["overcast", "overcast", "overcast", "ash", "fog", "fog", "rain", "radstorm"],
+  "weather": ["overcast", "overcast", "overcast", "ash", "fog", "fog", "rain", "storm", "radstorm"],
   "amb": "wind",
   "particles": "ash"
  },
@@ -146,7 +146,7 @@
   "tint": "#d6e6cc",
   "fog": 0.60,
   "lakes": {"chance": 0.55, "list": [["wald_reed_pond", 3], ["wald_ash_hollow", 2], ["wald_coyote_spring_r", 2], ["wald_ferry_lake", 2]]},
-  "weather": ["fog", "fog", "fog", "rain", "rain", "rain", "overcast", "clear"],
+  "weather": ["fog", "fog", "fog", "rain", "rain", "rain", "storm", "overcast", "clear"],
   "amb": "wind",
   "particles": "mist",
   "night_particles": "fireflies"
@@ -178,7 +178,7 @@
   "tint": "#f6f2d6",
   "fog": 0.05,
   "lakes": {"chance": 0.42, "list": [["oed_reed_pond_r", 3], ["oed_coyote_spring", 2], ["wald_reed_pond", 1], ["oed_ferry_lake", 2], ["oed_splitwater_r", 1]]},
-  "weather": ["clear", "clear", "clear", "clear", "overcast", "overcast", "rain", "fog"],
+  "weather": ["clear", "clear", "clear", "clear", "overcast", "overcast", "rain", "storm", "fog"],
   "amb": "wind",
   "particles": "pollen",
   "night_particles": "fireflies"
@@ -209,7 +209,7 @@
   "tint": "#eaf3e0",
   "fog": 0.35,
   "lakes": {"chance": 0.6, "list": [["wald_reed_pond", 3], ["wald_coyote_spring_r", 2], ["wald_ash_hollow", 2], ["wald_ferry_lake", 3], ["wald_splitwater", 2]]},
-  "weather": ["fog", "fog", "rain", "rain", "overcast", "overcast", "clear", "clear"],
+  "weather": ["fog", "fog", "rain", "rain", "storm", "overcast", "overcast", "clear", "clear"],
   "amb": "wind",
   "particles": "leaves",
   "night_particles": "fireflies"
@@ -266,7 +266,7 @@
   "fog": 0.18,
   "snow": true,
   "lakes": {"chance": 0.6, "list": [["alp_coyote_spring", 2], ["alp_reed_pond_r", 2], ["alp_ash_hollow", 2], ["alp_copper_quarry_r", 2], ["alp_ferry_lake_r", 2]]},
-  "weather": ["clear", "clear", "clear", "overcast", "overcast", "fog", "rain", "rain"],
+  "weather": ["clear", "clear", "clear", "overcast", "overcast", "fog", "snow", "snow"],
   "amb": "wind",
   "particles": "snow"
  },
@@ -297,7 +297,7 @@
   "tint": "#f8e6d2",
   "fog": 0.10,
   "lakes": {"chance": 0.5, "list": [["wald_reed_pond", 3], ["wald_coyote_spring_r", 3], ["wald_ferry_lake", 1]]},
-  "weather": ["clear", "clear", "clear", "overcast", "overcast", "rain", "fog", "ash"],
+  "weather": ["clear", "clear", "clear", "overcast", "overcast", "rain", "storm", "fog", "ash"],
   "amb": "wind",
   "particles": "leaves_red",
   "night_particles": "fireflies"
@@ -331,7 +331,7 @@
   "tint": "#e2f2d4",
   "fog": 0.12,
   "lakes": {"chance": 0.45, "list": [["wald_reed_pond", 3], ["wald_coyote_spring_r", 2], ["oed_sump_nine_r", 1], ["wald_ash_hollow", 1]]},
-  "weather": ["clear", "clear", "clear", "overcast", "overcast", "rain", "rain", "fog"],
+  "weather": ["clear", "clear", "clear", "overcast", "overcast", "rain", "rain", "storm", "fog"],
   "amb": "wind",
   "particles": "pollen",
   "night_particles": "fireflies"

@@ -32,6 +32,7 @@ func open(gs, _arg) -> void:
 	G.perf_keys(true)      # their keys exist while this window can change them (a default is not kept in G.settings otherwise)
 	_choice(v, "lights", "Lights", ["SIMPLE", "FULL"], "Simple: lamps that hardly show in daylight stay dark and only the eight lights nearest to you shine. The biggest gain on a weak graphics card.")
 	_choice(v, "particles", "Weather and dust", ["OFF", "FEW", "FULL"], "Falling rain, ash and snow, drifting mist, fireflies. Only what you see changes: the weather itself stays.")
+	_choice(v, "lightning", "Lightning", ["SOFT", "FULL"], "Soft: a thunderstorm brightens the sky slowly and only a little, without flashes. For eyes that do not like flicker.")
 	_choice(v, "tex_quality", "Texture detail", ["HALF", "FULL"], "Half: people, buildings and objects are loaded at half resolution and need less than half of the video memory. Applies from the next map you enter.")
 	_head(v, "GAME")
 	_choice(v, "survival", "Survival needs", ["OFF", "NORMAL", "HARD"], "Hunger, thirst and fatigue. Off: you never need food, water or sleep. Hard: they build up much faster.")

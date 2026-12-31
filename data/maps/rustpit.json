@@ -7,7 +7,7 @@
  "music": "wasteland",
  "amb": "wind",
  "region": "iron_basin",
- "weather": ["overcast", "ash", "overcast", "fog", "rain"],
+ "weather": ["overcast", "ash", "overcast", "fog", "rain", "storm"],
  "spawn_face": 4,
  "first_enter": ["show_text('Rustpit', 'You smell it before you see it: burnt rubber, old oil, somebody frying something that used to bark.\\n\\nA wall of crushed cars and welded sheet metal rings the old scrapyard. Smoke rises behind it. Two figures lean at the gate and watch you come up the track, the way people watch a coin roll towards them.')", "discover('rustpit')"],
  "floor_key": {"a": "dirt", "b": "grass_dry", "c": "mud", "d": "ash", "e": "sand", "f": "rubble", "g": "rock", "h": "gravel", "i": "asphalt", "j": "concrete", "k": "concrete_cracked", "l": "tiles_clinic", "m": "tiles_dark", "n": "metal_plate", "o": "metal_grate", "p": "wood_planks", "q": "carpet_red", "r": "cobble", "s": "water", "t": "toxic"},

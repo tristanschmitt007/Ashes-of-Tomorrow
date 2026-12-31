@@ -52,7 +52,7 @@ The game window scales to the screen; switch to fullscreen in the settings for t
 
 The full picture, phase by phase, is in `docs/ROADMAP.md`. In short:
 
-In the game and covered by automated tests (`tools/run_tests.sh`, 55 suites): character creation, character sheet
+In the game and covered by automated tests (`tools/run_tests.sh`, 57 suites): character creation, character sheet
 with level-up and 68 perks, inventory, barter, crafting, weapons and armour with random perks on rare finds, a rare variant with a special property for each of the 82 normal weapons (marked with a star),
 turn-based combat with aimed shots and the FOCUS mode, save and load, settings, journal with quest tracking, the map
 of the area, the world map with free travel and random encounters. Every one of the 161 world locations can be

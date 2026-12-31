@@ -7,7 +7,7 @@
  "music": "settlement",
  "amb": "town_day",
  "region": "iron_basin",
- "weather": ["overcast", "clear", "ash", "overcast", "rain", "fog"],
+ "weather": ["overcast", "clear", "ash", "overcast", "rain", "storm", "fog"],
  "spawn_face": 2,
  "first_enter": ["show_text('Kreuzweg', 'Two motorways crossed here once. One of them still does; the other lies broken across it like a felled tree, and in the angle of the wreck somebody has built a town out of crash barriers, containers and stubbornness.\\n\\nSmoke from a dozen chimneys. A hammer on iron. A dog, a quarrel, a child laughing at something.\\n\\nYou stand on the cracked asphalt and listen to it for a while. After Eisenheim you had started to wonder whether anybody was left at all.')", "discover('kreuzweg')"],
  "floor_key": {"a": "dirt", "b": "grass_dry", "c": "mud", "d": "ash", "e": "sand", "f": "rubble", "g": "rock", "h": "gravel", "i": "asphalt", "j": "concrete", "k": "concrete_cracked", "l": "tiles_clinic", "m": "tiles_dark", "n": "metal_plate", "o": "metal_grate", "p": "wood_planks", "q": "carpet_red", "r": "cobble", "s": "water", "t": "toxic"},

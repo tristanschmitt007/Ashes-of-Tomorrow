@@ -16,7 +16,7 @@ const GREEN_FLOORS := ["grass_lush", "meadow", "forest_floor", "moss", "orchard_
 const LUSH_FLOORS := ["grass_lush", "meadow", "moss", "orchard_grass", "forest_floor", "asphalt_overgrown"]
 const FLORA_SETS := ["grass_dry", "grass_lush", "grass_tall", "meadow_flowers", "weeds", "ferns", "reeds", "heather", "moss_tufts", "ash_scrub", "dead_grass",
 	"crop_stubble", "mushrooms_small", "rubble_weeds", "salt_scrub", "ivy_ground", "sward_lush", "sward_dry"]
-const WEATHER := ["clear", "overcast", "rain", "fog", "ash", "radstorm"]
+const WEATHER := ["clear", "overcast", "rain", "storm", "fog", "ash", "radstorm", "sandstorm", "snow"]
 const FIXED := ["tree_pine", "tree_birch", "tree_acacia", "tree_joshua", "tree_dead_conifer", "tree_dead_gnarled", "tree_dead_forked", "tree_dead_broken",
 	"bush_sloe", "bush_rosehip", "bush_thornfruit", "bush_dead_thorn", "bush_desert_tree",
 	"sign_motel", "sign_gas", "sign_trade", "sign_clinic", "sign_stop", "sign_radiation", "sign_road_closed", "sign_shelter", "w_vending", "w_terminal", "w_gas_pump"]
@@ -261,7 +261,7 @@ func _map() -> void:
 		m.set_weather(w)
 		amb._refresh()
 		await get_tree().process_frame
-		seen[w] = [m._weather_nodes.size(), _particle_nodes(amb)]
+		seen[w] = [m.ext["sky"].fall_level() + m.ext["sky"].veil_level(), _particle_nodes(amb)]
 	ok(seen["rain"][0] > 0 and seen["rain"][1] == 0 and seen["fog"][0] > 0 and seen["clear"][0] == 0, "every weather still draws; rain washes the pollen out %s" % [seen])
 	# night: fireflies, darker haze, light falls back
 	G.state["time"] = 23 * 60
@@ -285,10 +285,7 @@ func _map() -> void:
 	amb = m.ext["ambient"]
 	m.set_weather("rain")
 	await get_tree().process_frame
-	var snow := false
-	for n in m._weather_nodes:
-		if n is CPUParticles2D and n.texture == amb._flake: snow = true
-	ok(amb.biome_id == "mountains" and snow, "in the mountains rain falls as snow")
+	ok(amb.biome_id == "mountains" and m.weather == "snow" and m.ext["sky"].fall_level() > 0.0, "in the mountains rain falls as snow")
 	m.set_weather("clear")
 	amb._refresh()
 	ok(_particle_nodes(amb) == 1, "light snow drifts in clear weather")
@@ -339,7 +336,7 @@ func _map() -> void:
 		for w in WEATHER:
 			gs.map.set_weather(w)
 			await get_tree().process_frame
-		ok(true, "all six weathers on Eisenheim without an error")
+		ok(true, "every weather on Eisenheim without an error")
 
 # ---------------------------------------------------------------- screenshot
 func _pick_arg(name: String, i: int, default: String) -> String:

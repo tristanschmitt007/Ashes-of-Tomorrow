@@ -181,7 +181,7 @@ func try_end() -> void:
 	for e in combatants("hostile"):
 		if e.c.get("ai_state", "") == "flee": continue
 		for p in combatants("player"):
-			if MapView.hex_dist(e.hex, p.hex) <= Rules.sight(e.c) and map.los(e.hex, p.hex):
+			if MapView.hex_dist(e.hex, p.hex) <= Rules.sight(e.c) * map.weather_sight() and map.los(e.hex, p.hex):
 				G.say("You cannot disengage while the enemy can see you.", "bad")
 				return
 	stop()
@@ -261,7 +261,7 @@ func _join_late() -> void:
 	for a in map.actors:
 		if a.dead or order.has(a) or not a.hostile_now or a.c.get("unconscious", false): continue
 		for p in combatants("player"):
-			if MapView.hex_dist(a.hex, p.hex) <= Rules.sight(a.c) and map.los(a.hex, p.hex):
+			if MapView.hex_dist(a.hex, p.hex) <= Rules.sight(a.c) * map.weather_sight() and map.los(a.hex, p.hex):
 				a.aware = true
 				a.stop()
 				a.c["ap"] = 0
@@ -471,7 +471,7 @@ func can_attack(att: Actor, tgt: Actor) -> String:
 
 func shot_ctx(att: Actor, tgt: Actor, w: Dictionary) -> Dictionary:
 	## Circumstances of an attack for Rules.hit_chance / Rules.roll_damage (the same for previews and real shots).
-	return {"weapon": w, "cover": map.cover_between(att.hex, tgt.hex), "dark": map.dark_for(att, tgt),
+	return {"weapon": w, "cover": map.cover_between(att.hex, tgt.hex), "dark": map.dark_for(att, tgt), "haze": map.haze(att.hex, tgt.hex),
 		"bright": map.def.get("outdoor", true) and map.daylight() > 0.8}
 
 func chance(att: Actor, tgt: Actor, part := "torso") -> int:

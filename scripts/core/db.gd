@@ -211,6 +211,20 @@ func floor_noise() -> Texture2D:
 	floor_mat("dirt")
 	return _floor_noise
 
+var _weather = null
+func weather(kind: String) -> Dictionary:
+	## A kind of weather (data/weather.json); {} when there is none of that name.
+	if _weather == null:
+		var d = read_json("res://data/weather.json", {})
+		_weather = d if d is Dictionary else {}
+	var e = _weather.get(kind)
+	return e if e is Dictionary else {}
+
+func weathers() -> Array:
+	## The names of all kinds.
+	weather("clear")
+	return _weather.keys().filter(func(k): return _weather[k] is Dictionary)
+
 func water_rain(k: float) -> void:
 	## Rings of falling drops on every water: 0 none, 1 rain.
 	_water_rain = k
