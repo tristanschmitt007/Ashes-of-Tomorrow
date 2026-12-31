@@ -435,7 +435,9 @@ Written from the headers of `scripts/systems/caravans.gd` and `scripts/world/ext
 
 - **Data** `data/caravans.json`: `settings` (cart speed, hailing distance, chances, caps for ammunition and stock, pay),
   `region_goods` (region id to loot table) and `traders` (`actor` template in `data/actors/caravans.json`, `guards`
-  templates, `cart` prop, `route` of location ids, `stay_h`, `start`). Stock tables are in `data/loot/caravans.json`:
+  templates, `cart` prop, `route` of location ids, `stay_h`, `start`). The guards are hired village hands, not soldiers:
+  four templates `cv_guard`, `cv_guard_f`, `cv_guard_b`, `cv_guard_c` on the two villager figures, in leather or a
+  scavenger's vest, with a wool cap, a bucket helm or bare-headed. Stock tables are in `data/loot/caravans.json`:
   `cv_<trader>` is the trader's own line, `cv_r_<region>` what a stop in that region adds.
 - **State** `G.state["sim"]["caravans"]`: `list[id]` holds leg, phase (`stay`, `road`, `dead`, `gone`), times, trust,
   and the trader's and guards' character dicts. Nothing runs in the background: `Caravans.tick()` catches up with the

@@ -72,10 +72,7 @@
  "traders": {
   "marta": {
    "actor": "tr_marta",
-   "guards": [
-    "cv_guard",
-    "cv_guard_f"
-   ],
+   "guards": ["cv_guard", "cv_guard_c"],
    "cart": "handcart_sacks",
    "wares": "salt meat, smoked sausage and lamp oil",
    "route": [
@@ -96,11 +93,7 @@
   },
   "jorin": {
    "actor": "tr_jorin",
-   "guards": [
-    "cv_guard",
-    "cv_guard",
-    "cv_guard_f"
-   ],
+   "guards": ["cv_guard", "cv_guard_b", "cv_guard_f"],
    "cart": "handcart",
    "wares": "gun parts, oil and a few counted rounds",
    "route": [
@@ -121,9 +114,7 @@
   },
   "odile": {
    "actor": "tr_odile",
-   "guards": [
-    "cv_guard_f"
-   ],
+   "guards": ["cv_guard_c"],
    "cart": "handcart_bottles",
    "wares": "salves, tinctures and bandages",
    "route": [
@@ -144,10 +135,7 @@
   },
   "anneke": {
    "actor": "tr_anneke",
-   "guards": [
-    "cv_guard",
-    "cv_guard"
-   ],
+   "guards": ["cv_guard_b", "cv_guard_f"],
    "cart": "handcart",
    "wares": "Lowland rope, tinned fish, filters and gin",
    "route": [
@@ -167,10 +155,7 @@
   },
   "tomas": {
    "actor": "tr_tomas",
-   "guards": [
-    "cv_guard",
-    "cv_guard_f"
-   ],
+   "guards": ["cv_guard", "cv_guard_f"],
    "cart": "handcart_bottles",
    "wares": "lenses, glassware and instruments",
    "route": [
@@ -191,9 +176,7 @@
   },
   "ruprecht": {
    "actor": "tr_ruprecht",
-   "guards": [
-    "cv_guard"
-   ],
+   "guards": ["cv_guard_b"],
    "cart": "handcart_sacks",
    "wares": "plum schnapps, dried fruit and orchard preserves",
    "route": [
