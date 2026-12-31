@@ -6,8 +6,11 @@ var game: GameScreen = null
 var skip_intro := false      # test runs go straight into the game; tests/t_intro.gd turns the slides back on
 
 func _ready() -> void:
-	get_window().min_size = Vector2i(1280, 720)
-	if G.settings.get("fullscreen", false): get_window().mode = Window.MODE_FULLSCREEN
+	if G.quiet_window:
+		_quiet_window()
+	else:
+		get_window().min_size = Vector2i(1280, 720)
+		if G.settings.get("fullscreen", false): get_window().mode = Window.MODE_FULLSCREEN
 	var cur := DB.tex("ui/cursor_default.png")
 	if cur: Input.set_custom_mouse_cursor(cur, Input.CURSOR_ARROW, Vector2(2, 2))
 	var args := OS.get_cmdline_user_args()
@@ -24,6 +27,16 @@ func _ready() -> void:
 			add_child(t)
 			return
 	show_menu()
+
+func _quiet_window() -> void:
+	## --quiet-window (docs/TESTING.md): a window beyond the edge of the desktop that never takes the keyboard, for test runs on a computer somebody is using.
+	if DisplayServer.get_name() == "headless": return
+	var w := get_window()
+	w.set_flag(Window.FLAG_NO_FOCUS, true)
+	if w.mode != Window.MODE_WINDOWED: w.mode = Window.MODE_WINDOWED
+	var far := Vector2i.ZERO
+	for i in DisplayServer.get_screen_count(): far = far.max(DisplayServer.screen_get_position(i) + DisplayServer.screen_get_size(i))
+	w.position = far + Vector2i(200, 200)
 
 func _swap(n: Node) -> void:
 	if screen != null: screen.queue_free()

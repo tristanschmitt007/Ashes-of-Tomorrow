@@ -91,6 +91,12 @@ Exit code 1 if anything failed. The first error lines of a failed test are shown
 is in `$TEST_LOG_DIR` (default `/tmp/a05/run/<test>.log`). Options: test names to run a subset, `--no-validate`, `--list`,
 `-v` (whole log on failure). Environment: `GODOT`, `PYTHON`, `TEST_TIMEOUT`, `TEST_LOG_DIR`.
 
+**On a computer somebody is using.** The game starts maximized. For a test with a window add `--windowed --position
+20000,20000` before the `--` (the engine then opens it small and beyond the desktop) and `--quiet-window` after it (it
+takes no keyboard focus, stays windowed whatever the settings say, and is moved past the last screen):
+`godot --path . --windowed --resolution 1280x720 --position 20000,20000 -- --test=t_perf --quiet-window`.
+Tests that need no picture run with `--headless` and open no window at all.
+
 **How the runner finds the OK line:** it takes the last string literal in the test's source that contains the word `OK`
 (for example `print("SAVE OK")`), cut at the first `%`. So print exactly one final success line and keep the literal
 unique; do not print it when something failed. Literals containing `FAIL` or `NOT OK` are ignored.
