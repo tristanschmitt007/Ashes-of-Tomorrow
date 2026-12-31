@@ -7,8 +7,11 @@ shader_type canvas_item;
 uniform float wind = 0.6;
 uniform vec2 wind_dir = vec2(0.97, 0.24);   // screen direction the gusts travel in (normalised)
 uniform float px_scale = 1.0;                // texture px per logical px in the item's own space (2 for atlas sprites)
+uniform float snow = 0.0;                    // 0..1: snow lies on it, more on the upper side (scripts/world/ext/sky.gd)
 uniform float mesh_mode = 0.0;               // 1: chunk mesh, the height above the root comes in COLOR.a (x 96 px)
                                              // 0: single sprite with its root at local y = 0
+
+varying float top;                           // height above the root, 1 = 40 px
 
 void vertex() {
 	float h;       // height above the root, logical px
@@ -34,4 +37,13 @@ void vertex() {
 	d *= 0.75 + h * 0.006;
 	VERTEX.x += d * px_scale * sign(wind_dir.x);
 	VERTEX.y += abs(d) * 0.22 * px_scale;     // a bent stalk is a little lower
+	top = h / 40.0;
+}
+
+void fragment() {
+	if (snow > 0.0) {
+		float up = texture(TEXTURE, UV - vec2(0.0, TEXTURE_PIXEL_SIZE.y * 5.0)).a;
+		float k = clamp(snow * (0.62 + 0.38 * (1.0 - up)) * clamp(1.05 - 0.30 * top, 0.55, 1.0), 0.0, 0.92);      // what is low is buried, tall stalks look out
+		COLOR.rgb = mix(COLOR.rgb, vec3(0.74, 0.78, 0.84) * (0.72 + 0.6 * dot(COLOR.rgb, vec3(0.3, 0.59, 0.11))), k);
+	}
 }

@@ -71,7 +71,13 @@ func _ready() -> void:
 		m.player.teleport(m.free_hex_near(Vector2i(int(p[0]), int(p[1]))))
 		m._update_cutaway()
 		m._center_cam(true)
-	if _arg("weather") != "": m.set_weather(_arg("weather"))
+	if _arg("weather") != "":
+		m.set_weather(_arg("weather"))
+		if _arg("fresh", "0") == "0": m.ext["sky"].settle()      # after hours of it; --fresh=1: it has only just begun
+	if _arg("bolt") != "":                           # --bolt=x,y: a bolt that stands there
+		var bp := _arg("bolt").split(",")
+		m.ext["sky"].hold_bolt(MapView.w2s(float(bp[0]), float(bp[1])) - Vector2(0, float(bp[2]) if bp.size() > 2 else 0.0))
+	if _arg("flash") != "": m.ext["sky"].show_flash = float(_arg("flash"))      # --flash=0..1: held in the light of a flash of lightning
 	if _arg("bright") != "":                         # --bright=0..1: a dark place lit evenly, to look at how it is built
 		m.def["ambient"] = [float(_arg("bright")), float(_arg("bright")), float(_arg("bright"))]
 		m._update_ambient(true)

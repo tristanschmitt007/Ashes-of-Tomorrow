@@ -474,7 +474,7 @@ func _notices(w, k := 1.0) -> bool:
 	if oblivious: return false
 	var p = map.player
 	var d: int = map.hex_dist(w.hex, p.hex)
-	var sight := (14.0 if G.night() else 12.0) * k
+	var sight: float = (14.0 if G.night() else 12.0) * k * map.weather_sight()
 	if p.sneaking: sight *= clampf(1.0 - Rules.skill(G.player, "stealth") / 130.0, 0.15, 1.0)
 	if float(d) <= sight and map.los(w.hex, p.hex): return true
 	var px = map.ext.get("pathing")

@@ -8,7 +8,7 @@
  "amb": "wind",
  "region": "iron_basin",
  "biome": "overgrown",
- "weather": ["overcast", "clear", "rain", "fog", "overcast", "clear"],
+ "weather": ["overcast", "clear", "rain", "storm", "fog", "overcast", "clear"],
  "spawn_face": 2,
  "first_enter": ["show_text('The Last Litre', 'The old motorway runs straight through the birch scrub, and where it widens there is a filling station that nobody told to close.\\n\\nThe canopy still stands over two pumps. A diner with half its windows boarded, a brick garage, a row of motel doors behind. Everything that is not asphalt has gone green, and a good deal that is.\\n\\nThere is smoke from the diner flue. There is, absurdly, electric light in the window. Somebody has repainted the sign by hand, many times, one coat over another: THE LAST LITRE.')", "discover('roadhouse')"],
  "on_enter": ["shells()"],

@@ -150,7 +150,7 @@ with INT 3 or less sees only the `dumb` and `any` options of that node (write bo
 **Quests** `data/quests/*.json`: `{id: {name, cat: "main"|"side"|"faction"|"companion"|"mutation", desc, giver?, loc?, stages: {"10": {log, xp?, do?,
 done?: true, failed?: true}}}}`. Stages only move forward: `quest_set(id, n)` is ignored when `n` is not larger than the current stage.
 **Factions** `data/factions.json`: `{id: {name, desc, hq, leader, hostile?: bool, mut_attitude: -2..2, ranks?: [[rep, title]]}}`.
-**Regions** `data/regions.json`: `{id: {name, n: 1-16, desc, biome, weather: [kinds], danger: 1-5, center: [x, y], music?}}`.
+**Regions** `data/regions.json`: `{id: {name, n: 1-16, desc, biome, weather: [kinds, see section 22], danger: 1-5, center: [x, y], music?}}`.
 **Locations** `data/locations/*.json`: `{id: {name, region, x, y, type, desc, map?: map id, spawn?: "from_world", known?: bool, faction?,
 tier?: 1-5, danger?: 1-5}}`. `x, y` are pixels on `assets/ui/worldmap.png` (1500x1250, 1.25 px per km; sea in the north, high
 mountains along the south edge). A location without `map` is not enterable yet and the UI must say so.
@@ -730,3 +730,39 @@ fights; fights count hexes and action points as before.
 - **Pictures:** `tools/shot.sh out.png --map=eisenheim_sewer --at=20,23 --bright=0.5` lights a dark place evenly; `--wake=x,y,dx,dy`
   shows what swims at that place; `--site=lock_nine:1` enters the first level below a place.
 - **Open.** The other towns have no sewer of their own yet. The player cannot wade. Nothing in the water can be attacked.
+
+## 22. Weather
+
+- **Data.** `data/weather.json` holds every kind with its picture, sound and rules (`DB.weather(kind)`, `DB.weathers()`): clear,
+  overcast, fog, ash, rain, storm, snow, sandstorm, radstorm. Which kinds a place gets is the `"weather"` list of the map, else
+  of its region, else of its biome; an entry that stands there twice comes up twice as often. A new kind falls every 150
+  minutes of game time (`MapView._on_time`). `G.weather(kind)` sets one at once.
+- **`scripts/world/ext/sky.gd`** draws and applies it. `kind_for()` turns a kind into what the place can have: rain and storm
+  into snow where the biome has `"snow": true`, snow into rain elsewhere, a sandstorm into an overcast sky unless the map's
+  list names it, anything into `clear` indoors. Weather that changes by itself fades over about five seconds; set by a script
+  it is there at once.
+- **In the air:** two full-screen sheets on the weather layer, `shaders/sky_fall.gdshader` (what falls: streaks or flakes in
+  up to three depths) and `shaders/sky_veil.gdshader` (banks of fog, sand, haze; thinner around the player). Both are laid
+  out in the world, not on the screen, take the light of the hour, and leave out the open room the player stands in
+  (`shaders/sky.gdshaderinc`: `sky_inside`).
+- **On the ground:** `wet` and `snow` (0..1) grow by the kind's `wet` and `snow` per minute and go down again (`DRY`, `DRY_SUN`,
+  `MELT`). `G.state["sky"]` keeps them for the biome the player is in, with the minute they were true. Puddles stand by a noise
+  field and by how well the ground holds water (`POOL`); `shaders/sky_wet.gdshader` and `sky_snow.gdshader` are single sheets
+  over the whole map with a mask of one texel a tile (open sky, standing water, paved). In a biome with snow at least
+  `"snow_lies"` of `data/biomes.json` (default 0.42) always lies, and everything outside gets a material that lets it lie on
+  upper edges, twigs and roofs (`cap()`, `shaders/snow_cap.gdshaderinc`; the window of `ext/ambient.gd` includes it).
+- **Prints:** everybody who walks leaves footprints in snow and in wet soil, `PRINTS` of them in one MultiMesh. New snow and
+  rain take them away; they are not saved.
+- **Lightning** (`"bolts"`: shortest and longest pause in seconds): `strike(near)` lights the map through the
+  CanvasModulate (`MapView.amb_col` is the light without it), the thunder follows by the distance, and a very near one
+  comes down as a bolt into something tall in view, never within three steps of anybody. Setting `lightning` 0 (SOFT):
+  one slow brightening, no flicker.
+- **Rules, in the open only:** `sight` (how far people see, both sides), `noise` (how far a step carries), `haze` (points a shot loses
+  per step beyond the first ones: `MapView.haze(a, b)`, `ctx.haze` of `Rules.hit_chance`), `dust` (section on survival). Under a roof
+  none of them counts. The clock's tooltip shows the kind's `note`.
+- **Sound:** `Audio.weather(id, dB)` is a loop of its own beside the ambience; `"sound"` names one for outside and one for under a roof
+  (`tools/audio_amb.py`, thunder in `tools/audio_sfx.py`).
+- **Pictures:** `tools/shot.sh out.png --weather=storm` shows the ground after hours of it (`--fresh=1`: only just begun),
+  `--flash=0..1` holds the light of a flash, `--bolt=x,y[,height]` a bolt.
+- **Open.** Snow lies only in biomes with snow; ponds do not freeze. Nobody seeks shelter from the rain yet. Bolts are for show.
+  The world map knows no weather.

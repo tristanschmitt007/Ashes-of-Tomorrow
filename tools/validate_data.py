@@ -17,7 +17,6 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CATEGORIES = ["json", "dupes", "items", "actors", "assets", "dialogues", "quests", "maps", "sites", "locations", "mods", "scripts"]
 DTYPES = ["normal", "blunt", "fire", "energy", "electric", "poison", "psychic", "cold", "explosive"]
 CANON_FACTIONS = ["directorate", "free_cities", "children_of_ash", "archive", "scrap_kings", "roots"]
-WEATHER = ["clear", "overcast", "rain", "fog", "ash", "radstorm"]
 LOC_TYPES = ["settlement", "town", "camp", "ruin", "dungeon", "bunker", "park", "landmark", "facility", "cave"]
 QUEST_CATS = ["main", "side", "faction", "companion", "mutation"]
 ITEM_TYPES = ["weapon", "armor", "ammo", "med", "food", "drink", "misc", "material", "book", "quest", "tech", "mutagen"]
@@ -178,6 +177,8 @@ def load_all():
                     db.map_adds[mid].append(rel(p))
         for mid, files in db.map_adds.items():
             db.map_file[mid] += " (+ %s)" % ", ".join(files)
+    w, _ok = parse_json(os.path.join(ROOT, "data", "weather.json"))
+    db.weather = {k for k, v in D(w).items() if isinstance(v, dict)}
     db.start = {}
     sp = os.path.join(data_dir, "start.json")
     if os.path.isfile(sp):
@@ -976,8 +977,8 @@ def check_maps(db, exprs):
         if m.get("region") not in (None, "") and m.get("region") not in db.regions:
             warn("maps", f, mid, "region '%s' is not in data/regions.json" % m.get("region"))
         for wk in A(m.get("weather")):
-            if wk not in WEATHER:
-                warn("maps", f, mid, "weather kind '%s' is not one of %s" % (wk, "|".join(WEATHER)))
+            if wk not in db.weather:
+                err("maps", f, mid, "weather kind '%s' is not in data/weather.json" % wk)
         for n, q in enumerate(A(m.get("patches"))):
             if not isinstance(q, dict) or any(not isinstance(q.get(k), int) for k in ("x", "y", "w", "h")) or (q.get("floor") and q["floor"] not in floors):
                 err("maps", f, mid, "patches[%d] needs x, y, w, h and a floor from assets/floors" % n)
@@ -1373,6 +1374,9 @@ def check_locations(db, exprs):
         c = d.get("center")
         if c is not None and not (isinstance(c, list) and len(c) == 2 and 0 <= c[0] <= WORLD_W and 0 <= c[1] <= WORLD_H):
             err("locations", f, r, "region center %s is outside the %dx%d world map" % (c, WORLD_W, WORLD_H))
+        for wk in A(d.get("weather")):
+            if wk not in db.weather:
+                err("locations", f, r, "weather kind '%s' is not in data/weather.json" % wk)
     for fa, d in db.factions.items():
         if d.get("hq") not in (None, "") and d["hq"] not in db.locations:
             warn("locations", sfile("factions", fa), fa, "hq '%s' is not a location id" % d["hq"])
@@ -1573,8 +1577,8 @@ def check_scripts(db, exprs):
                 if v not in windows:
                     warn("scripts", file, ident, "%s: window('%s'): scripts/ui/windows/%s.gd does not exist (player sees 'not available in this build')" % (where, v, v))
             elif name == "weather":
-                if v not in WEATHER:
-                    err("scripts", file, ident, "%s: weather('%s') is not one of %s" % (where, v, "|".join(WEATHER)))
+                if v not in db.weather:
+                    err("scripts", file, ident, "%s: weather('%s') is not in data/weather.json" % (where, v))
             elif name == "gender":
                 if v not in ("m", "f"):
                     err("scripts", file, ident, "%s: gender('%s') must be 'm' or 'f'" % (where, v))

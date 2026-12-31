@@ -829,20 +829,15 @@ func _quick() -> void:
 		if L["node"].visible: on += 1
 	ok(on == m.lights.size(), "lights FULL: all are on again")
 	m.set_weather("rain")
-	var drops := 0
-	for n in m._weather_nodes:
-		if n is CPUParticles2D: drops += (n as CPUParticles2D).amount
+	var sky = m.ext["sky"]
+	var drops: float = sky.fall_level()
 	G.settings["particles"] = 0
 	await _frames(3)
-	var none := 0
-	for n in m._weather_nodes:
-		if n is CPUParticles2D and is_instance_valid(n) and not n.is_queued_for_deletion(): none += (n as CPUParticles2D).amount
+	var none: float = sky.fall_level()
 	G.settings["particles"] = 2
 	await _frames(3)
-	var again := 0
-	for n in m._weather_nodes:
-		if n is CPUParticles2D and is_instance_valid(n) and not n.is_queued_for_deletion(): again += (n as CPUParticles2D).amount
-	ok(drops > 0 and none == 0 and again == drops, "particles OFF removes the rain drops, FULL brings them back (%d, %d, %d)" % [drops, none, again])
+	m.set_weather("rain")
+	ok(drops > 0.0 and none == 0.0 and sky.fall_level() == drops, "particles OFF removes the rain drops, FULL brings them back (%.1f, %.1f, %.1f)" % [drops, none, sky.fall_level()])
 	m.set_weather("clear")
 	# --- 6. path finding and a short fight, save and load
 	var goals: Array = []

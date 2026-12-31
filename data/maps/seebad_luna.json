@@ -8,7 +8,7 @@
  "amb": "wind",
  "region": "drowned_coast",
  "biome": "coast",
- "weather": ["fog", "fog", "rain", "overcast", "overcast", "clear"],
+ "weather": ["fog", "fog", "rain", "storm", "overcast", "overcast", "clear"],
  "spawn_face": 6,
  "first_enter": ["show_text('Lunapark Seebad', 'A big wheel stands against the sea with nobody in it. Below it a carousel, a row of striped stalls, a pier, and at the end of the pier a long shed with a grinning moon over the door.\\n\\nSomebody has swept the path to the gate. Somebody has repainted the word OPEN.')", "discover('seebad_luna')"],
  "floor_key": {"a": "dirt", "b": "grass_dry", "c": "mud", "d": "ash", "e": "sand", "f": "rubble", "g": "rock", "h": "gravel", "i": "asphalt", "j": "concrete", "k": "concrete_cracked", "l": "tiles_clinic", "m": "tiles_dark", "n": "metal_plate", "o": "metal_grate", "p": "wood_planks", "q": "carpet_red", "r": "cobble", "s": "water", "t": "toxic", "u": "grass_lush", "v": "sand_wet", "w": "moss", "x": "asphalt_overgrown", "y": "swamp_mud"},

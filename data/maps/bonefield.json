@@ -7,7 +7,7 @@
  "music": "wasteland",
  "amb": "wind",
  "region": "iron_basin",
- "weather": ["overcast", "ash", "ash", "fog", "clear"],
+ "weather": ["overcast", "ash", "ash", "fog", "sandstorm", "clear"],
  "spawn_face": 6,
  "first_enter": ["show_text('The Bonefield', 'A herd died here, all at once, a long time ago. Thousands of cattle, bleached white, lie where the ash fell on them, and the old road runs through the middle with a convoy still parked on it.\\n\\nSomebody has been tidying. The skulls are stacked. The long bones stand in rows. Between them burn fires too big for people your size.')", "discover('bonefield')"],
  "floor_key": {"a": "dirt", "b": "grass_dry", "c": "mud", "d": "ash", "e": "sand", "f": "rubble", "g": "rock", "h": "gravel", "i": "asphalt", "j": "concrete", "k": "concrete_cracked", "l": "tiles_clinic", "m": "tiles_dark", "n": "metal_plate", "o": "metal_grate", "p": "wood_planks", "q": "carpet_red", "r": "cobble", "s": "water", "t": "toxic"},

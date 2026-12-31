@@ -395,6 +395,7 @@ static func hit_chance(att: Dictionary, def: Dictionary, dist: int, part: String
 		ch -= range_penalty(att, w, dist)
 		ch += mod(att, "to_hit_ranged")
 		ch -= float(ctx.get("cover", 0))
+		ch -= float(ctx.get("haze", 0))      # fog, rain or sand between the two (MapView.haze)
 		# long guns are clumsy at arm's length; pistols, short weapons and "close" weapons are not
 		if dist <= 1 and int(w.get("range", 1)) > 12 and String(w.get("skill", "")) != "pistols" and not (w.get("flags", []) as Array).has("close"):
 			ch -= 10.0

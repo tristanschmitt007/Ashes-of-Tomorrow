@@ -70,6 +70,38 @@ func amb(id: String) -> void:
 	if s:
 		_amb.stream = s; _amb.play()
 
+## The weather has a loop of its own beside the ambience, blended over from one to the next.
+var _wx: Array[AudioStreamPlayer] = []
+var _wx_cur := ""
+var _wx_on := 0
+var _wx_tw: Tween
+
+func weather(id: String, vol := -8.0, fade := 2.5) -> void:
+	if _wx.is_empty():
+		for i in 2:
+			var p := AudioStreamPlayer.new()
+			p.bus = "Amb"; p.volume_db = -60.0
+			add_child(p); _wx.append(p)
+	if id == _wx_cur and id == "": return
+	if _wx_tw != null: _wx_tw.kill()
+	_wx_tw = create_tween().set_parallel(true)
+	if id == _wx_cur:
+		_wx_tw.tween_property(_wx[_wx_on], "volume_db", vol, fade * 0.5)      # the same rain, louder or softer
+		return
+	_wx_cur = id
+	var old := _wx[_wx_on]
+	_wx_on = 1 - _wx_on
+	var nw := _wx[_wx_on]
+	_wx_tw.tween_property(old, "volume_db", -60.0, fade)
+	var s := _stream("res://assets/audio/amb/%s.ogg" % id) if id != "" else null
+	nw.stop()
+	if s:
+		nw.stream = s; nw.volume_db = -34.0; nw.play()
+		_wx_tw.tween_property(nw, "volume_db", vol, fade)
+	_wx_tw.chain().tween_callback(old.stop)
+
+func weather_now() -> String: return _wx_cur
+
 func sfx(id: String, pitch_var := 0.05, vol := 0.0) -> void:
 	if id == "": return
 	var s := _stream("res://assets/audio/sfx/%s.ogg" % id)

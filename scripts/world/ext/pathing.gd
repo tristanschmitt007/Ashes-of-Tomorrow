@@ -676,7 +676,7 @@ func noise_radius(hx: Vector2i, g := "") -> float:
 	var k := float(GAIT_NOISE.get(g, 6.0))
 	if g == "sneak": k *= clampf(1.0 - Rules.skill(G.player, "stealth") / 200.0, 0.4, 1.0)
 	var nz := _noise[hx.y * map.w + hx.x] if map.inside(hx) and _n > 0 else 0.8
-	return nz * k
+	return nz * k * (map.ext["sky"].noise_k(hx) if map.ext.has("sky") else 1.0)      # rain and wind swallow a step
 
 func arc(a, hx: Vector2i) -> float:
 	## How well `a` looks at the hex: 1 in front, 0.45 to the side, 0.12 behind its back.
