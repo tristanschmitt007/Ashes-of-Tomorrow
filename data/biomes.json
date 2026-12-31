@@ -342,7 +342,7 @@
   "ground": [["snow", 80], ["alpine_rock", 13], ["gravel", 7]],
   "path": "gravel",
   "flora": [
-   {"set": "dead_grass", "density": 0.09, "on": ["gravel", "snow"]},
+   {"set": "dead_grass", "density": 0.05, "on": ["gravel", "snow"]},
    {"set": "moss_tufts", "density": 0.12, "on": ["alpine_rock"]}
   ],
   "trees": [["tree_spruce", 5], ["tree_dead_conifer", 5], ["tree_pine", 2], ["g_dead_conifer", 3], ["g_pine", 2]],
