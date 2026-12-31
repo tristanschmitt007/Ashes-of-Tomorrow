@@ -6,7 +6,7 @@ extends Node
 ##  * In the game (scripts/world/actor.gd, scripts/systems/hands.gd): the player's weapon appears with the drawing
 ##    movement when it is equipped, follows the hand through facings and frames, goes behind the body where the body
 ##    covers it, is put away when unequipped; reloading and using an item play their own poses, a thrown weapon leaves
-##    the hand, a shot starts at the muzzle; guards and enemies carry openly, civilians only in a fight; the dead and
+##    the hand, a shot starts at the muzzle; guards carry openly, everybody else, enemies too, only in a fight; the dead and
 ##    figures without hands (animals, old sheets) show nothing and still finish every animation.
 ##  * Both hands: a long gun (hand model "hold": "gun2") is carried with both hands while standing and walking, in
 ##    frames of their own in which the other hand lies on the gun; pistols, blades, clubs and grenades in one hand.
@@ -394,14 +394,20 @@ func _test_people() -> void:
 	var unseen := civ.veiled or not civ.visible
 	civ.hostile_now = true
 	civ._hand_t = 0.0
+	await _wait(0.3)
+	ok(civ.hand_model() == "" and not m.in_combat, "an enemy now, but nobody attacks: the wrench stays put away")
+	m.combat.start(civ, true)                # the player attacks him: it is the player's turn, nobody else moves
+	civ._hand_t = 0.0
 	await _wait(0.12)
-	ok(civ.hand_model() == "wrench" if unseen else civ._anim == "draw", "turned hostile, he takes it out (%s, %s)" % [civ._anim, "unseen" if unseen else "seen"])
+	ok(m.in_combat and m.combat.order.has(civ) and (civ.hand_model() == "wrench" if unseen else civ._anim == "draw"), "attacked, he takes it out (%s, %s)" % [civ._anim, "unseen" if unseen else "seen"])
 	await _wait(0.8)
 	ok(civ.hand_model() == "wrench", "  and holds it")
+	ok(not m.combat.order.has(bandit) and bandit.hand_model() == "", "  the tax collector has no part in it and keeps his gun away")
+	m.combat.stop()
 	civ.hostile_now = false
 	civ._hand_t = 0.0
 	await _wait(1.0)
-	ok(civ.hand_model() == "", "calmed down, he puts it away again")
+	ok(not m.in_combat and civ.hand_model() == "", "the fight over, he puts it away again")
 	# the same out in the yard, where he is seen: with the movements. (Made a guard here and not an enemy: an enemy
 	# beside the player starts a fight, and a blow in progress would decide what his hand shows.)
 	civ.teleport(m.free_hex_near(m.player.hex + Vector2i(2, -2)))
@@ -419,8 +425,22 @@ func _test_people() -> void:
 	ok(civ._anim == "holster" and civ.hand_model() == "wrench", "off guard, he puts it away with a movement (%s)" % civ._anim)
 	await _wait(0.9)
 	ok(civ.hand_model() == "" and civ._anim != "holster", "  and his hand is empty")
-	if bandit.hostile_now: ok(bandit.hand_model() == "shotgun", "the tax collector, an enemy, has his gun out")
-	else: ok(bandit.hand_model() == "", "the tax collector, not hostile yet, has his gun put away")
+	# raiders and other enemies: armed, but the gun comes out only when they attack or are attacked
+	ok(Hands.of(bandit.c) == "shotgun" and bandit.hand_model() == "", "the tax collector, a raider with a sawn-off, has it put away while nobody fights")
+	bandit.hostile_now = true
+	bandit._hand_t = 0.0
+	await _wait(0.4)
+	ok(bandit.hand_model() == "" or m.in_combat, "  also as an enemy who has not noticed anybody yet")
+	if not m.in_combat: m.combat.start(bandit, true)
+	bandit._hand_t = 0.0
+	await _wait(1.4)
+	ok(m.in_combat and m.combat.order.has(bandit) and bandit.hand_model() == "shotgun", "  attacked, he takes it out (%s)" % bandit.hand_model())
+	ok(bandit._two and bandit._anim == "idle" and bandit._cur_frame >= int(bandit._idle2[0]), "  and holds it in both hands (column %d)" % bandit._cur_frame)
+	m.combat.stop()
+	bandit.hostile_now = false
+	bandit._hand_t = 0.0
+	await _wait(1.2)
+	ok(bandit.hand_model() == "", "  the fight over, it is put away again")
 	# veiled figures are not shown through a wall: the hand must not be drawn either
 	guard.set_veiled(true)
 	ok(not guard._hand.visible, "somebody hidden inside a house shows no weapon")

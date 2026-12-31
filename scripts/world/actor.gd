@@ -202,12 +202,13 @@ func rebuild() -> void:
 var _hand_known := false
 
 func carried() -> String:
-	## Hand model of what the figure has in its hand: the player and companions carry their weapon openly, as do
-	## enemies and guards; everybody else takes it out when a fight starts and puts it away afterwards.
+	## Hand model of what the figure has in its hand: the player, companions and guards carry their weapon openly.
+	## Everybody else, raiders and other enemies too, takes it out only when they attack or are attacked, that is
+	## when they join a fight, and puts it away when the fight is over.
 	if dead or _trk.is_empty() or c.get("unconscious", false): return ""
 	var hid := Hands.of(c)
 	if hid == "": return ""
-	if c.get("team", "") == "player" or hostile_now or String(c.get("ai", "")) == "guard": return hid
+	if c.get("team", "") == "player" or (String(c.get("ai", "")) == "guard" and not hostile_now): return hid
 	if map != null and map.get("combat") != null and map.combat.active and map.combat.order.has(self): return hid
 	return ""
 

@@ -92,6 +92,16 @@ func _enter(map_id: String, spawn := "default") -> float:
 	gs.close_window()
 	return ms
 
+func _pose_bytes(unused_only := false) -> int:
+	## Bytes of the sheets with the extra poses of figures (chars/<figure>_x) in the texture cache; a figure loads its
+	## sheet when it first shows one of those poses.
+	var n := 0
+	for path in DB._tex_info:
+		if not String(path).ends_with("_x.png"): continue
+		if unused_only and DB._tex_used(path): continue
+		n += int(DB._tex_info[path][0])
+	return n
+
 func _tex_stats() -> Dictionary:
 	## Bytes of video memory the texture cache of DB stands for (worked out from sizes and formats, also without a GPU).
 	if DB.has_method("tex_stats"): return DB.tex_stats()
@@ -767,7 +777,7 @@ func _quick() -> void:
 	print("  eisenheim: first entry of the session %.0f ms, %d textures, %.0f MB of video memory by estimate" % [t_first, int(st["n"]), _mb(st["bytes"])])
 	ok(m != null and m.player != null and m.player._body != null, "the player has a sprite")
 	ok(t_first < 12000.0, "the first map of a session opens in under 12 s (%.0f ms)" % t_first)
-	var eis_bytes := int(st["world"])
+	var eis_bytes := int(st["world"]) - _pose_bytes()
 	DB.tex_keep_bytes = 64 * 1024 * 1024
 	var t_b1 := await _enter("e2_b1", "default" if (DB.map("e2_b1").get("spawns", {}) as Dictionary).has("default") else (DB.map("e2_b1").get("spawns", {}) as Dictionary).keys()[0])
 	await _frames(3)
@@ -781,7 +791,11 @@ func _quick() -> void:
 	await _frames(3)
 	DB.tex_trim()
 	st = DB.tex_stats()
-	ok(int(st["world"]) <= eis_bytes + DB.tex_keep_bytes + 8 * 1024 * 1024, "back in Eisenheim the cache is no bigger than the first time plus the budget (%.0f MB, first %.0f MB)" % [_mb(st["world"]), _mb(eis_bytes)])
+	# the sheets with the extra poses come with whoever is in town and shows one of them (a trader's guards carry their long
+	# guns in both hands, 18 MB per kind of figure), so they are counted apart, with a limit of their own
+	var back_bytes := int(st["world"]) - _pose_bytes()
+	ok(back_bytes <= eis_bytes + DB.tex_keep_bytes + 8 * 1024 * 1024, "back in Eisenheim the cache is no bigger than the first time plus the budget (%.0f MB, first %.0f MB, extra poses apart)" % [_mb(back_bytes), _mb(eis_bytes)])
+	ok(_pose_bytes(true) <= DB.tex_keep_bytes and _pose_bytes() <= 8 * 20 * 1024 * 1024, "sheets with extra poses: a few in use, the unused ones inside the keep budget (%.0f MB, unused %.0f MB)" % [_mb(_pose_bytes()), _mb(_pose_bytes(true))])
 	ok(t_back < 8000.0 and t_b1 < 8000.0, "later maps open in under 8 s (%.0f and %.0f ms)" % [t_b1, t_back])
 	DB.tex_keep_bytes = keep0
 	# --- 4. texture detail HALF: high resolution art at half size, the manifests say so, sprites keep their size on screen

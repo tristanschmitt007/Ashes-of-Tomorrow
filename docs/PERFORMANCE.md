@@ -46,6 +46,10 @@ ended, so video memory only ever grew.
 * One second after a map is built `tex_trim()` runs again, when the nodes of the old map are gone.
 * `DB.tex_stats()` returns `{n, bytes, unused, world, loads, ms, freed, half}`. Bytes are an estimate: width x height
   x 4 (1 for a block compressed texture) x 4/3 for the mipmaps.
+* The sheets with the extra poses of a figure (`chars/<figure>_x`: drawing, reloading, using, and carrying a long gun
+  in both hands) are not in the prefetch list. A figure loads its sheet when it first shows one of those poses, about
+  18 MB per kind of figure by the estimate above. Whoever carries a long gun openly (the player, companions, guards)
+  therefore holds one all the time; `t_perf` counts these sheets apart and limits them to 160 MB.
 
 Two engine facts found on the way, both worth knowing before anybody changes this code:
 `ResourceLoader.load_threaded_request()` runs as a low priority pool task (one thread on four cores, no gain), and
