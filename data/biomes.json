@@ -11,7 +11,8 @@
    {"set": "grass_dry", "density": 0.22, "on": ["dirt", "grass_dry"]},
    {"set": "dead_grass", "density": 0.20, "on": ["dirt", "ash", "grass_dry"]},
    {"set": "ash_scrub", "density": 0.14, "on": ["ash", "gravel"]},
-   {"set": "rubble_weeds", "density": 0.12, "on": ["rubble", "gravel"]}
+   {"set": "rubble_weeds", "density": 0.12, "on": ["rubble", "gravel"]},
+   {"set": "sward_dry", "density": 0.35, "on": ["grass_dry"]}
   ],
   "trees": [["tree_dead_gnarled", 5], ["tree_dead_forked", 4], ["tree_dead_broken", 4], ["tree_dead_conifer", 3], ["tree_pine_blight", 2], ["tree_acacia_sick", 2], ["tree_birch_sick", 1], ["g_dead_gnarled", 3], ["g_dead_forked", 2], ["g_dead_broken", 2], ["g_dead_conifer", 2], ["g_joshua", 1]],
   "tree_density": 0.012,
@@ -41,7 +42,9 @@
    {"set": "salt_scrub", "density": 0.34, "on": ["sand", "sand_wet", "gravel"]},
    {"set": "grass_lush", "density": 0.50, "on": ["grass_lush", "moss"]},
    {"set": "grass_tall", "density": 0.22, "on": ["grass_lush", "sand"]},
-   {"set": "moss_tufts", "density": 0.20, "on": ["moss", "gravel"]}
+   {"set": "moss_tufts", "density": 0.20, "on": ["moss", "gravel"]},
+   {"set": "sward_lush", "density": 0.90, "on": ["grass_lush"]},
+   {"set": "sward_lush", "density": 0.25, "on": ["moss"]}
   ],
   "trees": [["tree_willow", 5], ["tree_birch_green", 3], ["tree_pine", 3], ["tree_dead_forked", 2], ["tree_dead_broken", 1], ["g_birch", 2], ["g_dead_broken", 1]],
   "tree_density": 0.016,
@@ -69,7 +72,8 @@
    {"set": "heather", "density": 0.55, "on": ["heather_ground"]},
    {"set": "grass_dry", "density": 0.25, "on": ["grass_dry", "sand", "heather_ground"]},
    {"set": "dead_grass", "density": 0.16, "on": ["sand", "gravel"]},
-   {"set": "ash_scrub", "density": 0.08, "on": ["glass_ground", "gravel"]}
+   {"set": "ash_scrub", "density": 0.08, "on": ["glass_ground", "gravel"]},
+   {"set": "sward_dry", "density": 0.60, "on": ["grass_dry"]}
   ],
   "trees": [["tree_birch", 4], ["tree_dead_forked", 3], ["tree_dead_gnarled", 3], ["tree_joshua", 3], ["tree_pine_blight", 2], ["tree_dead_conifer", 1], ["g_joshua", 3], ["g_birch", 2], ["g_dead_forked", 2]],
   "tree_density": 0.009,
@@ -127,7 +131,8 @@
    {"set": "ferns", "density": 0.30, "on": ["moss", "leaf_litter", "grass_lush"]},
    {"set": "grass_lush", "density": 0.45, "on": ["grass_lush"]},
    {"set": "grass_tall", "density": 0.10, "on": ["grass_lush"]},
-   {"set": "mushrooms_small", "density": 0.08, "on": ["leaf_litter", "moss"]}
+   {"set": "mushrooms_small", "density": 0.08, "on": ["leaf_litter", "moss"]},
+   {"set": "sward_lush", "density": 0.90, "on": ["grass_lush"]}
   ],
   "trees": [["tree_willow", 5], ["tree_birch_green", 3], ["tree_dead_gnarled", 3], ["tree_dead_forked", 2], ["tree_oak_sick", 1], ["tree_spruce_sick", 1], ["g_dead_gnarled", 2], ["g_birch", 1]],
   "tree_density": 0.017,
@@ -157,7 +162,9 @@
    {"set": "grass_tall", "density": 0.30, "on": ["meadow", "grass_lush", "grass_dry"]},
    {"set": "crop_stubble", "density": 0.60, "on": ["farmland"]},
    {"set": "grass_dry", "density": 0.35, "on": ["grass_dry", "dirt"]},
-   {"set": "weeds", "density": 0.10, "on": ["dirt", "farmland"]}
+   {"set": "weeds", "density": 0.10, "on": ["dirt", "farmland"]},
+   {"set": "sward_lush", "density": 1.00, "on": ["grass_lush", "meadow"]},
+   {"set": "sward_dry", "density": 0.75, "on": ["grass_dry"]}
   ],
   "trees": [["tree_oak", 5], ["tree_birch_green", 3], ["tree_apple", 2], ["tree_beech", 2], ["tree_acacia_green", 1], ["tree_dead_gnarled", 1], ["g_oak", 4], ["g_birch", 2], ["g_acacia", 1]],
   "tree_density": 0.011,
@@ -187,7 +194,8 @@
    {"set": "grass_lush", "density": 0.50, "on": ["grass_lush"]},
    {"set": "mushrooms_small", "density": 0.12, "on": ["leaf_litter", "forest_floor", "moss"]},
    {"set": "ivy_ground", "density": 0.18, "on": ["forest_floor", "leaf_litter"]},
-   {"set": "grass_tall", "density": 0.15, "on": ["grass_lush"]}
+   {"set": "grass_tall", "density": 0.15, "on": ["grass_lush"]},
+   {"set": "sward_lush", "density": 0.90, "on": ["grass_lush"]}
   ],
   "trees": [["tree_spruce", 8], ["tree_pine_green", 3], ["tree_beech", 4], ["tree_oak", 3], ["tree_birch_green", 2], ["tree_sapling", 3], ["tree_pine", 1], ["tree_dead_conifer", 1], ["g_pine", 3], ["g_oak", 2], ["g_sapling", 1], ["g_dead_conifer", 1]],
   "tree_density": 0.040,
@@ -242,7 +250,8 @@
    {"set": "moss_tufts", "density": 0.35, "on": ["moss", "alpine_rock"]},
    {"set": "grass_dry", "density": 0.45, "on": ["grass_dry"]},
    {"set": "meadow_flowers", "density": 0.10, "on": ["grass_dry", "moss"]},
-   {"set": "dead_grass", "density": 0.12, "on": ["gravel", "snow"]}
+   {"set": "dead_grass", "density": 0.12, "on": ["gravel", "snow"]},
+   {"set": "sward_dry", "density": 0.70, "on": ["grass_dry"]}
   ],
   "trees": [["tree_spruce", 7], ["tree_pine", 4], ["tree_dead_conifer", 3], ["tree_spruce_sick", 1], ["g_pine", 4], ["g_dead_conifer", 2]],
   "tree_density": 0.020,
@@ -272,7 +281,8 @@
    {"set": "grass_tall", "density": 0.20, "on": ["orchard_grass", "meadow"]},
    {"set": "mushrooms_small", "density": 0.08, "on": ["leaf_litter"]},
    {"set": "crop_stubble", "density": 0.45, "on": ["farmland"]},
-   {"set": "weeds", "density": 0.15, "on": ["dirt", "leaf_litter"]}
+   {"set": "weeds", "density": 0.15, "on": ["dirt", "leaf_litter"]},
+   {"set": "sward_lush", "density": 0.90, "on": ["orchard_grass", "meadow"]}
   ],
   "trees": [["tree_apple_red", 8], ["tree_apple", 4], ["tree_beech_autumn", 2], ["tree_birch_autumn", 2], ["tree_oak_autumn", 1], ["tree_dead_gnarled", 1], ["g_birch", 2], ["g_dead_gnarled", 1]],
   "tree_density": 0.034,
@@ -305,7 +315,9 @@
    {"set": "meadow_flowers", "density": 0.25, "on": ["meadow", "grass_lush"]},
    {"set": "moss_tufts", "density": 0.40, "on": ["moss", "concrete_cracked"]},
    {"set": "rubble_weeds", "density": 0.40, "on": ["rubble"]},
-   {"set": "ferns", "density": 0.15, "on": ["moss", "grass_lush"]}
+   {"set": "ferns", "density": 0.15, "on": ["moss", "grass_lush"]},
+   {"set": "sward_lush", "density": 1.00, "on": ["grass_lush", "meadow"]},
+   {"set": "sward_lush", "density": 0.20, "on": ["asphalt_overgrown"]}
   ],
   "trees": [["tree_birch_green", 6], ["tree_sapling", 6], ["tree_acacia_green", 3], ["tree_willow", 2], ["tree_oak", 2], ["tree_apple", 1], ["g_oak", 3], ["g_sapling", 4], ["g_acacia", 2], ["g_birch", 2]],
   "tree_density": 0.026,

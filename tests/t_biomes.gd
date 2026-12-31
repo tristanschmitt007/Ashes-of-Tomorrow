@@ -15,7 +15,7 @@ const BLEAK := ["wasteland", "deadzone", "heath", "ruins"]
 const GREEN_FLOORS := ["grass_lush", "meadow", "forest_floor", "moss", "orchard_grass", "swamp_mud", "leaf_litter", "asphalt_overgrown", "farmland", "sand_wet"]
 const LUSH_FLOORS := ["grass_lush", "meadow", "moss", "orchard_grass", "forest_floor", "asphalt_overgrown"]
 const FLORA_SETS := ["grass_dry", "grass_lush", "grass_tall", "meadow_flowers", "weeds", "ferns", "reeds", "heather", "moss_tufts", "ash_scrub", "dead_grass",
-	"crop_stubble", "mushrooms_small", "rubble_weeds", "salt_scrub", "ivy_ground"]
+	"crop_stubble", "mushrooms_small", "rubble_weeds", "salt_scrub", "ivy_ground", "sward_lush", "sward_dry"]
 const WEATHER := ["clear", "overcast", "rain", "fog", "ash", "radstorm"]
 const FIXED := ["tree_pine", "tree_birch", "tree_acacia", "tree_joshua", "tree_dead_conifer", "tree_dead_gnarled", "tree_dead_forked", "tree_dead_broken",
 	"bush_sloe", "bush_rosehip", "bush_thornfruit", "bush_dead_thorn", "bush_desert_tree",

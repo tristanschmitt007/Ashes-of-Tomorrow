@@ -307,7 +307,7 @@ one-line hooks for them. `shells` is not in `EXT`: a map starts it itself (`"on_
 
 | Extension | Author | What it does |
 |---|---|---|
-| `flora` | A02 | vegetation layer from the biome: chunks of 8x8 tiles, low cover as one mesh per chunk, wind shader. Setting `flora` 0/1/2. Map keys `flora` (false or a list), `flora_density` |
+| `flora` | A02 | vegetation layer from the biome: chunks of 8x8 tiles, low cover as one mesh per chunk, wind shader. The sets `sward_lush` and `sward_dry` are closed turf in patches 1.5 m across that overlap to meadows; tufts, flowers and tall grass stand in it. Setting `flora` 0/1/2. Map keys `flora` (false or a list), `flora_density` |
 | `ambient` | A15 | biome tint, haze, particles, fireflies, snow; trees in front of the player fade |
 | `pathing` | A14 | A* with terrain weights (`data/floors.json`: move, ap, noise, soil), path preview with AP, run and walk, walking to a thing and using it, swapping places, noise and the detection meter |
 | `survival` | A10 | hazard zones (map key `hazards`, or zone keys `rad`, `heat`, `cold`, `toxic`, `dust`), the keys T and H |

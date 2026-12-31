@@ -1,6 +1,6 @@
 extends Node
 ## Vegetation layer test (headless):  godot --headless --path . -- --test=t_flora
-## Checks the sprite manifest (16 sets), determinism per map, the tile rules of the contract (floor listed in "on",
+## Checks the sprite manifest (18 sets), determinism per map, the tile rules of the contract (floor listed in "on",
 ## never on walls, prop tiles or roofed zones), counts per Vegetation setting, the land beyond the map edge and that
 ## indoor maps get nothing, and every biome of data/biomes.json on a small map of its own.
 ## With a window (not headless) it has three more modes:
@@ -63,7 +63,7 @@ func _ready() -> void:
 	print("MANIFEST")
 	var man: Dictionary = DB.manifests.get("flora", {})
 	var names := ["grass_dry", "grass_lush", "grass_tall", "meadow_flowers", "weeds", "ferns", "reeds", "heather", "moss_tufts", "ash_scrub", "dead_grass",
-		"crop_stubble", "mushrooms_small", "rubble_weeds", "salt_scrub", "ivy_ground"]
+		"crop_stubble", "mushrooms_small", "rubble_weeds", "salt_scrub", "ivy_ground", "sward_lush", "sward_dry"]
 	var sets: Dictionary = man.get("sets", {})
 	var sprites: Dictionary = man.get("sprites", {})
 	var all_sets := true
@@ -80,7 +80,7 @@ func _ready() -> void:
 				elif not FileAccess.file_exists("res://assets/flora/%s.png" % pair[0]):
 					all_sets = false
 					print("    sprite file missing: ", pair[0])
-	ok(all_sets, "all 16 flora sets exist with at least 6 complete variants (%d sprites)" % sprites.size())
+	ok(all_sets, "all 18 flora sets exist with at least 6 complete variants (%d sprites)" % sprites.size())
 	ok(DB.tex("flora/atlas.png") != null, "the atlas texture loads")
 	ok(FileAccess.file_exists("res://shaders/flora_sway.gdshader") and load("res://shaders/flora_sway.gdshader") is Shader, "the sway shader loads")
 	var biomes_ok := true

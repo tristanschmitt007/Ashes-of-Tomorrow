@@ -2,7 +2,7 @@ extends Node
 ## Vegetation and detail layer: map extension "flora" (reach it with G.mapview.ext["flora"]).
 ##
 ## What it draws on every outdoor map:
-##  * ground cover from the sixteen flora sets of assets/flora (tools/art_flora.py), chosen per floor type by the biome
+##  * ground cover from the eighteen flora sets of assets/flora (tools/art_flora.py), chosen per floor type by the biome
 ##    (data/biomes.json "flora": [{"set", "density", "on": [floor ids]}]). Low plants are batched into one mesh per
 ##    chunk of 8x8 tiles and lie under the characters; plants taller than 0.5 m, and plants that stand right in front
 ##    of a wall or a solid object, are sprites in the y-sorted layer so that people wade through them.
