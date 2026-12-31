@@ -1,0 +1,62 @@
+{
+ "eisenheim": {
+  "fa_dir_raabe": [[6.5, "post"], [12.5, "stroll", 52, 28, 3], [13.5, "post"], [19, "stand", 59, 26, 1], [22, "sleep", 50, 32]],
+  "fa_dir_trooper": [[6.5, "sleep", 50, 32], [12, "post"], [20, "guard", [[57, 28, 0], [58, 26, 6], [56, 33, 2]]]],
+  "fa_fc_brahm": [[7, "post"], [12, "seat", 32, 29], [13, "post"], [18, "stroll", 38, 25, 3], [19.2, "fire", 13, 21], [22, "sleep", 28, 13]],
+  "fa_fc_guard": [[3, "sleep", 13, 21], [8, "post"], [12, "stand", 33, 31, 2], [13, "post"], [19.4, "fire", 13, 21], [22, "stand", 30, 18, 2]],
+  "fa_ash_kilian": [[3, "stand", 31, 30, 6], [4, "sleep", 13, 21], [8, "post"], [19.5, "fire", 13, 21], [22.6, "sleep", 13, 21]],
+  "fa_sk_volz": [[7, "post"], [12, "seat", 18, 16], [13.5, "post"], [19, "seat", 18, 16], [23.2, "sleep", 13, 21]],
+  "fa_sk_hand": [[7, "work", 49, 45, 6, "hit"], [12, "seat", 13, 15], [13.5, "work", 49, 45, 6, "hit"], [19, "seat", 15, 16], [23, "sleep", 13, 21]],
+  "mq_brock": [[7, "post"], [12, "seat", 28, 30], [14, "post"], [19.3, "fire", 13, 21], [22.2, "sleep", 13, 21]],
+  "mq_mette": [[7.5, "post"], [14, "stroll", 15, 40, 2], [16, "post"], [20, "sleep", 13, 31]],
+  "sq_dora": [[6, "post"], [19, "stand", 61, 26, 4], [22.4, "lie", 63, 26, 0]],
+  "sq_kurt": [[7, "post"], [19, "stand", 60, 27, 5], [21.5, "lie", 63, 28, 0]],
+  "sew_irmel_up": [[6, "post"], [12, "seat", 26, 32], [14, "post"], [18.5, "fire", 13, 21], [22, "sleep", 43, 16]],
+  "eh_wiebke": {"flag('eh_house')": [[6.5, "stroll", 40, 44, 2], [8, "stand", 33, 22, 3], [13, "seat", 32, 29], [14, "stand", 33, 22, 3], [18.5, "stroll", 40, 44, 2], [21.5, "sleep", 37, 38]], "": [[7, "post"], [10, "stroll", 22, 29, 3], [13, "seat", 13, 23], [15, "stroll", 18, 23, 3], [18.5, "fire", 13, 21], [21.5, "sleep", 13, 21]]},
+  "eh_ubbo": {"flag('eh_house')": [[6, "stand", 25, 31, 1], [8, "work", 46, 40, 5, "use"], [12.5, "seat", 26, 32], [14, "work", 46, 40, 5, "use"], [19, "fire", 13, 21], [21.8, "lie", 40, 41, 0]], "": [[6, "stand", 25, 31, 1], [10, "seat", 12, 19], [16, "stand", 25, 31, 1], [18.5, "fire", 13, 21], [21.2, "sleep", 13, 21]]},
+  "eh_jori": {"flag('eh_house')": [[7, "stroll", 27, 33, 3], [12.5, "seat", 32, 29], [13.5, "stroll", 37, 27, 4], [18, "stroll", 40, 44, 2], [20, "lie", 39, 39, 0]], "": [[7, "post"], [18.5, "fire", 13, 21], [20, "sleep", 13, 21]]}
+ },
+ "kreuzweg": {
+  "kw_dietz": [[6, "post"], [19, "seat", 30, 34], [21.5, "sleep", 11, 38]],
+  "kw_ramm": [[1, "sleep", 11, 25], [7, "post"]],
+  "kw_hartmann": [[7, "seat", 30, 34], [11, "post"], [14, "seat", 24, 26], [22, "sleep", 27, 12]],
+  "kw_stahl": [[6, "post"], [19, "seat", 27, 25], [22.5, "sleep", 14, 23]],
+  "kw_weiss": [[7, "post"], [22, "seat", 43, 25]],
+  "kw_falk": [[7, "post"], [12.5, "seat", 38, 26], [13.5, "post"], [23, "sleep", 41, 12]],
+  "kw_vesna": [[5, "post"], [20, "seat", 56, 14], [23, "sleep", 55, 12]],
+  "kw_convert1": [[6, "post"], [19, "fire", 55, 12], [22.5, "sleep", 55, 12]],
+  "kw_convert2": [[6, "post"], [19.4, "fire", 55, 12], [22.2, "sleep", 55, 12]],
+  "kw_tilda": [[7, "post"], [12, "seat", 26, 28], [13, "post"], [22.8, "sleep", 28, 51]],
+  "kw_bruno": [[6, "post"], [19, "seat", 50, 42], [22.4, "sleep", 52, 44]],
+  "kw_rika": [[6.5, "post"], [19.2, "fire", 52, 44], [22, "sleep", 52, 44]],
+  "kw_jette": [[7, "post"], [19.5, "fire", 52, 44], [22.6, "sleep", 52, 44]],
+  "kw_teamster1": [[6, "post"], [18.8, "fire", 52, 44], [21.8, "sleep", 52, 44]],
+  "kw_nadel": [[8, "post"], [17, "seat", 55, 50]],
+  "kw_marta": [[6, "post"], [20.5, "seat", 38, 26], [22, "sleep", 12, 47]],
+  "kw_finch": [[7, "post"], [20, "fire", 52, 44], [22, "sleep", 52, 44]],
+  "kw_folk1": [[7, "post"], [12, "seat", 22, 21], [13.5, "stroll", 27, 30, 4], [21, "sleep", 19, 13]],
+  "kw_folk2": [[7, "post"], [12, "seat", 38, 26], [14, "stroll", 45, 31, 4], [21.5, "sleep", 19, 11]],
+  "kw_folk3": [[6.5, "post"], [17, "seat", 26, 28], [21.8, "sleep", 11, 42]],
+  "kw_folk4": [[7, "stroll", 22, 41, 3], [17.5, "seat", 30, 34], [21.3, "sleep", 11, 23]]
+ },
+ "roadhouse": {
+  "rh_roth": [[7, "post"], [19, "seat", 6, 19], [22.5, "sleep", 19, 11]],
+  "rh_thal": [[7, "post"], [22, "sleep", 29, 11]],
+  "rh_tessen": [[7, "post"], [18.5, "seat", 7, 37]],
+  "rh_lotte": [[7, "post"], [13, "seat", 21, 27], [14.5, "post"], [23, "sleep", 23, 11]],
+  "rh_walker": [[6, "post"], [12, "seat", 21, 16], [15, "post"], [21, "seat", 31, 16]]
+ },
+ "seebad_luna": {
+  "luna_jannis": [[7, "post"], [13, "seat", 51, 23], [14.5, "post"]],
+  "luna_pelle": [[7, "post"], [23, "sleep", 5, 26]],
+  "luna_sq2": [[7, "post"], [17, "seat", 12, 39]],
+  "luna_sq3": [[7, "post"], [18, "seat", 44, 41]],
+  "luna_sq4": [[7, "post"], [18, "seat", 48, 41]],
+  "luna_sq5": [[7, "post"], [12, "seat", 12, 14], [15, "post"], [21.5, "sleep", 8, 26]],
+  "luna_sq6": [[7, "post"], [16, "seat", 43, 28]]
+ },
+ "rustpit": {
+  "rp_krall": [[0.5, "sleep", 37, 12], [7, "post"]],
+  "rp_bunk_gunner": [[6, "post"], [22, "sleep", 23, 13]]
+ }
+}

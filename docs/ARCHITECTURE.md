@@ -687,7 +687,9 @@ fights; fights count hexes and action points as before.
 - **In the evening** (19:00 to 03:00) the window proposes to sleep until six when the player rests in the open. Everybody
   sets out with a bedroll (`data/backgrounds.json`).
 - **To see it:** `tools/shot.sh out.png --wild=ashlands:7 --at=30,30 --hour=22 --do="give('wood',9);campfire_build()" --sleep=fall:0.2`.
-- **Open.** In a bed or a tent only the dark and the clock are shown. Companions stay where they stand. What the player
+- **Companions:** at `kneel` the extension calls `party_rest()` of `ext/daily.gd` (section 23): they lie down round the same
+  fire, one of two or more sits up; `party_settle()` when it is dark, `party_up()` in the morning.
+- **Open.** In a bed or a tent only the dark and the clock are shown. What the player
   wears over the coat (vest, helmet) is not seen in the bag.
 
 ## 20. Water, ponds and lakes
@@ -787,5 +789,33 @@ fights; fights count hexes and action points as before.
   (`tools/audio_amb.py`, thunder in `tools/audio_sfx.py`).
 - **Pictures:** `tools/shot.sh out.png --weather=storm` shows the ground after hours of it (`--fresh=1`: only just begun),
   `--flash=0..1` holds the light of a flash, `--bolt=x,y[,height]` a bolt.
-- **Open.** Snow lies only in biomes with snow. Nobody can walk on ice. Nobody seeks shelter from the rain yet. Bolts are for show.
+- **Open.** Snow lies only in biomes with snow. Nobody can walk on ice. Bolts are for show.
   The world map knows no weather.
+
+## 23. What people do all day
+
+- **Who does it.** The map extension `scripts/world/ext/daily.gd` moves people, `Actor.settle(kind, face, at, lift)` shows them:
+  sitting on the ground (`fire`, `warm`, `doze`), on a bench or chair (`seat`, `lean`, `talk`) or lying (`lie`);
+  `Actor.get_up()` ends it, and so does every step, hit or fight. The hex somebody stands on stays theirs.
+- **A day of one's own:** `data/daily.json`, `{map: {actor: [[hour, what, x, y, more], ...]}}`; what holds until the next entry, the
+  last one over midnight. `what` is one of `post`, `stand`, `stroll`, `seat`, `fire`, `sleep`, `lie`, `work`, `guard` (the head of
+  `daily.gd` explains each). `{condition: [...], "": [...]}` gives different days by what has happened. A placement can carry
+  the same list as `"daily"`. `tools/validate_data.py --only daily` checks that hours rise, that a bench, bed or fire is
+  where the entry says, and that nobody is sent into a wall.
+- **Everybody else** who lives within `NEAR_FIRE` hexes of a campfire (raiders, travellers, `guest`s, everybody on a wilderness map
+  with a camp) sits round it from seven in the evening and sleeps from ten to six. Of two or more sleepers one is awake
+  (`_watch()`), another from two o'clock on. People with a `"night"` place (generated towns) lie in the bed there.
+- **Places** round a fire are worked out once (`_lay_out()`): benches that stand near it, eight seats on the ground, up to seven
+  sleeping places with the side to the flames, none across another.
+- **Time.** Less than `JUMP` minutes at once: people walk to their next place. More (waiting, travelling, sleeping): they are
+  there. The same for everybody more than `AWAY` tiles from the player, who would not be seen walking.
+- **Asleep** (`c["asleep"]`): sees nothing, says nothing. Steps wake (`WAKE_K` of the range `ext/pathing.gd` gives a step), so
+  sneaking past a camp works and running does not. Speaking to a sleeper wakes them (`spoken_to()`).
+- **New people:** `"arrive": [x, y]` in a placement with an `"if"`: when the condition comes true while the player is there, they
+  come in at that spot and walk to their place.
+- **Small talk:** `data/smalltalk.json`, `{a, b, lines, fire?, hostile?, map?, weather?, from?, to?, if?, w?}`; `a` and `b` are an actor id,
+  a template, a team or a kind (`folk`, `raider`, `soldier`, `trader`, `pilgrim`, `scholar`, `any`). Each is heard once a day.
+- **Pictures:** `tools/art_sleep.py --only rest` (`sit_<sprite>`, `rest_<sprite>`, listed in `assets/fx/sleep.json`; an entry may have a `foot`
+  and `frame` of its own). A figure without them stays on its feet.
+- **To see it:** `tools/shot.sh out.png --map=eisenheim --at=12,22 --hour=21 --day=4`; a camp at night:
+  `--wild=iron_basin:5:hostile:raider_scav*3 --near=campfire:3,5 --peace=1 --hour=23 --day=4`.

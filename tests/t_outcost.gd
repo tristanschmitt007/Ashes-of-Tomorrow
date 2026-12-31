@@ -7,6 +7,11 @@ func _arg(name: String, def: String) -> String:
 		if a.begins_with("--%s=" % name): return a.substr(name.length() + 3)
 	return def
 
+func _drawn() -> void:
+	# without a screen (tools/run_tests.sh) nothing is ever drawn: the next frame has to do
+	if DisplayServer.get_name() == "headless": await get_tree().process_frame
+	else: await RenderingServer.frame_post_draw
+
 func _ready() -> void:
 	G.reset()
 	G.state["player"] = G.new_player({"name": "Kessler", "background": "watchman", "tags": ["pistols", "medicine", "survival"]})
@@ -59,20 +64,20 @@ func _ready() -> void:
 			pr += ms
 			worst = maxf(worst, ms)
 		RenderingServer.render_loop_enabled = true
-		await RenderingServer.frame_post_draw
-		await RenderingServer.frame_post_draw
+		await _drawn()
+		await _drawn()
 		print("COST spot %d %s process %.2f ms worst %.1f draw calls %d objects %d nodes %d ground left %d flora %s" % [s, spots[s], pr / 240.0, worst, int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),
 			int(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)), int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT)), m.stream.ground_left(), m.ext["flora"].stats().get("built", 0)])
 		m._center_cam(true)
 		if _arg("png", "") != "":
-			await RenderingServer.frame_post_draw
-			await RenderingServer.frame_post_draw
+			await _drawn()
+			await _drawn()
 			get_viewport().get_texture().get_image().save_png("%s_%d.png" % [_arg("png", ""), n])
 		n += 1
 	if _arg("png", "") != "":
 		m.cam_free = true
 		gs.open_window("automap")
-		for i in 4: await RenderingServer.frame_post_draw
+		for i in 4: await _drawn()
 		get_viewport().get_texture().get_image().save_png("%s_map.png" % _arg("png", ""))
 	print("COST OK")
 	get_tree().quit()

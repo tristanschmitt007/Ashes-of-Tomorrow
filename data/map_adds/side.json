@@ -9,8 +9,8 @@
    {"prop": "sack_pile", "x": 63, "y": 23, "id": "sq_bundles", "name": "Gleaners' bundles", "if": "(visited('kreuzweg') or visited('roadhouse') or quest_done('sq_last_round') or day() >= 2) and not flag('sq_pohls_gone')", "container": {"items": [["rope", 1], ["cloth", 2], ["tea_nettle", 1]]}, "use": ["set_flag('sq_stole_pohls')", "karma_add(-1)"], "desc": "Blankets, a kettle, rope, a sack of sacks. The kit of people who expect to carry more away than they brought."}
   ],
   "actors": [
-   {"tpl": "sq_dora", "x": 61, "y": 24, "id": "sq_dora", "face": 4, "if": "(visited('kreuzweg') or visited('roadhouse') or quest_done('sq_last_round') or day() >= 2) and not flag('sq_pohls_gone')", "on_death": ["set_flag('sq_dora_dead')", "quest_set('sq_gleaners', 150)"]},
-   {"tpl": "sq_kurt", "x": 63, "y": 24, "id": "sq_kurt", "face": 6, "if": "(visited('kreuzweg') or visited('roadhouse') or quest_done('sq_last_round') or day() >= 2) and not flag('sq_pohls_gone')", "on_death": ["set_flag('sq_kurt_dead')"]}
+   {"tpl": "sq_dora", "x": 61, "y": 24, "arrive": [64, 27], "id": "sq_dora", "face": 4, "if": "(visited('kreuzweg') or visited('roadhouse') or quest_done('sq_last_round') or day() >= 2) and not flag('sq_pohls_gone')", "on_death": ["set_flag('sq_dora_dead')", "quest_set('sq_gleaners', 150)"]},
+   {"tpl": "sq_kurt", "x": 63, "y": 24, "arrive": [64, 27], "id": "sq_kurt", "face": 6, "if": "(visited('kreuzweg') or visited('roadhouse') or quest_done('sq_last_round') or day() >= 2) and not flag('sq_pohls_gone')", "on_death": ["set_flag('sq_kurt_dead')"]}
   ],
   "triggers": [
    {"id": "sq_t_south", "x": 30, "y": 49, "w": 3, "h": 3, "once": false, "if": "quest('sq_last_round') == 10 and not flag('sq_round_s')", "do": ["set_flag('sq_round_s')", "show_text('South gate', 'The south gate stands open to the road.\\n\\nThe bar has been lifted out of its irons and laid on the ground beside the post: laid, not dropped. Nobody forced this gate. Somebody opened it from the inside, with both hands, and put the bar down quietly so as not to wake the street.\\n\\nThere are no cart tracks. Nobody took a cart.')", "say('South gate: seen.', 'quest')"]},

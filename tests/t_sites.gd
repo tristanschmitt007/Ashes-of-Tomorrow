@@ -272,7 +272,7 @@ func _walk_in() -> void:
 		life._process(0.1)
 		var going := 0
 		for a in life.residents():
-			if a.home == Vector2i(int(a.def["night"][0]), int(a.def["night"][1])) and (a.moving or not a.path.is_empty() or m.hex_dist(a.hex, a.home) <= 3): going += 1
+			if a.home == Vector2i(int(a.def["night"][0]), int(a.def["night"][1])) and (a.moving or not a.path.is_empty() or m.hex_dist(a.hex, a.home) <= 3) or a.rest == "lie": going += 1
 		ok(life.is_night() and going >= life.residents().size() - 1, "at 22:00 residents head for their beds (%d of %d)" % [going, life.residents().size()])
 	# leave by the map edge, come back at night: same map, people indoors
 	m.store_state()
@@ -293,7 +293,7 @@ func _walk_in() -> void:
 		if life != null:
 			var indoors := 0
 			for a in life.residents():
-				if m.hex_dist(a.hex, Vector2i(int(a.def["night"][0]), int(a.def["night"][1]))) <= 3: indoors += 1
+				if m.hex_dist(a.hex, Vector2i(int(a.def["night"][0]), int(a.def["night"][1]))) <= 3 or a.rest == "lie": indoors += 1
 			ok(indoors >= life.residents().size() - 1, "arriving at night, residents are at home (%d of %d)" % [indoors, life.residents().size()])
 	# --- a bunker: surface, down the entrance, the next level appears, back up
 	G.state["time"] = 11 * 60

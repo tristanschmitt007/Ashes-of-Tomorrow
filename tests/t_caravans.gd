@@ -192,6 +192,7 @@ func _test_consequences() -> void:
 func _test_settlement() -> void:
 	print("in a settlement")
 	_fresh()
+	G.state["time"] = 10 * 60                  # (at 03:17 they sleep round their fire: ext/daily.gd, t_daily)
 	var m: MapView = await _enter("eisenheim", "from_world")
 	var ext = m.ext.get("caravans")
 	ok(ext != null and ext.loc == "eisenheim" and ext.here.has("marta"), "Eisenheim knows it is Eisenheim and that Marta's cart is in town")

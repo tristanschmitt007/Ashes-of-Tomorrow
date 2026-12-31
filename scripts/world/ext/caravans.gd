@@ -7,12 +7,15 @@ extends Node
 ##  * On a wilderness map made for a meeting on the road (def["caravan"] = {id, mode, spots}) the same people stand where
 ##    the generator made room for them. mode "trade": a camp. "raid" / "ambush": raiders are on the cart; when the last
 ##    of them is down and the trader lives, the caravan is rescued. Walking away before that leaves it to the raiders.
+##  * Where no fire burns near the cart they make one of their own: they sit round it in the evening and sleep there, one
+##    keeping watch (ext/daily.gd). It goes when they go.
 ##  * It notices what the party does to a caravan: an attack (the caravan's team turns hostile), a dead guard, a dead
 ##    trader. A guest who dies becomes an ordinary body of the map, so it can be searched and is still there later.
 ## Public: loc, meeting, here {caravan id: {actors, cart}}, people(id), cart(id), bring(id), send_off(id), unfinished(), party_left().
 
 const Caravans = preload("res://scripts/systems/caravans.gd")
 const TICK := 0.5
+const FIRE := {"color": "#ff9a4a", "r": 6, "e": 1.0, "flicker": 0.35, "z": 0.4, "always": true}
 
 var map
 var loc := ""
@@ -116,10 +119,37 @@ func bring(id: String, spots: Array = []) -> bool:
 		var a = map._add_actor(folk[i], hx, {"id": String(folk[i]["id"]), "guest": true, "caravan": id, "wander": 0 if i == 0 else 1}, 2)
 		if i == 0: a.face_to(a.position + Vector2(0, 120))        # the trader looks out at whoever comes up to the cart
 		ent["actors"].append(a)
+	if spots.is_empty(): _own_fire(id, ent, base)
 	here[id] = ent
 	Caravans.meet(id)
 	set_process(true)
 	return true
+
+func _own_fire(id: String, ent: Dictionary, base: Vector2i) -> void:
+	## A small fire a few steps from the cart, with room to sit round it: not where one burns already, not under a roof.
+	for pid in map.props:
+		var pd: Dictionary = map.props[pid]["def"]
+		if String(pd.get("prop", "")) == "campfire" and map.hex_dist(base, Vector2i(int(pd["x"]), int(pd["y"]))) <= 8: return
+	var best := Vector2i(-1, -1)
+	var bs := 99.0
+	for dy in range(-6, 7):
+		for dx in range(-6, 7):
+			var t := base + Vector2i(dx, dy)
+			var score: float = map.hex_dist(t, base) + (2.0 if _road(t) else 0.0) - (0.5 if dy > 0 else 0.0)
+			if map.hex_dist(t, base) < 3 or score >= bs: continue
+			var ok := true
+			for ry in range(-2, 3):
+				for rx in range(-2, 3):
+					if ok and not _open(t + Vector2i(rx, ry)) and not (map.occ.has(t + Vector2i(rx, ry)) and absi(rx) + absi(ry) > 1): ok = false
+			if ok:
+				bs = score
+				best = t
+	if best.x < 0: return
+	var fid := "cv_fire_" + id
+	map._add_prop({"id": fid, "prop": "campfire", "x": best.x, "y": best.y, "name": "Traders' fire", "light": FIRE.duplicate()})
+	ent["fire"] = fid
+	var fire = map.ext.get("fire")
+	if fire != null and map.props.has(fid): fire._dress(map.props[fid])
 
 func send_off(id: String) -> void:
 	## the caravan leaves this map; bodies stay where they fell
@@ -129,13 +159,22 @@ func send_off(id: String) -> void:
 		if map.occ.get(a.hex) == a: map.occ.erase(a.hex)
 		map.actors.erase(a)
 		a.queue_free()
-	var p = map.props.get(String(ent.get("cart", "")))
-	if p != null:
+	for key in ["cart", "fire"]:
+		var p = map.props.get(String(ent.get(key, "")))
+		if p == null: continue
+		for i in range(map.lights.size() - 1, -1, -1):
+			var L: Dictionary = map.lights[i]
+			if L.get("prop") is Dictionary and is_same(L["prop"], p):
+				if is_instance_valid(L["node"]): L["node"].queue_free()
+				map.lights.remove_at(i)
 		for t in p["tiles"]:
 			if map.prop_tile.get(t) == p: map.prop_tile.erase(t)
 			map.set_blocked(t, false)
 		if p["node"] != null and is_instance_valid(p["node"]): p["node"].queue_free()
-		map.props.erase(String(ent["cart"]))
+		map.props.erase(String(ent[key]))
+		if key == "fire" and map.ext.has("fire"):
+			p["def"]["lit"] = false
+			map.ext["fire"]._dress(p)
 	here.erase(id)
 
 func _free(t: Vector2i) -> bool:

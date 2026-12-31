@@ -1,15 +1,18 @@
 {
  "bare_tp_player": {
   "cols": 10,
-  "rows": 4
+  "rows": 4,
+  "s": 3
  },
  "bare_tp_player_f": {
   "cols": 10,
-  "rows": 4
+  "rows": 4,
+  "s": 3
  },
  "bedroll": {
   "cols": 6,
-  "rows": 4
+  "rows": 4,
+  "s": 3
  },
  "breath": 4,
  "foot": [
@@ -22,20 +25,150 @@
  ],
  "kneel_tp_player": {
   "cols": 4,
-  "rows": 8
+  "rows": 8,
+  "s": 3
  },
  "kneel_tp_player_f": {
   "cols": 4,
-  "rows": 8
+  "rows": 8,
+  "s": 3
+ },
+ "rest_tp_ada": {
+  "cols": 4,
+  "rows": 4,
+  "s": 3
+ },
+ "rest_tp_cultist": {
+  "cols": 4,
+  "rows": 4,
+  "s": 3
+ },
+ "rest_tp_elias": {
+  "cols": 4,
+  "rows": 4,
+  "s": 3
+ },
+ "rest_tp_mara": {
+  "cols": 4,
+  "rows": 4,
+  "s": 3
+ },
+ "rest_tp_merchant": {
+  "cols": 4,
+  "rows": 4,
+  "s": 3
+ },
+ "rest_tp_oren": {
+  "cols": 4,
+  "rows": 4,
+  "s": 3
+ },
+ "rest_tp_raider": {
+  "cols": 4,
+  "rows": 4,
+  "s": 3
+ },
+ "rest_tp_scientist": {
+  "cols": 4,
+  "rows": 4,
+  "s": 3
+ },
+ "rest_tp_soldier": {
+  "cols": 4,
+  "rows": 4,
+  "s": 3
+ },
+ "rest_tp_villager_f": {
+  "cols": 4,
+  "rows": 4,
+  "s": 3
+ },
+ "rest_tp_villager_m": {
+  "cols": 4,
+  "rows": 4,
+  "s": 3
  },
  "s": 2,
  "sit": 6,
+ "sit_tp_ada": {
+  "cols": 6,
+  "rows": 8,
+  "s": 3
+ },
+ "sit_tp_cultist": {
+  "cols": 6,
+  "rows": 8,
+  "s": 3
+ },
+ "sit_tp_elias": {
+  "cols": 6,
+  "rows": 8,
+  "s": 3
+ },
+ "sit_tp_mara": {
+  "cols": 6,
+  "rows": 8,
+  "s": 3
+ },
+ "sit_tp_merchant": {
+  "cols": 6,
+  "rows": 8,
+  "s": 3
+ },
+ "sit_tp_oren": {
+  "cols": 6,
+  "foot": [
+   88,
+   124
+  ],
+  "frame": [
+   176,
+   176
+  ],
+  "rows": 8,
+  "s": 3
+ },
+ "sit_tp_raider": {
+  "cols": 6,
+  "rows": 8,
+  "s": 3
+ },
+ "sit_tp_scientist": {
+  "cols": 6,
+  "rows": 8,
+  "s": 3
+ },
+ "sit_tp_soldier": {
+  "cols": 6,
+  "rows": 8,
+  "s": 3
+ },
+ "sit_tp_villager_f": {
+  "cols": 6,
+  "rows": 8,
+  "s": 3
+ },
+ "sit_tp_villager_m": {
+  "cols": 6,
+  "rows": 8,
+  "s": 3
+ },
+ "sits": [
+  "fire",
+  "warm",
+  "doze",
+  "seat",
+  "lean",
+  "talk"
+ ],
  "sleep_tp_player": {
   "cols": 10,
-  "rows": 4
+  "rows": 4,
+  "s": 3
  },
  "sleep_tp_player_f": {
   "cols": 10,
-  "rows": 4
+  "rows": 4,
+  "s": 3
  }
 }

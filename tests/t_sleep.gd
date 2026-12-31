@@ -74,15 +74,16 @@ func _ready() -> void:
 func _test_pictures() -> void:
 	print("pictures")
 	var man: Dictionary = DB.read_json("res://assets/fx/sleep.json", {})
-	var fs := Vector2(man["frame"][0], man["frame"][1]) * float(man["s"])
+	var f0 := Vector2(man["frame"][0], man["frame"][1])
 	for id in ["tp_player", "tp_player_f"]:
 		for k in ["sleep_", "bare_", "kneel_"]:
 			var e: Dictionary = man.get(k + id, {})
 			var t := DB.tex("fx/%s%s.png" % [k, id])
+			var fs := f0 * float(e.get("s", man["s"]))
 			ok(t != null and not e.is_empty() and t.get_size() == Vector2(fs.x * int(e["cols"]), fs.y * int(e["rows"])), "%s%s: %s frames" % [k, id, e])
 			if k != "kneel_": ok(int(e.get("cols", 0)) == int(man["sit"]) + int(man["breath"]), "  sitting up to lying, and breath")
 	var b := DB.tex("fx/bedroll.png")
-	ok(b != null and b.get_size() == Vector2(fs.x * int(man["bedroll"]["cols"]), fs.y * 4), "the bag, rolled up to open")
+	ok(b != null and b.get_size() == Vector2(f0.x * int(man["bedroll"]["cols"]), f0.y * 4) * float(man["bedroll"].get("s", man["s"])), "the bag, rolled up to open")
 
 func _test_night() -> void:
 	print("a night by the fire")

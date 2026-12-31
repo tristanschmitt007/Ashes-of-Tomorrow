@@ -619,6 +619,7 @@ func follow(a: Actor) -> void:
 	if a.dead or map == null or map.player == null or map.player.dead: return
 	var c: Dictionary = a.c
 	var p: Actor = map.player
+	if map.ext.has("daily") and map.ext["daily"].resting(a): return      # sits by the fire or lies in the bedroll
 	if _in_way(a):
 		_step_aside(a)
 		return

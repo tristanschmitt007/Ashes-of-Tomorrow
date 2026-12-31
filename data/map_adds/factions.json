@@ -6,6 +6,7 @@
     "id": "fa_dir_raabe",
     "x": 55,
     "y": 30,
+    "arrive": [64, 27],
     "if": "day() >= 2 or visited('kreuzweg')",
     "on_death": [
      "set_flag('fa_raabe_dead')",
@@ -17,6 +18,7 @@
     "id": "fa_dir_trooper",
     "x": 55,
     "y": 28,
+    "arrive": [64, 27],
     "if": "day() >= 2 or visited('kreuzweg')"
    },
    {
@@ -24,6 +26,7 @@
     "id": "fa_fc_brahm",
     "x": 35,
     "y": 22,
+    "arrive": [64, 27],
     "if": "day() >= 2 or visited('kreuzweg')",
     "on_death": [
      "set_flag('fa_brahm_dead')",
@@ -35,6 +38,7 @@
     "id": "fa_fc_guard",
     "x": 37,
     "y": 22,
+    "arrive": [64, 27],
     "if": "day() >= 2 or visited('kreuzweg')"
    },
    {
@@ -42,6 +46,7 @@
     "id": "fa_ash_kilian",
     "x": 55,
     "y": 19,
+    "arrive": [64, 27],
     "if": "day() >= 2 or visited('kreuzweg')",
     "on_death": [
      "set_flag('fa_kilian_dead')",
@@ -53,6 +58,7 @@
     "id": "fa_sk_volz",
     "x": 46,
     "y": 44,
+    "arrive": [64, 27],
     "if": "day() >= 2 or visited('kreuzweg')",
     "on_death": [
      "set_flag('fa_volz_dead')",
@@ -64,6 +70,7 @@
     "id": "fa_sk_hand",
     "x": 49,
     "y": 45,
+    "arrive": [64, 27],
     "if": "day() >= 2 or visited('kreuzweg')"
    }
   ],

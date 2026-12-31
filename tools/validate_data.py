@@ -14,7 +14,7 @@ Exit code 1 when there is at least one ERROR; warnings never fail. See docs/TEST
 import argparse, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CATEGORIES = ["json", "dupes", "items", "actors", "assets", "dialogues", "quests", "maps", "sites", "locations", "mods", "scripts"]
+CATEGORIES = ["json", "dupes", "items", "actors", "assets", "dialogues", "quests", "maps", "daily", "sites", "locations", "mods", "scripts"]
 DTYPES = ["normal", "blunt", "fire", "energy", "electric", "poison", "psychic", "cold", "explosive"]
 CANON_FACTIONS = ["directorate", "free_cities", "children_of_ash", "archive", "scrap_kings", "roots"]
 LOC_TYPES = ["settlement", "town", "camp", "ruin", "dungeon", "bunker", "park", "landmark", "facility", "cave"]
@@ -388,6 +388,12 @@ def collect_exprs(db):
     for mid, d in db.maps.items():
         walk(d, db.map_file[mid], mid, [], "")
     walk(db.start, "data/start.json", "start", [], "")
+    days, _ok = parse_json(os.path.join(ROOT, "data", "daily.json"))
+    for mid, people in D(days).items():
+        for aid, own in D(people).items():
+            out += [("data/daily.json", "%s.%s" % (mid, aid), "day", "cond", c) for c in (own if isinstance(own, dict) else {}) if c]
+    talks, _ok = parse_json(os.path.join(ROOT, "data", "smalltalk.json"))
+    out += [("data/smalltalk.json", "%d" % i, "if", "cond", t["if"]) for i, t in enumerate(A(talks)) if isinstance(t, dict) and "if" in t]
     return out
 
 
@@ -1422,6 +1428,86 @@ def known_mods(db):
     return exact, prefixes - documented_prefixes, flags, fprefixes
 
 
+def check_daily(db, exprs):
+    """data/daily.json (what people of hand-made maps do all day) and data/smalltalk.json (ext/daily.gd)."""
+    f = "data/daily.json"
+    days, ok = parse_json(os.path.join(ROOT, f))
+    man = manifest("props")
+    need = {"post": 0, "stand": 2, "stroll": 2, "seat": 2, "fire": 2, "sleep": 2, "lie": 2, "work": 2, "guard": 1}
+    ids = {}
+    for mid, people in D(days).items():
+        m = db.maps.get(mid)
+        if m is None:
+            err("daily", f, mid, "no map with this id")
+            continue
+        w, h = int(m.get("w", 0)), int(m.get("h", 0))
+        wall, terr, pb = map_grids(m, man)
+        at, fires = {}, []
+        for p in A(m.get("props")):
+            if not isinstance(p, dict) or "x" not in p:
+                continue
+            sz = D(man.get(prop_sprite(p, man))).get("size", [1, 1])
+            for dy in range(int(sz[1])):
+                for dx in range(int(sz[0])):
+                    at.setdefault((int(p["x"]) + dx, int(p["y"]) + dy), []).append(str(p.get("prop", "")))
+            if p.get("prop") == "campfire" or p.get("station") == "campfire":
+                fires.append((int(p["x"]), int(p["y"])))
+        ids[mid] = {a.get("id") for a in A(m.get("actors")) if isinstance(a, dict)}
+        for aid, own in D(people).items():
+            who = "%s.%s" % (mid, aid)
+            if aid not in ids[mid]:
+                err("daily", f, who, "nobody with this id is placed on the map")
+            for day in ([own] if isinstance(own, list) else list(D(own).values())):
+                last = -1.0
+                for e in A(day):
+                    if not isinstance(e, list) or len(e) < 2 or e[1] not in need or len(e) < 2 + need[e[1]]:
+                        err("daily", f, who, "bad entry %s (known: %s)" % (json.dumps(e), ", ".join(need)))
+                        continue
+                    if not (0 <= e[0] < 24) or e[0] <= last:
+                        err("daily", f, who, "the hours must rise from 0 to 24: %s" % json.dumps(e))
+                    last = e[0]
+                    for q in ([] if e[1] == "post" else e[2] if e[1] == "guard" else [e[2:4]]):
+                        x, y = int(q[0]), int(q[1])
+                        if not (0 <= x < w and 0 <= y < h):
+                            err("daily", f, who, "%s is outside the map" % json.dumps(e))
+                            continue
+                        here = at.get((x, y), [])
+                        near = any(max(abs(x - a), abs(y - b)) <= 3 for a, b in fires)
+                        if e[1] == "seat" and not any(k.startswith(("bench", "chair")) for k in here):
+                            err("daily", f, who, "%s: no bench or chair stands there (%s)" % (json.dumps(e), ", ".join(here) or "nothing"))
+                        elif e[1] == "fire" and not near:
+                            err("daily", f, who, "%s: no campfire there" % json.dumps(e))
+                        elif e[1] == "sleep" and not near and not any(k.startswith(("bed", "bunk")) for k in here):
+                            err("daily", f, who, "%s: no bed and no campfire there (%s)" % (json.dumps(e), ", ".join(here) or "nothing"))
+                        elif e[1] in ("stand", "work", "guard", "stroll", "lie") and (wall[y][x] or terr[y][x] or (x, y) in pb):
+                            err("daily", f, who, "%s: that tile is blocked by %s" % (json.dumps(e), pb.get((x, y), "a wall or water")))
+    f = "data/smalltalk.json"
+    talks, ok = parse_json(os.path.join(ROOT, f))
+    kinds = {"any", "folk", "raider", "soldier", "trader", "pilgrim", "scholar"} | set(db.actors) | {str(D(a).get("team", "")) for a in db.actors.values()}
+    for s in ids.values():
+        kinds |= s
+    known = {"a", "b", "lines", "fire", "hostile", "map", "weather", "from", "to", "if", "w"}
+    for i, t in enumerate(A(talks)):
+        who = "%d" % i
+        if not isinstance(t, dict) or len(A(D(t).get("lines"))) < 2:
+            err("daily", f, who, "needs lines: at least two, spoken in turn by a and b")
+            continue
+        for k in set(t) - known:
+            err("daily", f, who, "unknown key '%s'" % k)
+        for k in ("a", "b"):
+            if t.get(k, "any") not in kinds:
+                err("daily", f, who, "%s: nobody is called or looks like '%s'" % (k, t.get(k)))
+        if any(len(str(x)) > 110 for x in t["lines"]):
+            warn("daily", f, who, "a line is longer than 110 letters: too long to read over a head")
+        if ("from" in t) != ("to" in t):
+            err("daily", f, who, "from and to belong together")
+        if "map" in t and t["map"] not in db.maps:
+            err("daily", f, who, "no map '%s'" % t["map"])
+        for x in A(t.get("weather")):
+            if x not in db.weather:
+                err("daily", f, who, "no weather '%s'" % x)
+
+
 def check_mods(db, exprs):
     exact, prefixes, flags, fprefixes = known_mods(db)
     txt = all_script_text()
@@ -1593,7 +1679,7 @@ def check_scripts(db, exprs):
 
 
 CHECKS = [("items", check_items), ("actors", check_actors), ("assets", check_assets), ("dialogues", check_dialogues), ("quests", check_quests),
-          ("maps", check_maps), ("sites", check_sites), ("locations", check_locations), ("mods", check_mods), ("scripts", check_scripts)]
+          ("maps", check_maps), ("daily", check_daily), ("sites", check_sites), ("locations", check_locations), ("mods", check_mods), ("scripts", check_scripts)]
 
 
 def main():

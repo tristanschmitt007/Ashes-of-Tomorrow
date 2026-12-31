@@ -408,6 +408,8 @@ func _test_two_hands() -> void:
 func _test_people() -> void:
 	print("other people")
 	var m: MapView = main.game.map
+	G.state["time"] = (int(G.state["time"]) / 1440 + 1) * 1440 + 10 * 60      # by day: at night the guard sleeps (ext/daily.gd)
+	m.ext["daily"].settle_all()
 	var guard := _actor(m, "rh_tessen")
 	var civ := _actor(m, "rh_henk")
 	var bandit := _actor(m, "rh_collector")
@@ -465,6 +467,9 @@ func _test_people() -> void:
 	bandit._hand_t = 0.0
 	await _wait(1.4)
 	ok(m.in_combat and m.combat.order.has(bandit) and bandit.hand_model() == "shotgun_sawn", "  attacked, he takes it out (%s)" % bandit.hand_model())
+	for i in 30:                                  # (it may be his turn: a shot takes a moment)
+		if bandit._anim == "idle": break
+		await _wait(0.2)
 	ok(not bandit._two and bandit._anim == "idle" and bandit._cur_frame < int(Actor.ANIMS["idle"][1]), "  and holds it in one hand, a sawn-off is short (column %d)" % bandit._cur_frame)
 	m.combat.stop()
 	bandit.hostile_now = false

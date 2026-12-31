@@ -734,6 +734,8 @@ func _apply_hit(att, tgt: Actor, res: Dictionary, part: String, w: Dictionary) -
 		if hs != "" and randf() < 0.5: Audio.sfx(hs, 0.1, -4.0)
 		_morale(tgt, att)
 	tgt.refresh_bar()
+	res["w"] = w                                  # (ext/blood.gd: what it was done with, and where)
+	res["part"] = part
 	hit.emit(att, tgt, res)
 
 func _raw_damage(tgt: Actor, dmg: int, source: String, att) -> void:

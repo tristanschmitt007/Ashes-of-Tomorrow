@@ -137,6 +137,7 @@ func _go(p: String) -> void:
 			_sprite("kneel", "kneel_" + _id, pl.position)
 			_frame("kneel", int(place["face"]), 0)
 			_clear_grass()
+			if map.ext.has("daily"): map.ext["daily"].party_rest(place["at"], int(place["dir"]))
 		"roll":
 			if not _bag: _go("in"); return
 			_sprite("bag", "bedroll", _mid())
@@ -148,11 +149,13 @@ func _go(p: String) -> void:
 			_s["sleeper"].modulate.a = 0.0
 		"night":
 			_hours = 0.0
+			if map.ext.has("daily"): map.ext["daily"].party_settle()
 			if win == null or not is_instance_valid(win) or not win.start(true): _go("dawn"); return
 		"dawn":
 			if win != null and is_instance_valid(win): win.night_dark(1.0, G.time_text())
 		"out":
 			if _s.has("kneel"): _s["kneel"].visible = true
+			if map.ext.has("daily"): map.ext["daily"].party_up()
 		"stand":
 			if _s.has("bag"): _s["bag"].visible = false
 		"end":
@@ -172,6 +175,7 @@ func break_off() -> void:
 		if is_instance_valid(n): n.visible = true
 	_hid = []
 	if map != null and is_instance_valid(map):
+		if map.ext.has("daily"): map.ext["daily"].party_up()
 		if map.player != null and is_instance_valid(map.player): map.player.modulate.a = _alpha
 		map.cam.zoom = _zoom
 
@@ -267,7 +271,8 @@ func _cols(sheet: String) -> int:
 
 func _sprite(key: String, sheet: String, at: Vector2) -> void:
 	var s := Sprite2D.new()
-	var k := float(_man.get("s", 1))
+	var k := float((_man[sheet] as Dictionary).get("s", _man.get("s", 1)))
+	s.set_meta("k", k)
 	var fs := Vector2(_man["frame"][0], _man["frame"][1])
 	s.texture = DB.tex("fx/%s.png" % sheet)
 	s.centered = false
@@ -282,7 +287,7 @@ func _sprite(key: String, sheet: String, at: Vector2) -> void:
 
 func _frame(key: String, row: int, col: int) -> void:
 	if not _s.has(key): return
-	var fs := Vector2(_man["frame"][0], _man["frame"][1]) * float(_man.get("s", 1))
+	var fs := Vector2(_man["frame"][0], _man["frame"][1]) * float(_s[key].get_meta("k", 1.0))
 	(_s[key] as Sprite2D).region_rect = Rect2(Vector2(col * fs.x, row * fs.y), fs)
 
 func _breathe(dt: float, row: int, sit: int) -> void:

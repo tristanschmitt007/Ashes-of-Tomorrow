@@ -1,5 +1,5 @@
 extends Node
-## Screenshot harness:  godot --path . -- --test=shot --map=eisenheim --at=31,27 --hour=5.5 --zoom=1 --out=/tmp/shot.png [--site=<location id>] [--land=x,y] [--weather=rain] [--win=inventory] [--wait=1.5] [--nohud=1] [--hints=1] [--sleep=<phase>:<0..1>]
+## Screenshot harness:  godot --path . -- --test=shot --map=eisenheim --at=31,27 --hour=5.5 [--day=4] [--wild=<region>:<seed>:<kind>:<template>*<n>,..] --zoom=1 --out=/tmp/shot.png [--near=<prop>[:dx,dy]] [--peace=1] [--site=<location id>] [--land=x,y] [--weather=rain] [--win=inventory] [--wait=1.5] [--nohud=1] [--hints=1] [--sleep=<phase>:<0..1>]
 var main
 
 func _arg(name: String, default := "") -> String:
@@ -41,6 +41,9 @@ func _lineup(m: MapView, spec: String) -> void:
 		a.set_process(false)
 		i += 1
 
+func _wait(sec: float) -> void:
+	await get_tree().create_timer(sec).timeout
+
 func _ready() -> void:
 	await get_tree().process_frame
 	Hints.muted = _arg("hints", "0") != "1"      # --hints=1: let the tutorial hints appear in the picture
@@ -48,7 +51,7 @@ func _ready() -> void:
 	G.reset()
 	G.state["player"] = G.new_player(ch)
 	var hour := float(_arg("hour", "-1"))
-	if hour >= 0: G.state["time"] = int(hour * 60)
+	if hour >= 0: G.state["time"] = int(hour * 60) + 1440 * int(_arg("day", "0"))
 	var gs := GameScreen.new()
 	gs.main = main
 	main._swap(gs)
@@ -63,6 +66,8 @@ func _ready() -> void:
 	if _arg("wild") != "":                         # --wild=<region>:<seed>[:<encounter kind>]: a wilderness map as the world map makes it
 		var wf := _arg("wild").split(":")
 		var wenc := {"id": "shot", "kind": wf[2] if wf.size() > 2 else "event", "title": "Wilderness", "danger": 1, "actors": []}
+		if wf.size() > 3:                             # ...:<template>*<number>,..: who is there
+			for q in wf[3].split(","): wenc["actors"].append([q.split("*")[0], int(q.split("*")[1]) if q.contains("*") else 1])
 		map_id = String(load("res://scripts/systems/mapgen.gd").prepare(int(wf[1]) if wf.size() > 1 else 1, wf[0], wenc))
 	if _arg("land") != "":                         # --land=<x>,<y>[:<seed>]: open country at a point of the world map, in the biome the map shows there
 		var lf := _arg("land").split(":")
@@ -89,6 +94,22 @@ func _ready() -> void:
 		m.player.teleport(m.free_hex_near(Vector2i(int(p[0]), int(p[1]))))
 		m._update_cutaway()
 		m._center_cam(true)
+	if _arg("peace", "0") == "1":                         # --peace=1: nobody starts a fight while the picture is taken
+		for a in m.actors:
+			a.hostile_now = false
+			a.aware = false
+	if _arg("near") != "":                                 # --near=<prop>[:dx,dy]: the player stands beside the first object of that kind
+		var nf := _arg("near").split(":")
+		for pid in m.props:
+			var nd: Dictionary = m.props[pid]["def"]
+			if String(nd.get("prop", "")) != nf[0]: continue
+			var off := Vector2i(int(nf[1].split(",")[0]), int(nf[1].split(",")[1])) if nf.size() > 1 else Vector2i(1, 1)
+			m.player.teleport(m.free_hex_near(Vector2i(int(nd["x"]), int(nd["y"])) + off))
+			for c in m.actors:
+				if c.c.get("companion", false): c.teleport(m.free_hex_near(m.player.hex))
+			m._update_cutaway()
+			m._center_cam(true)
+			break
 	if _arg("by") != "" and m.props.has(_arg("by")):      # --by=<prop id>: the player stands beside that object
 		var bd: Dictionary = m.props[_arg("by")]["def"]
 		m.player.teleport(m.free_hex_near(Vector2i(int(bd["x"]) + 1, int(bd["y"]) + 1)))
@@ -185,9 +206,35 @@ func _ready() -> void:
 		for i in 4000:
 			if sl.phase == sp[0] and sl._t >= float(sl.T.get(sp[0], 1.0)) * float(sp[1]): break
 			if sl.phase == "walk": m.player._process(0.03)
+			for c in m.actors:
+				if c.c.get("companion", false): c._process(0.03)
+			if i % 13 == 0 and m.ext.has("daily"): m.ext["daily"]._process(0.4)
 			sl._process(0.03)
 		for i in 3: m._process(0.1)
 		m._center_cam(true)
+		if m.ext.has("daily"):
+			for c in m.ext["daily"]._party: print("PARTY ", c.id, " ", c.hex, " ", c.rest, " ", c.moving, " ", m.ext["daily"]._party[c]["spot"]["hex"])
+	if _arg("hurt") != "":             # --hurt=<template>:<hits>:<damage>[:dead][:<seconds>];..: people the player has just hit (ext/blood.gd)
+		RenderingServer.render_loop_enabled = false      # nobody sees these frames; drawn again for the last half second (particles and shader TIME need that)
+		var hi := 0
+		for hq in _arg("hurt").split(";"):
+			var hf := hq.split(":")
+			var spot: Vector2i = m.free_hex_near(m.player.hex + [Vector2i(3, 1), Vector2i(1, 3), Vector2i(4, -2), Vector2i(-2, 4), Vector2i(4, 4), Vector2i(-3, 0)][hi % 6])
+			hi += 1
+			G.spawn(hf[0], spot.x, spot.y)
+			await get_tree().process_frame
+			var v: Actor = m.actors[-1]
+			v.hostile_now = false
+			v.c["hp"] = 400
+			var hw := Rules.weapon(m.player.c)
+			for i in int(hf[1]):
+				m.combat._apply_hit(m.player, v, {"dmg": int(hf[2]), "crit": i % 3 == 2, "status": ""}, ["torso", "head", "legs"][i % 3], hw)
+				await _wait(0.12)
+			if hf.has("dead"): m.combat.kill(v, m.player)
+		var hold := float(_arg("hold", "2"))       # --hold=<seconds>: how long ago the last hit was
+		await _wait(maxf(0.0, hold - 0.5))
+		RenderingServer.render_loop_enabled = true
+		await _wait(minf(0.5, hold))
 	if _arg("nohud", "0") == "1":      # a clean picture of the world (intro slides, key art): no console, no quest markers
 		gs.hud.visible = false
 		var qm = m.ext.get("questmarks")

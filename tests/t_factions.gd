@@ -626,7 +626,8 @@ func _on_map() -> void:
 	for a in fa["eisenheim"]["actors"]:
 		var act = m.actor_by_id(a["id"])
 		if ok(act != null, "day two: %s is in Eisenheim" % a["id"]):
-			ok(act.hex == Vector2i(int(a["x"]), int(a["y"])), "%s stands on its own free tile (%s)" % [a["id"], str(act.hex)])
+			# (whoever has a day of their own is where the hour wants them: ext/daily.gd, t_daily)
+			ok(act.hex == Vector2i(int(a["x"]), int(a["y"])) or not m.ext["daily"].plan_of(act).is_empty(), "%s stands on its own free tile (%s)" % [a["id"], str(act.hex)])
 			ok(not act.hostile_now, "%s is at peace with a stranger" % a["id"])
 	for p in fa["eisenheim"]["props"]: ok(m.props.has(p["id"]), "day two: prop %s is in Eisenheim" % p["id"])
 	var w = Fac.watch()
@@ -688,6 +689,10 @@ func _on_map() -> void:
 	ok(not raabe.hostile_now and not trooper.hostile_now and G.fac_disguised("directorate"), "in a census greatcoat they take the player for one of their own")
 	ok(G.fac_standing("children_of_ash") == -1, "the Children do not care for that coat")
 	m.player.teleport(Vector2i(56, 30))
+	for q in [raabe, trooper]:                    # (at this hour the trooper would be in bed)
+		if q.rest != "": q.get_up()
+		q.c.erase("asleep")
+		q.teleport(m.free_hex_near(Vector2i(56, 28)))
 	w._inspected = {}
 	Fac.roll_override = 0.0
 	w._tick()
@@ -721,7 +726,8 @@ func _on_map() -> void:
 	for a in fa["kreuzweg"]["actors"]:
 		var act = m.actor_by_id(a["id"])
 		if ok(act != null, "%s is at Kreuzweg" % a["id"]):
-			ok(act.hex == Vector2i(int(a["x"]), int(a["y"])), "%s stands on its own free tile (%s)" % [a["id"], str(act.hex)])
+			# (whoever has a day of their own is where the hour wants them: ext/daily.gd, t_daily)
+			ok(act.hex == Vector2i(int(a["x"]), int(a["y"])) or not m.ext["daily"].plan_of(act).is_empty(), "%s stands on its own free tile (%s)" % [a["id"], str(act.hex)])
 	for p in fa["kreuzweg"]["props"]: ok(m.props.has(p["id"]), "prop %s is at Kreuzweg" % p["id"])
 	ok(Fac.place_faction() == "free_cities", "Kreuzweg is Free Cities ground")
 	var soltau = m.actor_by_id("fa_roots_soltau")

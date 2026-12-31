@@ -74,6 +74,11 @@
    {"ending": ["collapse"], "text": "When the pumps were pulled the sleepers were tipped out into the dark with everything else. Sixty or so found the stairs. The others are still down there, walking the corridors in shifts, polite and empty."},
    {"text": "Eisenheim sleeps on behind the First Door, in drawers, under paper tags. The clocks above still stand at 03:17. Whoever holds the door holds two hundred and eleven people, and has not yet said what for."}]},
 
+  {"id": "eisenheim_harms", "title": "The Lindqvist House", "slides": [
+   {"if": "flag('eh_dead')", "text": ""},
+   {"if": "flag('eh_house') and flag('eisenheim_woken')", "text": "The Lindqvists came home to find a toy boat on the well, their beds turned over and a stranger at their stove. Nobody in the kitchen knew what one says. Then Maren Lindqvist tasted the turnips, and asked who had been so free with the caraway. It was her own recipe. The Harmses have the house next door now, and the fence between the two yards went into the stove in the first hard winter."},
+   {"if": "flag('eh_house')", "text": "The Harmses kept the Lindqvist house as if its people were back tomorrow. The beds are aired on Sundays. Jori is taller than the door frame where another family marked its children, and has never cut a notch of his own. When travellers ask whether the town is deserted, Wiebke says no, only early."}
+  ]},
   {"id": "kreuzweg", "title": "Kreuzweg", "slides": [
    {"if": "flag('kreuzweg_burned')", "text": "Kreuzweg is a black cross on a grey road. Caravans go around it now. On the motorway sign someone has scratched out WATER, BEDS, NO QUESTIONS and left only the last word."},
    {"if": "flag('kreuzweg_annexed')", "text": "Kreuzweg got a wall, a number and a garrison. The traders say it is Tuesday there all week. The beds are clean, the water is tested, and there are a great many questions."},

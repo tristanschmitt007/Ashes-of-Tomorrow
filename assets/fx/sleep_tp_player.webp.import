@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2e7qffj63jk7"
-path="res://.godot/imported/sleep_tp_player.webp-3d880c33a9f6daedf920e52730abdfac.ctex"
+path.bptc="res://.godot/imported/sleep_tp_player.webp-3d880c33a9f6daedf920e52730abdfac.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/fx/sleep_tp_player.webp"
-dest_files=["res://.godot/imported/sleep_tp_player.webp-3d880c33a9f6daedf920e52730abdfac.ctex"]
+dest_files=["res://.godot/imported/sleep_tp_player.webp-3d880c33a9f6daedf920e52730abdfac.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0

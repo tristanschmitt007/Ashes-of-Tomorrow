@@ -205,7 +205,7 @@ func _a39_prefetch(saved: Dictionary) -> void:
 
 ## Map extensions: every script res://scripts/world/ext/<name>.gd (extends Node) is added as a child named <name>
 ## after the map is built and gets attach(map) called. Order as listed. A missing file is skipped.
-const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer", "sky"]      # caravans first: no grass grows through a trader's cart
+const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer", "daily", "sky", "blood"]      # caravans first: no grass grows through a trader's cart
 var ext := {}
 func _load_ext() -> void:
 	for n in EXT:
@@ -755,6 +755,8 @@ func store_state() -> void:
 		if not e.is_empty(): sp[pid] = e
 	st["props"] = sp
 	if seen_tiles.size() == w * h and w * h > 0: st["seen"] = Marshalls.raw_to_base64(seen_tiles.compress(FileAccess.COMPRESSION_DEFLATE))
+	for x in ext.values():
+		if x.has_method("store"): x.store(st)
 	G.state["maps"][id] = st
 	G.state["pos"] = [player.hex.x, player.hex.y]
 	G.state["weather"] = weather
@@ -1318,6 +1320,7 @@ func _click_marker(hx: Vector2i) -> void:
 
 # ---------------------------------------------------------------- interaction
 func talk(a: Actor) -> void:
+	if ext.has("daily"): ext["daily"].spoken_to(a)
 	player.face_hex(a.hex)
 	a.face_hex(player.hex)
 	var dlg: String = a.c.get("dialogue", "")
