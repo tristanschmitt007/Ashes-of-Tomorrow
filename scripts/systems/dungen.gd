@@ -28,7 +28,8 @@ const BASE_FLOORS := ["dirt", "grass_dry", "mud", "ash", "sand", "rubble", "rock
 	"tiles_dark", "metal_plate", "metal_grate", "wood_planks", "carpet_red", "cobble", "water", "toxic"]
 const WALLS := ["concrete", "brick", "scrap", "plaster", "bunker", "wood", "rock"]
 const WALL_CH := "CBSPKWR"
-const FLAT := ["water_puddle", "blood_stain", "crater", "bridge_plank", "stairs_down", "ladder_down", "hatch_open", "hatch_closed"]
+const FLAT := ["water_puddle", "blood_stain", "crater", "bridge_plank", "stairs_down", "ladder_down", "hatch_open", "hatch_closed",
+	"sw_sludge_a", "sw_sludge_b", "sw_litter_a", "sw_litter_b"]
 const NON_SOLID := ["water_puddle", "blood_stain", "crater", "bridge_plank", "stairs_down", "ladder_down", "hatch_open", "hatch_closed", "grass_tuft",
 	"mushroom_glow", "bush_dry", "bone_pile", "stairs_up", "ladder_up", "corpse_bag", "grave_marker", "chair", "sack_pile", "w_mushrooms"]
 const DECORATORS := ["res://scripts/systems/puzzles.gd", "res://scripts/systems/dungeon_events.gd"]

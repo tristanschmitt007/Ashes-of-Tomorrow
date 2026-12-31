@@ -61,7 +61,7 @@ func _test_data() -> void:
 		var ny := 36 if head else 24
 		var np := 13 if head else 7
 		if t == null or t.get_width() != side * ny or t.get_height() != side * np or int(e.get("yaws", 0)) != ny or int(e.get("pitches", 0)) != np: bad.append(hid)
-		elif not ["gun1", "gun2", "melee", "fist", "head"].has(String(e.get("hold", ""))): bad.append(hid)
+		elif not ["gun1", "gun2", "melee", "melee2", "fist", "palm", "head"].has(String(e.get("hold", ""))): bad.append(hid)
 	ok(bad.is_empty(), "every hand model has its 24 x 7 pictures (worn on the head: 36 x 13) and a way of holding it %s" % str(bad))
 	var used := {}
 	var doc: Dictionary = DB.read_json("res://data/hands.json", {})
@@ -89,10 +89,11 @@ func _test_data() -> void:
 		var ay := float(cm.get("anchor", [0, 0])[1])
 		for g in ["gun1", "gun2", "melee", "fist", "left", "head", "chest"]:
 			var arr: Array = tr.get(g, [])
-			if arr.size() != 8 * cols * 4:
+			var st := 4 if g == "head" or g == "chest" else int(tr.get("st", 4))
+			if arr.size() != 8 * cols * st:
 				good = false
 				break
-			for i in range(0, arr.size(), 4):
+			for i in range(0, arr.size(), st):
 				# a hand may reach a little past the edge of the frame (a blow overhead, a body lying towards the camera)
 				if absf(float(arr[i])) > fr * 5.0 + 80.0 or float(arr[i + 1]) > (fr - ay) * 10.0 + 80.0 or float(arr[i + 1]) < -ay * 10.0 - 200.0 or int(arr[i + 2]) < 0:
 					good = false
@@ -100,15 +101,37 @@ func _test_data() -> void:
 				# hands: [x, y, picture 0-167, before the body]; head and chest: [x, y, heading 0-35, pitch 0-12]
 				if (g == "head" or g == "chest") and (int(arr[i + 2]) >= 36 or int(arr[i + 3]) < 0 or int(arr[i + 3]) > 12): good = false
 				elif g != "head" and g != "chest" and int(arr[i + 2]) >= 168: good = false
+				# and how near the hand is (mm, an arm and a body's depth) and how far the picture is turned (degrees, less than two steps of the pictures)
+				elif st == 6 and (absf(float(arr[i + 4])) > 1200.0 or absf(float(arr[i + 5])) > 28.0): good = false
 				if not good: break
 			if not good: break
 		if not good: wrong.append(sid)
 		if cols > 26:
 			var xt := DB.tex("chars/%s_x.png" % sid)
 			var k := int(cm.get("s", 1))
-			if not DB.manifests["chars"].has(sid + "_x") or xt == null or xt.get_width() != int(fr) * k * (cols - 26) or xt.get_height() != int(fr) * k * 8: nox.append(sid)
+			if not DB.manifests["chars"].has(sid + "_x") or xt == null or xt.get_width() != int(fr) * k * Actor.XN or xt.get_height() != int(fr) * k * 8: nox.append(sid)
 	ok(wrong.is_empty(), "every track is complete and stays at its figure's frame %s" % str(wrong))
 	ok(nox.is_empty(), "every figure with extra poses has the sheet for them %s" % str(nox))
+	# depth: what lets fingers lie before a grip and the grip before the palm (shaders/held.gdshader)
+	var nod: Array = []
+	var deep := 0
+	for sid in tracks:
+		if int(tracks[sid].get("st", 4)) != 6: continue
+		deep += 1
+		for suf in ["", "_x", "_y", "_z", "_w"]:
+			if not DB.manifests["chars"].has(sid + suf): continue
+			var ct := DB.tex("chars/%s%s.png" % [sid, suf])
+			var dt := DB.tex("chars/%s%s_d.png" % [sid, suf])
+			if ct == null or dt == null or dt.get_width() * ct.get_height() != ct.get_width() * dt.get_height(): nod.append(sid + suf)
+	ok(deep >= 7 and nod.is_empty(), "%d figures have a depth sheet for each of their sheets %s" % [deep, str(nod)])
+	var nohd: Array = []
+	for hid in man:
+		var e: Dictionary = man[hid]
+		if ["head", "fist"].has(String(e.get("hold", ""))): continue
+		var ct := DB.tex("hands/%s.png" % hid)
+		var dt := DB.tex("hands/%s_d.png" % hid)
+		if dt == null or ct == null or dt.get_width() * ct.get_height() != ct.get_width() * dt.get_height() or float(e.get("dz", 0.0)) <= 0.0: nohd.append(hid)
+	ok(nohd.is_empty(), "and so has everything that is held in a closed hand %s" % str(nohd))
 
 func _equip(m: MapView, id: String, slot := "weapon") -> void:
 	var it := G.make_item(id, 1)
@@ -145,13 +168,16 @@ func _test_player() -> void:
 		p.facing = f
 		p._set_frame(0)
 		tiles[p._hand_tile] = true
-		var i := (f * int(tr["cols"]) + 0) * 4
+		var i := (f * int(tr["cols"]) + 0) * int(tr.get("st", 4))
 		var g: Array = tr["gun1"]
 		if p._hand.position.distance_to(Vector2(float(g[i]), float(g[i + 1])) * 0.1) > 0.01: on_track = false
-		if (int(g[i + 3]) == 1) != (p._hand.get_index() > p._body.get_index()): order_ok = false
+		var over: bool = p._hand.get_index() > p._body.get_index()
+		if int(tr.get("st", 4)) == 6:                 # with a depth sheet the thing is always drawn after the body, and the sheet says what is hidden
+			if not over or p._hand.material == null: order_ok = false
+		elif (int(g[i + 3]) == 1) != over: order_ok = false
 	ok(tiles.size() >= 6, "eight facings use %d different pictures" % tiles.size())
 	ok(on_track, "the pistol sits on the hand in every facing")
-	ok(order_ok, "and is drawn behind the body exactly where the body covers the hand")
+	ok(order_ok, "and what the body covers of it is hidden")
 	var behind := 0
 	for i in range(0, (tr["gun1"] as Array).size(), 4):
 		if int(tr["gun1"][i + 3]) == 0: behind += 1
@@ -277,15 +303,16 @@ func _test_two_hands() -> void:
 			continue
 		var g2: Array = tr["gun2"]
 		var lf: Array = tr["left"]
+		var st := int(tr.get("st", 4))
 		var bad := 0
 		var seen := 0
 		for f in 8:
 			for c in range(0, 4):                          # the plain standing frames, for comparison
 				plain_n += 1
-				if _on_gun(g2, lf, (f * cols + c) * 4): plain_on += 1
+				if _on_gun(g2, lf, (f * cols + c) * st): plain_on += 1
 			for c in range(int(an["idle2"][0]), int(an["walk2"][0]) + 8):
 				seen += 1
-				if not _on_gun(g2, lf, (f * cols + c) * 4): bad += 1
+				if not _on_gun(g2, lf, (f * cols + c) * st): bad += 1
 		if seen != 96 or bad * 10 > seen: off.append("%s %d of %d" % [sid, bad, seen])
 	ok(n >= 14 and without.is_empty(), "%d figures have the poses for carrying a long gun with both hands %s" % [n, str(without)])
 	ok(off.is_empty(), "in them the left hand lies on the gun %s" % str(off))
@@ -326,7 +353,7 @@ func _test_two_hands() -> void:
 		p.facing = f
 		p._set_frame(int(i2[0]))
 		var tr: Dictionary = Hands.track(String(p.c.get("sprite", "")))
-		var k := (f * int(tr["cols"]) + int(i2[0])) * 4
+		var k := (f * int(tr["cols"]) + int(i2[0])) * int(tr.get("st", 4))
 		if p._hand.position.is_equal_approx(Vector2(float(tr["gun2"][k]), float(tr["gun2"][k + 1])) * 0.1): on_gun += 1
 	ok(on_gun == 8, "the rifle follows the hand in the two-handed frames of all eight facings")
 	p.play("shoot")

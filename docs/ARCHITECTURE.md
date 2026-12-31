@@ -196,6 +196,8 @@ walls, buildings with roofs and zones, doors, containers, lights, props, actors,
   req (condition),req_fail (text),used_text,dialogue,text,to,container {items,loot,lock,key},door {type,open,lock (lockpick dc),key,req,
   req_fail},light {color,r,e,flicker,z,always},if,tint}], actors [{id,tpl,x,y,face,team,name,dialogue,ai,barter,if,wander,hostile,
   on_death [effects]}], exits [{x,y,w,h,to}], spawns {name: [x,y]}, triggers [{id,x,y,w,h,once,if,do,stop}]`.
+- `patches [{x,y,w,h,floor,if}]`: other ground in a rectangle while the condition holds, read when the map is entered (water that
+  has fallen and left mud). `door.type` `"grate"`: one sees and shoots through it. `water_look`, `wake`, `light.shaft`: section 21.
 - `to`: `"world"` (opens the world map) or `"map:<map id>:<spawn name>"`. Indoor levels: `outdoor: false`, `cutaway: "all"`.
 - Runtime map definitions (procedural): put a complete map dict into `G.state["maps"][id] = {"def": dict}` then `G.goto_map(id)`.
 - Always finish with `validate()` clean and look at the result with `tools/shot.sh` at two or three places.
@@ -412,18 +414,33 @@ A figure is one sheet. What it holds or wears is laid over it at run time from t
 
 | What | Pictures | Placed by |
 |---|---|---|
-| a weapon or item in the hand | `assets/hands/<model>.webp`: the model turned through 24 headings x 7 pitches, grip at the tile centre (`tools/art_hands.py`) | the hand tracks of the figure |
+| a weapon or item in the hand | `assets/hands/<model>.webp`: the model turned through 24 headings x 7 pitches, the middle of the closed fist at the tile centre (`tools/art_hands.py`) | the hand tracks of the figure |
 | a helmet or mask | the same, hold `head`: 36 headings x 13 pitches, the joint of head and neck at the tile centre; the wearer's skull is rendered as a mask that only covers | the head track |
 | a stiff vest or plate | `assets/wear/<vest>__<figure>.webp`: the vest rendered on that figure in every frame, the figure itself only covering it (`tools/art_tripo_chars.py --wear`), cut out and packed; `assets/wear/manifest.json` has the six numbers a frame (`x, y, w, h` in the sheet, `dx, dy` in the frame) | nothing: it is already in the frame's place |
 
-`assets/chars/hands.json` holds the tracks of every figure that has hands: flat arrays, four numbers a frame, index
-`(facing * cols + column) * 4`. `gun1`, `gun2`, `melee`, `fist`, `left` are `[x*10, y*10, picture 0-167, before the body 0/1]`;
-`head` and `chest` are `[x*10, y*10, heading 0-35, pitch 0-12]` (pitch 6 is level). `tools/art_tripo_chars.py --hands`
-computes them from the rig; `--extra` renders the poses for drawing, reloading and using (`<figure>_x.webp`, columns 26-34)
-and for carrying a long gun with both hands (columns 35-38 standing, 39-46 walking; `anims.idle2`, `anims.walk2` in the
-track). The carrying poses are the body of the standing or walking clip with the two arms of the aiming pose, swung down
-by `--carry-low` degrees (50) about the line through the shoulders. `--add` keeps the columns a sheet already has and
-renders only the ones after them (`--keep n`: keep n and redo the rest); it works for `--extra` and `--wear`.
+`assets/chars/hands.json` holds the tracks of every figure that has hands: flat arrays, index
+`(facing * cols + column) * n`. The hands `gun1`, `gun2`, `melee`, `melee2`, `fist`, `left` have `n = st` numbers a frame:
+`[x*10, y*10, picture 0-167, before the body 0/1, nearness in mm, turn in degrees]` (`"st": 6`; the figures with a skeleton
+of the old kind have the first four only); `head` and `chest` have four: `[x*10, y*10, heading 0-35, pitch 0-12]` (pitch 6
+is level). `tools/art_tripo_chars.py --hands --extra` computes the tracks and the depth sheets and renders all sheets of a
+figure in one run (`--sheet xy`: only those; `--cols 12,13`: only these columns of it). `<figure>_x` holds drawing,
+reloading, using (columns 26-34) and carrying a long gun low with both hands (`idle2`, `walk2`, 35-46).
+
+**A hand that closes round the grip.** The poses are not the hands of the clips, which are flat and open. `khand()` in
+`tools/art_tripo_chars.py` puts a hand round a handle: the middle of the fist comes to a point, the handle runs through it
+in a given direction, elbow and forearm follow, `kfingers()` closes the fingers (`CURL`: round a handle, a pistol grip, the
+fore-end, or loose). The weapon is then hung into that fist: the track carries the fist's middle, the weapon's direction,
+the rest of the angle the 24 x 7 pictures leave over (`turn`) and how near the fist is to the camera. `MODELS` in
+`tools/art_hands.py` names the matching point of every weapon (`grip`), measured on the model, and turns each long gun by a
+few degrees so that its fore-end lies in the other hand (`SUP`).
+
+**Fingers before the grip, the grip before the palm.** Figure and weapon each have a depth sheet, `<sheet>_d.png`, of the
+same layout: grey 1-254 is how near a pixel is to the camera (figures +-0.75 m from the feet, a weapon +-`dz` from its
+grip), 0 is nothing. `shaders/held.gdshader` draws a pixel of the weapon only where nothing of the figure lies in front of
+it. So the fingers of a hand lie over the grip, a sleeve crosses the stock, and a gun held in front of the chest vanishes
+behind the back when the figure turns round. The number `before the body` only decides then whether the weapon lies over or
+under a vest and a helmet. Things on the fist (`hold` `fist`), on the head, and figures without depth sheets are laid over or
+behind the figure as a whole.
 
 **Where the models come from.** `tools/art_hands.py` `MODELS` names a source file for every hand model: the weapon
 and equipment models made with Tripo (`/mnt/project-files/assets/tripo/ausruestung`, the `_godot.glb` files), with the
@@ -434,11 +451,37 @@ picture of an item is cut from the preview of the same model (`tools/art_tripo_i
 gloves show nothing, brass knuckles sit on the fist (hold `fist`).
 
 **One hand or two** is decided by the hand model, not the item: a model with `"hold": "gun2"` (rifles, shotguns,
-machine guns, launchers, flamers, crossbows, submachine guns) is carried with both hands; a sawn-off shotgun is
-`gun1`, one hand. `Actor` then plays `idle2`
-and `walk2` instead of the plain standing and walking frames (`_two`); pistols, blades, clubs and grenades keep the
-plain frames. A figure whose track has no `idle2` (commander, Brute, Brute chief) carries as before. A vest sheet made
-before these poses shows its plain standing or walking frame in them.
+machine guns, launchers, flamers, crossbows, submachine guns) is carried low with both hands (`idle2`, `walk2` instead of
+the plain standing and walking frames), a launcher lies on the shoulder (`shoulder`, `walk_tube`), and `"hold": "melee2"`
+(spear, sledgehammer, fire axe) is carried across the body in both fists (`idle3`, `walk3`). Pistols, the sawn-off shotgun,
+blades, clubs and grenades (`palm`) keep the plain frames. Who is hit with a long gun in both hands keeps hold of it
+(`hit2`). A figure whose track has no `idle2` (commander, Brute, Brute chief) carries as before. A vest sheet that lacks
+such a column shows its plain standing or walking frame (`Actor._plain_col`).
+
+**Movements by kind of weapon.** Three more things hang on the hand model (`data/hands.json`):
+
+| what | where | how |
+|---|---|---|
+| the movement of an attack | `"moves"`: model -> `stab`, `thrust`, `swing2`, `hip`, `shoulder`, `shoot1`, or `-` for the plain one. Not named: a model held like a pistol (`gun1`) is fired with one hand (`shoot1`), a fist or knuckles punch (`stab`) | `Actor.strike()` starts the plain `melee` or `shoot` and then swaps its frames for the movement's (`Actor.MOVES`: frame order, frames a second, the plain movement it stands for). Bare fists and gloves punch with `stab` too. A figure without the frames (animals, Brutes, the commander, old sheets) plays the plain movement |
+| reloading | `"reload"`: model -> `shells` (one round after the other), `quick` (a magazine), `slow` (a belt, a rocket, a bolt) | `Actor.reload_move()`: the same three poses in another rhythm (`Actor.RELOADS`) |
+| both hands on a long melee weapon | hold `melee2` (spear, sledgehammer, fire axe) | carried in the poses `idle3`, `walk3` with the track `melee2`, which is the `melee` track elsewhere |
+
+The frames are in further sheets, loaded when first shown like `<figure>_x`: `<figure>_y` (17 columns from column 47:
+`shoot1` 3, `stab` 3, `thrust` 3, `swing2` 4, `hip` 2, `shoulder` 2) and `<figure>_z` (14 columns from 64: `idle3` 4,
+`walk3` 8, `hit2` 2) for all 14 figures with extra poses, and `<figure>_w` (24 columns from 78: `walk_aim2`, `walk_aim1`,
+walking with the gun held up with both hands or one, `walk_tube`) for the two figures the player walks (`--aimwalk`).
+`hands.json` `anims` names the columns; the manifest entry of a sheet has `first` and `n`. `Actor.aim_cols()` picks what
+holding a weapon up looks like (right mouse button, `ext/freemove.gd`): the first frame of the weapon's movement while
+standing, the gun-up walk while walking.
+
+Every pose is a function (`p_low2`, `p_thrust`, `p_slash` ...) that takes a frame of the standing or walking clip, leans and
+twists the chest (`ktorso()`) and places the hands with `khand()`, `klong()` (a long gun) or `kpole()` (a long handle);
+`plan` lists them in the order of the columns. Which way the weapon points is not read from the hand: the pose writes it
+into `HINT`, and `--hands` puts that into the tracks. The plain blow (columns 12-15, machete, club, a thrown grenade) is such
+a pose as well: the clip the models came with is a chop with both arms over the head, which left the frame.
+`--wear all --add --keep 26 --fresh 12-18` renders the vests of a figure anew in the columns 12-18 and from 26 on.
+
+`tests/shot_grips.gd` takes close-ups of figures with things in their hands (`tools/shot.sh out.png --test=shot_grips --rows=...`).
 
 Which item shows which model: `data/hands.json` (weapons and things used) and `data/wear.json` (head items and body armour).
 Coats, jackets and whole suits are in neither: they would need figures of their own. Only the player's party is dressed
@@ -662,3 +705,28 @@ fights; fights count hexes and action points as before.
 - **Pictures without a map:** `--test=shot_water` shows every water side by side in a few seconds.
 - **Open.** Water cannot be entered or swum in, and nobody fishes or drinks from it; generated places and the maps made by
   hand have no modelled lakes yet; only looked at in software rendering.
+
+## 21. Sewers
+
+- **What makes a sewer.** An indoor map whose water has the look `sewage` (`"water_look"`, or the theme `sewer` of
+  `data/dungen.json`): `MapView.is_sewer()`. `Ground` then keeps the edges of the water straight (masonry, only mud and
+  the like still make a shore: `Ground.SOFT`) and closes the gap between a channel and the wall behind it with a ledge.
+- **`scripts/world/ext/sewer.gd`** adds the rest: kerb stones and the sides of the channel, mist on the water, a stream
+  out of every `sw_outlet` (into water, or onto mud once the water has fallen), drops that fall from the vault with a ring
+  and a sound, groaning pipes, and daylight: a light with `"shaft": {"r", "h"}` on its prop follows the hour of the day and
+  shows a beam (`shaders/light_shaft.gdshader`; `r` 0: only the light).
+- **What swims there.** With the map key `"wake"` (a condition), or where a `tunnel_lurker` lives, a wake follows the
+  player in the water: it keeps `KEEP` metres off, waits when the player waits, and goes under when the flashlight finds it or
+  it comes nearer than `SHY`. It is only a picture and a sound; the creature itself is an actor that appears when the water
+  has gone.
+- **Under Eisenheim** (`tools/maps/eisenheim_sewer.py`, additions to the town in `data/map_adds/sewer.json`): three ways in
+  (manhole in the square, outfall in the south wall, hatch in the workshop once it is unbolted from below), the drain
+  warden Irmel Sasse, two sluices, and the quest `sew_high_water` with three endings. The level of the water is
+  `num('sew_sluices')` (0 to 2); `patches` lay mud where it has gone and props with `"if"` appear on it. Whether what lived in
+  the basin attacks or leaves depends on the outfall grate being open (`sew_grate_open`).
+- **Generated sewers** (theme `sewer`: The Hollow Court, Lock Nine, Pompstation De Reus) get the same water; ribs of brick and
+  pipe mouths are set along straight stretches of wall at every visit (`_masonry()`), they are not part of the level or
+  of a save. Sludge and litter come with the level (`data/dungen.json` `litter`).
+- **Pictures:** `tools/shot.sh out.png --map=eisenheim_sewer --at=20,23 --bright=0.5` lights a dark place evenly; `--wake=x,y,dx,dy`
+  shows what swims at that place; `--site=lock_nine:1` enters the first level below a place.
+- **Open.** The other towns have no sewer of their own yet. The player cannot wade. Nothing in the water can be attacked.

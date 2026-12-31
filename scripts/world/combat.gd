@@ -455,7 +455,7 @@ func reload(a: Actor, verbose := false) -> bool:
 	G.remove_item(a.c, w["ammo"], n)
 	inst["ammo"] = int(inst.get("ammo", 0)) + n
 	Audio.sfx("reload")
-	if not a.moving: a.play("reload")
+	if not a.moving: a.reload_move()
 	if verbose or a.c.get("team", "") == "player": G.say("%s reloads." % a.c["name"], "combat")
 	G.changed.emit()
 	return true
@@ -550,8 +550,8 @@ func attack(att: Actor, tgt: Actor, part := "torso", decisive := false) -> bool:
 		G.say("DECISIVE shot.", "combat")
 	else:
 		decisive = false
-	att.strike(w)
-	await get_tree().create_timer(0.22).timeout
+	var hit_t: float = att.strike(w)      # a heavy blow with both hands lands later than a stab
+	await get_tree().create_timer(hit_t).timeout
 	if _gone(att) or _gone(tgt):
 		# somebody was taken off the map (script effect, map change) while the blow was in the air
 		busy = false

@@ -240,11 +240,40 @@ func _test_game() -> void:
 	ok(fi == null or int(fi.ring()) == 0, "underground there is no land beyond the edge")
 	ok(inside._floor_root.get_child_count() >= 1, "and the floor is drawn all the same")
 
+func _test_feet() -> void:
+	## A room of 4 x 3 tiles with a wall around it and nothing outside; its left half is a channel.
+	print("wall feet and channels")
+	var rows := ["......", ".~~cc.", ".~~cc.", ".~~cc.", "......"]
+	var type_at := func(x: int, y: int) -> String:
+		if x < 0 or y < 0 or x > 5 or y > 4: return ""
+		return {"~": "water", "c": "concrete_cracked"}.get(rows[y][x], "")
+	var wall_at := func(x: int, y: int) -> bool: return x >= 0 and y >= 0 and x < 6 and y < 5 and rows[y][x] == "."
+	var area := func(b: Dictionary, ft: String) -> Array:
+		## [square metres, how far it reaches: least and greatest x and y in tiles]
+		if not b["base"].has(ft): return [0.0, Rect2()]
+		var us: PackedVector2Array = b["base"][ft][1]
+		var r := Rect2(us[0] * 8.0, Vector2.ZERO)
+		var a := 0.0
+		for i in range(0, us.size(), 3):
+			a += absf((us[i + 1] - us[i]).cross(us[i + 2] - us[i])) * 32.0
+			for q in 3: r = r.expand(us[i + q] * 8.0)
+		return [a, r]
+	var plain: Dictionary = Ground.build(0, 0, 6, 5, [], [], type_at, wall_at)
+	var c: Array = area.call(plain, "concrete_cracked")
+	ok(c[1].is_equal_approx(Rect2(1, 0.5, 4.5, 4)) or c[1].is_equal_approx(Rect2(3, 0.5, 2.5, 4)) or c[1].is_equal_approx(Rect2(0.5, 0.5, 5, 4)), "the floor of a room without ground outside is drawn half a tile on, to the foot of the wall, and no further %s" % c[1])
+	var low := func(x: int, y: int) -> String: return "mud" if type_at.call(x, y) == "concrete_cracked" else type_at.call(x, y)      # the water has fallen: mud beside it
+	var bare: Dictionary = Ground.build(0, 0, 6, 5, ["mud"], [], low, wall_at)
+	var ch: Dictionary = Ground.build(0, 0, 6, 5, ["mud"], [], low, wall_at, true)
+	var l: Array = area.call(ch, "concrete")
+	ok(not bare["base"].has("concrete") and l[0] > 0.9 and l[1].position.x >= 0.49 and l[1].end.x <= 3.01, "in a sewer a ledge of concrete closes the gap between channel and wall (%.2f m2, %s)" % [l[0], l[1]])
+	ok(not ch["water"].is_empty() and not plain["water"].is_empty(), "both have their water")
+
 func _ready() -> void:
 	await get_tree().process_frame
 	G.reset()
 	G.state["player"] = G.new_player({"name": "T", "background": "watchman", "tags": ["pistols", "medicine", "persuasion"]})
 	_test_builder()
+	_test_feet()
 	_test_tones()
 	_test_generators()
 	await _test_game()

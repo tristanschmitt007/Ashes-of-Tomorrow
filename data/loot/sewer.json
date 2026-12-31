@@ -1,0 +1,3 @@
+{
+ "sew_stock": {"rolls": [3, 4], "items": [["machine_oil", 3], ["rope", 2], ["wire", 2, [1, 3]], ["battery", 2], ["mushroom_grey", 4, [1, 3]], ["val_ring", 1], ["junk_cutlery", 2], ["filter_cartridge", 1], ["charcoal_tabs", 2]], "always": [["rainwater", 3], ["kraut", 1]]}
+}

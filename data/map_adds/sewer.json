@@ -1,0 +1,18 @@
+{
+ "eisenheim": {
+  "props": [
+   {"prop": "sw_manhole", "x": 38, "y": 30, "id": "sew_manhole", "name": "Manhole", "flat": true, "solid": false, "desc": "A cast iron cover, DRAINS OF EISENHEIM, worn smooth by forty years of market days. Something is dripping under it.", "use": ["sfx('door_metal')", "goto_map('eisenheim_sewer', 'from_market')"]},
+   {"prop": "sw_outlet", "x": 36, "y": 53, "id": "sew_outfall", "name": "Outfall", "desc": "The drains of Eisenheim come out here, through the south wall, into a ditch. A grown person can walk in, bent over, if the reason is good enough.", "use": ["goto_map('eisenheim_sewer', 'outfall')"]},
+   {"prop": "sw_sludge_a", "x": 36, "y": 54, "id": "sew_out_mud", "flat": true, "solid": false},
+   {"prop": "sw_sludge_b", "x": 35, "y": 54, "id": "sew_out_mud2", "flat": true, "solid": false},
+   {"prop": "sw_litter_a", "x": 37, "y": 54, "id": "sew_out_litter", "flat": true, "solid": false},
+   {"prop": "hatch_closed", "x": 47, "y": 41, "id": "sew_workshop", "flat": true, "solid": false, "name": "Drain hatch", "desc": "An iron hatch in the workshop floor.", "req": "flag('sew_hatch_open')", "req_fail": "The hatch does not move. It is bolted, and the bolt is on the other side.", "use": ["sfx('door_metal')", "goto_map('eisenheim_sewer', 'from_workshop')"]}
+  ],
+  "actors": [
+   {"tpl": "sew_irmel", "x": 40, "y": 30, "id": "sew_irmel_up", "if": "flag('sew_irmel_up')", "face": 3}
+  ],
+  "triggers": [
+   {"id": "sew_drip", "x": 36, "y": 28, "w": 5, "h": 5, "stop": false, "if": "not visited('eisenheim_sewer')", "do": ["say('Something is dripping under the iron cover in the street. It stops when you stop.')", "sfx('drip1')"]}
+  ]
+ }
+}

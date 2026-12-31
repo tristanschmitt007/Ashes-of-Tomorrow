@@ -2,7 +2,7 @@
  "move": {"title": "GETTING AROUND", "text": "Walk with W A S D. Left click walks to a place. G switches between walking and running. The arrow keys move the camera, the wheel zooms."},
  "interact": {"title": "PEOPLE AND THINGS", "text": "Left click a person to talk. Left click a door, crate, switch or body to use or search it. Right click looks at whatever is under the cursor."},
  "save": {"title": "SAVING", "text": "F5 saves quickly and F9 loads that save. The game also saves by itself whenever you enter a place and every few minutes while you walk about. More save slots are in the menu (Esc)."},
- "aim": {"title": "AIMING", "text": "With a gun or something to throw in your hand, hold the right mouse button to aim at the cursor, also while you walk. A left click then attacks, and that starts the fight. Blades, clubs and fists are not aimed: B, then a click, strikes anybody, and V picks the place to hit."},
+ "aim": {"title": "AIMING", "text": "With a gun or something to throw, hold the right mouse button to aim, also while you walk; a left click attacks. Blades, clubs and fists are not aimed: B, then a click, strikes."},
  "lamp": {"title": "THE FLASHLIGHT", "text": "It is dark, and you carry a flashlight. L or F switches it on and off. What the beam shows you hit as by day, but a light in the dark is seen from far away."},
  "exit": {"title": "LEAVING A PLACE", "text": "Walk off the edge of a map where the cursor turns into an arrow, and you are out on the world map. You may go wherever you like."},
  "search": {"title": "SEARCHING", "text": "Crates, lockers, wrecks and bodies can hold supplies. Medicine and ammunition are rare out here, so look everywhere."},

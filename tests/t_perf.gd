@@ -93,12 +93,13 @@ func _enter(map_id: String, spawn := "default") -> float:
 	return ms
 
 func _pose_bytes(unused_only := false) -> int:
-	## Bytes of the sheets with the extra poses of figures (chars/<figure>_x) in the texture cache; a figure loads its
-	## sheet when it first shows one of those poses.
+	## Bytes of the sheets with the extra poses of figures (chars/<figure>_x, _y, _z, _w) and of their depth sheets in the texture cache; a figure
+	## loads such a sheet when it first shows one of its poses.
 	var n := 0
 	for path in DB._tex_info:
-		if not String(path).ends_with("_x.png"): continue
-		if unused_only and DB._tex_used(path): continue
+		var ps := String(path)
+		if not (ps.contains("chars/") and (ps.ends_with("_x.png") or ps.ends_with("_y.png") or ps.ends_with("_z.png") or ps.ends_with("_w.png") or ps.ends_with("_d.png"))): continue
+		if unused_only and (DB._tex_used(path) or int(DB._tex_info[path][1]) >= DB._tex_clock): continue      # what this map has shown stays until the next one
 		n += int(DB._tex_info[path][0])
 	return n
 
@@ -792,10 +793,10 @@ func _quick() -> void:
 	DB.tex_trim()
 	st = DB.tex_stats()
 	# the sheets with the extra poses come with whoever is in town and shows one of them (a trader's guards carry their long
-	# guns in both hands, 18 MB per kind of figure), so they are counted apart, with a limit of their own
+	# guns in both hands). The player alone has 180 MB of them in full detail, another kind of figure 70 to 120. They are counted apart, with a limit of their own
 	var back_bytes := int(st["world"]) - _pose_bytes()
 	ok(back_bytes <= eis_bytes + DB.tex_keep_bytes + 8 * 1024 * 1024, "back in Eisenheim the cache is no bigger than the first time plus the budget (%.0f MB, first %.0f MB, extra poses apart)" % [_mb(back_bytes), _mb(eis_bytes)])
-	ok(_pose_bytes(true) <= DB.tex_keep_bytes and _pose_bytes() <= 8 * 20 * 1024 * 1024, "sheets with extra poses: a few in use, the unused ones inside the keep budget (%.0f MB, unused %.0f MB)" % [_mb(_pose_bytes()), _mb(_pose_bytes(true))])
+	ok(_pose_bytes(true) <= DB.tex_keep_bytes and _pose_bytes() <= 640 * 1024 * 1024, "sheets with extra poses: a few in use, the unused ones inside the keep budget (%.0f MB, unused %.0f MB)" % [_mb(_pose_bytes()), _mb(_pose_bytes(true))])
 	ok(t_back < 8000.0 and t_b1 < 8000.0, "later maps open in under 8 s (%.0f and %.0f ms)" % [t_b1, t_back])
 	DB.tex_keep_bytes = keep0
 	# --- 4. texture detail HALF: high resolution art at half size, the manifests say so, sprites keep their size on screen

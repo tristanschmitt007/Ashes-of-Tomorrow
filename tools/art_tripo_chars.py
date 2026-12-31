@@ -958,7 +958,7 @@ if WEAR:
             fresh = set(range(a_, b_ + 1)); cols_w = [c_ for c_ in range(len(plan)) if c_ >= keepc or c_ in fresh]
         print('kept %d columns of %d vest sheet(s) of %s' % (len(plan) - len(cols_w), len(oldw), out_id), flush=True)
     F2 = FRAME * SS
-    tmpw = '/tmp/tripo_wear_%s.png' % out_id
+    tmpw = '/tmp/tripo_wear_%s_%d.png' % (out_id, os.getpid())
     frames = {vid: {} for vid in want}
     import time as _time
     from bpy_extras.object_utils import world_to_camera_view
@@ -966,7 +966,7 @@ if WEAR:
     for ci, c in enumerate(cols_w):
         clip, f, extra = plan[c]
         for k_ in range(8):
-            t_ = _time.time(); pose(clip, f, k_, extra); tp_[0] += _time.time() - t_
+            t_ = _time.time(); pose(clip, f, k_, extra); bpy.context.view_layer.update(); tp_[0] += _time.time() - t_      # (where the vests are now, not in the pose before)
             for vid in want:
                 show(vid)
                 # only the part of the frame where the vest is
@@ -976,7 +976,13 @@ if WEAR:
                 t_ = _time.time(); sc.render.filepath = tmpw; bpy.ops.render.render(write_still=True); tp_[1] += _time.time() - t_; t_ = _time.time()
                 fr = np.asarray(Image.open(tmpw).convert('RGBA')).astype(np.float32)
                 fr[:, :, :3] *= VESTS[vid][4]
-                frames[vid][(k_, c)] = Image.fromarray(fr.clip(0, 255).astype(np.uint8), 'RGBA'); tp_[2] += _time.time() - t_
+                im = Image.fromarray(fr.clip(0, 255).astype(np.uint8), 'RGBA')
+                if not TEST:                                                              # only the piece with something on it: whole frames of 100 columns do not fit into memory
+                    a_ = fr[:, :, 3] > 6
+                    if a_.any():
+                        ys_, xs_ = np.where(a_); x0, y0 = int(xs_.min()), int(ys_.min()); im = (im.crop((x0, y0, int(xs_.max()) + 1, int(ys_.max()) + 1)), x0, y0)
+                    else: im = None
+                frames[vid][(k_, c)] = im; tp_[2] += _time.time() - t_
         print('wear col', c, '%.0f s' % (_time.time() - t0), 'pose %.1f render %.1f picture %.1f' % tuple(tp_), flush=True)
     if TEST:
         for vid in want:
@@ -1002,10 +1008,7 @@ if WEAR:
                     if r0[:4] == [0, 0, 4, 4]: cuts.append(None)
                     else: cuts.append((sh0.crop((r0[0], r0[1], r0[0] + r0[2], r0[1] + r0[3])), int(r0[4]), int(r0[5])))
                     continue
-                im = frames[vid][(k_, c)]; a = np.asarray(im)[:, :, 3] > 6
-                if not a.any(): cuts.append(None); continue
-                ys_, xs_ = np.where(a); x0, x1, y0, y1 = xs_.min(), xs_.max() + 1, ys_.min(), ys_.max() + 1
-                cuts.append((im.crop((x0, y0, x1, y1)), int(x0), int(y0)))
+                cuts.append(frames[vid][(k_, c)])
         # shelves, tallest first; the corner (0, 0) stays empty for frames that show nothing of the vest
         order = sorted([i for i, c_ in enumerate(cuts) if c_], key=lambda i: -cuts[i][0].height)
         x, y, rowh, place = 8 + PAD, 0, 0, {}

@@ -81,6 +81,7 @@
   "rifle_pipe": "hunting",
   "rifle_sniper": "sniper",
   "rivet_gun": "lmg",
+  "sew_gaff": "spear",
   "shiv": "knife",
   "shock_baton": "shock_baton",
   "shotgun_combat": "shotgun",
@@ -123,5 +124,44 @@
   "food": "can",
   "med": "bandage"
  },
- "use_items": {}
+ "use_items": {},
+ "moves": {
+  "_doc": "hand model -> the movement it is used with (Actor.MOVES): stab, thrust, swing2, hip, shoulder, shoot1; '-' = the plain blow or shot. Not named: a model held like a pistol is fired with one hand (shoot1), a fist punches (stab), everything else keeps the plain movement.",
+  "axe": "swing2",
+  "bandage": "-",
+  "charge": "-",
+  "flamer": "hip",
+  "grenade": "-",
+  "grenade_emp": "-",
+  "grenade_plasma": "-",
+  "grenade_smoke": "-",
+  "hammer": "swing2",
+  "knife": "stab",
+  "lamp": "-",
+  "launcher": "shoulder",
+  "lmg": "hip",
+  "mg": "hip",
+  "spear": "thrust"
+ },
+ "reload": {
+  "_doc": "hand model -> how it is reloaded (Actor.RELOADS): shells = one round after the other, quick = a magazine into a grip, slow = a belt, a rocket, a bolt; not named = the plain movement.",
+  "arc": "slow",
+  "ball_pistol": "quick",
+  "coil": "slow",
+  "crossbow": "slow",
+  "flamer": "slow",
+  "hunting": "shells",
+  "laser_pistol": "quick",
+  "launcher": "slow",
+  "lmg": "slow",
+  "mg": "slow",
+  "pistol": "quick",
+  "pistol_heavy": "quick",
+  "pistol_makeshift": "quick",
+  "plasma_pistol": "quick",
+  "revolver": "shells",
+  "shotgun": "shells",
+  "shotgun_sawn": "shells",
+  "smg": "quick"
+ }
 }
