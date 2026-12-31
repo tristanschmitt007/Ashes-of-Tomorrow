@@ -39,9 +39,9 @@ static func model(item_id: String) -> String:
 	## Hand model of an item, "" when it shows nothing (fists, knuckles) or its pictures are missing.
 	_load()
 	var hid := String(_map.get("items", {}).get(item_id, ""))
-	if hid == "" and DB.item(item_id).has("base"): return model(String(DB.item(item_id)["base"]))      # a rare variant looks like its normal weapon
 	if hid == "":
 		var d: Dictionary = DB.item(item_id)
+		if d.has("base") and String(d["base"]) != item_id: return model(String(d["base"]))      # a variant looks like the weapon it was made from
 		var w = d.get("weapon")
 		if w is Dictionary: hid = String(_map.get("class", {}).get(String(w.get("sprite", "")), ""))
 	return hid if info(hid).size() > 0 else ""
@@ -60,13 +60,30 @@ static func use_model(item_id: String) -> String:
 
 static func grip(tr: Dictionary, hid: String) -> Array:
 	## The track a hand model follows on a figure: a pistol along the hand, a long gun towards the other hand, a club
-	## upright in the fist, a glove or grenade on the right hand whatever the stance.
+	## upright in the fist, a grenade in the closed hand, a glove or knuckles on the right hand whatever the stance.
 	var hold := String(info(hid).get("hold", "gun1"))
 	match hold:
 		"gun2": return tr.get("gun2", [])
-		"melee": return tr.get("melee", [])
+		"melee", "palm": return tr.get("melee", [])
+		"melee2": return tr.get("melee2", tr.get("melee", []))      # a spear, a sledgehammer: both hands where the figure has the poses
 		"fist": return tr.get("fist", tr.get("gun1", []))
 	return tr.get("gun1", [])
+
+static func move(hid: String) -> String:
+	## The movement a hand model is used with (Actor.MOVES): named in data/hands.json "moves", else by the way it is
+	## held: a pistol is fired with one hand, a fist or knuckles punch straight. "" = the plain blow or shot.
+	_load()
+	var mv := String(_map.get("moves", {}).get(hid, ""))
+	if mv != "": return "" if mv == "-" else mv
+	match String(info(hid).get("hold", "")):
+		"gun1": return "shoot1"
+		"fist": return "stab"
+	return ""
+
+static func reload_kind(hid: String) -> String:
+	## How a hand model is reloaded (Actor.RELOADS): "shells", "quick", "slow" or "" for the plain movement.
+	_load()
+	return String(_map.get("reload", {}).get(hid, ""))
 
 static func tip(hid: String, tile: int) -> Vector2:
 	## From the grip to the muzzle or point, in px, for the picture "tile" of a hand model (the camera of the figures).

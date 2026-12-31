@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2neef0w25j7s"
-path="res://.godot/imported/laser_pistol.webp-9dd8f7a17d2318e3e99af9531ce35540.ctex"
+path.bptc="res://.godot/imported/laser_pistol.webp-9dd8f7a17d2318e3e99af9531ce35540.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/hands/laser_pistol.webp"
-dest_files=["res://.godot/imported/laser_pistol.webp-9dd8f7a17d2318e3e99af9531ce35540.ctex"]
+dest_files=["res://.godot/imported/laser_pistol.webp-9dd8f7a17d2318e3e99af9531ce35540.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0

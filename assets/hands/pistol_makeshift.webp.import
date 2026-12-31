@@ -3,20 +3,21 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cqu3rolynqnfb"
-path="res://.godot/imported/pistol_makeshift.webp-3675149142a7c50076bdad6f72317a2d.ctex"
+path.bptc="res://.godot/imported/pistol_makeshift.webp-3675149142a7c50076bdad6f72317a2d.bptc.ctex"
 metadata={
-"vram_texture": false
+"imported_formats": ["s3tc_bptc"],
+"vram_texture": true
 }
 
 [deps]
 
 source_file="res://assets/hands/pistol_makeshift.webp"
-dest_files=["res://.godot/imported/pistol_makeshift.webp-3675149142a7c50076bdad6f72317a2d.ctex"]
+dest_files=["res://.godot/imported/pistol_makeshift.webp-3675149142a7c50076bdad6f72317a2d.bptc.ctex"]
 
 [params]
 
-compress/mode=0
-compress/high_quality=false
+compress/mode=2
+compress/high_quality=true
 compress/high_quality_mode=0
 compress/lossy_quality=0.7
 compress/uastc_level=0
