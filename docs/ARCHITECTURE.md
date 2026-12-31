@@ -176,6 +176,7 @@ A window is a `Control` script with `func open(gs, arg) -> void` (and optional `
 Only one window is open at a time; opening pauses the map. Window names bound to keys and HUD buttons: `inventory` (I),
 `character` (C), `mutations` (M), `journal` (J), `companions` (P), `crafting` (K), `automap` (Tab), `pause` (Esc), `worldmap`,
 `barter` (arg: merchant actor id or ""), `saveload` (arg "save" | "load"), `settings`, `help`, `focus`, `mutation_offer` (arg: mutation id).
+`worldmap` with the arg `{"show": location id, "back": [window, arg]}` is only to look at (SHOW ON MAP in the journal): nobody walks, and its button leads back.
 The main menu also opens `saveload` and `settings` with itself as `gs` (it only offers `close_window()`).
 Target size 1600x900; test that nothing is cut off. Every list that can grow must scroll.
 

@@ -188,6 +188,7 @@ func _ready() -> void:
 				if _arg("zoom") != "": m.cam.zoom = Vector2.ONE * float(_arg("zoom"))
 				m.paused = _arg("live", "0") == "0" and mode == "camp"
 	if _arg("win") != "": gs.open_window(_arg("win"))
+	if _arg("look") != "": gs.open_window("worldmap", {"show": _arg("look"), "back": ["journal", "quests"]})      # --look=<location id>: the map as the journal opens it
 	if _arg("mapview") != "" and gs.window_name == "worldmap":      # --win=worldmap --mapview=<x>,<y>,<zoom>: look at a part of the world map, the pointer in the middle
 		await get_tree().process_frame
 		var mv := _arg("mapview").split(",")

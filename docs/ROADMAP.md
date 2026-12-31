@@ -52,6 +52,7 @@ Three limits stand over everything below:
 | 24 mutations in six categories, stages, two final forms, stability, synergies | Done | rules in `scripts/systems/mutations.gd`, content and tables in `docs/MUTATIONS.md` |
 | Ability bar, mutation screen, offers that can be refused | Done | |
 | What people make of visible mutations | Done | faction standing and dialogue react |
+| Quest pages in the journal | Done | what is wanted, counters, time left, the pay (of the notice, of a promise, or the range over the endings), the place with distance and direction, a button that opens the world map there; tests `t_quests`, `t_journal` |
 | Six mutation quests | Done in wave 4 by another agent | `tests/t_mutation_quests.gd`; this file does not vouch for their result |
 | Gill Lungs | Partial | crosses water only through the Dive ability; water tiles stay unwalkable (`docs/MUTATIONS.md`) |
 | Static Veil | Partial | works against machines in a fight; not against every camera and tripwire (`docs/MUTATIONS.md`) |

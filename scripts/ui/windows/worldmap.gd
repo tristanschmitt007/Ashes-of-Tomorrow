@@ -58,6 +58,8 @@ var _trail := PackedVector2Array()
 var _card: Control = null
 var _card_buttons: Array = []
 var _enc: Dictionary = {}
+var _look := ""                   # opened from the journal to look at this place: nobody walks, camps or eats
+var _back: Array = []             # window and argument its button leads back to
 var _escort := ""                 # id of the trader whose cart the party is walking beside
 var _log: Array = []
 var _time_lbl: Label
@@ -75,8 +77,11 @@ var _btn_look: Button
 var _btn_return: Button
 
 # ---------------------------------------------------------------- opening
-func open(gs, _arg) -> void:
+func open(gs, arg) -> void:
 	_gs = gs
+	if arg is Dictionary and String(arg.get("show", "")) != "":
+		_look = String(arg["show"])
+		_back = arg.get("back", [])
 	_world = G.state["world"]
 	for kv in [["known", {}], ["visited", {}], ["vehicle", ""], ["fuel", 0.0], ["x", 0.0], ["y", 0.0]]:
 		if not _world.has(kv[0]): _world[kv[0]] = kv[1]
@@ -112,17 +117,21 @@ func open(gs, _arg) -> void:
 	_pos = Travel.clamp_to_map(Vector2(float(_world["x"]), float(_world["y"])))
 	_can_return = not away and m != null and m.get("player") != null
 	if m != null: _origin_name = String(m.def.get("name", cur))
+	if _look != "": _sel = _look
 	_build()
 	Audio.music("worldmap")
 	G.logged.connect(_on_log)
 	G.changed.connect(_refresh)
 	Caravans.tick()
 	_refresh()
-	if Caravans.escort_id() != "":
+	if _look == "" and Caravans.escort_id() != "":
 		var cvx = m.ext.get("caravans") if (m != null and m.get("ext") is Dictionary) else null
 		if cvx == null or not cvx.unfinished(): call_deferred("_escort_go")      # an ambush still being fought: go back in, or walk away and leave them
 
 func on_close() -> void:
+	if _look != "":
+		if _gs != null and is_instance_valid(_gs) and _gs.get("map") != null: Audio.music(String(_gs.map.def.get("music", "wasteland")))
+		return
 	_flush_time()
 	_world["x"] = _pos.x; _world["y"] = _pos.y
 	if _can_return and not _leaving and _gs != null and is_instance_valid(_gs) and _gs.get("map") != null:
@@ -288,6 +297,10 @@ func _refresh() -> void:
 	_btn_look.disabled = _travelling or (at != "" and (String(DB.locations[at].get("map", "")) != "" or Sites.can_enter(at)))
 	_btn_return.visible = _can_return
 	_btn_return.text = "RETURN TO %s" % _origin_name.to_upper()
+	if _look != "":
+		for b in [_btn_enter, _btn_stop, _btn_rest.get_parent(), _btn_eat.get_parent(), _btn_look]: b.visible = false
+		_btn_return.visible = true
+		_btn_return.text = "BACK TO THE JOURNAL" if not _back.is_empty() else "BACK"
 
 func _clock_text() -> String:
 	var t := int(G.state["time"]) + int(_min_acc)
@@ -369,6 +382,7 @@ func _ration_button(b: Button, kind: String, word: String) -> void:
 	b.tooltip_text = ("Use: %s" % DB.item_name(it)) if it != null else "Nothing suitable in your pack."
 
 func _use_ration(kind: String) -> void:
+	if _look != "": return
 	var it = _ration(kind)
 	if it == null or _card != null: return
 	var nm := DB.item_name(it)
@@ -376,6 +390,7 @@ func _use_ration(kind: String) -> void:
 
 # ---------------------------------------------------------------- travelling
 func travel_to(wp: Vector2, loc_id := "") -> bool:
+	if _look != "": return false
 	if _card != null or int(G.player.get("hp", 1)) <= 0: return false
 	if _escort != "": _escort_drop()
 	var dest := Travel.clamp_to_map(wp)
@@ -671,6 +686,7 @@ func _draw_caravans(c: Control, view: Rect2) -> void:
 
 # ---------------------------------------------------------------- locations
 func enter_location() -> void:
+	if _look != "": return
 	var at := at_location()
 	if at == "" or _travelling or _card != null: return
 	var loc: Dictionary = DB.locations[at]
@@ -689,6 +705,11 @@ func enter_location() -> void:
 	G.goto_map(map_id, String(loc.get("spawn", "from_world")))
 
 func return_to_map() -> void:
+	if _look != "":
+		var gs = _gs
+		if _back.is_empty(): gs.close_window()
+		else: gs.open_window(String(_back[0]), _back[1] if _back.size() > 1 else null)
+		return
 	if not _can_return: return
 	_gs.close_window()
 
@@ -735,6 +756,7 @@ func _goto_wild(id: String, todo = null) -> void:
 	G.goto_map(id, "default")
 
 func look_around() -> void:
+	if _look != "": return
 	if _travelling or _card != null: return
 	var rid := _region_id()
 	var id := _wild_map({"id": "", "kind": "event", "title": "Open country", "text": "", "region": [rid], "weight": 1, "danger": 1, "actors": []})
@@ -745,6 +767,7 @@ func look_around() -> void:
 
 # ---------------------------------------------------------------- resting
 func rest_now() -> void:
+	if _look != "": return
 	if _travelling or _card != null: return
 	_flush_time()
 	var at := at_location()
@@ -966,7 +989,9 @@ func _text_resolve(_mode: String) -> void:
 # ---------------------------------------------------------------- input
 func _input(ev: InputEvent) -> void:
 	if ev is InputEventKey and ev.pressed and not ev.echo and ev.keycode == KEY_ESCAPE:
-		if _card != null:
+		if _look != "":
+			return_to_map()
+		elif _card != null:
 			pass                                  # an encounter wants an answer
 		elif _travelling:
 			stop_travel()
@@ -1019,6 +1044,10 @@ func _click(sp: Vector2) -> void:
 		stop_travel()
 		return
 	var id := _loc_at_screen(sp)
+	if _look != "":
+		_sel = id if id != "" else _look
+		_refresh()
+		return
 	if id != "":
 		_sel = id
 		if at_location() != id: travel_to(Travel.loc_pos(DB.locations[id]), id)
@@ -1050,7 +1079,7 @@ func _on_resized() -> void:
 	_zoom = maxf(_zoom, _min_zoom())
 	if not _placed or _follow:
 		_placed = true
-		_off = _mapc.size * 0.5 - _pos * _zoom
+		_off = _mapc.size * 0.5 - (Travel.loc_pos(DB.locations[_look]) if _look != "" else _pos) * _zoom
 	_clamp_off()
 
 # ---------------------------------------------------------------- drawing
@@ -1129,7 +1158,7 @@ func _draw_map() -> void:
 	c.draw_line(b0, b0 + Vector2(0, -6), INK, 2.0)
 	c.draw_line(b0 + Vector2(bar, 0), b0 + Vector2(bar, -6), INK, 2.0)
 	c.draw_string(fl, b0 + Vector2(6, -7), "50 km", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, INK)
-	var hint := "Click the map to walk there  |  click again or Esc to stop  |  drag to move the map  |  wheel to zoom"
+	var hint := ("Click a place to read about it  |  drag to move the map  |  wheel to zoom  |  Esc: back" if _look != "" else "Click the map to walk there  |  click again or Esc to stop  |  drag to move the map  |  wheel to zoom")
 	if _travelling: hint = "On the move: %d km to go  |  click or Esc to stop" % int(round(Travel.km(_pos, _target)))
 	var hw := fl.get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
 	var h0 := Vector2(c.size.x - hw - 24.0, c.size.y - 16.0)

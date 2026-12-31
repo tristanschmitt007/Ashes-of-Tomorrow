@@ -119,6 +119,17 @@ func _units() -> void:
 	G.pass_time(121)
 	ok(G.quest_failed("t_dl") and not G.quest_done("t_dl") and G.quest("t_dl") == 10, "no late stage: the quest fails where it stands")
 	ok(String(Quests.entry("t_dl")["log"][-1]["text"]) == "I ran out of time.", "the failure is written into the journal")
+	# what a quest pays
+	DB.quests["t_pay"] = {"name": "Pay", "stages": {"10": {"log": "Go."}, "100": {"log": "A.", "done": true, "xp": 50, "do": ["give('coin', 40)"]}, "110": {"log": "B.", "done": true, "do": ["karma_add(1)", "give('coin', 90)"]}}}
+	G.quest_set("t_pay", 10)
+	ok(Quests.pay_text("t_pay") == "40 to 90 tokens, depending on how it ends", "two endings, two prices: %s" % Quests.pay_text("t_pay"))
+	DB.quests["t_pay"]["pay"] = "A dry bed and 40 tokens"
+	ok(Quests.pay_text("t_pay") == "A dry bed and 40 tokens", "what was promised comes first")
+	G.quest_set("t_pay", 100)
+	ok(Quests.pay_text("t_pay") == "40 tokens, 50 XP", "afterwards the journal says what was handed over")
+	DB.quests["t_pay"]["stages"]["100"].erase("do")
+	DB.quests.erase("t_pay")
+	G.state["quests"].erase("t_pay")
 	DB.quests["t_free"] = {"name": "Test Free", "stages": {"10": {"log": "Open end."}, "20": {"log": "Later."}, "30": {"log": "Done.", "done": true}}}
 	G.quest_set("t_free", 10)
 	G.quest_deadline("t_free", 1.0, 20)
@@ -509,6 +520,20 @@ func _game() -> void:
 		ok(str(jw.texts()).find("TRACK ON HUD") >= 0 and str(jw.texts()).find(Quests.quest_name(q_c)) >= 0, "journal: the job is listed with a TRACK button")
 		jw.track_quest(q_c)
 		ok(G.quest_tracked() == q_c and str(jw.texts()).find("STOP TRACKING") >= 0, "journal: TRACK ON HUD works")
+		var said := str(jw.texts())
+		ok(said.find("%d tokens" % int(Quests.job_of(q_c)["pay"])) >= 0 and said.find("Pay") >= 0, "journal: the pay is written down (%s)" % Quests.pay_text(q_c))
+		var goal := Quests.target_loc(q_c)
+		ok(said.find(Quests.place_name(goal)) >= 0 and said.find("SHOW ON MAP") >= 0, "journal: the place and the way to the map (%s)" % Quests.place_text(goal))
+		var at := Vector2(float(G.state["world"]["x"]), float(G.state["world"]["y"]))
+		jw.show_place(goal)
+		var wm = gs.window
+		for i in 3: await get_tree().process_frame
+		ok(gs.window_name == "worldmap" and wm._sel == goal and wm._info_text().find(Quests.quest_name(q_c)) >= 0, "the map opens at the place and names the quest")
+		ok(wm._mapc.size.x < 10.0 or Rect2(Vector2.ZERO, wm._mapc.size).has_point(wm._w2s(Quests.Travel.loc_pos(DB.locations[goal]))), "the place is in the picture")
+		ok(not wm.travel_to(Vector2(600, 600)) and not wm.is_travelling() and not wm._btn_rest.is_visible_in_tree() and wm._btn_return.visible, "it is only to look at")
+		wm.return_to_map()
+		for i in 2: await get_tree().process_frame
+		ok(gs.window_name == "journal" and at.distance_to(Vector2(float(G.state["world"]["x"]), float(G.state["world"]["y"]))) < 0.01 and gs.map != null, "and its button leads back to the journal, the party has not moved")
 	gs.close_window()
 	if q_c == "" or q_f == "" or q_f2 == "": return
 	# saving and loading: job quests come back with their text

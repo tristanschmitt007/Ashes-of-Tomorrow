@@ -266,9 +266,10 @@ func _quest_detail(box: VBoxContainer, id: String) -> void:
 	if String(qd.get("giver", "")) != "":
 		var g: String = qd["giver"]
 		_kv(box, "Given by", String(DB.actors.get(g, {}).get("name", g)), UI.GREEN, 120)
-	if String(qd.get("loc", "")) != "":
-		var l: String = qd["loc"]
-		_kv(box, "Place", String(DB.locations.get(l, {}).get("name", DB.map(l).get("name", l.capitalize()))), UI.GREEN, 120)
+	var l: String = G.quests().target_loc(id) if st == "active" else String(qd.get("loc", ""))
+	if l != "": _kv(box, "Place", G.quests().place_text(l) if st == "active" else G.quests().place_name(l), UI.GREEN, 120)
+	var pay: String = G.quests().pay_text(id)
+	if pay != "": _kv(box, "Pay" if st == "active" else "Received", pay, UI.BRASS, 120)
 	if String(qd.get("desc", "")) != "": box.add_child(_para(G.fmt(String(qd["desc"])), 18))
 	if st == "active": _a28_tracking(box, id)      # A28: objective, counters, time left, TRACK button
 	box.add_child(UI.spacer(0, 6))
@@ -294,8 +295,19 @@ func _a28_tracking(box: VBoxContainer, id: String) -> void:
 	var on: bool = G.quest_tracked() == id
 	var h := UI.hbox(12)
 	h.add_child(UI.button("STOP TRACKING" if on else "TRACK ON HUD", track_quest.bind("" if on else id), 190, "Show this quest, its objective and its counters on the HUD."))
+	var l: String = G.quests().target_loc(id)
+	if l != "" and DB.locations.get(l) is Dictionary:
+		var mb := UI.button("SHOW ON MAP", show_place.bind(l), 170, "Open the world map at %s." % G.quests().place_name(l))
+		if not G.quests().can_show(l):
+			mb.disabled = true
+			mb.tooltip_text = "You do not know yet where that is."
+		h.add_child(mb)
 	if on: h.add_child(UI.label("Shown on the HUD.", 15, UI.GREEN_DIM))
 	box.add_child(h)
+
+func show_place(loc_id: String) -> void:
+	## The world map, only to look at: no walking from here, and its button leads back to this page.
+	_gs.open_window("worldmap", {"show": loc_id, "back": ["journal", "quests"]})
 
 func track_quest(id: String) -> void:
 	G.quest_track(id)

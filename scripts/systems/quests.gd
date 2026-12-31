@@ -10,7 +10,8 @@ extends RefCounted
 ##   * a reward helper, and the world-state flags the epilogues read (wiped out camps, towns, headquarters, dead companions).
 ##
 ## Optional keys this module reads in data/quests/*.json (all additive, old quests work without them):
-##   quest:  "avail": condition (the giver shows a marker only while it holds), "loc": location id (world map marker)
+##   quest:  "avail": condition (the giver shows a marker only while it holds), "loc": location id (world map marker),
+##           "pay": what was promised, for the journal ("180 tokens and the rifle"; without it the endings are looked through)
 ##   stage:  "obj": short objective for the HUD (without it the last telling sentence of the log is used)
 ##           "count": [{"kill": tpl | "tag:x" | "team:x" | "*" | [..], "n": 5, "at"?: location or map id, "text"?: label}
 ##                     | {"collect": item id, "n": 3} | {"visit": location or map id} | {"flag": number flag, "n": 3}
@@ -463,6 +464,60 @@ static func reward(tier: int, faction := "", item := "", mult := 1.0) -> Diction
 	if xpv > 0: G.add_xp(xpv)
 	if faction != "" and DB.factions.has(faction): G.rep_add(faction, 2 + tier)
 	return {"coin": coin, "xp": xpv}
+
+static func _coins(does) -> int:
+	## Tokens a list of effects hands over ("give('coin', 80)").
+	var n := 0
+	for fx in (does if does is Array else []):
+		var t := String(fx).strip_edges()
+		if t.begins_with("give('coin',"): n += int(t.get_slice(",", 1))
+	return n
+
+static func pay_text(id: String) -> String:
+	## What the journal says about the pay: of a job the sum on the notice, of a finished quest what was handed over, of an
+	## open one what was promised. "" when nothing is known: a quest without a price says nothing about it.
+	var job := job_of(id)
+	var qd := quest_def(id)
+	if not job.is_empty(): return "%d tokens, %d XP" % [hand_in_pay(id), int(job.get("xp", 0))]
+	var st := status(id)
+	if st == "done":
+		var sd := stage_def(id)
+		var got: Array = []
+		var c := _coins(sd.get("do"))
+		if c > 0: got.append("%d tokens" % c)
+		if int(sd.get("xp", 0)) > 0: got.append("%d XP" % int(sd["xp"]))
+		return ", ".join(got)
+	if st == "failed": return ""
+	if String(qd.get("pay", "")) != "": return G.fmt(String(qd["pay"]))
+	var least := 0
+	var most := 0
+	for sk in qd.get("stages", {}):
+		var sd2 = qd["stages"][sk]
+		if not (sd2 is Dictionary) or not sd2.get("done", false): continue
+		var c2 := _coins(sd2.get("do"))
+		if c2 > 0: least = c2 if least == 0 else mini(least, c2)
+		most = maxi(most, c2)
+	if most == 0: return ""
+	return ("%d tokens" % most if least == most else "%d to %d tokens" % [least, most]) + ", depending on how it ends"
+
+static func place_text(loc_id: String) -> String:
+	## "Zeche Morgenstern, 118 km to the north-east": from where the party stands on the world map.
+	var out := place_name(loc_id)
+	var loc = DB.locations.get(loc_id)
+	if not (loc is Dictionary) or not loc.has("x"): return out
+	if where() == loc_id: return out + ", you are here"
+	var from := Vector2(float(G.state["world"].get("x", 0.0)), float(G.state["world"].get("y", 0.0)))
+	var here = DB.locations.get(where())
+	if here is Dictionary and here.has("x"): from = Travel.loc_pos(here)
+	if from == Vector2.ZERO: return out
+	var to: Vector2 = Travel.loc_pos(loc)
+	var names := ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"]
+	return "%s, %d km to the %s" % [out, int(round(Travel.km(from, to))), names[wrapi(int(round((to - from).angle() / (PI / 4.0))), 0, 8)]]
+
+static func can_show(loc_id: String) -> bool:
+	## Can the world map be opened at this place: it is on the map and the party knows of it.
+	var loc = DB.locations.get(loc_id)
+	return loc is Dictionary and loc.has("x") and (loc.get("known", false) or G.state["world"].get("known", {}).get(loc_id, false))
 
 static func standing() -> Dictionary:
 	## How the people who post work think of the player: {title, mult, done, failed}.
