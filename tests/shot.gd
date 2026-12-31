@@ -76,6 +76,14 @@ func _ready() -> void:
 	await gs.enter_map(map_id, _arg("spawn", "default"))
 	var m: MapView = gs.map
 	m.paused = _arg("live", "0") == "0"
+	if _arg("list") != "":                                # --list=t_,w_rock: prints where lakes and props with such names are
+		print("LIST lakes ", (m.def.get("lakes", []) as Array).map(func(l): return [l["id"], int(l["x"]), int(l["y"])]))
+		var found := {}
+		for pid in m.props:
+			var nm := String(m.props[pid]["def"].get("prop", ""))
+			for pre in _arg("list").split(","):
+				if nm.begins_with(pre): found.get_or_add(nm, []).append([int(m.props[pid]["def"]["x"]), int(m.props[pid]["def"]["y"])])
+		for nm in found: print("LIST ", nm, " ", (found[nm] as Array).slice(0, 8))
 	if _arg("at") != "":
 		var p := _arg("at").split(",")
 		m.player.teleport(m.free_hex_near(Vector2i(int(p[0]), int(p[1]))))

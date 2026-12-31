@@ -285,7 +285,7 @@ func _ground(dt: float) -> void:
 			var amb = map.ext.get("ambient")
 			if amb != null: amb.window_snow(s)
 			if map.ext.has("lakes"): map.ext["lakes"].snow(s)
-			DB.water_ice(clampf(old_snow * 1.25, 0.0, 1.0), s)      # a rim of ice in the high rock, all of it where snow never goes
+			DB.water_ice(clampf(old_snow * 1.5, 0.0, 1.0), s)      # a rim of ice in the high rock, all of it where snow never goes
 			var fl = map.ext.get("flora")
 			if fl != null and fl._mat_low != null:
 				fl._mat_low.set_shader_parameter("snow", s)
@@ -317,7 +317,7 @@ func cap_prop(node, nm: String, k: float) -> void:
 	if not cold: return
 	var white := DB.tex("props/%s_snow.png" % nm) if DB.manifests.get("props", {}).has(nm) and SNOWY.has(nm) else null
 	if white != null or _is_plant(nm):
-		cap(node, k, "plant" if _is_plant(nm) else "thing", 5.0, nm if white != null else "", white)
+		cap(node, k, "plant" if _is_plant(nm) else "thing", 5.0, nm if white != null else ("bush" if nm.contains("bush") else ""), white)
 		return
 	var e: Dictionary = DB.manifests.get("props", {}).get(nm, {})
 	var size: Array = e.get("size", [1, 1])
@@ -344,6 +344,7 @@ func cap(node, k: float, what: String, reach := 7.0, id := "", white: Texture2D 
 		sm.set_shader_parameter("cap_max", reach)
 		sm.set_shader_parameter("flat_k", 1.0 if what == "roof" else 0.0)
 		sm.set_shader_parameter("twig_k", 1.0 if what == "plant" else 0.0)
+		if id.begins_with("bush"): sm.set_shader_parameter("bark_k", 0.0)
 		sm.set_shader_parameter("own_k", 1.0 if white != null else 0.0)
 		if white != null: sm.set_shader_parameter("white_tex", white)
 		sm.set_shader_parameter("snow", maxf(_snow_s, 0.0))

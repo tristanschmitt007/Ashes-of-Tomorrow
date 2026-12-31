@@ -761,6 +761,15 @@ fights; fights count hexes and action points as before.
   over the whole map with a mask of one texel a tile (open sky, standing water, paved). In a biome with snow at least
   `"snow_lies"` of `data/biomes.json` (default 0.42) always lies, and everything outside gets a material that lets it lie on
   upper edges, twigs and roofs (`cap()`, `shaders/snow_cap.gdshaderinc`; the window of `ext/ambient.gd` includes it).
+- **How snow looks** is written once, in `shaders/snow_ground.gdshaderinc` (drifts, depth, colour), and used by the sheet on the
+  ground, the ice, the lake banks and the plants, so that a tuft stands in the same drift the ground shows. Its colour does not
+  depend on how dark the picture below is; `sky.glare()` brightens the light of a snowy day a little.
+- **A second picture with snow.** `assets/props/<id>_snow.png` has the same frame and anchor as `<id>.png`; `cap_prop()` mixes it in by
+  the depth of the snow (`SNOWY` in `ext/sky.gd` lists the ids). Everything without one gets its snow from the shader alone.
+  Made by `tools/art_boulders.py --snow` (rocks), `tools/art_world2d.py snow` (painted trees and shrubs), and `tools/art_snow.py`
+  (snow on any Blender model, by which way a face looks). Lakes have `<id>_snow.webp` and `<id>_t_snow.webp` (`tools/art_lakes.py --snow`).
+- **Ice:** ponds, lakes and streams freeze where snow lies (`DB.water_ice(ice, snow)`, `frozen()` in `shaders/water.gdshaderinc`).
+  It is a look only: nobody can walk on the ice.
 - **Prints:** everybody who walks leaves footprints in snow and in wet soil, `PRINTS` of them in one MultiMesh. New snow and
   rain take them away; they are not saved.
 - **Lightning** (`"bolts"`: shortest and longest pause in seconds): `strike(near)` lights the map through the
@@ -774,5 +783,5 @@ fights; fights count hexes and action points as before.
   (`tools/audio_amb.py`, thunder in `tools/audio_sfx.py`).
 - **Pictures:** `tools/shot.sh out.png --weather=storm` shows the ground after hours of it (`--fresh=1`: only just begun),
   `--flash=0..1` holds the light of a flash, `--bolt=x,y[,height]` a bolt.
-- **Open.** Snow lies only in biomes with snow; ponds do not freeze. Nobody seeks shelter from the rain yet. Bolts are for show.
+- **Open.** Snow lies only in biomes with snow. Nobody can walk on ice. Nobody seeks shelter from the rain yet. Bolts are for show.
   The world map knows no weather.

@@ -983,6 +983,7 @@ static func _style(c: Dictionary) -> Dictionary:
 		for k in c["style"]: st[k] = c["style"][k]
 	st["street"] = _floor(st.get("street", "gravel"), "gravel")
 	st["square"] = _floor(st.get("square", "cobble"), "gravel")
+	st["cold"] = bool(biome(c).get("snow", false))
 	return st
 
 static func _meta(c: Dictionary, bio: Dictionary, extra := {}) -> Dictionary:
@@ -1444,6 +1445,7 @@ static func _col_e(b: B, st: Dictionary, roles: Array, east_x: int, y_from: int,
 static func _field(b: B, st: Dictionary, r: Rect2i, gate: Vector2i, crop: Array) -> void:
 	## A fenced field: ploughed ground, crops in rows, a gate tile left open.
 	var soil := _floor(["farmland", "mud"], "dirt")
+	if bool(st.get("cold", false)): crop = ["bush_dry"]      # nothing ripens in the snow: last year's stalks
 	b.fill(r.position.x + 1, r.position.y + 1, r.size.x - 2, r.size.y - 2, soil)
 	b.keep[gate] = true
 	b.yard(r.position.x, r.position.y, r.size.x, r.size.y, String(st.get("fence", "fence_wood")), {gate: true})

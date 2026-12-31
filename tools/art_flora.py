@@ -613,7 +613,7 @@ def g_heather(sp, i):
     v = i % 8
     r = [0.24, 0.30, 0.20, 0.34, 0.27, 0.22, 0.32, 0.26][v]
     H = [0.26, 0.34, 0.22, 0.40, 0.30, 0.24, 0.36, 0.28][v]
-    bloom = [C(128, 80, 122), C(140, 92, 132), C(114, 70, 108), C(148, 106, 140), C(126, 78, 118), C(104, 86, 74), C(134, 84, 126), C(120, 76, 112)][v]
+    bloom = [C(152, 74, 146), C(168, 88, 158), C(138, 62, 134), C(176, 104, 168), C(150, 70, 142), C(116, 88, 82), C(162, 78, 150), C(144, 66, 138)][v]
     sp.shadow(r, 0.32)
     sp.blob(0, -H * 0.25 * MZ, r * MX * 0.85, r * MX * 0.42 + H * MZ * 0.25, C(22, 22, 16), 0.80, r * MX * 0.10 + 1.5)
     lumps = [(rng.uniform(0, 6.28), rng.uniform(0.15, 0.4)) for _ in range(3)]       # the cushion is never a clean dome
@@ -626,7 +626,7 @@ def g_heather(sp, i):
         phi = a + rng.normal(0, 0.5)
         th0 = 0.1 + 0.6 * d
         pts, z = blade(sp, (p[0], p[1]), L, phi, th0, th0 + rng.uniform(0.0, 0.5), 1.5, [C(30, 28, 20), jit(C(52, 58, 36), rng), jit(C(74, 88, 50), rng)], df, r, wtip=0.9, prof=0.3, n=6, light=0.2, dark_root=0.35)
-        if rng.uniform() < (0.30 if v != 5 else 0.75): continue                    # a sprig without bloom
+        if rng.uniform() < (0.14 if v != 5 else 0.75): continue                    # a sprig without bloom
         for q in range(int(rng.integers(3, 7))):
             f = rng.uniform(0.55, 1.0)
             j = min(5, int(f * 6))

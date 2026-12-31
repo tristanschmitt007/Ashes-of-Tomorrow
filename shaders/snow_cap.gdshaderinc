@@ -5,6 +5,7 @@
 uniform float snow = 0.0;						// how much snow lies, 0..1
 uniform float flat_k = 0.0;						// 1: a roof, white all over
 uniform float twig_k = 0.0;						// 1: a tree or bush
+uniform float bark_k = 1.0;						// 1: keep it off red bark (trees)
 uniform float cap_max = 7.0;					// how far down from an upper edge the snow reaches, logical px
 uniform float cap_px = 2.0;						// texture px per logical px
 uniform float own_k = 0.0;						// 1: there is a second picture of it, painted with snow on every bough (white_tex)
@@ -27,9 +28,9 @@ vec3 snow_mix(vec3 c, float run, float lum, float near, float above, float wide,
 		float crest = (near - above) / w;																		// the upper side of a clump: darker above it
 		float t = 0.95 * crest + 0.55 * (lum / w - 1.0) + 0.30 * (near / w - 1.0) + 0.22 * (wave - 0.5) + 0.16 * (lump - 0.5);
 		k = max(k * 0.9, twig_k * smoothstep(0.30 - 0.42 * snow, 0.62 - 0.50 * snow, t) * smoothstep(0.0, 0.4, snow)
-			* (1.0 - 0.85 * smoothstep(1.16, 1.42, c.r / max(c.g, 0.02))));												// (little on a red trunk)
+			* (1.0 - 0.85 * bark_k * smoothstep(1.16, 1.42, c.r / max(c.g, 0.02))));												// (little on a red trunk)
 	}
-	k = max(k, flat_k * smoothstep(1.0 - snow * 1.15, 1.25 - snow * 1.15, wave + (n - 0.5) * 0.18));
+	k = max(k, flat_k * smoothstep(0.98 - snow * 1.32, 1.16 - snow * 1.32, 0.62 * wave + 0.38 * lump + (n - 0.5) * 0.14));				// bare patches only while there is little of it
 	float light = clamp(0.70 + 0.38 * (mix(near, lum, 0.55) / w - 1.0) + 0.09 * (n - 0.5) + 0.10 * (wave - 0.5), 0.0, 1.0);
 	k = smoothstep(0.22, 0.74, k + 0.20 * (n - 0.5) * (1.0 - abs(2.0 * k - 1.0)));													// a snow edge is rough, not soft
 	return mix(c, mix(vec3(0.57, 0.63, 0.73), vec3(0.92, 0.94, 0.965), light), clamp(k, 0.0, 1.0) * 0.95);

@@ -308,7 +308,7 @@ func _hole_for(snowy: ShaderMaterial) -> ShaderMaterial:
 	## The window for a thing with snow on it: the same window, and the snow stays where it was.
 	if not _hole_snow.has(snowy):
 		var h: ShaderMaterial = _hole_mat.duplicate()
-		for q in ["snow", "flat_k", "twig_k", "cap_max", "cap_px", "own_k", "white_tex"]:
+		for q in ["snow", "flat_k", "twig_k", "cap_max", "cap_px", "bark_k", "own_k", "white_tex"]:
 			var v = snowy.get_shader_parameter(q)
 			if v != null: h.set_shader_parameter(q, v)
 		_hole_snow[snowy] = h
@@ -410,8 +410,8 @@ func _fade_tall(dt: float) -> void:
 	for hm: ShaderMaterial in [_hole_mat] + _hole_snow.values():
 		hm.set_shader_parameter("hole", hp)
 		hm.set_shader_parameter("holes", n_holes)
-	for e in _tall:
 	_near_tall()
+	for e in _tall_near:
 		var p: Dictionary = e["p"]
 		var node = p.get("node")
 		if node == null or not is_instance_valid(node): continue

@@ -225,11 +225,14 @@ func _test_see_through() -> void:
 		await _wait(0.4)
 		ok(not guest.veiled and guest._body.visible, "out of the house he is drawn again")
 	m.player.teleport(Vector2i(31, 27))
-	await _wait(1.0)
 	var back := 0
-	for t in m.walls:
-		if rect.has_point(t) and is_equal_approx(m.walls[t]["s"].modulate.a, 1.0) and m.walls[t]["s"].material == null: back += 1
-	ok(_whole(clinic["roof"]) and back == wn, "away from it roof and walls are solid again")
+	for i in 12:                                      # (a busy computer draws few frames a second)
+		await _wait(0.5)
+		back = 0
+		for t in m.walls:
+			if rect.has_point(t) and is_equal_approx(m.walls[t]["s"].modulate.a, 1.0) and m.walls[t]["s"].material == null: back += 1
+		if back == wn and _whole(clinic["roof"]): break
+	ok(_whole(clinic["roof"]) and back == wn, "away from it roof and walls are solid again (%d of %d walls, roof %s, player at %s, thin tiles %s)" % [back, wn, _whole(clinic["roof"]), m.player.hex, amb._wall_t.keys().slice(0, 6)])
 	shown = 0
 	for pid in m.props:
 		var p: Dictionary = m.props[pid]

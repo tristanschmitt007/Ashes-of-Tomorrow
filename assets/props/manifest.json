@@ -2663,7 +2663,31 @@
 "height": 5.9,
 "s": 2
 },
+"g_acacia_green": {
+"anchor": [
+305,
+502
+],
+"size": [
+1,
+1
+],
+"height": 5.9,
+"s": 2
+},
 "g_birch": {
+"anchor": [
+304,
+625
+],
+"size": [
+1,
+1
+],
+"height": 8.0,
+"s": 2
+},
+"g_birch_green": {
 "anchor": [
 304,
 625
@@ -2687,7 +2711,31 @@
 "height": 1.19,
 "s": 2
 },
+"g_bush_berry_green": {
+"anchor": [
+64,
+104
+],
+"size": [
+1,
+1
+],
+"height": 1.19,
+"s": 2
+},
 "g_bush_round": {
+"anchor": [
+71,
+107
+],
+"size": [
+1,
+1
+],
+"height": 1.18,
+"s": 2
+},
+"g_bush_round_green": {
 "anchor": [
 71,
 107
@@ -2819,7 +2867,31 @@
 "height": 9.0,
 "s": 2
 },
+"g_oak_green": {
+"anchor": [
+415,
+739
+],
+"size": [
+1,
+1
+],
+"height": 9.0,
+"s": 2
+},
 "g_pine": {
+"anchor": [
+302,
+712
+],
+"size": [
+1,
+1
+],
+"height": 9.5,
+"s": 2
+},
+"g_pine_green": {
 "anchor": [
 302,
 712
@@ -2856,6 +2928,18 @@
 "s": 2
 },
 "g_sapling": {
+"anchor": [
+134,
+363
+],
+"size": [
+1,
+1
+],
+"height": 5.0,
+"s": 2
+},
+"g_sapling_green": {
 "anchor": [
 134,
 363

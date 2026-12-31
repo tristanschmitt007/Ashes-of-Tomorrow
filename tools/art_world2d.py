@@ -2,6 +2,7 @@
 
     ~/tools/venv/bin/python tools/art_world2d.py photos [ids]     # Tristan's own pictures -> props
     ~/tools/venv/bin/python tools/art_world2d.py variants [ids]   # green / autumn / sick recolours of the trees and bushes
+    ~/tools/venv/bin/python tools/art_world2d.py fresh [ids]      # <prop>_green: dark or brown trees and bushes in the green of the lush biomes
     ~/tools/venv/bin/python tools/art_world2d.py paint [ids]      # painted trees and bushes (the painter below)
     ~/tools/venv/bin/python tools/art_world2d.py snow [ids]       # the same firs, junipers and heather with snow on every bough: <id>_snow.png,
                                                                   # exactly over the green picture (scripts/world/ext/sky.gd blends the two)
@@ -218,7 +219,7 @@ def manifest_update(entries):
         man = json.load(open(mp)) if os.path.exists(mp) else {}
         man.update(entries)
         tmp = mp + '.a15tmp'
-        json.dump(man, open(tmp, 'w'), indent=1)
+        open(tmp, 'w').write(json.dumps(dict(sorted(man.items())), indent=0))
         os.replace(tmp, mp)
 
 def load_rgba(path):
@@ -280,6 +281,7 @@ LOOKS = {
     'green':  (0.270, 0.85, 1.45, 0.92, 0.025),
     'autumn': (0.075, 0.90, 1.70, 1.12, 0.045),
     'sick':   (0.150, 0.70, 0.55, 0.80, 0.020),
+    'fresh':  (0.262, 0.75, 1.15, 1.75, 0.025),       # for pictures that are nearly black or brown: the green of the painted trees next to them
 }
 # base prop -> {suffix: (look, mask params)}; the mask is widened for trees whose foliage is yellowish in the picture
 VARIANTS = {
@@ -291,6 +293,19 @@ VARIANTS = {
     'bush_rosehip': {'green': {'lo': 0.10}, 'autumn': {'lo': 0.10}, 'sick': {'lo': 0.10}},
     'bush_thornfruit': {'green': {'lo': 0.10}},
 }
+
+# the same for finished props (no picture of Tristan's to start from): prop -> mask params; the result is <prop>_green with the entry of the prop
+FRESH = {'g_oak': {'smin': 0.05, 'lo': 0.19}, 'g_birch': {'lo': 0.07}, 'g_bush_round': {'lo': 0.09}, 'g_acacia': {'lo': 0.09}, 'g_sapling': {'lo': 0.09}, 'g_bush_berry': {'lo': 0.09, 'smin': 0.08}, 'g_pine': {'lo': 0.115, 'smin': 0.10}}
+
+def do_fresh(ids):
+    man = json.load(open(os.path.join(OUT, 'manifest.json')))
+    for base in ids or FRESH:
+        a = np.asarray(Image.open(os.path.join(OUT, base + '.png')).convert('RGBA')).astype(np.float32) / 255
+        l = lum(a[..., :3][a[..., 3] > 0.8]).mean()
+        ht, pull, sm, vm, jit = LOOKS['fresh']; LOOKS['_'] = (ht, pull, sm, float(np.clip(0.285 / l, 1.0, 2.1)), jit)
+        b = recolour(a, '_', seed=len(base) * 7, **FRESH[base])
+        Image.fromarray((np.clip(b, 0, 1) * 255 + 0.5).astype(np.uint8), 'RGBA').save(os.path.join(OUT, base + '_green.png'), optimize=True)
+        manifest_update({base + '_green': dict(man[base])}); print('fresh', base, round(float(l), 3), flush=True)
 
 def recolour(a, look, lo=0.115, hi=0.47, smin=0.14, seed=1):
     ht, pull, sm, vm, jit = LOOKS[look]
@@ -1209,6 +1224,7 @@ if __name__ == '__main__':
     ids = sys.argv[2:]
     if cmd == 'photos': do_photos(ids)
     elif cmd == 'variants': do_variants(ids)
+    elif cmd == 'fresh': do_fresh(ids)
     elif cmd == 'sheet':
         nm = 'sheet'
         if ids and ids[0].startswith('--name='): nm = ids[0][7:]; ids = ids[1:]

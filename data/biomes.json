@@ -46,9 +46,9 @@
    {"set": "sward_lush", "density": 0.90, "on": ["grass_lush"]},
    {"set": "sward_lush", "density": 0.25, "on": ["moss"]}
   ],
-  "trees": [["tree_willow", 5], ["tree_birch_green", 3], ["tree_pine", 3], ["tree_dead_forked", 2], ["tree_dead_broken", 1], ["g_birch", 2], ["g_dead_broken", 1]],
+  "trees": [["tree_willow", 5], ["tree_birch_green", 3], ["tree_pine_green", 2], ["tree_dead_forked", 2], ["tree_dead_broken", 1], ["g_birch_green", 2], ["g_dead_broken", 1]],
   "tree_density": 0.016,
-  "bushes": [["reed_clump", 7], ["bush_sloe_green", 2], ["bush_rosehip_green", 2], ["bush_bramble", 1], ["g_reeds", 5], ["g_grass", 2], ["g_bush_berry", 1]],
+  "bushes": [["reed_clump", 7], ["bush_sloe_green", 2], ["bush_rosehip_green", 2], ["bush_bramble", 1], ["g_reeds", 5], ["g_grass", 2], ["g_bush_berry_green", 1]],
   "bush_density": 0.045,
   "stone": "kue",
   "rocks": [["rk_kue_e", 1.4], ["rk_kue_f", 1.4], ["rk_kue_c", 0.6], ["rk_kue_d", 0.6], ["rk_kue_a", 0.6], ["rk_kue_b", 0.6], ["rk_kue_g", 0.5], ["rk_kue_h", 0.3], ["bone_pile", 1]],
@@ -69,15 +69,15 @@
   "ground": [["heather_ground", 40], ["glass_ground", 24], ["sand", 16], ["grass_dry", 12], ["gravel", 8]],
   "path": "sand",
   "flora": [
-   {"set": "heather", "density": 0.55, "on": ["heather_ground"]},
+   {"set": "heather", "density": 0.72, "on": ["heather_ground"]},
    {"set": "grass_dry", "density": 0.25, "on": ["grass_dry", "sand", "heather_ground"]},
    {"set": "dead_grass", "density": 0.16, "on": ["sand", "gravel"]},
    {"set": "ash_scrub", "density": 0.08, "on": ["glass_ground", "gravel"]},
    {"set": "sward_dry", "density": 0.60, "on": ["grass_dry"]}
   ],
-  "trees": [["tree_birch", 4], ["tree_dead_forked", 3], ["tree_dead_gnarled", 3], ["tree_joshua", 3], ["tree_pine_blight", 2], ["tree_dead_conifer", 1], ["g_joshua", 3], ["g_birch", 2], ["g_dead_forked", 2]],
+  "trees": [["tree_birch", 6], ["tree_dead_forked", 3], ["tree_dead_gnarled", 3], ["tree_pine_blight", 2], ["tree_dead_conifer", 1], ["g_birch", 4], ["g_dead_forked", 2]],
   "tree_density": 0.009,
-  "bushes": [["bush_heather", 8], ["bush_dead_thorn", 3], ["bush_desert_tree", 2], ["bush_thornfruit", 1], ["w_agave", 1], ["g_bush_thorn", 3], ["g_grass", 2]],
+  "bushes": [["bush_heather", 10], ["bush_dead_thorn", 3], ["bush_sloe", 2], ["g_bush_thorn", 3], ["g_grass", 2]],
   "bush_density": 0.035,
   "stone": "oed",
   "rocks": [["rk_oed_e", 1.4], ["rk_oed_f", 1.4], ["rk_oed_c", 0.6], ["rk_oed_d", 0.6], ["rk_oed_a", 0.6], ["rk_oed_b", 0.6], ["rk_oed_g", 0.5], ["rk_oed_h", 0.3], ["w_rock_uranium", 1], ["w_cattle_skeleton", 1]],
@@ -134,7 +134,7 @@
    {"set": "mushrooms_small", "density": 0.08, "on": ["leaf_litter", "moss"]},
    {"set": "sward_lush", "density": 0.90, "on": ["grass_lush"]}
   ],
-  "trees": [["tree_willow", 5], ["tree_birch_green", 3], ["tree_dead_gnarled", 3], ["tree_dead_forked", 2], ["tree_oak_sick", 1], ["tree_spruce_sick", 1], ["g_dead_gnarled", 2], ["g_birch", 1]],
+  "trees": [["tree_willow", 5], ["tree_birch_green", 3], ["tree_dead_gnarled", 3], ["tree_dead_forked", 2], ["tree_oak_sick", 1], ["tree_spruce_sick", 1], ["g_dead_gnarled", 2], ["g_birch_green", 1]],
   "tree_density": 0.017,
   "bushes": [["reed_clump", 8], ["bush_bramble", 3], ["bush_hazel", 1], ["w_mushrooms", 1], ["w_stump_fungus", 1], ["g_reeds", 6], ["g_fern", 2]],
   "bush_density": 0.048,
@@ -166,9 +166,9 @@
    {"set": "sward_lush", "density": 1.00, "on": ["grass_lush", "meadow"]},
    {"set": "sward_dry", "density": 0.75, "on": ["grass_dry"]}
   ],
-  "trees": [["tree_oak", 5], ["tree_birch_green", 3], ["tree_apple", 2], ["tree_beech", 2], ["tree_acacia_green", 1], ["tree_dead_gnarled", 1], ["g_oak", 4], ["g_birch", 2], ["g_acacia", 1]],
+  "trees": [["tree_oak", 5], ["tree_birch_green", 3], ["tree_apple", 2], ["tree_beech", 2], ["tree_acacia_green", 1], ["tree_dead_gnarled", 1], ["g_oak_green", 4], ["g_birch_green", 2], ["g_acacia_green", 1]],
   "tree_density": 0.011,
-  "bushes": [["bush_hazel", 4], ["bush_rosehip_green", 3], ["bush_sloe_green", 3], ["bush_bramble", 2], ["g_bush_round", 3], ["g_bush_berry", 3], ["g_grass", 2]],
+  "bushes": [["bush_hazel", 4], ["bush_rosehip_green", 3], ["bush_sloe_green", 3], ["bush_bramble", 2], ["g_bush_round_green", 3], ["g_bush_berry_green", 3], ["g_grass", 2]],
   "bush_density": 0.022,
   "stone": "oed",
   "rocks": [["rk_oed_e", 1.05], ["rk_oed_f", 1.05], ["rk_oed_c", 0.45], ["rk_oed_d", 0.45], ["rk_oed_a", 0.3], ["rk_oed_b", 0.3], ["rk_oed_g", 0.25], ["rk_oed_h", 0.15]],
@@ -197,9 +197,9 @@
    {"set": "grass_tall", "density": 0.15, "on": ["grass_lush"]},
    {"set": "sward_lush", "density": 0.90, "on": ["grass_lush"]}
   ],
-  "trees": [["tree_spruce", 8], ["tree_pine_green", 3], ["tree_beech", 4], ["tree_oak", 3], ["tree_birch_green", 2], ["tree_sapling", 3], ["tree_pine", 1], ["tree_dead_conifer", 1], ["g_pine", 3], ["g_oak", 2], ["g_sapling", 1], ["g_dead_conifer", 1]],
+  "trees": [["tree_spruce", 8], ["tree_pine_green", 3], ["tree_beech", 4], ["tree_oak", 3], ["tree_birch_green", 2], ["tree_sapling", 3], ["tree_pine", 1], ["tree_dead_conifer", 1], ["g_pine_green", 3], ["g_oak_green", 2], ["g_sapling_green", 1], ["g_dead_conifer", 1]],
   "tree_density": 0.040,
-  "bushes": [["bush_hazel", 4], ["bush_bramble", 4], ["bush_sloe_green", 2], ["w_stump_fungus", 1], ["w_mushrooms", 1], ["bush_fern", 5], ["g_fern", 5], ["g_bush_round", 2], ["g_bush_berry", 2]],
+  "bushes": [["bush_hazel", 4], ["bush_bramble", 4], ["bush_sloe_green", 2], ["w_stump_fungus", 1], ["w_mushrooms", 1], ["bush_fern", 5], ["g_fern", 5], ["g_bush_round_green", 2], ["g_bush_berry_green", 2]],
   "bush_density": 0.050,
   "stone": "wald",
   "rocks": [["rk_wald_e", 1.05], ["rk_wald_f", 1.05], ["rk_wald_c", 0.45], ["rk_wald_d", 0.45], ["rk_wald_a", 0.9], ["rk_wald_b", 0.9], ["rk_wald_g", 0.75], ["rk_wald_h", 0.45]],
@@ -249,7 +249,6 @@
   "flora": [
    {"set": "moss_tufts", "density": 0.35, "on": ["moss", "alpine_rock"]},
    {"set": "grass_dry", "density": 0.45, "on": ["grass_dry"]},
-   {"set": "meadow_flowers", "density": 0.10, "on": ["grass_dry", "moss"]},
    {"set": "dead_grass", "density": 0.12, "on": ["gravel", "snow"]},
    {"set": "sward_dry", "density": 0.70, "on": ["grass_dry"]}
   ],
@@ -319,9 +318,9 @@
    {"set": "sward_lush", "density": 1.00, "on": ["grass_lush", "meadow"]},
    {"set": "sward_lush", "density": 0.20, "on": ["asphalt_overgrown"]}
   ],
-  "trees": [["tree_birch_green", 6], ["tree_sapling", 6], ["tree_acacia_green", 3], ["tree_willow", 2], ["tree_oak", 2], ["tree_apple", 1], ["g_oak", 3], ["g_sapling", 4], ["g_acacia", 2], ["g_birch", 2]],
+  "trees": [["tree_birch_green", 6], ["tree_sapling", 6], ["tree_acacia_green", 3], ["tree_willow", 2], ["tree_oak", 2], ["tree_apple", 1], ["g_oak_green", 3], ["g_sapling_green", 4], ["g_acacia_green", 2], ["g_birch_green", 2]],
   "tree_density": 0.026,
-  "bushes": [["bush_bramble", 5], ["bush_ivy_mound", 4], ["bush_hazel", 3], ["bush_sloe_green", 2], ["bush_rosehip_green", 2], ["bush_fern", 2], ["g_bush_round", 4], ["g_bush_berry", 2], ["g_fern", 3], ["g_weeds", 2]],
+  "bushes": [["bush_bramble", 5], ["bush_ivy_mound", 4], ["bush_hazel", 3], ["bush_sloe_green", 2], ["bush_rosehip_green", 2], ["bush_fern", 2], ["g_bush_round_green", 4], ["g_bush_berry_green", 2], ["g_fern", 3], ["g_weeds", 2]],
   "bush_density": 0.050,
   "stone": "wald",
   "rocks": [["rk_wald_e", 0.7], ["rk_wald_f", 0.7], ["rk_wald_c", 0.3], ["rk_wald_d", 0.3], ["rk_wald_a", 0.3], ["rk_wald_b", 0.3], ["rk_wald_g", 0.25], ["rk_wald_h", 0.15], ["g_rubble_ivy", 2]],
