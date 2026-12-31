@@ -332,7 +332,7 @@ func _test_doors() -> void:
 		if not String(door.get("name", "")).ends_with("%02d" % num): wrong.append("%s is called %s" % [loc_id, door.get("name", "")])
 		var bio := Sites.biome_id(c)
 		if not c.has("entrance"):
-			if bio == "mountains" and kind != "bunker_gate": wrong.append("%s: %s in the mountains" % [loc_id, kind])
+			if ["mountains", "snowfield"].has(bio) and kind != "bunker_gate": wrong.append("%s: %s in the mountains" % [loc_id, kind])
 			if ["forest", "plains", "orchard", "heath"].has(bio) and kind != "t_bunker": wrong.append("%s: %s in hill country" % [loc_id, kind])
 			if ["wasteland", "ruins", "deadzone", "coast"].has(bio) and kind != "w_bunker_door": wrong.append("%s: %s on flat land" % [loc_id, kind])
 		if kind == "bunker_gate":

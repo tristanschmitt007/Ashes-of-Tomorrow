@@ -1,5 +1,5 @@
 extends Node
-## Screenshot harness:  godot --path . -- --test=shot --map=eisenheim --at=31,27 --hour=5.5 --zoom=1 --out=/tmp/shot.png [--site=<location id>] [--weather=rain] [--win=inventory] [--wait=1.5] [--nohud=1] [--hints=1] [--sleep=<phase>:<0..1>]
+## Screenshot harness:  godot --path . -- --test=shot --map=eisenheim --at=31,27 --hour=5.5 --zoom=1 --out=/tmp/shot.png [--site=<location id>] [--land=x,y] [--weather=rain] [--win=inventory] [--wait=1.5] [--nohud=1] [--hints=1] [--sleep=<phase>:<0..1>]
 var main
 
 func _arg(name: String, default := "") -> String:
@@ -64,6 +64,14 @@ func _ready() -> void:
 		var wf := _arg("wild").split(":")
 		var wenc := {"id": "shot", "kind": wf[2] if wf.size() > 2 else "event", "title": "Wilderness", "danger": 1, "actors": []}
 		map_id = String(load("res://scripts/systems/mapgen.gd").prepare(int(wf[1]) if wf.size() > 1 else 1, wf[0], wenc))
+	if _arg("land") != "":                         # --land=<x>,<y>[:<seed>]: open country at a point of the world map, in the biome the map shows there
+		var lf := _arg("land").split(":")
+		var lp := Vector2(float(lf[0].split(",")[0]), float(lf[0].split(",")[1]))
+		var Tr = load("res://scripts/systems/travel.gd")
+		var lr: String = Tr.region_at(lp, DB.regions)
+		var lenc := {"id": "shot", "kind": "event", "title": "Wilderness", "danger": 1, "actors": []}
+		if Tr.own_biome(lp, DB.regions[lr]) != "": lenc["biome"] = Tr.own_biome(lp, DB.regions[lr])
+		map_id = String(load("res://scripts/systems/mapgen.gd").prepare(int(lf[1]) if lf.size() > 1 else 1, lr, lenc))
 	if _arg("pre") != "": G.run(_arg("pre").split(";"))      # --pre="set_flag('x');..": what has happened before the map is entered
 	await gs.enter_map(map_id, _arg("spawn", "default"))
 	var m: MapView = gs.map
@@ -151,6 +159,15 @@ func _ready() -> void:
 				if _arg("zoom") != "": m.cam.zoom = Vector2.ONE * float(_arg("zoom"))
 				m.paused = _arg("live", "0") == "0" and mode == "camp"
 	if _arg("win") != "": gs.open_window(_arg("win"))
+	if _arg("mapview") != "" and gs.window_name == "worldmap":      # --win=worldmap --mapview=<x>,<y>,<zoom>: look at a part of the world map, the pointer in the middle
+		await get_tree().process_frame
+		var mv := _arg("mapview").split(",")
+		var wm = gs.window
+		wm._follow = false
+		wm._zoom = maxf(float(mv[2]), wm._min_zoom())
+		wm._off = wm._mapc.size * 0.5 - Vector2(float(mv[0]), float(mv[1])) * wm._zoom
+		wm._clamp_off()
+		if mv.size() > 3: wm._mouse = wm._w2s(Vector2(float(mv[0]), float(mv[1])))
 	if _arg("sleep") != "":            # --sleep=<phase>:<0..1>: a night in the open (ext/sleep.gd), stopped there
 		var sp := _arg("sleep").split(":")
 		var sl = m.ext["sleep"]

@@ -13,15 +13,14 @@ const Caravans = preload("res://scripts/systems/caravans.gd")      # travelling 
 const TIME_RATE := 180.0          # game minutes per real second while travelling
 const TIME_CHUNK := 30            # minutes handed to G.pass_time in one go
 const GRACE_KM := 12.0            # no new encounter this soon after the last one
-const INK := Color(0.10, 0.075, 0.04)
-const PAPER := Color(0.93, 0.87, 0.68)
-const ROUTE := Color(0.62, 0.09, 0.05)
-const TYPE_COL := {"settlement": Color(0.10, 0.075, 0.04), "town": Color(0.10, 0.075, 0.04), "camp": Color(0.45, 0.08, 0.04),
-	"ruin": Color(0.25, 0.2, 0.15), "dungeon": Color(0.3, 0.06, 0.1), "bunker": Color(0.12, 0.2, 0.22), "park": Color(0.3, 0.12, 0.32),
-	"landmark": Color(0.35, 0.22, 0.05), "facility": Color(0.12, 0.2, 0.22), "cave": Color(0.16, 0.12, 0.1)}
+const INK := Color(0.50, 0.96, 0.46)          # phosphor green on the dark relief
+const PAPER := Color(0.03, 0.045, 0.03)
+const ROUTE := Color(1.0, 0.42, 0.14)
+const GRID_KM := 20.0             # squares of the survey grid, every fifth line is a strong one
+const TYPE_COL := {"settlement": Color(0.50, 0.96, 0.46), "town": Color(0.50, 0.96, 0.46), "camp": Color(1.0, 0.48, 0.30),
+	"ruin": Color(0.80, 0.78, 0.70), "dungeon": Color(1.0, 0.42, 0.50), "bunker": Color(0.50, 0.86, 0.96), "park": Color(0.95, 0.60, 0.95),
+	"landmark": Color(1.0, 0.84, 0.36), "facility": Color(0.50, 0.86, 0.96), "cave": Color(0.88, 0.70, 0.50)}
 const KIND_HEAD := {"hostile": "HOSTILE ENCOUNTER", "neutral": "ENCOUNTER ON THE ROAD", "merchant": "TRADERS ON THE ROAD", "event": "ON THE ROAD", "caravan": "CARAVAN ON THE ROAD"}
-
-static var _img_cache: Image = null
 
 var encounters_enabled := true
 var _gs
@@ -54,6 +53,7 @@ var _down := false
 var _dragging := false
 var _pan := false
 var _press := Vector2.ZERO
+var _mouse := Vector2(-1, -1)      # over the map, (-1, -1) when it is not
 var _trail := PackedVector2Array()
 var _card: Control = null
 var _card_buttons: Array = []
@@ -80,8 +80,8 @@ func open(gs, _arg) -> void:
 	_world = G.state["world"]
 	for kv in [["known", {}], ["visited", {}], ["vehicle", ""], ["fuel", 0.0], ["x", 0.0], ["y", 0.0]]:
 		if not _world.has(kv[0]): _world[kv[0]] = kv[1]
-	_tex = DB.tex("ui/worldmap.png")
-	_load_image()
+	_tex = DB.tex("ui/worldmap.webp")
+	_img = Travel.zone_image()
 	for id in DB.locations:                      # places everybody knows
 		if DB.locations[id] is Dictionary and DB.locations[id].get("known", false): _world["known"][id] = true
 	var cur := String(G.state.get("map", ""))
@@ -134,17 +134,6 @@ func on_close() -> void:
 		# come back to the world map when it closes instead of dropping the player onto the map left behind
 		Travel.reopen_later(_gs)
 
-func _load_image() -> void:
-	if _img_cache == null:
-		var im: Image = _tex.get_image() if _tex != null else null
-		if im == null or im.is_empty():
-			var p := ProjectSettings.globalize_path("res://assets/ui/worldmap.png")
-			if FileAccess.file_exists(p): im = Image.load_from_file(p)
-		if im != null and not im.is_empty():
-			if im.is_compressed(): im.decompress()
-			_img_cache = im
-	_img = _img_cache
-
 func _build() -> void:
 	theme = UI.theme
 	var dim := ColorRect.new()
@@ -168,7 +157,9 @@ func _build() -> void:
 	_mapc.draw.connect(_draw_map)
 	_mapc.gui_input.connect(_map_input)
 	_mapc.resized.connect(_on_resized)
-	_mapc.mouse_exited.connect(func(): _hover = "")
+	_mapc.mouse_exited.connect(func():
+		_hover = ""
+		_mouse = Vector2(-1, -1))
 	mp.add_child(_mapc)
 	var side := UI.screen(14)
 	side.custom_minimum_size = Vector2(400, 0)
@@ -238,7 +229,9 @@ func _region_id() -> String:
 func _terrain() -> String:
 	if Travel.is_water(_img, _pos): return "water"
 	var rid := _region_id()
-	return Travel.terrain_of(rid, DB.regions.get(rid, {}))
+	var reg: Dictionary = DB.regions.get(rid, {})
+	var own := Travel.own_biome(_pos, reg)
+	return Travel.terrain_of(rid, reg) if own == "" else Travel.terrain_of("", {"biome": own})
 
 func _has_mapgen() -> bool:
 	return ResourceLoader.exists(MAPGEN)
@@ -664,7 +657,7 @@ func _draw_caravans(c: Control, view: Rect2) -> void:
 		var staying: bool = String(s["phase"]) == "stay"
 		var p := _w2s(wp) + (Vector2(-13, -12) if staying else Vector2.ZERO)
 		if not view.has_point(p): continue
-		var col := Color(0.42, 0.24, 0.06) if id != _escort else ROUTE
+		var col := Color(1.0, 0.78, 0.36) if id != _escort else ROUTE
 		c.draw_rect(Rect2(p + Vector2(-6, -5), Vector2(11, 6)), Color(PAPER.r, PAPER.g, PAPER.b, 0.9))
 		c.draw_rect(Rect2(p + Vector2(-6, -5), Vector2(11, 6)), col, false, 1.5)
 		c.draw_line(p + Vector2(5, -1), p + Vector2(10, -3), col, 1.5)
@@ -707,6 +700,9 @@ func _wild_map(enc: Dictionary) -> String:
 	var names := {}
 	for md in mg.get_script_method_list(): names[md.get("name", "")] = true
 	var rng_seed := int(randi() % 2000000000)
+	if not enc.has("biome"):                      # the land shown on the map here, where it is not the region's usual one
+		var own := Travel.own_biome(_pos, DB.regions.get(_region_id(), {}))
+		if own != "": enc["biome"] = own
 	var id := ""
 	if names.has("prepare"):
 		var r = mg.call("prepare", rng_seed, _region_id(), enc)
@@ -993,6 +989,7 @@ func _map_input(ev: InputEvent) -> void:
 		elif ev.button_index == MOUSE_BUTTON_RIGHT or ev.button_index == MOUSE_BUTTON_MIDDLE:
 			_pan = ev.pressed
 	elif ev is InputEventMouseMotion:
+		_mouse = ev.position
 		if _down and (_dragging or ev.position.distance_to(_press) > 6.0):
 			_dragging = true
 			_follow = false
@@ -1062,7 +1059,8 @@ func _draw_map() -> void:
 	c.draw_rect(Rect2(Vector2.ZERO, c.size), Color(0.045, 0.04, 0.03))
 	var mr := Rect2(_off, Travel.MAP_SIZE * _zoom)
 	if _tex != null: c.draw_texture_rect(_tex, mr, false)
-	else: c.draw_rect(mr, Color(0.72, 0.65, 0.45))
+	else: c.draw_rect(mr, Color(0.2, 0.18, 0.14))
+	_draw_grid(c, mr)
 	# region names, large and faint
 	var fs: Font = UI.f_stencil
 	var rsize := int(clampf(17.0 * _zoom, 13.0, 46.0))
@@ -1073,7 +1071,8 @@ func _draw_map() -> void:
 		var p := _w2s(Vector2(float(r["center"][0]), float(r["center"][1]) - 20.0))
 		var w := fs.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, rsize).x
 		if p.x + w * 0.5 < 0.0 or p.x - w * 0.5 > c.size.x or p.y < -20.0 or p.y > c.size.y + 40.0: continue
-		c.draw_string(fs, p - Vector2(w * 0.5, 0), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, rsize, Color(0.1, 0.06, 0.02, 0.34))
+		c.draw_string_outline(fs, p - Vector2(w * 0.5, 0), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, rsize, 5, Color(0, 0, 0, 0.45))
+		c.draw_string(fs, p - Vector2(w * 0.5, 0), nm, HORIZONTAL_ALIGNMENT_LEFT, -1, rsize, Color(0.95, 0.90, 0.76, 0.55))
 	# the way walked so far
 	if _trail.size() >= 2:
 		var pts := PackedVector2Array()
@@ -1082,6 +1081,10 @@ func _draw_map() -> void:
 	# known places
 	var fl: Font = UI.f_condb
 	var view := Rect2(Vector2(-80, -30), c.size + Vector2(160, 60))
+	var taken: Array = []                         # names must not lie on each other: each takes the first free side of its icon
+	for id in _world["known"]:
+		var l0 = DB.locations.get(id)
+		if l0 is Dictionary and l0.has("x"): taken.append(Rect2(_w2s(Travel.loc_pos(l0)) - Vector2(9, 9), Vector2(18, 18)))
 	for id in _world["known"]:
 		var loc = DB.locations.get(id)
 		if not (loc is Dictionary) or not loc.has("x"): continue
@@ -1092,7 +1095,14 @@ func _draw_map() -> void:
 		elif id == _hover: c.draw_arc(p, 13.0, 0.0, TAU, 32, INK, 1.5, true)
 		_draw_icon(c, p, String(loc.get("type", "")), visited)
 		var nm := String(loc.get("name", id))
+		var tw := fl.get_string_size(nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
 		var lp := p + Vector2(12, 5)
+		for o in [Vector2(12, 5), Vector2(-tw - 12, 5), Vector2(-tw * 0.5, 25), Vector2(-tw * 0.5, -14), Vector2(10, 21), Vector2(10, -10)]:
+			var box := Rect2(p + o - Vector2(1, 13), Vector2(tw + 2, 16))
+			if taken.any(func(r): return r.intersects(box)): continue
+			lp = p + o
+			break
+		taken.append(Rect2(lp - Vector2(1, 13), Vector2(tw + 2, 16)))
 		c.draw_string_outline(fl, lp, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 4, Color(PAPER.r, PAPER.g, PAPER.b, 0.9))
 		c.draw_string(fl, lp, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, INK)
 	_draw_caravans(c, view)
@@ -1100,16 +1110,17 @@ func _draw_map() -> void:
 	# route, sight and the party
 	var pp := _w2s(_pos)
 	var sight := Travel.sight_km(G.player, G.night()) * Travel.PX_PER_KM * _zoom
-	c.draw_arc(pp, sight, 0.0, TAU, 64, Color(0.1, 0.25, 0.12, 0.4), 1.0, true)
+	c.draw_arc(pp, sight, 0.0, TAU, 64, Color(0.6, 1.0, 0.6, 0.35), 1.0, true)
 	if _travelling:
 		var tp := _w2s(_target)
 		c.draw_dashed_line(pp, tp, ROUTE, 2.0, 9.0)
 		c.draw_line(tp + Vector2(-6, -6), tp + Vector2(6, 6), ROUTE, 2.5)
 		c.draw_line(tp + Vector2(-6, 6), tp + Vector2(6, -6), ROUTE, 2.5)
 	var pulse := 10.0 + 3.0 * sin(_t * 4.0)
-	c.draw_arc(pp, pulse, 0.0, TAU, 32, Color(0.75, 0.1, 0.05, 0.7), 1.5, true)
+	c.draw_arc(pp, pulse, 0.0, TAU, 32, Color(1.0, 0.35, 0.2, 0.8), 1.5, true)
 	c.draw_circle(pp, 5.5, Color(0.8, 0.12, 0.06))
 	c.draw_arc(pp, 5.5, 0.0, TAU, 24, Color(1.0, 0.96, 0.86), 1.5, true)
+	_draw_cursor_info(c, fl)
 	# scale bar
 	var bar := 50.0 * Travel.PX_PER_KM * _zoom
 	var b0 := Vector2(16, c.size.y - 16)
@@ -1126,6 +1137,41 @@ func _draw_map() -> void:
 		c.draw_rect(Rect2(h0 + Vector2(-8, -24), Vector2(hw + 16, 32)), Color(PAPER.r, PAPER.g, PAPER.b, 0.7))
 		c.draw_string(fl, h0 + Vector2(0, -3), hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, INK)
 
+func _draw_grid(c: Control, mr: Rect2) -> void:
+	var step := GRID_KM * Travel.PX_PER_KM * _zoom
+	for ax in 2:
+		var n0 := maxi(0, int(ceil(-mr.position[ax] / step)))
+		var n1 := int(floor((minf(c.size[ax], mr.end[ax]) - mr.position[ax]) / step))
+		for i in range(n0, n1 + 1):
+			var strong := i % 5 == 0
+			if not strong and step < 12.0: continue
+			var v := roundf(mr.position[ax] + i * step) + 0.5
+			var a := Vector2(v, maxf(0.0, mr.position.y)) if ax == 0 else Vector2(maxf(0.0, mr.position.x), v)
+			var b := Vector2(v, minf(c.size.y, mr.end.y)) if ax == 0 else Vector2(minf(c.size.x, mr.end.x), v)
+			c.draw_line(a, b, Color(0.0, 0.0, 0.0, 0.34 if strong else 0.17), 1.0)
+			c.draw_line(a + Vector2.ONE, b + Vector2.ONE, Color(0.75, 0.85, 0.8, 0.09 if strong else 0.04), 1.0)
+
+func land_name(wp: Vector2) -> String:
+	## what the map shows at a point: "Snowfield, The Alpine Vaults"
+	var z := Travel.zone_at(wp)
+	if z == "": return ""
+	if z == "sea": return "Open sea"
+	return "%s, %s" % [String(DB.biomes.get(z, {}).get("name", z.capitalize())), String(DB.regions.get(Travel.region_at(wp, DB.regions), {}).get("name", "unmapped country"))]
+
+func _draw_cursor_info(c: Control, fl: Font) -> void:
+	## the country under the mouse and how far it is
+	if _hover != "" or _card != null or _dragging or _pan or _mouse.x < 0.0: return
+	var wp := _s2w(_mouse)
+	var txt := land_name(wp)
+	if txt == "": return
+	txt += "  |  %d km" % int(round(Travel.km(_pos, wp)))
+	var w := fl.get_string_size(txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x
+	var p := _mouse + Vector2(18, 30)
+	if p.x + w + 10.0 > c.size.x: p.x = _mouse.x - w - 18.0
+	if p.y + 8.0 > c.size.y: p.y = _mouse.y - 14.0
+	c.draw_rect(Rect2(p + Vector2(-7, -18), Vector2(w + 14, 25)), Color(PAPER.r, PAPER.g, PAPER.b, 0.82))
+	c.draw_string(fl, p, txt, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, INK)
+
 func _poly(c: Control, p: Vector2, pts: Array, col: Color) -> void:
 	var a := PackedVector2Array()
 	for q in pts: a.append(p + q)
@@ -1138,7 +1184,8 @@ func _line(c: Control, p: Vector2, pts: Array, col: Color, w := 1.5) -> void:
 
 func _draw_icon(c: Control, p: Vector2, type: String, visited: bool) -> void:
 	var ink: Color = TYPE_COL.get(type, INK)
-	var fill := PAPER if visited else Color(0.74, 0.69, 0.55)
+	var fill := PAPER if visited else Color(0.12, 0.12, 0.10)
+	if not visited: ink = ink.lerp(Color(0.5, 0.5, 0.46), 0.45)
 	c.draw_circle(p, 9.5, Color(fill.r, fill.g, fill.b, 0.85))
 	c.draw_arc(p, 9.5, 0.0, TAU, 24, ink, 1.2, true)
 	match type:

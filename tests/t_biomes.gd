@@ -9,7 +9,7 @@ extends Node
 var main
 const MapGen = preload("res://scripts/systems/mapgen.gd")
 const Ambient = preload("res://scripts/world/ext/ambient.gd")
-const IDS := ["wasteland", "coast", "heath", "ruins", "swamp", "plains", "forest", "deadzone", "mountains", "orchard", "overgrown"]
+const IDS := ["wasteland", "coast", "heath", "ruins", "swamp", "plains", "forest", "deadzone", "mountains", "orchard", "overgrown", "snowfield"]
 const GREEN := ["coast", "swamp", "plains", "forest", "orchard", "overgrown"]
 const BLEAK := ["wasteland", "deadzone", "heath", "ruins"]
 const GREEN_FLOORS := ["grass_lush", "meadow", "forest_floor", "moss", "orchard_grass", "swamp_mud", "leaf_litter", "asphalt_overgrown", "farmland", "sand_wet"]
@@ -279,7 +279,7 @@ func _map() -> void:
 	# the tints differ between biomes
 	var tints := {}
 	for id in IDS: tints[String(DB.biomes[id]["tint"]).to_lower()] = true
-	ok(tints.size() == IDS.size(), "eleven different tints")
+	ok(tints.size() == IDS.size(), "every biome has its own tint")
 	# mountains: rain falls as snow
 	m = await _enter(gs, "mountains", 22, 12.0)
 	amb = m.ext["ambient"]

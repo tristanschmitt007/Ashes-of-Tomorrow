@@ -152,8 +152,9 @@ done?: true, failed?: true}}}}`. Stages only move forward: `quest_set(id, n)` is
 **Factions** `data/factions.json`: `{id: {name, desc, hq, leader, hostile?: bool, mut_attitude: -2..2, ranks?: [[rep, title]]}}`.
 **Regions** `data/regions.json`: `{id: {name, n: 1-16, desc, biome, weather: [kinds, see section 22], danger: 1-5, center: [x, y], music?}}`.
 **Locations** `data/locations/*.json`: `{id: {name, region, x, y, type, desc, map?: map id, spawn?: "from_world", known?: bool, faction?,
-tier?: 1-5, danger?: 1-5}}`. `x, y` are pixels on `assets/ui/worldmap.png` (1500x1250, 1.25 px per km; sea in the north, high
-mountains along the south edge). A location without `map` is not enterable yet and the UI must say so.
+tier?: 1-5, danger?: 1-5}}`. `x, y` are map units (1500x1250, 1.25 per km; sea in the north, high
+mountains along the south edge), the pixels of `assets/ui/worldmap_zones.png`. That picture holds the biome of every point; the
+visible map `assets/ui/worldmap.webp` is painted from it (docs/WORLD.md section 1). A location without `map` is not enterable yet and the UI must say so.
 `type`: settlement, town, camp, ruin, dungeon, bunker, park, landmark, facility, cave.
 **Encounters** `data/encounters/*.json`: `{id: {region: [ids] | "any", weight, if?, danger: 1-5, kind: "hostile"|"neutral"|"merchant"|"event",
 title, text, actors: [[tpl, n | [a,b], team?]], biome?, do?: []}}`.

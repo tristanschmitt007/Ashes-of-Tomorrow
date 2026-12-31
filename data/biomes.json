@@ -335,5 +335,32 @@
   "amb": "wind",
   "particles": "pollen",
   "night_particles": "fireflies"
+ },
+ "snowfield": {
+  "name": "Snowfield",
+  "desc": "Deep old snow from ridge to ridge, wind-packed, with black rock standing out of it and a few firs that gave up growing. Blue shadows, no path.",
+  "ground": [["snow", 80], ["alpine_rock", 13], ["gravel", 7]],
+  "path": "gravel",
+  "flora": [
+   {"set": "dead_grass", "density": 0.05, "on": ["gravel", "snow"]},
+   {"set": "moss_tufts", "density": 0.12, "on": ["alpine_rock"]}
+  ],
+  "trees": [["tree_spruce", 5], ["tree_dead_conifer", 5], ["tree_pine", 2], ["g_dead_conifer", 3], ["g_pine", 2]],
+  "tree_density": 0.010,
+  "bushes": [["bush_juniper", 3], ["bush_dead_thorn", 3]],
+  "bush_density": 0.005,
+  "stone": "alp",
+  "rocks": [["rk_alp_e", 1.75], ["rk_alp_f", 1.75], ["rk_alp_c", 0.75], ["rk_alp_d", 0.75], ["rk_alp_a", 1.8], ["rk_alp_b", 1.8], ["rk_alp_g", 1.5], ["rk_alp_h", 0.9], ["w_rock_grey", 1]],
+  "rock_density": 0.020,
+  "decals": [["overgrowth_cracks_b", 1]],
+  "decal_density": 0.001,
+  "tint": "#d3e2f8",
+  "fog": 0.24,
+  "snow": true,
+  "snow_lies": 0.8,
+  "lakes": {"chance": 0.25, "list": [["alp_coyote_spring", 2], ["alp_ash_hollow", 2], ["alp_ferry_lake_r", 1]]},
+  "weather": ["clear", "clear", "overcast", "overcast", "fog", "snow", "snow", "snow", "storm"],
+  "amb": "wind",
+  "particles": "snow"
  }
 }

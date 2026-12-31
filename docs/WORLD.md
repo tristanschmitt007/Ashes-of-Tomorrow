@@ -33,6 +33,18 @@ Fields of a region: `name, n, center [x, y], desc, biome, weather, danger, speed
 - A point on the world map belongs to the region with the nearest `center`. Three centres (Drowned Coast, Glass Heath, Sunken
   Lowlands) lie in the water by canon; their land is the coast around them.
 
+### The map picture and its zones
+`tools/art_worldmap.py` (numpy, scipy, pillow, numba; about two minutes) writes both files:
+- `assets/ui/worldmap_zones.png`, 1500x1250: one biome per map unit (value = 16 * index in `Travel.ZONES`, 0 = sea). Mostly the
+  region's biome with ragged borders, plus woods, clearings and bogs, a strip of `coast` along every shore, `mountains` and
+  above them `snowfield` by height, and a patch of the right biome under places whose map is fixed.
+- `assets/ui/worldmap.webp`, 4500x3750: the relief painted from the zones.
+
+What the map shows is what is there: `Travel.zone_at(pos)` gives the biome at a point ("sea", "coast", "snowfield" ...). The world
+map window puts it into the encounter (`enc.biome`) when it differs from the region's own biome, and `Sites.conf()` does the same for
+generated places. Hand-made maps and places with a `biome` of their own keep it; the tool paints it under them. Danger, encounters
+and names still come from the region. After a change to regions, places or biomes: run the tool, then the test `t_zones`.
+
 ## 2. Locations (`data/locations/world.json`)
 
 157 locations in this file; with `kreuzweg`, `rustpit` and `bonefield` (other files) the world has 160. Counts by region
@@ -81,8 +93,8 @@ Conventions beyond the schema in ARCHITECTURE.md:
 ~/tools/venv/bin/python tools/world_layout.py stats            # the table above
 ```
 To add a place: write the entry into `world.json` without `x`/`y` (optional hints `"_near": [x, y, radius]`, `"_coast": true`,
-`"_far": true`), run `assign`, then `check`. Existing coordinates never move. "Land" means: not a blue-green pixel of
-`assets/ui/worldmap.png` (sea, lakes, rivers), not a near-black pixel, and at least 44 px inside the torn frame.
+`"_far": true`), run `assign`, then `check`. Existing coordinates never move. "Land" means: not sea on
+`assets/ui/worldmap_zones.png`, and at least 44 px inside the rim. Then run `tools/art_worldmap.py`.
 
 ## 3. Encounters (`data/encounters/core.json`)
 

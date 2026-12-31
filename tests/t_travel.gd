@@ -120,12 +120,12 @@ func _units() -> void:
 	for id in ["motorcycle", "car", "armoured_truck", "rail_cart", "boat"]:
 		var v: Dictionary = DB.vehicles.get(id, {})
 		ok(float(v.get("speed", 0)) > 4.0 and v.has("fuel_per_100km") and v.has("cargo") and v.get("terrain") is Dictionary and String(v.get("name", "")) != "", "data/vehicles.json defines %s" % id)
-	# sea test on a made-up picture: left half sea, right half land
+	# sea test on a made-up picture of zones: left half sea (0), right half land
 	var img := Image.create(60, 40, false, Image.FORMAT_RGB8)
-	img.fill(Color8(208, 184, 129))
-	img.fill_rect(Rect2i(0, 0, 30, 40), Color8(60, 73, 72))
-	img.fill_rect(Rect2i(44, 0, 2, 40), Color8(60, 73, 72))        # a thin river
-	ok(Travel.is_water(img, Vector2(10, 20)) and not Travel.is_water(img, Vector2(52, 20)) and not Travel.is_water(img, Vector2(45, 20)), "sea is water, land and thin rivers are not")
+	img.fill(Color8(16, 16, 16))
+	img.fill_rect(Rect2i(0, 0, 30, 40), Color8(0, 0, 0))
+	img.fill_rect(Rect2i(44, 0, 2, 40), Color8(0, 0, 0))        # a thin inlet
+	ok(Travel.is_water(img, Vector2(10, 20)) and not Travel.is_water(img, Vector2(52, 20)) and not Travel.is_water(img, Vector2(45, 20)), "sea is water, land and thin inlets are not")
 	var stop := Travel.clip_to_land(img, Vector2(55, 20), Vector2(5, 20))
 	ok(stop.x > 28.0 and stop.x < 42.0, "a route into the sea ends at the shore (x=%.1f)" % stop.x)
 	ok(Travel.clip_to_land(null, Vector2(55, 20), Vector2(5, 20)) == Vector2(5, 20), "without a picture nothing is clipped")
@@ -216,7 +216,7 @@ func _game() -> void:
 	var steps := _step(w)
 	var dist_km := Travel.km(from, Vector2(540, 540))
 	var took := int(G.state["time"]) - t0
-	var expect := Travel.travel_minutes(dist_km, Travel.walk_kmh(G.player, "plain"))
+	var expect := Travel.travel_minutes(dist_km, Travel.walk_kmh(G.player, w._terrain()))      # the zone picture says what ground this is
 	ok(not w.is_travelling() and w.party_pos().distance_to(Vector2(540, 540)) < 0.1, "arrived at the town after %d simulated frames" % steps)
 	ok(near(float(world["x"]), 540.0, 0.1) and near(float(world["y"]), 540.0, 0.1), "G.state world position follows the party")
 	ok(absf(took - expect) <= maxf(3.0, expect * 0.03), "%.0f km took %d game minutes (rules say %.0f)" % [dist_km, took, expect])
