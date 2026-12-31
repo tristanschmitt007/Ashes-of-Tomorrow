@@ -15,6 +15,7 @@ extends RefCounted
 ## exit, door, entrance, actor and container.
 
 const MapGen = preload("res://scripts/systems/mapgen.gd")
+const Travel = preload("res://scripts/systems/travel.gd")
 const Buildings = preload("res://scripts/systems/buildings.gd")      # A40: Tristan's 3D building shells (data/buildings.json)
 const Borders = preload("res://scripts/systems/borders.gd")
 const Placement = preload("res://scripts/systems/placement.gd")      # A40: placement rules for generated places
@@ -38,6 +39,9 @@ static func conf(loc_id: String) -> Dictionary:
 		for k in place: out[k] = place[k]
 	if loc.get("site") is Dictionary:
 		for k in loc["site"]: out[k] = loc["site"][k]
+	if not out.has("biome") and loc.has("x") and hand_map(loc_id) == "":      # the place lies in the country the world map shows
+		var own := Travel.own_biome(Travel.loc_pos(loc), DB.regions.get(String(loc.get("region", "")), {}))
+		if own != "": out["biome"] = own
 	return out
 
 static func hand_map(loc_id: String) -> String:

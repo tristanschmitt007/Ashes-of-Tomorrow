@@ -3,8 +3,10 @@ extends RefCounted
 ## Static functions only, no game state of their own (the world-map window drives them).
 ## Load with: const Travel = preload("res://scripts/systems/travel.gd")
 ##
-## World positions are pixels on assets/ui/worldmap.png (1500x1250, 1.25 px per km).
-## Terrain classes: plain, hills, forest, ruins, waste, swamp, mountain, water.
+## World positions are map units, 1500x1250, 1.25 per km: pixels of assets/ui/worldmap_zones.png. That picture holds the biome of
+## every point (ZONES); tools/art_worldmap.py paints the visible map assets/ui/worldmap.webp from it, and zone_at() gives it to
+## whoever builds the map the player arrives in, so the land one clicks on is the land one walks into.
+## Terrain classes: plain, hills, forest, ruins, waste, swamp, coast, mountain, snow, water.
 ## Vehicle definition (data/vehicles.json): {name, desc, speed (km/h on good ground), fuel_per_100km (litres),
 ##   tank (litres), cargo (kg bonus), seats, terrain {class: speed factor, 0 = cannot drive there},
 ##   regions? [region ids it is limited to], water? (may cross the sea), encounter_mult?, flee_bonus?}
@@ -15,14 +17,16 @@ const MAP_MARGIN := 24.0
 const WALK_KMH := 4.0
 const STEP_KM := 5.0             # one "stretch of road": an encounter is rolled once per stretch
 const ARRIVE_PX := 5.0           # standing this close to a location counts as being there
-const TERRAIN_SPEED := {"plain": 1.0, "waste": 0.9, "hills": 0.85, "forest": 0.8, "ruins": 0.8, "swamp": 0.6, "mountain": 0.5, "water": 0.5}
+const TERRAIN_SPEED := {"plain": 1.0, "waste": 0.9, "hills": 0.85, "forest": 0.8, "ruins": 0.8, "coast": 0.8, "swamp": 0.6, "mountain": 0.5, "snow": 0.45, "water": 0.5}
 const TERRAIN_NAME := {"plain": "open country", "waste": "wasteland", "hills": "hill country", "forest": "forest", "ruins": "ruins",
-	"swamp": "swamp", "mountain": "mountains", "water": "open water"}
+	"swamp": "swamp", "coast": "shore", "mountain": "mountains", "snow": "deep snow", "water": "open water"}
+const ZONES := ["sea", "wasteland", "coast", "heath", "ruins", "swamp", "plains", "forest", "deadzone", "mountains", "snowfield", "orchard", "overgrown"]      # value in the picture = 16 * index
 const _TERRAIN_WORDS := [
+	["snow", ["snow"]], ["coast", ["coast", "shore"]],
 	["mountain", ["mountain", "alpine", "alps", "peak", "glacier", "summit"]],
 	["swamp", ["swamp", "marsh", "bog", "fen", "sunken", "drowned", "flood", "wetland", "mire", "lowland"]],
 	["forest", ["forest", "wood", "orchard", "jungle", "thicket"]],
-	["ruins", ["ruin", "urban", "city", "hollows", "rubble"]],
+	["ruins", ["ruin", "overgrown", "urban", "city", "hollows", "rubble"]],
 	["hills", ["hill", "highland", "ridge", "upland"]],
 	["waste", ["ash", "waste", "glass", "dead", "desert", "salt", "heath", "burnt", "scorch", "crater", "silent"]]]
 
@@ -43,6 +47,36 @@ static func seg_dist(p: Vector2, a: Vector2, b: Vector2) -> float:
 
 static func loc_pos(loc: Dictionary) -> Vector2:
 	return Vector2(float(loc.get("x", 0)), float(loc.get("y", 0)))
+
+# ---------------------------------------------------------------- zones: the biome of every point of the map
+static var _zones: Image = null
+
+static func zone_image() -> Image:
+	if _zones == null:
+		var t: Texture2D = DB.tex("ui/worldmap_zones.png")
+		var im: Image = t.get_image() if t != null else null
+		if im != null and not im.is_empty():
+			if im.is_compressed(): im.decompress()
+			_zones = im
+	return _zones
+
+static func zone_at(pos: Vector2) -> String:
+	## "sea" or a biome id of data/biomes.json; "" off the map
+	var im := zone_image()
+	var x := int(pos.x); var y := int(pos.y)
+	if im == null or x < 0 or y < 0 or x >= im.get_width() or y >= im.get_height(): return ""
+	var i := int(round(im.get_pixel(x, y).r * 255.0 / 16.0))
+	return ZONES[i] if i >= 0 and i < ZONES.size() else ""
+
+static func land_zone(pos: Vector2) -> String:
+	## the biome a traveller at this point walks into: the shore for somebody who stands at the water's edge
+	var z := zone_at(pos)
+	return "coast" if z == "sea" else z
+
+static func own_biome(pos: Vector2, region: Dictionary) -> String:
+	## the biome at this point when it is another one than the region's, else "" (then the region's own overrides count)
+	var z := land_zone(pos)
+	return "" if z == "" or z == String(region.get("biome", "")) or not DB.biomes.has(z) else z
 
 # ---------------------------------------------------------------- regions and terrain
 static func region_at(pos: Vector2, regions: Dictionary) -> String:
@@ -67,7 +101,7 @@ static func terrain_of(region_id: String, region: Dictionary) -> String:
 	return "plain"
 
 static func is_water(img: Image, pos: Vector2) -> bool:
-	## sea test on the map picture: most samples around pos are blue-green (rivers are too thin to count)
+	## sea test on the picture of the zones (sea = 0): most samples around pos are sea
 	if img == null or img.is_empty(): return false
 	var hits := 0
 	var n := 0
@@ -76,8 +110,7 @@ static func is_water(img: Image, pos: Vector2) -> bool:
 		var x := int(q.x); var y := int(q.y)
 		if x < 0 or y < 0 or x >= img.get_width() or y >= img.get_height(): continue
 		n += 1
-		var c := img.get_pixel(x, y)
-		if c.g > c.r + 0.012 and c.b > c.r - 0.02: hits += 1
+		if img.get_pixel(x, y).r < 0.03: hits += 1
 	return n > 0 and hits * 2 > n
 
 static func clip_to_land(img: Image, a: Vector2, b: Vector2) -> Vector2:

@@ -11,6 +11,7 @@
  "biomes": {
   "default": {"close": 0.4, "rear": [["trees", 2], ["fence_wood", 1]], "front": [["trees", 2], ["fence_wood", 1]]},
   "mountains": {"close": 0.9, "rear": [["alp", 1]], "front": [["trees", 3], ["water", 1]]},
+  "snowfield": {"close": 0.9, "rear": [["alp", 1]], "front": [["trees", 1]]},
   "forest": {"close": 0.65, "rear": [["moss", 3], ["blocks", 2], ["trees", 1]], "front": [["trees", 4], ["fence_wood", 1], ["water", 1]]},
   "plains": {"close": 0.45, "rear": [["slope", 3], ["blocks", 1], ["trees", 1]], "front": [["fence_wood", 3], ["trees", 2], ["water", 1]]},
   "orchard": {"close": 0.5, "rear": [["slope", 2], ["moss", 1], ["trees", 1]], "front": [["fence_wood", 4], ["trees", 1]]},

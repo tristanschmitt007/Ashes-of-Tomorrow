@@ -25,8 +25,8 @@ extends Node
 
 const TICK := 0.25
 const REROLL_MIN := 240
-const DEER := {"forest": 0.8, "orchard": 0.55, "plains": 0.5, "mountains": 0.45, "swamp": 0.3, "overgrown": 0.3, "coast": 0.2, "heath": 0.2}
-const WOLF := {"forest": [0.3, 0.65], "mountains": [0.25, 0.5], "plains": [0.08, 0.3], "swamp": [0.08, 0.25], "heath": [0.08, 0.25],
+const DEER := {"forest": 0.8, "orchard": 0.55, "plains": 0.5, "mountains": 0.45, "snowfield": 0.25, "swamp": 0.3, "overgrown": 0.3, "coast": 0.2, "heath": 0.2}
+const WOLF := {"forest": [0.3, 0.65], "mountains": [0.25, 0.5], "snowfield": [0.3, 0.55], "plains": [0.08, 0.3], "swamp": [0.08, 0.25], "heath": [0.08, 0.25],
 	"orchard": [0.05, 0.2], "overgrown": [0.05, 0.2]}                      # chance by day, by night
 const GREEN := ["grass", "meadow", "moss", "forest", "leaf", "heather", "orchard", "farmland", "dirt", "snow"]
 const ALARM := {"run": 11.0, "walk": 7.0, "sneak": 3.0}                 # hexes at which a deer bolts from the player
