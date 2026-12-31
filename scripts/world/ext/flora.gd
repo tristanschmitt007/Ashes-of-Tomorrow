@@ -535,7 +535,7 @@ func _fog_at(d: float) -> float:
 	return smoothstep(FOG0, FOG1, d)
 
 func _gen_tile(x: int, y: int, out: Array) -> void:
-	## Appends the plants of one tile: [screen y, screen x, sprite, scale, flip, r, g, b, ysort (0/1), alpha, set name].
+	## Appends the plants of one tile: [screen y, screen x, sprite, scale, flip, r, g, b, ysort (0/1), alpha, set name, lift].
 	var w := map.w
 	var inside := x >= 0 and y >= 0 and x < w and y < map.h
 	var ft: String
@@ -596,7 +596,23 @@ func _gen_tile(x: int, y: int, out: Array) -> void:
 			var ysort := 0
 			if _sp_h[si] * sc >= TALL: ysort = 1
 			# right in front of a wall or a solid thing: must be drawn over its foot, so it joins the y-sorted layer
+			# (not the wide patches of sward: they lie on the ground, and would hide half a fallen trunk)
+			elif _sp_size[si].x * sc > 76.0 and _sp_h[si] * sc < 0.36: pass
 			elif ((near & 8) and ox < 0.55) or ((near & 1) and oy < 0.55) or ((near & 16) and ox < 0.45 and oy < 0.45): ysort = 1
+			# a big thing is cut into upright strips, each sorted where its foot is; beside its front corner the foot runs on towards the camera,
+			# so blades that reach that far would be cut off straight. `lift`: how much further in front the plant is sorted.
+			var lift := 0.0
+			if ysort == 1 and near & 25:
+				var fl: bool = not (sd["noflip"] or r_flip < 0.5)
+				var ra: float = (_sp_size[si].x - _sp_anchor[si].x) * sc
+				var la: float = _sp_anchor[si].x * sc
+				if fl:
+					var q := ra
+					ra = la
+					la = q
+				if near & 17: lift = maxf(lift, ra * 0.5 - 48.0 * oy)
+				if near & 24: lift = maxf(lift, la * 0.5 - 48.0 * ox)
+				lift = minf(lift, 30.0)
 			var alpha := 1.0
 			if not inside:
 				var d := edge_dist(fx, fy)
@@ -604,7 +620,7 @@ func _gen_tile(x: int, y: int, out: Array) -> void:
 				if alpha < 0.06: continue
 			var v := 0.86 + 0.22 * r_v
 			out.append([(fx + fy) * 24.0, (fx - fy) * 48.0, si, sc, 0.0 if (sd["noflip"] or r_flip < 0.5) else 1.0,
-				v * (0.97 + 0.06 * r_h) * tint.r, v * tint.g, v * (1.03 - 0.06 * r_h) * tint.b, ysort, alpha, sd["name"]])
+				v * (0.97 + 0.06 * r_h) * tint.r, v * tint.g, v * (1.03 - 0.06 * r_h) * tint.b, ysort, alpha, sd["name"], lift])
 
 func plants_at(x: int, y: int) -> Array:
 	## The plants of one tile as dictionaries (tests, tools): {set, sprite, x, y (tile coordinates), scale, flip, tall, h}.
@@ -731,12 +747,19 @@ func _build_chunk(ci: int) -> void:
 			s.region_enabled = true
 			s.region_rect = _sp_rect[si]
 			s.flip_h = flip
+			var lift: float = p[11]
 			s.position = pos
 			s.scale = Vector2(sc / _sp_k, sc / _sp_k)
 			s.offset = Vector2(-(size.x - anc.x) if flip else -anc.x, -anc.y) * _sp_k
 			s.modulate = Color(p[5], p[6], p[7], p[9])
 			s.material = _mat_tall
-			tall.add_child(s)
+			if lift > 0.5:                                    # (the shader needs the root at the origin of the sprite)
+				var at := Node2D.new()
+				at.position = pos + Vector2(0, lift)
+				s.position = Vector2(0, -lift)
+				at.add_child(s)
+				tall.add_child(at)
+			else: tall.add_child(s)
 			_n_tall += 1
 			continue
 		var uv: Rect2 = _sp_uv[si]

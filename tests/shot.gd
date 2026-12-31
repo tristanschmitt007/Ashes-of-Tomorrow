@@ -232,6 +232,10 @@ func _ready() -> void:
 				m.combat._apply_hit(m.player, v, {"dmg": int(hf[2]), "crit": i % 3 == 2, "status": ""}, ["torso", "head", "legs"][i % 3], hw)
 				await _wait(0.12)
 			if hf.has("dead"): m.combat.kill(v, m.player)
+		if _arg("air") != "":                          # --air=<seconds>: stop the drops of the last hit so long after it
+			var bl = m.ext["blood"]
+			bl.set_process(false)
+			for k in int(float(_arg("air")) / 0.02): bl._process(0.02)
 		var hold := float(_arg("hold", "2"))       # --hold=<seconds>: how long ago the last hit was
 		await _wait(maxf(0.0, hold - 0.5))
 		RenderingServer.render_loop_enabled = true

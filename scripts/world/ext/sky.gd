@@ -131,7 +131,9 @@ func show_weather(k: String, smooth := false) -> void:
 	w = DB.weather(k)
 	if not _open: return
 	_tint_to = Color(String(w.get("tint", "#ffffff")))
-	if w.has("bolts"): _next = randf_range(2.0, 6.0)
+	if w.has("bolts"):
+		_next = randf_range(2.0, 6.0)
+		_warm_bolt()
 	if not smooth:
 		tint = _tint_to
 		_fall_of = {}
@@ -478,7 +480,16 @@ func _bolt_ok(t: Vector2i) -> bool:
 func hold_bolt(at: Vector2) -> void:
 	_draw_bolt(at, true)
 
-func _draw_bolt(at: Vector2, stay := false) -> void:
+var _warmed := false
+
+func _warm_bolt() -> void:
+	## The first bolt would hold the picture up while the graphics driver builds its shader: one is drawn before, too faint to be seen.
+	if _warmed or map.player == null or DisplayServer.get_name() == "headless": return
+	_warmed = true
+	for n in ["thunder_near1", "thunder_near2", "thunder_far1", "thunder_far2", "thunder_far3"]: Audio._stream("res://assets/audio/sfx/%s.ogg" % n)
+	_draw_bolt(map.player.position, false, true)
+
+func _draw_bolt(at: Vector2, stay := false, faint := false) -> void:
 	var g := Node2D.new()
 	g.z_index = 62
 	var mat := CanvasItemMaterial.new()
@@ -509,6 +520,11 @@ func _draw_bolt(at: Vector2, stay := false) -> void:
 	map.add_child(g)
 	if stay: return
 	var tw := g.create_tween()
+	if faint:
+		g.modulate.a = 0.004
+		tw.tween_interval(0.4)
+		tw.tween_callback(g.queue_free)
+		return
 	tw.tween_property(g, "modulate:a", 0.15, 0.07)
 	tw.tween_property(g, "modulate:a", 0.9, 0.03)
 	tw.tween_property(g, "modulate:a", 0.0, 0.28)

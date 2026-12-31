@@ -94,10 +94,14 @@ is in `$TEST_LOG_DIR` (default `/tmp/a05/run/<test>.log`). Options: test names t
 **On a computer somebody is using.** The game starts maximized, and `--windowed` does not change that: the project setting
 wins. On Windows run a test that needs a window with `tools\quiet_windows.bat --test=t_perf`. The run then has its own user folder
 (`%TEMP%\aot_quiet`), so it never touches the player's saves, and in it lies `start.cfg`, a copy of `tools/quiet.cfg`, which the
-engine reads before it opens the window (`config/project_settings_override` in `project.godot`): small, beyond the edge of the
-desktop, never in front, never with the keyboard. `--quiet-window` keeps it so when settings are applied. Checked here on
-Linux; on Windows still to be confirmed. The same by hand: put `tools/quiet.cfg` as `start.cfg` into the user folder of the run and
+engine reads before it opens the window (`config/project_settings_override` in `project.godot`): never in front, never with the
+keyboard, and 16 pixels small, because Windows keeps a third of a new window on the desktop. `--quiet-window` then moves it beyond
+the edge and makes it 1280x720, or as big as `--size=2560x1440` says, and keeps it so when settings are applied. Confirmed on
+Windows that it never takes the keyboard. The same by hand: put `tools/quiet.cfg` as `start.cfg` into the user folder of the run and
 start with `-- --test=t_perf --quiet-window`. A normal start has no such file and opens as always.
+**Long frames** (a stutter that no test can see without a graphics card): `tools\quiet_windows.bat --test=hitch --size=2560x1440
+--map=eisenheim` hits one raider again and again with blood off, normal and strong and writes the longest frame after every hit;
+`--off=air` or `--off=ground` leaves a layer out, `--wild=black_forest:3` takes a forest, `--count=1` counts what one frame draws.
 Tests that need no picture run with `--headless` and open no window at all.
 
 **How the runner finds the OK line:** it takes the last string literal in the test's source that contains the word `OK`

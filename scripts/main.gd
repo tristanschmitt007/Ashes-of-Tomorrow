@@ -37,6 +37,12 @@ func _quiet_window() -> void:
 	var far := Vector2i.ZERO
 	for i in DisplayServer.get_screen_count(): far = far.max(DisplayServer.screen_get_position(i) + DisplayServer.screen_get_size(i))
 	w.position = far + Vector2i(200, 200)
+	# Windows keeps a third of a new window on the desktop whatever its position says, so tools/quiet.cfg opens it 16 pixels small and it grows out here.
+	var sz := Vector2i(1280, 720)
+	for q in OS.get_cmdline_user_args():
+		if q.begins_with("--size="): sz = Vector2i(int(q.substr(7).get_slice("x", 0)), int(q.substr(7).get_slice("x", 1)))      # --size=2560x1440
+	if w.size.x < 200: w.size = sz
+	w.position = far + Vector2i(200, 200)
 
 func _swap(n: Node) -> void:
 	if screen != null: screen.queue_free()
