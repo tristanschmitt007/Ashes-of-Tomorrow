@@ -973,6 +973,7 @@ static func _style(c: Dictionary) -> Dictionary:
 static func _meta(c: Dictionary, bio: Dictionary, extra := {}) -> Dictionary:
 	var m := {"name": String(c.get("name", "Somewhere")), "outdoor": true, "region": String(c.get("region", "")), "biome": String(bio["id"])}
 	var weather = DB.regions.get(String(c.get("region", "")), {}).get("weather")
+	if c.has("biome") and DB.biomes.get(String(c["biome"]), {}).has("weather"): weather = DB.biomes[String(c["biome"])]["weather"]      # as MapGen does: no sandstorm in the snow
 	if weather is Array: m["weather"] = (weather as Array).duplicate()
 	m.merge(extra, true)
 	return m

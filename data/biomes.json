@@ -359,7 +359,7 @@
   "snow": true,
   "snow_lies": 0.8,
   "lakes": {"chance": 0.25, "list": [["alp_coyote_spring", 2], ["alp_ash_hollow", 2], ["alp_ferry_lake_r", 1]]},
-  "weather": ["clear", "clear", "overcast", "overcast", "fog", "rain", "rain", "rain"],
+  "weather": ["clear", "clear", "overcast", "overcast", "fog", "snow", "snow", "snow", "storm"],
   "amb": "wind",
   "particles": "snow"
  }
