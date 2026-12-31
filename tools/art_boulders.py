@@ -1,9 +1,10 @@
 """Boulders and stones for every region, taken out of the banks of the Stillwater lakes (/mnt/project-files/stillwater/fertig), so
 that the rocks lying about are of the same stone as the rocks round the water.
 
-usage: python -I tools/art_boulders.py [--test] [set ...]          set: oed wald alp kue tod
+usage: python -I tools/art_boulders.py [--test] [--snow] [set ...]          set: oed wald alp kue tod
 Writes assets/props/rk_<set>_<a..h>.png and their manifest entries: a, b, g, h big (2 x 2 tiles; h is another stone), c, d a man could sit on (1 x 1),
 e, f a few stones (1 x 1, walkable). The old beige rock_large and rock_small get the pictures of oed_a and oed_e.
+--snow: only a second picture of each, with snow on it: rk_<set>_<x>_snow.png, exactly over the first (alp is the set that needs it).
 """
 import bpy, sys, os, math, json, collections
 import numpy as np
@@ -25,7 +26,7 @@ BIG = {
  'f': [('reed_pond', 10, 210, 0.66, 0.10, -0.02), ('reed_pond', 16, 20, 0.6, -0.26, 0.10), ('reed_pond', 21, 100, 0.6, 0.30, 0.26), ('reed_pond', 25, 0, 0.7, -0.10, 0.32), ('reed_pond', 20, 60, 0.6, -0.36, -0.16)],
 }
 SIZE = {k: [2, 2] for k in 'abgh'}
-args = sys.argv[1:]; TEST = '--test' in args; sets = [a for a in args if not a.startswith('--')] or list(SETS)
+args = sys.argv[1:]; TEST = '--test' in args; SNOW = '--snow' in args; sets = [a for a in args if not a.startswith('--')] or list(SETS)
 
 def stones(o):
     """The loose stones of a lake, biggest first: lists of polygon indices."""
@@ -76,6 +77,8 @@ for sid in sets:
         if m.node_tree:
             for n in m.node_tree.nodes:
                 if n.type == 'BSDF_PRINCIPLED': n.inputs['Roughness'].default_value = 0.92
+    if SNOW:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import art_snow; art_snow.snow_all()
     rot = Matrix.Rotation(math.radians(45), 3, 'Z') @ Matrix.Rotation(math.radians(60), 3, 'X'); right, up, back = (np.array(rot.col[i]) for i in range(3))
     sc.render.engine = 'CYCLES'; sc.cycles.use_denoising = False; sc.cycles.device = 'CPU'; sc.render.threads_mode = 'FIXED'; sc.render.threads = 2; sc.cycles.samples = 16 if TEST else 64
     sc.render.film_transparent = True; sc.view_settings.view_transform = 'Standard'; sc.view_settings.look = 'None'
@@ -102,11 +105,15 @@ for sid in sets:
         for o in objs: o.visible_camera = False
         sh = shot()[:, :, 3]
         for s in suns: s.hide_render = False
-        a = body[:, :, 3:]; k = np.clip(sh * 0.85 - 0.03, 0, 0.6)[:, :, None] * (1 - a); al = a + k; rgb = np.where(al > 0, body[:, :, :3] * a / np.maximum(al, 1e-4), 0)
+        a = body[:, :, 3:]; vy, vx = np.mgrid[0:H * SS, 0:W * SS]; rim = np.clip(np.minimum(np.minimum(vx, W * SS - 1 - vx), np.minimum(vy, H * SS - 1 - vy)) / (12.0 * SS), 0, 1)      # nothing of it at the edge of the picture: on snow one would see the frame
+        k = np.clip(sh * 0.85 - 0.03, 0, 0.6)[:, :, None] * (1 - a) * (rim * rim * (3 - 2 * rim))[:, :, None]; al = a + k; rgb = np.where(al > 0, body[:, :, :3] * a / np.maximum(al, 1e-4), 0)
         if sid == 'wald':                          # the green of the kit is mint; moss and wet stone are duller
             g = (rgb @ np.array([0.3, 0.59, 0.11], np.float32))[:, :, None]; rgb = (g + (rgb - g) * 0.55) * np.array([0.93, 0.90, 0.80], np.float32)
         im = Image.fromarray((np.clip(np.dstack([rgb, al]), 0, 1) * 255 + 0.5).astype(np.uint8), 'RGBA'); names = ['rk_%s_%s' % (sid, name)] + ({'a': ['rock_large'], 'e': ['rock_small']}.get(name, []) if sid == 'oed' else [])
         if TEST: tests.append(im)
+        elif SNOW:
+            for nm in names:
+                assert Image.open(os.path.join(OUT, nm + '.png')).size == im.size, nm; im.save(os.path.join(OUT, nm + '_snow.png'), optimize=True)
         else:
             import fcntl
             for nm in names: im.save(os.path.join(OUT, nm + '.png'), optimize=True)

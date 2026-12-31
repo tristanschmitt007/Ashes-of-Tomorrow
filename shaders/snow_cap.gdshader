@@ -4,4 +4,4 @@ shader_type canvas_item;
 
 varying vec2 wpos;
 void vertex() { wpos = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy; }
-void fragment() { COLOR.rgb = snow_cap(COLOR.rgb, COLOR.a, SNOW_UP(UV, TEXTURE_PIXEL_SIZE), wpos); }
+void fragment() { SNOW_ON(UV, TEXTURE_PIXEL_SIZE, wpos) }

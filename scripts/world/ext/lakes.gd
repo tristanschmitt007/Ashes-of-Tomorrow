@@ -4,9 +4,11 @@ extends Node
 ## (shaders/lake.gdshader); reeds, rocks and dead wood stand in the y-sorted layer, in slices one tile deep, so people walk
 ## behind and in front of them. Rocks that hide a person go see-through like walls do (ext/ambient.gd asks tall()).
 const Lakes = preload("res://scripts/systems/lakes.gd")
+const Ambient = preload("res://scripts/world/ext/ambient.gd")
 const TALL := 78.0                      # logical px: slices that a person can disappear behind
 
 var map
+var _snowy := {}                        # picture with snow on it -> the materials that show it (ext/sky.gd sets how much)
 var _tall: Array = []                   # what ext/ambient.gd fades: {node, tex, rect, k, reg}
 
 func attach(m) -> void:
@@ -15,6 +17,25 @@ func attach(m) -> void:
 
 func tall() -> Array:
 	return _tall
+
+func snow(s: float) -> void:
+	## How much snow lies (ext/sky.gd). Only lakes of the cold biomes have a second set of pictures (tools/art_lakes.py --snow).
+	for m in _snowy.values(): m.set_shader_parameter("snow", s)
+
+func _white(path: String, shader: String, k := 2.0) -> ShaderMaterial:
+	## The material that blends a picture with its snowy twin; null when there is none.
+	if _snowy.has(path): return _snowy[path]
+	var t := DB.tex(path)
+	if t == null: return null
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/%s.gdshader" % shader)
+	m.set_shader_parameter("white_tex", t)
+	if shader == "lake_bank": m.set_shader_parameter("noise_tex", DB.floor_noise())
+	else:
+		m.set_shader_parameter("own_k", 1.0)
+		m.set_shader_parameter("cap_px", k)
+	_snowy[path] = m
+	return m
 
 func _draw_lake(l: Dictionary) -> void:
 	var id := String(l["id"])
@@ -36,6 +57,8 @@ func _draw_lake(l: Dictionary) -> void:
 	s.texture = bank
 	s.position = tl
 	s.scale = Vector2(1.0 / k, 1.0 / k)
+	var cold := bool(Ambient.biome_entry(map.def).get("snow", false))
+	if cold: s.material = _white("lakes/%s_snow.png" % id, "lake_bank")
 	root.add_child(s)
 	if mask != null:
 		var wt := Sprite2D.new()
@@ -50,12 +73,14 @@ func _draw_lake(l: Dictionary) -> void:
 	g.y_sort_enabled = true
 	map._ysort.add_child(g)
 	var mid := int(l["x"]) + int(l["y"])
+	var white: ShaderMaterial = _white("lakes/%s_t_snow.png" % id, "snow_cap", k) if cold else null
 	for sl in e["slices"]:
 		var key := (mid + int(sl[6]) + 0.5) * 24.0
 		var p := Sprite2D.new()
 		p.centered = false
 		p.texture = stand
 		p.region_enabled = true
+		p.material = white
 		p.region_rect = Rect2(sl[0] * q, sl[1] * q, sl[2] * q, sl[3] * q)
 		p.position = Vector2(at.x + float(sl[4]), key)
 		p.scale = Vector2(1.0 / k, 1.0 / k)

@@ -20,7 +20,7 @@ void vertex() {
 }
 
 void fragment() {
-	COLOR.rgb = snow_cap(COLOR.rgb, COLOR.a, SNOW_UP(UV, TEXTURE_PIXEL_SIZE), wpos);      // the snow stays on it
+	SNOW_ON(UV, TEXTURE_PIXEL_SIZE, wpos)      // the snow stays on it
 	float m = 1.0;
 	for (int i = 0; i < 4; i++) {
 		if (i >= holes) break;

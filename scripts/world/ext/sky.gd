@@ -16,6 +16,8 @@ extends Node
 ## kind_for(kind): what a kind becomes on this map (rain is snow in the mountains, no sandstorm in a forest).
 
 const TILE := 96.0
+const REACH := [5.0, 8.0, 14.0, 22.0, 32.0, 46.0, 64.0, 90.0, 125.0]      # how far down snow lies on a thing, logical px: few steps, few materials
+const SNOWY := ["tree_spruce", "tree_spruce_sick", "bush_juniper", "bush_heather", "rk_alp_a", "rk_alp_b", "rk_alp_c", "rk_alp_d", "rk_alp_e", "rk_alp_f", "rk_alp_g", "rk_alp_h"]      # have a second picture with snow on them (tools/art_world2d.py snow, tools/art_boulders.py --snow)
 const OLD_SNOW := 0.42                  # snow that never melts in a biome with snow ("snow_lies" in data/biomes.json says otherwise)
 const DRY := 0.006                      # wetness lost per minute without rain (about three hours)
 const DRY_SUN := 0.012                  # the same under a clear sky by day
@@ -36,6 +38,7 @@ var kind := "clear"
 var w: Dictionary = {}                  # DB.weather(kind)
 var wet := 0.0
 var snow := 0.0
+const GLARE := 0.34                     # snow throws the daylight back: so much brighter is a white land at noon
 var tint := Color.WHITE                 # what the daylight is multiplied by right now (MapView._update_ambient)
 var flash := 0.0                        # 0..1: the light of a flash of lightning right now
 var show_flash := -1.0                  # a flash that stays (pictures)
@@ -57,6 +60,7 @@ var _pool: PackedByteArray              # per tile of the map: 1 = soil that tak
 var _wet_s := 0.0                       # what is drawn, a little behind `wet` and `snow`
 var _snow_s := -1.0
 var _tint_to := Color.WHITE
+var _glare_s := 0.0
 var _room := Rect2i()
 var _room_k := 0.0
 var _under := false
@@ -64,7 +68,7 @@ var _next := 0.0                        # seconds to the next flash
 var _pulses: Array = []                 # [seconds left until it starts, strength, seconds since]
 var _thunder: Array = []                # [seconds left, sound, dB]
 var _tall: Array = []                   # props a bolt may strike
-var _caps := {}                         # "scale|what" -> material
+var _caps := {}                         # "scale|what|reach|own picture" -> material
 var _prints: MultiMeshInstance2D
 var _print_i := 0
 var _print_a := PackedFloat32Array()    # strength of each print
@@ -77,6 +81,7 @@ var _said := ""
 func attach(m) -> void:
 	map = m
 	_open = bool(map.def.get("outdoor", true))
+	DB.water_ice(0.0, 0.0)
 	if not _open:
 		Audio.weather("")
 		return
@@ -222,7 +227,7 @@ func _build_ground() -> void:
 			var on: bool = tx >= 0 and ty >= 0 and tx < map.w and ty < map.h
 			var ft := String(map.floor_type[ty * map.w + tx]) if on else String(fl.floor_at(tx, ty))
 			var o: int = (y * gw + x) * 3
-			var dry: bool = ft != "" and not ["water", "toxic", "toxic_deep"].has(ft) and not (on and map.lake_tile.has(Vector2i(tx, ty)))
+			var dry: bool = ft != "" and not ["water", "toxic", "toxic_deep"].has(ft) and not (on and map.lake_tile.get(Vector2i(tx, ty), ",") != ",")
 			data[o] = 255 if dry and (not on or _mask[ty * map.w + tx] == 1) else 0
 			data[o + 1] = int(255.0 * float(POOL.get(ft, 0.3 if dry else 0.0)))
 			data[o + 2] = 255 if PAVED.has(ft) else 0
@@ -274,8 +279,13 @@ func _ground(dt: float) -> void:
 			_snow_node.visible = s > 0.01
 			_snow_node.material.set_shader_parameter("snow", s)
 			for k in _caps: _caps[k].set_shader_parameter("snow", s)
+			if absf(s - _glare_s) > 0.03 or s == snow:
+				_glare_s = s
+				map._update_ambient()
 			var amb = map.ext.get("ambient")
-			if amb != null and amb._hole_mat != null: amb._hole_mat.set_shader_parameter("snow", s)
+			if amb != null: amb.window_snow(s)
+			if map.ext.has("lakes"): map.ext["lakes"].snow(s)
+			DB.water_ice(clampf(old_snow * 1.25, 0.0, 1.0), s)      # a rim of ice in the high rock, all of it where snow never goes
 			var fl = map.ext.get("flora")
 			if fl != null and fl._mat_low != null:
 				fl._mat_low.set_shader_parameter("snow", s)
@@ -290,10 +300,10 @@ func _dress() -> void:
 		var p: Dictionary = map.props[pid]
 		if p.get("node") == null or bool(p["def"].get("flat", false)): continue
 		var at := Vector2i(int(p["def"].get("x", 0)), int(p["def"].get("y", 0)))
-		if not map.inside(at) or open_at(at): cap(p["node"], float(p.get("k", 1.0)), "plant" if _is_plant(String(p["def"].get("prop", ""))) else "thing")
+		if not map.inside(at) or open_at(at): cap_prop(p["node"], String(p["def"].get("prop", "")), float(p.get("k", 1.0)))
 	for t in map.walls:
 		var node = map.walls[t].get("s")
-		if node != null: cap(node, float(DB.manifests["walls"].get(map.walls[t]["full"], {}).get("s", 1)), "thing")
+		if node != null: cap(node, float(DB.manifests["walls"].get(map.walls[t]["full"], {}).get("s", 1)), "thing", 6.0)
 	for z in map.zones:
 		if z.get("roof") != null: cap(z["roof"], 2.0, "roof")      # (the roofs of building shells too: ext/shells.gd takes them over later)
 
@@ -302,16 +312,40 @@ func _is_plant(nm: String) -> bool:
 		if nm.begins_with(pre): return true
 	return false
 
-func cap(node, k: float, what: String) -> void:
-	## what: "thing" (snow on the upper edges), "plant" (on every twig that catches the light too) or "roof" (all over).
+func cap_prop(node, nm: String, k: float) -> void:
+	## Snow for a prop. Seen from above, the top of a thing is the upper part of its picture: as deep as the thing is.
 	if not cold: return
-	var key := "%.1f|%s" % [k, what]
+	var white := DB.tex("props/%s_snow.png" % nm) if DB.manifests.get("props", {}).has(nm) and SNOWY.has(nm) else null
+	if white != null or _is_plant(nm):
+		cap(node, k, "plant" if _is_plant(nm) else "thing", 5.0, nm if white != null else "", white)
+		return
+	var e: Dictionary = DB.manifests.get("props", {}).get(nm, {})
+	var size: Array = e.get("size", [1, 1])
+	var d := 48.0 * minf(float(size[0]), float(size[1]))
+	if nm.begins_with("rk_") or nm.begins_with("w_rock") or nm.begins_with("rock_"): d *= 0.80
+	else:
+		d *= 0.60
+		if float(e.get("height", 1.0)) > 1.6 and int(size[0]) == 1 and int(size[1]) == 1: d = 8.0      # a post, a sign, a lamp
+	for step in REACH:
+		if d <= step:
+			d = step
+			break
+	cap(node, k, "thing", minf(d, REACH[-1]))
+
+func cap(node, k: float, what: String, reach := 7.0, id := "", white: Texture2D = null) -> void:
+	## what: "thing" (snow on everything that lies on top, down to `reach` logical px below its upper edges), "plant" (on the
+	## upper side of every clump too) or "roof" (all over). white: a picture of its own for the thing in the snow, called id.
+	if not cold: return
+	var key := "%.1f|%s|%d|%s" % [k, what, int(reach), id]
 	if not _caps.has(key):
 		var sm := ShaderMaterial.new()
 		sm.shader = load("res://shaders/snow_cap.gdshader")
 		sm.set_shader_parameter("cap_px", k)
+		sm.set_shader_parameter("cap_max", reach)
 		sm.set_shader_parameter("flat_k", 1.0 if what == "roof" else 0.0)
 		sm.set_shader_parameter("twig_k", 1.0 if what == "plant" else 0.0)
+		sm.set_shader_parameter("own_k", 1.0 if white != null else 0.0)
+		if white != null: sm.set_shader_parameter("white_tex", white)
 		sm.set_shader_parameter("snow", maxf(_snow_s, 0.0))
 		_caps[key] = sm
 	if node is Sprite2D and (node as Sprite2D).material == null: (node as Sprite2D).material = _caps[key]
@@ -529,6 +563,10 @@ func _drive(dt: float) -> void:
 	if is_same(_veil_of, vt) and not vt.is_empty(): _veil_k = move_toward(_veil_k, 1.0, dt / FADE)
 	_fall.visible = _fall_k > 0.0
 	_veil.visible = _veil_k > 0.0
+
+func glare(daylight: float) -> float:
+	## Snow on the ground makes the day brighter (MapView._update_ambient).
+	return 1.0 + GLARE * maxf(_snow_s, 0.0) * daylight
 
 func light_now() -> float:
 	var c: Color = map.amb_col

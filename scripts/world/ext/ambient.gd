@@ -40,6 +40,7 @@ var _roofs: Array = []                                  # [{z, tex, tl, k, a, t}
 var _wall_a := {}                                       # wall or door tile -> alpha now (only tiles that are or were faded)
 var _wall_t := {}                                       # wall or door tile -> true while it should be see-through
 var _hole_mat: ShaderMaterial                           # shared by everything that is in the way of somebody
+var _hole_snow := {}                                    # material of a thing with snow on it -> its window
 var _hole_at: Array = []                                # the people the window opens for (actors)
 var _in_hidden := {}                                    # instance id -> {n, p}: furniture and people in a house that is shown thin
 var _fade_t := 0.0
@@ -294,10 +295,27 @@ func _window(node, on: bool) -> void:
 func _window_on(s: Sprite2D, on: bool) -> void:
 	## (In a biome with snow things have a material of their own, ext/sky.gd: they get it back.)
 	if on:
-		if s.material == _hole_mat or not (s.material == null or s.material is ShaderMaterial and (s.material as ShaderMaterial).shader.resource_path.ends_with("snow_cap.gdshader")): return
-		s.set_meta("mat0", s.material)
-		s.material = _hole_mat
-	elif s.material == _hole_mat: s.material = s.get_meta("mat0", null)
+		if s.material == null: s.material = _hole_mat
+		elif s.material is ShaderMaterial and (s.material as ShaderMaterial).shader.resource_path.ends_with("snow_cap.gdshader"):
+			s.set_meta("mat0", s.material)
+			s.material = _hole_for(s.material)
+	elif s.material == _hole_mat: s.material = null
+	elif s.has_meta("mat0"):
+		s.material = s.get_meta("mat0")
+		s.remove_meta("mat0")
+
+func _hole_for(snowy: ShaderMaterial) -> ShaderMaterial:
+	## The window for a thing with snow on it: the same window, and the snow stays where it was.
+	if not _hole_snow.has(snowy):
+		var h: ShaderMaterial = _hole_mat.duplicate()
+		for q in ["snow", "flat_k", "twig_k", "cap_max", "cap_px", "own_k", "white_tex"]:
+			var v = snowy.get_shader_parameter(q)
+			if v != null: h.set_shader_parameter(q, v)
+		_hole_snow[snowy] = h
+	return _hole_snow[snowy]
+
+func window_snow(s: float) -> void:
+	for m in _hole_snow: _hole_snow[m].set_shader_parameter("snow", s)
 
 func _inside_of(rc: Rect2i, want: Dictionary) -> void:
 	for pid in map.props:
@@ -375,8 +393,9 @@ func _fade_tall(dt: float) -> void:
 		if is_instance_valid(a): hp.append(a.position + Vector2(0, -50))
 	var n_holes := hp.size()
 	while hp.size() < 4: hp.append(Vector2(-99999, -99999))
-	_hole_mat.set_shader_parameter("hole", hp)
-	_hole_mat.set_shader_parameter("holes", n_holes)
+	for hm: ShaderMaterial in [_hole_mat] + _hole_snow.values():
+		hm.set_shader_parameter("hole", hp)
+		hm.set_shader_parameter("holes", n_holes)
 	for e in _tall:
 		var p: Dictionary = e["p"]
 		var node = p.get("node")

@@ -516,10 +516,12 @@ func _build_static() -> void:
 	_mat_low.shader = sh
 	_mat_low.set_shader_parameter("mesh_mode", 1.0)
 	_mat_low.set_shader_parameter("px_scale", 1.0)
+	_mat_low.set_shader_parameter("noise_tex", DB.floor_noise())
 	_mat_tall = ShaderMaterial.new()
 	_mat_tall.shader = sh
 	_mat_tall.set_shader_parameter("mesh_mode", 0.0)
 	_mat_tall.set_shader_parameter("px_scale", _sp_k)
+	_mat_tall.set_shader_parameter("noise_tex", DB.floor_noise())
 	_wind = float(DB.weather(map.weather).get("wind", 0.7))
 	_mat_low.set_shader_parameter("wind", _wind)
 	_mat_tall.set_shader_parameter("wind", _wind)
@@ -782,7 +784,7 @@ func _build_chunk(ci: int) -> void:
 		s.offset = -Vector2(me["anchor"][0], me["anchor"][1]) * k
 		s.modulate = Color(1, 1, 1, float(o[5]))
 		tall.add_child(s)
-		if map.ext.has("sky"): map.ext["sky"].cap(s, k, "plant" if String(o[2]) != "rocks" else "thing")      # snow lies on it as well
+		if map.ext.has("sky"): map.ext["sky"].cap_prop(s, String(o[3]), k)      # snow lies on it as well
 		_n_obj += 1
 
 func _tall_node(c: Dictionary) -> Node2D:

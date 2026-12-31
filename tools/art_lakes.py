@@ -1,6 +1,6 @@
 """Ponds and small lakes with modelled banks (the Stillwater kit, /mnt/project-files/stillwater/fertig) for the 2D map.
 
-usage: python -I tools/art_lakes.py list | [--test] <id> [<id> ...]        id = <set>_<basin>[_r]   (_r: turned by 90 degrees)
+usage: python -I tools/art_lakes.py list | [--test] [--snow] <id> [<id> ...]        id = <set>_<basin>[_r]   (_r: turned by 90 degrees)
 
 A lake is three pictures and an entry in assets/lakes/manifest.json, placed by scripts/world/ext/lakes.gd:
   <id>.webp    the bank and the bed, lying flat on the ground like a floor. Towards the outside it fades into the ground
@@ -9,6 +9,8 @@ A lake is three pictures and an entry in assets/lakes/manifest.json, placed by s
                is water that nothing stands in front of. shaders/lake.gdshader paints the moving water from it.
   <id>_t.webp  everything on the bank that stands up (reeds, rocks, dead wood), cut into slices one tile deep, so that a
                figure behind the reeds is covered by them and one before them is not.
+--snow: only the bank and what stands on it once more with snow on it, <id>_snow.webp and <id>_t_snow.webp, exactly over the first
+(for the lakes of biomes with "snow" in data/biomes.json).
 The entry: s (scale), anchor (the middle of the lake in the flat picture, logical px), size [w, h] and grid: for each tile
 of the area around the middle "." free, "," bank (walkable, but nothing may be placed), "~" water, "#" rock or timber
 (cover), "H" the same, higher than a man looks over.
@@ -25,7 +27,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); OUT = os.
 PX = 67.882; SS = 2; WL = 0.108
 SETS = {'oed': 'oedland', 'wald': 'wald', 'alp': 'alpen', 'kue': 'kueste', 'tod': 'todeszone'}
 BASINS = ['coyote_spring', 'reed_pond', 'ash_hollow', 'sump_nine', 'ferry_lake', 'copper_quarry', 'splitwater', 'salt_mirror']
-args = sys.argv[1:]; TEST = '--test' in args; ids = [a for a in args if not a.startswith('--')]
+args = sys.argv[1:]; TEST = '--test' in args; SNOW = '--snow' in args; ids = [a for a in args if not a.startswith('--')]
 if ids == ['list']:
     print(' '.join('%s_%s%s' % (s, b, r) for s in SETS for b in BASINS for r in ('', '_r'))); sys.exit(0)
 
@@ -56,6 +58,8 @@ def lake(lid):
                 if n.type == 'BSDF_PRINCIPLED':
                     n.inputs['Roughness'].default_value = 0.9
                     if 'Specular IOR Level' in n.inputs: n.inputs['Specular IOR Level'].default_value = 0.2
+    if SNOW:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import art_snow; art_snow.snow_all(WL + 0.01)
     # ---- the frame
     rot = Matrix.Rotation(math.radians(45), 3, 'Z') @ Matrix.Rotation(math.radians(60), 3, 'X')
     right, up, back = np.array(rot.col[0]), np.array(rot.col[1]), np.array(rot.col[2])
@@ -75,7 +79,7 @@ def lake(lid):
     sun('key', (50, 0, 135), 2.5, (1.0, 0.94, 0.84), 20); sun('fill', (60, 0, -20), 0.8, (0.75, 0.82, 1.0), 60); sun('rim', (-55, 0, 45), 0.8, (1.0, 0.9, 0.8), 30)
     w_ = bpy.data.worlds.new('w'); sc.world = w_; w_.use_nodes = True
     w_.node_tree.nodes['Background'].inputs[0].default_value = (0.36, 0.38, 0.42, 1); w_.node_tree.nodes['Background'].inputs[1].default_value = 0.7
-    tmp = '/tmp/lake_%s' % lid
+    tmp = '/tmp/lake_%s%s' % (lid, '_snow' if SNOW else '')
     def shot(samples, exr=False):
         sc.cycles.samples = samples; s_ = sc.render.image_settings
         s_.file_format = 'OPEN_EXR' if exr else 'PNG'; s_.color_mode = 'RGBA'; s_.color_depth = '32' if exr else '8'
@@ -156,8 +160,8 @@ def lake(lid):
         wc = np.array([0.10, 0.16, 0.17]) * (1 - depth[:, :, None]) * 1.8 + np.array([0.05, 0.09, 0.10]) * depth[:, :, None]; k_ = (cover * (0.6 + 0.38 * depth))[:, :, None]; bg = bg * (1 - k_) + wc * k_
         t = im8(bg); t.thumbnail((1800, 1400)); t.save('/tmp/lake_test_%s.jpg' % lid, quality=88); print('\n'.join(rows)); print('slices', len(cuts)); return
     os.makedirs(OUT, exist_ok=True)
-    im8(flat).save(os.path.join(OUT, lid + '.webp'), 'WEBP', quality=90, method=4, alpha_quality=100)
-    im8(np.dstack([depth, cover, np.zeros_like(depth)])).save(os.path.join(OUT, lid + '_w.png'), optimize=True)
+    im8(flat).save(os.path.join(OUT, lid + ('_snow' if SNOW else '') + '.webp'), 'WEBP', quality=90, method=4, alpha_quality=100)
+    if not SNOW: im8(np.dstack([depth, cover, np.zeros_like(depth)])).save(os.path.join(OUT, lid + '_w.png'), optimize=True)
     order = sorted(range(len(cuts)), key=lambda i: -cuts[i][0].shape[0]); MW = 4096; x = y = rh = 0; place = {}
     for i in order:
         h_, w2 = cuts[i][0].shape[:2]
@@ -166,7 +170,11 @@ def lake(lid):
     atlas = np.zeros((max(4, y + rh), MW if y > 0 else max(4, x), 4), np.float32)
     for i, (c, dx, dy, k) in enumerate(cuts):
         px, py = place[i]; atlas[py:py + c.shape[0], px:px + c.shape[1]] = c; slices.append([px, py, c.shape[1], c.shape[0], round(float(dx), 1), round(float(dy), 1), k])
-    im8(atlas).save(os.path.join(OUT, lid + '_t.webp'), 'WEBP', quality=90, method=4, alpha_quality=100)
+    im8(atlas).save(os.path.join(OUT, lid + ('_t_snow' if SNOW else '_t') + '.webp'), 'WEBP', quality=90, method=4, alpha_quality=100)
+    if SNOW:
+        was = json.load(open(os.path.join(OUT, 'manifest.json')))[lid]
+        assert was['slices'] == slices and was['anchor'] == [-x0, -y0], 'cut differently: %s' % lid
+        print('snow', lid, flush=True); return
     import fcntl
     mp = os.path.join(OUT, 'manifest.json')
     with open('/tmp/lakes_manifest.lock', 'w') as lk:

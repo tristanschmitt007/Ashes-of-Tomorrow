@@ -2,6 +2,8 @@
 // cover 0..1: how much of this pixel is water. Used by shaders/water.gdshader (water floors, scripts/world/ground.gd) and
 // shaders/lake.gdshader (the banks of tools/art_lakes.py). The surface only drifts and trembles: no waves, no current.
 
+#include "snow_ground.gdshaderinc"
+
 uniform sampler2D noise_tex : repeat_enable, filter_linear_mipmap;
 uniform vec3 shallow : source_color = vec3(0.16, 0.15, 0.10);
 uniform vec3 deep : source_color = vec3(0.035, 0.045, 0.04);
@@ -13,6 +15,8 @@ uniform vec3 scum_col : source_color = vec3(0.13, 0.14, 0.05);
 uniform float glow = 0.0;								// toxic water gives a little light of its own
 uniform float speed = 1.0;
 uniform float rain = 0.0;								// 0..1: rings of falling drops
+uniform float ice = 0.0;								// 0..1: frozen from the shore inwards, 1 all over (DB.water_ice)
+uniform float ice_snow = 0.0;							// how much snow lies, on the ice too
 
 float w_n(vec2 q) { return texture(noise_tex, q).r; }
 
@@ -33,6 +37,31 @@ float w_ring(vec2 p, float t) {
 	vec2 at = 0.25 + 0.5 * vec2(fract(a * 91.7 + cyc * 0.618), fract(b * 37.3 + cyc * 0.381));
 	float d = distance(f, at);
 	return (1.0 - smoothstep(0.0, 0.045, abs(d - ph * 0.30))) * (1.0 - ph) * (1.0 - ph);
+}
+
+// Ice: thick and white at the shore, thin and dark where it ends, with cracks in it and snow the wind has left on it.
+vec4 frozen(vec4 w, vec2 p, float depth, float cover, out float on) {
+	float rough = (textureLod(noise_tex, p * 0.115, 0.0).r - 0.5) * 0.34 + (textureLod(noise_tex, p * 0.52, 0.0).g - 0.5) * 0.09;
+	float edge = ice * 1.30 + rough * (1.0 - smoothstep(0.80, 1.0, ice)) - depth;								// > 0: there is ice
+	on = smoothstep(0.0, 0.018, edge);
+	float rim = smoothstep(0.045, 0.0, abs(edge + 0.012)) * (1.0 - on);										// the wet dark line in front of it
+	float thick = smoothstep(0.0, 0.42, edge);
+	float cloud = textureLod(noise_tex, p * 0.21 + 0.3, 0.0).b * 0.55 + textureLod(noise_tex, p * 0.77, 0.0).r * 0.45;
+	vec3 c = mix(vec3(0.24, 0.31, 0.35), vec3(0.62, 0.69, 0.74), clamp(thick * 0.70 + (cloud - 0.42) * 0.85, 0.0, 1.0));
+	vec2 b = p + (vec2(textureLod(noise_tex, p * 0.16, 0.0).g, textureLod(noise_tex, p * 0.16 + 0.5, 0.0).r) - 0.5) * 3.2;	// cracks: borders of bent cells
+	vec2 bi = floor(b * 0.42); vec2 bf = fract(b * 0.42); float d1 = 9.0; float d2 = 9.0;
+	for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) {
+		vec2 g = vec2(float(x), float(y)); vec2 h = fract(sin(vec2(dot(bi + g, vec2(127.1, 311.7)), dot(bi + g, vec2(269.5, 183.3)))) * 43758.5453);
+		float d = length(g + h - bf); if (d < d1) { d2 = d1; d1 = d; } else if (d < d2) d2 = d;
+	}
+	float crack = (1.0 - smoothstep(0.0, 0.030, d2 - d1)) * smoothstep(0.35, 0.60, textureLod(noise_tex, p * 0.09 + 0.7, 0.0).r);
+	c = mix(c, vec3(0.74, 0.80, 0.84), 0.62 * crack);
+	c = mix(c, vec3(0.72, 0.79, 0.84), (0.20 + 0.45 * smoothstep(0.35, 0.65, textureLod(noise_tex, p * 0.63, 0.0).g)) * smoothstep(0.09, 0.0, edge) * on);	// a white lip where it ends
+	float sd = snow_depth(noise_tex, p, ice_snow, 1.0) - 0.13 + 0.16 * smoothstep(0.30, 0.0, depth);			// (drifts gather at the shore)
+	c = mix(c, snow_look(noise_tex, p, vec3(0.88, 0.90, 0.93), vec3(0.64, 0.69, 0.77)), smoothstep(-0.03, 0.06, sd) * 0.94);
+	w.rgb = mix(w.rgb * (1.0 - 0.28 * rim), c, on);
+	w.a = mix(w.a, cover * 0.985, on);
+	return w;
 }
 
 vec4 water(vec2 p, float depth, float cover, float now, out vec2 slope) {
@@ -61,7 +90,13 @@ vec4 water(vec2 p, float depth, float cover, float now, out vec2 slope) {
 	}
 	if (rain > 0.0) c += sky * 0.30 * rain * (w_ring(p * 1.6, now) + w_ring(p * 2.3 + 0.5, now + 0.4));
 	c += shallow * glow * (0.35 + 0.65 * smoothstep(0.35, 0.7, h * 0.6));
-	return vec4(c, cover * mix(murk, 0.985, smoothstep(0.0, 0.42, d)));
+	vec4 w = vec4(c, cover * mix(murk, 0.985, smoothstep(0.0, 0.42, d)));
+	if (ice > 0.0) {
+		float on;
+		w = frozen(w, p, depth, cover, on);
+		slope *= 1.0 - on;
+	}
+	return w;
 }
 
 // What a lamp does on it: the crests that lean towards us throw its light back in short bright dashes.

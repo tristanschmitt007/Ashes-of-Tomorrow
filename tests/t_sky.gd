@@ -321,7 +321,7 @@ func _snow() -> void:
 		if some == null and pn is Sprite2D and pn.material != null: some = pn
 	var was: Material = some.material
 	amb._window(some, true)
-	var hole: bool = some.material == amb._hole_mat and float(amb._hole_mat.get_shader_parameter("snow")) > 0.3
+	var hole: bool = amb._hole_snow.values().has(some.material) and float((some.material as ShaderMaterial).get_shader_parameter("snow")) > 0.3
 	amb._window(some, false)
 	ok(hole and some.material == was, "the window in things that hide the player keeps the snow on them")
 

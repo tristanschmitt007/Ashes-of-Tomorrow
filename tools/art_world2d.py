@@ -3,6 +3,8 @@
     ~/tools/venv/bin/python tools/art_world2d.py photos [ids]     # Tristan's own pictures -> props
     ~/tools/venv/bin/python tools/art_world2d.py variants [ids]   # green / autumn / sick recolours of the trees and bushes
     ~/tools/venv/bin/python tools/art_world2d.py paint [ids]      # painted trees and bushes (the painter below)
+    ~/tools/venv/bin/python tools/art_world2d.py snow [ids]       # the same firs, junipers and heather with snow on every bough: <id>_snow.png,
+                                                                  # exactly over the green picture (scripts/world/ext/sky.gd blends the two)
     ~/tools/venv/bin/python tools/art_world2d.py decals [ids]     # flat overgrowth_* decals
     ~/tools/venv/bin/python tools/art_world2d.py sheet            # contact sheet /tmp/a15/sheet_*.png
 
@@ -499,12 +501,14 @@ def leaf_masks(Lpx, Wpx, nrot=12, kind='leaf'):
     _MASKS[key] = out
     return out
 
-def stamp_dabs(cv, P, cols, masks, rng, order=None, ang=None, pj=proj):
-    """Stamp one dab per point, far ones first. ang (screen radians per dab) orients the dab, else it is random."""
+def stamp_dabs(cv, P, cols, masks, rng, order=None, ang=None, pj=proj, kind=None):
+    """Stamp one dab per point, far ones first. ang (screen radians per dab) orients the dab, else it is random. kind: 1 where the dab is
+    snow; masks then holds the twelve turns of the leaf and after them the twelve of the snow."""
     px, py = pj(P)
     if order is None: order = np.argsort(P[:, 1], kind='stable')
-    n = len(masks)
+    n = len(masks) if kind is None else len(masks) // 2
     ri = rng.integers(0, n, len(P)) if ang is None else (np.round((np.asarray(ang) % math.pi) / math.pi * n).astype(int) % n)
+    if kind is not None: ri = ri + n * kind
     for i in order:
         m, sh = masks[ri[i]]
         h, w = m.shape
@@ -577,15 +581,24 @@ def twigs(rng, clusters, segs, n=5):
 
 LIFT = 0.84
 
+_BOX = {'keep': None, 'last': None}             # the snowy picture is cut out exactly like the green one
+
 def finish(cv, kind, height, base_r):
     a = cv.straight()
     ax, ay = -cv.x0, -cv.y0
     al = a[..., 3]
     ys, xs = np.nonzero(al > 0.03)
-    x0, y0, x1, y1 = xs.min(), ys.min(), xs.max() + 1, ys.max() + 1
+    x0, y0, x1, y1 = _BOX['keep'] or (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+    _BOX['last'] = (x0, y0, x1, y1)
     a = a[y0:y1, x0:x1].copy()
     a[..., :3] = np.clip(a[..., :3], 0, 1) ** LIFT       # open the shade side: a wood of these must not read as night at noon
     return compose(a, kind, True, (ax - x0, ay - y0), max(8.0, base_r * 2 * PXR * S * 1.5))
+
+def snow_dabs(rng, P, up, inner, Lpx, Wpx):
+    """Points where snow lies -> (colour, masks). up 0..1: how flat it lies there, inner 0..1: how far out on the plant."""
+    t = np.clip(0.30 + 0.62 * up * (0.45 + 0.55 * inner) + rng.normal(0, 0.045, len(P)), 0, 1)[:, None]
+    c = np.array([0.50, 0.57, 0.68]) + (np.array([0.93, 0.95, 0.975]) - np.array([0.50, 0.57, 0.68])) * t
+    return c.astype(np.float32), leaf_masks(Lpx * S, Wpx * S, 12, 'blob')
 
 # ---------------------------------------------------------------- broadleaf trees and shrubs
 def paint_broadleaf(seed, sp):
@@ -667,6 +680,7 @@ def paint_spruce(seed, sp):
     H = sp['h']; R = sp['R']; r0 = sp['r']
     bark = np.array(sp['bark'], float) / 255
     P, Lt, Ang = [], [], []
+    sn = np.random.default_rng(seed + 900); SP, SU, SI, SA = [], [], [], []          # snow on the boughs, with dice of its own
     z = sp['first']
     while z < H - 0.25:
         f = 1 - z / H
@@ -693,7 +707,17 @@ def paint_spruce(seed, sp):
             P.append(q)
             dv = o * 1.0 + UP * (-0.84 * s.mean() + 0.1)                                              # needles follow the droop of the bough
             sx, sy = proj(dv); Ang.append(np.full(n, math.atan2(sy, sx)) + rng.normal(0, 0.45, n))
+            if sp.get('snow'):
+                m = max(4, int(Lb * sp['snow'])); ss = sn.uniform(0.16, 1.0, m) ** 0.75
+                lie = np.sin(ss * 17.0 + sn.uniform(0, 6.3)) + sn.normal(0, 0.5, m) > -0.62              # in heaps, with green between them
+                ss = ss[lie]; m = len(ss); w2 = (0.02 + 0.13 * Lb * (1 - 0.6 * ss)) * sn.normal(0, 0.5, m)
+                sg = -0.42 * Lb * ss * ss + 0.10 * Lb * ss + (0.10 * Lb * np.clip(ss - 0.8, 0, 1) * 4)
+                SP.append(np.array([0, 0, z]) + o[None, :] * (ss * Lb)[:, None] + side[None, :] * w2[:, None] + UP[None, :] * (sg + sn.uniform(0.02, 0.07, m))[:, None])
+                SU.append(np.clip(0.92 - 0.35 * ss * sn.uniform(0.3, 1.2, m), 0, 1)); SI.append(ss); SA.append(np.full(m, math.atan2(sy, sx)) + sn.normal(0, 0.22, m))
         z += sp['step'] * (0.55 + 0.6 * f) * rng.uniform(0.85, 1.15)
+    if sp.get('snow'):                                                                                 # and on the leader
+        m = 26; h = sn.uniform(0, 1, m)
+        SP.append(np.array([0, 0, H - 0.62]) + np.stack([sn.normal(0, 0.05, m) * (1.2 - h), sn.normal(0, 0.03, m), h * 0.75], 1)); SU.append(np.full(m, 0.9)); SI.append(np.full(m, 0.9)); SA.append(sn.uniform(1.1, 2.0, m))
     tn = int(40 * sp.get('keep', 1.0)) + 8                                                            # the leader
     q = np.array([0, 0, H]) + rng.normal(0, 0.07, (tn, 3)) * np.array([1, 1, 3.0]) - UP * 0.25
     P.append(q); Lt.append(np.full(tn, 0.85)); Ang.append(rng.uniform(1.2, 1.9, tn))
@@ -707,8 +731,14 @@ def paint_spruce(seed, sp):
     cv = Cv(*bounds(list(P) + [np.zeros(3), np.array([0, 0, H])], 30))
     L, W = sp['leaf']
     masks = leaf_masks(L * S, W * S, 12, 'needle')
+    if SP:
+        SP = np.concatenate(SP); ok = SP[:, 2] > 0.15; SP = SP[ok]
+        sc, sm = snow_dabs(sn, SP, np.concatenate(SU)[ok], np.concatenate(SI)[ok], 7.6, 4.0)
+        masks = masks + sm; Ang = np.concatenate([Ang % math.pi, np.concatenate(SA)[ok] % math.pi])         # both kinds of dab in one order, far ones first
+        P = np.concatenate([P, SP]); cols = np.concatenate([cols, sc]); kind = np.r_[np.zeros(len(P) - len(SP), int), np.ones(len(SP), int)]
+    else: kind = None
     back = P[:, 1] < -0.05
-    stamp_dabs(cv, P[back], cols[back] * 0.88, masks, rng, None, Ang[back])
+    stamp_dabs(cv, P[back], cols[back] * 0.88, masks, rng, None, Ang[back], kind=None if kind is None else kind[back])
     roots(cv, rng, r0, bark, 5)
     zs = np.linspace(0, H * 0.97, 16)
     for i in range(len(zs) - 1):
@@ -716,7 +746,7 @@ def paint_spruce(seed, sp):
         if i == 0: ra *= 1.3
         limb(cv, (0.02 * math.sin(zs[i]), 0, zs[i]), (0.02 * math.sin(zs[i + 1]), 0, zs[i + 1]), ra, rb, bark, 1.0 if zs[i] < sp['first'] else 0.7)
     front = ~back
-    stamp_dabs(cv, P[front], cols[front], masks, rng, None, Ang[front])
+    stamp_dabs(cv, P[front], cols[front], masks, rng, None, Ang[front], kind=None if kind is None else kind[front])
     return finish(cv, 'tree', H, r0) + (H,)
 
 # ---------------------------------------------------------------- willow
@@ -896,8 +926,16 @@ def paint_mound(seed, sp):
         sel = (light > 0.55) & (rng.random(len(P)) < frac)
         cols[sel] = leaf_cols(rng, light[sel], bpal, 0.12)
     masks = leaf_masks(sp['leaf'][0] * S, sp['leaf'][1] * S, 12, sp.get('leaf_kind', 'leaf'))
-    stamp_dabs(cv, P, cols, masks, rng)
-    top = float(P[:, 2].max())
+    kind = None; top = float(P[:, 2].max())
+    if 'snow' in sp:
+        sn = np.random.default_rng(seed + 900)
+        nz = np.array([(P[i, 2] - clusters[I[i]][0][2]) / clusters[I[i]][1] for i in range(len(P))])                   # 1 on top of its clump
+        lump = np.sin(P[:, 0] * 11.0 + seed) + np.sin(P[:, 2] * 9.0 + P[:, 0] * 5.0)
+        sel = np.nonzero((nz + 0.16 * lump + sn.normal(0, 0.12, len(P)) > sp['snow']) & (light > 0.30))[0]
+        SP = P[sel] + np.array([0, 0.03, 0.04]); sc, sm = snow_dabs(sn, SP, np.clip(nz[sel], 0.2, 1), np.clip(light[sel] * 1.3, 0, 1), 5.4, 3.8)
+        P = np.concatenate([P, SP]); cols = np.concatenate([cols, sc]); masks = masks + sm
+        kind = np.r_[np.zeros(len(P) - len(SP), int), np.ones(len(SP), int)]
+    stamp_dabs(cv, P, cols, masks, rng, kind=kind)
     return finish(cv, 'bush', top, sp.get('base_r', 0.3)) + (top,)
 
 # ---------------------------------------------------------------- species
@@ -958,6 +996,23 @@ def do_paint(ids):
         out, anchor, top = fn(seed, sp)
         e = save_prop(pid, out, anchor, float(top))
         print('paint', pid, out.shape[1], 'x', out.shape[0], e, flush=True)
+
+# what grows where snow lies -> how much of it: snow dabs per metre of bough, or how high on a clump they begin
+SNOWY = {'tree_spruce': 82, 'tree_spruce_sick': 66, 'bush_juniper': 0.10, 'bush_heather': 0.0}
+
+def frosty(c):
+    # needles in the cold: darker, greyer and a little blue
+    g = lum(np.array(c, float)); return tuple((np.array(c, float) * 0.5 + g * np.array([0.90, 1.0, 1.06]) * 0.5) * 0.86)
+
+def do_snow(ids):
+    for pid in ids or SNOWY:
+        fn, sp, seed = PAINTED[pid]
+        _BOX['keep'] = None; plain, _, _ = fn(seed, sp)
+        _BOX['keep'] = _BOX['last']; out, _, _ = fn(seed, V(sp, snow=SNOWY[pid], **{k: tuple(frosty(c) for c in sp[k]) for k in ('pal', 'pal2') if k in sp})); _BOX['keep'] = None
+        old = Image.open(os.path.join(OUT, pid + '.png')).size
+        assert out.shape == plain.shape and old == (out.shape[1], out.shape[0]), (pid, old, out.shape, plain.shape)
+        Image.fromarray((np.clip(out, 0, 1) * 255 + 0.5).astype(np.uint8), 'RGBA').save(os.path.join(OUT, pid + '_snow.png'), optimize=True)
+        print('snow', pid, old, flush=True)
 
 # ---------------------------------------------------------------- flat decals: painted top-down, then laid onto the ground plane
 DK = 140.0            # top-down px per metre
@@ -1159,6 +1214,7 @@ if __name__ == '__main__':
         if ids and ids[0].startswith('--name='): nm = ids[0][7:]; ids = ids[1:]
         do_sheet(ids, nm)
     elif cmd == 'paint': do_paint(ids)
+    elif cmd == 'snow': do_snow(ids)
     elif cmd == 'decals': do_decals(ids)
     else:
         print(__doc__)

@@ -1,22 +1,56 @@
-// Snow on things (scripts/world/ext/sky.gd, _dress): it lies wherever the picture ends a little higher up, so on every
-// upper edge, and on a roof (flat_k) over the whole of it in patches.
+// Snow on things (scripts/world/ext/sky.gd, cap). The camera looks down from above, so what lies on top of a thing is the
+// upper part of its picture: snow reaches from every upper edge down as far as the thing is deep (cap_max), stays off faces
+// that are in the shade of the picture, and on trees and bushes it sits on the upper side of every clump of needles. Its
+// colour does not depend on the colour of what is under it, only on the light and shade there: white on black fir as well.
 uniform float snow = 0.0;						// how much snow lies, 0..1
-uniform float flat_k = 0.0;						// 1: a roof
-uniform float twig_k = 0.0;						// 1: a tree or bush, white on every twig that catches the light
+uniform float flat_k = 0.0;						// 1: a roof, white all over
+uniform float twig_k = 0.0;						// 1: a tree or bush
+uniform float cap_max = 7.0;					// how far down from an upper edge the snow reaches, logical px
 uniform float cap_px = 2.0;						// texture px per logical px
+uniform float own_k = 0.0;						// 1: there is a second picture of it, painted with snow on every bough (white_tex)
+uniform sampler2D white_tex : filter_linear_mipmap, repeat_disable;
 
-// How much of the picture there is a little higher up: 1 everywhere, 0 under an upper edge. (A macro: TEXTURE cannot be
-// handed to a function.)
-#define SNOW_UP(uv, texel) (snow <= 0.0 ? 1.0 : min(min(texture(TEXTURE, uv - vec2(0.0, texel.y * 0.7 * cap_px)).a, texture(TEXTURE, uv - vec2(0.0, texel.y * 2.5 * cap_px)).a + 0.08), \
-	min(texture(TEXTURE, uv - vec2(0.0, texel.y * 5.5 * cap_px)).a + 0.14, texture(TEXTURE, uv - vec2(0.0, texel.y * 9.5 * cap_px)).a + 0.24)))
+float snow_lum(vec4 t) { return dot(t.rgb, vec3(0.3, 0.59, 0.11)) / max(t.a, 0.25); }
 
-vec3 snow_cap(vec3 c, float alpha, float up, vec2 world) {
-	if (snow <= 0.0 || alpha < 0.05) return c;
+// run: how much of the thing there is above this pixel without a gap, logical px. lum: its own brightness, near: that of what
+// surrounds it, above: that a little higher up, wide: that of the whole region.
+vec3 snow_mix(vec3 c, float run, float lum, float near, float above, float wide, vec2 world) {
 	float n = fract(sin(dot(floor(world * 0.9), vec2(12.9898, 78.233))) * 43758.5453);
 	float wave = 0.5 + 0.25 * sin(world.x * 0.071 + sin(world.y * 0.093) * 1.7) + 0.25 * sin(world.y * 0.113 - world.x * 0.037 + 1.3);
-	float k = (1.0 - clamp(up, 0.0, 1.0)) * smoothstep(0.0, 0.45, snow);
-	float lum = dot(c, vec3(0.3, 0.59, 0.11));
+	float lump = 0.5 + 0.5 * sin(world.x * 0.31 + sin(world.y * 0.23 + world.x * 0.11) * 1.9);
+	float w = max(wide, 0.035);
+	float reach = cap_max * snow * (0.62 + 0.40 * wave + 0.22 * lump);
+	float face = smoothstep(0.62, 1.02, near / w);														// steep faces are the dark ones
+	float k = (1.0 - smoothstep(reach * 0.72, reach + 1.2, run)) * mix(face, 1.0, 1.0 - smoothstep(cap_max * 0.10 + 1.5, cap_max * 0.24 + 5.0, run));
+	k *= smoothstep(0.0, 0.30, snow);
+	if (twig_k > 0.0) {
+		float crest = (near - above) / w;																		// the upper side of a clump: darker above it
+		float t = 0.95 * crest + 0.55 * (lum / w - 1.0) + 0.30 * (near / w - 1.0) + 0.22 * (wave - 0.5) + 0.16 * (lump - 0.5);
+		k = max(k * 0.9, twig_k * smoothstep(0.30 - 0.42 * snow, 0.62 - 0.50 * snow, t) * smoothstep(0.0, 0.4, snow)
+			* (1.0 - 0.85 * smoothstep(1.16, 1.42, c.r / max(c.g, 0.02))));												// (little on a red trunk)
+	}
 	k = max(k, flat_k * smoothstep(1.0 - snow * 1.15, 1.25 - snow * 1.15, wave + (n - 0.5) * 0.18));
-	k = max(k, twig_k * snow * 0.80 * smoothstep(0.10, 0.36, lum + (wave - 0.5) * 0.10));
-	return mix(c, vec3(0.76, 0.80, 0.86) * (0.70 + 0.62 * lum + 0.08 * n), k * 0.88);
+	float light = clamp(0.70 + 0.38 * (mix(near, lum, 0.55) / w - 1.0) + 0.09 * (n - 0.5) + 0.10 * (wave - 0.5), 0.0, 1.0);
+	k = smoothstep(0.22, 0.74, k + 0.20 * (n - 0.5) * (1.0 - abs(2.0 * k - 1.0)));													// a snow edge is rough, not soft
+	return mix(c, mix(vec3(0.57, 0.63, 0.73), vec3(0.92, 0.94, 0.965), light), clamp(k, 0.0, 1.0) * 0.95);
+}
+
+// TEXTURE cannot be handed to a function, so this part is a macro: SNOW_ON(UV, TEXTURE_PIXEL_SIZE, world position); it changes COLOR.
+#define SNOW_ON(uv, texel, world) if (own_k > 0.0) { \
+	if (snow > 0.0) { \
+		float s_w = 0.5 + 0.25 * sin(world.x * 0.071 + sin(world.y * 0.093) * 1.7) + 0.25 * sin(world.y * 0.113 - world.x * 0.037 + 1.3); \
+		vec4 s_c = texture(white_tex, uv); float s_k = smoothstep(s_w * 0.34, s_w * 0.34 + 0.12, snow); \
+		COLOR = vec4(mix(COLOR.rgb, s_c.rgb, s_k), mix(COLOR.a, s_c.a * COLOR.a / max(texture(TEXTURE, uv).a, 0.01), s_k)); \
+	} \
+} else if (snow > 0.0 && COLOR.a > 0.02) { \
+	float s_y = texel.y * cap_px; float s_run = 0.0; float s_on = 1.0; float s_d = 0.0; float s_step = 1.1; float s_l = log2(max(cap_px, 1.0)); \
+	for (int s_i = 0; s_i < 8; s_i++) { \
+		s_d += s_step; \
+		float s_v = uv.y - s_y * s_d; \
+		s_on *= s_v < 0.0 ? 0.0 : smoothstep(0.12, 0.62, textureLod(TEXTURE, vec2(uv.x, s_v), clamp(float(s_i) * 0.55 - 1.0 + s_l, 0.0, 5.0)).a); \
+		s_run += s_step * s_on; \
+		s_step *= 1.62; \
+	} \
+	COLOR.rgb = snow_mix(COLOR.rgb, s_run, snow_lum(vec4(COLOR.rgb * COLOR.a, COLOR.a)), snow_lum(textureLod(TEXTURE, uv, 1.9 + s_l)), \
+		snow_lum(textureLod(TEXTURE, uv - vec2(0.0, s_y * 9.0), 2.2 + s_l)), snow_lum(textureLod(TEXTURE, uv, 4.6 + s_l)), world); \
 }

@@ -182,6 +182,7 @@ func floor_mat(ft: String) -> ShaderMaterial:
 var _water = null
 var _water_mats := {}
 var _water_rain := 0.0
+var _water_ice := [0.0, 0.0]
 func water_data() -> Dictionary:
 	if _water == null:
 		var d = read_json("res://data/water.json", {})
@@ -203,6 +204,8 @@ func water_mat(ft: String, look: String, shader := "water") -> ShaderMaterial:
 	var e: Dictionary = water_data().get("looks", {}).get(look, {})
 	for k in e: m.set_shader_parameter(k, Color(String(e[k])) if e[k] is String else float(e[k]))
 	m.set_shader_parameter("rain", _water_rain)
+	m.set_shader_parameter("ice", _water_ice[0])
+	m.set_shader_parameter("ice_snow", _water_ice[1])
 	_water_mats[key] = m
 	return m
 
@@ -229,6 +232,13 @@ func water_rain(k: float) -> void:
 	## Rings of falling drops on every water: 0 none, 1 rain.
 	_water_rain = k
 	for key in _water_mats: _water_mats[key].set_shader_parameter("rain", k)
+
+func water_ice(ice: float, snow: float) -> void:
+	## Ice on every water of the map: 0 none, 0.5 a rim along the shore, 1 frozen over; snow: how much lies there (ext/sky.gd).
+	_water_ice = [ice, snow]
+	for key in _water_mats:
+		_water_mats[key].set_shader_parameter("ice", ice)
+		_water_mats[key].set_shader_parameter("ice_snow", snow)
 
 var _floor_rgb = null
 func floor_rgb() -> Dictionary:
