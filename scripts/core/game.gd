@@ -1151,6 +1151,33 @@ func dun_reward(tier: int, theme := "", into_container := false) -> void:
 # (told to wait somewhere), loyalty(id).
 # Effects: comp_wait(id, on), comp_order(id, order), comp_leave(id, how = 'left' | 'betrayed' | 'dead') (for good, sets
 # the flag <id>_<how>), deed(kind, weight): something the player did that the companions present have an opinion on.
+# --- travelling traders (scripts/systems/caravans.gd). The car_* functions speak for the caravan of the running
+# dialogue's speaker (a trader or one of the guards); with nobody of a caravan speaking they answer 0 / false.
+var _car_lib = null
+func car_lib():
+	if _car_lib == null: _car_lib = load("res://scripts/systems/caravans.gd")
+	return _car_lib
+func car_id() -> String: return String(npc().get("caravan", ""))
+func car_is(id: String) -> bool: return car_id() == id
+func car_trust() -> int: return car_lib().trust(car_id()) if car_id() != "" else 0                 ## -3 robbed .. 5
+func car_trust_near() -> int: return car_trust()
+func car_can_trade() -> bool: return car_id() != "" and car_lib().can_trade(car_id())
+func car_robbed() -> bool: return car_id() != "" and int(car_lib().state(car_id()).get("robbed", 0)) > 0
+func car_guards() -> int: return car_lib().guards(car_id()).size() if car_id() != "" else 0         ## living guards of the speaker's caravan
+func car_on_road() -> bool: return car_id() != "" and String(car_lib().state(car_id()).get("phase", "")) == "road"
+func car_can_escort() -> bool: return car_id() != "" and car_lib().can_escort(car_id())
+func car_word_out() -> bool: return car_lib().word_out()                                            ## traders pass on that the player robs carts
+func car_escort_start() -> void:
+	## the party walks with the speaker's cart to its next stop: the world map opens and the journey begins
+	if car_id() != "" and car_lib().escort_start(car_id()): call_deferred("world_map")      # after the conversation has closed
+func car_rob() -> void:
+	if car_id() != "": car_lib().rob(car_id())
+func car_fight() -> void:
+	## the speaker's caravan goes for its guns
+	if car_id() == "": return
+	car_lib().on_attacked(car_id())
+	start_combat(car_lib().team(car_id()))
+
 var _comp_lib = null
 func comp_lib():
 	if _comp_lib == null: _comp_lib = load("res://scripts/world/ext/companions.gd")

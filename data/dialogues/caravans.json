@@ -1,0 +1,288 @@
+{
+ "caravan_trader": {
+  "shared": true,
+  "start": [
+   {
+    "if": "not car_can_trade()",
+    "to": "robbed"
+   },
+   {
+    "if": "talks() == 0 and car_word_out()",
+    "to": "first_wary"
+   },
+   {
+    "if": "talks() == 0",
+    "to": "first"
+   },
+   {
+    "if": "car_word_out() and car_trust() < 2",
+    "to": "wary"
+   },
+   {
+    "if": "car_trust() >= 2",
+    "to": "friend"
+   },
+   {
+    "to": "again"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": [
+     {
+      "if": "car_is('marta')",
+      "text": "A broad woman in a waxed cape looks you over from boots to hat without stopping what her hands are doing with a rope. \"Marta Kowalke. Salt meat, smoked sausage and lamp oil, Eisenheim to the Salt Throne and back. You pay in tokens, or in things I can sell further on. What do you need?\""
+     },
+     {
+      "if": "car_is('jorin')",
+      "text": "\"Jorin Vesper.\" The man does not look up from the rifle bolt he is oiling. \"Parts, mostly. A few rounds, counted, at a price that will make you careful with them. That is the idea.\""
+     },
+     {
+      "if": "car_is('odile')",
+      "text": "The sister sets down her rack of bottles with a sound like a small bell tower. \"Odile. I sell what heals and I do not sell what does not. Where does it hurt, or are you only shopping?\""
+     },
+     {
+      "if": "car_is('anneke')",
+      "text": "\"Anneke. Big Anneke, they say, as if there were a small one.\" She slaps the side of the cart; it smells of tar. \"Lowland rope, tinned fish, filters and gin. All of it dry, most of it honest.\""
+     },
+     {
+      "if": "car_is('tomas')",
+      "text": "\"Tomas Krejci. They say the Glass Man.\" He lifts a lens out of the straw and holds it up so that you appear in it, upside down and very small. \"Lenses, glassware, instruments. Touch with your eyes first.\""
+     },
+     {
+      "if": "car_is('ruprecht')",
+      "text": "\"Ruprecht Holl, of the Orchard.\" A tin cup is filled from the cask before you have said anything and set where you can reach it. \"That one is free. The next one is not. Plum schnapps, dried fruit, preserves.\""
+     },
+     {
+      "text": "\"{cv_name}. I carry {cv_wares}. Look as long as you like.\""
+     }
+    ],
+    "goto": "hub"
+   },
+   "first_wary": {
+    "text": "The guards have moved a step apart before you reach the cart. \"{cv_name},\" says the trader, not offering a hand. \"The road talks. It says somebody has been robbing carts, and the description is not flattering. You may buy. You pay more for it, and you keep your hands where we can see them.\"",
+    "goto": "hub"
+   },
+   "wary": {
+    "text": "{cv_name} watches you come and does not smile. \"Still you. The price is still the price for people the road warns me about. Buy or walk.\"",
+    "goto": "hub"
+   },
+   "again": {
+    "text": [
+     {
+      "if": "car_trust() >= 1",
+      "text": "\"There you are.\" {cv_name} is already turning back a corner of the tarpaulin. \"I kept the scale honest for you. Mostly out of habit.\""
+     },
+     {
+      "if": "voice(2) == 1",
+      "text": "\"You again. Good. People I see twice are people who paid the first time.\" {cv_name} nods at the cart."
+     },
+     {
+      "text": "{cv_name} looks up from the ledger. \"Same cart, different load. Have a look before the town does.\""
+     }
+    ],
+    "goto": "hub"
+   },
+   "friend": {
+    "text": [
+     {
+      "if": "car_trust() >= 4",
+      "text": "{cv_name} sees you coming and is already smiling. \"My road-luck. Sit. For you the scale tips the right way, and if anybody asks, I never said so.\""
+     },
+     {
+      "text": "{cv_name} sees you coming and raises a hand. \"The one who stood by the cart. For you I count less carefully. A little less.\""
+     }
+    ],
+    "goto": "hub"
+   },
+   "robbed": {
+    "text": [
+     {
+      "if": "car_robbed()",
+      "text": "{cv_name} looks at you for a long moment, and then at the guards. \"No. Not you. You have had everything from this cart you are ever going to have.\""
+     },
+     {
+      "text": "{cv_name} does not answer. The guards do it for the cart, with their rifles, without raising them all the way."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Leave.]",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "hub": {
+    "text": "",
+    "options": [
+     {
+      "text": "Show me what is on the cart.",
+      "dumb_text": "ME LOOK AT CART THINGS.",
+      "if": "car_can_trade()",
+      "to": "barter"
+     },
+     {
+      "text": "Where are you headed?",
+      "dumb_text": "WHERE CART GO?",
+      "to": "route"
+     },
+     {
+      "text": "What do you carry, and where from?",
+      "dumb_text": "WHAT IN CART?",
+      "to": "wares"
+     },
+     {
+      "text": "How is the road?",
+      "dumb_text": "ROAD BAD?",
+      "to": "road"
+     },
+     {
+      "text": "I could walk beside your cart for a while.",
+      "dumb_text": "ME WALK WITH CART. ME STRONG.",
+      "if": "car_can_escort()",
+      "to": "escort"
+     },
+     {
+      "text": "Nobody is watching this stretch of road. The purse, and the best of the cart. Now.",
+      "dumb_text": "GIVE COINS. GIVE GOOD THINGS. NOW.",
+      "tag": "THREAT",
+      "if": "car_can_trade() and car_guards() == 0",
+      "skill": [
+       "intimidation",
+       55
+      ],
+      "fail": "rob_fail",
+      "to": "rob_ok"
+     },
+     {
+      "text": "Nobody is watching this stretch of road. The purse, and the best of the cart. Now.",
+      "dumb_text": "GIVE COINS. GIVE GOOD THINGS. NOW.",
+      "tag": "THREAT",
+      "if": "car_can_trade() and car_guards() == 1",
+      "skill": [
+       "intimidation",
+       70
+      ],
+      "fail": "rob_fail",
+      "to": "rob_ok"
+     },
+     {
+      "text": "Nobody is watching this stretch of road. The purse, and the best of the cart. Now.",
+      "dumb_text": "GIVE COINS. GIVE GOOD THINGS. NOW.",
+      "tag": "THREAT",
+      "if": "car_can_trade() and car_guards() >= 2",
+      "skill": [
+       "intimidation",
+       85
+      ],
+      "fail": "rob_fail",
+      "to": "rob_ok"
+     },
+     {
+      "text": "Safe roads.",
+      "dumb_text": "BYE CART.",
+      "to": "end"
+     }
+    ]
+   },
+   "route": {
+    "text": [
+     {
+      "if": "car_on_road()",
+      "text": "\"{cv_next}. We are on our way there now; this is only a halt for the kettle. The whole round is {cv_route}, and then back the way I came. Anybody who needs me knows roughly when I am due.\""
+     },
+     {
+      "text": "\"{cv_next} next. I leave {cv_when}. The whole round is {cv_route}, and then back the way I came. Anybody who needs me knows roughly when I am due.\""
+     }
+    ],
+    "goto": "hub"
+   },
+   "wares": {
+    "text": [
+     {
+      "if": "car_is('jorin')",
+      "text": "\"Springs, pins, oil, a barrel now and then: that I load at {cv_home}. The rest changes with the road. And rounds? Few, and never cheap. Whoever offers you a full box is selling you somebody else's last one.\""
+     },
+     {
+      "if": "car_is('odile')",
+      "text": "\"Salves and tinctures I boil myself, at {cv_home}, where the water is fit for it. Herbs I buy where they grow. What I cannot make I do not pretend to have. Come back in a month and the rack will hold different bottles.\""
+     },
+     {
+      "text": "\"My own line is {cv_wares}; that I load at {cv_home}. The rest changes with the road: I buy what a place makes and sell it three stops on, where they have none. What you see today will not be what you see next month.\""
+     }
+    ],
+    "goto": "hub"
+   },
+   "road": {
+    "text": [
+     {
+      "if": "car_word_out()",
+      "text": "\"Worse than it was. Somebody has taken to robbing carts, and every trader between here and the sea has put the price up to pay for a third rifle.\" A level look. \"I hear he is about your height.\""
+     },
+     {
+      "if": "car_guards() == 0",
+      "text": "\"Long. I am short of guards; the last stretch cost me more than tokens. If you know anybody who can shoot and walk at the same time, send them to me in the next town.\""
+     },
+     {
+      "text": "\"{hazard}\" {cv_name} shrugs. \"A cart is slow and everybody can see what is on it. So you pay guards, you leave at first light, and you do not stop where the ditch is deep.\""
+     }
+    ],
+    "goto": "hub"
+   },
+   "escort": {
+    "text": [
+     {
+      "if": "car_on_road()",
+      "text": "\"To {cv_next}? Walk beside the cart and I pay {cv_pay} tokens at the gate, half as much again if it comes to shooting. You keep my pace, not yours, and if you stop I do not wait.\""
+     },
+     {
+      "text": "\"I was going to leave {cv_when}. For another gun beside the cart I leave now. {cv_next}, {cv_km} kilometres: {cv_pay} tokens at the gate, half as much again if it comes to shooting. You keep my pace, not yours, and if you stop I do not wait.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Agreed. Let us go.",
+      "dumb_text": "ME WALK. GO NOW.",
+      "do": [
+       "car_escort_start()"
+      ],
+      "to": "end"
+     },
+     {
+      "text": "Not today.",
+      "dumb_text": "NO WALK.",
+      "to": "hub"
+     }
+    ]
+   },
+   "rob_ok": {
+    "text": "{cv_name} goes very still. A hand lifts, slowly, and the rifles come down a finger's width at a time. \"Take it. Take it and know that every cart from here to the sea will have your face described to it before the month is out.\" The purse lands at your feet.",
+    "do": [
+     "car_rob()"
+    ],
+    "options": [
+     {
+      "text": "[Take it and go.]",
+      "any": true,
+      "to": "end"
+     }
+    ]
+   },
+   "rob_fail": {
+    "text": "\"No.\" It is said almost kindly. \"I have been robbed by better, and I buried two of them.\" A whistle, short and flat, and the rifles come up.",
+    "options": [
+     {
+      "text": "[Fight.]",
+      "any": true,
+      "tag": "FIGHT",
+      "do": [
+       "car_fight()"
+      ],
+      "to": "end"
+     }
+    ]
+   }
+  }
+ }
+}

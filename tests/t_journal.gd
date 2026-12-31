@@ -242,7 +242,7 @@ func _ready() -> void:
 	ok(a.marks("stairs").size() >= 1, "hatch listed as a way down: %s" % str(a.marks("stairs")))
 	ok(a.marks("hostile").is_empty(), "hounds far away are not drawn: %s" % str(a.marks("hostile")))
 	ok(a.explored_percent() == 100 and a.explored_tiles() > 3000, "outdoor map is drawn completely (%d tiles)" % a.explored_tiles())
-	ok(a.marks("npc").is_empty(), "Mara is not known before she was seen: %s" % str(a.marks("npc")))
+	ok(not a.marks("npc").has("Mara Voss"), "Mara is not known before she was seen: %s" % str(a.marks("npc")))      # a trader's cart may stand in plain sight near the gate
 	# pan, zoom, views
 	var s0: float = a._scale
 	a.zoom_by(1.5); ok(a._scale > s0 * 1.4, "zoom in")

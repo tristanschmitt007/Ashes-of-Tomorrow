@@ -95,6 +95,7 @@ static func fmt(text: String) -> String:
 	## G.fmt plus the placeholders of talk: region, place, faction, rumour and the lines of data/rumours.json.
 	var t := G.fmt(text)
 	if t.find("{") < 0: return t
+	if t.find("{cv_") >= 0: t = G.car_lib().fill(t, G.npc())      # travelling traders: next stop, pay, wares (scripts/systems/caravans.gd)
 	var td: Dictionary = G.talk_data()
 	var reg: Dictionary = (td.get("regions", {}) as Dictionary).get(G.here_region(), {}) if td.get("regions") is Dictionary else {}
 	if t.find("{rumour}") >= 0: t = t.replace("{rumour}", G.fmt(String(G.ctx.get("rumour", ""))))

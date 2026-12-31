@@ -428,3 +428,28 @@ What a companion wore when joining is part of the figure and is not laid over it
 
 `scripts/systems/hands.gd` is loaded with `preload` (no `class_name`), so that a copy of the game that was started
 without a fresh import pass still finds it. Tests: `t_hands`, `t_wear`.
+
+## 13. Travelling traders
+
+Written from the headers of `scripts/systems/caravans.gd` and `scripts/world/ext/caravans.gd`; the headers win.
+
+- **Data** `data/caravans.json`: `settings` (cart speed, hailing distance, chances, caps for ammunition and stock, pay),
+  `region_goods` (region id to loot table) and `traders` (`actor` template in `data/actors/caravans.json`, `guards`
+  templates, `cart` prop, `route` of location ids, `stay_h`, `start`). Stock tables are in `data/loot/caravans.json`:
+  `cv_<trader>` is the trader's own line, `cv_r_<region>` what a stop in that region adds.
+- **State** `G.state["sim"]["caravans"]`: `list[id]` holds leg, phase (`stay`, `road`, `dead`, `gone`), times, trust,
+  and the trader's and guards' character dicts. Nothing runs in the background: `Caravans.tick()` catches up with the
+  clock whenever a map opens, time passes or the world map is shown.
+- **On a map** the extension `caravans` puts trader, living guards and the cart on the surface map of the settlement
+  the trader is staying at. A hand-made map can name the place with `"caravan_spots": [[x, y], ...]`; otherwise open
+  ground near the `from_world` spawn is used. These actors are guests (`"guest": true` in the placement): the map does
+  not save them. A wilderness map made for a meeting carries `def["caravan"] = {id, mode, spots}`.
+- **World map** (`worldmap.gd`): `show_caravan(id, mode)` builds the card (`meet`, `raid`, `ambush`); walking with a
+  cart uses `Caravans.escort_start`, `_escort_go()` and ends in `Caravans.escort_done()` or `escort_leave()`.
+- **Dialogue** `caravan_trader` (shared) uses the `car_*` functions of `G` and the placeholders `{cv_name}`, `{cv_next}`,
+  `{cv_when}`, `{cv_route}`, `{cv_wares}`, `{cv_home}`, `{cv_pay}`, `{cv_km}`.
+- **Consequences**: trust (-3 to 5) lowers the trader's markup; a robbery or an attack ends the trade with that
+  caravan for good and raises every other trader's prices for `word_days`; a caravan's team is `cv_<id>`, so drawing
+  on one does not turn the settlement or other caravans hostile by itself.
+- The handcart is built by `tools/art_handcart.py` and rendered with `tools/art_tripo_props.py` (which also takes a
+  `.blend`). Test: `t_caravans`.

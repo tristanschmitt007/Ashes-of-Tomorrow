@@ -188,7 +188,7 @@ func _a39_prefetch(saved: Dictionary) -> void:
 
 ## Map extensions: every script res://scripts/world/ext/<name>.gd (extends Node) is added as a child named <name>
 ## after the map is built and gets attach(map) called. Order as listed. A missing file is skipped.
-const EXT := ["flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife"]
+const EXT := ["caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife"]      # caravans first: no grass grows through a trader's cart
 var ext := {}
 func _load_ext() -> void:
 	for n in EXT:
@@ -656,6 +656,7 @@ func store_state() -> void:
 	var sa := {}
 	for a in actors:
 		if a == player or a.c.get("companion", false): continue
+		if a.def.get("guest", false): continue      # a travelling trader and the guards: kept by the caravan, not by this map (ext/caravans.gd)
 		sa[a.id] = {"c": a.c, "hex": [a.hex.x, a.hex.y], "face": a.facing, "dyn": a.def.get("dyn", false)}
 	for aid in st.get("actors", {}):
 		if st["actors"][aid].get("removed", false): sa[aid] = st["actors"][aid]

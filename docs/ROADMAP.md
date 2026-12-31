@@ -82,7 +82,7 @@ Three limits stand over everything below:
 | Job boards | Partial | five kinds of job; clearance jobs only for places of one map |
 | Economy | Partial | prices, restocking merchants, scarce ammunition are in; the balance is a first pass (`docs/BALANCE.md`, `docs/QA_REPORT.md`) |
 | Vehicles | Open | five vehicles are defined in the data and the travel rules know fuel; none can be obtained |
-| Caravans, trains, boats | Open | |
+| Caravans, trains, boats | Partial | travelling traders are in (see the Phase 7 table); the party cannot ride with a caravan as a faster way to travel, and there are no trains or boats |
 | Swimming | Open | water cannot be entered |
 
 ## Phase 6: full game
@@ -115,6 +115,7 @@ Three limits stand over everything below:
 | Wolves and deer | Done | `scripts/world/ext/wildlife.gd`, test `t_wildlife` (93 checks); their calls are synthesised, not recorded |
 | Weapons and items in the hand | Partial | `scripts/systems/hands.gd`, test `t_hands` (66 checks): every weapon is seen in the hand by type, with drawing, putting away, reloading, throwing and using an item, and shots start at the muzzle. Open: the commander, the Brute and the Brute chief have no draw, reload and use poses and switch at once; pistols are fired from the rifle stance of the figures; the older `m_*`/`f_*` sheets keep their painted weapon layers |
 | Helmets, masks and vests seen on the figure | Partial | `data/wear.json`, test `t_wear` (38 checks): 14 head items show one of 10 helmets and masks on every figure with a head track; 22 pieces of stiff body armour show one of 9 vests on both player figures. Open: vest sheets for companion figures are being rendered (a helmet already fits them); coats, jackets and whole suits are not shown, they need figures of their own; scarf, goggles, bone mask and night sight have no model |
+| Travelling traders | Partial | `data/caravans.json`, `scripts/systems/caravans.gd`, `scripts/world/ext/caravans.gd`, test `t_caravans` (63 checks): six named traders walk fixed rounds between settlements with a handcart and hired guards, stay one or two days at each stop, turn their goods over with the region and keep ammunition scarce; they stand in the settlement (beside the way in, not on it), hail the party on the road, can be traded with, walked with for pay, helped in a raid, threatened, robbed or attacked, with lasting consequences for prices and for whether they deal with the player at all. Open: a trader who dies is not replaced; carts cannot be stolen from, only traders robbed; the party cannot travel faster by joining a caravan; a trader is only raided when the party is there to see it; carts on the world map are drawn on a straight line between two places, also across water |
 
 ## Known loose ends of the building work (wave 4)
 

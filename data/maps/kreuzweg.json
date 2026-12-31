@@ -613,7 +613,7 @@
   {"x": 69, "y": 28, "w": 1, "h": 9, "to": "world", "name": "East road, to Dreistrom"},
   {"x": 31, "y": 63, "w": 9, "h": 1, "to": "world", "name": "South ramp"}
  ],
- "spawns": {"default": [11, 32], "from_world": [2, 32], "east": [67, 32], "south": [35, 61]},
+ "spawns": {"default": [11, 32], "from_world": [2, 32], "east": [67, 32], "south": [35, 61]}, "caravan_spots": [[12, 28], [12, 36]],
  "triggers": [
   {"id": "kw_gate_hail", "x": 4, "y": 30, "w": 2, "h": 5, "do": ["dialogue('kw_dietz')"], "if": "not flag('kw_met_dietz')"},
   {"id": "kw_nadel_dead_t", "x": 0, "y": 0, "w": 70, "h": 64, "do": ["quest_set('kw_late_caravan', 190)"], "stop": false, "if": "flag('dead_kw_nadel') and quest('kw_late_caravan') >= 10 and not quest_done('kw_late_caravan')"}

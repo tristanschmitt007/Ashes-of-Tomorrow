@@ -1,6 +1,6 @@
 """Render static Tripo GLB models into prop or building sprites (projection of docs/ART_SPEC.md).
 
-prop:      python art_tripo_props.py <glb> <id> --foot W H --size S [--yaw deg] [--z dz]
+prop:      python art_tripo_props.py <glb | .blend> <id> --foot W H --size S [--yaw deg] [--z dz]
            -> assets/props/<id>.png, manifest entry {anchor (footprint centre), size:[W,H], height}
 building:  python art_tripo_props.py <glb> <id> --foot W H --height M --roof [--yaw deg] [--inset m]
            -> assets/roofs/<id>_WxH.png, manifest entry {anchor (footprint corner 0,0), size}; the model is stretched to the footprint.
@@ -24,8 +24,13 @@ YAW = float(opt('--yaw', 1, 0)); ROOF = bool(opt('--roof', 0, False)); SIZE = op
 TEST = bool(opt('--test', 0, False)); AUTO = bool(opt('--auto', 0, False)); LONG = opt('--long')
 PX = 67.882; SS = 2
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.gltf(filepath=glb)
+if glb.endswith('.blend'):                       # a model built in Blender (tools/art_handcart.py) in place of a GLB
+    bpy.ops.wm.open_mainfile(filepath=glb)
+    KEEP_MAT = True
+else:
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    bpy.ops.import_scene.gltf(filepath=glb)
+    KEEP_MAT = False
 sc = bpy.context.scene
 objs = [o for o in bpy.data.objects if o.type == 'MESH']
 root = bpy.data.objects.new('root', None); sc.collection.objects.link(root)
@@ -57,7 +62,7 @@ outer.location = (FW / 2 - (lo.x + hi.x) / 2, -FH / 2 - (lo.y + hi.y) / 2, -lo.z
 bpy.context.view_layer.update()
 lo, hi = bbox(); height = hi.z
 for mat in bpy.data.materials:
-    if mat.use_nodes:
+    if mat.use_nodes and not (KEEP_MAT and not any(n.type == 'TEX_IMAGE' for n in mat.node_tree.nodes)):      # materials made in Blender keep their own values
         for n in mat.node_tree.nodes:
             if n.type == 'BSDF_PRINCIPLED':
                 n.inputs['Roughness'].default_value = 0.9
@@ -99,5 +104,5 @@ import fcntl
 mp = os.path.join(out, 'manifest.json')
 with open(mp + '.lock', 'w') as lk:
     fcntl.flock(lk, fcntl.LOCK_EX); man = json.load(open(mp)) if os.path.exists(mp) else {}
-    man[name] = entry; json.dump(man, open(mp, 'w'), indent=1)
+    man[name] = entry; json.dump(man, open(mp, 'w'), indent=0)      # the layout the manifest is kept in: a new entry is a short diff
 print('done', name, entry)

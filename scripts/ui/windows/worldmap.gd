@@ -9,6 +9,7 @@ extends Control
 const Travel = preload("res://scripts/systems/travel.gd")
 const MAPGEN := "res://scripts/systems/mapgen.gd"
 const Sites = preload("res://scripts/systems/sites.gd")      # A16: every location opens a map
+const Caravans = preload("res://scripts/systems/caravans.gd")      # travelling traders: carts on the map, meetings on the road, walking with a cart
 const TIME_RATE := 180.0          # game minutes per real second while travelling
 const TIME_CHUNK := 30            # minutes handed to G.pass_time in one go
 const GRACE_KM := 12.0            # no new encounter this soon after the last one
@@ -18,7 +19,7 @@ const ROUTE := Color(0.62, 0.09, 0.05)
 const TYPE_COL := {"settlement": Color(0.10, 0.075, 0.04), "town": Color(0.10, 0.075, 0.04), "camp": Color(0.45, 0.08, 0.04),
 	"ruin": Color(0.25, 0.2, 0.15), "dungeon": Color(0.3, 0.06, 0.1), "bunker": Color(0.12, 0.2, 0.22), "park": Color(0.3, 0.12, 0.32),
 	"landmark": Color(0.35, 0.22, 0.05), "facility": Color(0.12, 0.2, 0.22), "cave": Color(0.16, 0.12, 0.1)}
-const KIND_HEAD := {"hostile": "HOSTILE ENCOUNTER", "neutral": "ENCOUNTER ON THE ROAD", "merchant": "TRADERS ON THE ROAD", "event": "ON THE ROAD"}
+const KIND_HEAD := {"hostile": "HOSTILE ENCOUNTER", "neutral": "ENCOUNTER ON THE ROAD", "merchant": "TRADERS ON THE ROAD", "event": "ON THE ROAD", "caravan": "CARAVAN ON THE ROAD"}
 
 static var _img_cache: Image = null
 
@@ -57,6 +58,7 @@ var _trail := PackedVector2Array()
 var _card: Control = null
 var _card_buttons: Array = []
 var _enc: Dictionary = {}
+var _escort := ""                 # id of the trader whose cart the party is walking beside
 var _log: Array = []
 var _time_lbl: Label
 var _where_lbl: Label
@@ -114,7 +116,11 @@ func open(gs, _arg) -> void:
 	Audio.music("worldmap")
 	G.logged.connect(_on_log)
 	G.changed.connect(_refresh)
+	Caravans.tick()
 	_refresh()
+	if Caravans.escort_id() != "":
+		var cvx = m.ext.get("caravans") if (m != null and m.get("ext") is Dictionary) else null
+		if cvx == null or not cvx.unfinished(): call_deferred("_escort_go")      # an ambush still being fought: go back in, or walk away and leave them
 
 func on_close() -> void:
 	_flush_time()
@@ -320,6 +326,8 @@ func _info_text() -> String:
 			s += "Distance %d km, about %s\n" % [int(round(d)), Travel.fmt_hours(Travel.travel_minutes(d, kmh))]
 		if not _world["visited"].has(id): s += UI.col("Not visited yet.", UI.GREEN_DIM) + "\n"
 		s += _a28_info(id)      # A28: the quest that wants something here
+		var cvt: String = Caravans.town_text(id)
+		if cvt != "": s += UI.col(cvt, UI.GREEN) + "\n"
 		s += "\n" + G.fmt(String(loc.get("desc", "")))
 		if String(loc.get("map", "")) == "" and not Sites.can_enter(id):
 			s += "\n\n" + UI.col("There is no way into this place.", UI.AMBER)
@@ -376,6 +384,7 @@ func _use_ration(kind: String) -> void:
 # ---------------------------------------------------------------- travelling
 func travel_to(wp: Vector2, loc_id := "") -> bool:
 	if _card != null or int(G.player.get("hp", 1)) <= 0: return false
+	if _escort != "": _escort_drop()
 	var dest := Travel.clamp_to_map(wp)
 	if loc_id == "":
 		loc_id = Travel.location_at(dest, DB.locations, _world["known"], 7.0)
@@ -404,6 +413,7 @@ func travel_to(wp: Vector2, loc_id := "") -> bool:
 
 func stop_travel() -> void:
 	if not _travelling: return
+	if _escort != "": _escort_drop()
 	_travelling = false
 	_flush_time()
 	_world["x"] = _pos.x; _world["y"] = _pos.y
@@ -415,6 +425,7 @@ func _flush_time() -> void:
 	if whole > 0:
 		_min_acc -= whole
 		G.pass_time(whole)
+		Caravans.tick()
 
 func _process(dt: float) -> void:
 	_t += dt
@@ -433,12 +444,14 @@ func _advance(dt: float) -> void:
 	var rid := _region_id()
 	var terrain := _terrain()
 	var kmh := Travel.speed_kmh(c, terrain, _world, DB.vehicles, rid)
+	if _escort != "": kmh = minf(kmh, float(Caravans.cfg("speed_kmh", 3.2)))      # the cart sets the pace
 	var dist := kmh * dt * TIME_RATE / 60.0
 	var to := _target - _pos
 	var left := to.length() / Travel.PX_PER_KM
 	var arrive := dist >= left
 	if arrive: dist = left
 	var res := Travel.advance(_world, c, terrain, dist, DB.vehicles, rid)
+	if _escort != "": res["minutes"] = maxf(float(res["minutes"]), Travel.travel_minutes(dist, float(Caravans.cfg("speed_kmh", 3.2))))      # the hours are the cart's hours
 	if res["dry"] and not _dry_said:
 		_dry_said = true
 		_say("The tank is dry. You go on on foot.", "bad")
@@ -467,9 +480,14 @@ func _advance(dt: float) -> void:
 	if arrive:
 		_arrive()
 		return
+	if _escort != "":
+		_stretch = 0.0                             # raiders think twice about a guarded cart; what comes is the one ambush, if any
+		if encounters_enabled and Caravans.escort_ambush_due(Travel.km(_pos, _target)): show_caravan(_escort, "ambush")
+		return
 	if _stretch >= Travel.STEP_KM:
 		_stretch -= Travel.STEP_KM
 		_roll_encounter()
+	if _card == null and encounters_enabled: _hail_caravans()
 
 func _abandon_map() -> void:
 	## The map the party walked away from stays loaded under this window until another one is entered, but it is
@@ -477,17 +495,186 @@ func _abandon_map() -> void:
 	var m = _gs.get("map") if _gs != null and is_instance_valid(_gs) else null
 	if m != null and is_instance_valid(m) and m.has_method("_on_time") and G.time_passed.is_connected(m._on_time):
 		G.time_passed.disconnect(m._on_time)
+	if m != null and is_instance_valid(m) and m.get("ext") is Dictionary and m.ext.has("caravans"): m.ext["caravans"].party_left()
 
 func _arrive() -> void:
 	_travelling = false
 	_flush_time()
 	var at := at_location()
+	if _escort != "":
+		var cv := _escort
+		_escort = ""
+		if at != "" and at == String(Caravans.escort().get("to", "")):
+			_sel = at
+			_say("The cart rolls into %s after %d km (%s)." % [DB.locations[at].get("name", at), int(round(_trip_km)), Travel.fmt_hours(_trip_min)], "good")
+			Caravans.escort_done()
+			_refresh()
+			return
+		Caravans.escort_leave()
+		_say("The road ends for you here. %s's cart goes on alone." % Caravans.name_of(cv), "dim")
 	if at != "":
 		_sel = at
 		_say("You reach %s after %d km (%s)." % [DB.locations[at].get("name", at), int(round(_trip_km)), Travel.fmt_hours(_trip_min)], "good")
 	else:
 		_say("You stop after %d km (%s)." % [int(round(_trip_km)), Travel.fmt_hours(_trip_min)], "dim")
 	_refresh()
+
+# ---------------------------------------------------------------- travelling traders
+func escorting() -> String: return _escort
+
+func _escort_go() -> void:
+	## the party falls in beside a cart (or goes on with it after a fight): on to the trader's next stop
+	var e: Dictionary = Caravans.escort()
+	var id := String(e.get("id", ""))
+	var to := String(e.get("to", ""))
+	if id == "" or _card != null: return
+	if not Caravans.alive(id) or not DB.locations.has(to) or not DB.locations[to].has("x"):
+		Caravans.escort_leave()
+		return
+	G.discover(to)
+	_escort = ""
+	var left := Travel.km(_pos, Travel.loc_pos(DB.locations[to]))
+	_say("You fall in beside %s's cart. %s lies %d km down the road, and the cart sets the pace. Stop, and it rolls on without you." % [Caravans.name_of(id), DB.locations[to].get("name", to), int(round(left))], "info")
+	if travel_to(Travel.loc_pos(DB.locations[to]), to):
+		_escort = id
+	elif at_location() == to:
+		_escort = id
+		_arrive()
+	else:
+		Caravans.escort_leave()
+	_refresh()
+
+func _escort_drop() -> void:
+	## the party stops or turns away: the cart goes on alone, nobody owes anybody anything
+	var id := _escort
+	_escort = ""
+	Caravans.escort_leave()
+	_say("You let %s's cart roll on without you." % Caravans.name_of(id), "dim")
+
+func _hail_caravans() -> void:
+	## a trader on the road within hailing distance: a card, once on each leg of the round
+	for id in Caravans.near(_pos, float(Caravans.cfg("meet_km", 5.0))):
+		var s: Dictionary = Caravans.state(id)
+		if int(s.get("hail", -1)) == int(s.get("trip", 0)): continue
+		s["hail"] = int(s.get("trip", 0))
+		show_caravan(id, "raid" if s.get("raid", false) else "meet")
+		return
+
+func show_caravan(id: String, mode := "meet") -> void:
+	## the card for a meeting with a travelling trader. mode: "meet" | "raid" (found under attack) | "ambush" (while walking with the cart)
+	var s: Dictionary = Caravans.state(id)
+	if s.is_empty() or not Caravans.active(s): return
+	_flush_time()
+	Caravans.meet(id)
+	var nm: String = Caravans.name_of(id)
+	var nxt: String = Caravans.loc_name(Caravans.next_stop(id))
+	var rid := _region_id()
+	var danger := clampi(int(DB.regions.get(rid, {}).get("danger", 2)), 1, 5)
+	var actors: Array = [[String(Caravans.defs()[id]["actor"]), 1]]
+	var per := {}
+	for g in Caravans.guards(id): per[String(g.get("tpl", ""))] = int(per.get(String(g.get("tpl", "")), 0)) + 1
+	for tpl in per: actors.append([tpl, int(per[tpl])])
+	var raiders: Array = []
+	if mode != "meet":
+		raiders = Travel.roll_group({"actors": Caravans.cfg("raiders_hard" if danger >= 3 else "raiders", [])})
+		actors.append_array(raiders)
+	var text := ""
+	match mode:
+		"raid": text = "Shots ahead, flat and close together. Round the bend a handcart stands slewed across the road with its guards down behind the wheels, and raiders working along the ditch towards it. %s is somewhere under the cart, reloading." % nm
+		"ambush": text = "Figures rise out of the ditch on both sides of the road. %s drops the shafts and goes for a weapon; the guards are already shouting. Whoever they are, they were waiting for this cart." % nm
+		_: text = "A handcart with iron tyres comes down the road, its guards walking wide of it and watching you from a long way off. %s: %s. Bound for %s." % [nm, String(Caravans.defs()[id].get("wares", "goods")), nxt]
+	_enc = {"id": "cv_" + id, "kind": "caravan", "cv": id, "cv_mode": mode, "title": ("%s's caravan" % nm) if mode == "meet" else ("Ambush" if mode == "ambush" else "%s's caravan under attack" % nm),
+		"text": text, "danger": danger if mode != "meet" else 1, "actors": actors, "raiders": raiders, "spotted": false,
+		"head": "CARAVAN ON THE ROAD" if mode == "meet" else ("AMBUSH" if mode == "ambush" else "CARAVAN UNDER ATTACK"), "alarm": mode != "meet"}
+	_grace = GRACE_KM
+	Audio.sfx("ui_open")
+	_build_card()
+
+func _caravan_opts() -> Array:
+	var id := String(_enc.get("cv", ""))
+	var opts: Array = []
+	match String(_enc.get("cv_mode", "meet")):
+		"raid":
+			opts.append(["HELP THEM", _cv_enter.bind("raid"), "Join the guards against the raiders. A trader does not forget who came when it counted."])
+			opts.append(["KEEP YOUR DISTANCE", _cv_pass_raid, "Not your cart, not your fight. Whatever happens to it happens without you."])
+		"ambush":
+			opts.append(["STAND WITH THE CARAVAN", _cv_enter.bind("ambush"), "Fight beside the guards. The trader pays more for a road that came to shooting."])
+			opts.append(["RUN AND LEAVE THEM TO IT", _cv_run, "You get away. The cart does not, and the trader will remember who was paid to walk beside it."])
+		_:
+			if Caravans.can_trade(id): opts.append(["APPROACH AND TRADE", _cv_enter.bind("trade"), "They make camp by the road and unroll the goods."])
+			if Caravans.can_escort(id):
+				opts.append(["WALK WITH THE CART TO %s  (%d tokens)" % [Caravans.loc_name(Caravans.next_stop(id)).to_upper(), Caravans.pay_for(id)], _cv_escort,
+					"%d km at the cart's pace. Paid on arrival, half as much again if it comes to shooting." % int(round(Travel.km(_pos, Travel.loc_pos(DB.locations.get(Caravans.next_stop(id), {})))))])
+			opts.append(["MOVE ON", _enc_pass, ""])
+	return opts
+
+func _cv_enter(mode: String) -> void:
+	## a wilderness map with the caravan on it: the generator makes room for its people, the caravan's own characters take the places
+	var id := String(_enc.get("cv", ""))
+	var tm: String = Caravans.team(id)
+	var actors: Array = []
+	for a in _enc.get("actors", []):
+		if (_enc.get("raiders", []) as Array).has(a): actors.append(a)
+		else: actors.append([a[0], a[1], tm])
+	var enc := {"id": "cv_" + id, "kind": "merchant" if mode == "trade" else "hostile", "title": "%s's caravan" % Caravans.name_of(id), "text": "", "region": [_region_id()], "weight": 1,
+		"danger": int(_enc.get("danger", 1)), "actors": actors}
+	var mid := _wild_map(enc)
+	if mid == "":
+		if mode == "trade": _resolve("They would gladly trade, but bartering on the road needs the encounter map. (Wilderness maps are not available in this build.)", "dim", 10)
+		else: _cv_pass_raid()
+		return
+	var def: Dictionary = G.state["maps"][mid]["def"]
+	var spots: Array = []
+	var keep: Array = []
+	for ad in def.get("actors", []):
+		if String(ad.get("team", "")) == tm: spots.append([int(ad["x"]), int(ad["y"])])
+		else: keep.append(ad)
+	def["actors"] = keep
+	def["caravan"] = {"id": id, "mode": mode, "spots": spots}
+	_goto_wild(mid)
+
+func _cv_escort() -> void:
+	var id := String(_enc.get("cv", ""))
+	_close_card()
+	if Caravans.escort_start(id): _escort_go()
+	else: _refresh()
+
+func _cv_pass_raid() -> void:
+	var id := String(_enc.get("cv", ""))
+	Caravans.abandoned(id, false)
+	_resolve("You circle wide. Behind you the shooting stops, one way or the other.", "dim", 25)
+
+func _cv_run() -> void:
+	var id := String(_enc.get("cv", ""))
+	_escort = ""
+	_travelling = false
+	Caravans.abandoned(id, true)
+	_resolve("", "bad", 40)
+
+func _draw_caravans(c: Control, view: Rect2) -> void:
+	## carts the party knows of: traders they have met, and any cart within sight
+	var fl: Font = UI.f_condb
+	var sight := Travel.sight_km(G.player, G.night())
+	for id in Caravans.ids():
+		var s: Dictionary = Caravans.state(id)
+		if not Caravans.active(s) or s.get("enemy", false): continue
+		var wp: Vector2 = Caravans.pos(id)
+		var seen: bool = Travel.km(_pos, wp) <= sight
+		if not (s.get("met", false) or seen): continue
+		var staying: bool = String(s["phase"]) == "stay"
+		var p := _w2s(wp) + (Vector2(-13, -12) if staying else Vector2.ZERO)
+		if not view.has_point(p): continue
+		var col := Color(0.42, 0.24, 0.06) if id != _escort else ROUTE
+		c.draw_rect(Rect2(p + Vector2(-6, -5), Vector2(11, 6)), Color(PAPER.r, PAPER.g, PAPER.b, 0.9))
+		c.draw_rect(Rect2(p + Vector2(-6, -5), Vector2(11, 6)), col, false, 1.5)
+		c.draw_line(p + Vector2(5, -1), p + Vector2(10, -3), col, 1.5)
+		c.draw_circle(p + Vector2(-1, 3), 3.2, col)
+		c.draw_circle(p + Vector2(-1, 3), 1.3, PAPER)
+		if staying or (_zoom < 2.2 and id != _escort): continue      # zoomed out, names of carts would sit on the names of the places they travel between
+		var nm: String = Caravans.name_of(id) if s.get("met", false) else "Caravan"
+		var lp := p + Vector2(13, 5)
+		c.draw_string_outline(fl, lp, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, 4, Color(PAPER.r, PAPER.g, PAPER.b, 0.9))
+		c.draw_string(fl, lp, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, col)
 
 # ---------------------------------------------------------------- locations
 func enter_location() -> void:
@@ -634,7 +821,8 @@ func _build_card() -> void:
 	cc.add_child(fr)
 	var v := UI.vbox(8)
 	fr.add_child(v)
-	v.add_child(UI.label("%s   danger %d/5" % [KIND_HEAD.get(kind, "ON THE ROAD"), clampi(danger, 1, 5)], 17, UI.RED if kind == "hostile" else UI.AMBER, "condb"))
+	var head := String(_enc.get("head", KIND_HEAD.get(kind, "ON THE ROAD")))
+	v.add_child(UI.label("%s   danger %d/5" % [head, clampi(danger, 1, 5)], 17, UI.RED if (kind == "hostile" or _enc.get("alarm", false)) else UI.AMBER, "condb"))
 	v.add_child(UI.title(String(_enc.get("title", "Encounter")).to_upper(), 27))
 	var scr := UI.screen(14)
 	v.add_child(scr)
@@ -661,6 +849,8 @@ func _build_card() -> void:
 		"neutral", "merchant":
 			opts.append(["APPROACH AND TRADE" if kind == "merchant" else "APPROACH AND TALK", _enc_enter.bind("approach"), ""])
 			opts.append(["MOVE ON", _enc_pass, ""])
+		"caravan":
+			opts = _caravan_opts()
 		_:
 			if has_actors: opts.append(["APPROACH", _enc_enter.bind("approach"), ""])
 			opts.append(["CONTINUE", _enc_event, ""])
@@ -905,6 +1095,7 @@ func _draw_map() -> void:
 		var lp := p + Vector2(12, 5)
 		c.draw_string_outline(fl, lp, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 4, Color(PAPER.r, PAPER.g, PAPER.b, 0.9))
 		c.draw_string(fl, lp, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, INK)
+	_draw_caravans(c, view)
 	_a28_draw_marks(c, view)      # A28: quest targets
 	# route, sight and the party
 	var pp := _w2s(_pos)

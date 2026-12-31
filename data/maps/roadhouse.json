@@ -675,7 +675,7 @@
   {"x": 0, "y": 40, "w": 1, "h": 14, "to": "world", "name": "Motorway west, to Eisenheim"},
   {"x": 63, "y": 40, "w": 1, "h": 14, "to": "world", "name": "Motorway east, to Kreuzweg"}
  ],
- "spawns": {"default": [5, 46], "from_world": [3, 46], "east": [60, 46], "from_pit": [40, 24]},
+ "spawns": {"default": [5, 46], "from_world": [3, 46], "east": [60, 46], "from_pit": [40, 24]}, "caravan_spots": [[9, 51], [14, 43]],
  "triggers": [
   {"id": "rh_night", "x": 0, "y": 0, "w": 64, "h": 56, "do": ["show_text('03:17', 'Every lamp on the forecourt goes out at once.\\n\\nIn the dark the two pumps begin to tick. The little wheels behind the glass are turning: litres, tenths of litres, a price in a money nobody has. In the booth by the diner the telephone rings, twice, and stops in the middle of the third ring.\\n\\nYou count, because by now you always count. Sixty-one. Then the lamps come back, and a moth that had settled on the glass goes on walking as if nothing had happened.')", "set_flag('rh_saw_317')", "sfx('clock_stop')"], "stop": false, "if": "hour() == 3 and not flag('rh_quiet')"},
   {"id": "rh_room1", "x": 19, "y": 11, "w": 3, "h": 4, "do": ["say('Room 1. A woman with her leg in splints looks up from a game of patience and puts her hand, without hurry, on a courier\\'s pistol.', 'info')"]},

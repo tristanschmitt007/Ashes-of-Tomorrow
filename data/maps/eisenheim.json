@@ -690,7 +690,7 @@
   {"x": 65, "y": 24, "w": 1, "h": 8, "to": "world", "name": "East road"},
   {"x": 29, "y": 59, "w": 6, "h": 1, "to": "world", "name": "South road"}
  ],
- "spawns": {"default": [56, 27], "from_world": [62, 27], "south": [31, 56], "from_hatch": [52, 15]},
+ "spawns": {"default": [56, 27], "from_world": [62, 27], "south": [31, 56], "from_hatch": [52, 15]}, "caravan_spots": [[48, 24], [44, 30]],
  "triggers": [
   {"id": "clock", "x": 26, "y": 22, "w": 11, "h": 10, "do": ["say('The tower clock has stopped. 03:17.', 'quest')", "sfx('clock_stop')", "set_flag('saw_clock')"]}
  ]

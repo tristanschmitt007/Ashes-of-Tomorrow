@@ -5458,5 +5458,41 @@
 ],
 "height": 1.49,
 "s": 2
+},
+"handcart": {
+"anchor": [
+88,
+120
+],
+"size": [
+2,
+1
+],
+"height": 1.26,
+"s": 2
+},
+"handcart_sacks": {
+"anchor": [
+88,
+121
+],
+"size": [
+2,
+1
+],
+"height": 1.28,
+"s": 2
+},
+"handcart_bottles": {
+"anchor": [
+88,
+117
+],
+"size": [
+2,
+1
+],
+"height": 1.2,
+"s": 2
 }
 }

@@ -75,6 +75,26 @@ func _ready() -> void:
 		m.player._set_frame(int(_arg("col", "0")))
 		if _arg("col") != "": m.player.set_process(false)
 	if _arg("lineup") != "": _lineup(m, _arg("lineup"))
+	if _arg("caravan") != "":      # --caravan=<trader id>:<meet|raid|ambush|camp|fight|road>: a travelling trader's card, roadside camp or fight; road = put the cart on the road (--leg=n)
+		var cv := _arg("caravan").split(":")
+		var car = load("res://scripts/systems/caravans.gd")
+		var mode := String(cv[1]) if cv.size() > 1 else "meet"
+		if mode == "road":
+			car.debug_place(cv[0], int(_arg("leg", "0")), "road")
+		else:
+			DB.encounters = {}
+			gs.open_window("worldmap")
+			gs.window.show_caravan(cv[0], "raid" if mode == "fight" else ("meet" if mode == "camp" else mode))
+			if mode == "camp" or mode == "fight":
+				gs.window.choose(0)
+				await get_tree().create_timer(0.8).timeout
+				m = gs.map
+				var folk: Array = m.ext["caravans"].people(cv[0])
+				if _arg("near", "1") == "1" and not folk.is_empty(): m.player.teleport(m.free_hex_near(folk[0].hex + Vector2i(2, 3)))
+				m._update_cutaway()
+				m._center_cam(true)
+				if _arg("zoom") != "": m.cam.zoom = Vector2.ONE * float(_arg("zoom"))
+				m.paused = _arg("live", "0") == "0" and mode == "camp"
 	if _arg("win") != "": gs.open_window(_arg("win"))
 	if _arg("nohud", "0") == "1":      # a clean picture of the world (intro slides, key art): no console, no quest markers
 		gs.hud.visible = false
