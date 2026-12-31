@@ -110,6 +110,7 @@ func _ready() -> void:
 	# a script error aborts a part silently, so every part has to report that it reached its end
 	ok(await _t_roundtrip() == true, "part 1 (round trip) ran to its end")
 	ok(await _t_old_saves() == true, "part 2 (old saves) ran to its end")
+	ok(await _t_kept_saves() == true, "part 2b (saves of earlier versions) ran to its end")
 	ok(await _t_windows() == true, "part 3 (windows) ran to its end")
 	ok(_t_settings(keep) == true, "part 4 (settings) ran to its end")
 	ok(await _t_settings_window(keep) == true, "part 5 (settings window) ran to its end")
@@ -319,6 +320,48 @@ func _t_old_saves():
 	for s in G.list_saves():
 		if s["slot"] == BAD: in_list = true
 	ok(not G.load_game(BAD) and r is bool and r == false and G.save_info(BAD).is_empty() and not in_list and G.player.get("name") == "Untouched", "a damaged file is refused and leaves the running state alone")
+	G.reset()
+	await main.load_slot(SLOT)
+	await _frames(3)
+	return true
+
+# ---------------------------------------------------------------- 2b. saves as earlier versions wrote them
+func _t_kept_saves():
+	## tests/saves/<day>_<what>.json: real files of versions that people have played. They are never rewritten: a change that
+	## makes one of them fail breaks somebody's game. "camp" stands beside a trader's cart in the wilderness, "town" in Eisenheim
+	## on the tile where the manhole came later.
+	print("== saves of earlier versions")
+	var dir := "res://tests/saves/"
+	var files: Array = []
+	for f in DirAccess.get_files_at(dir):
+		if f.ends_with(".json"): files.append(f)
+	ok(files.size() >= 2, "there are saves of earlier versions to try (%d)" % files.size())
+	for f in files:
+		var txt := FileAccess.get_file_as_string(dir + f)
+		var raw: Dictionary = JSON.parse_string(txt)
+		_write(G.save_path(OLD), txt)
+		G.reset()
+		var res = await main.load_slot(OLD)
+		await get_tree().create_timer(0.4).timeout
+		var m: MapView = main.game.map if main.game != null else null
+		ok(res == true and m != null and m.player != null and m.id == String(raw["map"]), "%s: loads and stands on its map" % f)
+		if m == null or m.player == null: continue
+		var want := Vector2i(int(raw["pos"][0]), int(raw["pos"][1]))
+		ok(maxi(absi(m.player.hex.x - want.x), absi(m.player.hex.y - want.y)) <= 1 and m.blocked[m.ti(m.player.hex)] == 0, "%s: at the saved place, on free ground (%s, saved %s)" % [f, m.player.hex, want])
+		var ways := 0
+		for o in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			if m.inside(m.player.hex + o) and m.blocked[m.ti(m.player.hex + o)] == 0: ways += 1
+		ok(ways > 0, "%s: and can walk away" % f)
+		var lost: Array = []
+		for it in raw["player"]["inv"]:
+			if G.count_item(G.player, String(it["id"])) < int(it.get("n", 1)): lost.append(it["id"])
+		ok(lost.is_empty() and G.player["name"] == raw["player"]["name"] and int(G.state["time"]) >= int(raw["time"]) and G.flag("met_mara") == raw["flags"].get("met_mara", false), "%s: name, time, flags and things are kept %s" % [f, str(lost)])
+		var doubles := {}
+		for a in m.actors: doubles[a.id] = int(doubles.get(a.id, 0)) + 1
+		ok(doubles.values().max() == 1, "%s: nobody is there twice" % f)
+		G.pass_time(30)
+		await _frames(3)
+		ok(G.save_game(OLD, "resaved"), "%s: can be played on and saved" % f)
 	G.reset()
 	await main.load_slot(SLOT)
 	await _frames(3)

@@ -91,15 +91,22 @@ Exit code 1 if anything failed. The first error lines of a failed test are shown
 is in `$TEST_LOG_DIR` (default `/tmp/a05/run/<test>.log`). Options: test names to run a subset, `--no-validate`, `--list`,
 `-v` (whole log on failure). Environment: `GODOT`, `PYTHON`, `TEST_TIMEOUT`, `TEST_LOG_DIR`.
 
-**On a computer somebody is using.** The game starts maximized. For a test with a window add `--windowed --position
-20000,20000` before the `--` (the engine then opens it small and beyond the desktop) and `--quiet-window` after it (it
-takes no keyboard focus, stays windowed whatever the settings say, and is moved past the last screen):
-`godot --path . --windowed --resolution 1280x720 --position 20000,20000 -- --test=t_perf --quiet-window`.
+**On a computer somebody is using.** The game starts maximized, and `--windowed` does not change that: the project setting
+wins. On Windows run a test that needs a window with `tools\quiet_windows.bat --test=t_perf`. The run then has its own user folder
+(`%TEMP%\aot_quiet`), so it never touches the player's saves, and in it lies `start.cfg`, a copy of `tools/quiet.cfg`, which the
+engine reads before it opens the window (`config/project_settings_override` in `project.godot`): small, beyond the edge of the
+desktop, never in front, never with the keyboard. `--quiet-window` keeps it so when settings are applied. Checked here on
+Linux; on Windows still to be confirmed. The same by hand: put `tools/quiet.cfg` as `start.cfg` into the user folder of the run and
+start with `-- --test=t_perf --quiet-window`. A normal start has no such file and opens as always.
 Tests that need no picture run with `--headless` and open no window at all.
 
 **How the runner finds the OK line:** it takes the last string literal in the test's source that contains the word `OK`
 (for example `print("SAVE OK")`), cut at the first `%`. So print exactly one final success line and keep the literal
 unique; do not print it when something failed. Literals containing `FAIL` or `NOT OK` are ignored.
+
+**Saves of earlier versions** lie in `tests/saves/` and are loaded by `t_save`. They are real files as the game wrote them on that
+day and are never rewritten. When a change makes one fail, the change needs a step in `Game._migrate()`. After a change to
+what is saved, add a new file made with the version before it.
 
 ## 5. Writing a new test
 
