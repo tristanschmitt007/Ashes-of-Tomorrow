@@ -45,3 +45,9 @@ Person height ~1.78 m. Layers (hair, weapon, mutation) are separate sheets rende
 ## UI  `assets/ui/`  rusted metal nine-patch frames, buttons, gauges, item icons (64x64, transparent, painted look, `icons/<item id or category>.png`).
 
 ## Audio `assets/audio/{music,sfx,amb}/<id>.ogg` music/ambience: seamless loops, stereo 44.1 kHz, ~-18 LUFS; sfx: mono, short, ~-14 LUFS peak-limited.
+
+## Title screen  `assets/ui/menu_base.webp`, `menu_fire.webp`, `menu_logo.png`
+2560x1440 picture in two layers: everything in moonlight, and what the camp fire adds (drawn additively with a flicker). Made with
+`tools/art_menu_models.py` (thins out the Tripo scans), `art_menu_scene.py` (Cycles), `art_menu_comp.py` (sky, fog, colour) and `art_menu_logo.py`.
+The menu rows sit on the screen of the painted terminal: `SCR` in `art_menu_scene.py` and `SCREEN` in `scripts/ui/main_menu.gd` must stay equal.
+Pictures of it: `godot -- --test=menu_shot --out=/tmp/menu`.
