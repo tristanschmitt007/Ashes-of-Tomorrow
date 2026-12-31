@@ -10,6 +10,9 @@ extends RefCounted
 ##   terminal  the bus pulse game (window "terminal"): pulse lines until every relay is open before the watchdog trips
 ##   plates    pressure plates held down by people or by crates carried onto them; latches when enough are down
 ##   hazard    a flooded or gassed area (tiles) that a control drains or vents once its checks are met
+##   card      a card reader: the way with the keycard as its item solves it (numbered bunkers, scripts/systems/bunkers.gd)
+## clues: [{text, note, ..}] = a riddle whose clue is in several pieces; part "clue:<i>" was read, the windows list the notes
+## found so far. first_do [effects] runs once, when the player first sees the panel.
 ## Common keys: needs (puzzle id or list that must be solved first), needs_text, opens [prop ids: doors are unlocked and opened,
 ## containers unlocked, props with "cache" become containers], solves [puzzle ids solved together with this one], do [effects],
 ## xp, solved_text, clue_note (journal note when the clue is found), ways [alternative solutions, see way_req()].
@@ -102,6 +105,10 @@ static func _refresh(pid: String) -> void:
 
 static func _open(win: String, pid: String, part: String) -> void:
 	## Windows are opened through the normal request; they read their argument from G.ctx["pz"].
+	var first = pdef(pid).get("first_do")
+	if first != null and not st(pid).get("met", false):
+		st(pid)["met"] = true
+		G.run(first)
 	G.ctx["pz"] = {"id": pid, "part": part}
 	G.request.emit("window", win)
 
@@ -259,6 +266,9 @@ static func use(pid: String, part := "") -> void:
 	if part == "clue":
 		_learn(pid, d, true)
 		return
+	if part.begins_with("clue:"):
+		_learn_piece(pid, d, int(part.substr(5)))
+		return
 	var kind := String(d.get("kind", ""))
 	if part == "panel" and solved(pid) and kind != "hazard":
 		G.say(String(d.get("done_text", "It is open.")), "dim")
@@ -302,8 +312,29 @@ static func _learn(pid: String, d: Dictionary, quiet_if_known: bool) -> void:
 		G.say("Noted: %s" % note, "quest")
 	_refresh(pid)
 
+static func _learn_piece(pid: String, d: Dictionary, i: int) -> void:
+	var clues: Array = d.get("clues", [])
+	var s := st(pid)
+	if not (s.get("found") is Array): s["found"] = []
+	for k in s["found"]:
+		if int(k) == i: return                     # numbers come back from a save as floats
+	if i < 0 or i >= clues.size(): return
+	s["found"].append(i)
+	s["known"] = true
+	var note := String(clues[i].get("note", ""))
+	G.note(note)
+	G.say("Noted: %s" % note, "quest")
+	_refresh(pid)
+
 static func clue_text(pid: String) -> String:
 	## What the player knows from the clue (shown in the keypad and terminal windows), "" when nothing was found yet.
+	var clues: Array = pdef(pid).get("clues", [])
+	if not clues.is_empty():
+		var out: Array = []
+		for i in st(pid).get("found", []): out.append("- " + String(clues[int(i)].get("note", "")))
+		if out.is_empty(): return ""
+		if out.size() < clues.size(): out.append("Something is still missing.")
+		return "\n".join(out)
 	if not known(pid): return ""
 	return String(pdef(pid).get("clue_note", ""))
 
@@ -543,7 +574,10 @@ static func status(pid: String) -> Array:
 			if int(s.get("hand", 0)) > 0: out.append("You are holding a fuse.")
 		"sequence":
 			out.append("%d of %d set." % [int(s.get("step", 0)) if not solved(pid) else (d.get("order", []) as Array).size(), (d.get("order", []) as Array).size()])
-			if s.get("known", false): out.append("From your notes: %s." % order_text(d))
+			if d.has("clues"):                         # a riddle: the notes, not the answer
+				out.append("From your notes:" if clue_text(pid) != "" else "You have found nothing yet that would tell you the order.")
+				if clue_text(pid) != "": out.append(clue_text(pid))
+			elif s.get("known", false): out.append("From your notes: %s." % order_text(d))
 		"plates":
 			var occ: Array = _occupied(pid)
 			var total := (d.get("plates", []) as Array).size()
@@ -624,7 +658,7 @@ static func lamp(pid: String, part: String) -> String:
 	if d.is_empty(): return ""
 	var s := st(pid)
 	var done := solved(pid)
-	if part == "clue": return ""
+	if part.begins_with("clue"): return ""
 	match String(d.get("kind", "")):
 		"power":
 			if part == "gen": return "green" if s.get("gen", false) else "red"
