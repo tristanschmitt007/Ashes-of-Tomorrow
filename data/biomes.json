@@ -232,7 +232,7 @@
   "tree_density": 0.020,
   "bushes": [["bush_juniper", 5], ["bush_dead_thorn", 2], ["bush_heather", 2], ["g_bush_thorn", 1], ["g_grass", 2]],
   "bush_density": 0.016,
-  "rocks": [["rock_large", 6], ["rock_small", 5], ["w_rock_sandstone", 1]],
+  "rocks": [["rock_large", 6], ["rock_small", 5], ["w_rock_grey", 1], ["w_rock_moss", 1]],
   "rock_density": 0.030,
   "decals": [["overgrowth_moss_a", 1], ["overgrowth_cracks_b", 1]],
   "decal_density": 0.003,

@@ -117,6 +117,12 @@
  "w_rock_sandstone": {
   "name": "Sandstone outcrop"
  },
+ "w_rock_grey": {
+  "name": "Rock outcrop"
+ },
+ "w_rock_moss": {
+  "name": "Mossy outcrop"
+ },
  "w_cattle_skeleton": {
   "name": "Cattle skeleton",
   "solid": false

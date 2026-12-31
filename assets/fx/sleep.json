@@ -1,0 +1,41 @@
+{
+ "bare_tp_player": {
+  "cols": 10,
+  "rows": 4
+ },
+ "bare_tp_player_f": {
+  "cols": 10,
+  "rows": 4
+ },
+ "bedroll": {
+  "cols": 6,
+  "rows": 4
+ },
+ "breath": 4,
+ "foot": [
+  88,
+  92
+ ],
+ "frame": [
+  176,
+  144
+ ],
+ "kneel_tp_player": {
+  "cols": 4,
+  "rows": 8
+ },
+ "kneel_tp_player_f": {
+  "cols": 4,
+  "rows": 8
+ },
+ "s": 2,
+ "sit": 6,
+ "sleep_tp_player": {
+  "cols": 10,
+  "rows": 4
+ },
+ "sleep_tp_player_f": {
+  "cols": 10,
+  "rows": 4
+ }
+}

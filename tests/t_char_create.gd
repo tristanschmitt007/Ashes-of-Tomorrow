@@ -61,7 +61,8 @@ func _check_data() -> void:
 		for slot in b.get("eq", {}):
 			ok(core.has(b["eq"][slot]), "background %s: item %s is in core.json" % [id, b["eq"][slot]])
 		for e in b.get("items", []):
-			ok(core.has(e[0]), "background %s: item %s is in core.json" % [id, e[0]])
+			ok(core.has(e[0]) or e[0] == "bedroll", "background %s: item %s is in core.json" % [id, e[0]])      # (the bedroll everybody carries: supplies.json)
+			ok(DB.items.has(e[0]), "background %s: item %s exists" % [id, e[0]])
 	ok(DB.traits.size() >= 14, "at least 14 traits (have %d)" % DB.traits.size())
 	for id in DB.traits:
 		var t: Dictionary = DB.traits[id]

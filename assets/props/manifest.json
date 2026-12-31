@@ -5567,6 +5567,30 @@
 "height": 2.6,
 "s": 2
 },
+"w_rock_grey": {
+"anchor": [
+170,
+193
+],
+"size": [
+4,
+3
+],
+"height": 1.8,
+"s": 2
+},
+"w_rock_moss": {
+"anchor": [
+170,
+193
+],
+"size": [
+4,
+3
+],
+"height": 1.8,
+"s": 2
+},
 "w_rock_sandstone": {
 "anchor": [
 170,

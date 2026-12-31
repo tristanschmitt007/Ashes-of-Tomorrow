@@ -34,6 +34,7 @@ func _fresh(level := 2) -> Dictionary:
 	G.reset()
 	G.settings["survival"] = level
 	G.state["player"] = G.new_player({"name": "Kessler", "background": "watchman", "tags": ["pistols", "medicine", "survival"]})
+	G.remove_item(G.player, "bedroll", 1)      # everybody sets out with one (data/backgrounds.json); here it is given where it counts
 	G.state["time"] = 10 * 60
 	lg.clear()
 	reqs.clear()
@@ -616,7 +617,7 @@ func _game() -> void:
 	ok(dg["label"] == "SAFE" and dg["p"] == 0.0, "a safe map")
 	w.set_hours(3)
 	var t0 := int(G.state["time"])
-	w._b_sleep.pressed.emit()
+	w.start(true)      # the hours in the window; the SLEEP button first shows the player going to bed (tests/t_sleep.gd)
 	ok(w.running and w.asleep and w._b_sleep.disabled and not w._b_stop.disabled, "SLEEP starts")
 	w.run_all()
 	ok(not w.running and w.done == 3 and int(G.state["time"]) == t0 + 180 and near(p["fatigue"], 21.0), "3 h slept: fatigue %.1f" % p["fatigue"])

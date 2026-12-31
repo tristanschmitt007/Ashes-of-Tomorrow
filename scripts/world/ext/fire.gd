@@ -362,6 +362,9 @@ func ignite(center: Vector2i, radius := 1, rounds := GROUND_ROUNDS) -> int:
 			n += 1
 			continue
 		var fl := _make("flame_low", 0.85 if t == center else 0.7, 0.0, true, t == center, t == center, t == center)
+		if fl.light != null:      # one light for the whole patch: it reaches well past the flames
+			fl.light.texture_scale = 6.0
+			fl.energy = 1.5
 		fl.position = MapView.hex_pos(t) + Vector2(0, 1.0)
 		map._ysort.add_child(fl)
 		var nodes: Array = [fl]

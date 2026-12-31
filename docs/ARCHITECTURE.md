@@ -612,3 +612,26 @@ fights; fights count hexes and action points as before.
 - **Open.** No sound of its own for a crackling fire beyond the ambience; the cooking pot (`cooking_pot`) still has its
   small painted flame; a direct hit with a fire weapon can still set a machine burning (an older combat rule); flames
   were only looked at in software rendering.
+
+## 19. Sleeping
+
+- **Who does what.** The rest window (`scripts/ui/windows/rest.gd`) keeps the hours, needs, dangers and rules. Its SLEEP
+  button calls `lie_down()`: the window hides and gives the night to the map extension `scripts/world/ext/sleep.gd`,
+  which shows it and calls the window's `step()` for every hour. Without that extension, or where nothing can be shown,
+  the hours run in the window as before (`start(true)`, which tests use too).
+- **The course** (`phase`): walk to the place, kneel, roll the bag out, get in, lie down, `fall` (it grows dark), `night`
+  (the clock in the dark, `HOUR_S` seconds an hour), `dawn`, rise, get out, pack, stand. Any key or click runs it five
+  times as fast; Esc wakes the player at once with the hours slept so far. Whoever finds the sleeper ends it on the spot
+  (`break_off()`), and the fight starts with the player on their feet.
+- **The place** (`find_place()`): free ground two metres long within three steps, beside a fire if one burns within four
+  and a half metres: about 1.3 m from it, along its side, and so that neither hides the other on the picture. Tall grass
+  under the bag is hidden while it lies there.
+- **Pictures** (`tools/art_sleep.py`, `assets/fx/sleep.json`): `bedroll` (rolled up to open), and for both player figures
+  `kneel_`, `sleep_` (sitting to lying in the bag, then breathing) and `bare_` (the same on bare ground, without a bag).
+  The cover is computed from the body under it. The tool runs the head of `tools/art_tripo_chars.py` for the model, the
+  light and the pose helpers.
+- **In the evening** (19:00 to 03:00) the window proposes to sleep until six when the player rests in the open. Everybody
+  sets out with a bedroll (`data/backgrounds.json`).
+- **To see it:** `tools/shot.sh out.png --wild=ashlands:7 --at=30,30 --hour=22 --do="give('wood',9);campfire_build()" --sleep=fall:0.2`.
+- **Open.** In a bed or a tent only the dark and the clock are shown. Companions stay where they stand. What the player
+  wears over the coat (vest, helmet) is not seen in the bag.

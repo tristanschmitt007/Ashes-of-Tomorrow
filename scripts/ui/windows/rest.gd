@@ -4,7 +4,11 @@ extends Control
 ## The quality of the spot decides how fast fatigue and wounds mend; in dangerous places every hour carries a chance
 ## that something finds the sleeper (the window closes and the fight starts). The rules are in scripts/systems/survival.gd.
 ##
-## Functions tests may call: start(asleep), step() (one hour), run_all() (to the end, no animation), stop().
+## SLEEP hands the night to the map extension "sleep" (scripts/world/ext/sleep.gd): this window hides, the player is seen
+## lying down, and the extension calls start() and step() while the picture is dark. Where it has nothing to show, and for
+## WAIT, the hours run here in the window.
+##
+## Functions tests may call: start(asleep), step() (one hour), run_all() (to the end, no animation), stop(), lie_down().
 const Survival = preload("res://scripts/systems/survival.gd")
 const STEP_TIME := 0.16                 # seconds of real time per hour of rest
 
@@ -29,6 +33,10 @@ var _b_sleep: Button
 var _b_wait: Button
 var _b_stop: Button
 var _ctl: Array = []                    # buttons that are locked while time runs
+var night = null                        # the extension that shows this night on the map, null: the hours run in the window
+var _panel: Control
+var _dark: ColorRect
+var _big: Label
 
 func open(gs, arg) -> void:
 	_gs = gs
@@ -41,6 +49,8 @@ func open(gs, arg) -> void:
 		G.ctx.erase("rest")
 	spot = Survival.rest_spot(_map, hint)
 	hours = 8 if float(G.player.get("fatigue", 0.0)) < 20.0 else clampi(Survival.hours_until_rested(G.player, spot), 1, 12)
+	var clock := int(G.state["time"]) % 1440
+	if ["bedroll", "fire", "ground", "camp"].has(String(spot.get("kind", ""))) and (clock >= 19 * 60 or clock < 3 * 60): hours = Survival.hours_until(6)      # an evening by the fire: until sunrise
 	_build()
 	_refresh()
 	var why: String = Survival.can_rest(_map)
@@ -49,6 +59,7 @@ func open(gs, arg) -> void:
 func _build() -> void:
 	var win := UI.make_window("REST", Vector2(800, 580), func(): _close())
 	add_child(win["root"])
+	_panel = win["root"]
 	var v := UI.vbox(8)
 	win["body"].add_child(v)
 	_clock = UI.label("", 20, UI.GREEN, "condb")
@@ -99,7 +110,7 @@ func _build() -> void:
 	v.add_child(_fore)
 	v.add_child(UI.spacer(0, 0, true))
 	var br := UI.hbox(12)
-	_b_sleep = UI.button("SLEEP", func(): start(true), 170, "Sleep for the chosen hours. Cures fatigue and mends wounds; hunger and thirst go on, more slowly.")
+	_b_sleep = UI.button("SLEEP", func(): lie_down(), 170, "Sleep for the chosen hours. Cures fatigue and mends wounds; hunger and thirst go on, more slowly.")
 	_b_wait = UI.button("WAIT", func(): start(false), 170, "Let the hours pass awake. No rest, but you are harder to surprise.")
 	_b_stop = UI.button("GET UP", func(): stop(), 170, "Stop now")
 	br.add_child(_b_sleep)
@@ -118,6 +129,58 @@ func _close() -> void:
 
 func on_close() -> void:
 	if running: stop()                  # Esc while asleep: the hours already slept count
+	if night != null:
+		var n = night
+		night = null
+		n.break_off()
+
+# ---------------------------------------------------------------- the night on the map (ext/sleep.gd)
+func lie_down() -> void:
+	## SLEEP: the player is seen going to sleep where there is something to see, otherwise the hours run at once.
+	if running or night != null: return
+	var ext = _map.ext.get("sleep") if _map != null and is_instance_valid(_map) else null
+	if ext == null or Survival.can_rest(_map) != "":
+		start(true)
+		return
+	night = ext
+	if not ext.begin(self, spot):
+		night = null
+		start(true)
+		return
+	_panel.visible = false
+	mouse_filter = Control.MOUSE_FILTER_STOP
+	_dark = ColorRect.new()
+	_dark.color = Color(0.004, 0.006, 0.01)
+	_dark.modulate.a = 0.0
+	_dark.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_dark.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_dark)
+	_big = UI.label("", 54, UI.GREEN, "condb")
+	_big.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_big.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	_big.modulate.a = 0.0
+	_big.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_big)
+
+func night_dark(k: float, clock: String) -> void:
+	## How dark the picture is (0 to 1), and the hour that stands in the dark.
+	if _dark == null: return
+	_dark.modulate.a = k
+	_big.text = clock
+	_big.modulate.a = clampf(k * 4.0 - 3.0, 0.0, 0.85)
+
+func night_over() -> void:
+	## The player is on their feet again: the window has nothing more to say (the log has it).
+	night = null
+	if _gs != null and _gs.has_method("close_window"): _gs.close_window()
+
+func _input(ev: InputEvent) -> void:
+	if night == null or not ev.is_pressed() or ev.is_echo(): return
+	if not (ev is InputEventKey or ev is InputEventMouseButton or ev is InputEventJoypadButton): return
+	get_viewport().set_input_as_handled()
+	if ev is InputEventKey and ev.keycode == KEY_ESCAPE: night.wake()
+	else: night.fast = true
 
 func _say(text: String, color := UI.AMBER) -> void:
 	_msg.text = text
@@ -232,7 +295,7 @@ func run_all() -> void:
 		step()
 
 func _process(dt: float) -> void:
-	if not running: return
+	if not running or night != null: return
 	_t += dt
 	if _t >= STEP_TIME:
 		_t = 0.0

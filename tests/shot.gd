@@ -1,5 +1,5 @@
 extends Node
-## Screenshot harness:  godot --path . -- --test=shot --map=eisenheim --at=31,27 --hour=5.5 --zoom=1 --out=/tmp/shot.png [--site=<location id>] [--weather=rain] [--win=inventory] [--wait=1.5] [--nohud=1] [--hints=1]
+## Screenshot harness:  godot --path . -- --test=shot --map=eisenheim --at=31,27 --hour=5.5 --zoom=1 --out=/tmp/shot.png [--site=<location id>] [--weather=rain] [--win=inventory] [--wait=1.5] [--nohud=1] [--hints=1] [--sleep=<phase>:<0..1>]
 var main
 
 func _arg(name: String, default := "") -> String:
@@ -121,6 +121,18 @@ func _ready() -> void:
 				if _arg("zoom") != "": m.cam.zoom = Vector2.ONE * float(_arg("zoom"))
 				m.paused = _arg("live", "0") == "0" and mode == "camp"
 	if _arg("win") != "": gs.open_window(_arg("win"))
+	if _arg("sleep") != "":            # --sleep=<phase>:<0..1>: a night in the open (ext/sleep.gd), stopped there
+		var sp := _arg("sleep").split(":")
+		var sl = m.ext["sleep"]
+		gs.open_window("rest")
+		gs.window.lie_down()
+		sl.set_process(false)
+		for i in 4000:
+			if sl.phase == sp[0] and sl._t >= float(sl.T.get(sp[0], 1.0)) * float(sp[1]): break
+			if sl.phase == "walk": m.player._process(0.03)
+			sl._process(0.03)
+		for i in 3: m._process(0.1)
+		m._center_cam(true)
 	if _arg("nohud", "0") == "1":      # a clean picture of the world (intro slides, key art): no console, no quest markers
 		gs.hud.visible = false
 		var qm = m.ext.get("questmarks")
