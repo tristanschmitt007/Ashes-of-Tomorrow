@@ -96,6 +96,11 @@ var _helm_inf: Dictionary = {}
 var _vest: Sprite2D
 var _vest_inf: Dictionary = {}
 var _gear := "/"                       # head model "/" vest sheet that the figure shows now
+var rest := ""                          # "" = on its feet, "lie", or how it sits: fire, warm, doze (on the ground), seat, lean, talk (on a bench)
+var _rest: Sprite2D                     # the picture of that (tools/art_sleep.py), instead of body, hand and gear
+var _rest_at: Array = []                # [facing, where (metres), how high above the ground]
+var _rest_t := 0.0
+static var _rest_man: Dictionary = {}   # assets/fx/sleep.json
 var _top: Sprite2D                     # the last of body, vest and helmet: what a hand in front of the body is drawn after
 
 func setup(m, chr: Dictionary, h: Vector2i, placement: Dictionary = {}) -> void:
@@ -209,6 +214,11 @@ func _build() -> void:
 	if _hand != null and not _hand_known:
 		_hand_known = true
 		_sync_hand.call_deferred(true)                # whoever set this actor up has decided by then whether it is an enemy
+	if rest != "":                                    # rebuilt while it sits: it stays seated
+		var r := rest
+		rest = ""
+		_rest = null
+		settle(r, int(_rest_at[0]), _rest_at[1], float(_rest_at[2]))
 	if veiled:
 		veiled = false
 		set_veiled(true)
@@ -237,6 +247,94 @@ func set_veiled(on: bool) -> void:
 	veiled = on
 	for ch in get_children():
 		if ch is CanvasItem and not ch.is_queued_for_deletion(): (ch as CanvasItem).visible = not on
+	if not on and rest != "": _rest_show(true)
+
+# ---------------------------------------------------------------- sitting and lying (ext/daily.gd says who, when and where)
+static func rest_man() -> Dictionary:
+	if _rest_man.is_empty():
+		var d = DB.read_json("res://assets/fx/sleep.json", {})
+		_rest_man = d if d is Dictionary else {}
+	return _rest_man
+
+func can_rest() -> bool:
+	return rest_man().has("sit_" + String(c.get("sprite", "")))
+
+func settle(kind: String, face: int, at := Vector2.INF, lift := 0.0) -> bool:
+	## Sits ("fire", "warm", "doze" on the ground; "seat", "lean", "talk" on a bench or chair) or lies down ("lie") at `at`
+	## (metres; INF: where it is), `lift` metres above the ground (a bed), facing `face` (-1: as before). The hex it stands
+	## on does not change. False: this figure has no such pictures and goes on standing.
+	if dead or not can_rest(): return false
+	var man := rest_man()
+	var sid := String(c.get("sprite", ""))
+	var lying := kind == "lie"
+	var sheet := ("rest_" if lying else "sit_") + sid
+	if not man.has(sheet): return false
+	if face < 0: face = int(_rest_at[0]) if rest != "" else facing
+	if at == Vector2.INF: at = _rest_at[1] if rest != "" else MapView.hex_center(hex)
+	var fresh := rest == ""
+	if free_move: free_end()
+	path = []
+	moving = false
+	if _rest == null or not is_instance_valid(_rest) or String(_rest.get_meta("sheet", "")) != sheet:
+		if _rest != null and is_instance_valid(_rest): _rest.queue_free()
+		_rest = Sprite2D.new()
+		_rest.texture = DB.tex("fx/%s.png" % sheet)
+		if _rest.texture == null:
+			_rest = null
+			return false
+		var k := float(man[sheet].get("s", man.get("s", 1)))
+		_rest.centered = false
+		_rest.region_enabled = true
+		_rest.offset = -Vector2(man["foot"][0], man["foot"][1]) * k
+		_rest.scale = Vector2.ONE / k
+		_rest.set_meta("sheet", sheet)
+		_rest.set_meta("k", k)
+		_rest.modulate = Color(1.24, 1.21, 1.16)
+		if _body != null: _rest.self_modulate = _body.self_modulate
+		add_child(_rest)
+	rest = kind
+	_rest_at = [posmod(face, 8), at, lift]
+	facing = posmod(face, 8)
+	# drawn after the bench or bed it is on: the figure sorts a little in front of its place, its picture stays there
+	var ahead := 3.0 if lift <= 0.0 else 14.0
+	var up := lift * 58.8
+	if kind == "seat" or kind == "lean" or kind == "talk": up += 0.45 * 58.8 * maxf(0.0, 1.0 - scale.y)      # a child's feet do not reach the ground
+	position = MapView.w2s(at.x, at.y) + Vector2(0, ahead)
+	_rest.position = Vector2(0, -(ahead + up) / maxf(0.1, scale.y))
+	_rest_show(true)
+	_rest_frame()
+	if fresh and is_inside_tree():
+		_rest.modulate.a = 0.0
+		var tw := _rest.create_tween()
+		tw.tween_property(_rest, "modulate:a", 1.0, 0.3)
+	return true
+
+func get_up() -> void:
+	## Back on its feet, where its hex is.
+	if rest == "": return
+	rest = ""
+	if _rest != null and is_instance_valid(_rest): _rest.queue_free()
+	_rest = null
+	_rest_show(false)
+	if not moving: position = MapView.hex_pos(hex)
+	_anim = "idle"
+	_t = 0.0
+	_set_frame(0)
+
+func _rest_show(on: bool) -> void:
+	for ch in get_children():
+		if not (ch is CanvasItem) or ch.is_queued_for_deletion() or ch.has_meta("keep") or ch == _bar: continue
+		if ch == _rest: ch.visible = on and not veiled
+		elif ch is _Shadow: ch.visible = not veiled and rest != "lie"
+		elif ch is Sprite2D: ch.visible = not on and not veiled
+
+func _rest_frame() -> void:
+	var man := rest_man()
+	var fs := Vector2(man["frame"][0], man["frame"][1]) * float(_rest.get_meta("k", 1.0))
+	var f := int(_rest_at[0])
+	var row := f / 2 if rest == "lie" else f
+	var col := int(_rest_t * 1.1) % maxi(1, int(man.get("breath", 1))) if rest == "lie" else maxi(0, (man.get("sits", []) as Array).find(rest))
+	_rest.region_rect = Rect2(Vector2(col * fs.x, row * fs.y), fs)
 
 func rebuild() -> void:
 	var f := _cur_frame
@@ -543,6 +641,7 @@ func _set_frame(col: int) -> void:
 
 func play(anim: String, on_done := Callable(), plan: Array = []) -> void:
 	if dead and anim != "death": return
+	if rest != "": get_up()
 	if _plan.size() > 0: show_hand(String(_plan[-1][1]))      # a movement that is cut short still ends with the right thing in the hand
 	_anim = anim; _t = 0.0
 	_ov = []
@@ -574,6 +673,13 @@ func _process(dt: float) -> void:
 				position = _to; moving = false; step_done.emit(); _next_step()
 			else: position = _from.lerp(_to, _mt)
 		return
+	if rest != "":
+		if moving or dead: get_up()
+		else:
+			_rest_t += dt
+			if rest == "lie": _rest_frame()
+			if bark_t > 0: bark_t -= dt
+			return
 	var a: Array = ANIMS[_anim]
 	var aw: Array = aim_cols() if (aim_pose and _hand_id != "" and (_anim == "idle" or _anim == "walk")) else []
 	if not _ov.is_empty() and _lock: a = _ov
@@ -633,6 +739,10 @@ func _process(dt: float) -> void:
 
 func walk(p: Array) -> void:
 	if free_move: free_end()
+	if rest != "" and not p.is_empty():
+		var from := position
+		get_up()
+		position = from                               # from the bench straight on to the first step
 	path = p
 	if not moving: _next_step()
 
@@ -722,6 +832,7 @@ func shift_to(h: Vector2i) -> void:
 
 func teleport(h: Vector2i) -> void:
 	if free_move: free_end()
+	if rest != "": get_up()
 	map.move_actor(self, h)
 	position = MapView.hex_pos(h)
 	moving = false
@@ -729,6 +840,7 @@ func teleport(h: Vector2i) -> void:
 
 func die() -> void:
 	if dead: return
+	if rest != "": get_up()
 	dead = true
 	moving = false
 	path = []
@@ -767,7 +879,7 @@ func bark(text: String) -> void:
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size = Vector2(260, 0)
 	l.z_index = 100
-	l.position = position + Vector2(-130, -_frame * 0.85 * scale.y - 24)
+	l.position = position + Vector2(-130, -_frame * (0.85 if rest == "" else (0.4 if rest == "lie" else 0.68)) * scale.y - 24)
 	map.fx.add_child(l)
 	var tw := l.create_tween()
 	tw.tween_interval(3.0)
@@ -798,6 +910,8 @@ func screen_rect() -> Rect2:
 	var w := _frame * 0.3 * scale.x
 	var h := _frame * 0.72 * scale.y
 	if dead: return Rect2(position.x - w, position.y - h * 0.3, w * 2, h * 0.45)
+	if rest == "lie": return Rect2(position.x - w * 1.3, position.y - h * 0.42 - float(_rest_at[2]) * 58.8, w * 2.6, h * 0.62)
+	if rest != "": return Rect2(position.x - w * 0.6, position.y - h * 0.72, w * 1.2, h * 0.86)
 	return Rect2(position.x - w * 0.5, position.y - h, w, h + 8)
 
 func refresh_bar() -> void:

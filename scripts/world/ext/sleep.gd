@@ -267,7 +267,8 @@ func _cols(sheet: String) -> int:
 
 func _sprite(key: String, sheet: String, at: Vector2) -> void:
 	var s := Sprite2D.new()
-	var k := float(_man.get("s", 1))
+	var k := float((_man[sheet] as Dictionary).get("s", _man.get("s", 1)))
+	s.set_meta("k", k)
 	var fs := Vector2(_man["frame"][0], _man["frame"][1])
 	s.texture = DB.tex("fx/%s.png" % sheet)
 	s.centered = false
@@ -282,7 +283,7 @@ func _sprite(key: String, sheet: String, at: Vector2) -> void:
 
 func _frame(key: String, row: int, col: int) -> void:
 	if not _s.has(key): return
-	var fs := Vector2(_man["frame"][0], _man["frame"][1]) * float(_man.get("s", 1))
+	var fs := Vector2(_man["frame"][0], _man["frame"][1]) * float(_s[key].get_meta("k", 1.0))
 	(_s[key] as Sprite2D).region_rect = Rect2(Vector2(col * fs.x, row * fs.y), fs)
 
 func _breathe(dt: float, row: int, sit: int) -> void:

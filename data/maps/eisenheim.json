@@ -682,9 +682,9 @@
  ],
  "actors": [
   {"tpl": "mara_voss", "x": 47, "y": 17, "id": "mara_voss", "face": 3, "dialogue": "mara"},
-  {"tpl": "mutant_hound", "x": 49, "y": 3, "id": "hound1", "wander": 2},
-  {"tpl": "mutant_hound", "x": 52, "y": 2, "id": "hound2", "wander": 2},
-  {"tpl": "mutant_hound", "x": 51, "y": 5, "id": "hound3", "wander": 2}
+  {"tpl": "mutant_hound", "x": 49, "y": 3, "id": "hound1", "wander": 2, "on_death": ["add_num('eh_hounds', 1)"]},
+  {"tpl": "mutant_hound", "x": 52, "y": 2, "id": "hound2", "wander": 2, "on_death": ["add_num('eh_hounds', 1)"]},
+  {"tpl": "mutant_hound", "x": 51, "y": 5, "id": "hound3", "wander": 2, "on_death": ["add_num('eh_hounds', 1)"]}
  ],
  "exits": [
   {"x": 65, "y": 24, "w": 1, "h": 8, "to": "world", "name": "East road"},

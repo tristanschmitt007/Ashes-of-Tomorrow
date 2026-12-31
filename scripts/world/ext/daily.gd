@@ -1,0 +1,711 @@
+extends Node
+## Map extension "daily": what people do all day and where they are at night (G.mapview.ext["daily"]).
+##
+##  * data/daily.json gives people of hand-made maps a day of their own: {map id: {actor id: [[hour, what, x, y, more], ...]}}
+##    hour   from when on (19.5 = half past seven in the evening); what holds until the next entry, the last one over midnight
+##    post   back to where the map put them            stand  there, facing `more` (0..7)      stroll  walks about, `more` hexes round it
+##    seat   on the chair or bench on that tile        fire   on the ground round that fire   sleep   in the bed on that tile, or in a
+##    lie    in a bedroll on that spot, the feet towards `more`
+##    A day may depend on what happened: {condition: [...], "": [...]}, the first one that holds is lived.
+##    work   stands there facing `more[0]` and works   guard  walks from point to point: x = [[x, y], ...]     bedroll beside that fire
+##  * Everybody else who lives beside a campfire (raiders, travellers, traders on the road) sits round it in the evening and
+##    sleeps there from ten to six. Where two or more sleep, one keeps watch; the second takes over at two.
+##  * People of generated places who go home at night (ext/sitelife.gd) lie in bed there.
+##  * In a downpour or a dust storm whoever has no post goes under the nearest roof and comes back when it is over.
+##  * Who sleeps sees nothing. Steps wake: running three hexes away does, sneaking only right beside them (WAKE_K).
+##  * Two people near each other talk now and then: data/smalltalk.json, lines over their heads.
+## The figure sits and lies with Actor.settle() (pictures: tools/art_sleep.py --only rest); one without pictures stands.
+## Public: plan_of(actor), entry(actor), state(actor), sleepers(), fires, settle_all(), spoken_to(actor), chatter().
+const Survival = preload("res://scripts/systems/survival.gd")
+const TICK := 0.4
+const EVENING := 19.0
+const BEDTIME := 22.0
+const MORNING := 6.0
+const CHANGE := 2.0                     # the watch changes at this hour
+const NEAR_FIRE := 8                    # hexes between somebody's place and a fire that counts as theirs
+const JUMP := 45.0                      # minutes that passed at once: nobody walks, everybody already is where they should be
+const WAKE_K := 0.55
+const SITS := ["fire", "fire", "warm", "warm", "doze"]
+const CHAIRS := ["seat", "seat", "lean", "talk"]
+const SHELTER := ["rain", "storm", "sandstorm", "radstorm"]
+
+static var _data: Dictionary = {}
+static var _talks: Array = []
+static var _read := false
+
+var map
+var fires: Array = []                   # {id, at: metres, open: burns on the ground (sit round it), sits: [], beds: []}
+var _st := {}                           # Actor -> {list, i, state, t, spot, ...}
+var _n := -1
+var _t := 0.0
+var _clock := -1.0
+var _new_t := 5.0
+var _hid := {}                          # Actor -> grass that stands aside
+var _talk_t := 5.0
+var _talk := {}                         # the conversation going on: {a, b, lines, i, t}
+var _said := {}                         # what was said lately: index -> time
+
+static func data() -> Dictionary:
+	if not _read:
+		_read = true
+		var d = DB.read_json("res://data/daily.json", {})
+		_data = d if d is Dictionary else {}
+		var s = DB.read_json("res://data/smalltalk.json", [])
+		_talks = s if s is Array else []
+	return _data
+
+func attach(m) -> void:
+	map = m
+	data()
+	_find_fires()
+	_take_new()
+	settle_all()
+
+func hour() -> float:
+	return fposmod(float(G.state["time"]), 1440.0) / 60.0
+
+# ---------------------------------------------------------------- who has which day
+func _find_fires() -> void:
+	fires = []
+	for pid in map.props:
+		var pr: Dictionary = map.props[pid]
+		var pd: Dictionary = pr["def"]
+		var kind := String(pd.get("prop", ""))
+		var ground: bool = kind == "campfire" or String(pd.get("station", "")) == "campfire"
+		if not ground and kind != "fire_barrel": continue
+		var sz: Vector2i = pr.get("size", Vector2i.ONE)
+		var at := Vector2(float(pd["x"]) + sz.x * 0.5, float(pd["y"]) + sz.y * 0.5)
+		var twin := false
+		for f in fires:                               # a big fire is laid out of several props
+			if f["open"] and ground and (f["at"] as Vector2).distance_to(at) < 2.0:
+				(f["all"] as Array).append(at)
+				twin = true
+		if not twin: fires.append({"id": pid, "at": at, "all": [at], "open": ground, "sits": [], "beds": [], "ready": false})
+
+func fire_near(hx: Vector2i, rng: int, open := true) -> Dictionary:
+	var best := {}
+	var bd := rng + 1
+	for f in fires:
+		if open and not f["open"]: continue
+		if not map.props.has(f["id"]): continue
+		var d: int = map.hex_dist(hx, MapView.hex_at(f["at"]))
+		if d < bd: bd = d; best = f
+	return best
+
+func plan_of(a) -> Array:
+	return _st[a]["list"] if _st.has(a) else []
+
+func state(a) -> String:
+	return String(_st[a]["state"]) if _st.has(a) else ""
+
+func sleepers() -> Array:
+	return map.actors.filter(func(a): return is_instance_valid(a) and not a.dead and a.rest == "lie")
+
+func _take_new() -> void:
+	_n = map.actors.size()
+	for a in map.actors:
+		if a == map.player or _st.has(a) or a.dead or a.c.get("companion", false) or a.c.get("team", "") == "player": continue
+		if not (a.c.get("tags", []) as Array).has("human"): continue
+		if a.c.get("immobile", false) or a.c.get("static", false): continue
+		var own = data().get(String(map.id), {}).get(String(a.id), [])
+		var list: Array = _which(own)
+		var kind := "own"
+		if list.is_empty() and a.def.get("daily") is Array: list = a.def["daily"]
+		if list.is_empty() and a.def.get("night") is Array and a.def.has("x"): kind = "home"; list = [[MORNING, "free"], [21.0, "home"]]
+		if list.is_empty() and a.can_rest() and (int(a.def.get("wander", 0)) > 0 or a.def.get("guest", false) or a.def.get("camp", false)):
+			var f := fire_near(a.home, NEAR_FIRE)
+			if not f.is_empty():
+				var fx := [int(f["at"].x), int(f["at"].y)]
+				kind = "camp"
+				list = [[MORNING, "post"], [EVENING + absf(float(hash(a.id) % 10)) * 0.08, "fire", fx[0], fx[1]], [BEDTIME + absf(float(hash(a.id) % 7)) * 0.1, "sleep", fx[0], fx[1]]]
+		if list.is_empty(): continue
+		a.c.erase("asleep")
+		_st[a] = {"by": own if own is Dictionary else {}, "list": list, "kind": kind, "i": -1, "state": "", "t": 0.0, "spot": {}, "wander": int(a.def.get("wander", 0)), "face": int(a.def.get("face", a.facing)), "post": a.home, "m": 0.0}
+		if a.def.has("x"): _st[a]["post"] = Vector2i(int(a.def["x"]), int(a.def["y"]))
+
+static func _which(own) -> Array:
+	if own is Array: return own
+	for cond in own:
+		if String(cond) == "" or G.eval(cond): return own[cond]
+	return []
+
+func entry(a) -> Array:
+	## What this one should be doing now.
+	var list: Array = _st[a]["list"]
+	return list[_index(list)]
+
+func _index(list: Array) -> int:
+	var h := hour()
+	var at := list.size() - 1
+	for i in list.size():
+		if float(list[i][0]) <= h: at = i
+	if h < float(list[0][0]): at = list.size() - 1
+	return at
+
+# ---------------------------------------------------------------- places
+func _open(p: Vector2, who = null) -> bool:
+	## Ground somebody can sit or lie on.
+	var t := Vector2i(floori(p.x), floori(p.y))
+	if not map.inside(t) or map.blocked[map.ti(t)] == 1 or map.prop_tile.has(t): return false
+	var ft: String = map.floor_type[map.ti(t)]
+	if ft == "" or ft == "water" or ft.begins_with("toxic") or ft.begins_with("sewage") and ft != "sewage_dry": return false
+	var o = map.occ.get(MapView.hex_at(p))
+	return o == null or o == who or o.moving
+
+func _stand_hex(p: Vector2, who) -> Vector2i:
+	## The hex somebody belongs to who sits at p: that one, or the nearest free one beside it.
+	var h := MapView.hex_at(p)
+	if map.inside(h) and not map.is_blocked(h) and (not map.occ.has(h) or map.occ[h] == who): return h
+	var best := Vector2i(-1, -1)
+	var bd := 99.0
+	for n in map.neighbors(h):
+		if not map.inside(n) or map.is_blocked(n) or (map.occ.has(n) and map.occ[n] != who): continue
+		var d := MapView.hex_center(n).distance_to(p)
+		if d < bd: bd = d; best = n
+	return best
+
+func _lay_out(f: Dictionary) -> void:
+	## Works out the seats and sleeping places round a fire, once.
+	f["ready"] = true
+	var c := Vector2.ZERO
+	for q in f["all"]: c += q
+	c /= float((f["all"] as Array).size())
+	var rad := 1.15 + (0.55 if (f["all"] as Array).size() > 1 else 0.0)
+	for pid in map.props:                           # benches near it first
+		var pr: Dictionary = map.props[pid]
+		var kind := String(pr["def"].get("prop", ""))
+		if not kind.begins_with("bench"): continue
+		var sz: Vector2i = pr["size"]
+		var mid := Vector2(float(pr["def"]["x"]) + sz.x * 0.5, float(pr["def"]["y"]) + sz.y * 0.5)
+		if mid.distance_to(c) > 3.4: continue
+		for s in bench_seats(pr, c): f["sits"].append(s)
+	for k in [2, 1, 3, 0, 4, 7, 5, 6]:              # the far side of the flames last seen, so filled first from the sides
+		var dir := Vector2.from_angle(k * PI / 4.0)
+		var at := c + dir * rad
+		if not _open(at) or not _open(at + dir * 0.3): continue
+		var near_bench := false
+		for s in f["sits"]:
+			if (s["at"] as Vector2).distance_to(at) < 0.8: near_bench = true
+		if not near_bench: f["sits"].append({"at": at, "face": (k + 4) % 8, "low": true, "by": null})
+	# sleeping places: two metres of open ground, the side to the fire, none across another
+	var cand: Array = []
+	for iy in range(-8, 9):
+		for ix in range(-8, 9):
+			var at := c + Vector2(ix, iy) * 0.5
+			var off := at - c
+			if off.length() < rad + 0.75 or off.length() > 4.3: continue
+			for g in [0, 2, 4, 6]:
+				var dir := Vector2.from_angle(g * PI / 4.0)
+				var side := absf(off.normalized().dot(dir))
+				if side > 0.75: continue
+				var score := -absf(off.length() - rad - 1.05) - side * 0.6 + (0.15 if g == 0 or g == 2 else 0.0)
+				cand.append([score, at, g])
+	cand.sort_custom(func(x, y): return x[0] > y[0])
+	for q in cand:
+		if (f["beds"] as Array).size() >= 7: break
+		var at: Vector2 = q[1]
+		var dir := Vector2.from_angle(int(q[2]) * PI / 4.0)
+		var good := true
+		for b in f["beds"]:
+			if (b["at"] as Vector2).distance_to(at) < 1.0: good = false; break
+			var bd := Vector2.from_angle(int(b["face"]) * PI / 4.0)
+			for u in [-0.9, 0.0, 0.9]:
+				var d: Vector2 = at + dir * u - b["at"]
+				if absf(d.dot(bd)) < 1.15 and absf(d.dot(bd.orthogonal())) < 0.75: good = false
+		if not good: continue
+		for u in [-0.95, -0.5, 0.0, 0.5, 0.95]:
+			for v in [-0.33, 0.33]:
+				if good and not _open(at + dir * u + dir.orthogonal() * v, map.player): good = false
+		if good: f["beds"].append({"at": at, "face": int(q[2]), "low": true, "by": null})
+
+func bench_seats(pr: Dictionary, to := Vector2.INF) -> Array:
+	## The places on a bench or chair. `to`: what the sitters look at (a fire).
+	var pd: Dictionary = pr["def"]
+	var kind := String(pd.get("prop", ""))
+	if pd.has("r") and int(pd["r"]) % 2 == 1 and not kind.ends_with("_r"): kind += "_r"
+	var sz: Vector2i = pr["size"]
+	var mid := Vector2(float(pd["x"]) + sz.x * 0.5, float(pd["y"]) + sz.y * 0.5)
+	if kind.begins_with("chair"): return [{"at": mid, "face": 0 if kind.ends_with("_r") else 2, "low": false, "by": null}]
+	var along := Vector2(1, 0) if sz.x >= sz.y else Vector2(0, 1)
+	var front := Vector2(0, 1) if sz.x >= sz.y else Vector2(1, 0)
+	if to != Vector2.INF and front.dot(to - mid) < 0.0: front = -front
+	elif to == Vector2.INF and not _open(mid + front): front = -front
+	var fc := posmod(int(round(front.angle() / (PI / 4.0))), 8)
+	return [{"at": mid - along * 0.48 + front * 0.06, "face": fc, "low": false, "by": null}, {"at": mid + along * 0.48 + front * 0.06, "face": fc, "low": false, "by": null}]
+
+func _give(list: Array, a) -> Dictionary:
+	for s in list:
+		if s["by"] == a: return s
+	for s in list:
+		if s["by"] == null or not is_instance_valid(s["by"]) or s["by"].dead:
+			var hx := _stand_hex(s["at"], a)
+			if hx.x < 0: continue
+			s["by"] = a
+			s["hex"] = hx
+			return s
+	return {}
+
+func _leave(a) -> void:
+	for f in fires:
+		for k in ["sits", "beds"]:
+			for s in f[k]:
+				if s["by"] == a: s["by"] = null
+	for n in _hid.get(a, []):
+		if is_instance_valid(n): n.visible = true
+	_hid.erase(a)
+
+func _prop_at(x: int, y: int) -> Dictionary:
+	var p = map.prop_tile.get(Vector2i(x, y))
+	if p is Dictionary: return p
+	for pid in map.props:
+		var pr: Dictionary = map.props[pid]
+		if int(pr["def"]["x"]) == x and int(pr["def"]["y"]) == y: return pr
+	return {}
+
+func _bed_spot(pr: Dictionary, a) -> Dictionary:
+	## The way somebody lies in a bed: the head on the pillow.
+	var sz: Vector2i = pr["size"]
+	var pd: Dictionary = pr["def"]
+	var mid := Vector2(float(pd["x"]) + sz.x * 0.5, float(pd["y"]) + sz.y * 0.5)
+	var spot := {"at": mid, "face": 0 if sz.x >= sz.y else 6, "low": false, "lift": BED_LIFT, "by": a}
+	var hx := _stand_hex(mid, a)
+	if hx.x < 0:
+		for d in [Vector2(0, 1), Vector2(1, 0), Vector2(0, -1), Vector2(-1, 0)]:
+			hx = _stand_hex(mid + d, a)
+			if hx.x >= 0: break
+	if hx.x < 0: return {}
+	spot["hex"] = hx
+	return spot
+const BED_LIFT := 0.42
+
+func _wet(hx: Vector2i) -> bool:
+	var sky = map.ext.get("sky")
+	return sky != null and sky.open_at(hx) and SHELTER.has(String(map.weather))
+
+func _roof_near(a) -> Vector2i:
+	## A free hex under a roof, not far.
+	var sky = map.ext.get("sky")
+	if sky == null: return Vector2i(-1, -1)
+	var best := Vector2i(-1, -1)
+	var bd := 99
+	for dy in range(-13, 14):
+		for dx in range(-13, 14):
+			var h: Vector2i = a.hex + Vector2i(dx, dy)
+			if not map.inside(h) or map.is_blocked(h) or map.occ.has(h) or sky.open_at(h): continue
+			if String(map.floor_type[map.ti(h)]) == "": continue
+			var d: int = map.hex_dist(a.hex, h) * 4 + (hash(a.id) + dx * 7 + dy * 3) % 4
+			if d < bd: bd = d; best = h
+	return best
+
+# ---------------------------------------------------------------- doing it
+func target(a) -> Dictionary:
+	## Where this one should be now and what it does there: {do, hex, face, at, low, lift, r}. {} = nothing to do about it.
+	var s: Dictionary = _st[a]
+	var e := entry(a)
+	var what := String(e[1])
+	var x := int(e[2]) if e.size() > 2 and not (e[2] is Array) else 0
+	var y := int(e[3]) if e.size() > 3 and not (e[3] is Array) else 0
+	var out := {"do": what}
+	match what:
+		"free", "home":
+			if what == "free": return {}
+			var nx := Vector2i(int(a.def["night"][0]), int(a.def["night"][1]))
+			if map.hex_dist(a.hex, nx) > 3 or a.moving: return {}
+			out["do"] = "sleep"
+			var bed := _free_bed(nx, a)
+			if bed.is_empty(): return {}
+			out.merge(bed, true)
+			return out
+		"post":
+			out["hex"] = s["post"]; out["face"] = s["face"]; out["r"] = s["wander"]
+		"stand", "work":
+			out["hex"] = Vector2i(x, y); out["face"] = int(e[4]) if e.size() > 4 else s["face"]
+			if e.size() > 5: out["how"] = String(e[5])
+		"lie":
+			out["do"] = "sleep"
+			var c := Vector2(x + 0.5, y + 0.5)
+			var lh := _stand_hex(c, a)
+			if lh.x < 0 or not a.can_rest(): return {"do": "stand", "hex": s["post"], "face": s["face"]}
+			out.merge({"at": c, "face": int(e[4]) if e.size() > 4 else 0, "low": true, "hex": lh}, true)
+		"stroll":
+			out["hex"] = Vector2i(x, y); out["r"] = int(e[4]) if e.size() > 4 else 4
+		"guard":
+			var pts: Array = e[2]
+			var i := int(s.get("leg", 0)) % pts.size()
+			out["hex"] = Vector2i(int(pts[i][0]), int(pts[i][1])); out["face"] = int(pts[i][2]) if (pts[i] as Array).size() > 2 else -1
+		"seat":
+			var pr := _prop_at(x, y)
+			if pr.is_empty(): return {"do": "stand", "hex": Vector2i(x, y), "face": s["face"]}
+			var seats: Array = pr.get("seats", [])
+			if seats.is_empty():
+				var f0 := fire_near(Vector2i(x, y), 4)
+				seats = bench_seats(pr, f0["at"] if not f0.is_empty() else Vector2.INF)
+				pr["seats"] = seats
+			var st := _give(seats, a)
+			if st.is_empty(): return {"do": "post", "hex": s["post"], "face": s["face"], "r": s["wander"]}
+			out.merge(st, true)
+		"fire", "sleep":
+			var pr2 := _prop_at(x, y)
+			var kind := String(pr2.get("def", {}).get("prop", ""))
+			if what == "sleep" and (kind.begins_with("bed") or kind.begins_with("bunk")) and a.can_rest():
+				var b := _bed_spot(pr2, a)
+				if not b.is_empty():
+					out.merge(b, true)
+					return _dry(a, out)
+			var f := fire_near(Vector2i(x, y), 3)
+			if f.is_empty(): return {"do": "stand", "hex": Vector2i(x, y), "face": s["face"]} if what == "fire" else {"do": "post", "hex": s["post"], "face": s["face"], "r": 0}
+			if not f["ready"]: _lay_out(f)
+			if what == "sleep" and _watch(f) == a: out["do"] = "watch"; what = "fire"
+			var sp := _give(f["beds"] if what == "sleep" else f["sits"], a) if a.can_rest() else {}
+			if sp.is_empty() and what == "sleep": sp = _give(f["sits"], a); out["do"] = "fire"
+			if sp.is_empty(): return _dry(a, {"do": "stand", "hex": map.free_hex_near(MapView.hex_at(f["at"]), 2) if map.hex_dist(a.hex, MapView.hex_at(f["at"])) > 3 else a.hex, "look": f["at"]})
+			out.merge(sp, true)
+	return _dry(a, out)
+
+func _dry(a, out: Dictionary) -> Dictionary:
+	## In the rain: under a roof instead, unless this one has a post to hold.
+	var s: Dictionary = _st[a]
+	if not out.has("hex") or a.hostile_now or out["do"] == "guard" or (out["do"] == "post" and int(out.get("r", 0)) == 0 and String(a.c.get("ai", "")) == "guard"):
+		return out
+	if not _wet(out["hex"]):
+		s.erase("roof")
+		return out
+	if not s.has("roof"): s["roof"] = _roof_near(a)
+	var r: Vector2i = s["roof"]
+	if r.x < 0: return out
+	return {"do": "shelter", "hex": r, "face": s["face"]}
+
+func _free_bed(near: Vector2i, a) -> Dictionary:
+	if not a.can_rest(): return {}
+	for pid in map.props:
+		var pr: Dictionary = map.props[pid]
+		var kind := String(pr["def"].get("prop", ""))
+		if not (kind.begins_with("bed") or kind.begins_with("bunk")): continue
+		if map.hex_dist(near, Vector2i(int(pr["def"]["x"]), int(pr["def"]["y"]))) > 5: continue
+		var by = pr.get("sleeper")
+		if by != null and is_instance_valid(by) and by != a and not by.dead: continue
+		var b := _bed_spot(pr, a)
+		if b.is_empty() or map.hex_dist(a.hex, b["hex"]) > 6: continue
+		pr["sleeper"] = a
+		return b
+	return {}
+
+func _watch(f: Dictionary):
+	## Who of those who sleep round this fire is awake now. null: only one is there.
+	var who: Array = []
+	for a in _st:
+		if not is_instance_valid(a) or a.dead: continue
+		var e := entry(a)
+		if String(e[1]) == "sleep" and e.size() > 3 and fire_near(Vector2i(int(e[2]), int(e[3])), 3) == f and not String(_prop_at(int(e[2]), int(e[3])).get("def", {}).get("prop", "")).begins_with("b"): who.append(a)
+	if who.size() < 2: return null
+	who.sort_custom(func(p, q): return String(p.id) < String(q.id))
+	var h := hour()
+	return who[0 if h >= 12.0 or h < CHANGE else 1]
+
+func settle_all() -> void:
+	## Everybody is where they should be, at once: the map was just entered, or hours went by.
+	_clock = float(G.state["time"])
+	for a in _st:
+		if not _free(a): continue
+		var t := target(a)
+		if t.is_empty(): continue
+		_st[a]["i"] = _index(_st[a]["list"])
+		_aim(a, t)
+		var hx: Vector2i = t["hex"]
+		var there: int = 0 if t.has("at") or int(t.get("r", 0)) == 0 else int(t["r"])
+		if map.hex_dist(a.hex, hx) > there and map.inside(hx):
+			var to: Vector2i = hx if (not map.is_blocked(hx) and (not map.occ.has(hx) or map.occ[hx] == a)) else map.free_hex_near(hx)
+			if map.hex_dist(to, hx) <= 3 and not _seen_by_player(a, to): a.teleport(to)
+		if map.hex_dist(a.hex, hx) <= maxi(1, there): _arrive(a, t)
+
+func _seen_by_player(a, to: Vector2i) -> bool:
+	# (while the clock ran on in the dark of a night's sleep, or on entering a map, nobody watches)
+	return false
+
+func _arrivals() -> void:
+	## Somebody whose "if" came true while the player was here does not appear out of the air: with "arrive": [x, y] in the
+	## placement they come in there and walk to their place.
+	for src in map.def.get("actors", []):
+		if not (src.get("arrive") is Array) or not src.has("id"): continue
+		var aid := String(src["id"])
+		if map.actors.any(func(q): return is_instance_valid(q) and q.id == aid) or G.companion(aid) or G.flag("gone_" + aid): continue
+		if G.state["maps"].get(map.id, {}).get("actors", {}).get(aid, {}).get("removed", false): continue
+		if src.has("if") and not G.eval(src["if"]): continue
+		var ad: Dictionary = src.duplicate(true)
+		var c: Dictionary = G.make_char(ad["tpl"])
+		c["id"] = aid
+		var a = map._add_actor(c, map.free_hex_near(Vector2i(int(ad["arrive"][0]), int(ad["arrive"][1]))), ad, int(ad.get("face", 4)))
+		a.home = Vector2i(int(ad["x"]), int(ad["y"]))
+		_take_new()
+		if _st.has(a): _st[a]["i"] = -1
+
+func _free(a) -> bool:
+	return is_instance_valid(a) and not a.dead and not a.c.get("companion", false) and not a.c.get("unconscious", false) and not a.c.get("defeated", false)
+
+func _aim(a, t: Dictionary) -> void:
+	a.home = t["hex"]
+	a.def["wander"] = int(t.get("r", 0))
+
+func _arrive(a, t: Dictionary) -> void:
+	var s: Dictionary = _st[a]
+	s["state"] = String(t["do"])
+	s["spot"] = t
+	s["t"] = randf_range(5.0, 14.0)
+	match String(t["do"]):
+		"sleep":
+			if a.settle("lie", int(t["face"]), t["at"], float(t.get("lift", 0.0))):
+				a.c["asleep"] = true
+				s["m"] = 0.0
+				if t.get("low", false): _part_grass(a, t["at"], int(t["face"]))
+		"fire", "watch", "seat":
+			var set_: Array = SITS if t.get("low", false) else CHAIRS
+			var k: String = set_[randi() % set_.size()]
+			if t["do"] == "watch" and k == "doze": k = "fire"
+			if t.has("at"): a.settle(k, int(t["face"]), t["at"], 0.0)
+			if t.get("low", false) and t.has("at"): _part_grass(a, t["at"], int(t["face"]))
+		_:
+			if t.has("look"): a.face_to(t["look"])
+			elif int(t.get("face", -1)) >= 0 and int(t.get("r", 0)) == 0: a.turn_to(int(t["face"]))
+
+func _wake(a) -> void:
+	a.c.erase("asleep")
+	if a.rest != "": a.get_up()
+	_leave(a)
+	_st[a]["state"] = ""
+
+func spoken_to(a) -> void:
+	## map_view.talk(): who is asleep gets up for it, and stays up for a while.
+	if not _st.has(a): return
+	if a.rest == "lie":
+		_wake(a)
+		_st[a]["up"] = float(G.state["time"]) + 20.0
+		a.bark(["What... what is it?", "Mh. This had better be important.", "I was asleep.", "Is it morning? It is not morning."][randi() % 4])
+	elif a.rest in CHAIRS: a.settle("talk", -1, Vector2.INF)
+
+func _process(dt: float) -> void:
+	_t += dt
+	_chat(dt)
+	if _t < TICK: return
+	var step := _t
+	_t = 0.0
+	if map == null or map.player == null: return
+	if map.in_combat:
+		for a in _st:
+			if is_instance_valid(a) and (a.rest != "" or _st[a]["state"] != ""): _wake(a)
+		_clock = float(G.state["time"])
+		return
+	if map.actors.size() != _n: _take_new()
+	_new_t -= step
+	if _new_t <= 0.0:                                 # every few seconds: did a day change with what happened, did somebody arrive?
+		_new_t = 5.0
+		for a in _st:
+			if is_instance_valid(a) and not (_st[a]["by"] as Dictionary).is_empty():
+				var l := _which(_st[a]["by"])
+				if l != _st[a]["list"]: _st[a]["list"] = l; _st[a]["i"] = -1
+		_arrivals()
+	var now := float(G.state["time"])
+	if now - _clock > JUMP or now < _clock:
+		for a in _st:
+			if is_instance_valid(a) and not a.dead: _wake(a)
+		settle_all()
+		return
+	_clock = now
+	for a in _st.keys():
+		if not is_instance_valid(a):
+			_st.erase(a)
+			continue
+		if a.dead:
+			_leave(a)
+			_st.erase(a)
+			continue
+		if _free(a): _step(a, step, now)
+
+func _step(a, dt: float, now: float) -> void:
+	var s: Dictionary = _st[a]
+	s["t"] = float(s["t"]) - dt
+	if a.hostile_now and a.aware: return
+	if a.rest == "lie" and _hears(a, s, dt): return
+	if now < float(s.get("up", -1.0)): a.wander_t = 2.0; return
+	if a.has_meta("wl_hold") or a.moving: return
+	var i := _index(s["list"])
+	var turn: bool = i != int(s["i"])
+	# (the watch changes, the rain begins or ends: looked at every few seconds)
+	if not turn and s["state"] != "" and float(s["t"]) > 0.0:
+		if String(s["state"]) != "post" and String(s["state"]) != "stroll": a.wander_t = 5.0
+		return
+	var t := target(a)
+	if t.is_empty():
+		if turn and s["state"] != "": _wake(a)
+		s["i"] = i
+		s["t"] = 3.0
+		return
+	var same: bool = not turn and s["state"] == String(t["do"]) and (s["spot"] as Dictionary).get("hex") == t["hex"]
+	if same:
+		_carry_on(a, s, t)
+		return
+	if a.rest != "" or s["state"] != "":
+		if a.rest != "" and not turn and s["state"] == "sleep" and a.hostile_now == false and t["do"] == "shelter" and (s["spot"] as Dictionary).has("lift"): return
+		var keep: Dictionary = t.duplicate()
+		_wake(a)
+		if keep.has("by"):                              # the place it was just given stays its own
+			for f in fires:
+				for k in ["sits", "beds"]:
+					for q in f[k]:
+						if q["at"] == keep.get("at"): q["by"] = a
+	s["i"] = i
+	_aim(a, t)
+	var hx: Vector2i = t["hex"]
+	var r := int(t.get("r", 0))
+	if map.hex_dist(a.hex, hx) <= r and (r > 0 or a.hex == hx):
+		_arrive(a, t)
+		return
+	if float(s["t"]) > 0.0 and not turn: return
+	var p: Array = map.find_path(a.hex, hx, a, 0)
+	if p.is_empty() and map.hex_dist(a.hex, hx) <= 1:
+		_arrive(a, t)
+		return
+	if p.is_empty():
+		s["t"] = 6.0
+		s["miss"] = int(s.get("miss", 0)) + 1
+		if int(s["miss"]) >= 3: s["miss"] = 0; _arrive(a, {"do": "stand", "hex": a.hex, "face": a.facing})      # no way there: stays
+		return
+	a.speed = 4.4 if t["do"] == "shelter" else 2.5
+	a.walk(p)
+	s["t"] = 0.0
+	s["state"] = ""
+
+func _carry_on(a, s: Dictionary, t: Dictionary) -> void:
+	## Another few seconds of the same.
+	s["t"] = randf_range(6.0, 16.0)
+	match String(t["do"]):
+		"fire", "watch", "seat":
+			if a.rest == "": _arrive(a, t)
+			else:
+				var set_: Array = SITS if t.get("low", false) else CHAIRS
+				var k: String = set_[randi() % set_.size()]
+				a.settle("fire" if (t["do"] == "watch" and k == "doze") else k, -1, Vector2.INF)
+		"work":
+			if t.get("how", "") == "hit": a.play("melee")
+			else: a.play("use")
+			if String(t.get("how", "")) == "hit" and map.hex_dist(a.hex, map.player.hex) <= 14: Audio.sfx("hit_metal" if Audio.has_method("has_sfx") and Audio.has_sfx("hit_metal") else "pickup")
+			s["t"] = randf_range(1.6, 4.5)
+		"guard":
+			s["leg"] = int(s.get("leg", 0)) + 1
+			s["state"] = ""
+			s["t"] = 0.0
+
+func _hears(a, s: Dictionary, dt: float) -> bool:
+	## Steps near somebody asleep. True: awake now.
+	var px = map.ext.get("pathing")
+	if px == null: return false
+	var gain := 0.0
+	if px._now - px._noise_t < 0.7 and px._noise_r > 0.0:
+		var d := float(map.hex_dist(a.hex, px._noise_at))
+		var r: float = px._noise_r * WAKE_K
+		if d <= r: gain = 1.4 * (1.0 - d / (r + 1.0))
+	s["m"] = clampf(float(s["m"]) + (gain * dt if gain > 0.0 else -0.1 * dt), 0.0, 1.0)
+	if float(s["m"]) < 1.0: return false
+	_wake(a)
+	s["up"] = float(G.state["time"]) + 12.0
+	a.float_text("?", Color("ffd24a"))
+	a.face_hex(map.player.hex)
+	return true
+
+func _part_grass(a, at: Vector2, face: int) -> void:
+	var fl = map.ext.get("flora")
+	if fl == null: return
+	var dir := Vector2.from_angle(face * PI / 4.0)
+	var out: Array = []
+	for ch in fl._chunks:
+		var tall = ch["tall"]
+		if tall == null or not is_instance_valid(tall): continue
+		if (tall.position if tall is Node2D else Vector2.ZERO) == Vector2.INF: continue
+		for n in tall.get_children():
+			var q: Vector2 = MapView.s2w(n.position) - at
+			if absf(q.dot(dir)) < 1.35 and absf(q.dot(dir.orthogonal())) < 1.2 and n.visible:
+				n.visible = false
+				out.append(n)
+	if not out.is_empty(): _hid[a] = (_hid.get(a, []) as Array) + out
+
+# ---------------------------------------------------------------- talking
+func chatter() -> Dictionary:
+	return _talk
+
+func _chat(dt: float) -> void:
+	if not _talk.is_empty():
+		var a = _talk["a"]
+		var b = _talk["b"]
+		if not is_instance_valid(a) or not is_instance_valid(b) or map.in_combat or not _talks_now(a) or not _talks_now(b) or a.moving or b.moving:
+			_talk = {}
+			return
+		_talk["t"] = float(_talk["t"]) - dt
+		if float(_talk["t"]) > 0.0: return
+		var i := int(_talk["i"])
+		var lines: Array = _talk["lines"]
+		if i >= lines.size():
+			_talk = {}
+			return
+		var who = a if i % 2 == 0 else b
+		who.bark_t = 0.0
+		who.bark(String(lines[i]))
+		if who.rest in CHAIRS: who.settle("talk", -1, Vector2.INF)
+		_talk["i"] = i + 1
+		_talk["t"] = 2.2 + String(lines[i]).length() * 0.035
+		map._bark_cd = 9.0
+		return
+	_talk_t -= dt
+	if _talk_t > 0.0 or map == null or map.player == null or map.in_combat: return
+	_talk_t = randf_range(9.0, 17.0)
+	begin_talk()
+
+func _talks_now(a) -> bool:
+	return not a.dead and not a.aware and a.rest != "lie" and not a.c.get("asleep", false) and not a.c.get("companion", false)
+
+func begin_talk() -> bool:
+	## Two who are near each other and near the player begin to talk. False: nobody, or nothing to say.
+	var near: Array = []
+	for a in map.actors:
+		if a == map.player or a.moving or not (a.c.get("tags", []) as Array).has("human") or not _talks_now(a): continue
+		if map.hex_dist(a.hex, map.player.hex) <= 11 and map.los(a.hex, map.player.hex): near.append(a)
+	near.shuffle()
+	for a in near:
+		for b in near:
+			if a == b or map.hex_dist(a.hex, b.hex) > 4 or a.hostile_now != b.hostile_now or not map.los(a.hex, b.hex): continue
+			var k := _pick(a, b)
+			if k < 0: continue
+			_said[k] = float(G.state["time"])
+			_talk = {"a": a, "b": b, "lines": _talks[k]["lines"], "i": 0, "t": 0.0}
+			if a.rest == "" and b.rest == "":
+				a.face_hex(b.hex)
+				b.face_hex(a.hex)
+			return true
+	return false
+
+static func kinds(a) -> Array:
+	## What smalltalk.json calls this one: its id, its template, its team and what it looks like.
+	var sp := String(a.c.get("sprite", ""))
+	var out := ["any", String(a.id), String(a.c.get("tpl", "")), String(a.c.get("team", ""))]
+	out.append({"tp_raider": "raider", "tp_soldier": "soldier", "tp_merchant": "trader", "tp_cultist": "pilgrim", "tp_scientist": "scholar"}.get(sp, "folk"))
+	return out
+
+func _pick(a, b) -> int:
+	var ka := kinds(a)
+	var kb := kinds(b)
+	var pool: Array = []
+	var now := float(G.state["time"])
+	for i in _talks.size():
+		var t: Dictionary = _talks[i]
+		if _said.has(i) and now - float(_said[i]) < 1440.0: continue
+		if not ka.has(String(t.get("a", "any"))) or not kb.has(String(t.get("b", "any"))): continue
+		if t.get("hostile", false) != a.hostile_now: continue
+		if t.get("fire", false) and not (a.rest in SITS or b.rest in SITS): continue
+		if t.has("map") and String(t["map"]) != String(map.id): continue
+		if t.has("weather") and not (t["weather"] as Array).has(String(map.weather)): continue
+		if t.has("from"):
+			var h := hour()
+			var from := float(t["from"])
+			var to := float(t["to"])
+			if not ((h >= from and h < to) if from < to else (h >= from or h < to)): continue
+		if t.has("if") and not G.eval(t["if"]): continue
+		for n in int(t.get("w", 1)): pool.append(i)
+	return pool[randi() % pool.size()] if not pool.is_empty() else -1

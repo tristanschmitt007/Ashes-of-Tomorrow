@@ -1,11 +1,15 @@
 """The pictures of a night beside the fire (scripts/world/ext/sleep.gd): the figure kneels down, a sleeping bag is rolled
 out, the figure sits in it, lies back under the cover and breathes.
 
-usage: python art_sleep.py <glb> <figure id> [--frame 144] [--test] [--only kneel|sleep|bare|bag]
+usage: python art_sleep.py <glb> <figure id> [--frame 144] [--test] [--only kneel|sleep|bare|bag|sit|rest]
+(rest: what everybody but the player needs, sitting and lying; about 5 minutes)
 Writes to assets/fx (frames of FW x FH logical px, twice that in the file, the ground point ANCH in each):
   sleep_<id>.webp   4 rows (the figure sits facing 0, 2, 4, 6: along the tiles), columns SIT_N from sitting up to lying, then BREATH_N
   bare_<id>.webp    the same without a sleeping bag, on the bare ground
   kneel_<id>.webp   8 rows (facing), columns: 1 half down, 2..KNEEL_N on the knees, the hands going forward
+  sit_<id>.webp     8 rows (facing), columns SITS: on the ground beside a fire (arms round the knees, hands to the fire, dozing) and on
+                    a seat 45 cm high (upright, leaning on the knees, talking); the ground point is under the hip
+  rest_<id>.webp    4 rows as sleep_, only the BREATH_N columns lying under the cover
   bedroll.webp      4 rows, columns BAG_N from rolled up to flat and open (no figure; --only bag writes only this)
 and their entries into assets/fx/sleep.json. The poses are built with the arm and finger helpers of art_tripo_chars.py.
 """
@@ -209,6 +213,27 @@ def kneeler(p, reach):
             khand(sd, W(0.10 + 0.25 * e + 0.32 * reach, s_ * (0.26 - 0.04 * e), 0.75 * (1 - e) + 0.20 * e), KF * 0.8 - KU * 0.6, KL * -s_, KL * s_ - KF * 0.4 + KU * 0.1, 'loose')
     return fn
 
+SITS = ['fire', 'warm', 'doze', 'seat', 'lean', 'talk']
+def sitter(how):
+    """On the ground (hip on it, knees drawn up) or on a bench or crate (how = seat, lean, talk)."""
+    def fn():
+        stand(); high = how in ('seat', 'lean', 'talk')
+        back = {'fire': 14, 'warm': 12, 'doze': 10, 'seat': 4, 'lean': -8, 'talk': 2}[how]
+        kturn(hipn, -back, KL); kmove(W(0, 0, 0.55 if high else 0.135) - hipb.head)
+        w_, s1, hd = {'fire': (24, 16, -12), 'warm': (28, 16, -16), 'doze': (30, 20, 22), 'seat': (6, 4, 0), 'lean': (26, 14, -14), 'talk': (8, 4, -2)}[how]
+        kturn('Waist', w_, KL); kturn('Spine01', s1, KL); kturn('Head', hd, KL)
+        if how == 'talk': kturn('Head', 16, KU)
+        for sd, s_ in (('L', 1), ('R', -1)):
+            if high: kleg(sd, W(0.40 + (0.05 if sd == 'L' else 0), s_ * 0.15, 0.12), KF + KU * 0.7 + KL * s_ * 0.25, KF * 0.9 + KL * s_ * 0.35 - KU * 0.1)
+            else: kleg(sd, W(0.44 - (0.05 if sd == 'L' else 0), s_ * 0.13, 0.12), KU + KF * 0.2 + KL * s_ * 0.18, KF * 0.9 + KL * s_ * 0.3 - KU * 0.12)
+            if how in ('fire', 'doze'): at = W(0.40, s_ * 0.045, 0.36 if how == 'fire' else 0.32); fd = KF * 0.35 - KL * s_ * 0.9 - KU * 0.2; pm = -KF * 0.7 - KL * s_ * 0.2
+            elif how == 'warm': at = W(0.62, s_ * 0.12, 0.44); fd = KF + KU * 0.35; pm = KF * 0.3 - KU
+            elif how == 'seat' or (how == 'talk' and sd == 'L'): at = W(0.33, s_ * 0.17, 0.665); fd = KF - KL * s_ * 0.25; pm = -KU
+            elif how == 'lean': at = W(0.52, s_ * 0.05, 0.60); fd = KF * 0.5 - KU * 0.8 - KL * s_ * 0.2; pm = -KL * s_
+            else: at = W(0.40, s_ * 0.22, 0.90); fd = KF * 0.7 + KU * 0.6; pm = KU * 0.7 + KL * 0.4
+            khand(sd, at, fd, pm, KL * s_ * 0.9 - KU * 0.5 - KF * 0.3, 'loose')
+    return fn
+
 def setpose(fn, k_):
     HINT.clear()
     for b in arm.pose.bones: b.matrix_basis = Matrix.Identity(4)
@@ -230,14 +255,14 @@ def sheet(name, rows_, cols_, frame):
     im = Image.new('RGBA', (FW * SS * cols_, FH * SS * rows_), (0, 0, 0, 0))
     for c in range(cols_):
         for r in range(rows_):
-            if TST and (r % 2 or (c % 2 and c != cols_ - 1 and name != 'bedroll')): continue
+            if TST and (r % 2 or (c % 2 and c != cols_ - 1 and name[:4] not in ('bedr', 'sit_'))): continue
             frame(r, c); im.paste(shot(), (c * FW * SS, r * FH * SS)); drop()
         print(name, c, flush=True)
     if TST:
         bg = Image.new('RGBA', im.size, (92, 84, 70, 255)); bg.alpha_composite(im); bg = bg.convert('RGB').resize((im.width // 2, im.height // 2), Image.LANCZOS); bg.save('/tmp/sleep_%s.jpg' % name, quality=88); return
     os.makedirs(OUTF, exist_ok=True); im.save(os.path.join(OUTF, name + '.webp'), 'WEBP', quality=92, method=4, alpha_quality=100)
     mp = os.path.join(OUTF, 'sleep.json'); man = json.load(open(mp)) if os.path.exists(mp) else {}
-    man[name] = {'cols': cols_, 'rows': rows_}; man['frame'] = [FW, FH]; man['foot'] = [ANX, ANY]; man['s'] = SS; man['sit'] = SIT_N; man['breath'] = BREATH_N
+    man[name] = {'cols': cols_, 'rows': rows_, 's': SS}; man['frame'] = [FW, FH]; man['foot'] = [ANX, ANY]; man.setdefault('s', SS); man['sit'] = SIT_N; man['breath'] = BREATH_N; man['sits'] = SITS
     with open(mp, 'w') as fh: json.dump(man, fh, indent=1, sort_keys=True)
 def f_sleep(r, c):
     p = min(1.0, c / (SIT_N - 1)); br = math.sin(2 * math.pi * (c - SIT_N) / BREATH_N) if c >= SIT_N else 0.0
@@ -248,10 +273,15 @@ def f_bare(r, c):
     setpose(sleeper(p, br, True), r * 2); show(True, False)
 def f_kneel(r, c):
     p, q = [(0.5, 0.0), (1.0, 0.0), (1.0, 0.5), (1.0, 1.0)][c]; setpose(kneeler(p, q), r); show(True, False)
+def f_sit(r, c):
+    setpose(sitter(SITS[c]), r); show(True, False)
+def f_rest(r, c): f_sleep(r, c + SIT_N)
 def f_bag(r, c):
     setpose(stand, r * 2); show(False, c >= BAG_N - 1); bag(c / (BAG_N - 1))
 if ONLY in ('', 'bag'): sheet('bedroll', 4, BAG_N, f_bag)
 if ONLY in ('', 'sleep'): sheet('sleep_' + out_id, 4, SIT_N + BREATH_N, f_sleep)
 if ONLY in ('', 'bare'): sheet('bare_' + out_id, 4, SIT_N + BREATH_N, f_bare)
 if ONLY in ('', 'kneel'): sheet('kneel_' + out_id, 8, KNEEL_N, f_kneel)
+if ONLY in ('sit', 'rest'): sheet('sit_' + out_id, 8, len(SITS), f_sit)
+if ONLY == 'rest': sheet('rest_' + out_id, 4, BREATH_N, f_rest)
 print('done', out_id)
