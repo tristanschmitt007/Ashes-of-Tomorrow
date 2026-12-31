@@ -12,7 +12,8 @@ func _ready() -> void:
 	G.reset()
 	G.state["player"] = G.new_player({"name": "Kessler", "background": "watchman", "tags": ["pistols", "medicine", "persuasion"]})
 	G.state["time"] = 60 * (24 * (int(_arg("day", "4")) - 1) + float(_arg("hour", "12")))
-	G.settings["blood"] = 0 if _arg("count", "") == "" else 1
+	G.settings["blood"] = 1                        # (before the map: what a fight needs is drawn once while it fades in)
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)      # a window beyond the edge of the screen is held at 30 ms a frame otherwise
 	var gs := GameScreen.new()
 	add_child(gs)
 	var id := _arg("map", "eisenheim")

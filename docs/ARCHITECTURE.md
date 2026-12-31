@@ -836,9 +836,12 @@ fights; fights count hexes and action points as before.
   figure and direction. **Run it again after new figure sheets**, or the pool lies at the feet.
 - **Shader:** `shaders/blood.gdshader`; `INSTANCE_CUSTOM` = cell + 32 * kind, growth, wetness, snow under it. One material for all kinds.
 - **No long frames in a fight:** a hit makes no new material, node or buffer. All drops in the air are one MultiMesh (`blood_air.gdshader`), all
-  sparks another; pieces of ground for stains lie ready (`SPARE`); everything is drawn once, unseen, while the map fades in (`_warm`), so that
-  the graphics driver has built its shaders before the first hit (the first bolt of a thunderstorm likewise, `ext/sky.gd _warm_bolt`).
-  Before, every drop was nine drawing commands, 3000 for one hit. Measure with `tests/hitch.gd` (docs/TESTING.md).
+  sparks another; pieces of ground for stains lie ready (`SPARE`); everything is drawn once, unseen, while the map fades in
+  (`scripts/world/warmup.gd`, also for the footprints in snow and mud), so that the graphics driver has built its shaders before the first hit
+  (the first bolt of a thunderstorm likewise, `ext/sky.gd _warm_bolt`). Before, every drop was nine drawing commands, 3000 for one hit.
+- **Rule for every MultiMesh of the game: the number of drawn instances never changes.** Measured on the PC (RX 7900 XTX): every new value of
+  `visible_instance_count` or `instance_count` that is drawn costs one frame of about 100 ms. Slots not in use get a transform of zeros
+  (`_blank`); when a piece of ground has its 64 stains (`ROOMY`), a second one lies over it. Measure with `tests/hitch.gd` (docs/TESTING.md).
 - **Setting:** `G.settings["blood"]` 0 / 1 / 2. Off hides what is there and adds nothing.
 - **To see it:** `tools/shot.sh out.png --land=1001,1249:3 --hour=12 --day=4 --weather=snow --zoom=1.6 --hurt="raider_scav:3:9:dead;wolf:3:6:dead" --hold=14`.
 

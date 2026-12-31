@@ -15,6 +15,7 @@ extends Node
 ##    points a shot from hex a to hex b loses, dust() for the lungs. None of them counts for somebody under a roof.
 ## kind_for(kind): what a kind becomes on this map (rain is snow in the mountains, no sandstorm in a forest).
 
+const Warmup = preload("res://scripts/world/warmup.gd")
 const TILE := 96.0
 const REACH := [5.0, 8.0, 14.0, 22.0, 32.0, 46.0, 64.0, 90.0, 125.0]      # how far down snow lies on a thing, logical px: few steps, few materials
 const BURIED := ["tree_spruce_black", "tree_fir_wind", "tree_fir_young", "tree_fir_young_b", "bush_juniper_low"]      # white all over in their second picture: the shader lets the needles show
@@ -101,6 +102,9 @@ func attach(m) -> void:
 		var p: Dictionary = map.props[pid]
 		if float(p.get("height", 0.0)) >= 4.0 and not bool(p["def"].get("flat", false)) and not (p["tiles"] as Array).is_empty(): _tall.append(p)
 	if cold: _dress()
+	if _open:                                             # the first step in the snow would hold the picture up
+		_foot_mesh()
+		Warmup.draw(map, [_prints])
 
 func _exit_tree() -> void:
 	if G.mapview == null or G.mapview == map: Audio.weather("")

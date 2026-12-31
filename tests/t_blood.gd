@@ -128,8 +128,40 @@ func _test_hits() -> void:
 	r.queue_free()
 	m.actors.erase(r)
 	for i in 700: b.drop(Vector2(5.0 + (i % 40) * 0.4, 5.0 + (i / 40) * 0.4), "red")
-	ok(b.stains.size() == Blood.MAX and b._chunks.values().all(func(c): return c["mm"].visible_instance_count == c["list"].size()), "never more than %d stains" % Blood.MAX)
+	ok(b.stains.size() == Blood.MAX and _tidy(), "never more than %d stains, each in one place" % Blood.MAX)
+	ok(b._chunks.size() > 4 and b._chunks.keys().any(func(k): return k.z > 0), "  a second layer where the first is full (%d pieces)" % b._chunks.size())
+	for i in 90: b._remove(b.stains[randi() % b.stains.size()])
+	ok(b.stains.size() == Blood.MAX - 90 and _tidy(), "  and nothing stays behind when some go")
 	b.clear_all()
+	ok(b._chunks.is_empty() and b._spare.all(func(c): return _drawn(c) == 0), "  or all")
+	b.splash(foot, dir, "red", 1.0)
+	_run(0.1)
+	var up: int = b._air.size()
+	_run(0.4)
+	var buf: PackedFloat32Array = b._drops["buf"]
+	var full := 0
+	for i in Blood.AIR_MAX: if buf[i * 12] != 0.0 or buf[i * 12 + 4] != 0.0: full += 1
+	ok(up > b._air.size() and full == b._air.size() and b._drops["mm"].visible_instance_count == -1, "drops that have landed are gone from the buffer (%d of %d left), and its size never changes" % [full, up])
+	_run(2.0)
+	b.clear_all()
+
+func _drawn(c: Dictionary) -> int:
+	if DisplayServer.get_name() == "headless": return c["used"]      # (without a window a MultiMesh remembers nothing; tools/shot.sh out.png --test=t_blood looks at the real thing)
+	var mm: MultiMesh = c["mm"]
+	var n := 0
+	for i in mm.instance_count: if mm.get_instance_transform_2d(i).x.length() > 0.0: n += 1
+	return n
+
+func _tidy() -> bool:
+	## As many quads as stains, each stain at its own; always the same number of instances (the driver builds a shader for every new one).
+	for c in b._chunks.values():
+		var mm: MultiMesh = c["mm"]
+		if c["list"].size() > Blood.ROOMY or _drawn(c) != c["list"].size() or mm.instance_count != Blood.ROOMY or mm.visible_instance_count != -1: return false
+		for i in c["list"].size():
+			var at: Vector2 = c["list"][i]["at"]
+			if int(c["list"][i]["i"]) != i: return false
+			if DisplayServer.get_name() != "headless" and mm.get_instance_transform_2d(i).origin.distance_to(MapView.w2s(at.x, at.y)) > 0.5: return false
+	return true
 
 func _test_after() -> void:
 	print("the dead and the wounded")

@@ -1,5 +1,5 @@
 extends Node
-## Screenshot harness:  godot --path . -- --test=shot --map=eisenheim --at=31,27 --hour=5.5 [--day=4] [--wild=<region>:<seed>:<kind>:<template>*<n>,..] --zoom=1 --out=/tmp/shot.png [--near=<prop>[:dx,dy]] [--peace=1] [--site=<location id>] [--land=x,y] [--weather=rain] [--win=inventory] [--wait=1.5] [--nohud=1] [--hints=1] [--sleep=<phase>:<0..1>]
+## Screenshot harness:  godot --path . -- --test=shot --map=eisenheim --at=31,27 --hour=5.5 [--day=4] [--wild=<region>:<seed>:<kind>:<template>*<n>,..] --zoom=1 --out=/tmp/shot.png [--near=<prop>[:dx,dy]] [--peace=1] [--site=<location id>] [--land=x,y] [--weather=rain] [--win=inventory] [--wait=1.5] [--nohud=1] [--hints=1] [--cam=x,y] [--sleep=<phase>:<0..1>]
 var main
 
 func _arg(name: String, default := "") -> String:
@@ -248,6 +248,12 @@ func _ready() -> void:
 	# The wait is a real-time timer, so no --fixed-fps is needed; remove this switch if the game ever gets GPU particles.
 	RenderingServer.render_loop_enabled = false
 	await get_tree().create_timer(float(_arg("wait", "1.6"))).timeout
+	if _arg("nohud", "0") == "1":      # nobody is talking in a clean picture either
+		for l in m.fx.get_children(): if l is Label: l.visible = false
+	if _arg("cam") != "":              # --cam=x,y: look at this place, wherever the player stands
+		m.set_process(false)
+		m.cam.position = m.w2s(float(_arg("cam").split(",")[0]), float(_arg("cam").split(",")[1]))
+		m.cam.reset_smoothing()
 	RenderingServer.render_loop_enabled = true
 	for i in 4: await RenderingServer.frame_post_draw
 	if _arg("dbg", "0") == "1": print("AMB ", m._modulate.color, " dl=", m.daylight(), " lights=", m.lights.size(), " vis=", m._modulate.visible, " intree=", m._modulate.is_inside_tree())

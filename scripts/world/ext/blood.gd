@@ -11,10 +11,12 @@ extends Node
 ##  * It stays with the map (G.state["maps"][id]["blood"]) and is loaded with it.
 ##  * Setting "blood": 0 off (also the painted stains of the maps), 1 normal, 2 strong. Nobody is ever torn apart.
 ## Stains are quads of MultiMeshes, one for each piece of ground (CHUNK), so that every stain gets the light of the lamps near
-## it; all drops in the air are one MultiMesh and all sparks another. A hit makes no new material and no new buffer: what a
-## fight needs is made with the map and drawn once, unseen, while it fades in (_warm). Measuring tool: tests/hitch.gd.
+## it; all drops in the air are one MultiMesh and all sparks another. A hit makes no new material and no new buffer, and never
+## changes how many instances are drawn: on the PC (AMD) every new number costs a tenth of a second. Slots not in use have a
+## transform of zeros (_blank). All of it is drawn once, unseen, while the map fades in (world/warmup.gd). Measuring: tests/hitch.gd.
 ## Pictures: tools/art_blood.py, shaders/blood.gdshader, blood_air.gdshader, blood_spark.gdshader.
 ## Public: level(), kind_of(actor), stains, count(kind), splash(..), pool(..), drop(..), sparks(..), clear_all().
+const Warmup = preload("res://scripts/world/warmup.gd")
 const CHUNK := 12
 const MAX := 420                        # stains on one map; the oldest spatters go first
 const SAVE_MAX := 170
@@ -26,14 +28,14 @@ const DRY_MIN := 55.0                   # minutes until it is dry
 const GONE_MIN := 4320.0                # and until nothing is left of it
 const AIR_MAX := 320                    # drops in the air at the same time, and sparks
 const SPARE := 4                        # pieces of ground that lie ready
-const ROOMY := 64                       # stains a piece of ground has room for before it needs a bigger buffer
+const ROOMY := 64                       # stains there is room for in one; when it is full, a second one lies over the same ground
 const STEP := 0.40                      # metres between two prints
 
 static var _d: Dictionary = {}
 
 var map
 var stains: Array = []                  # {cell, at, rot, size, kind, grow, to, rate, born, keep, wait, big} metres, radians, minutes
-var _chunks := {}                       # Vector2i(cx, cy) -> {node, mm, list}
+var _chunks := {}                       # Vector3i(cx, cy, 0..) -> {node, mm, list, used}
 var _spare: Array = []                  # the same, not in use
 var _names: Array = []
 var _cols: Array = []                   # colour of every kind
@@ -42,7 +44,7 @@ var _root: Node2D
 var _air_node: Node2D
 var _drops: Dictionary = {}             # {node, mm, buf} of the drops in the air, and ...
 var _glows: Dictionary = {}             # ... of the sparks
-var _warm_t := 0
+var _warmed := false
 var _air: Array = []                    # drops in the air: [pos (x, y, height), velocity, width, colour, life, kind, spark]
 var _live: Array = []                   # stains that are still growing or waiting
 var _lately: Array = []                 # machines that go on sparking: [at, seconds left, next]
@@ -94,7 +96,6 @@ func attach(m) -> void:
 	map.combat.hit.connect(_on_hit)
 	map.combat.killed.connect(_on_killed)
 	_show()
-	if level() > 0: _warm()
 
 func _flying(shader: String) -> Dictionary:
 	var node := MultiMeshInstance2D.new()
@@ -103,7 +104,6 @@ func _flying(shader: String) -> Dictionary:
 	mm.use_colors = true
 	mm.mesh = _quad()
 	mm.instance_count = AIR_MAX
-	mm.visible_instance_count = 0
 	var mt := ShaderMaterial.new()
 	mt.shader = load(shader)
 	node.multimesh = mm
@@ -112,42 +112,8 @@ func _flying(shader: String) -> Dictionary:
 	_air_node.add_child(node)
 	var buf := PackedFloat32Array()
 	buf.resize(AIR_MAX * 12)
+	buf.fill(0.0)
 	return {"node": node, "mm": mm, "buf": buf, "n": 0}
-
-func _warm() -> void:
-	## The graphics driver builds a shader when it draws with it for the first time (a quarter of a second on a fast PC). So everything is
-	## drawn once while the map still fades in, in the light of a lamp and without one, too faint to be seen.
-	if map.player == null or DisplayServer.get_name() == "headless": return
-	_warm_t = 6
-	var at: Vector2 = map.player.position
-	var box := Node2D.new()
-	box.name = "warm"
-	box.position = at
-	map.add_child(box)
-	var lamp := PointLight2D.new()
-	var im := Image.create(4, 4, false, Image.FORMAT_RGBA8)
-	im.fill(Color.WHITE)
-	lamp.texture = ImageTexture.create_from_image(im)
-	lamp.energy = 0.01
-	lamp.range_item_cull_mask = 1
-	box.add_child(lamp)
-	for lit in [true, false]:
-		for src in [_spare[0]["node"], _drops["node"], _glows["node"]]:
-			var nd := MultiMeshInstance2D.new()
-			var mm := MultiMesh.new()
-			mm.transform_format = MultiMesh.TRANSFORM_2D
-			mm.use_colors = true
-			mm.use_custom_data = src.multimesh.use_custom_data
-			mm.mesh = _quad()
-			mm.instance_count = 1
-			mm.set_instance_transform_2d(0, Transform2D(Vector2(4, 0), Vector2(0, 4), Vector2.ZERO))
-			mm.set_instance_color(0, Color(0.3, 0.3, 0.3, 0.004))
-			if mm.use_custom_data: mm.set_instance_custom_data(0, Color(0, 1, 1, 0))
-			nd.multimesh = mm
-			nd.material = src.material
-			nd.texture = src.texture
-			nd.light_mask = 1 if lit else 0
-			box.add_child(nd)
 
 func store(st: Dictionary) -> void:
 	## MapView.store_state(): what lies here is kept with the map.
@@ -291,18 +257,15 @@ func add(what: String, at: Vector2, rot: float, size: Vector2, kd: String, more:
 
 func _put(s: Dictionary) -> void:
 	stains.append(s)
-	var key := Vector2i(floori(s["at"].x / CHUNK), floori(s["at"].y / CHUNK))
+	var key := Vector3i(floori(s["at"].x / CHUNK), floori(s["at"].y / CHUNK), 0)
+	while _chunks.has(key) and _chunks[key]["list"].size() >= ROOMY: key.z += 1
 	if not _chunks.has(key): _chunks[key] = _take(key)
 	var ch: Dictionary = _chunks[key]
 	var mm: MultiMesh = ch["mm"]
 	ch["list"].append(s)
 	s["key"] = key
 	s["i"] = ch["list"].size() - 1
-	if ch["list"].size() > mm.instance_count:            # a bigger buffer: everything is written again
-		mm.instance_count = ch["list"].size() * 2
-		_fill(ch)
-		return
-	mm.visible_instance_count = ch["list"].size()
+	ch["used"] = ch["list"].size()
 	_shape(mm, s)
 	_paint(mm, s)
 
@@ -371,18 +334,22 @@ func _chunk() -> Dictionary:
 	mm.use_custom_data = true
 	mm.mesh = _quad()
 	mm.instance_count = ROOMY
-	mm.visible_instance_count = 0
+	for i in ROOMY: _blank(mm, i)
 	node.multimesh = mm
 	node.texture = DB.tex("fx/blood.png")
 	node.material = _mat
 	node.visible = false
 	_root.add_child(node)
-	return {"node": node, "mm": mm, "list": []}
+	return {"node": node, "mm": mm, "list": [], "used": 0}
 
-func _take(key: Vector2i) -> Dictionary:
+func _blank(mm: MultiMesh, i: int) -> void:
+	mm.set_instance_transform_2d(i, Transform2D(Vector2.ZERO, Vector2.ZERO, Vector2.ZERO))
+	mm.set_instance_color(i, Color(0, 0, 0, 0))
+
+func _take(key: Vector3i) -> Dictionary:
 	## A piece of ground gets stains: one of those that lie ready.
 	var ch: Dictionary = _chunk() if _spare.is_empty() else _spare.pop_back()
-	var a := Vector2(key * CHUNK)
+	var a := Vector2(key.x, key.y) * CHUNK
 	var w := Rect2(MapView.w2s(a.x, a.y), Vector2.ZERO)
 	for q in [Vector2(CHUNK, 0), Vector2(0, CHUNK), Vector2(CHUNK, CHUNK)]: w = w.expand(MapView.w2s(a.x + q.x, a.y + q.y))
 	w = w.grow(110.0)
@@ -393,7 +360,7 @@ func _take(key: Vector2i) -> Dictionary:
 
 func _put_away(ch: Dictionary) -> void:
 	ch["list"] = []
-	ch["mm"].visible_instance_count = 0
+	_fill(ch)
 	ch["node"].visible = false
 	_spare.append(ch)
 
@@ -401,8 +368,8 @@ func _fill(ch: Dictionary) -> void:
 	## The list of a piece of ground was changed: write it into its MultiMesh.
 	var mm: MultiMesh = ch["mm"]
 	var n: int = ch["list"].size()
-	if mm.instance_count < n: mm.instance_count = n * 2
-	mm.visible_instance_count = n
+	for i in range(n, int(ch["used"])): _blank(mm, i)
+	ch["used"] = n
 	for i in n:
 		var s: Dictionary = ch["list"][i]
 		s["i"] = i
@@ -446,9 +413,6 @@ func _room(from: Vector2, dir: Vector2, want: float) -> float:
 # ---------------------------------------------------------------- as time goes by
 func _process(dt: float) -> void:
 	if map == null: return
-	if _warm_t > 0:
-		_warm_t -= 1
-		if _warm_t == 0 and map.has_node("warm"): map.get_node("warm").queue_free()
 	if not _air.is_empty(): _fly(dt)
 	if not _live.is_empty(): _grow(dt)
 	for q in _lately.duplicate():
@@ -534,6 +498,7 @@ func _write(f: Dictionary, spark: bool) -> void:
 		lo = lo.min(a)
 		hi = hi.max(a)
 		n += 1
+	for i in range(n * 12, int(f["n"]) * 12): buf[i] = 0.0     # who landed since the last frame
 	f["buf"] = buf
 	if n == 0 and f["n"] == 0: return
 	f["n"] = n
@@ -543,7 +508,6 @@ func _write(f: Dictionary, spark: bool) -> void:
 		mm.buffer = buf
 		mm.custom_aabb = AABB(Vector3(lo.x - 20, lo.y - 20, -1), Vector3(hi.x - lo.x + 40, hi.y - lo.y + 40, 2))
 		f["node"].queue_redraw()                          # (else it keeps the place where it was first drawn)
-	mm.visible_instance_count = n
 
 func _grow(dt_one: float) -> void:
 	var dt := dt_one
@@ -598,6 +562,9 @@ func _age(dt: float) -> void:
 
 func _show() -> void:
 	_lv = level()
+	if _lv > 0 and not _warmed:
+		_warmed = true
+		Warmup.draw(map, [_spare[0]["node"] if not _spare.is_empty() else _chunks.values()[0]["node"], _drops["node"], _glows["node"]])
 	_root.visible = _lv > 0
 	_air_node.visible = _lv > 0
 	for pid in map.props:
