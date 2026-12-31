@@ -63,6 +63,31 @@
   "particles": "mist",
   "night_particles": "fireflies"
  },
+ "glassfield": {
+  "name": "Fused land",
+  "desc": "Sand, clay and street run together into one black pane. The wind makes it sing, very low.",
+  "ground": [["glass_ground", 62], ["ash", 14], ["heather_ground", 10], ["gravel", 8], ["sand", 6]],
+  "path": "gravel",
+  "flora": [
+   {"set": "heather", "density": 0.5, "on": ["heather_ground"]},
+   {"set": "dead_grass", "density": 0.14, "on": ["sand", "gravel", "ash"]},
+   {"set": "ash_scrub", "density": 0.05, "on": ["ash", "gravel"]}
+  ],
+  "trees": [["tree_dead_forked", 4], ["tree_dead_gnarled", 4], ["tree_dead_conifer", 2], ["g_dead_forked", 2]],
+  "tree_density": 0.005,
+  "bushes": [["bush_heather", 4], ["bush_dead_thorn", 5], ["g_bush_thorn", 2]],
+  "bush_density": 0.010,
+  "stone": "oed",
+  "rocks": [["rk_oed_e", 1.4], ["rk_oed_f", 1.4], ["rk_oed_c", 0.6], ["rk_oed_d", 0.6], ["w_rock_uranium", 2], ["w_cattle_skeleton", 2]],
+  "rock_density": 0.008,
+  "decals": [["overgrowth_cracks_a", 1]],
+  "decal_density": 0.002,
+  "tint": "#d6e4e2",
+  "fog": 0.2,
+  "weather": ["clear", "clear", "overcast", "overcast", "fog", "fog", "radstorm"],
+  "amb": "wind",
+  "particles": "glints"
+ },
  "heath": {
   "name": "Glass heath",
   "desc": "Purple heather between panes of green-black glass. Beautiful from far away and wrong from close up.",

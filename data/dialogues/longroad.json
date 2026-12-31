@@ -1,0 +1,2830 @@
+{
+ "lr_hedwig": {
+  "name": "Hedwig Amsel",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "quest('lr_well') == 110",
+    "to": "home_after"
+   },
+   {
+    "if": "quest('lr_well') == 40 and str(state.get('map', '')) == 'kreuzweg'",
+    "to": "home"
+   },
+   {
+    "if": "quest('lr_well') == 40",
+    "to": "road_back"
+   },
+   {
+    "if": "quest('lr_well') >= 20 and quest('lr_well') < 40",
+    "to": "at_well"
+   },
+   {
+    "if": "quest('lr_well') == 10",
+    "to": "road"
+   },
+   {
+    "if": "not flag('lr_hedwig_met')",
+    "to": "first"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "An old woman sits on the shaft of a handcart by the west gate, in a hat that has been brushed for the occasion. The cart holds one bag, one folding stool and a sewing box tied shut with tape.\n\n\"You've the look of somebody who goes places and comes back,\" she says. \"I only need the first half. I want to go to Glasdorf. I'm told there is nothing there. I'm told that every time, as if I had asked what there was.\"",
+    "options": [
+     {
+      "text": "Glasdorf is two hundred kilometres off. Why there?",
+      "to": "why",
+      "any": true
+     },
+     {
+      "text": "I am not going that way.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lr_hedwig_met')"
+    ]
+   },
+   "hub": {
+    "text": "Hedwig Amsel has not moved from the cart. She looks up at you, then at the road, in that order, so that nobody can say she was pushing.",
+    "options": [
+     {
+      "text": "Why Glasdorf?",
+      "to": "why",
+      "any": true
+     },
+     {
+      "text": "What do you pay?",
+      "to": "pay",
+      "any": true,
+      "if": "flag('lr_hedwig_why')"
+     },
+     {
+      "text": "Not today.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "why": {
+    "text": "\"You'll have heard about the woman at the well. Everybody has. She has got her hand up, and people say she is shielding her eyes.\" Hedwig shows you, palm down, the way it is told. \"She isn't.\"\n\nShe turns the hand round.\n\n\"She's waving. There was a school bus at the top of the hill, and her daughter was on it, six years old and cross about a coat. She'd been made to wear the brown one. So when her mother waved, she looked the other way. She thought she would let her have it that once. Then the bus went over the hill.\"\n\nThe hand goes back into her lap.\n\n\"That was my grandmother's grandmother. She told her girl, and she told hers. Five of us have carried it about. I've no daughter. I had a boy, and he has the sea. So it stops with me, and I will not have it stop like that. Somebody has got to go down there and wave.\"",
+    "options": [
+     {
+      "text": "What do you pay?",
+      "to": "pay",
+      "any": true
+     },
+     {
+      "text": "It is a pane of glass, Hedwig.",
+      "to": "glass",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lr_hedwig_why')",
+     "discover('glasdorf')"
+    ]
+   },
+   "glass": {
+    "text": "\"I know what it is. I made windows for forty years.\" She is not offended. \"I'm not going for her sake. She has been very patient. I'm going because I have been cross about a coat since I was four years old, and it was never mine.\"",
+    "options": [
+     {
+      "text": "What do you pay?",
+      "to": "pay",
+      "any": true
+     },
+     {
+      "text": "I will think about it.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "pay": {
+    "text": "\"Sixty now. Two hundred at the well; they're in the box.\" She pats it. \"It was to be my funeral, with a band. I find I would sooner have this.\"\n\n\"I walk slowly and I don't shoot. If there's trouble I will get out of your way, and I'd be glad if you came and found me afterwards. I am seventy-nine. I am not in a hurry, but you understand I can't put it off.\"",
+    "options": [
+     {
+      "text": "Get your bag. We are going to Glasdorf.",
+      "to": "join",
+      "any": true,
+      "do": [
+       "give('coin', 60)",
+       "quest_set('lr_well', 10)",
+       "guest_join('lr_hedwig', 'lr_well')"
+      ]
+     },
+     {
+      "text": "Keep the sixty. Pay me when you are there.",
+      "to": "join",
+      "any": true,
+      "do": [
+       "karma_add(1)",
+       "set_flag('lr_well_trust')",
+       "quest_set('lr_well', 10)",
+       "guest_join('lr_hedwig', 'lr_well')"
+      ]
+     },
+     {
+      "text": "Not today.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "join": {
+    "text": "She is on her feet before you have finished. The cart stays: \"It belongs to the inn. I only borrowed it to look like somebody who was leaving.\"\n\nShe takes the bag and the box and gives you the stool.",
+    "options": [
+     {
+      "text": "[Take the stool.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "road": {
+    "text": [
+     {
+      "if": "hour() >= 20 or hour() < 5",
+      "text": "\"I do not sleep much. It's all right, I have had practice.\" Hedwig has unfolded the stool and sits with her back to the light, so as to see further. \"She used to count for the bus. My great-great-grandmother. If she counted to a hundred without breathing it would come back over the hill. She was ninety and still tried it, in the kitchen, when she thought we weren't listening.\""
+     },
+     {
+      "if": "in_region('glass_heath')",
+      "text": "\"It rings,\" says Hedwig. She has stopped walking. Under the wind the whole heath is making one thin note, like a finger on the rim of a glass. \"I made windows for forty years and I have never heard it do that. I believe I'd have been afraid of it, if I had known.\""
+     },
+     {
+      "text": "\"Don't mind me. I am looking at things.\" She walks with her hat straight and her mouth shut, and she has not once asked how far it is. \"It is a great deal bigger than I was told.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Are you all right to go on?",
+      "to": "ok",
+      "any": true
+     },
+     {
+      "text": "What will you do when you get there?",
+      "to": "plan",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Let's go on.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ok": {
+    "text": "\"My feet hurt, my hip hurts, and I have eaten something out of a tin with a dog on it. I haven't enjoyed myself so much since the wedding.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "road",
+      "any": true
+     }
+    ]
+   },
+   "plan": {
+    "text": "\"Wave,\" she says, as though you had asked what one does with soup.\n\nAnd a good while later, when you have both forgotten the question: \"I thought I would wear the brown coat. I had one made. It's in the bag. Don't laugh.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "road",
+      "any": true
+     }
+    ]
+   },
+   "at_well": {
+    "text": [
+     {
+      "if": "flag('lr_saw_gone') or not (alive('lr_saw1') or alive('lr_saw2') or alive('lr_saw3'))",
+      "text": "She has opened the bag and put on the brown coat. It is a child's cut, made large. \"Well,\" says Hedwig. \"There she is. I can't seem to go the last bit. Would you mind coming with me?\""
+     },
+     {
+      "text": "Hedwig is standing very straight with both hands on the bag. \"They have a wire round her wrist,\" she says. \"I don't want to be a trouble. But I would like you to do something about that, please. Now, if you can.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Nod.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "road_back": {
+    "text": "\"I keep thinking I have left something there,\" Hedwig says. \"I had it so long. It's like when you've put down a bucket and your arm still thinks it's carrying.\"\n\nShe flexes the hand.\n\n\"It will go off, I suppose.\"",
+    "options": [
+     {
+      "text": "Let's go home.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "home": {
+    "text": "At the west gate the handcart stands where it stood. Somebody has kept a hand on it: the inn's name has been chalked on the shaft, and under it, in another hand, HERS.\n\n\"They thought I wasn't coming back,\" says Hedwig. \"So did I.\" She sits down on the shaft and takes off the hat.\n\nThere are two children by the wall, pretending not to look. \"You there. Yes. Come here, I have something to tell you. It's about a coat. It's all right. It has an end now.\"\n\nShe holds out the box. \"The rest of the band. Take it. I've changed my mind about the funeral.\"",
+    "options": [
+     {
+      "text": "[Take it. Set down her bag.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('lr_well', 110)"
+      ]
+     },
+     {
+      "text": "Keep it. You will want a band one day.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('lr_well_gift')",
+       "karma_add(2)",
+       "quest_set('lr_well', 110)"
+      ]
+     }
+    ]
+   },
+   "home_after": {
+    "text": [
+     {
+      "if": "flag('lr_well_gift')",
+      "text": "\"There will be a tuba,\" says Hedwig Amsel with satisfaction. \"I have asked. Kindly come. Not soon.\""
+     },
+     {
+      "text": "Hedwig Amsel is telling it again. The children have heard it before and correct her where she leaves out the hat. When she comes to the waving, all of them put their hands up, without being told."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Raise your hand.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Leave them to it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "lr_saw": {
+  "name": "Shardrunner Kling",
+  "portrait": "f_raider",
+  "start": [
+   {
+    "if": "flag('lr_saw_gone')",
+    "to": "gone"
+   },
+   {
+    "to": "hail"
+   }
+  ],
+  "nodes": {
+   "hail": {
+    "text": "Three people in coats of green glass plates stand around the well. They chime when they turn. One has a wire saw, and the wire is already round the wrist of the woman with the raised hand.\n\n\"Looking is free,\" says the one in front. \"The hand's sold. There's a gentleman in Dreistrom has a mantelpiece.\"",
+    "options": [
+     {
+      "text": "[Look at Hedwig.]",
+      "to": "hed",
+      "any": true,
+      "if": "guest('lr_hedwig')",
+      "once": true
+     },
+     {
+      "text": "What does the gentleman pay? I will pay it. (80 tokens)",
+      "to": "paid",
+      "any": true,
+      "if": "money() >= 80",
+      "do": [
+       "pay(80)"
+      ]
+     },
+     {
+      "text": "You have heard what happens when one pane goes. This whole village is one pane.",
+      "to": "talked",
+      "any": true,
+      "skill": [
+       "persuasion",
+       50
+      ],
+      "fail": "talk_no"
+     },
+     {
+      "text": "Take the wire off her. I will not say it twice.",
+      "to": "fight",
+      "any": true,
+      "do": [
+       "set_hostile('lr_glass')",
+       "start_combat('lr_glass')"
+      ]
+     },
+     {
+      "text": "Carry on. I saw nothing.",
+      "to": "cut",
+      "any": true
+     },
+     {
+      "text": "[Step back.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('lr_well', 20)"
+    ]
+   },
+   "hed": {
+    "text": "Hedwig has walked up to the woman with the saw. She comes to about her shoulder.\n\n\"Would you take that off her, please,\" she says. \"She is expecting somebody.\"\n\nNobody chimes for a moment. The one with the saw looks at the one in front.\n\n\"It's eighty tokens, gran,\" says the one in front. It comes out less well than she meant it to.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hail",
+      "any": true,
+      "do": [
+       "set_flag('lr_saw_shamed')"
+      ]
+     }
+    ]
+   },
+   "paid": {
+    "text": "She counts it on the rim of the well. \"Funny. You could have had the whole woman for two hundred.\" The wire comes off with a small high sound that makes your teeth ache.\n\n\"He'll get a cow's hoof. He won't know. They never do, they just want it to be from here.\"\n\nThey go away between the houses. You can hear them for quite a long time.",
+    "options": [
+     {
+      "text": "[Let them go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lr_saw_gone')"
+    ]
+   },
+   "talked": {
+    "text": "She opens her mouth, and shuts it, and listens. Under the wind there is one thin note, and the wall behind her is part of it, and the street, and the plate she stands on.\n\n\"Take it off,\" she says without moving her lips. \"Slowly. Slowly, you calf.\"\n\nThey leave on the sides of their boots. Nobody chimes at all.",
+    "options": [
+     {
+      "text": "[Breathe out.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lr_saw_gone')",
+     "xp(60)"
+    ]
+   },
+   "talk_no": {
+    "text": "\"I wear this,\" she says, and raps her chest: *ting*. \"I know what it does better than you. Go and frighten a glazier.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hail",
+      "any": true
+     }
+    ]
+   },
+   "fight": {
+    "text": "\"Oh, now that's a pity,\" she says, and lets go of the saw.",
+    "options": [
+     {
+      "text": "[Draw.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "cut": {
+    "text": "It takes less time than you would think. The wire sings, and then it doesn't, and something the size of a glove is wrapped in a scarf.\n\n\"For your manners,\" says the one in front, and puts a hundred and twenty tokens in your hand.\n\nBehind you somebody sets down a bag. When you turn round, Hedwig Amsel is walking up the street that leads out of the village, in her good hat, by herself. She does not look back. You have a feeling it is not the first time in her family.",
+    "options": [
+     {
+      "text": "[Count the money.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lr_saw_gone')",
+     "set_flag('lr_hand_gone')",
+     "quest_set('lr_well', 120)"
+    ]
+   },
+   "gone": {
+    "text": "The plates turn, green and thin. \"We've been paid,\" says Kling. \"Go and look at your woman.\"",
+    "options": [
+     {
+      "text": "[Leave.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "lr_well": {
+  "name": "The woman at the well",
+  "portrait": "",
+  "start": [
+   {
+    "if": "quest('lr_well') == 120",
+    "to": "cut"
+   },
+   {
+    "if": "quest('lr_well') >= 100 and not quest_failed('lr_well')",
+    "to": "after"
+   },
+   {
+    "if": "quest_failed('lr_well')",
+    "to": "late"
+   },
+   {
+    "if": "not (flag('lr_saw_gone') or not (alive('lr_saw1') or alive('lr_saw2') or alive('lr_saw3')))",
+    "to": "sawing"
+   },
+   {
+    "if": "quest('lr_well') == 40",
+    "to": "after"
+   },
+   {
+    "if": "not guest('lr_hedwig')",
+    "to": "alone"
+   },
+   {
+    "to": "arrive"
+   }
+  ],
+  "nodes": {
+   "alone": {
+    "text": "A woman in an apron, all of one piece, green as a bottle and clear enough to see the wall through. There is a bucket at her foot with a wave of glass standing in it.\n\nHer right hand is up. The palm is turned to the hill.",
+    "options": [
+     {
+      "text": "[Leave her.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "sawing": {
+    "text": "There is a wire round her wrist. It has already bitten in: a bright white line, as thin as a hair.",
+    "options": [
+     {
+      "text": "[Turn to the people with the saw.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "arrive": {
+    "text": "The street is a single sheet, and your steps make no sound on it that you like. A cart, a dog with one paw lifted, and the woman, green as a bottle and clear enough to see the wall through. There is a bucket at her foot with a wave of glass standing in it.\n\nHer right hand is up. Now that you know, nobody could mistake it.\n\nHedwig Amsel puts down her bag. She buttons the brown coat up to the neck.",
+    "options": [
+     {
+      "text": "[Let her go the last steps alone.]",
+      "to": "wave",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('lr_well', 30)"
+    ]
+   },
+   "wave": {
+    "text": "She walks up to within a few metres and stops where the road from the hill comes in. She lifts her arm.\n\nIt isn't much of a wave. It is the kind one gives from a bus.\n\nNothing happens. The sun comes round the end of the houses, goes in at the shoulder of the glass woman and out at the hand, and lays a small green light on the front of a brown coat; but it must have been doing that, at about this time, for a hundred and twenty-four years.\n\nHedwig keeps her hand up for quite a long time.",
+    "options": [
+     {
+      "text": "[Wave too.]",
+      "to": "waved",
+      "any": true,
+      "do": [
+       "set_flag('lr_waved')"
+      ]
+     },
+     {
+      "text": "[Stand still.]",
+      "to": "waved",
+      "any": true
+     }
+    ]
+   },
+   "waved": {
+    "text": [
+     {
+      "if": "flag('lr_waved')",
+      "text": "You put your hand up. It feels foolish for about as long as it takes to feel like something else.\n\n\"Thank you,\" says Hedwig. \"There were forty children on that bus. She'd have liked it to be more than one.\"\n\nShe sits down on the stool. \"I think I shall stay here tonight,\" she says. \"It is a very good place to stop.\""
+     },
+     {
+      "text": "\"There,\" says Hedwig to nobody you can see. \"That's that done.\"\n\nShe looks round for the stool, and sits down on it as if somebody had let go of her strings. \"I think I shall stay here tonight,\" she says. \"It is a very good place to stop.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Stay as long as you like. I will keep watch.",
+      "to": "stay",
+      "any": true
+     },
+     {
+      "text": "You waved. Who is going to tell it, that it was done?",
+      "to": "tell",
+      "any": true,
+      "if": "flag('lr_waved') or check('persuasion', 40)"
+     },
+     {
+      "text": "[Say nothing. Unfold your blanket next to hers.]",
+      "to": "stay",
+      "any": true
+     }
+    ]
+   },
+   "tell": {
+    "text": "She thinks about that for so long that you believe she has not heard.\n\n\"That is a low blow,\" says Hedwig Amsel. \"I had it all arranged.\"\n\nThen, crossly: \"Five of us told it, and every one told it without an end. You're right. It would be wicked to leave them with that.\" She holds out a hand to be pulled up. \"You had better get me home, then. I'll pay you there. And I want the stool back.\"",
+    "options": [
+     {
+      "text": "[Pull her up.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('lr_well', 40)"
+    ]
+   },
+   "stay": {
+    "text": "She talks for a while, not to you. It is about the price of flour, and a cousin's wedding, and what colour they painted the school. It sounds like somebody bringing somebody up to date.\n\nToward morning it stops. When it is light enough you go over. She is sitting on the stool in her brown coat with her back against the rim of the well, and the shadow of the hand lies on her hair.\n\nThe box is by your blanket. The tape has been undone and tied again, with a bow, so that you would know it was meant.",
+    "options": [
+     {
+      "text": "[Cover her. Take the box.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "add_time(9)",
+     "quest_set('lr_well', 100)"
+    ]
+   },
+   "after": {
+    "text": [
+     {
+      "if": "quest('lr_well') == 40 or quest('lr_well') == 110",
+      "text": "The sun is in the hand. On the glass at her feet stands the print of a pair of small, sensible boots, side by side, facing her."
+     },
+     {
+      "text": "There are two of them at the well now. One has her hand up. The other sits on a folding stool in a brown coat, under a blanket you will not be asking for again, and the light comes to her second."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Raise your hand.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "late": {
+    "text": "Her hand is up. The palm is turned to the hill. Nobody came.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "cut": {
+    "text": "Her arm is up and ends at the wrist. It doesn't look like waving any more. It looks like somebody asking to be let speak.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "lr_pless": {
+  "name": "Ottmar Pless",
+  "portrait": "m_scientist",
+  "start": [
+   {
+    "if": "quest('lr_train') == 110",
+    "to": "after_duty"
+   },
+   {
+    "if": "quest('lr_train') == 100",
+    "to": "after"
+   },
+   {
+    "if": "has_item('lr_roll') and quest('lr_train') >= 10",
+    "to": "back"
+   },
+   {
+    "if": "quest('lr_train') >= 10",
+    "to": "wait"
+   },
+   {
+    "if": "not flag('lr_pless_met')",
+    "to": "first"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A thin man with a Directorate armband has taken the corner of the diner nobody wants, by the draught, and built a wall in front of himself. It is made of files. They are all the same grey, and each has the same thing stamped on it: PENDING.\n\n\"Assistant Clerk Pless,\" he says. \"Pensions. Second floor, Halden. I'm on leave. I've been on leave for three weeks, because if I go back without an answer I shall be on the third floor, and there is no third floor.\"",
+    "options": [
+     {
+      "text": "What is in the files?",
+      "to": "files",
+      "any": true
+     },
+     {
+      "text": "Enjoy your soup.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lr_pless_met')"
+    ]
+   },
+   "hub": {
+    "text": "Pless has moved one file from the left wall to the right wall. By the look of him, that was the morning.",
+    "options": [
+     {
+      "text": "What is in the files?",
+      "to": "files",
+      "any": true
+     },
+     {
+      "text": "What do you pay?",
+      "to": "pay",
+      "any": true,
+      "if": "flag('lr_pless_files')"
+     },
+     {
+      "text": "Enjoy your soup.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "files": {
+    "text": "\"Train eighty-eight. Three hundred and forty men, to be moved from the coast to the Basin on the sixth of November 2073. It never came in. It never got lost, either. It's at Heath Halt. Anybody can go and look at it.\"\n\n\"So they are not *dead*. Nobody has certified it. And they aren't *deserters*. The carriages are locked from the inside, and a deserter locks from the outside. They are pending. The Directorate took over the Republic's obligations in 2079, in a fit of dignity, and so for a hundred and eighteen years there have been three hundred and forty widows' pensions that nobody may pay and nobody may strike out.\"\n\nHe squares the wall with both hands. \"There is a roll on that train. A sergeant major would have had it. With the roll I can close every one of these.\"",
+    "options": [
+     {
+      "text": "What do you pay?",
+      "to": "pay",
+      "any": true
+     },
+     {
+      "text": "Close them. Meaning strike them out.",
+      "to": "strike",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lr_pless_files')",
+     "discover('heath_halt')"
+    ]
+   },
+   "strike": {
+    "text": "\"Meaning *close* them,\" says Pless, unhappily. \"One closes a file. What it was open for is another department.\"",
+    "options": [
+     {
+      "text": "What do you pay?",
+      "to": "pay",
+      "any": true
+     },
+     {
+      "text": "I will think about it.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "pay": {
+    "text": "\"Three hundred and twenty. It is what's left of the travel fund, and I have walked everywhere.\" He lowers his voice. \"People have opened a carriage before. Scrap people. They told it in here. They got a door open and somebody inside said: *password*. Quite politely. They closed it again.\"",
+    "options": [
+     {
+      "text": "I will bring you the roll.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('lr_train', 10)"
+      ]
+     },
+     {
+      "text": "Not today.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "\"Heath Halt,\" says Pless. \"On the Glass Heath. Any carriage. I would start with the one that has a light in it.\" He has a spoon in his hand and does not seem to know why. \"There would have been a telegraph in the station. A train doesn't stand for no reason. Somebody told it to.\"",
+    "options": [
+     {
+      "text": "I am on my way.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "back": {
+    "text": "You put the roll on the table. It is a school exercise book with a cloth spine. Pless wipes his hands before he touches it.\n\nThree hundred and forty names, and after each a column for every morning. He turns the pages. He turns more of them. The column does not stop in 2073. It doesn't stop in 2079. There is a small neat tick beside every name for every day of a hundred and twenty-four years, and the last ones were made this month.\n\n\"But that's,\" says Pless. \"That is attendance.\"",
+    "options": [
+     {
+      "text": "There is your roll. Three hundred and twenty.",
+      "to": "sold",
+      "any": true
+     },
+     {
+      "text": "They were never missing. They were on duty. You owe them for all of it.",
+      "to": "duty",
+      "any": true,
+      "skill": [
+       "persuasion",
+       45
+      ],
+      "fail": "duty_no"
+     },
+     {
+      "text": "I met them, Pless. They were still holding.",
+      "to": "duty",
+      "any": true,
+      "if": "flag('lr_relieved')"
+     }
+    ]
+   },
+   "duty_no": {
+    "text": "\"On *duty*?\" He laughs, and stops, because it frightens him. \"Do you know what that would cost?\"",
+    "options": [
+     {
+      "text": "There is your roll. Three hundred and twenty.",
+      "to": "sold",
+      "any": true
+     },
+     {
+      "text": "I met them. They were still holding.",
+      "to": "duty",
+      "any": true,
+      "if": "flag('lr_relieved') or flag('lr_kranich_met')"
+     }
+    ]
+   },
+   "sold": {
+    "text": "He counts out the money and does not look at you. Then he takes the first file off the wall, opens it, and picks up a stamp.\n\nIt makes a small sound. There are three hundred and thirty-nine to go. He is still at it when you leave, in the draught, by the light of a pump that says LAST LITRE.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('lr_roll', 1)",
+     "quest_set('lr_train', 100)"
+    ]
+   },
+   "duty": {
+    "text": "Pless looks at the ticks. You can watch him add. He is good at it; it was why they hired him.\n\n\"Field pay,\" he says faintly. \"Separation allowance. Hazard. A hundred and twenty-four years at compound...\" He takes off the armband and puts it on the soup plate, and it slowly turns brown.\n\n\"There are great-grandchildren,\" says Pless. \"I have the addresses. They're in the *files*.\"\n\nHe crosses out PENDING on the top one, very neatly, with a ruler, and writes above it: PRESENT. \"They will hang me,\" he adds. He sounds like a man who has just been told that it is spring. \"I can give you a hundred and eighty. I shall need the rest for stamps.\"",
+    "options": [
+     {
+      "text": "[Shake his hand.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('lr_roll', 1)",
+     "quest_set('lr_train', 110)"
+    ]
+   },
+   "after": {
+    "text": "Pless has gone back to Halden. No: he is here, behind a much smaller wall. \"They gave me a medal,\" he says. \"For closing. I haven't worn it.\"",
+    "options": [
+     {
+      "text": "[Leave him.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after_duty": {
+    "text": "\"Two hundred and six letters out,\" says Pless. He has ink to the elbows and has stopped shaving. \"One came back. *Not known at this address.* I'm going there myself. Somebody has to be told that he was present.\"",
+    "options": [
+     {
+      "text": "Good luck, Pless.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "lr_telegraph": {
+  "name": "Station telegraph",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('lr_tape_read')",
+    "to": "again"
+   },
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "look": {
+    "text": "A telegraph on a varnished table. The paper has run out of it onto the floor and lies there in a heap, brown and soft as a shed skin. The operator's chair has been pushed back in a hurry. His coat is still on the hook.\n\nThe last two messages stand on the tape, a hand's breadth apart.\n\n*03:13 TRAIN 88 HOLD AT HALT UNTIL RELIEVED*\n\n*03:17 TRAIN 88 PROCEED. YOU ARE RELIEVED. GOOD LUCK*\n\nThe first one has a tick beside it, in pencil: delivered. The second has none.",
+    "options": [
+     {
+      "text": "[Tear off the second message.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('lr_telegram', 1)",
+       "set_flag('lr_tape_read')",
+       "xp(60)"
+      ]
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "again": {
+    "text": "The needle is still. Four minutes, a hand's breadth of paper.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "lr_kranich": {
+  "name": "Sergeant Major Kranich",
+  "portrait": "hollow",
+  "start": [
+   {
+    "if": "flag('lr_kranich_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Halt,\" says somebody. It is a voice that has been kept oiled. \"Password.\"\n\nHe stands beside a lantern with his heels together. There is not much left of him that isn't uniform. Behind him, along the wall, are others, and every one is in line with the next, and every one of them is looking straight ahead. Their boots shine.\n\nHe waits. When you have said nothing for a while, he lowers his head by exactly one centimetre.\n\n\"That was correct,\" says Sergeant Major Kranich. \"The password was silence. You will forgive me. One asks.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lr_kranich_met')",
+     "quest_set('lr_train', 20)"
+    ]
+   },
+   "hub": {
+    "text": "The Sergeant Major looks at a point just over your shoulder. The lantern hisses.",
+    "options": [
+     {
+      "text": "What are you waiting for?",
+      "to": "wait",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "The war is over, Sergeant Major.",
+      "to": "over",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Hand him the telegram.]",
+      "to": "tape",
+      "any": true,
+      "if": "has_item('lr_telegram')"
+     },
+     {
+      "text": "I am your relief. Fall the men out.",
+      "to": "relief",
+      "any": true,
+      "skill": [
+       "persuasion",
+       60
+      ],
+      "fail": "relief_no"
+     },
+     {
+      "text": "I was sent for the roll. Give it to me.",
+      "to": "roll",
+      "any": true
+     },
+     {
+      "text": "[Take the book from his belt.]",
+      "to": "fight",
+      "any": true,
+      "do": [
+       "set_hostile('lr_train')",
+       "start_combat('lr_train')"
+      ]
+     },
+     {
+      "text": "Carry on, Sergeant Major.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "\"Relief,\" he says. \"The order was to hold until relieved. We hold.\"\n\n\"There was a fellow in the third carriage who used to ask how long. I told him: *until*. It is a good word. One can stand on it. I have stood on it since about a quarter past three.\"\n\nHe takes out an exercise book and a pencil two centimetres long. He looks along the wall. He makes a tick, and another. It takes him some time. Nobody is absent.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "over": {
+    "text": "\"Is that an order,\" asks Kranich, \"or an opinion?\"\n\nHe isn't being insolent. He would really like to know.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "relief_no": {
+    "text": "He looks at you: at your boots, and then for quite a long time at your collar, where nothing is.\n\n\"No,\" says the Sergeant Major, not unkindly. \"But it was well meant.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "roll": {
+    "text": "\"The roll stays with the men. When there are no more men to call, you may have it, and welcome.\" The hand has gone to the book at his belt. \"I would advise against taking it. They're tired, but they are very well drilled.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "relief": {
+    "text": "You don't know where the voice comes from. It is somebody's father's, or it was in a film. But it says *Sergeant Major*, and it says *fall out*, and along the wall forty years of dust comes down in one movement as three hundred and forty heels meet.\n\nHe salutes. It takes his arm some time to get there.\n\n\"The line is yours,\" says Kranich. \"All present.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "done",
+      "any": true
+     }
+    ]
+   },
+   "tape": {
+    "text": "He reads it. He holds it to the lantern and reads it again. Somewhere behind him a boot creaks.\n\n\"Four minutes,\" says the Sergeant Major.\n\nIt is the first thing he has said that wasn't addressed to anybody.\n\n\"The fellow will have run. One can't blame him. There was a light in the sky.\" He folds the strip of paper, once, along a line that wasn't there before, and puts it in his breast pocket, and buttons the pocket. \"*Good luck*, it says. That was decent of them.\"\n\nHe turns about.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "done",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('lr_telegram', 1)",
+     "karma_add(2)"
+    ]
+   },
+   "done": {
+    "text": "\"Train eighty-eight!\" says Kranich; and then in another voice, that nobody can have heard in a very long time: \"Gentlemen. We're relieved.\"\n\nNobody cheers. They sit down, one after the other, with their backs against the wall, the way men do at the end of a march. Somebody undoes a collar. It goes along the whole line like wind through a field, and then the field is quiet.\n\nThe Sergeant Major gives you the book. He looks for a moment as if he meant to ask you something. Then he sits down too.",
+    "options": [
+     {
+      "text": "[Take off your hat.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lr_relieved')",
+     "give('lr_roll', 1)",
+     "quest_set('lr_train', 30)",
+     "kill('lr_man1')",
+     "kill('lr_man2')",
+     "kill('lr_man3')",
+     "kill('lr_man4')",
+     "kill('lr_kranich')"
+    ]
+   },
+   "fight": {
+    "text": "\"Stand to,\" says Sergeant Major Kranich, without raising his voice.",
+    "options": [
+     {
+      "text": "[Defend yourself.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "lr_man": {
+  "name": "Soldier of Train 88",
+  "portrait": "hollow",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": "\"Eyes front,\" the lips say. There is no breath behind it.",
+    "options": [
+     {
+      "text": "[Leave him to it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "lr_trude": {
+  "name": "Trude Jakobs",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "quest('lr_cage') == 120",
+    "to": "after_bell"
+   },
+   {
+    "if": "quest('lr_cage') >= 100",
+    "to": "after"
+   },
+   {
+    "if": "quest('lr_cage') == 30",
+    "to": "back"
+   },
+   {
+    "if": "quest('lr_cage') == 20",
+    "to": "half"
+   },
+   {
+    "if": "quest('lr_cage') == 10",
+    "to": "wait"
+   },
+   {
+    "if": "not flag('lr_trude_met')",
+    "to": "first"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A woman with a rope-burnt palm is buying lamp oil. She buys it like somebody who knows what a litre does.\n\n\"You carry that,\" she says, meaning whatever you carry, \"as if you'd used it. I've got work. I had better say it quickly, because Wilma has heard it, and she makes a face.\"\n\n\"I'm the winder at Zeche Morgenstern. I was. My husband went down with the late shift, and ten others, to clear the fourth gallery. I let the cage down. I brought it up again and it was empty. It's gone on like that. I send it down at the end of every shift, and it comes up empty; and lately there are scratches in it. On the *inside*.\"",
+    "options": [
+     {
+      "text": "When was this?",
+      "to": "when",
+      "any": true
+     },
+     {
+      "text": "What do you want done?",
+      "to": "job",
+      "any": true
+     },
+     {
+      "text": "I am sorry. Not my line of work.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lr_trude_met')"
+    ]
+   },
+   "hub": {
+    "text": "Trude Jakobs stands by the shop with her can of oil and does not go home.",
+    "options": [
+     {
+      "text": "When did your husband go down?",
+      "to": "when",
+      "any": true
+     },
+     {
+      "text": "What do you want done?",
+      "to": "job",
+      "any": true
+     },
+     {
+      "text": "Not today.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "when": {
+    "text": "\"Eleven years, in March,\" she says. She looks at you to see whether you are going to make the face.",
+    "options": [
+     {
+      "text": "And you still send the cage down.",
+      "to": "ring",
+      "any": true
+     },
+     {
+      "text": "What do you want done?",
+      "to": "job",
+      "any": true
+     }
+    ]
+   },
+   "ring": {
+    "text": "\"End of every shift. Three on the bell, down, wait, three on the bell, up. It is what they're listening for.\" She says it perfectly calmly. \"If I didn't, they would think nobody was there.\"",
+    "options": [
+     {
+      "text": "What do you want done?",
+      "to": "job",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lr_trude_rings')"
+    ]
+   },
+   "job": {
+    "text": "\"Something rides it. It gets in at the bottom, and it gets out before the top. I've seen the rope take the weight. It scratches while it waits.\" She holds her hands apart. The distance between them is not a nice one.\n\n\"Two hundred and forty. I put it by for his stone, but what would I put under it? Go down and kill that. And if there's anything lying about, if there is a lamp, number *seven*, I'd like it.\"",
+    "options": [
+     {
+      "text": "I will go down.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('lr_cage', 10)",
+       "discover('zeche_morgenstern')"
+      ]
+     },
+     {
+      "text": "Not today.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "\"It's south of the Basin road. The gear still turns, you will see it from far off.\" The can of oil has not been opened. \"Take a light. It doesn't like a light.\"",
+    "options": [
+     {
+      "text": "I am on my way.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "half": {
+    "text": "\"You're back.\" She looks at your sleeves. \"Is it dead? You've something on you. Did you look where it slept?\"",
+    "options": [
+     {
+      "text": "Not yet.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "back": {
+    "text": "You set the lamp down on the counter. It is a safety lamp with a brass collar, and on the collar there is a 7. Trude Jakobs doesn't pick it up. She lays one finger on the glass, as one feels a child's forehead.\n\n\"There was another thing I wanted to ask,\" she says after a time. \"I have forgotten it.\"",
+    "options": [
+     {
+      "text": "It is dead. That was all there was.",
+      "to": "paid",
+      "any": true
+     },
+     {
+      "text": "These were with it. [Give her the eleven tags.]",
+      "to": "tags",
+      "any": true,
+      "if": "has_item('lr_tags')"
+     },
+     {
+      "text": "Trude. It came because you rang.",
+      "to": "bell",
+      "any": true,
+      "if": "flag('lr_trude_rings') or check('medicine', 30)"
+     }
+    ]
+   },
+   "paid": {
+    "text": "She pays you to the token, and thanks you, and takes the lamp and the oil and goes out. Through the window you see her stop on the forecourt. She fills the lamp there and then, in the wind, and lights it at the third try. It burns quite well.\n\nThat night, if one stood on the Galgenhalde and the wind was right, one could hear three on the bell.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('lr_lamp', 1)",
+     "quest_set('lr_cage', 100)"
+    ]
+   },
+   "tags": {
+    "text": "Eleven brass tags on a wire. She goes through them with her thumb. She doesn't need to read them: she says each name before she turns it. Jakobs is the fourth.\n\n\"That's all of them,\" says Trude. \"That is the late shift. It's all come up.\"\n\nShe gives you the two hundred and forty, and then sixty more, out of another pocket. \"There were ten other women,\" she says. \"I'll have to go round. I'll need better shoes.\"",
+    "options": [
+     {
+      "text": "[Leave her with them.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('lr_lamp', 1)",
+     "take('lr_tags', 1)",
+     "set_flag('lr_tags_home')",
+     "quest_set('lr_cage', 110)"
+    ]
+   },
+   "bell": {
+    "text": "She looks at you for a long moment. You can see it go in, and you can see how far it has to go.\n\n\"Three on the bell,\" she says slowly. \"Down. Wait.\"\n\n\"The goat,\" says Trude Jakobs. \"The year it was so dry the goat went in the cage, for the shade, and I didn't see it until... It came up empty. I thought, that's a pity. I thought: *but it came up*.\" She puts the back of her hand to her mouth. \"I've been feeding it. I taught it when.\"\n\nThe finger comes off the lamp.\n\n\"You take the oil,\" she says. \"I'll not be needing so much.\"",
+    "options": [
+     {
+      "text": "[Give her the tags as well.]",
+      "to": "bell_tags",
+      "any": true,
+      "if": "has_item('lr_tags')"
+     },
+     {
+      "text": "[Take her hand. Then go.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "take('lr_lamp', 1)",
+       "quest_set('lr_cage', 120)"
+      ]
+     }
+    ]
+   },
+   "bell_tags": {
+    "text": "She reads all eleven, moving her lips. Then she gets her coat.\n\n\"I am going to go and take the clapper out of that bell,\" says Trude. \"And then I'll go round to the others. It'll have to be in that order, or I won't do it.\"",
+    "options": [
+     {
+      "text": "[Go with her as far as the road.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('lr_lamp', 1)",
+     "take('lr_tags', 1)",
+     "set_flag('lr_tags_home')",
+     "quest_set('lr_cage', 120)"
+    ]
+   },
+   "after": {
+    "text": "\"I had it engraved,\" says Trude Jakobs. She means the stone. \"It only says: *Late Shift.* The man wanted to put a date, and I said I would have to think.\"",
+    "options": [
+     {
+      "text": "[Nod.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after_bell": {
+    "text": "\"It's very quiet,\" says Trude. \"I wake up at the end of every shift. I lie there. And then I think: well, they know I'm here. They've known it all along, the great fools.\" She has bought bread this time.",
+    "options": [
+     {
+      "text": "[Nod.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "lr_nest": {
+  "name": "Nest",
+  "portrait": "",
+  "start": [
+   {
+    "if": "quest('lr_cage') >= 30",
+    "to": "empty"
+   },
+   {
+    "if": "quest('lr_cage') == 20",
+    "to": "look"
+   },
+   {
+    "to": "no"
+   }
+  ],
+  "nodes": {
+   "no": {
+    "text": "Rags, wool, rope ends and helmets, trodden into a bowl as wide as a wagon. It is warm. Whatever sleeps here has only just got up.",
+    "options": [
+     {
+      "text": "[Do not turn your back on the dark.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "look": {
+    "text": "Rags, wool, rope ends and helmets, trodden into a bowl as wide as a wagon. It has lined the rim with things that shine: buttons, a watch case, a spoon. In the middle, where another animal would keep its eggs, stands a miner's safety lamp with a 7 on the collar. It has been licked clean.\n\nOn a nail above it hangs a wire with eleven brass tags. That can't have been the animal. Somebody hung them up, low down, with the last of his strength, where the next shift would be sure to see them.",
+    "options": [
+     {
+      "text": "[Take the lamp and the tags.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('lr_lamp', 1)",
+       "give('lr_tags', 1)",
+       "quest_set('lr_cage', 30)"
+      ]
+     },
+     {
+      "text": "[Take only the lamp.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('lr_lamp', 1)",
+       "quest_set('lr_cage', 30)"
+      ]
+     }
+    ]
+   },
+   "empty": {
+    "text": "Rags and wool, going cold.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "lr_zerbst": {
+  "name": "Factor Leopold Zerbst",
+  "portrait": "m_merchant",
+  "start": [
+   {
+    "if": "quest('lr_stag') >= 100",
+    "to": "after"
+   },
+   {
+    "if": "has_item('lr_antlers') or has_item('lr_antlers_shed')",
+    "to": "back"
+   },
+   {
+    "if": "quest('lr_stag') >= 10",
+    "to": "wait"
+   },
+   {
+    "if": "not flag('lr_zerbst_met')",
+    "to": "first"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "The gentleman has his own chair, his own cup and his own man to hold the cup. He looks at you the way people look at a horse they have not been told the price of.\n\n\"You shoot. One can always tell. Zerbst, of Zerbst and Daughters. I am having a dining room done. It wants something over the fireplace.\"",
+    "options": [
+     {
+      "text": "What did you have in mind?",
+      "to": "job",
+      "any": true
+     },
+     {
+      "text": "Try a clock.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lr_zerbst_met')"
+    ]
+   },
+   "hub": {
+    "text": "\"The wall is still bare,\" says Zerbst, as if you had been asking after his health.",
+    "options": [
+     {
+      "text": "What did you have in mind?",
+      "to": "job",
+      "any": true
+     },
+     {
+      "text": "Try a clock.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "job": {
+    "text": "\"There is a stag in the Black Forest. White. Not grey, not *pale*: white. The Roots say it walks round their burial ground at night and counts the trees. Eighteen points, and nobody has it.\" You gather that this last is the important part.\n\n\"The place is called the Hexenstein. It is a long way. Four hundred tokens for the antlers. I do not care for the rest of the animal. I'm told the locals are attached to it; I leave that to your tact.\"",
+    "options": [
+     {
+      "text": "Four hundred. I will go and look at your stag.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('lr_stag', 10)",
+       "discover('hexenstein')"
+      ]
+     },
+     {
+      "text": "Who are the people buried there?",
+      "to": "who",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Not today.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "who": {
+    "text": "\"Roots,\" says Zerbst. \"They plant a tree on each. One wonders what they do when it is a big family.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "job",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "\"The Hexenstein,\" Zerbst repeats, for people who shoot better than they listen. \"In the Black Forest. Eighteen points. I have told the carpenter to leave the nail.\"",
+    "options": [
+     {
+      "text": "I remember.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "back": {
+    "text": [
+     {
+      "if": "has_item('lr_antlers')",
+      "text": "His man takes the antlers from you and holds them against the wall of the inn, and Zerbst walks backwards until he meets a table. There is still a little blood where they join.\n\n\"*Yes*,\" says Zerbst. \"One sees at once that it was alive.\""
+     },
+     {
+      "text": "His man takes the antlers from you and holds them against the wall of the inn. They are as white as salt, and smooth at the base as a doorknob. Zerbst walks backwards until he meets a table.\n\n\"*Yes*,\" he says. \"They have such a restful quality. As if it had simply put them down.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Say nothing. Take the money.]",
+      "to": "sold",
+      "any": true
+     },
+     {
+      "text": "It did put them down. They do that every winter.",
+      "to": "honest",
+      "any": true,
+      "if": "has_item('lr_antlers_shed') and not has_item('lr_antlers')"
+     },
+     {
+      "text": "They are not for sale after all.",
+      "to": "keep",
+      "any": true
+     }
+    ]
+   },
+   "sold": {
+    "text": "Four hundred, in rolls, from a box his man carries under the coat. \"You will hear it spoken of,\" Zerbst promises. He means the dining room.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('lr_stag', 100 + 10 * int(not has_item('lr_antlers')))",
+     "take('lr_antlers', 1)",
+     "take('lr_antlers_shed', 1)"
+    ]
+   },
+   "honest": {
+    "text": "There is a silence. The man with the antlers has developed an interest in the ceiling.\n\n\"Every *winter*,\" says Zerbst. \"You mean to say there will be more of them.\"\n\nHe thinks. It is like watching a safe being moved. \"Then I am not the man who shot the white stag. I am the man it *leaves them to*.\" He tries it again under his breath, with a small bow in it. \"Four hundred. And another sixty if you never say to anybody what you've just said to me.\"",
+    "options": [
+     {
+      "text": "Said what?",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('lr_antlers_shed', 1)",
+     "give('coin', 60)",
+     "quest_set('lr_stag', 110)"
+    ]
+   },
+   "keep": {
+    "text": "\"Everything is for sale,\" says Zerbst, honestly puzzled. \"One is only ever early.\"",
+    "options": [
+     {
+      "text": "[Leave.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": "\"People stop eating and look at it,\" says Zerbst. \"One of my daughters says it is looking back. She's been moved to the other side of the table.\"",
+    "options": [
+     {
+      "text": "[Leave him.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "lr_warden": {
+  "name": "Warden Ilka",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "flag('lr_stag_dead')",
+    "to": "dead"
+   },
+   {
+    "if": "quest('lr_stag') >= 30",
+    "to": "after"
+   },
+   {
+    "if": "quest('lr_stag') == 25",
+    "to": "wolves_done"
+   },
+   {
+    "if": "quest('lr_stag') == 20",
+    "to": "wolves"
+   },
+   {
+    "if": "flag('lr_warden_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A woman with a hoe stands among the young oaks. She has let you come quite close before she moves, so that you would know she could have let you come closer.\n\n\"Walk between them, not over them,\" she says. \"That's Jost you have your heel on.\"\n\nThere is a sapling there, as thick as a finger. It has a tin label, like in a nursery. It says JOST.",
+    "options": [
+     {
+      "text": "[Lift your heel.] I am looking for a white stag.",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lr_warden_met')"
+    ]
+   },
+   "hub": {
+    "text": "Warden Ilka leans on her hoe. Somewhere behind the ring of trees something large breathes out, and it steams.",
+    "options": [
+     {
+      "text": "Is it true that he counts the trees?",
+      "to": "counts",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "A man in Kreuzweg pays four hundred tokens for his antlers.",
+      "to": "honest",
+      "any": true,
+      "if": "not flag('lr_warden_told')"
+     },
+     {
+      "text": "What if I helped you with something?",
+      "to": "work",
+      "any": true,
+      "if": "flag('lr_warden_told') or check('survival', 40)"
+     },
+     {
+      "text": "[Go and find him yourself.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "counts": {
+    "text": "\"He goes round. He stops at every one. When there's a new one he stands there longer.\" She shrugs. \"He likes the bark. But he goes round, and he stops at every one, and when it was my mother he was there till it got light. So you say what you like.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "honest": {
+    "text": "She doesn't shout. She looks you over with some interest, as one might look at a man who has asked where one keeps the silver.\n\n\"And you tell me that,\" says Ilka. \"The last two didn't. They're over there, by the ditch. They have come on very well.\"\n\nShe scrapes her hoe clean on a stone. \"For his *antlers*. You're from the city, are you? What do you think he does with them in January?\"",
+    "options": [
+     {
+      "text": "I had not thought about it.",
+      "to": "work",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lr_warden_told')"
+    ]
+   },
+   "work": {
+    "text": "\"He drops them. Same day every year, near enough. Then he looks silly till May.\" It is the first time she has smiled. \"I've last winter's in the hut. I was going to make buttons.\"\n\nThe smile goes. \"But there is a pack come up from the gorge. Four of them now; there were three. They have been round the stone every night this week, and he will not leave the trees. If they're still there on Sunday, there won't be any January.\"\n\n\"You've got a gun. I've a hoe. Do that for him, and you can have your four hundred tokens and he can have his neck.\"",
+    "options": [
+     {
+      "text": "I will see to the wolves.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('lr_stag', 20)"
+      ]
+     },
+     {
+      "text": "Why not shoot them yourselves?",
+      "to": "shoot",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Think about it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "shoot": {
+    "text": "\"They've got to eat too,\" says Ilka. \"If I start deciding who does, where do I stop? You're not from here. You can be unfair and go home.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "work",
+      "any": true
+     }
+    ]
+   },
+   "wolves": {
+    "text": "\"They'll be on the far side of the stone. They let you see one. It's the others you want to look for.\"",
+    "options": [
+     {
+      "text": "I am going.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wolves_done": {
+    "text": "\"I heard,\" says Ilka. She has something over her shoulder in a potato sack, and it sticks out at both ends. \"Here. Mind the points. Tell him they came off a wall somewhere, that kind likes it better if there was another wall before.\"\n\nThey are white. They weigh almost nothing. \"There's one thing for it,\" she says, and gives you an acorn. \"There were four of them, and they've got to eat too. Go and put that where the big one fell.\"",
+    "options": [
+     {
+      "text": "[Plant it. Take the antlers.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('lr_antlers_shed', 1)",
+       "karma_add(3)",
+       "rep_add('roots', 8)",
+       "set_flag('lr_wolf_tree')",
+       "quest_set('lr_stag', 30)"
+      ]
+     },
+     {
+      "text": "[Take the antlers.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('lr_antlers_shed', 1)",
+       "rep_add('roots', 4)",
+       "quest_set('lr_stag', 30)"
+      ]
+     }
+    ]
+   },
+   "after": {
+    "text": [
+     {
+      "if": "flag('lr_wolf_tree')",
+      "text": "There is a new tin label at the edge of the ring. It says WOLF. Beside it, in the wet ground, are the prints of a very large deer, who seems to have stood there for some time."
+     },
+     {
+      "text": "\"He was round last night,\" says Ilka. \"All of them. He's walking again.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "dead": {
+    "text": "She has put down the hoe. She stands at the edge of the ring with her arms hanging and counts the trees under her breath. When she gets to the end she goes back to the beginning.\n\n\"Somebody has to,\" says Ilka. She doesn't look at you. \"Go away now. I'll come and find you when I have got a place free.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "lr_klotz": {
+  "name": "Severin Klotz",
+  "portrait": "m_merchant",
+  "start": [
+   {
+    "if": "quest('lr_paper') == 110",
+    "to": "after_box"
+   },
+   {
+    "if": "quest('lr_paper') >= 100",
+    "to": "after"
+   },
+   {
+    "if": "has_item('lr_edition')",
+    "to": "back"
+   },
+   {
+    "if": "quest('lr_paper') >= 10",
+    "to": "wait"
+   },
+   {
+    "if": "not flag('lr_klotz_met')",
+    "to": "first"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Klotz. *Klotz and Sons*, wholesale, since before,\" says a well-fed man in a very old and very good coat. He taps the brass on his shop sign when he says *before*, and it is worn bright there. \"You'll know the name. When the lights went out, everybody who could ran to the shelters. We stayed. My great-grandfather stood at the door of the warehouse and handed out the flour. By the sack. It is in the school book.\"\n\nHe waits for you to know it.\n\n\"I have a small matter that needs somebody fast.\"",
+    "options": [
+     {
+      "text": "Go on.",
+      "to": "job",
+      "any": true
+     },
+     {
+      "text": "I have flour.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lr_klotz_met')"
+    ]
+   },
+   "hub": {
+    "text": "Klotz strokes the lapel of the good coat with his thumb. It is what he does instead of whistling.",
+    "options": [
+     {
+      "text": "What was the small matter?",
+      "to": "job",
+      "any": true
+     },
+     {
+      "text": "Nothing.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "job": {
+    "text": "\"There is a newspaper office in Sankt Gereon. The Merkur. They have an edition on the presses there that never went out: the sixth of November 2073. A collector would want that. I am a collector.\" He gives the word a good deal of air. \"I hear somebody from the Archive has been asking after it as well. I should like to be first.\"\n\n\"Two hundred. One copy, clean. And if it is a *bundle*, then I would like the others not to exist.\"",
+    "options": [
+     {
+      "text": "One copy, two hundred. Agreed.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('lr_paper', 10)",
+       "discover('druckhaus_merkur')"
+      ]
+     },
+     {
+      "text": "What is in it that you do not want read?",
+      "to": "ask",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Not today.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ask": {
+    "text": "\"In it?\" The thumb has stopped. \"Nothing is in it. It's a newspaper.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "job",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "\"The Merkur,\" says Klotz. \"In the old quarter of Sankt Gereon. Down where the vans were loaded, I should think.\" The thumb goes along the lapel. \"You needn't read it. They're very dull.\"",
+    "options": [
+     {
+      "text": "Of course.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "back": {
+    "text": "He has seen what you have under your arm. He draws the curtain of the shop, and then he goes back and draws it properly.\n\n\"Well,\" says Severin Klotz. \"Did you read it?\"",
+    "options": [
+     {
+      "text": "No. Two hundred.",
+      "to": "sold",
+      "any": true
+     },
+     {
+      "text": "Page seven. Klotz, H., wholesale, wife and two sons. Withdrawn.",
+      "to": "truth",
+      "any": true,
+      "if": "flag('lr_paper_read')"
+     },
+     {
+      "text": "I have not decided what to do with it.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "sold": {
+    "text": "He pays. His hand isn't quite steady, so that he pays you ten too many and then has to ask for them back. Through the gap in the curtain you see him go straight to the stove.\n\nOn the way out you look at the sign. *Klotz and Sons. We stayed.*",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('lr_edition', 1)",
+     "quest_set('lr_paper', 100)"
+    ]
+   },
+   "truth": {
+    "text": "For a while there's only the stove.\n\n\"The bodies were in the bedroom,\" says Klotz. \"All four. In their good clothes, with their eyes open. They'd gone... *wherever* it was. They had paid for it. It was the driver who found them.\"\n\n\"He'd come about his wages. He had the keys. There were two hundred people outside the warehouse, and he thought: somebody will have to open that. So he took a coat off the hook, because he thought they would never listen to a driver.\" He looks down at his lapel. \"He was a very good Klotz. He was better at it than the other one. We don't even know what he was called.\"",
+    "options": [
+     {
+      "text": "Then print that. It is a better story.",
+      "to": "better",
+      "any": true,
+      "skill": [
+       "persuasion",
+       50
+      ],
+      "fail": "better_no"
+     },
+     {
+      "text": "Three hundred and fifty, and I never read page seven.",
+      "to": "dear",
+      "any": true
+     },
+     {
+      "text": "Two hundred, as agreed. It is nobody's business.",
+      "to": "sold",
+      "any": true
+     },
+     {
+      "text": "[Take the paper and go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lr_klotz_told')"
+    ]
+   },
+   "better_no": {
+    "text": "\"It's a better *story*,\" says Klotz. \"I sell flour. People buy it because of a man at a door. They won't buy it from a man in somebody else's coat.\"",
+    "options": [
+     {
+      "text": "Three hundred and fifty, and I never read page seven.",
+      "to": "dear",
+      "any": true
+     },
+     {
+      "text": "Two hundred, as agreed.",
+      "to": "sold",
+      "any": true
+     },
+     {
+      "text": "[Take the paper and go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "better": {
+    "text": "He does not answer for so long that you think he hasn't understood. Then he takes off the coat. Without it he is quite a small man.\n\nHe turns the collar out. There is a name tape sewn in there, KLOTZ, H.; and under it, a long time ago, in indelible pencil, somebody has written: *borrowed. A. Rehm.*\n\n\"I've had it cleaned eleven times,\" says Severin. \"I never looked.\"\n\nHe pays you the two hundred, and then he asks you to hold the ladder.",
+    "options": [
+     {
+      "text": "[Hold the ladder.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('lr_edition', 1)",
+     "set_flag('lr_rehm')",
+     "karma_add(3)",
+     "rep_add('free_cities', 3)",
+     "quest_set('lr_paper', 105)"
+    ]
+   },
+   "dear": {
+    "text": "\"Ah,\" says Klotz. He seems almost relieved: he is back in a trade he knows. He counts it out. \"You know, I'd have thought better of you,\" he adds. \"But then I would have had to think what to do.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('lr_edition', 1)",
+     "give('coin', 150)",
+     "karma_add(-3)",
+     "quest_set('lr_paper', 100)"
+    ]
+   },
+   "after": {
+    "text": [
+     {
+      "if": "flag('lr_rehm')",
+      "text": "The sign is new. The paint is still a little tacky. *Rehm, called Klotz. Flour.* Underneath, smaller: *We stayed. He did.*\n\n\"They buy more,\" says Severin, bewildered. \"They come in and tell me what *they've* got hanging in the wardrobe.\""
+     },
+     {
+      "text": "\"Dull, wasn't it?\" says Klotz. The thumb goes along the lapel. \"I said so.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Nod.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after_box": {
+    "text": "The shutters are down. Somebody has written on them in chalk, not unkindly: WHO STAYED THEN? Severin Klotz sits on the step in his shirt.\n\n\"I'd have told them,\" he says. \"I was always going to tell them. I only wanted to be old first.\"",
+    "options": [
+     {
+      "text": "[Leave him.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "lr_bundle": {
+  "name": "Bundle for the early vans",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('lr_got_edition')",
+    "to": "rest"
+   },
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "look": {
+    "text": "Forty copies, tied with string, on a trolley with a card on it: EARLY VANS. They were never collected. The top one has gone the colour of tea; the ones below it are as white as on the night.\n\n*Merkur. Thursday morning, 6 November 2073. NO CAUSE FOR CONCERN, SAYS MINISTER.*",
+    "options": [
+     {
+      "text": "[Take a clean copy.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('lr_edition', 1)",
+       "set_flag('lr_got_edition')",
+       "quest_set('lr_paper', 20)"
+      ]
+     },
+     {
+      "text": "[Take a clean copy and burn the others.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('lr_edition', 1)",
+       "set_flag('lr_got_edition')",
+       "set_flag('lr_bundle_burnt')",
+       "quest_set('lr_paper', 20)"
+      ]
+     },
+     {
+      "text": "[Leave them.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "rest": {
+    "text": [
+     {
+      "if": "flag('lr_bundle_burnt')",
+      "text": "Ash, in the shape of a bundle. If you touched it, it would stop being one."
+     },
+     {
+      "text": "Thirty-nine copies for the early vans."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "lr_box": {
+  "name": "Newspaper box",
+  "portrait": "",
+  "start": [
+   {
+    "if": "quest('lr_paper') == 110",
+    "to": "full"
+   },
+   {
+    "if": "has_item('lr_edition') and quest('lr_paper') == 20",
+    "to": "put"
+   },
+   {
+    "to": "empty"
+   }
+  ],
+  "nodes": {
+   "empty": {
+    "text": "An enamelled newspaper box, older than the walls of the town. The window is clean: somebody wipes it, out of habit. There is nothing in it. A coin is still stuck in the slot.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "put": {
+    "text": "An enamelled newspaper box, older than the walls of the town. The window is clean. It is exactly the size of a front page.\n\nThe list would fit too, if one opened the paper at page five and turned it out.",
+    "options": [
+     {
+      "text": "[Put the edition in the window, page seven outwards.]",
+      "to": "done",
+      "any": true,
+      "if": "flag('lr_paper_read')"
+     },
+     {
+      "text": "[Put the edition in the window.]",
+      "to": "done",
+      "any": true,
+      "if": "not flag('lr_paper_read')"
+     },
+     {
+      "text": "[Keep it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "done": {
+    "text": "The flap falls shut. It makes a sound that nobody in this street has ever heard, and yet two people turn their heads as if they had been waiting for it.\n\nBy the time you are at the well, there are six of them. By the evening there is a queue. They read it with a finger on the glass. Somebody finds a judge. Somebody finds the family that owned the bridge. Somebody says, quite quietly: *Klotz*.",
+    "options": [
+     {
+      "text": "[Leave it to them.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('lr_edition', 1)",
+     "quest_set('lr_paper', 110)"
+    ]
+   },
+   "full": {
+    "text": "There's a grease mark on the glass at the height of a finger. It runs down the names and stops at page seven. Eleven thousand four hundred were given a place. Nobody in the queue has found a relation among them, and it seems to cheer them up.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "lr_anton": {
+  "name": "Anton Reiser",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "if": "quest('lr_fruit') == 110",
+    "to": "after_truth"
+   },
+   {
+    "if": "quest('lr_fruit') == 100",
+    "to": "after"
+   },
+   {
+    "if": "quest('lr_fruit') >= 120 or quest_failed('lr_fruit')",
+    "to": "lost"
+   },
+   {
+    "if": "quest('lr_fruit') >= 20 and guest('lr_luise')",
+    "to": "back"
+   },
+   {
+    "if": "quest('lr_fruit') == 10",
+    "to": "wait"
+   },
+   {
+    "if": "not flag('lr_anton_met')",
+    "to": "first"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Do you know the red fruit?\" asks a man before you have quite got level with him. He is about thirty, and he has been crying or drinking or both, and has washed his face since. \"No. Nobody does here. It doesn't come this far, it doesn't keep.\"\n\nHe has a letter. It's been opened and folded so often that it has come apart into four letters.\n\n\"My sister writes that it is very beautiful there. She writes it every time. In the same *words*.\"",
+    "options": [
+     {
+      "text": "Where is your sister?",
+      "to": "where",
+      "any": true
+     },
+     {
+      "text": "Lucky her.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lr_anton_met')"
+    ]
+   },
+   "hub": {
+    "text": "Anton Reiser holds the four pieces of the letter together with his thumb and pretends to be reading it.",
+    "options": [
+     {
+      "text": "Where is your sister?",
+      "to": "where",
+      "any": true
+     },
+     {
+      "text": "Not now.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "where": {
+    "text": "\"Kelterhof. In the Red Orchard. They call themselves the Sweet Communion. They eat the fruit and nothing else, and they're so *kind*. They had a table on the market here last autumn. Anybody could sit down. Luise sat down.\"\n\nHe looks at the place on the square where the table must have been.\n\n\"They let you visit. They don't mind at all if you visit. I haven't met anybody who came back from visiting.\"",
+    "options": [
+     {
+      "text": "What do you want me to do?",
+      "to": "job",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lr_anton_where')",
+     "discover('kelterhof')"
+    ]
+   },
+   "job": {
+    "text": "\"Bring her here. Even if she doesn't want to. She won't want to.\" It comes very fast. \"Two hundred and thirty. I've sold the shop. Don't eat anything. Don't let her bring any with her, or do; I don't know. They say it is worst about the fifth day.\"",
+    "options": [
+     {
+      "text": "I will get her.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('lr_fruit', 10)"
+      ]
+     },
+     {
+      "text": "How did she come to sit down at that table?",
+      "to": "how",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Not today.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "how": {
+    "text": "\"She was hungry,\" says Anton. He says it to the letter.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "job",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lr_anton_odd')"
+    ]
+   },
+   "wait": {
+    "text": "\"Kelterhof,\" says Anton. \"There's a wall and a gate, and the gate is open. That's how you know it.\"",
+    "options": [
+     {
+      "text": "I am going.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "back": {
+    "text": "He comes across the square at a run, and three steps away he stops as if there were a rope.\n\nLuise looks at him. She has some colour in her face that isn't fruit. \"You've got thin,\" she says to her brother.\n\n\"Two hundred and thirty,\" Anton says to you. He is holding it out. He doesn't seem able to look anywhere else.",
+    "options": [
+     {
+      "text": "[Take the money.] She is all yours.",
+      "to": "sold",
+      "any": true
+     },
+     {
+      "text": "She told me about the sixty tokens, Anton.",
+      "to": "truth",
+      "any": true,
+      "if": "flag('lr_sixty')"
+     }
+    ]
+   },
+   "sold": {
+    "text": "He takes her bag. He takes her arm. He is talking the whole time, about a room, about soup. Over his shoulder Luise looks back at you, quite calmly, like somebody on a train looking at a platform.\n\nYou count the money. It is right.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "guest_leave('lr_luise')",
+     "quest_set('lr_fruit', 100)"
+    ]
+   },
+   "truth": {
+    "text": "The money stays where it is, in the air.\n\n\"They gave sixty for everybody who sat down,\" says Anton at last. \"There was rent. I thought, it's one supper. I told her it was a supper.\" His mouth goes on for a moment without him. \"I thought she'd be back for *breakfast*.\"\n\n\"I know,\" says Luise. \"You said. In every letter. I couldn't write back that I knew, they read them.\"\n\nShe picks up her own bag.\n\n\"I am going to sleep at the inn,\" she tells him. \"For some time. You can come and have breakfast. We'll see how many of those it takes.\"",
+    "options": [
+     {
+      "text": "[Take a hundred and fifty. Leave him the rest for breakfast.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "guest_leave('lr_luise')",
+     "quest_set('lr_fruit', 110)"
+    ]
+   },
+   "after": {
+    "text": "\"She doesn't talk much,\" says Anton. \"She is eating. She's eating *bread*.\" He rubs his face. \"She puts the key on the outside of her door at night. I don't know if that's for her or for me.\"",
+    "options": [
+     {
+      "text": "[Leave him.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after_truth": {
+    "text": "\"Nineteen,\" says Anton. He is holding a paper bag with rolls in it. \"She said good morning today. She said it as if it was one.\"",
+    "options": [
+     {
+      "text": "[Leave him.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "lost": {
+    "text": "He has got a new letter. He doesn't unfold it.\n\n\"It is very beautiful there,\" says Anton Reiser.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "lr_adelheid": {
+  "name": "Mother Adelheid",
+  "portrait": "f_cultist",
+  "start": [
+   {
+    "if": "quest('lr_fruit') >= 20",
+    "to": "after"
+   },
+   {
+    "if": "flag('lr_adel_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "There is a long table under the trees, and it is laid. There is a place laid for you. It has a card with nothing on it yet.\n\n\"Sit, sit,\" says a woman with a red mouth and the kindest eyes you have seen since Eisenheim. \"You've walked so far. You needn't tell us anything. Just eat something.\"\n\nThe fruit is the size of a fist and the colour of the inside of a lip. The smell goes straight past the nose to somewhere at the back of the knees.",
+    "options": [
+     {
+      "text": "I am here for Luise Reiser.",
+      "to": "hub",
+      "any": true
+     },
+     {
+      "text": "[Sit down. Eat.]",
+      "to": "eat",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lr_adel_met')"
+    ]
+   },
+   "hub": {
+    "text": "\"Luise is so happy here,\" says Mother Adelheid. \"Aren't you, Luise?\" A young woman further down the table smiles. It is a perfectly good smile. It simply arrives a little late.",
+    "options": [
+     {
+      "text": "Then she can come and tell her brother so.",
+      "to": "visit",
+      "any": true,
+      "skill": [
+       "persuasion",
+       45
+      ],
+      "fail": "visit_no"
+     },
+     {
+      "text": "What would it cost? (100 tokens)",
+      "to": "buy",
+      "any": true,
+      "if": "money() >= 100",
+      "do": [
+       "pay(100)"
+      ]
+     },
+     {
+      "text": "If I eat one, may she walk with me as far as the gate?",
+      "to": "eat",
+      "any": true
+     },
+     {
+      "text": "I will take her with me. Now.",
+      "to": "fight",
+      "any": true,
+      "do": [
+       "set_hostile('lr_sweet')",
+       "start_combat('lr_sweet')"
+      ]
+     },
+     {
+      "text": "[Stand up.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "visit_no": {
+    "text": "\"But he can come here,\" says Mother Adelheid. \"We've a place laid for him. We always have.\" And there is, too.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "visit": {
+    "text": "Mother Adelheid tilts her head. She has met anger, and money, and tears, and has fed all of them. This is a manner of asking she hasn't got a place laid for.\n\n\"Of course,\" she says slowly. \"Of *course* she may visit. They always come home.\" She puts three fruits in a little basket, wraps them in a cloth and gives it to you, not to her. \"For about the fifth day. You'll be glad of it. Everybody is.\"",
+    "options": [
+     {
+      "text": "Luise. Get your things.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('lr_red_fruit', 3)",
+     "set_flag('lr_luise_free')",
+     "quest_set('lr_fruit', 20)",
+     "guest_join('lr_luise', 'lr_fruit')"
+    ]
+   },
+   "buy": {
+    "text": "\"A gift?\" says Mother Adelheid. \"For the table? How lovely.\" The hundred tokens go into an apron and are not spoken of. \"Luise, you may see our friend to the road. As far as you like, dear.\" She puts three fruits in a little basket and gives it to you. \"For about the fifth day.\"",
+    "options": [
+     {
+      "text": "Luise. Get your things.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('lr_red_fruit', 3)",
+     "set_flag('lr_luise_free')",
+     "quest_set('lr_fruit', 20)",
+     "guest_join('lr_luise', 'lr_fruit')"
+    ]
+   },
+   "eat": {
+    "text": "It isn't sweet. You were ready for sweet. It tastes the way a kitchen sounded when you were small and in bed and somebody was still up.\n\nWhen you look round it is later. There's juice on your cuffs. Down the table everybody is smiling at you, and they have got it exactly right.\n\n\"*There*,\" says Mother Adelheid tenderly. She is writing something on the card. \"See our friend to the gate, Luise. They will both be back.\"",
+    "options": [
+     {
+      "text": "[Get up. It takes two tries.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "add_num('red_fruit_eaten', 1)",
+     "add_time(4)",
+     "rads(80)",
+     "feed(60)",
+     "give('lr_red_fruit', 3)",
+     "set_flag('lr_luise_free')",
+     "quest_set('lr_fruit', 20)",
+     "guest_join('lr_luise', 'lr_fruit')"
+    ]
+   },
+   "fight": {
+    "text": "Nobody gets up in a hurry. They fold their napkins first. \"Oh, my dear,\" says Mother Adelheid. \"You're *hungry*.\"",
+    "options": [
+     {
+      "text": "[Get up from the table.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": "\"They all come home,\" says Mother Adelheid. There is still a place laid.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "lr_guestman": {
+  "name": "Guest of the Table",
+  "portrait": "f_cultist",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": "\"It's very beautiful here,\" says the guest. The lips are a deep, wet red. There are pips on the plate, laid out in rows of seven.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "lr_luise": {
+  "name": "Luise Reiser",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "quest('lr_fruit') == 110",
+    "to": "free"
+   },
+   {
+    "if": "quest('lr_fruit') == 100",
+    "to": "quiet"
+   },
+   {
+    "if": "quest('lr_fruit') == 25",
+    "to": "fifth"
+   },
+   {
+    "if": "guest('lr_luise')",
+    "to": "road"
+   },
+   {
+    "if": "quest('lr_fruit') == 10 and flag('lr_adel_met') and not alive('lr_adelheid')",
+    "to": "alone"
+   },
+   {
+    "to": "table"
+   }
+  ],
+  "nodes": {
+   "table": {
+    "text": "\"It's very beautiful here,\" says Luise Reiser. Under the table, where nobody else can see, her left hand has closed on your sleeve.",
+    "options": [
+     {
+      "text": "[Speak to the woman at the head of the table.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "alone": {
+    "text": "She is still sitting at her place. Everybody else has gone from the table, one way or another. She's lined up the pips on her plate, and now she sweeps them off with the side of her hand.\n\n\"Did Anton send you?\" asks Luise. \"Did he say why?\"",
+    "options": [
+     {
+      "text": "Get your things.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lr_luise_free')",
+     "quest_set('lr_fruit', 20)",
+     "guest_join('lr_luise', 'lr_fruit')"
+    ]
+   },
+   "road": {
+    "text": [
+     {
+      "if": "flag('lr_l_calm')",
+      "text": "\"It's still there,\" says Luise. \"It's like a neighbour playing the piano. One can live next door to it.\""
+     },
+     {
+      "text": "Luise walks as if the ground were a long way down. Now and then she stops and smells her own hands."
+     }
+    ],
+    "options": [
+     {
+      "text": "Tell me about your brother.",
+      "to": "brother",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "How are you?",
+      "to": "how",
+      "any": true
+     },
+     {
+      "text": "Let's go on.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "how": {
+    "text": "\"I keep thinking somebody's called me to supper,\" says Luise. \"It is so *kind*, the way they call. If I start walking the wrong way, will you say something rude to me? They were never rude there. I believe it would help.\"",
+    "options": [
+     {
+      "text": "You walk like a duck.",
+      "to": "duck",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "I will.",
+      "to": "road",
+      "any": true
+     }
+    ]
+   },
+   "duck": {
+    "text": "She laughs. It sounds rusty, and it surprises both of you. \"Again tomorrow, please,\" says Luise.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "road",
+      "any": true
+     }
+    ],
+    "do": [
+     "add_num('lr_rude', 1)"
+    ]
+   },
+   "brother": {
+    "text": "\"Anton? He counts things. He'd count the peas.\" She walks a while.\n\n\"They pay sixty tokens to whoever brings somebody to the table. It's in their book. I saw the page: *Reiser, L. Brought by Reiser, A.* He'd signed for it.\" There isn't any anger in it. She has had a whole winter to look for some. \"He thought it was one supper. He *is* like that. Don't tell him that I know. Or do. I haven't decided.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "road",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lr_sixty')"
+    ]
+   },
+   "fifth": {
+    "text": "It is the fifth night. Luise has packed. She's sitting on her bag with her back to you and her face to the south, and she is rocking a very little, like somebody on a boat.\n\n\"I'm going home,\" she says. \"You've been very kind. It is very beautiful there.\"",
+    "options": [
+     {
+      "text": "[Give her one of the fruits.]",
+      "to": "gave",
+      "any": true,
+      "if": "has_item('lr_red_fruit')"
+     },
+     {
+      "text": "You walk like a duck, your brother counts peas, and you are sitting on my supper.",
+      "to": "rude",
+      "any": true,
+      "if": "num('lr_rude') >= 1"
+     },
+     {
+      "text": "[Boil water. Sit with her. Talk until it is light.]",
+      "to": "sat",
+      "any": true,
+      "skill": [
+       "medicine",
+       40
+      ],
+      "fail": "sat_no"
+     },
+     {
+      "text": "[Tie her hands.]",
+      "to": "tied",
+      "any": true
+     },
+     {
+      "text": "Then go.",
+      "to": "gone",
+      "any": true
+     }
+    ]
+   },
+   "gave": {
+    "text": "She eats it with her eyes shut, down to the stalk. It takes her a long time. When she's done she wipes her chin and looks at the cloth.\n\n\"There,\" says Luise. \"Now I hate you too. That will do till Kreuzweg.\"",
+    "options": [
+     {
+      "text": "[Pack up the camp.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('lr_red_fruit', 1)",
+     "set_flag('lr_l_calm')",
+     "quest_set('lr_fruit', 28)"
+    ]
+   },
+   "rude": {
+    "text": "For a moment nothing happens. Then her shoulders begin to shake, and it is quite a while before you can tell which kind it is.\n\n\"A *duck*,\" says Luise. She's crying, and she has got hold of your sleeve again, the way she had under the table. \"Say another one.\"\n\nIt takes till morning. You are both hoarse, and you've used up everything you know about her nose.",
+    "options": [
+     {
+      "text": "[Pack up the camp.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lr_l_calm')",
+     "karma_add(2)",
+     "xp(80)",
+     "quest_set('lr_fruit', 28)"
+    ]
+   },
+   "sat": {
+    "text": "Hot water, salt, a blanket. You know roughly what the body does when it wants something: first it asks, then it lies. You tell her in advance what it is going to say next, and each time it does, she looks at you as if you'd done a card trick.\n\nToward five it runs out of ideas.",
+    "options": [
+     {
+      "text": "[Pack up the camp.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('lr_l_calm')",
+     "karma_add(1)",
+     "xp(80)",
+     "quest_set('lr_fruit', 28)"
+    ]
+   },
+   "sat_no": {
+    "text": "You talk. You think you are doing rather well. Then you notice that she's been answering you for some time in the voice of the woman at the head of the table.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "fifth",
+      "any": true
+     }
+    ]
+   },
+   "tied": {
+    "text": "She lets you do it. She even holds her wrists together, which makes it worse.\n\n\"They never tied anybody,\" says Luise. She doesn't say anything else until the next evening.",
+    "options": [
+     {
+      "text": "[Pack up the camp.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "karma_add(-1)",
+     "set_flag('lr_l_calm')",
+     "quest_set('lr_fruit', 28)"
+    ]
+   },
+   "gone": {
+    "text": "She thanks you. She shakes your hand, even. Then she walks off to the south with her bag, and she doesn't walk as if the ground were far down any longer. She walks as if somebody had called her to supper.",
+    "options": [
+     {
+      "text": "[Watch her go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('lr_fruit', 120)"
+    ]
+   },
+   "free": {
+    "text": "\"Greta gave me the room over the kitchen,\" says Luise. \"It smells of onions. It is *wonderful*. Nobody could be holy in there.\"",
+    "options": [
+     {
+      "text": "You still walk like a duck.",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "quiet": {
+    "text": "\"Thank you for bringing me,\" says Luise Reiser. It's a perfectly good smile. It arrives a little late.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ }
+}

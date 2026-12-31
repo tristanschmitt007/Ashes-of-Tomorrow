@@ -208,6 +208,11 @@ func grant_mut(id: String) -> bool: return learn_mutation(player, id)
 func add_companion(id: String) -> void: comp_lib().recruit(id)
 func remove_companion(id: String) -> void: comp_lib().dismiss(id)
 func loyalty(id: String, n := 0) -> int: return comp_lib().loyalty(id, n)
+# Guests (scripts/world/ext/longroad.gd): somebody the party brings from one place to another.
+func _road(): return load("res://scripts/world/ext/longroad.gd")
+func guest(id: String) -> bool: return _road().guest(id)
+func guest_join(id: String, quest_id: String) -> void: _road().guest_join(id, quest_id)
+func guest_leave(id: String, stay := true) -> void: _road().guest_leave(id, stay)
 func goto_map(map_id: String, spawn := "default") -> void: request.emit("map", {"map": map_id, "spawn": spawn})
 func world_map() -> void: request.emit("worldmap", null)
 func barter(merchant_id := "") -> void: request.emit("barter", merchant_id)
@@ -276,7 +281,7 @@ func make_char(tpl_id: String) -> Dictionary:
 	var c := {"id": tpl_id, "tpl": tpl_id, "name": t.get("name", tpl_id), "level": int(t.get("level", 1)), "attrs": {}, "skills": t.get("skills", {}).duplicate(),
 		"inv": [], "eq": {}, "statuses": {}, "muts": {}, "perks": t.get("perks", {}).duplicate(), "traits": [], "team": t.get("team", "neutral"), "rad": 0.0}
 	for a in Rules.ATTRS: c["attrs"][a] = int(t.get("attrs", {}).get(a, 5))
-	for k in ["hp_max", "ap_max", "ac_base", "natural", "mods", "flags", "sprite", "portrait", "hair", "hair_color", "ai", "xp", "tags", "sfx", "dialogue", "barter", "scale", "light", "morale", "boss", "tint", "brain", "wild", "prey"]:
+	for k in ["hp_max", "ap_max", "ac_base", "natural", "mods", "flags", "sprite", "portrait", "hair", "hair_color", "ai", "xp", "tags", "sfx", "dialogue", "barter", "scale", "pale", "light", "morale", "boss", "tint", "brain", "wild", "prey"]:
 		if t.has(k): c[k] = t[k].duplicate(true) if (t[k] is Dictionary or t[k] is Array) else t[k]
 	for m in t.get("muts", []): c["muts"][m] = {"lvl": 1, "active": true, "spec": ""}
 	var eq: Dictionary = t.get("eq", {})

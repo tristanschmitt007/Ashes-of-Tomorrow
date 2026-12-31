@@ -883,3 +883,22 @@ fights; fights count hexes and action points as before.
 - **To see it:** `tools/shot.sh out.png --map=registry --at=22,60 --day=40 --zoom=1.0`, with `--pre="add_num('reg_end',1)"` for the hall afterwards.
 - **Test:** `t_registry` (107 checks): every room can be walked to, every argument, each of the four ways past the ushers, all nine decisions with
   their people and the way up to the ending. `t_playthrough` goes the whole way once.
+
+## 26. The long road (paid work far from home)
+
+Six jobs that pay in tokens and lead to strange places a long way off: `lr_well` (bring Hedwig Amsel to the glass village), `lr_train` (relieve a guard
+that has waited sixty years under Heath Halt), `lr_cage` (hunt what rides the cage of the Zeche Morgenstern), `lr_stag` (the antlers of the White
+Stag, or not), `lr_paper` (a bundle of newspapers from Druckhaus Merkur) and `lr_fruit` (Luise from Kelterhof wants to be brought away). Four are taken
+in Kreuzweg, two at the Last Litre. Each can end two to four ways, with different pay.
+
+- **Files:** `data/quests/longroad.json`, `data/dialogues/longroad.json`, `data/actors/longroad.json`, `data/items/longroad.json`,
+  `data/map_adds/longroad.json` (who offers the work), `data/longroad.json` (who and what waits at the places), `scripts/world/ext/longroad.gd`.
+- **Places that are generated when first visited** cannot be furnished by hand, so an entry says how far from the entrance (`near`, `mid`, `far`)
+  or beside what (`by`) it belongs, on which level (`-1` = the deepest) and when (`if`, `gone`). It is put there once and saved with the map.
+- **Guests** (`guest_join`, `guest_leave`, `guest`) walk with the party beside the two companions, keep out of a fight and cannot be sent home. When one
+  dies the quest goes to the stage named under `guests`.
+- **Ground of their own:** a location in `data/locations/world.json` may name a `"biome"` other than that of its region; Glasdorf has `glassfield`
+  (sand fused to glass, `tools/art_biome_floors.py glass_ground`), Heath Halt `heath`. The painted world map shows it after `tools/art_worldmap.py`.
+- **White animals:** `"pale": 0..1` in `data/actors` takes the brown out of a sheet (`shaders/pale.gdshader`), used by the White Stag.
+- **Test:** `t_longroad` (20 scenarios, about 1,900 checks) plays every job through the real dialogue window along each way it can end.
+- **To see it:** `tools/shot.sh out.png --site=heath_halt --level=last --who=lr_kranich:2,3 --day=4 --hour=12 --pre="quest_set('lr_train', 10)"`.

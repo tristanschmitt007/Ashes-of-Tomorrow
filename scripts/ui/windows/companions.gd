@@ -144,7 +144,7 @@ func _refresh() -> void:
 func _draw_left() -> void:
 	_clear(_left)
 	var party := _party()
-	_left.add_child(_head("WITH YOU  %d / %d" % [party.size(), int(_lib.MAX_PARTY)]))
+	_left.add_child(_head("WITH YOU  %d / %d" % [party.filter(func(o): return String(o.get("guest", "")) == "").size(), int(_lib.MAX_PARTY)]))
 	if party.is_empty():
 		var l := UI.label("Nobody walks with you.", 16, UI.GREEN_DIM)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -206,6 +206,7 @@ func _draw_mid() -> void:
 	hbar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	hb.add_child(hbar)
 	tv.add_child(hb)
+	var guest: String = String(c.get("guest", ""))      # somebody who is only being brought to a place (ext/longroad.gd)
 	var loy := int(c.get("loyalty", 50))
 	var lb := UI.hbox(8)
 	lb.add_child(UI.label("LOYALTY %3d  %s" % [loy, String(_lib.loyalty_word(loy))], 15, UI.RED if loy <= 25 else UI.GREEN))
@@ -213,7 +214,8 @@ func _draw_mid() -> void:
 	lbar.max_value = 100; lbar.value = loy
 	lbar.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	lb.add_child(lbar)
-	tv.add_child(lb)
+	if guest == "": tv.add_child(lb)
+	else: tv.add_child(UI.label("You are bringing them along.", 15, UI.AMBER))
 	top.add_child(tv)
 	_mid.add_child(top)
 	if String(c.get("desc", DB.actors.get(id, {}).get("desc", ""))) != "":
@@ -226,6 +228,17 @@ func _draw_mid() -> void:
 		if String(r.get("state", "")) == "home": txt += " Go there and ask, and they will walk with you again."
 		_mid.add_child(UI.rich(UI.col(txt, UI.AMBER), 16))
 		_quest_block(m)
+		return
+	if guest != "":
+		_mid.add_child(UI.rich(UI.col("Does not fight, takes no orders and does not count as one of your two. In a fight they run and hide: keep yourself between them and the trouble. If they die, the matter is lost.", UI.GREEN_DIM), 15))
+		_mid.add_child(_head("ON THE ROAD"))
+		var gr := UI.hbox(6)
+		gr.add_child(UI.button("FOLLOW ME" if _lib.is_waiting(c) else "WAIT HERE", toggle_wait, 150, "They stay where they stand until you come back for them."))
+		var gt := UI.button("TALK", talk, 110, "Speak with %s." % String(c.get("name", id)))
+		gt.disabled = _actor(id) == null
+		gr.add_child(gt)
+		_mid.add_child(gr)
+		_quest_block({"quest": guest, "name_of": "guest"})
 		return
 	# --- orders
 	_mid.add_child(_head("ORDERS IN A FIGHT"))
@@ -279,7 +292,7 @@ func _quest_block(m: Dictionary) -> void:
 	if qid == "" or G.quest(qid) <= 0: return
 	var q: Dictionary = G.state["quests"].get(qid, {})
 	var qd: Dictionary = DB.quests.get(qid, {})
-	_mid.add_child(_head("PERSONAL MATTER"))
+	_mid.add_child(_head("PERSONAL MATTER" if not m.has("name_of") else "THE MATTER"))
 	var st := "done" if q.get("done", false) else ("failed" if q.get("failed", false) else "open")
 	var txt := "%s  %s" % [UI.col(String(qd.get("name", qid)), UI.BRASS), UI.col("(%s)" % st, UI.GREEN_DIM)]
 	var lg: Array = q.get("log", [])

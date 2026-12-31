@@ -246,7 +246,7 @@ static func recruit(id: String) -> bool:
 	if state != "" and state != "home":
 		G.say("%s will not travel with you again." % String(DB.actors.get(id, {}).get("name", id)), "bad")
 		return false
-	if G.state["companions"].size() >= MAX_PARTY:
+	if G.state["companions"].filter(func(o): return String(o.get("guest", "")) == "").size() >= MAX_PARTY:      # guests (ext/longroad.gd) do not count
 		G.say("You cannot lead more than two companions.", "bad")
 		return false
 	var back: bool = r.get("c") is Dictionary and not (r["c"] as Dictionary).is_empty()
@@ -318,7 +318,7 @@ static func loyalty(id: String, n := 0, why := "") -> int:
 		if r is Dictionary and r.get("c") is Dictionary: return int(r["c"].get("loyalty", 0))
 		return 0
 	var before := int(c.get("loyalty", 50))
-	if n == 0: return before
+	if n == 0 or String(c.get("guest", "")) != "": return before
 	var v := clampi(before + n, 0, 100)
 	c["loyalty"] = v
 	if v == before: return v
@@ -975,7 +975,7 @@ func _after_down(a) -> void:
 	## Runs after Combat.kill has finished: with permanent death on, the companion is gone for good.
 	if not is_instance_valid(a): return
 	var c: Dictionary = a.c
-	if not c.get("perma_dead", false): return
+	if not c.get("perma_dead", false) or String(c.get("guest", "")) != "": return
 	var id := String(c.get("id", ""))
 	c.erase("companion")
 	c.erase("wait")
@@ -1059,6 +1059,9 @@ func _brain(cb: Combat, a: Actor, tok: int) -> bool:
 	st["moved"] = false
 	var hpf := _hpf(c)
 	var fl := flee_of(c)
+	if String(c.get("guest", "")) != "":              # somebody who is only being brought along keeps out of it
+		await cb._ai_flee(a, tok)
+		return true
 	if fl > 0 and hpf * 100.0 < float(fl):
 		await _self_heal(cb, a)
 		if cb._stale(a, tok): return true

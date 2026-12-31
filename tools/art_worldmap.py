@@ -148,6 +148,7 @@ def zones(z, sea, riv):
             m = json.load(open(mp))
             if not m.get("outdoor"): continue
             own = m.get("biome") or reg[l["region"]]["biome"]; r = 8
+        own = {"glassfield": "heath"}.get(own, own)                                     # country too small for a colour of its own on the map
         if own in Z: out[np.hypot(xx - l["x"], yy - l["y"]) + 2 * wob < r] = Z[own]
     out[sea] = 0
     return out, ids, rid, locs

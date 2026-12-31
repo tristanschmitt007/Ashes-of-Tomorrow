@@ -203,24 +203,32 @@ def heather_ground():
     return c * (.6 + .4 * shade(H, .34))[..., None]
 
 def glass_ground():
-    wx, wy = F(460, 1.7, 3) * 22, F(461, 1.7, 3) * 22
-    f1, f2, i = worley(N, N, 46, 462, warp=(wx, wy))
-    r = rng(463); gx, gy = r.normal(0, .07, (2, 200)); o = r.random(200)
-    e = f2 - f1
-    n = F(464, 2.3, 1, 14); m = F(465, 1.6, 4, 60)
-    t = np.clip(.3 + .5 * o[i % 200] + .16 * n + .08 * m, 0, 1)
-    c = ramp(t, [(0, (10, 18, 16)), (.4, (20, 38, 32)), (.8, (36, 66, 52)), (1, (60, 96, 74))])
-    h = n * 5 + gx[i % 200] * f1 + gy[i % 200] * f1 * .6
-    ring = np.sin(f1 * .32 + o[i % 200] * 20 + n * 2.2)                  # conchoidal ripples
-    h = h + ring * .7
-    seam = 1 - smooth(e, .8, 3.2)
-    sandc, sh_ = dirt_base(466, (70, 60, 44), (110, 96, 70), (140, 124, 92))
-    gap = np.maximum(1 - smooth(e, 1.5, 7 + 4 * F(467, 1.8, 2, 20)), smooth(F(468, 1.9, 3, 30), 1.3, 1.7))
-    s = shade(h - seam * 4, .5)
-    spec = np.clip(s - 1.22, 0, 1) ** 1.3 * .9 + np.clip(ring - .93, 0, 1) * 1.2
-    g = c * (.35 + .65 * s)[..., None] + spec[..., None] * col(150, 220, 180)
-    g = g + (seam * (1 - gap))[..., None] * col(70, 120, 96) * .5
-    return mix(g, sandc * shade(sh_, .4)[..., None], gap)
+    """one dark pane: sand and clay run together, frozen in the middle of flowing, with hairline cracks, bubbles and a film of ash"""
+    n = F(464, 2.0, 2, 10); m = F(465, 2.0, 3, 24); fine = F(467, 1.5, 20, 160)
+    H = n * 26 + m * 7 + np.sin((X + 1.7 * Y) / N * 2 * np.pi * 3 + n * 2.6 + m * .8) * 5          # the melt flowed downhill in long tongues
+    s = shade(H, .5)
+    deep = np.clip(.42 + .06 * n + .08 * F(468, 1.9, 3, 24) + .22 * (s - 1), 0, 1)
+    c = ramp(deep, [(0, (9, 13, 13)), (.45, (17, 31, 27)), (.8, (29, 54, 45)), (1, (44, 78, 63))])
+    c = c * (.72 + .28 * s)[..., None]
+    gloss = np.clip(s - 1.10, 0, 1) ** 1.4 * .42                                                      # the sky in it
+    c = c + gloss[..., None] * col(142, 176, 168)
+    wx, wy = F(460, 2.4, 2, 9) * 24, F(461, 2.4, 2, 9) * 24
+    for cells, seed, wide, amt in ((15, 462, 1.0, .60), (75, 469, .7, .34)):                          # cracks that begin and end somewhere
+        f1, f2, k = worley(N, N, cells, seed, warp=(wx, wy)); e = f2 - f1
+        run = smooth(F(seed + 40, 1.9, 2, 14), -.1 if cells < 20 else .35, .9 if cells < 20 else 1.2)
+        line = (1 - smooth(e, 0, 1.7 * wide)) * run
+        c = c * (1 - .55 * (1 - smooth(np.roll(e, (2, 2), (0, 1)), 0, 3.2 * wide)) * run)[..., None] + (line * amt)[..., None] * col(126, 164, 150)
+        r = rng(seed); o = r.random(200)
+        c = c * (1 + .10 * (o[k % 200] - .5) * run)[..., None]                                       # one side of a crack lies a little lower
+    r = rng(470)
+    for _ in range(190):                                                                              # bubbles under the surface
+        x, y = r.integers(0, N, 2); q = r.uniform(1.4, 4.6) * (1 if r.random() < .8 else 1.8); b = int(q) + 2
+        yy, xx = np.mgrid[-b:b + 1, -b:b + 1].astype(float); d = np.sqrt(xx * xx + yy * yy) / q
+        ring = np.exp(-((d - .85) / .22) ** 2) * (.45 - .55 * (xx + yy) / (2.8 * q)); g = np.ix_((y + np.arange(-b, b + 1)) % N, (x + np.arange(-b, b + 1)) % N)
+        c[g] = np.clip(c[g] + (ring * .22)[..., None] * col(150, 190, 176), 0, 1)
+    low = smooth(-n * .50 - m * .40 + .45 * F(471, 1.9, 3, 40), .35, 2.3)                              # ash and sand blown into the hollows
+    grain = F(472, .7, 90, 500); dust = ramp(np.clip(.5 + .16 * fine + .20 * grain, 0, 1), [(0, (40, 41, 38)), (1, (82, 80, 71))])
+    return mix(c, dust, np.clip(low * (.78 + .10 * fine + .12 * grain), 0, .82))
 
 def alpine_rock():
     wx, wy = F(480, 1.8, 3) * 16, F(481, 1.8, 3) * 16

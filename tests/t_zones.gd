@@ -76,6 +76,7 @@ func _places() -> void:
 			is_ = Sites.biome_id(Sites.conf(id))
 		n += 1
 		if z == "snowfield": snow.append(id)
+		if is_ == "glassfield": is_ = "heath"      # fused land is a piece of the heath (tools/art_worldmap.py)
 		if is_ != z: bad.append("%s: shown as %s, is %s" % [id, z, is_])
 	ok(n > 120 and bad.is_empty(), "all %d places lie in the country the map shows %s" % [n, bad])
 	print("       in the snow: ", snow)

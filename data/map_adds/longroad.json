@@ -1,0 +1,4 @@
+{
+ "kreuzweg": {"props": [{"prop": "handcart", "x": 14, "y": 29, "id": "lr_cart", "name": "Handcart", "desc": "It belongs to the inn."}, {"prop": "w_newsbox", "x": 33, "y": 31, "id": "lr_box", "name": "Newspaper box", "container": null, "dialogue": "lr_box", "desc": "An enamelled newspaper box. The window is clean."}], "actors": [{"tpl": "lr_hedwig", "id": "lr_hedwig", "x": 15, "y": 31, "face": 3, "if": "quest('lr_well') == 0 or quest('lr_well') == 110"}, {"tpl": "lr_zerbst", "id": "lr_zerbst", "x": 48, "y": 31, "face": 2}, {"tpl": "lr_klotz", "id": "lr_klotz", "x": 43, "y": 32, "face": 2}, {"tpl": "lr_anton", "id": "lr_anton", "x": 36, "y": 30, "face": 1}]},
+ "roadhouse": {"actors": [{"tpl": "lr_pless", "id": "lr_pless", "x": 9, "y": 21, "face": 2}, {"tpl": "lr_trude", "id": "lr_trude", "x": 23, "y": 30, "face": 3}]}
+}

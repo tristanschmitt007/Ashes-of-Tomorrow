@@ -784,7 +784,7 @@ func kill(tgt: Actor, att) -> void:
 		G.request.emit("player_dead", null)
 		return
 	if tc.get("companion", false):
-		if G.settings.get("permadeath_companions", false):
+		if G.settings.get("permadeath_companions", false) or String(tc.get("guest", "")) != "":
 			tc["perma_dead"] = true
 			G.state["companions"].erase(tc)
 			G.say("%s is gone for good." % tc["name"], "bad")

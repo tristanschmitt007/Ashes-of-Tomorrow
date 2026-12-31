@@ -17,6 +17,7 @@
   "orchard": {"close": 0.5, "rear": [["slope", 2], ["moss", 1], ["trees", 1]], "front": [["fence_wood", 4], ["trees", 1]]},
   "wasteland": {"close": 0.55, "rear": [["oed", 4], ["fence_chain", 1]], "front": [["low:oed", 3], ["fence_chain", 2]]},
   "heath": {"close": 0.45, "rear": [["oed", 3], ["trees", 1]], "front": [["low:oed", 2], ["fence_wood", 2]]},
+  "glassfield": {"close": 0.45, "rear": [["oed", 3], ["trees", 1]], "front": [["low:oed", 2], ["fence_wood", 2]]},
   "deadzone": {"close": 0.6, "rear": [["tod", 4], ["fence_chain", 1]], "front": [["low:tod", 3], ["fence_chain", 1]]},
   "ruins": {"close": 0.4, "rear": [["fence_chain", 1]], "front": [["fence_chain", 1]]},
   "overgrown": {"close": 0.45, "rear": [["moss", 1], ["fence_chain", 2], ["trees", 1]], "front": [["fence_chain", 2], ["trees", 2]]},

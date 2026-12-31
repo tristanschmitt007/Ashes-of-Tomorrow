@@ -1,0 +1,456 @@
+{
+ "lr_well": {
+  "name": "The Woman at the Well",
+  "cat": "side",
+  "giver": "Hedwig Amsel",
+  "loc": "kreuzweg",
+  "pay": "60 tokens at the start and 200 at the well",
+  "desc": "In a village of glass a woman has had her hand up for 124 years. An old glazier wants to go there and wave back, and she cannot go alone.",
+  "stages": {
+   "10": {
+    "log": "Hedwig Amsel, seventy-nine, once a glazier, has to be in Glasdorf on the Glass Heath before she dies. The woman at the well there is her grandmother's grandmother's mother, and the hand is up because she is waving at a school bus. Nobody waved back. I am to bring Hedwig to the well. She walks slowly, she does not shoot, and if she dies on the road nobody will ever do it.",
+    "obj": "Bring Hedwig Amsel to the well in Glasdorf, alive",
+    "loc": "glasdorf",
+    "mark": [
+     {
+      "prop": "lr_well",
+      "on": "s_glasdorf"
+     }
+    ]
+   },
+   "20": {
+    "log": "Somebody was there before us. Three Shardrunners have a wire round the wrist of the woman at the well. They want to sell the hand for a mantelpiece.",
+    "obj": "Deal with the people who are sawing at the woman at the well",
+    "loc": "glasdorf",
+    "xp": 60,
+    "mark": [
+     {
+      "actor": "lr_saw1"
+     }
+    ]
+   },
+   "30": {
+    "log": "Hedwig is standing in the street of glass in a brown coat. I should go to the well with her.",
+    "obj": "Stay with Hedwig at the well",
+    "loc": "glasdorf",
+    "xp": 60,
+    "mark": [
+     {
+      "prop": "lr_well",
+      "on": "s_glasdorf"
+     }
+    ]
+   },
+   "40": {
+    "log": "She waved. She meant to stay there. I asked her who would tell it, now that it has an end, and she was very cross with me. I am to bring her home to Kreuzweg.",
+    "obj": "Bring Hedwig home to Kreuzweg and speak with her there",
+    "loc": "kreuzweg",
+    "xp": 200
+   },
+   "100": {
+    "log": "Hedwig Amsel waved, and it was not much of a wave. Then she sat down by the well and told the woman there everything that had happened since. In the morning she was dead. I left her the blanket. The sewing box was beside mine, tied with a bow.",
+    "xp": 380,
+    "done": true,
+    "do": [
+     "guest_leave('lr_hedwig', false)",
+     "give('coin', 200)",
+     "karma_add(2)",
+     "deed('mercy')"
+    ]
+   },
+   "110": {
+    "log": "Hedwig Amsel is home. She sits by the west gate and tells the children about a coat, and when she comes to the end, they put their hands up.",
+    "xp": 520,
+    "done": true,
+    "do": [
+     "guest_leave('lr_hedwig')",
+     "karma_add(3)",
+     "give('coin', 260 * int(not flag('lr_well_gift')))",
+     "deed('mercy')"
+    ]
+   },
+   "120": {
+    "log": "I let them saw. The hand is on its way to Dreistrom, wrapped in a scarf. Hedwig Amsel put down her bag and walked out of the village by herself. I did not go after her.",
+    "xp": 60,
+    "done": true,
+    "do": [
+     "guest_leave('lr_hedwig', false)",
+     "give('coin', 120)",
+     "karma_add(-6)",
+     "deed('cruelty')"
+    ]
+   },
+   "190": {
+    "log": "Hedwig Amsel died on the road. In her bag there was a brown coat, cut like a child's.",
+    "failed": true
+   }
+  }
+ },
+ "lr_train": {
+  "name": "Hold Until Relieved",
+  "cat": "side",
+  "giver": "Ottmar Pless",
+  "loc": "roadhouse",
+  "pay": "320 tokens for the roll",
+  "desc": "A troop train has stood at Heath Halt since the night of the war, locked from the inside. A pensions clerk needs the roll of the men on it, so that he can close their files.",
+  "stages": {
+   "10": {
+    "log": "Assistant Clerk Pless of the Directorate's pensions office sits in the diner behind 340 files. They belong to the men of Train 88, who are neither dead nor missing but pending. The train stands at Heath Halt on the Glass Heath. He pays 320 tokens for the sergeant major's roll. A train does not stand for no reason, he says: there would have been a telegraph in the station.",
+    "obj": "Find the roll of Train 88 at Heath Halt",
+    "loc": "heath_halt",
+    "mark": [
+     {
+      "prop": "lr_telegraph",
+      "on": "s_heath_halt"
+     },
+     {
+      "actor": "lr_kranich"
+     }
+    ]
+   },
+   "20": {
+    "log": "They are still there. Sergeant Major Kranich and his men are holding until relieved, because that was the order. He has ticked every one of them off every morning for 124 years. He will not give me the roll as long as there is anybody to call.",
+    "obj": "Get the roll from Sergeant Major Kranich: with proof that he is relieved, with a voice he believes, or by force",
+    "loc": "heath_halt",
+    "xp": 80,
+    "mark": [
+     {
+      "actor": "lr_kranich"
+     }
+    ]
+   },
+   "30": {
+    "log": "I have the roll. It is an exercise book with a cloth spine.",
+    "obj": "Take the roll to Ottmar Pless at the Last Litre",
+    "loc": "roadhouse",
+    "xp": 160,
+    "mark": [
+     {
+      "actor": "lr_pless"
+     }
+    ]
+   },
+   "100": {
+    "log": "I gave Pless the roll and he closed the files. All 340. He used a stamp.",
+    "xp": 300,
+    "done": true,
+    "do": [
+     "give('coin', 320)",
+     "rep_add('directorate', 4)"
+    ]
+   },
+   "110": {
+    "log": "They were never missing. They were on duty, and there is a tick for every day. Pless took off his armband and began to write letters to 340 families. He could only pay me 180. He needs the rest for stamps.",
+    "xp": 460,
+    "done": true,
+    "do": [
+     "give('coin', 180)",
+     "karma_add(4)",
+     "rep_add('directorate', -4)",
+     "rep_add('free_cities', 4)",
+     "deed('honour')"
+    ]
+   }
+  }
+ },
+ "lr_cage": {
+  "name": "What Rides the Cage",
+  "cat": "side",
+  "giver": "Trude Jakobs",
+  "loc": "roadhouse",
+  "pay": "240 tokens",
+  "desc": "The cage at Zeche Morgenstern goes down empty and comes up empty. Lately there are scratches in it, on the inside.",
+  "stages": {
+   "10": {
+    "log": "Trude Jakobs was the winder at Zeche Morgenstern. Eleven years ago she let the late shift down, her husband among them, and brought up an empty cage. She still sends it down at the end of every shift. Something has learned to ride it. She pays 240 tokens to have it killed, and she would like a lamp back, number 7, if there is one.",
+    "obj": "Go down Zeche Morgenstern to the bottom and kill what rides the cage",
+    "loc": "zeche_morgenstern",
+    "mark": [
+     {
+      "actor": "lr_rider"
+     }
+    ]
+   },
+   "20": {
+    "log": "It is dead. It had been living on the lowest level for a long time. It will have slept somewhere near.",
+    "obj": "Search its nest for lamp number 7",
+    "loc": "zeche_morgenstern",
+    "xp": 120,
+    "mark": [
+     {
+      "prop": "lr_nest"
+     }
+    ]
+   },
+   "30": {
+    "log": "Lamp number 7 stood in the middle of its nest, licked clean.",
+    "obj": "Go back to Trude Jakobs at the Last Litre",
+    "loc": "roadhouse",
+    "xp": 60,
+    "mark": [
+     {
+      "actor": "lr_trude"
+     }
+    ]
+   },
+   "100": {
+    "log": "Trude Jakobs has her lamp. She has filled it and gone home to the shaft. It will soon be the end of the shift.",
+    "xp": 260,
+    "done": true,
+    "do": [
+     "give('coin', 240)"
+    ]
+   },
+   "110": {
+    "log": "Eleven brass tags. She knew them all without reading. The late shift has come up.",
+    "xp": 360,
+    "done": true,
+    "do": [
+     "give('coin', 300)",
+     "karma_add(2)",
+     "deed('honour')"
+    ]
+   },
+   "120": {
+    "log": "It rode the cage because she rang for it. I told her. She has taken the clapper out of the bell.",
+    "xp": 420,
+    "done": true,
+    "do": [
+     "give('coin', 240)",
+     "karma_add(2)",
+     "deed('honour')"
+    ]
+   }
+  }
+ },
+ "lr_stag": {
+  "name": "The White Stag",
+  "cat": "side",
+  "giver": "Factor Leopold Zerbst",
+  "loc": "kreuzweg",
+  "pay": "400 tokens for the antlers",
+  "desc": "A gentleman in Kreuzweg is having a dining room done. It wants something over the fireplace, and that something is walking round a burial ground in the Black Forest.",
+  "stages": {
+   "10": {
+    "log": "Factor Zerbst wants the antlers of a white stag that walks round the Hexenstein in the Black Forest, where the Roots bury their dead under young oaks. Four hundred tokens. He does not care for the rest of the animal.",
+    "obj": "Go to the Hexenstein in the Black Forest and get the antlers of the white stag",
+    "loc": "hexenstein",
+    "mark": [
+     {
+      "actor": "lr_whitestag"
+     },
+     {
+      "actor": "lr_warden"
+     }
+    ]
+   },
+   "20": {
+    "log": "He drops his antlers every January. The warden of the burial ground has last winter's in her hut. She will give them to me if I see to the wolves that have him trapped among the trees.",
+    "obj": "Drive off the wolves at the Hexenstein",
+    "loc": "hexenstein",
+    "xp": 60,
+    "count": [
+     {
+      "kill": "lr_wolf",
+      "n": 4,
+      "text": "Wolves"
+     }
+    ],
+    "next": 25
+   },
+   "25": {
+    "log": "The pack is gone. The stone is quiet.",
+    "obj": "Speak with Warden Ilka",
+    "loc": "hexenstein",
+    "xp": 100,
+    "mark": [
+     {
+      "actor": "lr_warden"
+     }
+    ]
+   },
+   "30": {
+    "log": "I have a pair of white antlers, eighteen points. They weigh almost nothing.",
+    "obj": "Take the antlers to Factor Zerbst in Kreuzweg",
+    "loc": "kreuzweg",
+    "xp": 100,
+    "mark": [
+     {
+      "actor": "lr_zerbst"
+     }
+    ]
+   },
+   "100": {
+    "log": "The antlers of the white stag hang over a fireplace in Kreuzweg. Nobody goes round the trees at the Hexenstein any more.",
+    "xp": 240,
+    "done": true,
+    "do": [
+     "give('coin', 400)",
+     "karma_add(-2)"
+    ]
+   },
+   "110": {
+    "log": "The antlers hang over a fireplace in Kreuzweg. The stag has grown a new pair and goes round every night. Both gentlemen are satisfied.",
+    "xp": 480,
+    "done": true,
+    "do": [
+     "give('coin', 400)",
+     "deed('mercy')"
+    ]
+   }
+  }
+ },
+ "lr_paper": {
+  "name": "Tomorrow's Edition",
+  "cat": "side",
+  "giver": "Severin Klotz",
+  "loc": "kreuzweg",
+  "pay": "200 tokens for a clean copy",
+  "desc": "The morning paper of the day after the war was printed in time. It was never delivered. A flour merchant would like to be the only one who reads it.",
+  "stages": {
+   "10": {
+    "log": "Severin Klotz, flour merchant, collects newspapers, or says so. He wants one clean copy of the Merkur of 6 November 2073, the edition that never left the printing house in Sankt Gereon. If there are more copies, he would like them not to exist.",
+    "obj": "Find the edition of 6 November 2073 in the Druckhaus Merkur",
+    "loc": "druckhaus_merkur",
+    "mark": [
+     {
+      "prop": "lr_bundle"
+     }
+    ]
+   },
+   "20": {
+    "log": "I have a copy. From page five on there is nothing but names: the people who had been given a place below, printed five hours before the bombs. I ought to read it before I hand it over. It could also simply be put where newspapers belong: there is still a box on the square in Kreuzweg.",
+    "obj": "Take the edition to Severin Klotz, or put it in the newspaper box in Kreuzweg",
+    "loc": "kreuzweg",
+    "xp": 120,
+    "mark": [
+     {
+      "actor": "lr_klotz"
+     },
+     {
+      "prop": "lr_box"
+     }
+    ]
+   },
+   "100": {
+    "log": "Klotz has his copy. It burned very well.",
+    "xp": 200,
+    "done": true,
+    "do": [
+     "give('coin', 200)"
+    ]
+   },
+   "105": {
+    "log": "The man who stood at the door with the flour was not called Klotz. He was the driver, his name was A. Rehm, and he had borrowed the coat. It is on the sign now.",
+    "xp": 460,
+    "done": true,
+    "do": [
+     "give('coin', 200)",
+     "deed('honour')"
+    ]
+   },
+   "110": {
+    "log": "The morning paper has been delivered. There is a queue in front of the box, with fingers on the glass. Nobody paid me for it.",
+    "xp": 360,
+    "done": true,
+    "do": [
+     "karma_add(2)",
+     "rep_add('archive', 3)",
+     "deed('honour')"
+    ]
+   }
+  }
+ },
+ "lr_fruit": {
+  "name": "One Who Left",
+  "cat": "side",
+  "giver": "Anton Reiser",
+  "loc": "kreuzweg",
+  "pay": "230 tokens when she is back",
+  "desc": "The Sweet Communion at Kelterhof eats nothing but the red fruit. Everybody is welcome at their table. Nobody has left it yet.",
+  "stages": {
+   "10": {
+    "log": "Anton Reiser's sister Luise sat down at the table of the Sweet Communion last autumn. Now she is in Kelterhof in the Red Orchard and writes that it is very beautiful there, always in the same words. I am to bring her to Kreuzweg, even if she does not want to come. I should not eat anything.",
+    "obj": "Get Luise Reiser out of Kelterhof",
+    "loc": "kelterhof",
+    "mark": [
+     {
+      "actor": "lr_adelheid"
+     },
+     {
+      "actor": "lr_luise"
+     }
+    ]
+   },
+   "20": {
+    "log": "Luise is walking beside me. They say it is worst about the fifth day.",
+    "obj": "Bring Luise to her brother in Kreuzweg",
+    "loc": "kreuzweg",
+    "xp": 140,
+    "hours": 120,
+    "late": 25,
+    "mark": [
+     {
+      "actor": "lr_anton"
+     }
+    ]
+   },
+   "25": {
+    "log": "It is the fifth night, and Luise has packed her bag. I have to talk to her now, or she will walk back.",
+    "obj": "Talk to Luise before she goes back",
+    "loc": "kreuzweg",
+    "hours": 24,
+    "late": 130
+   },
+   "28": {
+    "log": "The night is over and she is still here.",
+    "obj": "Bring Luise to her brother in Kreuzweg",
+    "loc": "kreuzweg",
+    "xp": 80,
+    "mark": [
+     {
+      "actor": "lr_anton"
+     }
+    ]
+   },
+   "100": {
+    "log": "I brought Luise to her brother. The money was right.",
+    "xp": 300,
+    "done": true,
+    "do": [
+     "give('coin', 230)"
+    ]
+   },
+   "110": {
+    "log": "Sixty tokens for everybody who sat down at that table. Anton had signed for them. Now he brings his sister rolls every morning and she lets him.",
+    "xp": 440,
+    "done": true,
+    "do": [
+     "give('coin', 150)",
+     "karma_add(3)",
+     "deed('honour')"
+    ]
+   },
+   "120": {
+    "log": "I let Luise go back. She shook my hand.",
+    "xp": 60,
+    "done": true,
+    "do": [
+     "guest_leave('lr_luise', false)",
+     "karma_add(-1)"
+    ]
+   },
+   "130": {
+    "log": "In the morning her blanket was folded. She has gone back to the table.",
+    "failed": true,
+    "do": [
+     "guest_leave('lr_luise', false)"
+    ]
+   },
+   "190": {
+    "log": "Luise Reiser is dead. She never got as far as the gate of Kreuzweg.",
+    "failed": true
+   }
+  }
+ }
+}

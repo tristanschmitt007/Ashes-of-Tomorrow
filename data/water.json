@@ -1,6 +1,6 @@
 {
  "_doc": "How the waters look (shaders/water.gdshaderinc). biomes: biome -> look, maps may name another one with \"water_look\"; floors: floors that always have a look of their own. shallow, deep: colour at the shore and in the middle; sky: what the surface mirrors; murk: how much of the ground is hidden in the shallows (0-1); mirror: how strongly it mirrors; scum: film and dirt on it; glow: light of its own; speed: how fast it drifts.",
- "biomes": {"wasteland": "muddy", "plains": "muddy", "ruins": "muddy", "heath": "peat", "swamp": "swamp", "coast": "sea", "forest": "peat", "orchard": "pond", "overgrown": "pond", "mountains": "clear", "snowfield": "clear", "deadzone": "toxic"},
+ "biomes": {"wasteland": "muddy", "plains": "muddy", "ruins": "muddy", "heath": "peat", "glassfield": "clear", "swamp": "swamp", "coast": "sea", "forest": "peat", "orchard": "pond", "overgrown": "pond", "mountains": "clear", "snowfield": "clear", "deadzone": "toxic"},
  "floors": {"toxic": "toxic", "toxic_deep": "toxic_deep"},
  "looks": {
   "muddy": {"shallow": "#5d4f36", "deep": "#26231a", "sky": "#8d9190", "murk": 0.66, "mirror": 0.19, "scum": 0.12, "scum_col": "#5b5238"},

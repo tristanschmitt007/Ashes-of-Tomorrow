@@ -3599,6 +3599,102 @@
 "height": 1.42,
 "s": 2
 },
+"lr_bundle": {
+"anchor": [
+53.0,
+67.0
+],
+"size": [
+1,
+1
+],
+"height": 0.88,
+"s": 3
+},
+"lr_bundle_r": {
+"anchor": [
+56.33,
+67.0
+],
+"size": [
+1,
+1
+],
+"height": 0.88,
+"s": 3
+},
+"lr_glass_woman": {
+"anchor": [
+95.67,
+120.33
+],
+"size": [
+2,
+2
+],
+"height": 1.78,
+"s": 3
+},
+"lr_long_table": {
+"anchor": [
+134.67,
+101.67
+],
+"size": [
+4,
+2
+],
+"height": 1.11,
+"s": 3
+},
+"lr_long_table_r": {
+"anchor": [
+135.0,
+101.33
+],
+"size": [
+2,
+4
+],
+"height": 1.11,
+"s": 3
+},
+"lr_nest": {
+"anchor": [
+98.33,
+85.67
+],
+"size": [
+2,
+2
+],
+"height": 0.92,
+"s": 3
+},
+"lr_telegraph": {
+"anchor": [
+72.0,
+89.0
+],
+"size": [
+2,
+1
+],
+"height": 1.39,
+"s": 3
+},
+"lr_telegraph_r": {
+"anchor": [
+74.33,
+86.67
+],
+"size": [
+1,
+2
+],
+"height": 1.39,
+"s": 3
+},
 "machine_press": {
 "anchor": [
 79.5,

@@ -205,7 +205,7 @@ func _a39_prefetch(saved: Dictionary) -> void:
 
 ## Map extensions: every script res://scripts/world/ext/<name>.gd (extends Node) is added as a child named <name>
 ## after the map is built and gets attach(map) called. Order as listed. A missing file is skipped.
-const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer", "sky", "daily", "blood"]      # caravans first: no grass grows through a trader's cart
+const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer", "sky", "daily", "blood", "longroad"]      # caravans first: no grass grows through a trader's cart
 var ext := {}
 func _load_ext() -> void:
 	for n in EXT:
@@ -486,7 +486,7 @@ func _build_props(saved: Dictionary) -> void:
 	for pid in sp.keys():                       # bags of dropped items (see drop_items); empty ones are forgotten
 		var bd = sp[pid]
 		if not (bd is Dictionary) or not bd.get("dyn", false) or props.has(pid): continue
-		if bd.get("camp", false):                # a campfire the player built (ext/fire.gd)
+		if bd.get("camp", false) or bd.get("road", false):      # a campfire the player built (ext/fire.gd); what stands there for a quest (ext/longroad.gd)
 			_add_prop(bd)
 			continue
 		if not (bd.get("container") is Dictionary): continue
@@ -660,7 +660,7 @@ func _spawn_actors(saved: Dictionary, spawn: String) -> void:
 			if ad.has(k): c[k] = ad[k]
 		_add_actor(c, free_hex_near(Vector2i(int(ad["x"]), int(ad["y"]))), ad, int(ad.get("face", randi() % 8)))
 	for aid in sa:
-		if sa[aid].get("dyn", false) and not sa[aid].get("removed", false):
+		if sa[aid].get("dyn", false) and not sa[aid].get("removed", false) and actor_by_id(aid) == null:      # (a guest who came home may stand in the map file as well)
 			_add_actor(sa[aid]["c"], Vector2i(int(sa[aid]["hex"][0]), int(sa[aid]["hex"][1])), {"id": aid, "dyn": true}, int(sa[aid].get("face", 2)))
 	# party
 	var sp = def.get("spawns", {}).get(spawn, def.get("spawns", {}).get("default", [w / 2, h / 2]))
@@ -1510,6 +1510,8 @@ func _on_request(what: String, arg) -> void:
 		"remove_actor":
 			var a = actor_by_id(arg)
 			G.set_flag("gone_" + String(arg))
+			var kept = G.state["maps"].get(id, {}).get("actors", {}).get(String(arg))
+			if kept is Dictionary and kept.get("dyn", false): G.state["maps"][id]["actors"].erase(String(arg))      # else they stood there again on the next visit
 			if a:
 				if occ.get(a.hex) == a: occ.erase(a.hex)
 				actors.erase(a)

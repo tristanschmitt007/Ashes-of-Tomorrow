@@ -14,7 +14,7 @@ Exit code 1 when there is at least one ERROR; warnings never fail. See docs/TEST
 import argparse, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-CATEGORIES = ["json", "dupes", "items", "actors", "assets", "dialogues", "quests", "maps", "daily", "sites", "locations", "mods", "scripts"]
+CATEGORIES = ["json", "dupes", "items", "actors", "assets", "dialogues", "quests", "maps", "daily", "longroad", "sites", "locations", "mods", "scripts"]
 DTYPES = ["normal", "blunt", "fire", "energy", "electric", "poison", "psychic", "cold", "explosive"]
 CANON_FACTIONS = ["directorate", "free_cities", "children_of_ash", "archive", "scrap_kings", "roots"]
 LOC_TYPES = ["settlement", "town", "camp", "ruin", "dungeon", "bunker", "park", "landmark", "facility", "cave"]
@@ -145,6 +145,8 @@ def load_all():
                 db.map_file[f[:-5]] = rel(p)
             elif ok:
                 err("json", rel(p), "-", "a map file must be an object")
+    lp = os.path.join(data_dir, "longroad.json")          # who and what waits in the far places (ext/longroad.gd)
+    db.longroad = json.load(open(lp, encoding="utf-8")) if os.path.exists(lp) else {}
     # data/map_adds/*.json: {map id: {actors: [], props: [], triggers: [], zones: []}}, appended like DB.map() does
     db.map_adds = {}       # map id -> [files]
     adir = os.path.join(data_dir, "map_adds")
@@ -392,6 +394,7 @@ def collect_exprs(db):
     for mid, people in D(days).items():
         for aid, own in D(people).items():
             out += [("data/daily.json", "%s.%s" % (mid, aid), "day", "cond", c) for c in (own if isinstance(own, dict) else {}) if c]
+    out += [("data/longroad.json", str(e.get("id")), k, "cond", e[k]) for e in A(D(db.longroad).get("places")) if isinstance(e, dict) for k in ("if", "gone") if k in e]
     talks, _ok = parse_json(os.path.join(ROOT, "data", "smalltalk.json"))
     out += [("data/smalltalk.json", "%d" % i, "if", "cond", t["if"]) for i, t in enumerate(A(talks)) if isinstance(t, dict) and "if" in t]
     return out
@@ -803,7 +806,7 @@ def check_dialogues(db, exprs):
         for nid in nodes:
             if nid in seen and nid in edges and nid not in can_end:
                 err("dialogues", f, "%s/%s" % (dl, nid), "no way out: from this node the conversation can never reach 'end'")
-        if dl not in referenced:
+        if dl not in referenced and dl not in {str(e.get("dialogue")) for e in A(D(db.longroad).get("places")) if isinstance(e, dict)}:
             warn("dialogues", f, dl, "dialogue is not used by any actor template, map actor, prop or dialogue() effect")
 
 
@@ -838,6 +841,14 @@ def check_quests(db, exprs):
             if op in (">=", ">") and n > max(stages) - (1 if op == ">" else 0):
                 warn("quests", file, ident, "%s: quest('%s') %s %d can never be true (highest stage is %d)" % (where, q, op, n, max(stages)))
     scripts_txt = all_script_text()
+
+    def later(q, s):
+        """The stage follows by itself: `next` of a count, `late` of a deadline, or the guest of the quest died (data/longroad.json)."""
+        st = D(D(db.quests[q]).get("stages"))
+        if any(str(D(x).get(k)) == str(s) for x in st.values() for k in ("next", "late")):
+            return True
+        gu = D(D(db.longroad).get("guests"))
+        return any(str(gu.get(g)) == str(s) and any(("guest_join('%s', '%s')" % (g, q)) in json.dumps(x) for x in db.dialogues.values()) for g in gu)
     for q, d in db.quests.items():
         f = db.src["quests"].get(q, "data/quests")
         stages = D(d.get("stages"))
@@ -863,7 +874,7 @@ def check_quests(db, exprs):
                 warn("quests", f, "%s stage %s" % (q, s), "stage has no 'log' text")
             if sd.get("done") or sd.get("failed"):
                 ending = True
-            if s not in set_stages.get(q, set()) and not in_code:
+            if s not in set_stages.get(q, set()) and not in_code and not later(q, s):
                 warn("quests", f, "%s stage %s" % (q, s), "stage is never set by any quest_set() in the data")
         if not ending:
             warn("quests", f, q, "no stage has 'done' or 'failed': the quest can never be completed")
@@ -1510,6 +1521,36 @@ def check_daily(db, exprs):
                 err("daily", f, who, "no weather '%s'" % x)
 
 
+def check_longroad(db, exprs):
+    """data/longroad.json: who and what waits in the far places (ext/longroad.gd)."""
+    f = "data/longroad.json"
+    man = manifest("props")
+    seen = []
+    for e in A(D(db.longroad).get("places")):
+        w = str(e.get("id"))
+        if w in seen:
+            err("longroad", f, w, "id used twice")
+        if e.get("loc") not in db.locations:
+            err("longroad", f, w, "loc '%s' is not a location id" % e.get("loc"))
+        if ("tpl" in e) == ("prop" in e):
+            err("longroad", f, w, "needs either 'tpl' or 'prop'")
+        if "tpl" in e and e["tpl"] not in db.actors:
+            err("longroad", f, w, "unknown actor template '%s'" % e["tpl"])
+        if "prop" in e and e["prop"] not in man:
+            err("longroad", f, w, "no picture for the prop '%s'" % e["prop"])
+        if "dialogue" in e and e["dialogue"] not in db.dialogues:
+            err("longroad", f, w, "unknown dialogue '%s'" % e["dialogue"])
+        if "by" in e and e["by"][0] not in seen:
+            err("longroad", f, w, "'by' names '%s', which does not stand before it in the list" % e["by"][0])
+        for i in A(D(e.get("container")).get("items")):
+            if i[0] not in db.items:
+                err("longroad", f, w, "unknown item '%s'" % i[0])
+        seen.append(w)
+    for g, s in D(D(db.longroad).get("guests")).items():
+        if g not in db.actors:
+            err("longroad", f, g, "guest without an actor template")
+
+
 def check_mods(db, exprs):
     exact, prefixes, flags, fprefixes = known_mods(db)
     txt = all_script_text()
@@ -1681,7 +1722,7 @@ def check_scripts(db, exprs):
 
 
 CHECKS = [("items", check_items), ("actors", check_actors), ("assets", check_assets), ("dialogues", check_dialogues), ("quests", check_quests),
-          ("maps", check_maps), ("daily", check_daily), ("sites", check_sites), ("locations", check_locations), ("mods", check_mods), ("scripts", check_scripts)]
+          ("maps", check_maps), ("daily", check_daily), ("longroad", check_longroad), ("sites", check_sites), ("locations", check_locations), ("mods", check_mods), ("scripts", check_scripts)]
 
 
 def main():
