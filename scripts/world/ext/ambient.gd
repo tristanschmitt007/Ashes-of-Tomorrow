@@ -7,7 +7,7 @@ extends Node
 ##   fog              a standing haze over the screen, thicker at dawn, dusk and night
 ##   particles        drifting ambience by day: pollen, leaves, leaves_red, ash, mist, dust, snow, spores, glints
 ##   night_particles  fireflies (world space, they glow in the dark)
-##   snow             in a biome with "snow": true rain falls as snow (weather_override(), called by MapView._apply_weather())
+##   snow             in a biome with "snow": true rain falls as snow and some of it always lies (ext/sky.gd draws the weather)
 ##   weather          a map without its own weather list gets the list of its biome
 ## Tall trees, bushes and signs standing in front of the player fade so that he is never hidden behind a crown.
 ## At night the wind ambience gives way to the night ambience. Indoor maps ("outdoor": false) get nothing.
@@ -23,7 +23,6 @@ const SOLID_MIN_H := 1.9           # metres: a container or a lorry hides a pers
 const FADE_BODY := [Vector2(0, -96), Vector2(0, -52), Vector2(0, -12), Vector2(-14, -60), Vector2(14, -60)]      # sample points on a person, from the feet
 const FADE_NEAR := [Vector2(0, -96), Vector2(0, -52), Vector2(0, -12), Vector2(-14, -60), Vector2(14, -60),      # the player also keeps a clear ring around him
 	Vector2(-64, -50), Vector2(64, -50), Vector2(-46, -112), Vector2(46, -112), Vector2(0, -140), Vector2(-52, 6), Vector2(52, 6)]
-const QUIET := ["rain", "radstorm"]                     # weather that washes pollen, leaves and fireflies out of the air
 
 var map
 var biome_id := ""
@@ -128,13 +127,6 @@ func grade(col: Color) -> Color:
 	_update_veil(out)
 	return out
 
-func weather_override(weather: String, area: Vector2) -> bool:
-	## True when this script has drawn the weather itself: in a snow biome rain falls as snow.
-	if biome.is_empty() or not biome.get("snow", false) or weather != "rain": return false
-	map._particles(_flake, 420, 5.5, Vector2(-0.35, 1), 110, 210, 0.35, 0.9, Color(0.95, 0.97, 1.0, 0.85), area, 12.0)
-	map._particles(_soft, 20, 14.0, Vector2(-1, 0.15), 20, 46, 4.0, 8.0, Color(0.86, 0.9, 0.96, 0.07), area, 0.0)
-	return true
-
 # ---------------------------------------------------------------- haze
 func _update_veil(light: Color) -> void:
 	if _veil == null: return
@@ -161,7 +153,7 @@ func _refresh() -> void:
 	_nodes.clear()
 	_world_nodes.clear()
 	var night: bool = map.daylight() < 0.25
-	var quiet: bool = QUIET.has(map.weather)
+	var quiet: bool = not bool(DB.weather(map.weather).get("calm", true))      # washes pollen, leaves and fireflies out of the air
 	var vs := get_viewport().get_visible_rect().size if is_inside_tree() else Vector2(1600, 900)
 	vs = Vector2(maxf(vs.x, 1600.0) + 100.0, maxf(vs.y, 900.0) + 100.0)
 	var kind := String(biome.get("particles", ""))
@@ -180,7 +172,7 @@ func _refresh() -> void:
 		"mist":
 			_emit(_soft, 16, 20.0, Vector2(1, 0.08), 6, 18, 5.0, 10.0, Color(0.84, 0.9, 0.88, 0.05 + 0.05 * fog), vs, 0.0)
 		"snow":
-			if map.weather != "rain" and map.weather != "radstorm":
+			if not quiet:
 				_emit(_flake, 70, 8.0, Vector2(-0.3, 1), 40, 90, 0.25, 0.6, Color(0.95, 0.97, 1.0, 0.7), vs, 16.0)
 		"spores":
 			if not quiet: _emit(_soft, 50, 12.0, Vector2(0.2, -1), 6, 20, 0.012, 0.026, Color(0.6, 0.95, 0.5, 0.5), vs, 60.0)
@@ -295,11 +287,17 @@ func _process(dt: float) -> void:
 
 func _window(node, on: bool) -> void:
 	## Gives a picture (or every strip of a big one) the shared window material, or takes it away again.
-	var m: Material = _hole_mat if on else null
-	if node is Sprite2D and (node as Sprite2D).material != m and ((node as Sprite2D).material == null or (node as Sprite2D).material == _hole_mat):
-		(node as Sprite2D).material = m
+	if node is Sprite2D: _window_on(node, on)
 	for ch in node.get_children():
-		if ch is Sprite2D and (ch as Sprite2D).material != m and ((ch as Sprite2D).material == null or (ch as Sprite2D).material == _hole_mat): (ch as Sprite2D).material = m
+		if ch is Sprite2D: _window_on(ch, on)
+
+func _window_on(s: Sprite2D, on: bool) -> void:
+	## (In a biome with snow things have a material of their own, ext/sky.gd: they get it back.)
+	if on:
+		if s.material == _hole_mat or not (s.material == null or s.material is ShaderMaterial and (s.material as ShaderMaterial).shader.resource_path.ends_with("snow_cap.gdshader")): return
+		s.set_meta("mat0", s.material)
+		s.material = _hole_mat
+	elif s.material == _hole_mat: s.material = s.get_meta("mat0", null)
 
 func _inside_of(rc: Rect2i, want: Dictionary) -> void:
 	for pid in map.props:

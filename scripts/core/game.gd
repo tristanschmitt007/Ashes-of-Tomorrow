@@ -1333,10 +1333,10 @@ func fire_state() -> String:
 # === end extensions
 # === A39 performance (docs/PERFORMANCE.md): quality settings.
 # tex_quality 0 half | 1 full (DB.apply_quality, takes effect with the next map), lights 0 simple | 1 full (MapView),
-# particles 0 off | 1 few | 2 full (weather in MapView._particles, ambience in ext/ambient.gd). perf_level(key) is the clamped value.
+# particles 0 off | 1 few | 2 full (weather in ext/sky.gd, ambience in ext/ambient.gd), lightning 0 soft | 1 full. perf_level(key) is the clamped value.
 # The keys are in `settings` while _ready() reads the settings file and while the settings window is open; one that is at
 # its default is taken out again, so `settings` holds only what tests/t_save.gd lists plus what the player turned down.
-const PERF_SETTINGS := {"tex_quality": [1, 0, 1], "lights": [1, 0, 1], "particles": [2, 0, 2]}      # key -> [default, min, max]
+const PERF_SETTINGS := {"tex_quality": [1, 0, 1], "lights": [1, 0, 1], "particles": [2, 0, 2], "lightning": [1, 0, 1]}      # key -> [default, min, max]
 func _init() -> void:
 	perf_keys(true)
 	ready.connect(perf_keys.bind(false), CONNECT_ONE_SHOT)      # after _ready(): the file has been read

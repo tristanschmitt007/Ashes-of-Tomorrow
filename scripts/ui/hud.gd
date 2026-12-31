@@ -128,6 +128,7 @@ func _ready() -> void:
 	var cp := UI.screen(8)
 	cp.position = Vector2(12, 10)
 	_clock = UI.label("", 15)
+	_clock.mouse_filter = Control.MOUSE_FILTER_PASS      # its tooltip says what the weather does
 	cp.add_child(_clock)
 	add_child(cp)
 	cp.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -276,7 +277,8 @@ func refresh() -> void:
 		_status.add_child(ic)
 	# A08: the mutation row is drawn by _mut_bar (it refreshes itself on G.changed)
 	_level_btn.visible = int(p.get("unspent_skill", 0)) > 0 or int(p.get("unspent_perk", 0)) > 0
-	_clock.text = "%s\n%s%s" % [map.def.get("name", "") if map else "", G.time_text(), ("  " + map.weather.to_upper()) if map and map.def.get("outdoor", true) else ""]
+	_clock.text = "%s\n%s%s" % [map.def.get("name", "") if map else "", G.time_text(), ("  " + String(DB.weather(map.weather).get("name", map.weather)).to_upper()) if map and map.def.get("outdoor", true) else ""]
+	_clock.tooltip_text = String(DB.weather(map.weather).get("note", "")) if map and map.def.get("outdoor", true) else ""
 	_a10_refresh()      # A10
 
 # ---------------------------------------------------------------- A10 survival: need indicators above the bar, on the right

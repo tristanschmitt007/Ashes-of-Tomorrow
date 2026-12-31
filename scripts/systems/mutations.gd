@@ -464,7 +464,7 @@ static func smoke_at(map) -> bool:
 	if pc.get("statuses", {}).has("burning"): return true
 	if map == null or not is_instance_valid(map) or map.player == null: return false
 	if map.def.get("smoke", false): return true
-	if map.def.get("outdoor", true) and ["ash", "radstorm"].has(String(map.weather)) and not map.in_zone_indoor(): return true
+	if map.def.get("outdoor", true) and ["ash", "radstorm", "sandstorm"].has(String(map.weather)) and not map.in_zone_indoor(): return true
 	var ph: Vector2i = map.player.hex
 	for pid in map.props:
 		var pr: Dictionary = map.props[pid]

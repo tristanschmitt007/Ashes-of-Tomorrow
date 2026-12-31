@@ -470,7 +470,7 @@ static func witnesses(f: String, team := "") -> Array:
 		var c: Dictionary = a.c
 		if c.get("team", "") == "player" or c.get("companion", false) or c.get("unconscious", false) or c.get("asleep", false): continue
 		if not ((f != "" and faction_of(c) == f) or (team != "" and String(c.get("team", "")) == team)): continue
-		var rng := int(float(Rules.sight(c)) * sneak * (1.0 if Rules.has_flag(c, "night_vision") else dark))
+		var rng := int(float(Rules.sight(c)) * sneak * (1.0 if Rules.has_flag(c, "night_vision") else dark) * (mv.weather_sight() if mv.has_method("weather_sight") else 1.0))
 		if mv.hex_dist(a.hex, pl.hex) <= rng and mv.los(a.hex, pl.hex): out.append(a)
 	return out
 

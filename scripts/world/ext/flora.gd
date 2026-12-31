@@ -29,7 +29,6 @@ const FOG0 := 2.5                  # tiles past the edge where the haze begins .
 const FOG1 := 12.5                 # ... and where nothing shows through any more
 const PLANT_REACH := 12            # no plants further out than this
 const LEVEL_MULT := [0.0, 0.45, 1.0]
-const WIND := {"clear": 0.5, "overcast": 0.75, "fog": 0.3, "ash": 0.9, "rain": 1.35, "snow": 0.6, "storm": 2.2, "radstorm": 1.9}
 const KEEP := 5200.0               # px from the middle of the screen within which plants of a wide map stay built
 const HAZE := Color(0.62, 0.61, 0.58)
 const DRY_SETS := ["grass_tall", "grass_dry", "dead_grass"]
@@ -146,7 +145,7 @@ func _process(dt: float) -> void:
 	if lv != level:
 		rebuild()
 	# wind follows the weather, slowly
-	_wind_to = _wind_fixed if _wind_fixed >= 0.0 else float(WIND.get(map.weather, 0.7))
+	_wind_to = _wind_fixed if _wind_fixed >= 0.0 else float(DB.weather(map.weather).get("wind", 0.7))
 	if absf(_wind_to - _wind) > 0.002:
 		_wind = move_toward(_wind, _wind_to, dt * 0.35)
 		_mat_low.set_shader_parameter("wind", _wind)
@@ -522,7 +521,7 @@ func _build_static() -> void:
 	_mat_tall.shader = sh
 	_mat_tall.set_shader_parameter("mesh_mode", 0.0)
 	_mat_tall.set_shader_parameter("px_scale", _sp_k)
-	_wind = float(WIND.get(map.weather, 0.7))
+	_wind = float(DB.weather(map.weather).get("wind", 0.7))
 	_mat_low.set_shader_parameter("wind", _wind)
 	_mat_tall.set_shader_parameter("wind", _wind)
 
@@ -784,6 +783,7 @@ func _build_chunk(ci: int) -> void:
 		s.offset = -Vector2(me["anchor"][0], me["anchor"][1]) * k
 		s.modulate = Color(1, 1, 1, float(o[5]))
 		tall.add_child(s)
+		if map.ext.has("sky"): map.ext["sky"].cap(s, k, "plant" if String(o[2]) != "rocks" else "thing")      # snow lies on it as well
 		_n_obj += 1
 
 func _tall_node(c: Dictionary) -> Node2D:

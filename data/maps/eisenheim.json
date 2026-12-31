@@ -7,7 +7,7 @@
  "music": "eisenheim",
  "amb": "wind",
  "region": "iron_basin",
- "weather": ["overcast", "ash", "fog", "overcast", "rain"],
+ "weather": ["overcast", "ash", "fog", "overcast", "rain", "storm"],
  "spawn_face": 4,
  "first_enter": ["show_text('Eisenheim, 04:40', 'The patrol was quiet. Too quiet, you think now.\\n\\nThe gate stands open. No watchman on the wall. No smoke from the Anvil\\'s chimney, no dog barking at your boots. The lamps still burn over the square, and every door in Eisenheim is open.\\n\\nNobody is here.')", "quest_set('main_silence', 10)"],
  "floor_key": {"a": "dirt", "b": "grass_dry", "c": "mud", "d": "ash", "e": "sand", "f": "rubble", "g": "rock", "h": "gravel", "i": "asphalt", "j": "concrete", "k": "concrete_cracked", "l": "tiles_clinic", "m": "tiles_dark", "n": "metal_plate", "o": "metal_grate", "p": "wood_planks", "q": "carpet_red", "r": "cobble", "s": "water", "t": "toxic"},

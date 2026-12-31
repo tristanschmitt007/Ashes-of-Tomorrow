@@ -5,6 +5,8 @@ shader_type canvas_item;
 // the character is seen clearly and the building stays a building. One material is shared by everything that is in
 // the way, so the window is set once per frame. Lighting is left alone: 2D lights and the day/night tint still apply.
 
+#include "snow_cap.gdshaderinc"
+
 uniform vec2 hole[4];          // world positions (middle of the body) of up to four people
 uniform int holes = 0;
 uniform float inner = 46.0;    // logical px from the body: open
@@ -18,6 +20,7 @@ void vertex() {
 }
 
 void fragment() {
+	COLOR.rgb = snow_cap(COLOR.rgb, COLOR.a, SNOW_UP(UV, TEXTURE_PIXEL_SIZE), wpos);      // the snow stays on it
 	float m = 1.0;
 	for (int i = 0; i < 4; i++) {
 		if (i >= holes) break;

@@ -142,7 +142,8 @@ func _test_game(found: Dictionary) -> void:
 		if m.lake_tile[t] != "," and fl.allowed(t.x, t.y): grass += 1
 	ok(grass == 0, "no grass grows in the water or on the rock")
 	m.set_weather("rain")
-	ok(float(DB.water_mat("", m.water_look(), "lake").get_shader_parameter("rain")) > 0.5, "rings of rain on it")
+	var rings := float(DB.water_mat("", m.water_look(), "lake").get_shader_parameter("rain"))
+	ok(rings > 0.5 if m.weather == "rain" else rings == 0.0, "rings of rain on it, none where it falls as snow (%s: %.1f)" % [m.weather, rings])
 	m.set_weather("clear")
 	ok(float(DB.water_mat("", m.water_look(), "lake").get_shader_parameter("rain")) < 0.5, "and none when it is dry")
 

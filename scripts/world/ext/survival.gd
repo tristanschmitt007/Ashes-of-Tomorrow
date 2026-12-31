@@ -76,8 +76,7 @@ func exposure(hx: Vector2i) -> Dictionary:
 	if def.get("outdoor", true) and not map.in_zone_indoor():
 		var biome := String(def.get("biome", DB.regions.get(String(def.get("region", "")), {}).get("biome", "")))
 		if biome == "deadzone": e["rad"] += 0.3
-		if map.weather == "ash": e["dust"] = maxf(float(e["dust"]), 3.0)
-		elif map.weather == "radstorm": e["dust"] = maxf(float(e["dust"]), 2.0)
+		e["dust"] = maxf(float(e["dust"]), float(DB.weather(map.weather).get("dust", 0.0)))
 	if int(e["cold"]) > 0:
 		for pid in map.props:
 			var pr: Dictionary = map.props[pid]

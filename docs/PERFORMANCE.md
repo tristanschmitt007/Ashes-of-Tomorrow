@@ -202,7 +202,7 @@ backdrop change: 0 differing pixels, 12 checks.
 |---|---|---|---|
 | Vegetation (A02) | `flora` | OFF, LOW, FULL | ground cover |
 | Lights | `lights` | SIMPLE, FULL | SIMPLE: lamps under 20 % energy are off (lamps by day), and only the eight lights nearest to the camera shine, checked four times a second |
-| Weather and dust | `particles` | OFF, FEW, FULL | weather particles of the map and the ambience particles of `ext/ambient.gd`: none, half, all. The weather itself and its rules stay |
+| Weather and dust | `particles` | OFF, FEW, FULL | what falls (`ext/sky.gd`: no sheet, one layer, three layers) and the ambience particles of `ext/ambient.gd` (none, half, all). Fog, puddles, snow on the ground and the rules stay |
 | Texture detail | `tex_quality` | HALF, FULL | section 2.3, from the next map |
 
 Defaults are FULL everywhere, and FULL draws what was drawn before. The keys and their ranges are `G.PERF_SETTINGS`

@@ -18,7 +18,6 @@ const FLOOR_ORDER := ["tiles_clinic", "tiles_dark", "carpet_red", "wood_planks",
 const HARD := ["tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "metal_grate"]
 const STEP := {"metal_plate": "metal", "metal_grate": "metal", "concrete": "concrete", "concrete_cracked": "concrete", "asphalt": "concrete", "cobble": "concrete",
 	"tiles_clinic": "concrete", "tiles_dark": "concrete", "rock": "concrete", "wood_planks": "wood", "carpet_red": "wood"}
-const WEATHER_TINT := {"clear": Color(1, 1, 1), "overcast": Color(0.82, 0.83, 0.86), "rain": Color(0.66, 0.7, 0.78), "fog": Color(0.78, 0.8, 0.8), "ash": Color(0.8, 0.76, 0.72), "radstorm": Color(0.66, 0.88, 0.58)}
 
 var def: Dictionary = {}
 var id := ""
@@ -45,7 +44,8 @@ var hover_prop = null
 var hover_hex := Vector2i(-1, -1)
 var attack_mode := false
 var paused := false                     # a window or dialogue is open
-var weather := "clear"
+var weather := "clear"                  # a kind of data/weather.json; drawn by ext/sky.gd
+var amb_col := Color.WHITE              # the light of the map without lightning
 var fx: Node2D
 var cam: Camera2D
 
@@ -56,7 +56,6 @@ var _overlay: Node2D
 var _ysort: Node2D
 var _modulate: CanvasModulate
 var _weather_layer: CanvasLayer
-var _weather_nodes: Array = []
 var _grade: ColorRect
 var _pending := Callable()
 var _pending_target := Vector2i.ZERO
@@ -160,10 +159,7 @@ func load_map(map_id: String, spawn := "default") -> void:
 	var first: bool = not saved.get("visited", false)
 	if not G.state["maps"].has(map_id): G.state["maps"][map_id] = {}
 	G.state["maps"][map_id]["visited"] = true
-	if def.get("outdoor", true):
-		weather = G.state.get("weather", "overcast")
-	else:
-		weather = "clear"
+	weather = ext["sky"].kind_for(String(G.state.get("weather", "overcast")))
 	_apply_weather()
 	_update_ambient(true)
 	Audio.music(def.get("music", "wasteland"))
@@ -209,7 +205,7 @@ func _a39_prefetch(saved: Dictionary) -> void:
 
 ## Map extensions: every script res://scripts/world/ext/<name>.gd (extends Node) is added as a child named <name>
 ## after the map is built and gets attach(map) called. Order as listed. A missing file is skipped.
-const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer"]      # caravans first: no grass grows through a trader's cart
+const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer", "sky"]      # caravans first: no grass grows through a trader's cart
 var ext := {}
 func _load_ext() -> void:
 	for n in EXT:
@@ -397,7 +393,7 @@ func is_sewer() -> bool:
 	return not def.get("outdoor", true) and water_look() == "sewage"
 
 func _water_weather() -> void:
-	DB.water_rain(1.0 if def.get("outdoor", true) and (weather == "rain" or weather == "radstorm") else 0.0)
+	DB.water_rain(float(DB.weather(weather).get("rings", 0.0)) if def.get("outdoor", true) else 0.0)
 
 func _wall_mat(x: int, y: int) -> String:
 	if x < 0 or y < 0 or x >= w or y >= h: return ""
@@ -833,8 +829,17 @@ func dark_for(att, tgt) -> int:
 
 func sight_k(a) -> float:
 	## Factor on how far `a` sees the party: less in the dark, more when the party carries a light through it.
-	if ext.has("flashlight"): return ext["flashlight"].sight_k(a)
-	return 0.75 if darkness() > 12 and not Rules.has_flag(a.c, "night_vision") else 1.0
+	var k: float = ext["sky"].sight_k() if ext.has("sky") else 1.0
+	if ext.has("flashlight"): return ext["flashlight"].sight_k(a) * k
+	return k * (0.75 if darkness() > 12 and not Rules.has_flag(a.c, "night_vision") else 1.0)
+
+func weather_sight() -> float:
+	## Factor on how far people see each other in this weather (1 under a roof).
+	return ext["sky"].sight_k() if ext.has("sky") else 1.0
+
+func haze(from: Vector2i, to: Vector2i) -> int:
+	## Points a shot loses to fog, rain or sand between the two.
+	return ext["sky"].haze(from, to) if ext.has("sky") else 0
 
 func darkness() -> int:
 	if def.get("outdoor", true): return int((1.0 - daylight()) * 25.0)
@@ -882,14 +887,15 @@ func _update_ambient(instant := false) -> void:
 		var warm := Color(0.95, 0.66, 0.5)
 		col = night.lerp(day, dl)
 		if dl > 0.02 and dl < 0.98: col = col.lerp(warm, sin(dl * PI) * 0.45)
-		col = col * WEATHER_TINT.get(weather, Color.WHITE)
+		if ext.has("sky"): col = col * ext["sky"].tint
 		nf = clampf(1.0 - dl * 0.9, 0.1, 1.0)
-		if weather == "radstorm" or weather == "rain": nf = maxf(nf, 0.35)
+		nf = maxf(nf, float(DB.weather(weather).get("lamps", 0.0)))
 		var _unused := hr
 	else:
 		var am = def.get("ambient", [0.3, 0.32, 0.34])
 		col = Color(am[0], am[1], am[2])
 	if ext.has("ambient") and def.get("outdoor", true): col = ext["ambient"].grade(col)      # A15: tint and haze of the biome (data/biomes.json)
+	amb_col = col
 	_modulate.color = col
 	for L in lights:
 		L["base"] = float(L["energy"]) * (1.0 if L["always"] or not def.get("outdoor", true) else nf)
@@ -898,71 +904,27 @@ func _update_ambient(instant := false) -> void:
 		_player_light.energy = 0.0 if (def.get("outdoor", true) and daylight() > 0.4) else (0.5 if def.get("outdoor", true) else 0.8)
 		if Rules.has_flag(G.player, "night_vision"): _player_light.color = Color(0.6, 1.0, 0.75)
 
-func set_weather(kind: String) -> void:
-	weather = kind
-	G.state["weather"] = kind
-	_apply_weather()
+func set_weather(kind: String, smooth := false) -> void:
+	## Changes the weather, at once or (smooth) over a few seconds. The map may make something else of it: see Sky.kind_for().
+	weather = ext["sky"].kind_for(kind) if ext.has("sky") else kind
+	G.state["weather"] = weather
+	_apply_weather(smooth)
 	_water_weather()
 	_update_ambient()
 
-func _apply_weather() -> void:
-	for n in _weather_nodes: n.queue_free()
-	_weather_nodes.clear()
-	if not def.get("outdoor", true): return
-	var vs := Vector2(1700, 1000)
-	if ext.has("ambient") and ext["ambient"].weather_override(weather, vs): return      # A15: in a snow biome rain falls as snow
-	match weather:
-		"rain":
-			var img := Image.create(2, 22, false, Image.FORMAT_RGBA8); img.fill(Color(1, 1, 1, 1))
-			_particles(ImageTexture.create_from_image(img), 520, 0.75, Vector2(-0.22, 1), 1250, 1500, 0.5, 0.9, Color(0.72, 0.78, 0.88, 0.28), vs, 0.0)
-		"ash":
-			_particles(_soft_tex, 200, 9.0, Vector2(0.35, 1), 28, 70, 0.012, 0.028, Color(0.8, 0.78, 0.74, 0.55), vs, 30.0)
-		"radstorm":
-			_particles(_soft_tex, 320, 4.0, Vector2(1, 0.45), 160, 320, 0.012, 0.03, Color(0.6, 1.0, 0.45, 0.6), vs, 40.0)
-			_particles(_soft_tex, 14, 9.0, Vector2(1, 0.1), 30, 60, 3.0, 6.0, Color(0.4, 0.9, 0.3, 0.06), vs, 0.0)
-		"fog":
-			var veil := ColorRect.new()
-			veil.color = Color(0.62, 0.67, 0.66, 0.2)
-			veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-			veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			_weather_layer.add_child(veil); _weather_nodes.append(veil)
-			_particles(_soft_tex, 30, 18.0, Vector2(1, 0.1), 8, 22, 5.0, 10.0, Color(0.82, 0.86, 0.86, 0.10), vs, 0.0)
-		"overcast":
-			_particles(_soft_tex, 40, 12.0, Vector2(0.4, 1), 14, 36, 0.01, 0.02, Color(0.8, 0.78, 0.74, 0.35), vs, 20.0)
-
-func _particles(tex: Texture2D, amount: int, life: float, dir: Vector2, v0: float, v1: float, s0: float, s1: float, col: Color, area: Vector2, spread: float) -> void:
-	var lv := G.perf_level("particles")      # A39: setting "particles" 0 off | 1 half as many | 2 full
-	if lv <= 0: return
-	var p := CPUParticles2D.new()
-	p.texture = tex
-	p.amount = amount if lv >= 2 else maxi(1, amount / 2)
-	p.lifetime = life
-	p.preprocess = life
-	p.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
-	p.emission_rect_extents = area * 0.6
-	p.position = area * 0.5 - dir.normalized() * 200.0
-	p.direction = dir.normalized()
-	p.spread = spread
-	p.gravity = Vector2.ZERO
-	p.initial_velocity_min = v0
-	p.initial_velocity_max = v1
-	p.scale_amount_min = s0
-	p.scale_amount_max = s1
-	p.color = col
-	if tex != _soft_tex:
-		p.angle_min = rad_to_deg(-atan2(dir.x, dir.y)); p.angle_max = p.angle_min
-	_weather_layer.add_child(p)
-	_weather_nodes.append(p)
+func _apply_weather(smooth := false) -> void:
+	if ext.has("sky"): ext["sky"].show_weather(weather, smooth)
 
 func _on_time(minutes: int) -> void:
 	_update_ambient()
 	if not def.get("outdoor", true): return
+	ext["sky"].pass_minutes(minutes)
 	_weather_t += minutes
 	if _weather_t > 150:
 		_weather_t = 0
 		var table: Array = def.get("weather", ["overcast", "overcast", "clear", "ash", "fog", "rain", "ash"])
 		var nw: String = table[randi() % table.size()]
-		if nw != weather: set_weather(nw)
+		if nw != weather: set_weather(nw, true)
 	if weather == "radstorm" and minutes > 0 and not in_zone_indoor():
 		# A38 fix: a storm lasts one weather period (150 minutes). One long step (a script's add_time(10), a night at an
 		# inn) was charged at storm rate for all of it: 1200 rads in a single line, dead at the gate of Aschendom.

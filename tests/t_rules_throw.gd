@@ -40,6 +40,9 @@ func _ready() -> void:
 	m.player.teleport(m.free_hex_near(Vector2i(37, 8)))
 	var c: Combat = m.combat
 	await get_tree().create_timer(0.5).timeout
+	# one of the hounds has already come round to the gate side: the others need a random number of rounds, sometimes for ever
+	for x in m.actors:
+		if x.id == "hound1": x.teleport(m.free_hex_near(Vector2i(42, 9)))
 	p["eq"].erase("weapon")
 	p["eq"].erase("weapon2")
 	G.add_item(p, G.make_item("grenade_frag", N))

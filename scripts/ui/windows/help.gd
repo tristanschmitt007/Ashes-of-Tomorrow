@@ -107,6 +107,7 @@ func _rules() -> String:
 	var ap := Rules.max_ap(G.player) if not G.player.is_empty() else 0
 	var t := _h("MOVING AROUND")
 	t += "Outside a fight the world runs in real time. Click where you want to go; your character finds the way. Leaving through a gate or over the edge of a map takes you to the next place or out to the world map. Time passes while you walk, wait and travel, and with it come day and night, weather, hunger and thirst.\n\n"
+	t += "The weather matters, for you and for everybody else out there. In fog, rain, snow and sand people see less far and shots over a distance go wide; rain, wind and snow cover the sound of your steps. Ash and sand need a mask, a radstorm needs a roof. Rest the pointer on the clock to read what the present weather does. Under a roof none of it counts.\n\n"
 	t += _h("COMBAT AND ACTION POINTS")
 	t += "A fight is fought in turns on a hex grid. Everybody acts in order of initiative. On your turn you spend [color=#ffb648]action points (AP)[/color]"
 	t += (": you have %d each turn" % ap) if ap > 0 else ""
