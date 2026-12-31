@@ -141,6 +141,7 @@ func load_map(map_id: String, spawn := "default") -> void:
 		return
 	if saved.has("def") and not bool(def.get("tidy", false)): _tidy_stored()
 	if saved.has("def") and bool(def.get("outdoor", true)) and not bool(def.get("grown", false)): _grow_stored()
+	if saved.has("def"): load("res://scripts/systems/bunkers.gd").fit(map_id)      # numbered bunkers: door, stores, strongroom, keycards
 	w = int(def["w"]); h = int(def["h"])
 	G.mapview = self
 	G.state["map"] = map_id
@@ -1409,6 +1410,7 @@ func interact(p: Dictionary) -> void:
 			pd["used"] = true
 			G.run(pd["use"])
 	elif pd.has("to"):
+		if pd.has("gate") and not G.eval(pd["gate"]): return      # a bunker door that wants a keycard or a code
 		var parts := String(pd["to"]).split(":")
 		if parts[0] == "world": G.request.emit("worldmap", null)
 		else: G.request.emit("map", {"map": parts[1] if parts.size() > 1 else parts[0], "spawn": parts[2] if parts.size() > 2 else "default"})
