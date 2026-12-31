@@ -20,6 +20,57 @@
    "Two hundred and twelve on the roll. I count one."
   ],
   "nodes": {
+   "sew_tell": {
+    "text": "Her pen stops.\n\n\"Two hundred and twelve on the roll. Two hundred and eleven absent, one present. That is two hundred and twelve. The roll is complete.\" She says it as if checking a lock. \"If there is a further person, that person is a surplus. A surplus eats.\"\n\nShe turns to a clean page and writes the date.\n\n\"Where?\"",
+    "options": [
+     {
+      "text": "In the drains. Her name is Irmel Sasse. The manhole in the square.",
+      "to": "sew_told",
+      "do": [
+       "quest_set('sew_high_water', 110)"
+      ]
+     },
+     {
+      "text": "I was mistaken. Rats.",
+      "to": "sew_rats",
+      "any": true
+     }
+    ]
+   },
+   "sew_told": {
+    "text": "\"Sasse, Irmel. Struck off nine years ago.\" She has the page before you have finished the name. \"Death by economy. I wondered about that one.\"\n\nShe counts eighty tokens onto the table in rows of ten.\n\n\"For the correction of a record. It is not a reward. There is a different form for rewards.\"",
+    "options": [
+     {
+      "text": "What happens to her?",
+      "to": "sew_after"
+     },
+     {
+      "text": "Understood.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "sew_after": {
+    "text": "\"She will be given a number, a bed and a ration, in that order. It is more than this town gave her.\"\n\nYou notice that she has not written anything in the column for the reason.",
+    "options": [
+     {
+      "text": "Understood.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "sew_rats": {
+    "text": "She looks at you for exactly as long as it takes to rule a line.\n\n\"Rats,\" says Sergeant Raabe, and writes it down. \"How many?\"",
+    "options": [
+     {
+      "text": "I didn't count.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
    "standing": {
     "do": [
      "fac_tell('directorate')"
@@ -847,6 +898,11 @@
       "text": "I want to re-enlist.",
       "to": "rejoin",
       "if": "flag('left_directorate') and not member('directorate') and quest_done('fa_dir_entry') and fac_access('directorate', 0)"
+     },
+     {
+      "text": "There is somebody living under this town who is not on your roll.",
+      "to": "sew_tell",
+      "if": "flag('sew_met') and quest('sew_high_water') < 100"
      },
      {
       "text": "What is the Directorate doing in Eisenheim?",

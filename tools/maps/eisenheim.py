@@ -163,6 +163,7 @@ m.actor("mara_voss", 47, 17, id="mara_voss", face=3, dialogue="mara")
 m.actor("mutant_hound", 49, 3, id="hound1", wander=2); m.actor("mutant_hound", 52, 2, id="hound2", wander=2); m.actor("mutant_hound", 51, 5, id="hound3", wander=2)
 # ---------------------------------------------------------------- ways in and out
 m.spawn("default", 56, 27); m.spawn("from_world", 62, 27); m.spawn("south", 31, 56); m.spawn("from_hatch", 52, 15)
+m.spawn("from_drain", 38, 31); m.spawn("outfall", 36, 55); m.spawn("from_workshop", 47, 40)      # the ways out of the drains (data/map_adds/sewer.json)
 m.exit(65, 24, 1, 8, "world", name="East road"); m.exit(29, 59, 6, 1, "world", name="South road")
 # The lane along the north edge, past the graveyard fence, is the hounds' short way round to the north-west corner of
 # the wall (33 steps instead of 70 by the east road): whatever the wild edge scattered into it is taken out again.

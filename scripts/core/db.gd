@@ -206,6 +206,11 @@ func water_mat(ft: String, look: String, shader := "water") -> ShaderMaterial:
 	_water_mats[key] = m
 	return m
 
+func floor_noise() -> Texture2D:
+	## The noise all shaders of the ground share.
+	floor_mat("dirt")
+	return _floor_noise
+
 func water_rain(k: float) -> void:
 	## Rings of falling drops on every water: 0 none, 1 rain.
 	_water_rain = k

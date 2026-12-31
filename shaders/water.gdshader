@@ -5,6 +5,8 @@ shader_type canvas_item;
 #include "water.gdshaderinc"
 
 varying vec4 vcol;
+varying vec2 slope;
+varying float wetness;
 
 void vertex() { vcol = COLOR; }
 
@@ -16,9 +18,16 @@ void fragment() {
 	float cover = smoothstep(0.465, 0.535, e);
 	float wet = smoothstep(0.30, 0.47, e - lap) * (1.0 - cover);
 	float depth = clamp((e - 0.5) * 0.9, 0.0, 0.45) + 0.55 * smoothstep(0.35, 0.95, vcol.r);
-	vec4 w = water(p, depth, cover, TIME);
+	vec2 lean;
+	vec4 w = water(p, depth, cover, TIME, lean);
+	slope = lean;
 	float edge = smoothstep(0.485, 0.515, e) * (1.0 - smoothstep(0.525, 0.56, e)) * smoothstep(0.42, 0.62, texture(noise_tex, UV * 4.3 + TIME * speed * 0.006).b);
 	w.rgb += sky * 0.10 * edge;
 	float a = w.a + wet * 0.42 * (1.0 - w.a);
 	COLOR = vec4(w.rgb * w.a / max(a, 0.001), a);											// (wet ground: black, thinly)
+	wetness = w.a;
+}
+
+void light() {
+	LIGHT = vec4(glitter(COLOR.rgb, LIGHT_COLOR.rgb * LIGHT_ENERGY, slope, wetness), LIGHT_COLOR.a);
 }

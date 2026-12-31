@@ -885,6 +885,11 @@ def map_grids(m, props_man):
                 terr[y][x] = True
             if x < len(wrow) and wk.get(wrow[x], "") != "":
                 wall[y][x] = True
+    for q in A(m.get("patches")):             # floors that change: what may stand there is judged by the floor that comes
+        for y in range(int(q["y"]), int(q["y"]) + int(q["h"])):
+            for x in range(int(q["x"]), int(q["x"]) + int(q["w"])):
+                if 0 <= x < w and 0 <= y < h:
+                    terr[y][x] = q.get("floor", "") in ("", "water", "toxic_deep")
     pb = {}
     for p in A(m.get("props")):
         if not isinstance(p, dict) or "door" in p or "if" in p or "x" not in p or "y" not in p:
@@ -973,6 +978,9 @@ def check_maps(db, exprs):
         for wk in A(m.get("weather")):
             if wk not in WEATHER:
                 warn("maps", f, mid, "weather kind '%s' is not one of %s" % (wk, "|".join(WEATHER)))
+        for n, q in enumerate(A(m.get("patches"))):
+            if not isinstance(q, dict) or any(not isinstance(q.get(k), int) for k in ("x", "y", "w", "h")) or (q.get("floor") and q["floor"] not in floors):
+                err("maps", f, mid, "patches[%d] needs x, y, w, h and a floor from assets/floors" % n)
         wall, terr, pb = map_grids(m, props_man)
 
         def inside(x, y):

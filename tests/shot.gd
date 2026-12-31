@@ -54,11 +54,15 @@ func _ready() -> void:
 	main._swap(gs)
 	main.game = gs
 	var map_id := _arg("map", "eisenheim")
-	if _arg("site") != "": map_id = String(load("res://scripts/systems/sites.gd").prepare(_arg("site")))      # --site=<location id>: a generated place
+	if _arg("site") != "":                         # --site=<location id>[:<level below>]: a generated place
+		var st := _arg("site").split(":")
+		var Sites = load("res://scripts/systems/sites.gd")
+		map_id = String(Sites.prepare(st[0])) if st.size() < 2 else String(Sites.ensure_level(st[0], int(st[1])))
 	if _arg("wild") != "":                         # --wild=<region>:<seed>[:<encounter kind>]: a wilderness map as the world map makes it
 		var wf := _arg("wild").split(":")
 		var wenc := {"id": "shot", "kind": wf[2] if wf.size() > 2 else "event", "title": "Wilderness", "danger": 1, "actors": []}
 		map_id = String(load("res://scripts/systems/mapgen.gd").prepare(int(wf[1]) if wf.size() > 1 else 1, wf[0], wenc))
+	if _arg("pre") != "": G.run(_arg("pre").split(";"))      # --pre="set_flag('x');..": what has happened before the map is entered
 	await gs.enter_map(map_id, _arg("spawn", "default"))
 	var m: MapView = gs.map
 	m.paused = _arg("live", "0") == "0"
@@ -68,6 +72,9 @@ func _ready() -> void:
 		m._update_cutaway()
 		m._center_cam(true)
 	if _arg("weather") != "": m.set_weather(_arg("weather"))
+	if _arg("bright") != "":                         # --bright=0..1: a dark place lit evenly, to look at how it is built
+		m.def["ambient"] = [float(_arg("bright")), float(_arg("bright")), float(_arg("bright"))]
+		m._update_ambient(true)
 	if _arg("zoom") != "": m.cam.zoom = Vector2.ONE * float(_arg("zoom"))
 	if _arg("keep", "0") == "0": gs.close_window()
 	if _arg("do") != "": G.run(_arg("do").split(";"))
@@ -88,6 +95,10 @@ func _ready() -> void:
 		G.state["lamp_on"] = true
 		if _arg("face") != "": m.player.facing = int(_arg("face"))
 		m.ext["flashlight"]._sync(true)
+	if _arg("wake") != "":                           # --wake=x,y,dx,dy: what swims in a sewer is seen there, on its way in that direction
+		var wk := _arg("wake").split(",")
+		m.ext["sewer"].set_process(false)
+		m.ext["sewer"].show_at(Vector2(float(wk[0]), float(wk[1])), Vector2(float(wk[2]), float(wk[3])))
 	if _arg("lineup") != "": _lineup(m, _arg("lineup"))
 	var fm = m.ext.get("freemove")
 	if fm != null and _arg("aim") != "":            # --aim=x,y: the right button is held with the cursor on that hex

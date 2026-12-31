@@ -19,6 +19,7 @@ const FLOOR_IDS := ["ash", "asphalt", "carpet_red", "cobble", "concrete", "concr
 	"grass_lush", "meadow", "forest_floor", "moss", "swamp_mud", "sand_wet", "salt_flat", "heather_ground", "glass_ground", "alpine_rock",
 	"snow", "orchard_grass", "farmland", "asphalt_overgrown", "leaf_litter"]
 ## Interactive props that cannot be walked to on purpose: "map_id/prop_id" (reported, not counted as failures).
+const Ground = preload("res://scripts/world/ground.gd")
 const KNOWN_UNREACHABLE: Array = []
 const Puzzles := preload("res://scripts/systems/puzzles.gd")
 
@@ -902,6 +903,18 @@ func s_maps() -> void:
 					var fd: Dictionary = px.floor_def(String(m.floor_type[i]))
 					if absf(px._ap[i] - maxf(0.25, float(fd.get("ap", 1.0)))) > 0.001 or absf(px._noise[i] - float(fd.get("noise", 0.8))) > 0.001: stale += 1
 				ok(stale == 0, "map %s: after %d hazard(s) are cleared every tile costs what its new floor costs (%d stale)" % [id, drained, stale])
+		# the same for ground that a map lays once something has happened ("patches": the water of a sewer has fallen)
+		var laid := 0
+		for q in m.def.get("patches", []):
+			if Ground.WET.has(String(q["floor"])): continue
+			for y in range(int(q["y"]), int(q["y"]) + int(q["h"])):
+				for x in range(int(q["x"]), int(q["x"]) + int(q["w"])):
+					var i := m.ti(Vector2i(x, y))
+					if not Ground.WET.has(String(m.floor_type[i])): continue
+					m.floor_type[i] = String(q["floor"])
+					if not m.prop_tile.has(Vector2i(x, y)): m.set_blocked(Vector2i(x, y), false)
+					laid += 1
+		if laid > 0: px._sync()
 		for ms in miss:
 			p.teleport(ms[0])
 			if (_exit_reach(ms[1]) if ms[2] else _in_reach(ms[1])): gated[ms[1].get("id", str(ms[1]))] = true

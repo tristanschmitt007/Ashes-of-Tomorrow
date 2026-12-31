@@ -1,9 +1,9 @@
 """Props and doors: python tools/art_env_props.py [ids...] -> assets/props/<id>[_r].png + manifest.json
-Builders live in art_env_props_{a,b,c}.py. -s N/M renders shard N of M."""
+Builders live in art_env_props_{a,b,c,d}.py. -s N/M renders shard N of M."""
 import sys, os, json, fcntl, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from art_env_lib import *
-import art_env_props_a, art_env_props_b, art_env_props_c
+import art_env_props_a, art_env_props_b, art_env_props_c, art_env_props_d
 if __name__ == '__main__':
     a = sys.argv[1:]; ids = list(REG)
     back = '--back' in a                      # --back ids...: only the views from behind (<id>_back, <id>_r_back)

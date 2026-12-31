@@ -295,6 +295,56 @@ def wolf_yelp(r): d = .3; return room(creature(r, d, 610, [(0, E_), (.4, A_), (1
 def deer_bleat(r):
     d = .5; n = secs(d); u = np.linspace(0, 1, n); f = 430*np.interp(u, [0, .2, 1], [.95, 1.1, .82])*(1+.03*np.sin(TAU*24*u*d))
     x = glottal(r, f, n, .05, .22, 1.); y = nrm(morph(x, [(0, E_), (.5, A_), (1, E_)], 1.25)); return room(sat(y, 1.5)*adsr(n, .02, r=.28), r, .35, .15)
+# -------- the drains (scripts/world/ext/sewer.gd)
+def _plop(r, f, wet):
+    y = Z(.9); put(y, drip(r, f, r.uniform(.05, .09)), .0, 1.); put(y, drip(r, f*1.55, .03), .055, .35); put(y, bp(N(r, .03), 1800, 5200, 1), 0, .12); return room(y, r, 1.7, wet, 3600)
+@sfx(-24)
+def drip1(r): return _plop(r, 980, .55)
+@sfx(-24)
+def drip2(r): return _plop(r, 720, .6)
+@sfx(-25)
+def drip3(r): return _plop(r, 1340, .5)
+@sfx(-22)
+def water_swirl(r):
+    """something long turns over under the surface: a slow swell, a few bubbles, no splash"""
+    d = 2.1; n = secs(d); u = np.linspace(0, 1, n); y = tv(N(r, d), lambda t, f: np.exp(-((np.log2(np.maximum(f, 20)/(260+240*np.sin(np.pi*np.minimum(1, t/1.7)))))/1.1)**2))*np.sin(np.pi*u)**1.6
+    for t in np.sort(r.uniform(.35, 1.5, 16)): put(y, drip(r, r.uniform(180, 520), r.uniform(.05, .12)), t, r.uniform(.05, .22))
+    return room(y, r, 1.5, .4, 1800)
+@sfx(-21)
+def pipe_groan(r):
+    """old iron taking up a load somewhere else in the vaults"""
+    d = 3.2; n = secs(d); u = np.linspace(0, 1, n); f = 58*np.interp(u, [0, .3, .55, 1], [1., 1.22, .92, 1.05])*(1+.02*smooth_rand(r, n, 3)); x = sum(np.sin(TAU*np.cumsum(f*k)/SR+k)*a for k, a in ((1, 1.), (2.02, .5), (3.1, .4), (5.3, .22), (7.9, .12)))
+    y = x*np.interp(u, [0, .15, .5, .7, 1], [0, .8, .5, .9, 0])*(.6+.4*smooth_rand(r, n, 9)); put(y, clank(r, 130, 1.4, 1.5, 12), 1.1, .5); return room(sat(y, 1.6), r, 2.6, .55, 1400)
+@sfx(-14)
+def sluice(r):
+    """a wheel that has not been turned for years, a gate coming up, and then the water going"""
+    y = Z(4.6)
+    for i in range(5): put(y, creak(r, .5, 300+i*22, 90), .05+i*.42, .4); put(y, latch(r, 520, .08), .42+i*.42, .5)
+    put(y, clank(r, 110, 1.4, 1.6, 16), 2.15, .9); n = secs(2.9); u = np.linspace(0, 1, n)
+    put(y, tv(N(r, 2.9), lambda t, f: np.exp(-((np.log2(np.maximum(f, 20)/(420+900*np.minimum(1, t/1.2))))/1.5)**2))*np.interp(u, [0, .25, .7, 1], [0, 1, .8, 0]), 1.7, 1.); return room(y, r, 1.8, .35, 2600)
+def _roll(r, d, f0, rough, lumps):
+    """thunder running along the clouds: low noise in lumps that overlap, darker the longer it goes on"""
+    n = secs(d); u = np.linspace(0, 1, n); x = tv(N(r, d), lambda t, f: 1/(1+(np.maximum(f, 20)/(f0*(1-.72*np.minimum(1, t/d))+45))**3))
+    e = np.zeros(n)
+    for t, g, w in lumps: e += g*np.exp(-.5*((u*d-t)/w)**2)*(u*d < t)+g*np.exp(-np.maximum(0, u*d-t)/(w*3.2))*(u*d >= t)
+    return x*e*(1-rough+rough*np.clip(1+smooth_rand(r, n, 11), 0, 3))*np.interp(u, [0, .7, 1], [1, .8, 0])
+def _crack(r, d=.5):
+    """the tearing sound right after a near flash"""
+    n = secs(d); y = np.zeros(n); 
+    for t in np.sort(r.exponential(.09, 26)).clip(0, d*.8): m = secs(.05); put(y, hp(r.standard_normal(m), 700)*decay(m, .03), t, r.uniform(.3, 1.))
+    return y+hp(r.standard_normal(n), 1600)*decay(n, .22)*.5
+@sfx(-10)
+def thunder_near1(r):
+    y = Z(6.8); put(y, _crack(r, .55), .02, 1.); put(y, boom(r, 88, 30, 2.6), .1, 1.2); put(y, _roll(r, 6.4, 900, .5, [(.15, 1., .1), (.9, .7, .3), (1.8, .8, .3), (3.1, .45, .5)]), .05, 1.1); return room(sat(y, 1.5), r, 2.4, .3, 2600)
+@sfx(-10)
+def thunder_near2(r):
+    y = Z(6.2); put(y, _crack(r, .32), .02, .8); put(y, _crack(r, .5), .34, 1.); put(y, boom(r, 74, 27, 3.), .42, 1.3); put(y, _roll(r, 5.6, 760, .6, [(.45, 1., .12), (1.5, .75, .35), (2.9, .5, .5)]), .05, 1.1); return room(sat(y, 1.5), r, 2.6, .3, 2300)
+@sfx(-17)
+def thunder_far1(r): return room(_roll(r, 8.5, 210, .5, [(.9, .7, .5), (2.4, 1., .5), (4.3, .6, .8), (6., .3, .8)]), r, 3., .4, 700)
+@sfx(-17)
+def thunder_far2(r): return room(_roll(r, 7., 260, .6, [(.5, 1., .35), (1.9, .5, .5), (3.6, .7, .7)]), r, 3., .4, 800)
+@sfx(-18)
+def thunder_far3(r): return room(_roll(r, 9.5, 170, .4, [(1.6, .6, .9), (3.8, 1., .8), (6.4, .5, 1.)]), r, 3.4, .45, 600)
 if __name__ == '__main__':
     import audio_lib as L
     for k in sys.argv[1:] or S:
