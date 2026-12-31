@@ -275,6 +275,7 @@ static func _build(rng_seed: int, region_id: String, enc: Dictionary, bare: bool
 
 	# --- ponds and lakes with modelled banks (scripts/systems/lakes.gd): off the trails, on ground that is nothing else yet
 	var lakes: Array = []
+	var view := {}
 	if not bare and not bool(enc.get("no_border", false)):
 		var tight := {}
 		for be in bplan: tight[String(be)[0]] = true
@@ -285,9 +286,12 @@ static func _build(rng_seed: int, region_id: String, enc: Dictionary, bare: bool
 		for t: Vector2i in lt:
 			used[t] = true
 			if lt[t] != ",": blocked[t.y * W + t.x] = 1
+			if lt[t] == "~":                          # trees leave the view of the water free: none on the seven tiles in front of it
+				for k in range(1, 8):
+					for d in [Vector2i(k, k), Vector2i(k + 1, k), Vector2i(k, k + 1)]: view[t + d] = true
 
 	var props: Array = []
-	var ctx := {"props": props, "blocked": blocked, "used": used, "keep": keep, "fl": fl, "man": man, "n": 0, "tex": {}, "trees": {}}
+	var ctx := {"props": props, "blocked": blocked, "used": used, "keep": keep, "fl": fl, "man": man, "n": 0, "tex": {}, "trees": {}, "view": view}
 
 	# --- focus point: something to stand around
 	var has_actors: bool = (enc.get("actors", []) as Array).size() > 0
@@ -584,6 +588,7 @@ static func _scatter(ctx: Dictionary, rng: RandomNumberGenerator, nz, table: Dic
 			var dens := clampf((float(nz.get_noise_2d(x, y)) + bias) * 2.2, 0.04, 1.0)
 			if rng.randf() > dens: continue
 		if spaced:
+			if (ctx["view"] as Dictionary).has(Vector2i(x, y)): continue
 			var near := false
 			for dy in [-1, 0, 1]:
 				for dx in [-1, 0, 1]:
