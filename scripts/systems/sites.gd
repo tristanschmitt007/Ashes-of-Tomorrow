@@ -486,6 +486,8 @@ class B extends RefCounted:
 	var man: Dictionary = {}
 	var soil: Array = []          # floors that plants may stand on
 	var margin := 1               # the outermost ring belongs to the exits
+	var cold := false             # a snow region
+	const WINTER := {"tree_oak": "tree_oak_winter", "tree_beech": "tree_oak_winter", "tree_willow": "tree_oak_winter", "tree_birch": "tree_birch_winter", "tree_apple": "tree_birch_winter", "tree_acacia": "tree_birch_winter", "tree_sapling": "tree_birch_winter"}
 	var _has := {}
 	var gn: Array = []            # the noise fields of the ground (Outland carries them on beyond the edge)
 
@@ -558,11 +560,16 @@ class B extends RefCounted:
 			_has[prop] = ok
 		return _has[prop]
 	func first(prop) -> String:
-		## A prop id or a list of alternatives: the first one that exists.
-		if prop is String: return prop if has(prop) else ""
+		## A prop id or a list of alternatives: the first one that exists. In the snow a leafy tree is one without leaves.
+		if prop is String: return _bare(prop) if has(prop) else ""
 		for p in prop:
-			if has(String(p)): return String(p)
+			if has(String(p)): return _bare(String(p))
 		return ""
+	func _bare(nm: String) -> String:
+		if not cold or not nm.begins_with("tree_"): return nm
+		for k in WINTER:
+			if nm.begins_with(k): return WINTER[k]
+		return nm
 	func size(prop: String, r := 0) -> Vector2i:
 		var n := prop + "_r" if r == 1 and man.has(prop + "_r") else prop
 		var s: Array = man.get(n, {}).get("size", [1, 1])
@@ -894,6 +901,7 @@ static func biome(c: Dictionary) -> Dictionary:
 	out["path"] = _floor([src.get("path", ""), fb.get("path", "gravel")], "gravel")
 	for k in ["trees", "bushes", "rocks"]:
 		out[k] = src[k] if src.get(k) is Array and not (src[k] as Array).is_empty() else fb.get(k, [])
+	out["snow"] = bool(src.get("snow", false))
 	out["tree_density"] = float(src.get("tree_density", fb.get("tree_density", 0.02)))
 	out["bush_density"] = float(src.get("bush_density", fb.get("bush_density", 0.03)))
 	out["rock_density"] = float(src.get("rock_density", 0.012))
@@ -904,6 +912,7 @@ static func _start(loc_id: String, c: Dictionary, W: int, H: int, attempt: int) 
 	var bio := biome(c)
 	var b := B.new()
 	b.setup(W, H, seed_of(loc_id, attempt), String(bio["ground"][0][0]))
+	b.cold = bool(bio.get("snow", false))
 	var g: Array = bio["ground"]
 	for e in g: b.soil.append(String(e[0]))
 	if g.size() > 1:

@@ -1486,10 +1486,12 @@ def check_daily(db, exprs):
     kinds = {"any", "folk", "raider", "soldier", "trader", "pilgrim", "scholar"} | set(db.actors) | {str(D(a).get("team", "")) for a in db.actors.values()}
     for s in ids.values():
         kinds |= s
-    known = {"a", "b", "lines", "fire", "hostile", "map", "weather", "from", "to", "if", "w"}
+    known = {"a", "b", "lines", "fire", "hostile", "map", "weather", "from", "to", "if", "w", "alone"}
     for i, t in enumerate(A(talks)):
         who = "%d" % i
-        if not isinstance(t, dict) or len(A(D(t).get("lines"))) < 2:
+        if isinstance(t, dict) and t.get("alone") and A(t.get("lines")):
+            pass                             # said by one who sits up at night: any one of the lines
+        elif not isinstance(t, dict) or len(A(D(t).get("lines"))) < 2:
             err("daily", f, who, "needs lines: at least two, spoken in turn by a and b")
             continue
         for k in set(t) - known:

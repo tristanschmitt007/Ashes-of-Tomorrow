@@ -51,13 +51,13 @@
    ],
    "pitch": [
     "PAID PER HEAD. {Issuer} will pay for {n} {target_pl} put down in the country around {board}: {pay} tokens for the lot, counted out here when it is done. Nobody will ask for ears. Word gets back by itself.",
-    "{n} {target_pl}. That is what it will take before anybody goes out again without an escort. {Issuer} has put up {pay} tokens. It does not matter where you find them, as long as there are fewer.",
-    "Taken by {target_pl} this month: two mules, one dog, and a boy's left hand. {Issuer} wants {n} of them dead and pays {pay} tokens. Bring nothing back. The offer stands for {days}."
+    "{n} {target_pl}. That is what it will take before anybody goes out again without an escort. {Issuer} {has/have} put up {pay} tokens. It does not matter where you find them, as long as there are fewer.",
+    "Taken by {target_pl} this month: two mules, one dog, and a boy's left hand. {Issuer} {wants/want} {n} of them dead and {pays/pay} {pay} tokens. Bring nothing back. The offer stands for {days}."
    ]
   },
   "stages": {
    "10": {
-    "log": "I took a notice from the board in {board}: {issuer} pays {pay} tokens for {n} {target_pl} killed. They are out on the roads and in the country around, and sooner or later they find everybody. The offer stands for {days}.",
+    "log": "I took a notice from the board in {board}: {issuer} {pays/pay} {pay} tokens for {n} {target_pl} killed. They are out on the roads and in the country around, and sooner or later they find everybody. The offer stands for {days}.",
     "obj": "Put down {n} {target_pl}, wherever you meet them"
    },
    "20": {
@@ -115,7 +115,7 @@
    ],
    "pitch": [
     "CARRIER WANTED. {cargo}, from {issuer} to {place}, {km} km. {pay} tokens on arrival, paid by the hand that receives it. It must be there within {days}. Do not open it.",
-    "To {place}: {cargo}. The last runner did not come back and sent no word, so the pay is now {pay} tokens. {Issuer} wants it there inside {days}."
+    "To {place}: {cargo}. The last runner did not come back and sent no word, so the pay is now {pay} tokens. {Issuer} {wants/want} it there inside {days}."
    ]
   },
   "stages": {
@@ -259,13 +259,13 @@
     ]
    ],
    "pitch": [
-    "WANTED: {n} x {item}. {Issuer} pays {pay} tokens for the lot, which is more than they are worth and less than doing without. Bring them here within {days}.",
-    "{Issuer} needs {n} x {item} and has stopped pretending otherwise. {pay} tokens. Any condition that still works. {days}, then we manage some other way."
+    "WANTED: {n} x {item}. {Issuer} {pays/pay} {pay} tokens for the lot, which is more than they are worth and less than doing without. Bring them here within {days}.",
+    "{Issuer} {needs/need} {n} x {item} and {has/have} stopped pretending otherwise. {pay} tokens. Any condition that still works. {days}, then we manage some other way."
    ]
   },
   "stages": {
    "10": {
-    "log": "In {board}, {issuer} pays {pay} tokens for {n} x {item}, brought to the notice board within {days}. Where I get them is my business.",
+    "log": "In {board}, {issuer} {pays/pay} {pay} tokens for {n} x {item}, brought to the notice board within {days}. Where I get them is my business.",
     "obj": "Bring {n} x {item} to the notice board in {board}"
    },
    "100": {
@@ -309,13 +309,13 @@
     "three families from the south row"
    ],
    "pitch": [
-    "{place}, {km} km from here, is not empty. {Issuer} wants it empty. {pay} tokens to whoever walks in and sees to it within {days}. We will take your word for it, and then we will go and look.",
-    "CLEARANCE WORK. Whatever has moved into {place} has started coming this way at night. {Issuer} pays {pay} tokens to have it stopped where it sleeps. {days}, no longer."
+    "{place}, {km} km from here, is not empty. {Issuer} {wants/want} it empty. {pay} tokens to whoever walks in and sees to it within {days}. We will take your word for it, and then we will go and look.",
+    "CLEARANCE WORK. Whatever has moved into {place} has started coming this way at night. {Issuer} {pays/pay} {pay} tokens to have it stopped where it sleeps. {days}, no longer."
    ]
   },
   "stages": {
    "10": {
-    "log": "In {board}, {issuer} pays {pay} tokens to have {place} cleared out, {km} km away. Whatever lives there now is to stop living there. I have {days}.",
+    "log": "In {board}, {issuer} {pays/pay} {pay} tokens to have {place} cleared out, {km} km away. Whatever lives there now is to stop living there. I have {days}.",
     "obj": "Clear out {place}"
    },
    "20": {
@@ -409,13 +409,13 @@
     "Zoll"
    ],
    "pitch": [
-    "MISSING: {person}, last seen on the way to {place}, {km} km from here. {Issuer} pays {pay} tokens for {them}, or for certain word. Look within {days}. After that we will know anyway.",
+    "MISSING: {person}, last seen on the way to {place}, {km} km from here. {Issuer} {pays/pay} {pay} tokens for {them}, or for certain word. Look within {days}. After that we will know anyway.",
     "Has anybody seen {person}? {They} went to {place} for salvage and said three days. It has been nine. {pay} tokens from {issuer} to whoever finds {them}. Bring {them} home, or bring home what is true."
    ]
   },
   "stages": {
    "10": {
-    "log": "{person} went out to {place}, {km} km from {board}, and did not come back. {Issuer} pays {pay} tokens to whoever finds {them}, alive or otherwise, within {days}.",
+    "log": "{person} went out to {place}, {km} km from {board}, and did not come back. {Issuer} {pays/pay} {pay} tokens to whoever finds {them}, alive or otherwise, within {days}.",
     "obj": "Look for {person} in {place}"
    },
    "20": {

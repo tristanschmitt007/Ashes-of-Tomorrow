@@ -1344,11 +1344,12 @@ func _ambient_bark() -> void:
 	_bark_cd = randf_range(8.0, 16.0)
 	var near: Array = []
 	for a in actors:
-		if a == player or a.dead or a.hostile_now or a.c.get("companion", false) or a.c.get("asleep", false) or a.c.get("defeated", false): continue
+		if a == player or a.dead or a.hostile_now or a.c.get("companion", false) or a.c.get("asleep", false) or a.rest == "lie" or a.c.get("defeated", false): continue
 		if hex_dist(a.hex, player.hex) <= 6 and los(a.hex, player.hex): near.append(a)
 	if near.is_empty(): return
 	var who: Actor = near[randi() % near.size()]
-	var line: String = load("res://scripts/ui/windows/dialogue.gd").bark_line(who.c)
+	var line := String(ext["daily"].night_line(who)) if ext.has("daily") else ""      # nobody calls out prices at midnight
+	if line == "": line = load("res://scripts/ui/windows/dialogue.gd").bark_line(who.c)
 	if line != "": who.bark(line)
 
 func _loot_actor(a: Actor) -> void:

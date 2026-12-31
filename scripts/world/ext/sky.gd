@@ -313,7 +313,11 @@ func _dress() -> void:
 		var node = map.walls[t].get("s")
 		if node != null: cap(node, float(DB.manifests["walls"].get(map.walls[t]["full"], {}).get("s", 1)), "thing", 6.0)
 	for z in map.zones:
-		if z.get("roof") != null: cap(z["roof"], 2.0, "roof")      # (the roofs of building shells too: ext/shells.gd takes them over later)
+		if z.get("roof") == null: continue                       # (the roofs of building shells too: ext/shells.gd takes them over later)
+		var rn := "%s_%dx%d" % [String(z["def"].get("roof", "")), int(z["def"]["w"]), int(z["def"]["h"])]
+		var top: Texture2D = null                                  # a house whose picture holds the walls too: where its roof is (tools/art_snow_roofs.py)
+		if ResourceLoader.exists("res://assets/roofs/%s_top.png" % rn): top = DB.tex("roofs/%s_top.png" % rn)
+		cap(z["roof"], float(DB.manifests["roofs"].get(rn, {}).get("s", 2)), "roof", 7.0, rn if top != null else "", null, top)
 
 func _is_plant(nm: String) -> bool:
 	for pre in ["tree_", "bush_", "g_", "reed_", "hedge"]:
@@ -341,9 +345,9 @@ func cap_prop(node, nm: String, k: float) -> void:
 			break
 	cap(node, k, "thing", minf(d, REACH[-1]))
 
-func cap(node, k: float, what: String, reach := 7.0, id := "", white: Texture2D = null) -> void:
+func cap(node, k: float, what: String, reach := 7.0, id := "", white: Texture2D = null, top: Texture2D = null) -> void:
 	## what: "thing" (snow on everything that lies on top, down to `reach` logical px below its upper edges), "plant" (on the
-	## upper side of every clump too) or "roof" (all over). white: a picture of its own for the thing in the snow, called id.
+	## upper side of every clump too) or "roof" (all over). white: a picture of its own for the thing in the snow, called id. top: where on the picture there is roof.
 	if not cold: return
 	var key := "%.1f|%s|%d|%s" % [k, what, int(reach), id]
 	if not _caps.has(key):
@@ -352,6 +356,8 @@ func cap(node, k: float, what: String, reach := 7.0, id := "", white: Texture2D 
 		sm.set_shader_parameter("cap_px", k)
 		sm.set_shader_parameter("cap_max", reach)
 		sm.set_shader_parameter("flat_k", 1.0 if what == "roof" else 0.0)
+		sm.set_shader_parameter("top_k", 1.0 if top != null else 0.0)
+		if top != null: sm.set_shader_parameter("top_tex", top)
 		sm.set_shader_parameter("twig_k", 1.0 if what == "plant" else 0.0)
 		if id.begins_with("bush"): sm.set_shader_parameter("bark_k", 0.0)
 		sm.set_shader_parameter("own_k", 1.0 if white != null else 0.0)

@@ -308,7 +308,7 @@ func _hole_for(snowy: ShaderMaterial) -> ShaderMaterial:
 	## The window for a thing with snow on it: the same window, and the snow stays where it was.
 	if not _hole_snow.has(snowy):
 		var h: ShaderMaterial = _hole_mat.duplicate()
-		for q in ["snow", "flat_k", "twig_k", "cap_max", "cap_px", "bark_k", "own_k", "white_tex", "thin_k"]:
+		for q in ["snow", "flat_k", "top_k", "top_tex", "twig_k", "cap_max", "cap_px", "bark_k", "own_k", "white_tex", "thin_k"]:
 			var v = snowy.get_shader_parameter(q)
 			if v != null: h.set_shader_parameter(q, v)
 		_hole_snow[snowy] = h

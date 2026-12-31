@@ -534,11 +534,44 @@ func _arrive(a, t: Dictionary, quick := false) -> void:
 			var set_: Array = SITS if t.get("low", false) else CHAIRS
 			var k: String = set_[randi() % set_.size()]
 			if t["do"] == "watch" and k == "doze": k = "fire"
-			if t.has("at"): a.settle(k, int(t["face"]), t["at"], 0.0, quick)
-			if t.get("low", false) and t.has("at"): _part_grass(a, t["at"], int(t["face"]))
+			if t.has("at"):
+				var at: Vector2 = t["at"]
+				if k == "back":
+					at = _further(a, t)
+					if at == Vector2.INF: k = "fire"; at = t["at"]
+				a.settle(k, int(t["face"]), at, 0.0, quick)
+				if t.get("low", false): _part_grass(a, at, int(t["face"]))
 		_:
 			if t.has("look"): a.face_to(t["look"])
 			elif int(t.get("face", -1)) >= 0 and int(t.get("r", 0)) == 0: a.turn_to(int(t["face"]))
+
+func _further(a, t: Dictionary) -> Vector2:
+	## Whoever leans back stretches the legs out, a metre of them: half a metre further from the fire than the other seats, or
+	## the feet are in it. INF: no room for it there.
+	var dir := Vector2.from_angle(int(t["face"]) * PI / 4.0)
+	var at: Vector2 = t["at"] - dir * 0.55
+	if not _open(at, a) or not _open(at - dir * 0.35, a): return Vector2.INF
+	for f in fires:
+		if (f["at"] as Vector2).distance_to(at) > 3.0: continue
+		for b in f["beds"]:
+			if b["by"] != null and is_instance_valid(b["by"]) and b["by"] != a and _across(at, false, 0, b["at"], int(b["face"])): return Vector2.INF
+	return at
+
+func night_line(a) -> String:
+	## What somebody says who sits up by the fire while others sleep; "" by day, and for anybody who is not sitting.
+	if a.rest == "" or a.rest == "lie": return ""
+	var ks := kinds(a)
+	var pool: Array = []
+	for t: Dictionary in _talks:
+		if t.get("alone", false) and ks.has(String(t.get("a", "any"))) and _in_hours(t): pool.append_array(t["lines"])
+	return String(pool.pick_random()) if not pool.is_empty() else ""
+
+func _in_hours(t: Dictionary) -> bool:
+	if not t.has("from"): return true
+	var h := hour()
+	var from := float(t["from"])
+	var to := float(t["to"])
+	return (h >= from and h < to) if from < to else (h >= from or h < to)
 
 func _wake(a, soft := true) -> void:
 	a.c.erase("asleep")
@@ -664,7 +697,9 @@ func _carry_on(a, s: Dictionary, t: Dictionary) -> void:
 			else:
 				var set_: Array = SITS if t.get("low", false) else CHAIRS
 				var k: String = set_[randi() % set_.size()]
-				a.settle("fire" if (t["do"] == "watch" and k == "doze") else k, -1, Vector2.INF)
+				if a.rest == "back": k = "back"                       # it sits further from the fire than the others, and stays there
+				elif k == "back" or (t["do"] == "watch" and k == "doze"): k = "fire"
+				a.settle(k, -1, Vector2.INF)
 		"work":
 			if t.get("how", "") == "hit": a.play("melee")
 			else: a.play("use")
@@ -884,17 +919,14 @@ func _pick(a, b) -> int:
 	var now := float(G.state["time"])
 	for i in _talks.size():
 		var t: Dictionary = _talks[i]
+		if t.get("alone", false): continue
 		if _said.has(i) and now - float(_said[i]) < 1440.0: continue
 		if not ka.has(String(t.get("a", "any"))) or not kb.has(String(t.get("b", "any"))): continue
 		if t.get("hostile", false) != a.hostile_now: continue
 		if t.get("fire", false) and not (a.rest in SITS or b.rest in SITS): continue
 		if (String(t["map"]) != String(map.id)) if t.has("map") else bool(map.def.get("own_talk", false)): continue
 		if t.has("weather") and not (t["weather"] as Array).has(String(map.weather)): continue
-		if t.has("from"):
-			var h := hour()
-			var from := float(t["from"])
-			var to := float(t["to"])
-			if not ((h >= from and h < to) if from < to else (h >= from or h < to)): continue
+		if not _in_hours(t): continue
 		if t.has("if") and not G.eval(t["if"]): continue
 		for n in int(t.get("w", 1)): pool.append(i)
 	return pool[randi() % pool.size()] if not pool.is_empty() else -1

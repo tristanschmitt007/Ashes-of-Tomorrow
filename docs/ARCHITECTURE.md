@@ -770,6 +770,9 @@ fights; fights count hexes and action points as before.
   the depth of the snow as soon as the file is there. Everything without one gets its snow from the shader alone.
   Made by `tools/art_boulders.py --snow` (rocks), `tools/art_world2d.py snow` (painted trees and shrubs), and `tools/art_snow.py`
   (snow on any Blender model, by which way a face looks). Lakes have `<id>_snow.webp` and `<id>_t_snow.webp` (`tools/art_lakes.py --snow`).
+- **Whole houses** (`assets/roofs/t_*`, `tb_*`) hold their walls in the same picture: `<name>_top.png` (a quarter of the size, white = roof,
+  outlines in `tools/art_snow_roofs.py`) says where snow may lie all over (`top_tex` in the shader). A new house needs an entry there.
+- **Leafy trees in the snow:** the town and landmark builder (`B.first()` in `sites.gd`) puts a bare oak or birch wherever a list names a leafy one.
 - **Winter plants** (`tree_spruce_black`, `tree_fir_wind`, `tree_fir_young`, `tree_snag`, `log_fallen`, `g_cattails` ...) come from the kit
   Rimewood, each with its picture in the snow. Those of the dense conifers are white all over; `BURIED` in `ext/sky.gd` names them, and
   the shader (`thin_k`) keeps only the snow that lies on top, so the needles show and more of it comes with every hour of snowfall.
@@ -815,6 +818,8 @@ fights; fights count hexes and action points as before.
   come in at that spot and walk to their place.
 - **Small talk:** `data/smalltalk.json`, `{a, b, lines, fire?, hostile?, map?, weather?, from?, to?, if?, w?}`; `a` and `b` are an actor id,
   a template, a team or a kind (`folk`, `raider`, `soldier`, `trader`, `pilgrim`, `scholar`, `any`). Each is heard once a day.
+  An entry with `"alone": true` is no conversation: any one of its lines is what somebody says who sits up by the fire (`night_line()`),
+  in place of the usual `barks`. Whoever sleeps says nothing.
   A map with `"own_talk": true` knows only the lines with its own id under `map` (the Registry: nobody down there talks about the sky).
 - **Rain at night:** whoever would lie in the open gets two metres of floor under a roof within 15 hexes (`_roof_bed`) and keeps it till the
   morning; without one it sleeps in the rain. `sky` is attached before `daily`, so the weather is known when people are placed.

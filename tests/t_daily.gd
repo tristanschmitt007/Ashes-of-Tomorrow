@@ -105,6 +105,25 @@ func _test_camp() -> void:
 	var fire := Vector2(18.5, 14.5)
 	ok(ats.all(func(q): return q.distance_to(fire) > 0.9 and q.distance_to(fire) < 4.5), "  all beside the fire, nobody in it (%s)" % [ats.map(func(q): return snappedf(q.distance_to(fire), 0.1))])
 	ok(ats[0].distance_to(ats[1]) > 0.9 and ats[1].distance_to(ats[2]) > 0.9 and ats[0].distance_to(ats[2]) > 0.9, "  and nobody on another (%s)" % [ats])
+	# --- the one who sits up: legs out, but not into the fire, and no shop talk at midnight
+	var near := 9.0
+	var backs := 0
+	for i in 40:
+		d._wake(first, false)
+		d._place(first)
+		if first.rest != "back": continue
+		backs += 1
+		near = minf(near, (first._rest_at[1] as Vector2).distance_to(fire))
+		d._carry_on(first, d._st[first], d._st[first]["spot"])
+		if first.rest != "back": near = 0.0
+	ok(backs == 0 or near >= 1.6, "  who leans back sits further off: %d of 40 times, never nearer than %.2f m" % [backs, near])
+	ok(d.night_line(first) != "" and d.night_line(d.sleepers()[0]) == "", "  it has something to say at night, those asleep have not (%s)" % d.night_line(first))
+	m._bark_cd = 0.0
+	for a in _camp_men(): a.bark_t = 0.0
+	for i in 20:
+		m._bark_cd = 0.0
+		m._ambient_bark()
+	ok(d.sleepers().all(func(a): return a.bark_t <= 0.0), "  nobody talks asleep")
 	_at(3.0)
 	var second: Array = _camp_men().filter(func(a): return a.rest != "lie")
 	ok(second.size() == 1 and second[0] != first, "three in the morning: somebody else sits up")

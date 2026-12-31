@@ -362,7 +362,7 @@
   {"prop": "cargo_container", "x": 54, "y": 47, "name": "Container", "desc": "Rust, and under the rust a shipping line that stopped existing on the same afternoon as everything else.", "id": "p201"},
   {"prop": "fire_barrel", "x": 51, "y": 51, "light": {"color": "#ff9a4a", "r": 6, "e": 1.0, "flicker": 0.35, "z": 1.0, "always": true}, "name": "Fire barrel", "desc": "Nadel's office heating.", "id": "p202"},
   {"prop": "table", "x": 53, "y": 51, "name": "Card table", "desc": "A crate with a door laid over it. Dice, a ledger with no words in it, only tally marks, and a very clean knife.", "id": "p203"},
-  {"prop": "chair", "x": 55, "y": 50, "solid": false, "id": "p204"},
+  {"prop": "chair", "x": 53, "y": 50, "solid": false, "id": "p204"},
   {"prop": "shack_wall_junk", "x": 56, "y": 49, "name": "Junk wall", "id": "p205"},
   {"prop": "safe", "x": 58, "y": 50, "container": {"items": [["kw_ransom_note", 1], ["coin", [90, 140]], ["lockpick", 1], ["stim", 1]], "lock": 60}, "id": "kw_nadel_safe", "name": "Fixer's strongbox", "desc": "A pre-war deposit box set into a block of poured concrete. Whoever owns it wanted it to stay.", "use": ["set_flag('kw_nadel_box')", "karma_add(-1)"]},
   {"prop": "barrel_toxic", "x": 60, "y": 51, "light": {"color": "#6dff5a", "r": 3.5, "e": 0.7, "flicker": 0.1, "z": 0.6, "always": true}, "id": "p207"},

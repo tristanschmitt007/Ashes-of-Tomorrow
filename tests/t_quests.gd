@@ -274,6 +274,8 @@ func _units() -> void:
 				for sk in jd["stages"]:
 					if String(jd["stages"][sk].get("log", "")).find("{") >= 0: why = "unfilled blank in stage %s" % sk
 				if why != "": bad.append("%s %s: %s" % [b, j["key"], why])
+	var says := func(who: String) -> String: return Quests._fill("{issuer} {wants/want} it", {"issuer": who})
+	ok(says.call("three families from the south row").ends_with("want it") and says.call("the well wardens").ends_with("want it") and says.call("a widow in the east row").ends_with("wants it") and says.call("the caravan yard").ends_with("wants it"), "several want, one wants")
 	ok(total >= 100 and bad.is_empty(), "%d generated notices on 13 boards are all valid %s" % [total, str(bad.slice(0, 3))])
 	ok(kinds.size() == 5, "all five kinds appear: %s" % str(kinds))
 	var first: Array = Quests.generate("kreuzweg", 0).duplicate(true)

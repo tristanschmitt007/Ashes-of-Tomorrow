@@ -85,5 +85,9 @@
  {"a": "soldier", "b": "soldier", "map": "registry", "if": "num('reg_end') == 3", "lines": ["Two hundred and eleven.", "I had two hundred and twelve.", "You counted yourself again."]},
  {"a": "pilgrim", "b": "pilgrim", "map": "registry", "if": "num('reg_end') == 4", "lines": ["They breathe together.", "So do we, brother."]},
  {"a": "scholar", "b": "scholar", "map": "registry", "if": "num('reg_end') == 5", "lines": ["It has filed a sneeze.", "Under what?", "Weather, indoor."]},
- {"a": "raider", "b": "raider", "map": "registry", "if": "num('reg_end') == 9", "lines": ["What do we do with the people?", "What people?", "That is what I thought."]}
+ {"a": "raider", "b": "raider", "map": "registry", "if": "num('reg_end') == 9", "lines": ["What do we do with the people?", "What people?", "That is what I thought."]},
+ {"a": "any", "alone": true, "from": 21, "to": 5, "lines": ["Quiet. They only just got off to sleep.", "I have the watch. Go and lie down.", "One more log, then I wake the next one.", "Something was out there earlier. It has gone round.", "You can sit. Just do not talk about home.", "The fire says it is two o'clock. It is usually right.", "Nights were darker before. Now the sky never quite goes out."]},
+ {"a": "trader", "alone": true, "from": 21, "to": 5, "lines": ["The scale is packed away. Ask me when it is light.", "I sleep on the money. You may tell people that."]},
+ {"a": "soldier", "alone": true, "from": 21, "to": 5, "lines": ["Nothing to report. That is the report.", "Keep your voice down. Sound carries at night."]},
+ {"a": "raider", "alone": true, "from": 21, "to": 5, "lines": ["You walk loudly for somebody who is alone.", "Eyes on the fire, hands where I see them."]}
 ]

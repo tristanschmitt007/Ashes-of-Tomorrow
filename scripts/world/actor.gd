@@ -962,7 +962,7 @@ func bark(text: String) -> void:
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size = Vector2(260, 0)
 	l.z_index = 100
-	l.position = position + Vector2(-130, -_frame * (0.85 if rest == "" else (0.4 if rest == "lie" else 0.68)) * scale.y - 24)
+	l.position = position + Vector2(-130, -_frame * (0.85 if rest == "" else (0.4 if rest == "lie" else (0.56 if ON_GROUND.has(rest) else 0.68))) * scale.y - 24)
 	map.fx.add_child(l)
 	var tw := l.create_tween()
 	tw.tween_interval(3.0)

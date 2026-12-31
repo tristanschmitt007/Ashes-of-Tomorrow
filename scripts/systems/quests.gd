@@ -895,7 +895,21 @@ static func _fill(text: String, vars: Dictionary) -> String:
 		var v = vars[k]
 		if v is float and v == floor(v): v = int(v)      # numbers come back from a save as floats
 		text = text.replace("{%s}" % k, str(v))
+	if text.find("/") > 0:                                  # {wants/want}: the verb that goes with who pays, one or several
+		var many := _several(String(vars.get("issuer", "")))
+		for m in _verb().search_all(text): text = text.replace(m.get_string(0), m.get_string(2 if many else 1))
 	return text
+
+static var _verb_re: RegEx = null
+static func _verb() -> RegEx:
+	if _verb_re == null: _verb_re = RegEx.create_from_string("\\{([a-z]+)/([a-z]+)\\}")
+	return _verb_re
+
+static func _several(who: String) -> bool:
+	## "the well wardens", "three families from the south row": more than one. "the caravan yard", "a widow in the east row": one.
+	var head := who
+	for cut in [" of ", " from ", " in ", " with ", " who "]: head = head.get_slice(cut, 0)
+	return head.ends_with("s") and not head.ends_with("ss")
 
 static func _days_text(hours: int) -> String:
 	if hours >= 48: return "%d days" % int(round(hours / 24.0))

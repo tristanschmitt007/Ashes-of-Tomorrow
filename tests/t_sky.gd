@@ -315,6 +315,18 @@ func _snow() -> void:
 	m.set_weather("clear")
 	sky.pass_minutes(3000)
 	ok(sky.snow == sky.OLD_SNOW, "two days of sun leave the old snow")
+	# whole houses: the picture holds the walls too, and snow lies on the roof only
+	var tops := 0
+	for f in DirAccess.get_files_at("res://assets/roofs"):
+		var nm := String(f).trim_suffix(".import")
+		if not nm.ends_with(".png") or String(f).ends_with(".import") or nm.ends_with("_top.png") or not (nm.begins_with("t_") or nm.begins_with("tb_")): continue
+		if not ResourceLoader.exists("res://assets/roofs/" + nm.trim_suffix(".png") + "_top.png"): tops -= 1000
+		tops += 1
+	ok(tops >= 21, "every whole house knows where its roof is (%d)" % tops)
+	var hs := Sprite2D.new()
+	sky.cap(hs, 2.0, "roof", 7.0, "t_house_6x7", null, DB.tex("roofs/t_house_6x7_top.png"))
+	ok(hs.material != null and hs.material.get_shader_parameter("top_k") == 1.0 and hs.material.get_shader_parameter("top_tex") != null, "  and its snow is told")
+	hs.free()
 	# a thing in front of the player opens its window and gets its snow back
 	var amb = m.ext["ambient"]
 	var some: Sprite2D = null

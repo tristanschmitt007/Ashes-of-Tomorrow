@@ -120,9 +120,15 @@ def table_round(S):
     S.cyl(.12, .08, .74, .04, .09, metal('#6f7a70', .4), seg=16); S.box(-.12, -.1, .74, .2, .14, .012, matte('#a0967a'), rot=(0, 0, .5)); S.box(-.08, -.05, .752, .19, .13, .008, matte('#8f866c'), rot=(0, 0, -.2)); S.cyl(-.2, .17, .74, .07, .02, matte('#3f3b36'), r2=.08)
 @prop(1, 1)
 def chair(S):
-    w = wood('#6a4a2e', .35); m = metal('#4e4b45', .5)
-    for x in (-.19, .19): S.pipe([(x, -.2, 0), (x, -.18, .44), (x, .18, .44), (x, .22, 0)], .014, m, .05); S.pipe([(x, .17, .44), (x, .24, .92)], .014, m)
-    S.box(0, -.01, .45, .42, .42, .03, w, bevel=.012); S.box(0, .235, .72, .42, .025, .2, w, rot=(-.13, 0, 0)); S.pipe([(-.19, .2, .2), (.19, .2, .2)], .01, m)
+    # sturdy enough to be seen under whoever sits on it: thick legs, a skirt round the seat, a back wider than the shoulders of most
+    w = wood('#7a5836', .35); d = wood('#5f4329', .35)
+    for x in (-.215, .215):
+        S.box(x, -.205, 0, .055, .055, .44, d, jit=.003); S.box(x, .215, 0, .055, .055, .46, d, jit=.003); S.box(x, .235, .45, .05, .045, .55, d, rot=(-.10, 0, 0), jit=.003)
+        S.box(x, 0, .17, .032, .38, .04, d); S.box(x, 0, .375, .035, .40, .07, d)
+    for y in (-.205, .21): S.box(0, y, .375, .40, .032, .07, d)
+    S.box(0, -.205, .21, .40, .03, .035, d)
+    for x in (-.155, 0, .155): S.box(x, -.01, .445, .150, .50, .03, w, bevel=.006, jit=.004)
+    for z in (.62, .80): S.box(0, .247 + (z - .62) * .10, z, .44, .024, .13, w, rot=(-.10, 0, 0), jit=.004)
 @prop(2, 1)
 def bench(S):
     for y in (-.13, .03, .19): S.box(0, y, .42, 1.7, .145, .045, wood('#654a31', .4), jit=.004)
