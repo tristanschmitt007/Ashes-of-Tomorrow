@@ -101,8 +101,8 @@ func _test_data() -> void:
 				# hands: [x, y, picture 0-167, before the body]; head and chest: [x, y, heading 0-35, pitch 0-12]
 				if (g == "head" or g == "chest") and (int(arr[i + 2]) >= 36 or int(arr[i + 3]) < 0 or int(arr[i + 3]) > 12): good = false
 				elif g != "head" and g != "chest" and int(arr[i + 2]) >= 168: good = false
-				# and how near the hand is (mm, an arm and a body's depth) and how far the picture is turned (degrees, less than two steps of the pictures)
-				elif st == 6 and (absf(float(arr[i + 4])) > 1200.0 or absf(float(arr[i + 5])) > 28.0): good = false
+				# and how near the hand is (mm, an arm and a body's depth: more for Oren, who is larger) and how far the picture is turned (degrees, less than two steps of the pictures)
+				elif st == 6 and (absf(float(arr[i + 4])) > fr * 9.0 or absf(float(arr[i + 5])) > 28.0): good = false
 				if not good: break
 			if not good: break
 		if not good: wrong.append(sid)

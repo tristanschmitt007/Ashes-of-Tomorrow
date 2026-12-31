@@ -504,6 +504,7 @@ func _fade_tall(dt: float) -> void:
 	for t in _wall_a:
 		var target := SOLID_ALPHA if _wall_t.has(t) else 1.0
 		var a := move_toward(float(_wall_a[t]), target, dt * 2.6)
+		if target >= 1.0 and a >= 0.995: a = 1.0          # (it is let go below: it must not stay a little thin)
 		_wall_a[t] = a
 		var wd = map.walls.get(t)
 		if wd != null and is_instance_valid(wd["s"]):

@@ -471,7 +471,7 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2
+  "s": 3
  },
  "tp_hound": {
   "frame": 144,
@@ -519,7 +519,7 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2
+  "s": 3
  },
  "tp_soldier": {
   "frame": 144,
@@ -531,7 +531,7 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2
+  "s": 3
  },
  "tp_merchant": {
   "frame": 144,
@@ -543,7 +543,7 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2
+  "s": 3
  },
  "tp_cultist": {
   "frame": 144,
@@ -555,7 +555,7 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2
+  "s": 3
  },
  "tp_hollow": {
   "frame": 144,
@@ -579,7 +579,7 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2
+  "s": 3
  },
  "tp_elias": {
   "frame": 144,
@@ -591,7 +591,7 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2
+  "s": 3
  },
  "tp_ada": {
   "frame": 144,
@@ -603,7 +603,7 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2
+  "s": 3
  },
  "tp_oren": {
   "frame": 176,
@@ -615,7 +615,7 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2
+  "s": 3
  },
  "tp_player_f": {
   "frame": 144,
@@ -807,7 +807,7 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2
+  "s": 3
  },
  "tp_brass": {
   "frame": 160,
@@ -961,8 +961,9 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2,
-  "first": 26
+  "s": 3,
+  "first": 26,
+  "n": 21
  },
  "tp_mara_x": {
   "frame": 144,
@@ -974,8 +975,9 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2,
-  "first": 26
+  "s": 3,
+  "first": 26,
+  "n": 21
  },
  "tp_scientist_x": {
   "frame": 144,
@@ -987,8 +989,9 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2,
-  "first": 26
+  "s": 3,
+  "first": 26,
+  "n": 21
  },
  "tp_raider_x": {
   "frame": 144,
@@ -1014,8 +1017,9 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2,
-  "first": 26
+  "s": 3,
+  "first": 26,
+  "n": 21
  },
  "tp_ada_x": {
   "frame": 144,
@@ -1027,8 +1031,9 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2,
-  "first": 26
+  "s": 3,
+  "first": 26,
+  "n": 21
  },
  "tp_soldier_x": {
   "frame": 144,
@@ -1040,7 +1045,7 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2,
+  "s": 3,
   "first": 26,
   "n": 21
  },
@@ -1068,8 +1073,9 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2,
-  "first": 26
+  "s": 3,
+  "first": 26,
+  "n": 21
  },
  "tp_villager_f_x": {
   "frame": 144,
@@ -1081,7 +1087,7 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2,
+  "s": 3,
   "first": 26,
   "n": 21
  },
@@ -1095,8 +1101,9 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2,
-  "first": 26
+  "s": 3,
+  "first": 26,
+  "n": 21
  },
  "tp_merchant_x": {
   "frame": 144,
@@ -1108,7 +1115,7 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2,
+  "s": 3,
   "first": 26,
   "n": 21
  },
@@ -1220,7 +1227,7 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2,
+  "s": 3,
   "first": 47,
   "n": 17
  },
@@ -1248,7 +1255,7 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2,
+  "s": 3,
   "first": 64,
   "n": 14
  },
@@ -1276,7 +1283,7 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2,
+  "s": 3,
   "first": 47,
   "n": 17
  },
@@ -1304,7 +1311,7 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2,
+  "s": 3,
   "first": 64,
   "n": 14
  },
@@ -1318,7 +1325,7 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2,
+  "s": 3,
   "first": 47,
   "n": 17
  },
@@ -1332,7 +1339,203 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2,
+  "s": 3,
+  "first": 64,
+  "n": 14
+ },
+ "tp_cultist_y": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 47,
+  "n": 17
+ },
+ "tp_cultist_z": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 64,
+  "n": 14
+ },
+ "tp_scientist_y": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 47,
+  "n": 17
+ },
+ "tp_scientist_z": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 64,
+  "n": 14
+ },
+ "tp_mara_y": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 47,
+  "n": 17
+ },
+ "tp_mara_z": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 64,
+  "n": 14
+ },
+ "tp_elias_y": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 47,
+  "n": 17
+ },
+ "tp_ada_y": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 47,
+  "n": 17
+ },
+ "tp_elias_z": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 64,
+  "n": 14
+ },
+ "tp_ada_z": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 64,
+  "n": 14
+ },
+ "tp_alien_y": {
+  "frame": 160,
+  "anchor": [
+   80,
+   124
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 47,
+  "n": 17
+ },
+ "tp_alien_z": {
+  "frame": 160,
+  "anchor": [
+   80,
+   124
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 64,
+  "n": 14
+ },
+ "tp_oren_y": {
+  "frame": 176,
+  "anchor": [
+   88,
+   137
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 47,
+  "n": 17
+ },
+ "tp_oren_z": {
+  "frame": 176,
+  "anchor": [
+   88,
+   137
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
   "first": 64,
   "n": 14
  }
