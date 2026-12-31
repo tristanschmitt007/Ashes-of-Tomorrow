@@ -27,6 +27,8 @@ vec3 snow_mix(vec3 c, float run, float lum, float near, float above, float wide,
 	float face = smoothstep(0.62, 1.02, near / w);														// steep faces are the dark ones
 	float k = (1.0 - smoothstep(reach * 0.72, reach + 1.2, run)) * mix(face, 1.0, 1.0 - smoothstep(cap_max * 0.10 + 1.5, cap_max * 0.24 + 5.0, run));
 	k *= smoothstep(0.0, 0.30, snow);
+	float thing = (1.0 - twig_k) * (1.0 - flat_k);
+	k *= mix(1.0, smoothstep(0.34, 0.74, full), thing);																	// ropes, struts and spokes hold hardly any
 	if (twig_k > 0.0) {
 		float crest = (near - above) / w;																		// the upper side of a clump: darker above it
 		float t = 0.95 * crest + 0.55 * (lum / w - 1.0) + 0.30 * (near / w - 1.0) + 0.22 * (wave - 0.5) + 0.16 * (lump - 0.5);
@@ -36,8 +38,10 @@ vec3 snow_mix(vec3 c, float run, float lum, float near, float above, float wide,
 	}
 	k = max(k, roof * smoothstep(0.98 - snow * 2.30, 1.16 - snow * 2.30, 0.62 * wave + 0.38 * lump + (n - 0.5) * 0.05));				// bare patches only while there is little of it
 	float light = clamp(0.70 + 0.38 * (mix(near, lum, 0.55) / w - 1.0) + 0.09 * (n - 0.5) + 0.10 * (wave - 0.5), 0.0, 1.0);
+	// a cushion on a thing has a shape of its own: a line where it ends against the snowy ground behind it, bright on top, in shade where it turns down
+	light = mix(light, clamp((0.92 + 0.55 * (lum / max(near, 0.02) - 1.0)) * (1.0 - 0.62 * smoothstep(0.35, 1.05, run / max(reach, 1.0))) * mix(0.55, 1.0, smoothstep(0.7, 2.6, run)), 0.0, 1.0), thing * 0.85);
 	k = smoothstep(0.22, 0.74, k + 0.20 * (n - 0.5) * (1.0 - abs(2.0 * k - 1.0)));													// a snow edge is rough, not soft
-	return mix(c, mix(vec3(0.57, 0.63, 0.73), vec3(0.92, 0.94, 0.965), light), clamp(k, 0.0, 1.0) * 0.95);
+	return mix(c, mix(mix(vec3(0.57, 0.63, 0.73), vec3(0.40, 0.46, 0.58), thing), vec3(0.92, 0.94, 0.965), light), clamp(k, 0.0, 1.0) * 0.95);
 }
 
 // TEXTURE cannot be handed to a function, so this part is a macro: SNOW_ON(UV, TEXTURE_PIXEL_SIZE, world position); it changes COLOR.
@@ -61,7 +65,7 @@ vec3 snow_mix(vec3 c, float run, float lum, float near, float above, float wide,
 		s_run += s_step * s_on; \
 		s_step *= 1.62; \
 	} \
-	COLOR.rgb = snow_mix(COLOR.rgb, s_run, snow_lum(vec4(COLOR.rgb * COLOR.a, COLOR.a)), snow_lum(textureLod(TEXTURE, uv, 1.9 + s_l)), \
+	COLOR.rgb = mix(COLOR.rgb, snow_mix(COLOR.rgb, s_run, snow_lum(vec4(COLOR.rgb * COLOR.a, COLOR.a)), snow_lum(textureLod(TEXTURE, uv, 1.9 + s_l)), \
 		snow_lum(textureLod(TEXTURE, uv - vec2(0.0, s_y * 9.0), 2.2 + s_l)), snow_lum(textureLod(TEXTURE, uv, 4.6 + s_l)), textureLod(TEXTURE, uv, 1.4 + s_l).a, \
-		top_k > 0.0 ? flat_k * texture(top_tex, uv).r : flat_k, world); \
+		top_k > 0.0 ? flat_k * texture(top_tex, uv).r : flat_k, world), smoothstep(0.50, 0.85, texture(TEXTURE, uv).a));					/* (not on the shadow it throws) */ \
 }

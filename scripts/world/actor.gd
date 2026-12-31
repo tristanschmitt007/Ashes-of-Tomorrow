@@ -107,6 +107,7 @@ var _rq: Array = []                     # what comes next: [pose, number, second
 var _rf := 1.0                          # how far the change has got ...
 var _rfs := 0.3                         # ... and how long it takes
 var _rh := 0.0                          # seconds until something moves
+var _bed: Sprite2D                      # the bed it left on the ground when it got up; it lies there until its owner is back in it
 var _rto := Vector2.ZERO                # where the pictures belong, and the way there from where it stood
 var _rway := Vector2.ZERO
 var _rs := 1.0
@@ -146,6 +147,7 @@ func _build() -> void:
 	if _body == null:
 		return
 	if c.has("tint"): _body.self_modulate = Color(c["tint"])
+	if float(c.get("pale", 0.0)) > 0.0: _body.material = _pale(float(c["pale"]))
 	if man.get("bare_head", false) and String(c.get("hair", "")) != "":
 		var h := _mk(c["hair"], anchor)
 		if h: h.self_modulate = Color(c.get("hair_color", "#4a3626"))
@@ -251,6 +253,17 @@ func _mk(sheet: String, anchor: Vector2) -> Sprite2D:
 	_layers.append(s)
 	return s
 
+static var _pales: Dictionary = {}
+
+static func _pale(k: float) -> ShaderMaterial:
+	## A white coat (0..1) for a sheet that is brown.
+	if not _pales.has(k):
+		var sm := ShaderMaterial.new()
+		sm.shader = load("res://shaders/pale.gdshader")
+		sm.set_shader_parameter("pale", k)
+		_pales[k] = sm
+	return _pales[k]
+
 func set_veiled(on: bool) -> void:
 	## Stops drawing the figure without touching "visible", which hover, quest marks and the bosses read: somebody in a
 	## house is covered by its roof, and stays unseen when that roof is shown thin for a person standing behind the house.
@@ -323,7 +336,52 @@ func settle(kind: String, face: int, at := Vector2.INF, lift := 0.0, quick := fa
 		_rest_put(String(first[0]), int(first[1]))
 		_rh = float(first[3]) if first[0] != pose else 1.0
 	_rest.position = _rto + _rway
+	if kind == "lie":
+		_bed_away(quick)
+		if is_inside_tree():                                                  # and nobody lies down on the bed of another
+			for b in get_tree().get_nodes_in_group("left_beds"):
+				if b.get_parent() == get_parent() and b.position.distance_to(MapView.w2s(at.x, at.y)) < 70.0: b.queue_free()
 	return true
+
+func _bed_left() -> void:
+	## Whoever slept on the ground leaves the bed there, empty: under everybody's feet, where the pictures showed it.
+	_bed_away(true)
+	var sheet := "rest_" + String(c.get("sprite", ""))
+	if float(_rest_at[2]) > 0.0 or not RS.has(sheet, "left") or get_parent() == null: return
+	_bed = RS.make(sheet)
+	RS.show(_bed, "left", int(_rest_at[0]), 0)
+	_bed.position = MapView.w2s(_rest_at[1].x, _rest_at[1].y)
+	_bed.scale *= scale
+	_bed.z_as_relative = false
+	_bed.z_index = -8                                                     # over blood and prints, under people and things
+	_bed.modulate = Color(1.24, 1.21, 1.16)
+	if _body != null: _bed.self_modulate = _body.self_modulate
+	_bed.add_to_group("left_beds")
+	get_parent().add_child(_bed)
+	var hour := fmod(float(G.state.get("time", 0.0)) / 60.0, 24.0)
+	if hour > 5.5 and hour < 19.0:                                        # in the morning it is rolled up after a while
+		var tw := _bed.create_tween()
+		tw.tween_interval(randf_range(14.0, 30.0))
+		tw.tween_property(_bed, "modulate:a", 0.0, 0.5)
+		tw.tween_callback(_bed.queue_free)
+
+func _bed_away(quick := true) -> void:
+	## Back in it (the pictures of the sleeper bring it along), or it is rolled up.
+	if _bed == null: return
+	var b := _bed
+	_bed = null
+	if not is_instance_valid(b): return
+	if quick or not is_inside_tree():
+		b.queue_free()
+		return
+	var tw := b.create_tween()
+	tw.tween_interval(0.75)
+	tw.tween_property(b, "modulate:a", 0.0, 0.25)
+	tw.tween_callback(b.queue_free)
+
+func pack_up() -> void:
+	## Takes the bed along: the camp is struck.
+	_bed_away(false)
 
 func _rest_way(from: Vector2) -> void:
 	## The pictures start that far from where they belong and slide there.
@@ -386,6 +444,7 @@ func get_up(soft := false) -> void:
 	if rest == "": return
 	var was := rest
 	var sat := position + _rest.position * scale if _rest != null and is_instance_valid(_rest) else position
+	if was == "lie": _bed_left()
 	rest = ""
 	if not moving: position = MapView.hex_pos(hex)
 	_anim = "idle"
@@ -1006,10 +1065,21 @@ func set_highlight(on: bool, col := Color(1, 1, 1)) -> void:
 
 class _Shadow extends Node2D:
 	var r := 16.0
+	static var _soft: GradientTexture2D
 	func _draw() -> void:
-		draw_set_transform(Vector2.ZERO, 0.0, Vector2(1.0, 0.5))
-		for i in 4:
-			draw_circle(Vector2.ZERO, r * (1.0 - i * 0.18), Color(0, 0, 0, 0.11))
+		if _soft == null:                                                 # one soft spot for everybody: rings show on snow
+			var g := Gradient.new()
+			g.offsets = PackedFloat32Array([0.0, 0.35, 0.7, 1.0])
+			g.colors = PackedColorArray([Color(0, 0, 0, 0.42), Color(0, 0, 0, 0.32), Color(0, 0, 0, 0.12), Color(0, 0, 0, 0.0)])
+			_soft = GradientTexture2D.new()
+			_soft.gradient = g
+			_soft.fill = GradientTexture2D.FILL_RADIAL
+			_soft.fill_from = Vector2(0.5, 0.5)
+			_soft.fill_to = Vector2(1.0, 0.5)
+			_soft.width = 64
+			_soft.height = 64
+		var q := r * 1.18
+		draw_texture_rect(_soft, Rect2(-q, -q * 0.5, q * 2.0, q), false)
 
 class _Bar extends Node2D:
 	var actor

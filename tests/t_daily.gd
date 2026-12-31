@@ -230,12 +230,12 @@ func _test_rain_at_night() -> void:
 
 func _test_movement() -> void:
 	print("sitting down, moving, getting up")
-	var full := {"cross": 8, "fire": 8, "warm": 8, "back": 8, "doze": 8, "down": 8, "seat": 4, "lean": 4, "talk": 4, "drop": 4, "up": 4, "lie": 4, "side": 4, "bed": 2, "bunk": 2}
+	var full := {"cross": 8, "fire": 8, "warm": 8, "back": 8, "doze": 8, "down": 8, "seat": 4, "lean": 4, "talk": 4, "drop": 4, "up": 4, "left": 4, "lie": 4, "side": 4, "bed": 2, "bunk": 2}
 	for sheet in RS.man():
 		if not RS.has(sheet, "cross"): continue
 		var e: Dictionary = RS.man()[sheet]
 		var t := DB.tex("fx/%s.png" % sheet)
-		ok(t != null and full.keys().all(func(q): return RS.count(sheet, q) >= (1 if q == "up" else 2) and int(e["poses"][q][2]) == full[q]) and (e["cells"] as Array).all(func(c): return c[0] + c[2] <= t.get_width() and c[1] + c[3] <= t.get_height()), "%s: %d pictures" % [sheet, (e["cells"] as Array).size()])
+		ok(t != null and full.keys().all(func(q): return RS.count(sheet, q) >= (1 if q in ["up", "left"] else 2) and int(e["poses"][q][2]) == full[q]) and (e["cells"] as Array).all(func(c): return c[0] + c[2] <= t.get_width() and c[1] + c[3] <= t.get_height()), "%s: %d pictures" % [sheet, (e["cells"] as Array).size()])
 	await _enter("t_daily_m", _field("t_daily_m", [{"id": "c", "prop": "campfire", "x": 12, "y": 12}, {"id": "b", "prop": "bed", "x": 4, "y": 4}, {"id": "k", "prop": "bunk", "x": 8, "y": 4}, {"id": "s", "prop": "bench", "x": 20, "y": 10}],
 		[{"tpl": "traveller_m", "id": "g1", "x": 14, "y": 12, "daily": [[0, "stand", 14, 12]]}]), 12.0)
 	var a := _who("g1")
@@ -259,6 +259,21 @@ func _test_movement() -> void:
 	for i in 30: a._process(0.05)
 	ok(not a._rising and a._body.visible and a._rest == null, "up and walking")
 	for i in 40: a._process(0.05)
+	# --- the bed on the ground stays when its owner gets up, and is under them again when they lie down
+	a.settle("lie", 0, Vector2(14.0, 14.0), 0.0, true)
+	ok(a._bed == null and get_tree().get_nodes_in_group("left_beds").is_empty(), "asleep on the ground: one bed, the one in the picture")
+	a.get_up(true)
+	var left := get_tree().get_nodes_in_group("left_beds")
+	ok(left.size() == 1 and left[0] == a._bed and left[0].position.distance_to(MapView.w2s(14.0, 14.0)) < 1.0 and left[0].z_index < 0, "up: the empty bed lies where it was, under everybody's feet")
+	for i in 40: a._process(0.05)
+	a.settle("lie", 0, Vector2(14.0, 14.0), 0.0, true)
+	await get_tree().process_frame
+	ok(a._bed == null and get_tree().get_nodes_in_group("left_beds").is_empty(), "  back in it: no second bed")
+	a.get_up(false)
+	a.settle("lie", 0, Vector2(5.0, 4.5), d.BED_LIFT, true)
+	await get_tree().process_frame
+	a.get_up(false)
+	ok(a._bed == null, "  nothing is left of a bed with legs")
 	a.settle("lie", 0, Vector2(5.0, 4.5), d.BED_LIFT, true)
 	ok(a._rpose == "bed" and a._ra.visible, "in a bed at once")
 	a.settle("lie", 0, Vector2(9.0, 4.5), d.BUNK_LIFT, true)

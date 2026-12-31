@@ -289,12 +289,15 @@ func _snow() -> void:
 		if float(sky._caps[k].get_shader_parameter("snow")) > 0.9: white += 1
 	ok(white == sky._caps.size() and white >= 2, "it lies on things and on trees (%d materials)" % white)
 	var plain := 0
+	var bare := {}
 	for pid in m.props:
 		var pn = m.props[pid].get("node")
 		var pat := Vector2i(int(m.props[pid]["def"]["x"]), int(m.props[pid]["def"]["y"]))
 		if m.inside(pat) and not sky.open_at(pat): continue      # furniture under a roof: the wide land has houses
-		if pn is Sprite2D and pn.material == null and not bool(m.props[pid]["def"].get("flat", false)): plain += 1
-	ok(plain == 0, "on every one of them (%d without)" % plain)
+		if pn is Sprite2D and pn.material == null and not bool(m.props[pid]["def"].get("flat", false)) and not (String(m.props[pid]["def"]["prop"]) in sky.WARM):
+			plain += 1
+			bare[String(m.props[pid]["def"]["prop"])] = true
+	ok(plain == 0, "on every one of them but the fires (%d without: %s)" % [plain, bare.keys()])
 	var p := m.player
 	var from := Vector2(p.hex) + Vector2(0.5, 0.5)
 	var lane := Vector2.ZERO

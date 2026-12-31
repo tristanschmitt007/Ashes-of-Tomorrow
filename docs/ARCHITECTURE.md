@@ -768,8 +768,11 @@ fights; fights count hexes and action points as before.
   depend on how dark the picture below is; `sky.glare()` brightens the light of a snowy day a little.
 - **A second picture with snow.** `assets/props/<id>_snow.png` has the same frame and anchor as `<id>.png`; `cap_prop()` mixes it in by
   the depth of the snow as soon as the file is there. Everything without one gets its snow from the shader alone.
-  Made by `tools/art_boulders.py --snow` (rocks), `tools/art_world2d.py snow` (painted trees and shrubs), and `tools/art_snow.py`
-  (snow on any Blender model, by which way a face looks). Lakes have `<id>_snow.webp` and `<id>_t_snow.webp` (`tools/art_lakes.py --snow`).
+  Made by `tools/art_boulders.py --snow` (rocks), `tools/art_world2d.py snow` (painted trees and shrubs), `tools/art_env_props.py --snow <ids>`
+  (everything built there; `AOT_HD` = the `s` of its manifest entry), `tools/art_tripo_props.py <model> <id> --snow` (everything that
+  comes from a 3D model: it finds the size and turn from the picture that is there), all with `tools/art_snow.py` (snow on any Blender model, by which
+  way a face looks). Each refuses to save a picture that does not lie exactly over the first one. **A new object that stands outdoors
+  in a snow biome needs one**: the shader alone cannot tell the top of a tent from its side. Lakes have `<id>_snow.webp` and `<id>_t_snow.webp` (`tools/art_lakes.py --snow`).
 - **Whole houses** (`assets/roofs/t_*`, `tb_*`) hold their walls in the same picture: `<name>_top.png` (a quarter of the size, white = roof,
   outlines in `tools/art_snow_roofs.py`) says where snow may lie all over (`top_tex` in the shader). A new house needs an entry there.
 - **Leafy trees in the snow:** the town and landmark builder (`B.first()` in `sites.gd`) puts a bare oak or birch wherever a list names a leafy one.
@@ -830,7 +833,7 @@ fights; fights count hexes and action points as before.
   The cloth is simulated over the body (`tools/bedding.py`): an army bag with hood and zip, a lined camp bag, a wool blanket on a
   straw tick, patchwork on a hide; which one a figure has is `--kind`. After a new figure sheet run the tool again (about ten minutes).
 - **Poses:** on the ground `cross`, `fire`, `warm`, `back`, `doze`; on a bench or chair `seat`, `lean`, `talk`; lying `lie`, `side`, `up` (sitting up in
-  it), `bed`, `bunk`; on the way `down` and `drop`. `Actor.settle(kind, face, at, lift, quick)` slides the figure from where it stood
+  it), `bed`, `bunk`; `left` is the empty bed on the ground, which stays there when its owner gets up (`Actor._bed_left()`, rolled up in the morning); on the way `down` and `drop`. `Actor.settle(kind, face, at, lift, quick)` slides the figure from where it stood
   through the pictures on the way to its place; then `_rest_tick()` changes between the pictures of the pose (breath, hands, head).
   `get_up(true)` goes the same way back, and the first step waits for it; a blow, a fight or free walking ends it at once.
 - **Sorting:** benches, beds and bunks are sorted by the edge away from the camera (`MapView._sat_on()`), so whoever is on them is

@@ -1,7 +1,7 @@
 """How people sit, lie and sleep (scripts/world/restsheet.gd, actor.gd settle(), ext/daily.gd, ext/sleep.gd): the figure
 sits cross-legged, holds its hands to the fire, leans back, talks on a bench, crawls into its bed and breathes there.
 
-usage: python art_sleep.py <glb> <figure id> [--frame 144] [--kind mummy|camp|blanket|rags] [--big 1.3] [--player] [--bag] [--test cross:0,seat:1]
+usage: python art_sleep.py <glb> <figure id> [--frame 144] [--kind mummy|camp|blanket|rags] [--big 1.3] [--player] [--bag] [--only up,in:0] [--test cross:0,seat:1]
 Writes one atlas assets/fx/rest_<id>.webp of cropped pictures and its line in assets/fx/rest.json:
   "s": times larger than on the map, "cells": [x, y, w, h, left, top] (left, top: from the ground point, the hip or the middle of
   the bag), "poses": {name: [first cell, pictures to move between, rows]}. Cell = first + row * pictures + number; 8 rows: the way it
@@ -84,10 +84,26 @@ def under(edge, sim, kind):
         co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co); co = co.reshape(-1, 3)
         gone = co[:, 2] < 0.012
         gone |= (co[:, 0] > edge + (0.0 if sewn else 0.08)) & ((np.abs(co[:, 1]) < bed.half(kind, co[:, 0], BIG) + (0.07 if sewn else 0.0)) | (co[:, 0] > 0.1))
-        for i in np.flatnonzero((co[:, 0] > edge) & ~gone):
-            p_ = Vector(co[i]); gone[i] = tree.ray_cast(p_ - up_ * 0.035, up_, 1.0)[0] is not None or tree.ray_cast(p_, -up_, 1.0)[0] is not None
+        for i in np.flatnonzero((co[:, 0] > edge) & (co[:, 2] >= 0.012)):
+            p_ = Vector(co[i]); top_ = tree.ray_cast(Vector((p_.x, p_.y, 3.0)), -up_)[0]
+            if top_ is None: gone[i] = gone[i] and p_.z < 0.28; continue
+            g_ = me.vertices[int(i)].groups; b_ = m.vertex_groups[max(g_, key=lambda q: q.weight).group].name.lower() if len(g_) else ''
+            free = any(w in b_ for w in ('head', 'neck', 'arm', 'hand', 'eye', 'facial', 'pinky', 'ring', 'mid1', 'mid2', 'mid3', 'index', 'thumb', 'clavicle', 'shoulder', 'spine02', 'spine2', 'chest'))
+            if p_.z > top_.z + 0.05 and p_.z > 0.28: gone[i] = not free   # a face, an arm or a hand over the cloth stays, the skirt of a coat does not
+            else: gone[i] = gone[i] or p_.z < top_.z + 0.05               # below it, or poking out of it
         bm = bmesh.new(); bm.from_mesh(me); bm.verts.ensure_lookup_table()
-        bmesh.ops.delete(bm, geom=[f for f in bm.faces if all(gone[v.index] for v in f.verts)], context='FACES'); bm.to_mesh(me); bm.free()
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if all(gone[v.index] for v in f.verts)], context='FACES')
+        seen = set()                                                      # a chip of a strap or a pocket that hangs in the air over the bed goes, too
+        for v0 in list(bm.verts):
+            if v0 in seen or not v0.link_faces: continue
+            isle, todo = [], [v0]; seen.add(v0)
+            while todo:
+                v_ = todo.pop(); isle.append(v_)
+                for e_ in v_.link_edges:
+                    w_ = e_.other_vert(v_)
+                    if w_ not in seen: seen.add(w_); todo.append(w_)
+            if len(isle) < 400 and all(q.co.x > edge for q in isle): bmesh.ops.delete(bm, geom=isle, context='VERTS')
+        bm.to_mesh(me); bm.free()
         into(bpy.data.objects.new('cut', me)); m.hide_render = True
 
 # ---- poses
@@ -304,7 +320,7 @@ def p_roll(face, k):
         if 'empty' not in FALLEN: b_ = np.array([[x, y, z] for x in (-0.2, 0.8) for y in (-0.1, 0.1) for z in (0.0, 0.05)], float); FALLEN['empty'] = bed.fall(KIND, b_, np.array([[0, 1, 3], [0, 3, 2], [4, 6, 7], [4, 7, 5], [0, 4, 5], [0, 5, 1], [2, 3, 7], [2, 7, 6], [0, 2, 6], [0, 6, 4], [1, 5, 7], [1, 7, 3]]), -0.40 * BIG, BIG)
         for o in bed.upper(KIND, FALLEN['empty'], BIG): into(o)
     return [FLOOR]
-PLAN = [(h, n, 8, p_ground(h)) for h, n in GROUND.items()] + [(h, n, 4, p_bench(h)) for h, n in BENCH.items()] + [('up', 1, 4, p_up), ('lie', 2, 4, p_lie), ('side', 2, 4, p_side), ('bed', 2, 2, p_bed([(-0.92, 0.47, (0.39, 0.11), 0.024), (0.92, 0.21, (0.13, -0.15), 0.024)])),
+PLAN = [(h, n, 8, p_ground(h)) for h, n in GROUND.items()] + [(h, n, 4, p_bench(h)) for h, n in BENCH.items()] + [('up', 1, 4, p_up), ('left', 1, 4, lambda face, k: p_roll(face, 5)), ('lie', 2, 4, p_lie), ('side', 2, 4, p_side), ('bed', 2, 2, p_bed([(-0.92, 0.47, (0.39, 0.11), 0.024), (0.92, 0.21, (0.13, -0.15), 0.024)])),
                                                                        ('bunk', 2, 2, p_bed([(-0.94, 0.39, (0.31,), 0.025), (0.94, 0.39, (0.31,), 0.025)], True))]
 if '--player' in A0: PLAN = [('kneel', 4, 8, p_kneel), ('in', 6, 4, p_in), ('lie', 2, 4, p_lie), ('side', 2, 4, p_side), ('bare', 7, 4, p_bare)]
 if '--bag' in A0: PLAN = [('roll', 6, 4, p_roll)]
@@ -319,10 +335,15 @@ if '--test' in A0:                                        # a sheet to look at: 
     im.convert('RGB').save('/tmp/rest_%s.jpg' % out_id, quality=90); print('done', out_id); sys.exit()
 
 cells, poses = [], {}
+ONLY = arg('--only', '').split(',') if '--only' in A0 else []      # --only up,in:0: these poses (or one picture of a pose) anew, the others as they are on the sheet
+if ONLY:
+    old_n = 'rest_bedroll' if '--bag' in A0 else 'rest_' + out_id; old_m = json.load(open(os.path.join(OUTF, 'rest.json')))[old_n]; old_s = Image.open(os.path.join(OUTF, old_n + '.webp')).convert('RGBA')
 for name, n, rr, f in PLAN:
     poses[name] = [len(cells), n, rr]
     for face in FACES[rr]:
         for k in range(n):
+            if ONLY and name not in ONLY and '%s:%d' % (name, k) not in ONLY:
+                x, y, w_, h_, l_, t_ = old_m['cells'][old_m['poses'][name][0] + FACES[rr].index(face) * n + k]; cells.append((old_s.crop((x, y, x + w_, y + h_)), l_, t_)); continue
             im = shot(face, f(face, k)); drop(); a = np.asarray(im)[..., 3] > 3; ys, xs = np.flatnonzero(a.any(1)), np.flatnonzero(a.any(0))
             x0, y0 = max(0, xs[0] - 2), max(0, ys[0] - 2); w_, h_ = (xs[-1] + 3 - x0 + 3) // 4 * 4, (ys[-1] + 3 - y0 + 3) // 4 * 4; cells.append((im.crop((x0, y0, x0 + w_, y0 + h_)), int(x0 - ANX * SS), int(y0 - ANY * SS)))
     print(name, len(cells), flush=True)
@@ -335,7 +356,7 @@ for i in sorted(range(len(cells)), key=lambda i: (-cells[i][0].height, -cells[i]
 sheet = Image.new('RGBA', (W_, (y + row_h + 3) // 4 * 4), (0, 0, 0, 0))
 for c, p in zip(cells, at): sheet.paste(c[0], p)
 name = 'rest_bedroll' if '--bag' in A0 else 'rest_' + out_id
-os.makedirs(OUTF, exist_ok=True); sheet.save(os.path.join(OUTF, name + '.webp'), 'WEBP', quality=93, method=4, alpha_quality=100)
+os.makedirs(OUTF, exist_ok=True); sheet.save(os.path.join(OUTF, name + '.webp'), 'WEBP', quality=96 if ONLY else 93, method=4, alpha_quality=100)
 import fcntl
 with open(os.path.join(tempfile.gettempdir(), 'rest.lock'), 'w') as lk:
     fcntl.flock(lk, fcntl.LOCK_EX); mp = os.path.join(OUTF, 'rest.json'); man = json.load(open(mp)) if os.path.exists(mp) else {}

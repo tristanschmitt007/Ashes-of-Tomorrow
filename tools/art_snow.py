@@ -10,7 +10,8 @@ def snow_all(above=None, plant='Dry veg'):
     for m in bpy.data.materials:
         t = m.node_tree if m.use_nodes else None
         b = next((n for n in t.nodes if n.type == 'BSDF_PRINCIPLED'), None) if t else None
-        if b is None: continue
+        if b is None or m.get('snowed'): continue
+        m['snowed'] = True
         N = t.nodes.new; L = t.links.new
         def math(op, a, b_=0.0, c=0.0, clamp=False):
             n = N('ShaderNodeMath'); n.operation = op; n.use_clamp = clamp

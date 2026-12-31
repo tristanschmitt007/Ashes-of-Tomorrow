@@ -822,6 +822,7 @@ func party_up() -> void:
 	for a in _party:
 		if is_instance_valid(a):
 			a.get_up(true)
+			a.pack_up()
 			_leave(a)
 	_party = {}
 

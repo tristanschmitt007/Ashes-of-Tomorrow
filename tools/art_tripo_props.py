@@ -6,6 +6,8 @@ building:  python art_tripo_props.py <glb> <id> --foot W H --height M --roof [--
            -> assets/roofs/<id>_WxH.png, manifest entry {anchor (footprint corner 0,0), size}; the model is stretched to the footprint.
 --size S scales uniformly so the longest horizontal side is S metres. --long S: longest side on any axis is S metres.
 --auto takes the footprint from the scaled bounding box (use with --yaw 45 for models that follow a 3/4 view picture).
+snow:      python art_tripo_props.py <glb | .blend> <id> --snow      -> assets/props/<id>_snow.png: the prop that is there already, with snow
+           on it (art_snow.py), exactly over the first picture. Size and turn are found from that picture and its manifest entry.
 """
 import bpy, sys, os, math, json
 from mathutils import Vector, Matrix
@@ -36,6 +38,25 @@ objs = [o for o in bpy.data.objects if o.type == 'MESH']
 root = bpy.data.objects.new('root', None); sc.collection.objects.link(root)
 for o in bpy.data.objects:
     if o.parent is None and o is not root: o.parent = root
+SNOW = bool(opt('--snow', 0, False))
+if SNOW:
+    import numpy as np
+    old = Image.open(os.path.join(ROOT, 'assets', 'props', pid + '.png')).convert('RGBA'); have = json.load(open(os.path.join(ROOT, 'assets', 'props', 'manifest.json')))[pid]
+    assert have.get('s', 1) == SS, pid
+    FW, FH = have['size']; HEIGHT = have['height']; SIZE = LONG = None; AUTO = ROOF = False
+    seen = np.asarray(old.getchannel('A').resize((old.width // 8, old.height // 8), Image.BOX), float) / 255
+    # a silhouette for every five degrees, from the corner points of the meshes: the turn whose outline fits the picture best
+    P = np.concatenate([np.array([tuple(o.matrix_world @ v.co) for v in o.data.vertices]) for o in objs]); q = max(1, len(P) // 60000); P = P[::q]
+    C = np.array([tuple(o.matrix_world @ Vector(c)) for o in objs for c in o.bound_box]); k = float(HEIGHT) / (C[:, 2].max() - C[:, 2].min()); P, C = P * k, C * k; P[:, 2] -= C[:, 2].min()
+    ax, ay = have['anchor'][0] * SS / 8, have['anchor'][1] * SS / 8
+    def fit(deg):
+        c, n = math.cos(math.radians(deg)), math.sin(math.radians(deg)); x = P[:, 0] * c - P[:, 1] * n; y = P[:, 0] * n + P[:, 1] * c; X = C[:, 0] * c - C[:, 1] * n; Y = C[:, 0] * n + C[:, 1] * c
+        x = x - (X.min() + X.max()) / 2; y = -(y - (Y.min() + Y.max()) / 2)
+        u = (ax + (x - y) * 48 * SS / 8).astype(int); v = (ay + ((x + y) * 24 - P[:, 2] * 58.79) * SS / 8).astype(int)
+        m = np.zeros((seen.shape[0] + 2, seen.shape[1] + 2), bool); ok = (u >= 0) & (v >= 0) & (u < seen.shape[1]) & (v < seen.shape[0]); m[v[ok], u[ok]] = True
+        m = m[:-2, :-2]; b = seen > .5; return ((m & b).sum() - (~ok).mean() * b.sum()) / (m | b).sum()
+    F = {g: fit(g) for g in range(0, 360, 3)}; TURNS = [g for g in F if F[g] >= max(F[(g - 3) % 360], F[(g + 3) % 360]) and F[g] > max(F.values()) - .12]
+    TURNS = sorted((max([g + d / 2 for d in range(-6, 7)], key=fit) for g in TURNS), key=fit)[-4:]; YAW = TURNS[-1]; TURNS = sorted(set(TURNS + [round(g / q) * q % 360 for g in TURNS for q in (45, 15)]))       # boxes fit several ways round: a small picture of each decides, below
 root.rotation_euler = (0, 0, math.radians(YAW))
 bpy.context.view_layer.update()
 def bbox():
@@ -72,6 +93,9 @@ cs = [(x, -y, z) for x in (lo.x, hi.x) for y in (lo.y, hi.y) for z in (lo.z, hi.
 sxs = [(x - y) * 48 for x, y, z in cs]; sys_ = [(x + y) * 24 - z * 58.79 for x, y, z in cs]
 L_, R_, T_, B_ = math.floor(min(sxs)) - 4, math.ceil(max(sxs)) + 4, math.floor(min(sys_)) - 4, math.ceil(max(sys_)) + 4
 W, H = R_ - L_, B_ - T_
+if SNOW:
+    L_ = int(round((FW / 2 - FH / 2) * 48 - have['anchor'][0])); T_ = int(round((FW / 2 + FH / 2) * 24 - have['anchor'][1])); R_, B_ = L_ + old.width // SS, T_ + old.height // SS; W, H = R_ - L_, B_ - T_
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sc.render.engine = 'CYCLES'; sc.cycles.samples = 48 if not TEST else 8; sc.cycles.use_denoising = True; sc.cycles.device = 'CPU'
 sc.render.threads_mode = 'FIXED'; sc.render.threads = 2
 sc.render.resolution_x = W * SS; sc.render.resolution_y = H * SS; sc.render.film_transparent = True
@@ -88,8 +112,26 @@ sun((-.64, -.27, .72), 3.2, (1, .95, .86), 14); sun((.85, -.45, .35), .8, (.8, .
 wd = bpy.data.worlds.new('w'); sc.world = wd; wd.use_nodes = True
 wd.node_tree.nodes['Background'].inputs[0].default_value = (0.32, 0.33, 0.36, 1); wd.node_tree.nodes['Background'].inputs[1].default_value = .55
 tmp = '/tmp/tprop_%s.png' % pid
+if SNOW:                                          # which way round? then the same picture with snow on it
+    small = np.asarray(old.resize((old.width // 4, old.height // 4), Image.BOX), float) / 255; sc.render.resolution_percentage = 25; sc.cycles.samples = 6; sc.render.filepath = tmp
+    def off(deg):
+        root.rotation_euler = (0, 0, math.radians(deg)); outer.location = (0, 0, 0); bpy.context.view_layer.update(); a, b = bbox()
+        outer.location = (FW / 2 - (a.x + b.x) / 2, -FH / 2 - (a.y + b.y) / 2, -a.z); bpy.context.view_layer.update()
+        bpy.ops.render.render(write_still=True); t = np.asarray(Image.open(tmp).convert('RGBA').resize((small.shape[1], small.shape[0])), float) / 255
+        return np.abs(t[..., :3] * t[..., 3:] - small[..., :3] * small[..., 3:]).mean() + np.abs(t[..., 3] - small[..., 3]).mean()
+    D = {g: off(g) for g in TURNS}; YAW = min(D, key=D.get)
+    for st in (1.0, .4):
+        for g in (YAW - st, YAW + st): D[g] = off(g)
+        YAW = min(D, key=D.get)
+    off(YAW); print('turn', pid, YAW, 'off %.4f' % D[YAW], len(D), flush=True)
+    sc.render.resolution_percentage = 100; sc.cycles.samples = 48
+    import art_snow; art_snow.snow_all()
 sc.render.filepath = tmp; bpy.ops.render.render(write_still=True)
 im = Image.open(tmp).convert('RGBA')          # kept at SS: high resolution art, manifest "s"
+if SNOW:
+    A, B = np.asarray(im)[..., 3] > 140, np.asarray(old)[..., 3] > 140; k = (A & B).sum() / max(1, (A | B).sum())
+    if k > .95: im.save(os.path.join(ROOT, 'assets', 'props', pid + '_snow.png'), optimize=True)
+    print('snow', pid, 'fits %.3f' % k, '' if k > .95 else 'NOT SAVED', flush=True); sys.exit()
 if TEST:
     bg = Image.new('RGBA', im.size, (70, 64, 58, 255)); bg.alpha_composite(im); bg.save('/tmp/tprop_test_%s.png' % pid); print('test', pid, im.size); sys.exit()
 if ROOF:

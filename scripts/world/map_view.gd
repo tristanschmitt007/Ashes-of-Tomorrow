@@ -905,8 +905,9 @@ func _update_ambient(instant := false) -> void:
 	if ext.has("ambient") and def.get("outdoor", true): col = ext["ambient"].grade(col)      # A15: tint and haze of the biome (data/biomes.json)
 	amb_col = col
 	_modulate.color = col
+	var by_day := 0.45 if not (ext.has("sky") and ext["sky"].cold) else 0.28      # what a fire adds to the light of the day; snow is bright already
 	for L in lights:
-		L["base"] = float(L["energy"]) * (1.0 if L["always"] or not def.get("outdoor", true) else nf)
+		L["base"] = float(L["energy"]) * (1.0 if not def.get("outdoor", true) else (maxf(nf, by_day) if L["always"] else nf))
 		L["node"].energy = L["base"]
 	if _player_light:
 		_player_light.energy = 0.0 if (def.get("outdoor", true) and daylight() > 0.4) else (0.5 if def.get("outdoor", true) else 0.8)

@@ -532,6 +532,26 @@ def flame(S, x, y, z, h, r, n=7):
             t = k/6; P.append((px+sw*math.sin(t*5)*t-(px-x)*t*.6, py+sw*math.cos(t*4)*t-(py-y)*t*.6, z+hh*t)); R.append(max(.002, r*.42*((.62+1.6*t-2.22*t*t) if t < .97 else .01)))
         S.limb(P, R, b if i % 3 == 0 else a, 8)
 
+def render_snow(name, turn=False):
+    """<name>[_r]_snow.png: the same piece with snow on it (art_snow.py), in the frame of the picture that is there already. False: it
+    was built differently and does not fit that picture any more."""
+    import json, art_snow
+    nm = name + ('_r' if turn else ''); e = json.load(open(ROOT + '/assets/props/manifest.json'))[nm]; old = np.array(Image.open(f'{ROOT}/assets/props/{nm}.png').convert('RGBA')); k = int(e.get('s', 1))
+    d = REG[name]; S = Scene(sum(map(ord, name))); d['f'](S)
+    if turn: S.group(0, rot=(0, 0, math.pi / 2))
+    bd, hi = S.bounds()
+    if d['shadow'] and not d['hole']:
+        m = _mats.get('shadow') or _mats.setdefault('shadow', shadow_mat()); o = S.mesh([(-6, -6, .0), (6, -6, .0), (6, 6, .0), (-6, 6, .0)], [(0, 1, 2, 3)], m); only_camera(o)
+        q = 26; bd = (min(bd[0], -20)-q, bd[1], max(bd[2], 20)+q, bd[3]+q)
+    art_snow.snow_all()
+    a, anc = render(bd); S.clear(); h, w = old.shape[:2]; out = np.zeros_like(old)
+    x, y = int(round(anc[0] - e['anchor'][0] * HD)), int(round(anc[1] - e['anchor'][1] * HD))      # where the old picture begins on the new one
+    a = np.pad(a, ((max(0, -y), h), (max(0, -x), w), (0, 0))); y, x = max(0, y), max(0, x); out[:] = a[y:y + h, x:x + w]
+    A, B = out[..., 3] > 140, old[..., 3] > 140; fit = (A & B).sum() / max(1, (A | B).sum())
+    if k != HD or fit < .93: print('   does not fit', nm, 'x%d' % k, round(float(fit), 3), flush=True); return False
+    Image.fromarray(out).save(f'{ROOT}/assets/props/{nm}_snow.png'); print('   ', nm, round(float(fit), 3), flush=True); return True
+
+
 def render_prop(name, turn=False, back=False):
     """turn: the picture <name>_r (a quarter turn). back: the same piece seen from behind (<name>_back, <name>_r_back), for
     furniture that stands against one of the two near walls and has to face the room, away from the camera."""

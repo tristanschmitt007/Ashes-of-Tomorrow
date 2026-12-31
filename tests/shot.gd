@@ -61,8 +61,9 @@ func _ready() -> void:
 		var st := _arg("site").split(":")
 		var Sites = load("res://scripts/systems/sites.gd")
 		map_id = String(Sites.prepare(st[0])) if st.size() < 2 else String(Sites.ensure_level(st[0], int(st[1])))
-	if _arg("level") != "":                        # --level=<n>: with --site, that underground level of the place
-		for n in int(_arg("level")): map_id = String(load("res://scripts/systems/sites.gd").ensure_level(_arg("site"), n + 1))
+	if _arg("level") != "":                        # --level=<n>: with --site, that underground level of the place; last = the deepest
+		var lv = load("res://scripts/systems/sites.gd")
+		for n in (lv.levels(_arg("site")) if _arg("level") == "last" else int(_arg("level"))): map_id = String(load("res://scripts/systems/sites.gd").ensure_level(_arg("site"), n + 1))
 	if _arg("wild") != "":                         # --wild=<region>:<seed>[:<encounter kind>]: a wilderness map as the world map makes it
 		var wf := _arg("wild").split(":")
 		var wenc := {"id": "shot", "kind": wf[2] if wf.size() > 2 else "event", "title": "Wilderness", "danger": 1, "actors": []}
@@ -107,6 +108,14 @@ func _ready() -> void:
 			m.player.teleport(m.free_hex_near(Vector2i(int(nd["x"]), int(nd["y"])) + off))
 			for c in m.actors:
 				if c.c.get("companion", false): c.teleport(m.free_hex_near(m.player.hex))
+			m._update_cutaway()
+			m._center_cam(true)
+			break
+	if _arg("who") != "":                                  # --who=<actor id>[:dx,dy]: the player stands beside that person or animal
+		var wq := _arg("who").split(":")
+		for a in m.actors:
+			if String(a.c.get("id", "")) != wq[0]: continue
+			m.player.teleport(m.free_hex_near(a.hex + (Vector2i(int(wq[1].split(",")[0]), int(wq[1].split(",")[1])) if wq.size() > 1 else Vector2i(1, 2))))
 			m._update_cutaway()
 			m._center_cam(true)
 			break

@@ -18,6 +18,7 @@ extends Node
 const Warmup = preload("res://scripts/world/warmup.gd")
 const TILE := 96.0
 const REACH := [5.0, 8.0, 14.0, 22.0, 32.0, 46.0, 64.0, 90.0, 125.0]      # how far down snow lies on a thing, logical px: few steps, few materials
+const WARM := ["campfire", "fire_barrel", "w_barrel_stove"]      # no snow stays on what burns
 const BURIED := ["tree_spruce_black", "tree_fir_wind", "tree_fir_young", "tree_fir_young_b", "bush_juniper_low"]      # white all over in their second picture: the shader lets the needles show
 const OLD_SNOW := 0.42                  # snow that never melts in a biome with snow ("snow_lies" in data/biomes.json says otherwise)
 const DRY := 0.006                      # wetness lost per minute without rain (about three hours)
@@ -326,7 +327,7 @@ func _is_plant(nm: String) -> bool:
 
 func cap_prop(node, nm: String, k: float) -> void:
 	## Snow for a prop. Seen from above, the top of a thing is the upper part of its picture: as deep as the thing is.
-	if not cold: return
+	if not cold or nm in WARM: return
 	if not _snowy.has(nm): _snowy[nm] = DB.manifests.get("props", {}).has(nm) and ResourceLoader.exists("res://assets/props/%s_snow.png" % nm)
 	var white := DB.tex("props/%s_snow.png" % nm) if _snowy[nm] else null      # a second picture with snow on it: tools/art_world2d.py snow, art_boulders.py --snow
 	if white != null or _is_plant(nm):
