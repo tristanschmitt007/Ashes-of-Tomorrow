@@ -238,7 +238,7 @@ class Map:
                 for j in range(sh):
                     for i in range(sw):
                         t = (p["x"] + i, p["y"] + j)
-                        if t in seen_t and seen_t[t] is not p: print("  ~ solid props overlap at", t, ":", seen_t[t].get("prop"), "and", p.get("prop"))
+                        if t in seen_t and seen_t[t] is not p and not (p.get("if") and seen_t[t].get("if")): print("  ~ solid props overlap at", t, ":", seen_t[t].get("prop"), "and", p.get("prop"))
                         seen_t[t] = p
         ids = [p["id"] for p in self.props]
         if len(ids) != len(set(ids)): print("  ! duplicate prop ids"); ok = False

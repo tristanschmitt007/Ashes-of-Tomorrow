@@ -89,13 +89,13 @@ Three limits stand over everything below:
 
 | Item | Status | Notes |
 |---|---|---|
-| Main quest to the First Door and the three seals | Partial | the stages and the seals exist; the chain was driven by the wave 4 bot, not by a person |
-| Nine endings | Partial | all nine exist with their epilogue slides; not every path to an ending was played, and some epilogue flags are set by nothing (`docs/QA_REPORT.md`) |
+| Main quest to the First Door and the three seals | Partial | the stages and the seals exist; the chain was driven by a bot, not by a person. Missing: the seal holders stand near the gate instead of in a headquarters, and the ways by theft, force or a third faction |
+| Nine endings | Partial | all nine decisions can be taken in the Session Hall and show their consequences in the hall before the ending screen (`t_registry`, 107 checks); some epilogue flags are set by nothing (`docs/QA_REPORT.md`) |
 | 160 authored locations | Partial | 161 exist, 14 maps are authored by hand, the rest is generated from templates |
 | 32 settlements | Partial | 45 settlements and towns exist; three are hand-made (Eisenheim, Kreuzweg, the roadhouse) |
 | 48 dungeons | Partial | 49 dungeon, bunker and cave locations exist; hand-made are the three floors of E-2, three boss lairs and the cellar of the roadhouse, the rest is generated |
 | Faction headquarters with leaders and inner conflicts | Partial | the entry quest lines exist; the headquarters are generated towns, not authored places |
-| The Echo, the Second Door | Partial | written in `docs/STORY.md`; see the QA report for how far a run gets |
+| The Echo, the Second Door | Done | the Registry, a hand-made map of seven rooms behind the First Door: the town in its drawers, cabin 213, the paper archive, the press, the hearing with ushers who can be out-argued, switched off, stood down or fought (`docs/ARCHITECTURE.md` section 25) |
 
 ## Phase 7: polish
 

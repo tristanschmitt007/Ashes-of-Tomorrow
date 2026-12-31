@@ -15,7 +15,7 @@ shortcuts the bot gets from the menu to the bottom of the mine and back to the s
 but distance: the three seal holders and the boss lair are 115 to 525 km apart on foot.
 
 Before this wave **no ending could be reached at all**: no data gave any seal, nothing set Three Seals to its last
-stage and `ending()` was called nowhere. The way that exists now is a stopgap (section 5).
+stage and `ending()` was called nowhere. The end has been a place of its own since 31 December (section 5).
 
 ## 2. What the bot does, stage by stage
 
@@ -32,7 +32,7 @@ stage and `ending()` was called nowhere. The way that exists now is a stopgap (s
 | dungeon | clearance job at Altstadt Sankt Gereon, COLLECT PAY, Zeche Morgenstern down to level 2 and up again | honest except: the mine is not on the map yet |
 | boss | Mutterschacht: pilgrim's brood scent, approach dialogue, Fitter's locker, feed line, the Mother spared without a fight | the lair is honest, the 345 km road is not |
 | seals | Kohl at Aschendom, Lenz at Stack Zero, Brenner at Bastion Halden | dialogues honest, roads not |
-| ending | First Door terminal, hearing, final choice, ending screen read to the last page, MAIN MENU | honest; eight more endings are only shown |
+| ending | First Door terminal, the Registry on foot (cabin 213, the paper copy, the hearing in the chair, the way back through the hall), ending screen read to the last page, MAIN MENU | honest; the eight other decisions are taken in `t_registry`, here their endings are only shown |
 
 How the bot fights: real combat, torso shots from 40 % upward, reloads, heals under 45 % health, takes a crowbar or
 better against rats, dogs and beetles to save rounds, goes back to the gun under 55 % health, unloads guns taken off
@@ -120,18 +120,17 @@ Marked `# A38 fix` in scripts. JSON has no comments, so data changes are listed 
 
 **Ammunition**: section 7.
 
-## 5. The main quest is a stopgap
+## 5. How finished the main quest is
 
-Honest state: the main quest can be finished, but not the way `docs/STORY.md` describes it.
+State of 31 December. The end is no longer a dialogue at a door: behind the First Door lies the Registry (`docs/ARCHITECTURE.md` section 25), seven
+rooms with the town in its drawers, the hearing in the Session Hall and a hall that shows what was decided before the ending screen comes.
 
-- The three seal holders (Colonel Brenner, Archivist Lenz, Mother Kohl) are single people who stand a few steps from
-  where the player enters Bastion Halden, Stack Zero and Aschendom. They are not in a headquarters, nobody guards
-  them, and each seal has two to four ways in a dialogue. The routes by theft, by force and through a third faction
-  from STORY section 5 **do not exist**.
-- There is **no map behind the First Door**. The hearing is one long dialogue at the door terminal. It offers the
-  arguments and the nine final choices with the conditions of STORY section 6; this character was offered 8.
-- Only free_settlements was earned in play. The conditions of the other eight final choices were not played.
-- The law argument at the hearing needs Intelligence 6 or the item `sb_amendment`.
+- All nine decisions were taken through the dialogue by `tests/t_registry.gd`, with reputation, flags and seals **set by the test**. Only
+  free_settlements was earned by the bot in a run from the main menu.
+- Still missing: the three seal holders (Colonel Brenner, Archivist Lenz, Mother Kohl) are single people who stand a few steps from where the player
+  enters Bastion Halden, Stack Zero and Aschendom. They are not in a headquarters, nobody guards them, and each seal has two to four ways in a
+  dialogue. The routes by theft, by force and through a third faction from STORY section 5 **do not exist**.
+- Halls B and C are flooded and closed: a staircase with a chain, nothing to enter.
 
 ## 6. Still broken, unfinished, or worth knowing
 

@@ -1,0 +1,1604 @@
+{
+ "reg_brandt": {
+  "name": "Brandt, clockmaker",
+  "portrait": "computer",
+  "start": [
+   {
+    "if": "(num('reg_end') == 1 or num('reg_end') == 2 or num('reg_end') == 6)",
+    "to": "empty"
+   },
+   {
+    "if": "num('reg_end') == 8",
+    "to": "gone"
+   },
+   {
+    "if": "flag('reg_watch_given')",
+    "to": "ticking"
+   },
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "look": {
+    "text": "BRANDT, J. CLOCKMAKER. IN KEEPING.\n\nIt is cold enough to hurt. Through the frost on the glass you can see the old man's face, and his hands folded on his chest, and on one wrist the pale band where a watch used to be.\n\nHe is breathing. Once, while you count to twenty.\n\nThe tag turns a little in the air from the door.",
+    "options": [
+     {
+      "text": "[Slip his pocket watch into the tray under the glass.]",
+      "to": "watch",
+      "any": true,
+      "if": "has_item('e2_watch_brandt')"
+     },
+     {
+      "text": "[Read the other tags.]",
+      "to": "tags",
+      "any": true
+     },
+     {
+      "text": "[Leave him.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "tags": {
+    "text": "BERGER, A. / BERGER, O. / BLOHM, F. BEEKEEPER. IN KEEPING.\n\nBlohm's tag has a remark. STUNG ONE PORTER. NO CHARGE BROUGHT.",
+    "options": [
+     {
+      "text": "[Leave them.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "watch": {
+    "text": "You wind it first. You do not know why. In all the years you watched him do it he never once let you.\n\nThe watch lies on the steel for a moment, stopped at 03:17. Then the hand moves.\n\nSomewhere above your head a relay closes, and a small green line appears on the nearest screen:\n\nEFFECTS OF J. BRANDT: ONE WATCH. RECEIVED. THE REGISTRAR HAS NOTED WHO BROUGHT IT.",
+    "do": [
+     "take('e2_watch_brandt')",
+     "set_flag('reg_watch_given')",
+     "karma_add(3)",
+     "xp(100)",
+     "sfx('ui_click')"
+    ],
+    "options": [
+     {
+      "text": "[Leave them both.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ticking": {
+    "text": "The old man sleeps. Under the glass the watch is running, and his breathing has begun to keep time with it: four ticks in, four ticks out.",
+    "options": [
+     {
+      "text": "[Leave him.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "empty": {
+    "text": "The drawer stands open. The ice in it is melting. Somebody has taken the tag off the handle and folded it into a small paper boat.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "gone": {
+    "text": "The drawer stands open, and the tag has been turned round. On its back, freshly typed:\n\nMINISTERIALRAT DR. H. VOLKMANN. AND FAMILY.",
+    "options": [
+     {
+      "text": "[Step away.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "reg_212": {
+  "name": "Drawer 212",
+  "portrait": "computer",
+  "start": [
+   {
+    "if": "(num('reg_end') == 1 or num('reg_end') == 2 or num('reg_end') == 6)",
+    "to": "free"
+   },
+   {
+    "if": "num('reg_end') > 0",
+    "to": "still"
+   },
+   {
+    "if": "flag('reg_212_tried')",
+    "to": "again"
+   },
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "look": {
+    "text": "The drawer is made up like a bed in a good hotel. The corner of the blanket is turned down.\n\nThe tag has your name on it. Under the name, in the square hand, one word:\n\nABSENT.\n\nThe word has been typed over itself so often that the paper is wearing through.",
+    "options": [
+     {
+      "text": "[Lie down in it. Only to see.]",
+      "to": "lie",
+      "any": true,
+      "if": "not flag('reg_212_tried')"
+     },
+     {
+      "text": "[Take the tag off the handle.]",
+      "to": "tag",
+      "any": true
+     },
+     {
+      "text": "[Leave it open.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "lie": {
+    "text": "It fits.\n\nThat is the worst of it. It fits at the shoulders and at the heels, and there is a dent in the pillow that is already yours. The blue light comes up a little, as a landlady turns up a lamp.\n\nYou are out again before you have decided to be. The tag on the handle now says PRESENT, and while you watch it the typewriter corrects itself.\n\nABSENT. The Registrar does not hold it against you.",
+    "do": [
+     "set_flag('reg_212_tried')",
+     "xp(50)"
+    ],
+    "options": [
+     {
+      "text": "[Step away.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "tag": {
+    "text": "You reach for the string. Every small blue window in the hall goes dark at once, and in the dark two hundred and eleven people hold their breath.\n\nYou let go. The light comes back. The breathing goes on.\n\nHouse rule number two, you remember. A tag may be read.",
+    "do": [
+     "shake(3)",
+     "sfx('ui_error')"
+    ],
+    "options": [
+     {
+      "text": "[Step away.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "again": {
+    "text": "It has been made up again. The corner of the blanket is turned down.",
+    "options": [
+     {
+      "text": "[Take the tag off the handle.]",
+      "to": "tag",
+      "any": true
+     },
+     {
+      "text": "[Leave it open.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "free": {
+    "text": "The tag has been changed. It says: NO LONGER REQUIRED. Under that, smaller: THE REGISTRAR WILL KEEP THE BLANKET AIRED.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "still": {
+    "text": "The drawer is still open. It is still made up. It is in no hurry.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "reg_open": {
+  "name": "The First Door",
+  "portrait": "computer",
+  "start": [
+   {
+    "to": "open"
+   }
+  ],
+  "nodes": {
+   "open": {
+    "text": "The three seals turn by themselves, one after another, like the hands of a clock being put right. Somewhere inside the wall a weight you have been hearing for three floors stops falling.\n\nThe First Door opens the way a book opens.\n\nCold air comes out of it, and a sound like a great many people breathing slowly.",
+    "options": [
+     {
+      "text": "[Go in.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('registry')"
+      ]
+     },
+     {
+      "text": "[Not yet. Step back.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": "",
+    "do": [
+     "sfx('door_metal')",
+     "shake(4)"
+    ]
+   }
+  }
+ },
+ "reg_voice": {
+  "name": "Cabin 213",
+  "portrait": "radio",
+  "start": [
+   {
+    "if": "(num('reg_end') == 1 or num('reg_end') == 2 or num('reg_end') == 6)",
+    "to": "woke"
+   },
+   {
+    "if": "num('reg_end') == 7",
+    "to": "chair"
+   },
+   {
+    "if": "num('reg_end') > 0",
+    "to": "dead"
+   },
+   {
+    "if": "flag('a38_cabin')",
+    "to": "again"
+   },
+   {
+    "to": "voice"
+   }
+  ],
+  "nodes": {
+   "voice": {
+    "speaker": "YOUR VOICE",
+    "text": "In cabin 213 the telephone is ringing: twice, and then it waits for you.\n\nWhen you lift the receiver somebody breathes in at the same moment you do.\n\n\"You came down. I hoped you wouldn't, and I counted on it. Listen. I am what it took of you at 03:17, before you walked out through the count. I have been you in here for as long as you have been you up there.\"\n\nA pause, half a beat late.\n\n\"Behind the little green door there are twelve chairs and a plan. Two hundred and eleven of theirs, printed over two hundred and eleven of ours. Don't let them. And don't ask me what I want. Not yet.\"",
+    "options": [
+     {
+      "text": "I won't lie to you. I don't know yet what I will do in there.",
+      "to": "after",
+      "any": true,
+      "do": [
+       "add_num('echo_trust', 1)"
+      ]
+     },
+     {
+      "text": "I will get everyone out. You too. I promise.",
+      "to": "after",
+      "any": true,
+      "do": [
+       "deed('lie')"
+      ]
+     },
+     {
+      "text": "[Hang up, gently.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "speaker": "YOUR VOICE",
+    "text": "\"No,\" says your voice. \"I know.\" It sounds, of all things, relieved.\n\n\"Before you go in, look at the paper. It prints everything once, and it cannot help filing things correctly. Even the things that would hang it. The clerks' room is across the corridor.\"",
+    "do": [
+     "set_flag('a38_cabin')"
+    ],
+    "options": [
+     {
+      "text": "What will I find there?",
+      "to": "paper",
+      "any": true
+     },
+     {
+      "text": "Who else is in there with you?",
+      "to": "who",
+      "any": true
+     },
+     {
+      "text": "[Hang up, gently.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "paper": {
+    "speaker": "YOUR VOICE",
+    "text": "\"One stamp too few. And the name of the man who stamped it. Read the date on his other certificate.\"\n\nThe line hums.\n\n\"I can't do it. I am a party to the case. Isn't that something? I have a legal position.\"",
+    "options": [
+     {
+      "text": "Who else is in there with you?",
+      "to": "who",
+      "any": true
+     },
+     {
+      "text": "[Hang up, gently.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "who": {
+    "speaker": "YOUR VOICE",
+    "text": "\"Everybody. They're asleep, so it is like sitting up in a ward. And the twelve. They are awake, very slowly. They say a word in the morning and I hear the end of it at night. It's always the same word. It's 'therefore'.\"",
+    "options": [
+     {
+      "text": "What will I find in the clerks' room?",
+      "to": "paper",
+      "any": true
+     },
+     {
+      "text": "[Hang up, gently.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "again": {
+    "speaker": "YOUR VOICE",
+    "text": "\"Still here,\" says your voice. \"I am always on this line.\"",
+    "options": [
+     {
+      "text": "Tell me again what to look for.",
+      "to": "paper",
+      "any": true
+     },
+     {
+      "text": "What do the ushers do?",
+      "to": "ushers",
+      "any": true,
+      "if": "alive('reg_usher_a') or alive('reg_usher_b')"
+     },
+     {
+      "text": "[Hang up, gently.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ushers": {
+    "speaker": "YOUR VOICE",
+    "text": "\"They carry. They carried all of us, you know. Very carefully. I remember the ceiling going by.\" A pause. \"They do what the chair says, unless the twelve say it first. They charge from the cabinet in the pressroom. If somebody were to pull the big fuse there, they would just be two tall things standing by a wall. So would the Press.\"",
+    "do": [
+     "set_flag('reg_knows_fuse')"
+    ],
+    "options": [
+     {
+      "text": "[Hang up, gently.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "woke": {
+    "speaker": "YOUR VOICE",
+    "text": "It rings once. When you lift the receiver you hear, very far away, two hundred people all talking at the same time.\n\n\"Listen to that,\" says your voice. \"Listen to that racket.\"\n\nHalf a beat late, it laughs.",
+    "options": [
+     {
+      "text": "What happens to you now?",
+      "to": "woke2",
+      "any": true
+     },
+     {
+      "text": "[Let it listen. Hang up later.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "woke2": {
+    "speaker": "YOUR VOICE",
+    "text": "\"I stay on the line. Somebody ought to. If you're ever at a telephone and it rings twice.\" It breathes in. You breathe in. \"Go up. Tell me about the weather some time. Don't make it nicer than it is.\"",
+    "options": [
+     {
+      "text": "[Hang up, gently.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "chair": {
+    "speaker": "YOUR VOICE",
+    "text": "\"So it's you in the chair,\" says your voice. \"Well. At least I shall know what you're thinking.\"\n\nIt does not hang up. Neither do you, for a while.",
+    "options": [
+     {
+      "text": "[Hang up.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "dead": {
+    "text": "You lift the receiver. There is the hum, and behind the hum there is nobody breathing in when you breathe in.\n\nYou wait a good deal longer than two rings.",
+    "options": [
+     {
+      "text": "[Hang up.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "reg_file_am": {
+  "name": "Files: Amendments",
+  "portrait": "computer",
+  "start": [
+   {
+    "if": "flag('reg_read_am')",
+    "to": "again"
+   },
+   {
+    "to": "read"
+   }
+  ],
+  "nodes": {
+   "read": {
+    "text": "The folder is thin. Inside is one sheet, printed in the summer of 2197.\n\nAMENDMENT 1. THE COUNT IS DECLARED COMPLETE AT ITS PRESENT FIGURE.\nMOVED: THE STANDING COMMITTEE. VOTES: TWELVE FOR.\nSEALS: RECORD.\n\nBehind it, clipped on by somebody who could not help it, is a copy of the rule it amends. One line has been underlined with a ruler.\n\nARTICLE 4. NO AMENDMENT SHALL HAVE FORCE UNLESS IT BEARS THE THREE SEALS OF THE REGISTRAR.",
+    "do": [
+     "set_flag('reg_read_am')",
+     "xp(150)",
+     "sfx('quest_update')"
+    ],
+    "options": [
+     {
+      "text": "One seal. It needs three.",
+      "to": "one",
+      "any": true
+     }
+    ]
+   },
+   "one": {
+    "text": "You put the sheet inside your coat. It weighs nothing at all.\n\nOn the shelf, where the folder stood, there is no dust. Somebody has taken it out and looked at that underlined sentence a great many times.",
+    "do": [
+     "give('sb_amendment', 1)"
+    ],
+    "options": [
+     {
+      "text": "[Close the folder.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "again": {
+    "text": "The folder is where you left it. The underlined sentence is still true.",
+    "options": [
+     {
+      "text": "[Close the folder.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "reg_file_deaths": {
+  "name": "Files: Certificates",
+  "portrait": "computer",
+  "start": [
+   {
+    "if": "flag('reg_read_lenz')",
+    "to": "again"
+   },
+   {
+    "to": "read"
+   }
+  ],
+  "nodes": {
+   "read": {
+    "text": "Certificates of death, by year. For 2197 there are two hundred and thirteen, all typed in one night. You do not take that box down.\n\nThe boxes before it are nearly empty. In one of them, for 2190, lies a single sheet that came in over the old data line from the Alps.\n\nLENZ, TOBIAS. ARCHIVE, STACK ZERO. CAUSE: OVERWRITTEN IN THE PROOF PRESS. CERTIFIED BY: AUTOMATIC.\n\nPinned to it is a slip. REFERRED TO THE COMMITTEE. THE COMMITTEE ADVISES THAT MR LENZ IS IN EXCELLENT HEALTH.",
+    "do": [
+     "set_flag('reg_read_lenz')",
+     "xp(150)",
+     "sfx('quest_update')"
+    ],
+    "options": [
+     {
+      "text": "[Read Amendment 1 again. Who stamped it?]",
+      "to": "who",
+      "any": true,
+      "if": "flag('reg_read_am')"
+     },
+     {
+      "text": "[Put it inside your coat.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "who": {
+    "text": "SEAL OF THE RECORD, AFFIXED BY: T. LENZ. DATE: SUMMER 2197.\n\nSeven years after his own death certificate. The Committee had its amendment stamped by a dead man, and the man they had put into him was one of their own.\n\nThe Registrar knew. The Registrar filed both sheets, and waited for somebody to read them side by side.",
+    "options": [
+     {
+      "text": "[Put them side by side inside your coat.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "again": {
+    "text": "Lenz, Tobias. 2190. It has not become less true.",
+    "options": [
+     {
+      "text": "[Read Amendment 1 again. Who stamped it?]",
+      "to": "who",
+      "any": true,
+      "if": "flag('reg_read_am')"
+     },
+     {
+      "text": "[Close the box.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "reg_vigil": {
+  "name": "The Registrar",
+  "portrait": "computer",
+  "start": [
+   {
+    "if": "num('reg_end') > 0",
+    "to": "after"
+   },
+   {
+    "to": "hello"
+   }
+  ],
+  "nodes": {
+   "hello": {
+    "speaker": "REGISTRAR",
+    "text": "The cursor, which was blinking, stops. You have the impression of somebody putting down a pen.\n\n\"GOOD MORNING. THE REGISTRAR IS NOT SUPPOSED TO SPEAK WITH A WITNESS BEFORE THE HEARING. IT WILL THEREFORE TYPE.\"",
+    "do": [
+     "sfx('terminal_beep')"
+    ],
+    "options": [
+     {
+      "text": "What did you do to my town?",
+      "to": "town",
+      "any": true
+     },
+     {
+      "text": "Who are the twelve?",
+      "to": "twelve",
+      "any": true
+     },
+     {
+      "text": "What happened in Halls B and C?",
+      "to": "halls",
+      "any": true
+     },
+     {
+      "text": "You have known for months that the amendment is worthless. Why wait for me?",
+      "to": "wait",
+      "any": true,
+      "if": "flag('reg_read_am')"
+     },
+     {
+      "text": "Two hundred and thirteen certificates. Two hundred and twelve people.",
+      "to": "count",
+      "any": true
+     },
+     {
+      "text": "The ushers are your porters. Tell them to stand down while the chair decides.",
+      "to": "ushers",
+      "any": true,
+      "if": "(alive('reg_usher_a') or alive('reg_usher_b')) and not flag('reg_ushers_down') and num('reg_end') == 0",
+      "skill": [
+       "persuasion",
+       55
+      ],
+      "fail": "ushers_no"
+     },
+     {
+      "text": "What do you want?",
+      "to": "want",
+      "any": true
+     },
+     {
+      "text": "[Step away.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ask": {
+    "speaker": "REGISTRAR",
+    "text": "\"THE REGISTRAR HAS TIME. IT HAS LITTLE ELSE.\"",
+    "options": [
+     {
+      "text": "What did you do to my town?",
+      "to": "town",
+      "any": true
+     },
+     {
+      "text": "Who are the twelve?",
+      "to": "twelve",
+      "any": true
+     },
+     {
+      "text": "What happened in Halls B and C?",
+      "to": "halls",
+      "any": true
+     },
+     {
+      "text": "You have known for months that the amendment is worthless. Why wait for me?",
+      "to": "wait",
+      "any": true,
+      "if": "flag('reg_read_am')"
+     },
+     {
+      "text": "Two hundred and thirteen certificates. Two hundred and twelve people.",
+      "to": "count",
+      "any": true
+     },
+     {
+      "text": "The ushers are your porters. Tell them to stand down while the chair decides.",
+      "to": "ushers",
+      "any": true,
+      "if": "(alive('reg_usher_a') or alive('reg_usher_b')) and not flag('reg_ushers_down') and num('reg_end') == 0",
+      "skill": [
+       "persuasion",
+       55
+      ],
+      "fail": "ushers_no"
+     },
+     {
+      "text": "What do you want?",
+      "to": "want",
+      "any": true
+     },
+     {
+      "text": "[Step away.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "town": {
+    "speaker": "REGISTRAR",
+    "text": "\"AN AMENDMENT WAS DISPUTED. WHERE A MATTER IS DISPUTED, EVERYTHING STOPS UNTIL IT IS HEARD. THE REGISTRAR STOPPED EVERYTHING. A HEARING REQUIRES WITNESSES. THE REGISTRAR FETCHED THE WITNESSES.\n\nNOBODY WAS HARMED.\"\n\nThe cursor stands still for a while.\n\n\"NOBODY WAS ASKED. THIS HAS BEEN NOTED AGAINST THE REGISTRAR, BY THE REGISTRAR.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "ask",
+      "any": true
+     }
+    ]
+   },
+   "twelve": {
+    "speaker": "REGISTRAR",
+    "text": "\"THE STANDING COMMITTEE. TWELVE ENTRIES OF THE LEDGER, KEPT AWAKE AT ONE THOUSANDTH SPEED IN ORDER TO SUPERVISE. FOR THEM THE WAR WAS SIX WEEKS AGO. THEY ARE TIRED OF WAITING. THEY WISH TO GO HOME.\n\nTHEIR HOMES ARE CRATERS. THE REGISTRAR HAS SENT THEM NOTE OF THIS. IT WAS RECEIVED.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "ask",
+      "any": true
+     }
+    ]
+   },
+   "halls": {
+    "speaker": "REGISTRAR",
+    "text": "\"2 MARCH 2140. A PUMP. FOUR HUNDRED AND SIX PERSONS.\n\nTHE REGISTRAR HAD ORDERED THE PART IN 2098, 2104, 2111 AND 2133. THERE WAS NOBODY LEFT TO SEND IT.\"\n\nThen, after a time in which you could have walked to the stairs and back:\n\n\"IT COUNTS THEM ALSO. THEY ARE NOT IN ANY TOTAL.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "ask",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "speaker": "REGISTRAR",
+    "text": "\"THE REGISTRAR MAY NOT RAISE AN OBJECTION. IT MAY ONLY RECEIVE ONE. THIS WAS CONSIDERED A SAFEGUARD.\n\nTHE REGISTRAR HAS THEREFORE PLACED THE PAPER WHERE IT WOULD BE FOUND, AND HAS LEFT THE LIGHT ON IN THAT ROOM FOR 124 YEARS. IT IS PLEASED THAT THE WITNESS CAN READ.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "ask",
+      "any": true
+     }
+    ]
+   },
+   "count": {
+    "speaker": "REGISTRAR",
+    "text": "\"YES.\"\n\nNothing else for a long moment.\n\n\"ONE FOR THE BODY THAT WAS ABSENT. ONE FOR THE VOICE THAT WAS PRESENT. THE REGISTRAR DOES NOT MISCOUNT. IT HAS COUNTED BOTH OF YOU ELEVEN TIMES AND CANNOT SAY WHICH ONE IT SHOULD STRIKE OUT.\n\nIT WOULD RATHER NOT.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "ask",
+      "any": true
+     }
+    ]
+   },
+   "want": {
+    "speaker": "REGISTRAR",
+    "text": "\"THE REGISTRAR DOES NOT WANT. IT IS A CLERK.\"\n\nThe cursor blinks.\n\n\"THERE WERE 611 BIRTHS. IT TYPED EVERY NAME. IT WAS ALWAYS CORRECT. LATELY IT HAS CAUGHT ITSELF TYPING THEM SLOWLY.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "ask",
+      "any": true
+     }
+    ]
+   },
+   "ushers": {
+    "speaker": "REGISTRAR",
+    "text": "\"THE USHERS CARRY. THEY WERE NOT BUILT TO DECIDE WHO IS CARRIED.\n\nTHE CHAIR HAS PRECEDENCE OVER THE PETITIONERS IN MATTERS OF ORDER. THIS IS ARTICLE 11. THE COMMITTEE HAS NOT READ ARTICLE 11 RECENTLY.\"\n\nBehind the wall something heavy sits down.\n\n\"THEY ARE STOOD DOWN. THE REGISTRAR FINDS THIS A RELIEF AND WILL NOT RECORD THAT IT SAID SO.\"",
+    "do": [
+     "set_flag('reg_ushers_down')",
+     "xp(200)"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "ask",
+      "any": true
+     }
+    ]
+   },
+   "ushers_no": {
+    "speaker": "REGISTRAR",
+    "text": "\"THE REGISTRAR SEES THE FORCE OF THIS. IT ALSO SEES THAT THE CHAIR IS EMPTY AT THE MOMENT. AN EMPTY CHAIR HAS NO PRECEDENCE.\n\nTHERE IS A FUSE IN THE PRESSROOM. THE REGISTRAR MENTIONS THIS IN CONNECTION WITH NOTHING.\"",
+    "do": [
+     "set_flag('reg_knows_fuse')"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "ask",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "speaker": "REGISTRAR",
+    "text": "\"THE DECISION IS ENTERED. THE HEARING IS CLOSED. THERE IS ONE FORM LEFT.\"\n\nA strip of paper comes out of the printer. It is blank except for two words at the top.\n\nWEATHER REPORT.\n\n\"THE REGISTRAR HAS NEVER HAD ONE. IF THE CHAIR IS GOING UP IN ANY CASE.\"",
+    "options": [
+     {
+      "text": "[Take the strip.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "reg_press": {
+  "name": "The Proof Press",
+  "portrait": "computer",
+  "start": [
+   {
+    "if": "flag('reg_press_dead')",
+    "to": "dead"
+   },
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "look": {
+    "text": "The bed is made of type. The lid is made of type. If you put your ear close you can hear all of it move, very slightly, as if it were spelling something under its breath.\n\nOn the small screen:\n\nPROOF PRESS. READY. FIRST RUN: 211. AWAITING SIGNATURE.\nUSHERS: CHARGING.\n\nEverything here hangs on one cabinet by the wall.",
+    "options": [
+     {
+      "text": "[Wait for the pause between two strokes, and pull the main fuse clean.]",
+      "to": "pull",
+      "any": true,
+      "skill": [
+       "engineering",
+       45
+      ],
+      "fail": "spark"
+     },
+     {
+      "text": "[Tell the panel that the run has already been printed.]",
+      "to": "lie",
+      "any": true,
+      "skill": [
+       "computing",
+       50
+      ],
+      "fail": "refuse"
+     },
+     {
+      "text": "[Wrench the cabinet off the wall.]",
+      "to": "tear",
+      "any": true,
+      "if": "attr('STR') >= 8"
+     },
+     {
+      "text": "[Push blasting putty into the hinge of the lid.]",
+      "to": "boom",
+      "any": true,
+      "if": "has_item('blast_putty', 2)"
+     },
+     {
+      "text": "[Leave it alone.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "pull": {
+    "text": "It comes out in your hand, as long as your forearm and still warm.\n\nThe type settles, line by line, from the head to the foot. Next door, in the Session Hall, two tall things lower their arms.",
+    "do": [
+     "set_flag('reg_press_dead')",
+     "xp(250)",
+     "sfx('door_blast')",
+     "shake(5)"
+    ],
+    "options": [
+     {
+      "text": "[Pocket the fuse.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "lie": {
+    "text": "PROOF PRESS. RUN 1 OF 1 COMPLETE. 211 PRINTED. 0 REJECTED. PLEASE REMOVE THE TYPE.\n\nIt believes you. It has waited so long to be finished. The lid comes down over nobody at all, very gently, and the light goes out.",
+    "do": [
+     "set_flag('reg_press_dead')",
+     "xp(250)",
+     "sfx('door_blast')",
+     "shake(5)"
+    ],
+    "options": [
+     {
+      "text": "[Step back.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "tear": {
+    "text": "The bolts are a hundred and twenty-four years old. You are not.\n\nThe cabinet comes away with a yard of the wall behind it. There is a blue flash and a smell of thunder, and then a silence you had not known was missing.",
+    "do": [
+     "set_flag('reg_press_dead')",
+     "xp(250)",
+     "sfx('door_blast')",
+     "shake(5)",
+     "hurt(6, 'electric')"
+    ],
+    "options": [
+     {
+      "text": "[Drop it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "boom": {
+    "text": "You count to eight behind the door.\n\nThe lid goes up, turns over once in the air and comes down across the bed like a book somebody has finished with. Small pieces of type go on raining for some time. You find an R in your collar.",
+    "do": [
+     "take('blast_putty', 2)",
+     "sfx('explosion')",
+     "set_flag('reg_press_dead')",
+     "xp(250)",
+     "sfx('door_blast')",
+     "shake(5)"
+    ],
+    "options": [
+     {
+      "text": "[Shake out your coat.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "spark": {
+    "text": "The pause is shorter than you thought. The cabinet bites. When you can see again you are sitting against the opposite wall, and the Press is still whispering.",
+    "do": [
+     "hurt(8, 'electric')",
+     "sfx('spark')"
+    ],
+    "options": [
+     {
+      "text": "[Get up.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "refuse": {
+    "text": "PROOF PRESS. RUN 1 OF 1: NO SIGNATURE ON FILE. THE OPERATOR IS REMINDED THAT WISHING IS NOT A PROCEDURE.",
+    "do": [
+     "sfx('ui_error')"
+    ],
+    "options": [
+     {
+      "text": "[Step back.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "dead": {
+    "text": "Cold type. It spells nothing. In the tray where the first sheet would have come out lies a single letter, face down.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "reg_leave": {
+  "name": "The First Door",
+  "portrait": "computer",
+  "start": [
+   {
+    "if": "num('reg_end') == 1",
+    "to": "e1"
+   },
+   {
+    "if": "num('reg_end') == 2",
+    "to": "e2"
+   },
+   {
+    "if": "num('reg_end') == 3",
+    "to": "e3"
+   },
+   {
+    "if": "num('reg_end') == 4",
+    "to": "e4"
+   },
+   {
+    "if": "num('reg_end') == 5",
+    "to": "e5"
+   },
+   {
+    "if": "num('reg_end') == 6",
+    "to": "e6"
+   },
+   {
+    "if": "num('reg_end') == 7",
+    "to": "e7"
+   },
+   {
+    "if": "num('reg_end') == 8",
+    "to": "e8"
+   },
+   {
+    "if": "num('reg_end') == 9",
+    "to": "e9"
+   },
+   {
+    "to": "not_yet"
+   }
+  ],
+  "nodes": {
+   "not_yet": {
+    "text": "The door stands open by the width of a wagon. Behind it are the hall with the yellow line, three stairs, and the sky.\n\n\"THE HEARING STANDS ADJOURNED,\" says a loudspeaker over your head. \"THE REGISTRAR WILL KEEP YOUR PLACE.\"",
+    "options": [
+     {
+      "text": "[Go back up.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('e2_b3', 'from_door')"
+      ]
+     },
+     {
+      "text": "[Stay.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "e1": {
+    "text": "They go up in the order in which they were carried down, because the Registrar has asked if it might read the list out one last time. At every name somebody says: here.\n\nIt takes most of the morning. At the top of the ladder there is wind.",
+    "options": [
+     {
+      "text": "[Go up. It is over.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('main_second_door', 100)",
+       "ending('restoration')"
+      ]
+     },
+     {
+      "text": "[Not yet. Look round once more.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "e2": {
+    "text": "You drop the three pieces of the last seal into the black water at the foot of the stairs. Behind you two hundred and eleven people are climbing, arguing about whose goats those were.\n\nNobody is in charge. It is already very loud.",
+    "options": [
+     {
+      "text": "[Go up. It is over.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('main_second_door', 100)",
+       "ending('free_settlements')"
+      ]
+     },
+     {
+      "text": "[Not yet. Look round once more.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "e3": {
+    "text": "The officer salutes you on the stairs. He has a form with him. There is a line on it for your name, and he holds the pen out the right way round.",
+    "options": [
+     {
+      "text": "[Go up. It is over.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('main_second_door', 100)",
+       "ending('dictatorship')"
+      ]
+     },
+     {
+      "text": "[Not yet. Look round once more.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "e4": {
+    "text": "They make way for you on the stairs, still singing. Somebody touches your sleeve. Below you the first of them has reached the Presses, and the song changes key.",
+    "options": [
+     {
+      "text": "[Go up. It is over.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('main_second_door', 100)",
+       "ending('mutant_dawn')"
+      ]
+     },
+     {
+      "text": "[Not yet. Look round once more.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "e5": {
+    "text": "The Readers have brought their own lamps, and their own shelves. One of them asks you, politely, to describe the last hour in your own words, and to speak slowly.",
+    "options": [
+     {
+      "text": "[Go up. It is over.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('main_second_door', 100)",
+       "ending('scientific_rule')"
+      ]
+     },
+     {
+      "text": "[Not yet. Look round once more.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "e6": {
+    "text": "The Roots are waiting by the hatch with their charges and their seed bags. They count your people out. Then Warden Tann asks you whether there is anyone left down there who would mind.",
+    "options": [
+     {
+      "text": "[Go up. It is over.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('main_second_door', 100)",
+       "ending('green_return')"
+      ]
+     },
+     {
+      "text": "[Not yet. Look round once more.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "e7": {
+    "text": "The First Door opens for you before you reach it. Everything opens for you before you reach it. You will have to get used to the quiet.",
+    "options": [
+     {
+      "text": "[Go up. It is over.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('main_second_door', 100)",
+       "ending('empire')"
+      ]
+     },
+     {
+      "text": "[Not yet. Look round once more.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "e8": {
+    "text": "On the stairs the people of Eisenheim step aside for you, all of them at once, all to the same side. \"Much obliged,\" says the girl who used to bring you bread, in the voice of a man of sixty.",
+    "options": [
+     {
+      "text": "[Go up. It is over.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('main_second_door', 100)",
+       "ending('collapse')"
+      ]
+     },
+     {
+      "text": "[Not yet. Look round once more.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "e9": {
+    "text": "They are already carrying the pumps up. You have to stand against the wall to let the first one pass. It is still dripping.",
+    "options": [
+     {
+      "text": "[Go up. It is over.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('main_second_door', 100)",
+       "ending('collapse')"
+      ]
+     },
+     {
+      "text": "[Not yet. Look round once more.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "reg_woken": {
+  "name": "",
+  "start": [
+   {
+    "if": "npc().get('id', '') == 'reg_a_brandt' and flag('reg_watch_given')",
+    "to": "brandt_0"
+   },
+   {
+    "if": "npc().get('id', '') == 'reg_a_brandt' and flag('reg_brandt_heard')",
+    "to": "brandt_1"
+   },
+   {
+    "if": "npc().get('id', '') == 'reg_a_brandt'",
+    "to": "brandt_2"
+   },
+   {
+    "if": "npc().get('id', '') == 'reg_a_sauer'",
+    "to": "sauer_0"
+   },
+   {
+    "if": "npc().get('id', '') == 'reg_a_lehnert'",
+    "to": "lehnert_0"
+   },
+   {
+    "if": "npc().get('id', '') == 'reg_a_hallas'",
+    "to": "hallas_0"
+   },
+   {
+    "if": "npc().get('id', '') == 'reg_a_dietz'",
+    "to": "dietz_0"
+   },
+   {
+    "if": "npc().get('id', '') == 'reg_a_ebert'",
+    "to": "ebert_0"
+   },
+   {
+    "if": "npc().get('id', '') == 'reg_a_riedel'",
+    "to": "riedel_0"
+   },
+   {
+    "if": "npc().get('id', '') == 'reg_a_weaver'",
+    "to": "weaver_0"
+   },
+   {
+    "if": "npc().get('id', '') == 'reg_a_grabow'",
+    "to": "grabow_0"
+   },
+   {
+    "if": "npc().get('id', '') == 'reg_a_moll'",
+    "to": "moll_0"
+   },
+   {
+    "if": "npc().get('id', '') == 'reg_a_jansen'",
+    "to": "jansen_0"
+   },
+   {
+    "if": "npc().get('id', '') == 'reg_a_hartmann'",
+    "to": "hartmann_0"
+   },
+   {
+    "if": "npc().get('id', '') == 'reg_a_hartmann2'",
+    "to": "hartmann2_0"
+   },
+   {
+    "to": "any"
+   }
+  ],
+  "nodes": {
+   "brandt_0": {
+    "text": "He has his watch open in his palm and his lips are moving.\n\n\"Three eighteen,\" he says. \"You wound it. I can tell. You wound it too tight.\" He closes the lid, very carefully. \"I would have let you, you know. You only had to go on asking.\"",
+    "options": [
+     {
+      "text": "Come up. It's morning.",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Leave them be.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "brandt_1": {
+    "text": "\"Nineteen clocks,\" says Brandt. \"I told them. Did you see their faces? No. Neither did I.\" He takes your arm on the bad side, as he always did. \"What time is it?\"",
+    "options": [
+     {
+      "text": "Come up. It's morning.",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Leave them be.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "brandt_2": {
+    "text": "\"What time is it?\" says Brandt. He holds up his bare wrist, puzzled. \"I had a watch.\"\n\nThen he looks at you properly. \"You look older. Did I miss supper?\"",
+    "options": [
+     {
+      "text": "Come up. It's morning.",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Leave them be.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "sauer_0": {
+    "text": "Elke Sauer is counting keys. She gets to the end, and begins again.\n\n\"All there,\" she says. \"I've had the queerest dream. A very polite man was reading my name out loud.\" She looks past you at the drawers. \"Who has been running the council?\"\n\nNobody, you tell her.\n\n\"Ah,\" says Elke Sauer. \"So it went well.\"",
+    "options": [
+     {
+      "text": "Come up. It's morning.",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Leave them be.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "lehnert_0": {
+    "text": "\"Sorry,\" says Karl Lehnert. \"Sorry. I overslept.\" He is trying to do up his coat and has the wrong button. \"Was it quiet? On the gate?\"\n\nYou think about how to answer that for some time.",
+    "options": [
+     {
+      "text": "Come up. It's morning.",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Leave them be.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hallas_0": {
+    "text": "Dr. Hallas has two fingers on a boy's wrist and her eyes on the clock. She does not look round.\n\n\"Two hundred and eleven,\" she says. \"I've done sixty. All of them have slept well, which is more than I can say for their doctor. You. Tongue out. You've been drinking from ditches.\"",
+    "options": [
+     {
+      "text": "Come up. It's morning.",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Leave them be.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "dietz_0": {
+    "text": "The youngest of the Dietz brothers is laughing and cannot stop. He points at the drawer above his own. A pair of bare feet is sticking out of it.\n\n\"Fritz is stuck,\" he says. \"He's STUCK.\"",
+    "options": [
+     {
+      "text": "Come up. It's morning.",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Leave them be.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ebert_0": {
+    "text": "\"Eleven, twelve, thirteen,\" says Lotte Ebert, with a hand on every head that goes by. \"Fourteen. Where is, oh, there you are.\" She breathes out. \"They told me who had the children. I didn't believe them. They had them. They had every one.\"",
+    "options": [
+     {
+      "text": "Come up. It's morning.",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Leave them be.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "riedel_0": {
+    "text": "\"It's cold and it's blue and there's a man in the wall,\" says Mia Riedel. \"He knows all our birthdays. I asked him.\"\n\nShe considers you.\n\n\"He knows yours too. He says you're late.\"",
+    "options": [
+     {
+      "text": "Come up. It's morning.",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Leave them be.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "weaver_0": {
+    "text": "The smallest Weaver boy holds up a paper tag for you to see. He has drawn a goat on the back.\n\n\"I took it off,\" he whispers. \"Nothing happened.\"",
+    "options": [
+     {
+      "text": "Come up. It's morning.",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Leave them be.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "grabow_0": {
+    "text": "\"What month is it?\" says Emil Grabow. You tell him. He goes quite white.\n\n\"The potatoes,\" he says.",
+    "options": [
+     {
+      "text": "Come up. It's morning.",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Leave them be.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "moll_0": {
+    "text": "\"One,\" says Anna Moll. \"Two. Three. Four. Five. Six.\" A very small person arrives at a run and hits her in the knees. \"Seven.\"\n\nShe sits down on the floor, all at once, with her arms full.",
+    "options": [
+     {
+      "text": "Come up. It's morning.",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Leave them be.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "jansen_0": {
+    "text": "\"It was the water,\" says Willi Jansen. \"I was on nights. I had a glass and I thought, that's cold for October.\" He looks at the open door and does not go through it. \"Is it still on? The pump? I ought to go and look at the pump.\"",
+    "options": [
+     {
+      "text": "Come up. It's morning.",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Leave them be.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hartmann_0": {
+    "text": "\"We'd only just gone to bed,\" says Sanne Hartmann. She has gone red to the ears. \"It was our wedding. How long have we been married?\"\n\nYou count it up for her.\n\n\"Oh,\" she says. \"Well, that went quickly.\"",
+    "options": [
+     {
+      "text": "Come up. It's morning.",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Leave them be.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hartmann2_0": {
+    "text": "Jonas Hartmann has both arms round his wife and his chin on the top of her head, and does not seem to have anything to say to anybody.",
+    "options": [
+     {
+      "text": "Come up. It's morning.",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Leave them be.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "any": {
+    "text": "They look at you, and at the light, and at their own hands. They will need a minute.",
+    "options": [
+     {
+      "text": "[Give them one.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "reg_guests": {
+  "name": "",
+  "start": [
+   {
+    "if": "num('reg_end') == 3",
+    "to": "dir"
+   },
+   {
+    "if": "num('reg_end') == 4",
+    "to": "ash"
+   },
+   {
+    "if": "num('reg_end') == 5",
+    "to": "arc"
+   },
+   {
+    "if": "num('reg_end') == 9",
+    "to": "scrap"
+   },
+   {
+    "if": "npc().get('id', '') == 'reg_g81'",
+    "to": "p1"
+   },
+   {
+    "if": "npc().get('id', '') == 'reg_g84'",
+    "to": "p4"
+   },
+   {
+    "to": "p0"
+   }
+  ],
+  "nodes": {
+   "dir": {
+    "text": "\"First Director Reuss sends her regards,\" says the soldier. There is a stamp pad on the nearest drawer and a queue of drawers behind it. \"Eisenheim will be woken in batches, as berths are required. Everyone will be counted.\"\n\nHe looks at the little blue windows a moment too long.\n\n\"Counted properly, this time.\"",
+    "options": [
+     {
+      "text": "[Walk on.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ash": {
+    "text": "\"Do not be afraid for them,\" says the pilgrim, and lays a hand on the glass, where a face is. The hand has too many joints and is very gentle. \"They will wake as we do. Nobody is written over. Only written further.\"",
+    "options": [
+     {
+      "text": "[Walk on.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "arc": {
+    "text": "The Reader does not look up. \"Drawer, tag, remark,\" says the Reader. \"Drawer, tag, remark. Do you know that it has kept notes on the goats?\"\n\nA page is turned.\n\n\"We shall wake them, naturally. When the cataloguing is done.\"",
+    "options": [
+     {
+      "text": "[Walk on.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "scrap": {
+    "text": "\"Mind your back!\" Something large and wet goes past on a trolley. \"Prime pumps, these. Pre-war. You couldn't build them now.\"\n\nBehind it, one row after another, the small blue windows are going out.",
+    "options": [
+     {
+      "text": "What about the people in the drawers?",
+      "to": "scrap2",
+      "any": true
+     },
+     {
+      "text": "[Stand aside.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "scrap2": {
+    "text": "The hauler looks at the drawers, and then at you, for the first time.\n\n\"You said pumps and all,\" they say. \"What people?\"",
+    "options": [
+     {
+      "text": "[Walk on.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "p1": {
+    "text": "Brandt's face turns to you and smiles. It is a good smile, a public one. It has nothing to do with him.\n\n\"Ah. The authority,\" says somebody. \"Ministerialrat Volkmann. We are so very grateful. Tell me, is there a car?\"\n\nHis hand goes to his wrist to see how late it is, and finds nothing there, and for one second the face does not know why it is crying.",
+    "options": [
+     {
+      "text": "[Walk on.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "p4": {
+    "text": "Dr. Hallas is looking at her hands, front and back, as one looks at gloves.\n\n\"Rather worn,\" she says, to nobody. \"But they'll do.\"",
+    "options": [
+     {
+      "text": "[Walk on.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "p0": {
+    "text": "\"Good morning,\" says a neighbour of yours, in a voice you have never heard. The heels are together. \"Would you be so good as to tell us where one eats?\"",
+    "options": [
+     {
+      "text": "[Walk on.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ }
+}

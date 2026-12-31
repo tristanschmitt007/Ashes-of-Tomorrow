@@ -815,6 +815,7 @@ fights; fights count hexes and action points as before.
   come in at that spot and walk to their place.
 - **Small talk:** `data/smalltalk.json`, `{a, b, lines, fire?, hostile?, map?, weather?, from?, to?, if?, w?}`; `a` and `b` are an actor id,
   a template, a team or a kind (`folk`, `raider`, `soldier`, `trader`, `pilgrim`, `scholar`, `any`). Each is heard once a day.
+  A map with `"own_talk": true` knows only the lines with its own id under `map` (the Registry: nobody down there talks about the sky).
 - **Rain at night:** whoever would lie in the open gets two metres of floor under a roof within 15 hexes (`_roof_bed`) and keeps it till the
   morning; without one it sleeps in the rain. `sky` is attached before `daily`, so the weather is known when people are placed.
 - **Pictures:** `tools/art_sleep.py --only rest` (`sit_<sprite>`, `rest_<sprite>`, listed in `assets/fx/sleep.json`; an entry may have a `foot`
@@ -835,3 +836,25 @@ fights; fights count hexes and action points as before.
 - **Shader:** `shaders/blood.gdshader`; `INSTANCE_CUSTOM` = cell, growth, wetness, snow under it.
 - **Setting:** `G.settings["blood"]` 0 / 1 / 2. Off hides what is there and adds nothing.
 - **To see it:** `tools/shot.sh out.png --land=1001,1249:3 --hour=12 --day=4 --weather=snow --zoom=1.6 --hurt="raider_scav:3:9:dead;wolf:3:6:dead" --hold=14`.
+
+## 25. The Registry (the end of the main quest)
+
+- **The place:** `tools/maps/registry.py` writes `data/maps/registry.json` ("The Registry", 46 x 76): the landing inside the First Door, Cold Hall A
+  (18 banks of 12 drawers, 216), the Voice Room with cabin 213, the clerks' gallery, the pressroom, the Ledger and the Session Hall. The way in is
+  the First Door on the third level of E-2 once the three seals are set (`reg_open` in `data/dialogues/registry.json`). Spawns: `default` (First
+  Door), `hall`, `chair`.
+- **Pictures:** `tools/art_env_props_e.py` (`rg_drawers*`, `rg_drawer_open`, `rg_cabin*`, `rg_table`, `rg_chair*`, `rg_clerk`, `rg_ledger`, `rg_files`,
+  `rg_press`, `door_office_*`), rendered at three times the logical size.
+- **The hearing** is `a38_hearing` in `data/dialogues/a38_main.json`, opened at the empty chair. What was read or done in the other rooms gives
+  arguments: the paper copy of the amendment (`reg_file_am`), the dead man's stamp (`reg_file_deaths`), the voice in cabin 213 (`reg_voice`), Brandt's
+  drawer (`reg_brandt`).
+- **The ushers:** waking the town (decisions 1, 2, 6) is against the Committee. It takes one of: the hearing won, the main fuse of the press pulled
+  (`reg_press_dead`), the ushers stood down by the Registrar (`reg_ushers_down`), or both ushers dead. Otherwise they stand up and fight.
+- **The decision:** `add_num('reg_end', k)` with 1 restoration, 2 free_settlements, 3 dictatorship, 4 mutant_dawn, 5 scientific_rule,
+  6 green_return, 7 empire, 8 collapse (petition signed), 9 collapse (hall sold), then `quest_set('main_second_door', 90)` and the map is entered
+  again at `chair`. The people of that decision stand in the hall because their map entries carry `"if": "num('reg_end') == k"`; after 1, 2, 6 and 8 the drawers stand
+  open (`rg_drawers_woken*`) and the hall lights are on. The ending screen
+  comes only when the player leaves through the First Door (`reg_leave`: stage 100 and `ending(..)`). The Echo's ending skips the hall.
+- **To see it:** `tools/shot.sh out.png --map=registry --at=22,60 --day=40 --zoom=1.0`, with `--pre="add_num('reg_end',1)"` for the hall afterwards.
+- **Test:** `t_registry` (107 checks): every room can be walked to, every argument, each of the four ways past the ushers, all nine decisions with
+  their people and the way up to the ending. `t_playthrough` goes the whole way once.

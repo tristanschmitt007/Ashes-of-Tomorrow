@@ -94,8 +94,8 @@
      {"if": "has_item('seal_census') or has_item('seal_record') or has_item('seal_passage')", "text": "\"SEALS PRESENT: SOME. NOT THREE.\n\nTHE REGISTRAR HAS NOTED YOUR PROGRESS. THE REGISTRAR IS WAITING. THE REGISTRAR IS GOOD AT IT.\""},
      {"text": "\"SEALS PRESENT: 0 OF 3.\n\nTHE REGISTRAR IS WAITING. THE REGISTRAR IS GOOD AT IT.\""}],
     "options": [
-     {"text": "[Set the three seals into the plate.]", "to": "end", "any": true, "if": "has_item('seal_census') and has_item('seal_record') and has_item('seal_passage') and not quest_done('main_seals')", "do": ["quest_set('main_seals', 100)", "dialogue('a38_hearing')"]},
-     {"text": "[Go in.]", "to": "end", "any": true, "if": "quest_done('main_seals')", "do": ["dialogue('a38_hearing')"]},
+     {"text": "[Set the three seals into the plate.]", "to": "end", "any": true, "if": "has_item('seal_census') and has_item('seal_record') and has_item('seal_passage') and not quest_done('main_seals')", "do": ["quest_set('main_seals', 100)", "dialogue('reg_open')"]},
+     {"text": "[Go in.]", "to": "end", "any": true, "if": "quest_done('main_seals')", "do": ["goto_map('registry')"]},
      {"text": "Can this office still relieve a federal officer of his command?", "to": "a38_k1", "any": true, "if": "not flag('a38_k1_issued') and not flag('commander_relieved')"},
      {"text": "Step away.", "to": "end", "any": true}]},
    "a38_k1": {"speaker": "REGISTRAR", "text": "\"FORM K-1, ORDER OF RELIEF. THIS OFFICE IS THE LAST FEDERAL OFFICE IN SESSION AND IS THEREFORE COMPETENT.\n\nONE OFFICER OF GENERAL RANK REMAINS ON THE ACTIVE LIST: STAHL, A., COMMANDING, SOUTHERN LINE. HIS LAST REPORT IS 124 YEARS OVERDUE. THE REGISTRAR HAS NOT LIKED TO DISTURB HIM.\"\n\nA slot under the screen pushes out one sheet of federal grey, still warm.\n\n\"THE ORDER IS LAWFUL. WHETHER HE WILL READ IT IS NOT A MATTER FOR THIS OFFICE.\"", "do": ["set_flag('a38_k1_issued')", "give('bs_k1_order')"], "options": [{"text": "[Take the sheet.]", "to": "again", "any": true}]}

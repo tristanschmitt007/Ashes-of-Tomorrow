@@ -2037,9 +2037,18 @@ func _stage_ending() -> void:
 	if not await _pick("[Set the three seals into the plate.]"): return
 	await _frames(4)
 	_ok(G.quest_done("main_seals") and G.quest("main_second_door") == 10, "ending: setting the seals does not finish Three Seals and start The Second Door (%d / %d)" % [G.quest("main_seals"), G.quest("main_second_door")])
-	if not _ok(gs.window_name == "dialogue" and String(gs.window._id) == "a38_hearing", "ending: the First Door does not open onto the hearing (window '%s')" % gs.window_name): return
+	if not _ok(gs.window_name == "dialogue" and String(gs.window._id) == "reg_open", "ending: the First Door does not open (window '%s')" % gs.window_name): return
+	if not await _pick("[Go in.]"): return
+	if not _ok(await _map_is("registry"), "ending: the First Door leads nowhere"): return
+	await _calm()
 	var trust0 := int(G.num("echo_trust"))
-	await _path(["[Go in.]", "[Lay your hand on Brandt's drawer.]", "[Walk on", "I won't lie to you.", "[Hang up", "[Sit down in the thirteenth chair.]", "[Hear the rest.]"])
+	if not await _use("reg_cabin", "dialogue"): return
+	await _path(["I won't lie to you.", "[Hang up"])
+	if not await _use("reg_file_am", "dialogue"): return
+	await _path(["One seal. It needs three.", "[Close the folder.]"])
+	_ok(G.has_item("sb_amendment"), "ending: the clerks' copy of Amendment 1 is not in the pack")
+	if not await _use("reg_chair", "dialogue"): return
+	await _path(["[Sit down in the thirteenth chair.]", "[Hear the rest.]"])
 	_ok(G.quest("main_second_door") == 20 and int(G.num("echo_trust")) == trust0 + 1, "ending: the Session Hall does not move The Second Door to 20, or the honest answer in cabin 213 does not count (stage %d, trust %d -> %d)" % [G.quest("main_second_door"), trust0, int(G.num("echo_trust"))])
 	var offered := _opts()
 	if G.companions() > 0: _ok(await _pick("[Call in the people", false) and await _pick("[Go on.]"), "ending: companions cannot be called as witnesses")
@@ -2051,6 +2060,12 @@ func _stage_ending() -> void:
 	_ok(str(choices).find("Break the three seals") >= 0 and str(choices).find("Scrap Kings") >= 0, "ending: the two endings that need nothing are not both offered")
 	_ok(str(choices).find("Let the Archive keep the door") >= 0 and str(choices).find("Children of Ash") >= 0 and str(choices).find("I keep the seals") >= 0, "ending: the Archive, the Children of Ash and the chair are not offered to somebody who promised Lenz, bears the relic and holds three seals")
 	if not await _pick("Wake the town. Break the three seals."): return
+	if not await _pick("[Get up from the chair.]"): return
+	await _frames(20)
+	if not _ok(await _map_is("registry") and int(G.num("reg_end")) == 2 and G.quest("main_second_door") == 90, "ending: the decision is not entered (stage %d)" % G.quest("main_second_door")): return
+	_ok(m.actors.filter(func(a): return is_instance_valid(a) and String(a.c.get("dialogue", "")) == "reg_woken").size() >= 10, "ending: nobody wakes in Cold Hall A")
+	if not await _use("reg_first_door", "dialogue"): return
+	if not await _pick("[Go up. It is over.]"): return
 	if not await _read_ending("free_settlements"): return
 	_ok(G.flag("eisenheim_woken") == true and G.quest_done("main_second_door"), "ending: Nobody's Tomorrow does not wake Eisenheim or close The Second Door")
 	var sc = _ending_screen()

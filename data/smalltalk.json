@@ -74,5 +74,16 @@
  {"a": "eh_jori", "b": "eh_wiebke", "map": "eisenheim", "w": 6, "if": "flag('eh_house')", "lines": ["Whose bed is it?", "Somebody's. We are looking after it.", "Will they be angry?", "I hope so. I hope they come home and are very angry."]},
  {"a": "eh_jori", "b": "eh_ubbo", "map": "eisenheim", "w": 4, "lines": ["There are toys in the house by the well.", "Leave them.", "I only counted them."]},
  {"a": "eh_wiebke", "b": "eh_ubbo", "map": "eisenheim", "w": 6, "if": "flag('eh_house')", "lines": ["It has a stove, Father. With a door that shuts.", "I have seen a stove before.", "Then why are you crying?", "Smoke."]},
- {"a": "eh_ubbo", "b": "any", "map": "eisenheim", "w": 4, "lines": ["In my day the pumps never stopped.", "You were a pump man?", "Forty years. This silence is somebody's fault."]}
+ {"a": "eh_ubbo", "b": "any", "map": "eisenheim", "w": 4, "lines": ["In my day the pumps never stopped.", "You were a pump man?", "Forty years. This silence is somebody's fault."]},
+ {"a": "folk", "b": "folk", "map": "registry", "if": "num('reg_end') == 1 or num('reg_end') == 2 or num('reg_end') == 6", "lines": ["Are you cold?", "I have been cold since the fourteenth of October. This is only fresh."]},
+ {"a": "folk", "b": "folk", "map": "registry", "if": "num('reg_end') == 1 or num('reg_end') == 2 or num('reg_end') == 6", "lines": ["You were next to me.", "I was. You talk in your sleep.", "What did I say?", "Numbers, mostly."]},
+ {"a": "folk", "b": "folk", "map": "registry", "if": "num('reg_end') == 1 or num('reg_end') == 2 or num('reg_end') == 6", "lines": ["Who has the children?", "Everybody has the children."]},
+ {"a": "folk", "b": "folk", "map": "registry", "if": "num('reg_end') == 1 or num('reg_end') == 2 or num('reg_end') == 6", "lines": ["My legs have forgotten how this goes.", "Left. Then the other one."]},
+ {"a": "folk", "b": "folk", "map": "registry", "if": "num('reg_end') == 1 or num('reg_end') == 2 or num('reg_end') == 6", "lines": ["Did somebody bank the stove, that night?", "It will have gone out by now."]},
+ {"a": "folk", "b": "folk", "map": "registry", "if": "num('reg_end') == 8", "lines": ["The hands are smaller than I remember hands.", "One grows into them."]},
+ {"a": "folk", "b": "folk", "map": "registry", "if": "num('reg_end') == 8", "lines": ["What was this one called?", "It says on the drawer. I did not look."]},
+ {"a": "soldier", "b": "soldier", "map": "registry", "if": "num('reg_end') == 3", "lines": ["Two hundred and eleven.", "I had two hundred and twelve.", "You counted yourself again."]},
+ {"a": "pilgrim", "b": "pilgrim", "map": "registry", "if": "num('reg_end') == 4", "lines": ["They breathe together.", "So do we, brother."]},
+ {"a": "scholar", "b": "scholar", "map": "registry", "if": "num('reg_end') == 5", "lines": ["It has filed a sneeze.", "Under what?", "Weather, indoor."]},
+ {"a": "raider", "b": "raider", "map": "registry", "if": "num('reg_end') == 9", "lines": ["What do we do with the people?", "What people?", "That is what I thought."]}
 ]

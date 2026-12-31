@@ -670,121 +670,32 @@
   }
  },
  "a38_hearing": {
-  "name": "The Registry",
+  "name": "The Session Hall",
   "portrait": "computer",
   "start": [
+   {
+    "if": "num('reg_end') > 0",
+    "to": "closed"
+   },
+   {
+    "if": "flag('reg_ushers_hostile') and (alive('reg_usher_a') or alive('reg_usher_b'))",
+    "to": "busy"
+   },
    {
     "if": "flag('a38_in_session')",
     "to": "session"
    },
    {
-    "if": "flag('a38_door_seen')",
-    "to": "hall"
-   },
-   {
-    "to": "open"
+    "to": "sit"
    }
   ],
   "nodes": {
-   "open": {
-    "text": "The three seals turn by themselves, one after another, like the hands of a clock being put right. Somewhere inside the wall a weight you have been hearing for three floors stops falling.\n\nThe First Door opens the way a book opens.\n\nCold air comes out of it, and a sound like a great many people breathing slowly.",
-    "options": [
-     {
-      "text": "[Go in.]",
-      "to": "hall",
-      "any": true
-     },
-     {
-      "text": "[Not yet. Step back.]",
-      "to": "end",
-      "any": true
-     }
-    ],
-    "speaker": "",
+   "sit": {
+    "text": "Twelve chairs behind a long table, all of them empty. Twelve microphones. The thirteenth chair stands at the head of the room, and its back is warm, as if somebody had just got up.\n\nA screen wakes on the clerk's desk.\n\n\"THE HEARING ON AMENDMENT 1 IS CONVENED. PETITIONERS: THE COMMITTEE OF CONTINUITY, TWELVE MEMBERS, PRESENT IN LEDGER. RESPONDENT: ENTRY 213, PRESENT BY TELEPHONE. THE MISSING WITNESS IS PRESENT. THE WITNESS HOLDS THREE SEALS. THE WITNESS THEREFORE ALSO HOLDS THE CHAIR.\n\nTHE REGISTRAR IS AWARE THAT THIS IS IRREGULAR. IT HAS LOOKED FORWARD TO IT.\"",
     "do": [
-     "set_flag('a38_door_seen')",
-     "sfx('door_metal')",
-     "shake(4)"
-    ]
-   },
-   "hall": {
-    "text": "COLD HALL A. Drawers from floor to ceiling, as far as the lamps reach: an index of cards, and every card a person. A paper tag hangs from each handle, written in the same square machine hand.\n\nBRANDT, K. CLOCKMAKER. IN KEEPING.\nSAUER, E. COUNCIL. IN KEEPING.\n\nTwo hundred and eleven tags. The two hundred and twelfth drawer stands open and empty. Its tag has your name on it, and under the name one word: ABSENT.",
-    "options": [
-     {
-      "text": "[Lay your hand on Brandt's drawer.]",
-      "to": "brandt",
-      "any": true,
-      "once": true
-     },
-     {
-      "text": "[Walk on, toward the sound of a telephone.]",
-      "to": "voice",
-      "any": true
-     },
-     {
-      "text": "[Go back up. Not yet.]",
-      "to": "end",
-      "any": true
-     }
+     "quest_set('main_second_door', maxi(quest('main_second_door'), 20))",
+     "sfx('terminal_beep')"
     ],
-    "speaker": ""
-   },
-   "brandt": {
-    "text": "It is cold enough to hurt. Through the frost on the glass you can see the old man's face, and his hands folded on his chest, and on one wrist the pale band where a watch used to be.\n\nHe is breathing. Once, while you count to twenty.\n\nThe tag turns a little in the air from the door.",
-    "options": [
-     {
-      "text": "[Walk on, toward the sound of a telephone.]",
-      "to": "voice",
-      "any": true
-     }
-    ],
-    "speaker": ""
-   },
-   "voice": {
-    "text": "THE VOICE ROOM. A row of telephone cabins with folding doors, numbered in brass. In cabin 213 the telephone is ringing: twice, and then it waits for you.\n\nWhen you lift the receiver somebody breathes in at the same moment you do.\n\n\"You came down. I hoped you wouldn't, and I counted on it. Listen. I am what it took of you at 03:17, before you walked out through the count. I have been you in here for as long as you have been you up there.\"\n\nA pause, half a beat late.\n\n\"Behind the little door there are twelve chairs and a plan. Two hundred and eleven of theirs, printed over two hundred and eleven of ours. Don't let them. And don't ask me what I want. Not yet.\"",
-    "options": [
-     {
-      "text": "I won't lie to you. I don't know yet what I will do in there.",
-      "to": "voice2",
-      "any": true,
-      "do": [
-       "add_num('echo_trust', 1)"
-      ],
-      "if": "not flag('a38_cabin')"
-     },
-     {
-      "text": "I will get everyone out. You too. I promise.",
-      "to": "voice2",
-      "any": true,
-      "do": [
-       "deed('lie')"
-      ],
-      "if": "not flag('a38_cabin')"
-     },
-     {
-      "text": "[Hang up, gently.]",
-      "to": "second",
-      "any": true
-     }
-    ],
-    "speaker": "YOUR VOICE"
-   },
-   "voice2": {
-    "text": "\"No,\" says your voice. \"I know.\" It sounds, of all things, relieved.\n\n\"Go on, then. I will be on this line. I am always on this line.\"",
-    "options": [
-     {
-      "text": "[Hang up, gently.]",
-      "to": "second",
-      "any": true
-     }
-    ],
-    "speaker": "YOUR VOICE",
-    "do": [
-     "set_flag('a38_cabin')"
-    ]
-   },
-   "second": {
-    "text": "At the end of the hall, past the flooded stairs to Halls B and C, there is a second door. It is unmarked, painted office green, and the size of the door of any clerk's room. That was the joke the staff made about it.\n\nIt opens for the seals in your pack before you touch it.\n\nTHE SESSION HALL. Twelve chairs behind a long table, all of them empty. Twelve microphones. A thirteenth chair at the head of the room, with a small brass plate: PRESIDING.\n\nA screen wakes on the clerk's desk.\n\n\"THE HEARING ON AMENDMENT 1 IS CONVENED. PETITIONERS: THE COMMITTEE OF CONTINUITY, TWELVE MEMBERS, PRESENT IN LEDGER. RESPONDENT: ENTRY 213, PRESENT BY TELEPHONE. THE MISSING WITNESS IS PRESENT. THE WITNESS HOLDS THREE SEALS AND THEREFORE PRESIDES.\n\nTHE REGISTRAR REGRETS THE DELAY OF 124 YEARS. PLEASE BE SEATED.\"",
     "options": [
      {
       "text": "[Sit down in the thirteenth chair.]",
@@ -792,14 +703,10 @@
       "any": true
      },
      {
-      "text": "[Go back up. Not yet.]",
+      "text": "[Not yet.]",
       "to": "end",
       "any": true
      }
-    ],
-    "speaker": "",
-    "do": [
-     "quest_set('main_second_door', 20)"
     ]
    },
    "petition": {
@@ -817,14 +724,33 @@
     ]
    },
    "session": {
+    "speaker": "REGISTRAR",
     "text": "The chairs wait. The receiver of the clerk's telephone lies off its hook, and somebody at the other end is listening, half a beat behind your breathing.\n\n\"THE CHAIR MAY HEAR ARGUMENT, OR MAY DECIDE,\" says the Registrar. \"THE REGISTRAR WILL CARRY OUT WHAT IS DECIDED AND WILL NOT COMMENT.\"",
     "options": [
      {
-      "text": "One seal is stamped on the amendment. The rule says three.",
+      "text": "One seal is stamped on the amendment. Article 4 says three.",
       "to": "law",
       "any": true,
+      "if": "flag('reg_read_am') or attr('INT') >= 6 or has_item('sb_amendment')",
+      "once": true
+     },
+     {
+      "text": "The man who stamped it had been dead for seven years. I have his certificate.",
+      "to": "lenz",
+      "any": true,
+      "if": "flag('reg_read_lenz')",
+      "once": true
+     },
+     {
+      "text": "You fetched two hundred and eleven witnesses. Call one of them.",
+      "to": "sleeper",
+      "any": true,
       "once": true,
-      "if": "attr('INT') >= 6 or has_item('sb_amendment')"
+      "skill": [
+       "persuasion",
+       50
+      ],
+      "fail": "sleeper_no"
      },
      {
       "text": "[Call in the people who came down here with you.]",
@@ -857,22 +783,65 @@
       "to": "end",
       "any": true
      }
-    ],
-    "speaker": "REGISTRAR"
+    ]
    },
    "law": {
-    "text": "\"THE OBJECTION IS IN ORDER,\" says the Registrar, and for the first time something in the hall is not courteous: twelve microphones, breathing.\n\n\"AMENDMENT 1 CARRIES THE SEAL OF THE RECORD ONLY. ARTICLE 4 REQUIRES THREE. THE REGISTRAR HAS BEEN AWARE OF THIS FOR 124 YEARS. NOBODY ENTITLED TO RAISE IT WAS PRESENT.\"\n\nA pause.\n\n\"THE AMENDMENT IS VOIDABLE AT THE PLEASURE OF THE CHAIR. THE PROOF PRESS IS SURRENDERED TO THE CHAIR PENDING ITS DECISION.\"",
+    "speaker": "REGISTRAR",
+    "text": "\"THE OBJECTION IS IN ORDER,\" says the Registrar, and for the first time something in the hall is not courteous: twelve microphones, breathing.\n\n\"AMENDMENT 1 CARRIES THE SEAL OF THE RECORD ONLY. ARTICLE 4 REQUIRES THREE. THE REGISTRAR HAS BEEN AWARE OF THIS SINCE THE SUMMER. NOBODY ENTITLED TO RAISE IT WAS PRESENT.\"\n\nA pause.\n\n\"THE AMENDMENT IS VOIDABLE AT THE PLEASURE OF THE CHAIR. THE PROOF PRESS IS SURRENDERED TO THE CHAIR PENDING ITS DECISION. THE USHERS WILL PLEASE SIT DOWN.\"",
+    "do": [
+     "set_flag('a38_hearing_won')",
+     "xp(300)"
+    ],
     "options": [
      {
       "text": "[Go on.]",
       "to": "session",
       "any": true
      }
-    ],
+    ]
+   },
+   "lenz": {
     "speaker": "REGISTRAR",
+    "text": "You lay the two sheets side by side on the clerk's desk. The certificate, 2190. The stamp, 2197.\n\nNo chair says anything. Then one of them does, the sixth from the left, in the voice of a man asking for the salt.\n\n\"One of us had to go up and do it.\"\n\n\"THE CHAIR WILL NOTE,\" says the Registrar, \"THAT THE PETITIONERS HAVE JUST GIVEN EVIDENCE. THE REGISTRAR HAS WAITED A LONG TIME TO TYPE THIS LINE.\"",
     "do": [
      "set_flag('a38_hearing_won')",
+     "set_flag('reg_lenz_exposed')",
      "xp(300)"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "session",
+      "any": true
+     }
+    ]
+   },
+   "sleeper": {
+    "speaker": "REGISTRAR",
+    "text": "\"THE CHAIR IS CORRECT. THEY WERE CALLED AS WITNESSES. THEY HAVE NOT BEEN HEARD.\"\n\nIt takes a quarter of an hour. Then an old man in a paper gown stands in the door between two ushers who do not know what to do with their arms.\n\nJosef Brandt looks at the twelve chairs. He looks at the clock over them. He walks up to it, opens the glass with his thumbnail and puts the hand right by one minute.\n\n\"I should like to go home,\" he says. \"There are nineteen clocks up there, and every one of them is wrong.\"\n\n\"ENTERED,\" says the Registrar. \"VERBATIM.\"",
+    "do": [
+     "set_flag('a38_hearing_won')",
+     "set_flag('reg_brandt_heard')",
+     "deed('honour')",
+     "xp(300)"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "session",
+      "any": true
+     }
+    ]
+   },
+   "sleeper_no": {
+    "speaker": "REGISTRAR",
+    "text": "\"THE WITNESSES ARE ASLEEP. THE CHAIR HAS NOT SAID WHAT IT EXPECTS THEM TO PROVE. THE REGISTRAR WOULD HAVE TO WAKE A PERSON FOR A POINT OF PROCEDURE, AND IT HAS DONE THAT ONCE.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "session",
+      "any": true
+     }
     ]
    },
    "witness": {
@@ -926,94 +895,114 @@
     ]
    },
    "decide": {
+    "speaker": "REGISTRAR",
     "text": "Twelve chairs. Two hundred and eleven drawers. Three seals, cold in your pack. A voice on the telephone that is yours.\n\n\"THE CHAIR WILL NOW DECIDE.\"",
     "options": [
      {
       "text": "Strike the amendment. Wake the town. Open the Ledger to every settlement, under a compact.",
-      "to": "end",
+      "to": "entered",
       "any": true,
+      "if": "((int(rep('directorate') >= 40 and not flag('destroyed_directorate')) + int(rep('free_cities') >= 40 and not flag('destroyed_free_cities')) + int(rep('children_of_ash') >= 40 and not flag('destroyed_children_of_ash')) + int(rep('archive') >= 40 and not flag('destroyed_archive')) + int(rep('scrap_kings') >= 40 and not flag('destroyed_scrap_kings')) + int(rep('roots') >= 40 and not flag('destroyed_roots'))) >= 3 and (flag('mother_spared') or flag('a38_hearing_won'))) and (flag('a38_hearing_won') or flag('reg_press_dead') or flag('reg_ushers_down') or not (alive('reg_usher_a') or alive('reg_usher_b')))",
       "do": [
-       "quest_set('main_second_door', 100)",
-       "ending('restoration')"
-      ],
-      "if": "(int(rep('directorate') >= 40 and not flag('destroyed_directorate')) + int(rep('free_cities') >= 40 and not flag('destroyed_free_cities')) + int(rep('children_of_ash') >= 40 and not flag('destroyed_children_of_ash')) + int(rep('archive') >= 40 and not flag('destroyed_archive')) + int(rep('scrap_kings') >= 40 and not flag('destroyed_scrap_kings')) + int(rep('roots') >= 40 and not flag('destroyed_roots'))) >= 3 and (flag('mother_spared') or flag('a38_hearing_won'))"
-     },
-     {
-      "text": "Wake the town. Break the three seals. Close the Ledger for good.",
-      "to": "end",
-      "any": true,
-      "do": [
-       "quest_set('main_second_door', 100)",
-       "ending('free_settlements')"
+       "add_num('reg_end', 1)",
+       "quest_set('main_second_door', 90)"
       ]
      },
      {
-      "text": "[To the officer behind you.] The Directorate will keep this door.",
-      "to": "end",
+      "text": "Strike the amendment. Wake the town. Open the Ledger to every settlement, under a compact.",
+      "to": "objection",
       "any": true,
+      "if": "((int(rep('directorate') >= 40 and not flag('destroyed_directorate')) + int(rep('free_cities') >= 40 and not flag('destroyed_free_cities')) + int(rep('children_of_ash') >= 40 and not flag('destroyed_children_of_ash')) + int(rep('archive') >= 40 and not flag('destroyed_archive')) + int(rep('scrap_kings') >= 40 and not flag('destroyed_scrap_kings')) + int(rep('roots') >= 40 and not flag('destroyed_roots'))) >= 3 and (flag('mother_spared') or flag('a38_hearing_won'))) and not (flag('a38_hearing_won') or flag('reg_press_dead') or flag('reg_ushers_down') or not (alive('reg_usher_a') or alive('reg_usher_b')))"
+     },
+     {
+      "text": "Wake the town. Break the three seals. Close the Ledger for good.",
+      "to": "entered",
+      "any": true,
+      "if": "(flag('a38_hearing_won') or flag('reg_press_dead') or flag('reg_ushers_down') or not (alive('reg_usher_a') or alive('reg_usher_b')))",
       "do": [
-       "quest_set('main_second_door', 100)",
-       "ending('dictatorship')"
-      ],
-      "if": "flag('member_directorate') or flag('a38_dir_officer')"
+       "add_num('reg_end', 2)",
+       "quest_set('main_second_door', 90)"
+      ]
+     },
+     {
+      "text": "Wake the town. Break the three seals. Close the Ledger for good.",
+      "to": "objection",
+      "any": true,
+      "if": "not (flag('a38_hearing_won') or flag('reg_press_dead') or flag('reg_ushers_down') or not (alive('reg_usher_a') or alive('reg_usher_b')))"
+     },
+     {
+      "text": "[To the officer on the stairs.] The Directorate will keep this door.",
+      "to": "entered",
+      "any": true,
+      "if": "flag('member_directorate') or flag('a38_dir_officer')",
+      "do": [
+       "add_num('reg_end', 3)",
+       "quest_set('main_second_door', 90)"
+      ]
      },
      {
       "text": "[To the singing on the stairs.] Let the Children of Ash through the Gate.",
-      "to": "end",
+      "to": "entered",
       "any": true,
+      "if": "flag('member_children_of_ash') or flag('a38_bearer')",
       "do": [
-       "quest_set('main_second_door', 100)",
-       "ending('mutant_dawn')"
-      ],
-      "if": "flag('member_children_of_ash') or flag('a38_bearer')"
+       "add_num('reg_end', 4)",
+       "quest_set('main_second_door', 90)"
+      ]
      },
      {
       "text": "The Archive lent me the Record. Let the Archive keep the door.",
-      "to": "end",
+      "to": "entered",
       "any": true,
+      "if": "fac_rank('archive') >= 1 or flag('archive_has_copy') or flag('a38_lenz_promise')",
       "do": [
-       "quest_set('main_second_door', 100)",
-       "ending('scientific_rule')"
-      ],
-      "if": "fac_rank('archive') >= 1 or flag('archive_has_copy') or flag('a38_lenz_promise')"
+       "add_num('reg_end', 5)",
+       "quest_set('main_second_door', 90)"
+      ]
      },
      {
       "text": "Wake the town. Then let the Roots bring the mountain down on both doors.",
-      "to": "end",
+      "to": "entered",
       "any": true,
+      "if": "(rep('roots') >= 40) and (flag('a38_hearing_won') or flag('reg_press_dead') or flag('reg_ushers_down') or not (alive('reg_usher_a') or alive('reg_usher_b')))",
       "do": [
-       "quest_set('main_second_door', 100)",
-       "ending('green_return')"
-      ],
-      "if": "rep('roots') >= 40"
+       "add_num('reg_end', 6)",
+       "quest_set('main_second_door', 90)"
+      ]
+     },
+     {
+      "text": "Wake the town. Then let the Roots bring the mountain down on both doors.",
+      "to": "objection",
+      "any": true,
+      "if": "(rep('roots') >= 40) and not (flag('a38_hearing_won') or flag('reg_press_dead') or flag('reg_ushers_down') or not (alive('reg_usher_a') or alive('reg_usher_b')))"
      },
      {
       "text": "I keep the seals. I keep the chair.",
-      "to": "end",
+      "to": "entered",
       "any": true,
+      "if": "has_item('seal_census') and has_item('seal_record') and has_item('seal_passage')",
       "do": [
-       "quest_set('main_second_door', 100)",
-       "ending('empire')"
-      ],
-      "if": "has_item('seal_census') and has_item('seal_record') and has_item('seal_passage')"
+       "add_num('reg_end', 7)",
+       "quest_set('main_second_door', 90)"
+      ]
      },
      {
       "text": "Sign the petition. Let the Committee have its bodies.",
-      "to": "end",
+      "to": "entered",
       "any": true,
       "do": [
        "set_flag('eisenheim_lost')",
-       "quest_set('main_second_door', 100)",
-       "ending('collapse')"
+       "add_num('reg_end', 8)",
+       "quest_set('main_second_door', 90)"
       ]
      },
      {
       "text": "Sell the hall to the Scrap Kings, pumps and all.",
-      "to": "end",
+      "to": "entered",
       "any": true,
       "do": [
-       "quest_set('main_second_door', 100)",
-       "ending('collapse')"
+       "add_num('reg_end', 9)",
+       "quest_set('main_second_door', 90)"
       ]
      },
      {
@@ -1027,8 +1016,77 @@
       "to": "session",
       "any": true
      }
+    ]
+   },
+   "objection": {
+    "speaker": "THE COMMITTEE",
+    "text": "Twelve voices, one after another, and this time they are not courteous.\n\n\"The chair is out of order. The chair is tired. Ushers. Help the witness to drawer two hundred and twelve.\"\n\nBy the gallery two very tall machines, which you had taken for part of the wall, unfold their arms.\n\n\"THE REGISTRAR OBJECTS,\" says the Registrar. Nobody has asked it.",
+    "options": [
+     {
+      "text": "[Get out of the chair.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('reg_ushers_hostile')",
+       "start_combat('reg_ushers')"
+      ]
+     }
+    ]
+   },
+   "busy": {
+    "speaker": "REGISTRAR",
+    "text": "\"THE HEARING IS SUSPENDED WHILE THE USHERS ARE STANDING.\"",
+    "options": [
+     {
+      "text": "[Get up.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "entered": {
+    "speaker": "REGISTRAR",
+    "text": [
+     {
+      "if": "num('reg_end') == 8",
+      "text": "You sign once. It is a good pen.\n\nTwelve chairs breathe out.\n\n\"ENTERED,\" says the Registrar.\n\nIt does not say anything else. After a while you notice that the screen has gone dark, and that it was the only light in the room that had ever been on for you."
+     },
+     {
+      "if": "num('reg_end') == 7",
+      "text": "\"ENTERED,\" says the Registrar. \"THE CHAIR IS OCCUPIED. THE REGISTRAR HAS HAD NO INSTRUCTIONS FOR 124 YEARS AND IS CURIOUS WHAT IT WILL BE LIKE.\"\n\nThe twelve microphones have stopped breathing. They are listening. So is everything else."
+     },
+     {
+      "if": "num('reg_end') == 9",
+      "text": "\"ENTERED,\" says the Registrar. \"THE REGISTRAR ASKS WHETHER THE PURCHASER INTENDS TO CONTINUE THE REFRIGERATION.\"\n\nNobody has thought about that. You can hear nobody thinking about it."
+     },
+     {
+      "if": "num('reg_end') == 3 or num('reg_end') == 4 or num('reg_end') == 5",
+      "text": "\"ENTERED,\" says the Registrar. \"THE REGISTRAR WILL CARRY OUT WHAT HAS BEEN DECIDED AND WILL NOT COMMENT.\"\n\nThere are footsteps on the stairs above the First Door. A good many. They have been waiting for somebody to say it."
+     },
+     {
+      "text": "\"ENTERED,\" says the Registrar.\n\nOne after another the twelve microphones stop breathing. It is a small sound, and then it is gone, and the room is only a room with too many chairs in it.\n\nThen, from beyond the green door and the corridor and the long hall, there is a noise you have not heard for months. Somebody coughs. Somebody drops something. And a child, quite clearly, asks whether it is morning."
+     }
     ],
-    "speaker": "REGISTRAR"
+    "options": [
+     {
+      "text": "[Get up from the chair.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('registry', 'chair')"
+      ]
+     }
+    ]
+   },
+   "closed": {
+    "text": "The chair is still warm. There is nothing more to decide in it.",
+    "options": [
+     {
+      "text": "[Step away.]",
+      "to": "end",
+      "any": true
+     }
+    ]
    },
    "echo_ask": {
     "text": "A long breath, half a beat late.\n\n\"To see the sky. Once. I have your whole life in here and none of the weather.\"\n\n\"There is a drawer with our name on it, and it is empty, and the count wants one of us. It does not much mind which. You could lie down. I could walk up the stairs. I would look after them. I know every one of them as well as you do.\"\n\n\"You can say no. I would say no.\"",

@@ -886,7 +886,7 @@ func _pick(a, b) -> int:
 		if not ka.has(String(t.get("a", "any"))) or not kb.has(String(t.get("b", "any"))): continue
 		if t.get("hostile", false) != a.hostile_now: continue
 		if t.get("fire", false) and not (a.rest in SITS or b.rest in SITS): continue
-		if t.has("map") and String(t["map"]) != String(map.id): continue
+		if (String(t["map"]) != String(map.id)) if t.has("map") else bool(map.def.get("own_talk", false)): continue
 		if t.has("weather") and not (t["weather"] as Array).has(String(map.weather)): continue
 		if t.has("from"):
 			var h := hour()

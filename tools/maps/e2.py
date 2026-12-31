@@ -315,7 +315,8 @@ def b3():
     m.container("medical_cabinet", 31, 30, items=[["antirad", 1], ["antibiotics", 1], ["medkit", 1]], lock=30, name="Dispensary cabinet")
     m.container("shelf", 38, 36, items=[["e2_doc_ledger", 1], ["bandage", 1]], name="Ledger shelf"); m.prop("desk", 33, 36); m.prop("lamp_floor", 31, 36)
     # ---- the hall
-    m.prop("blast_door_big_closed", 21, 5, id="e2_first_door", name="The First Door", use=["lore('e2_first_door')", "set_flag('e2_read_plate')"],
+    m.prop("blast_door_big_open", 21, 5, id="e2_first_door_open", name="The First Door", use=["goto_map('registry')"], desc="It stands open. Cold air comes out of it, and the sound of breathing.", **{"if": "quest_done('main_seals')"})
+    m.prop("blast_door_big_closed", 21, 5, id="e2_first_door", name="The First Door", **{"if": "not quest_done('main_seals')"}, use=["lore('e2_first_door')", "set_flag('e2_read_plate')"],
            text="Layered steel, three times your height, seamless except for one hairline down the middle. The stencilled 2 is the number of the facility, not of the door.\n\nA bronze plate is set into it at eye level:\n\nANLAGE MORGENROT\nFIRST DOOR\n\nBEYOND THIS DOOR ALL PERSONS ARE IN THE KEEPING OF THE REGISTRAR.\nADMISSION BY THREE SEALS:\nCENSUS. RECORD. PASSAGE.\n\nBelow the plate are three round sockets, each as wide as a palm. All three are empty. The bronze around them is worn bright, as if by fingers.\n\nYou put your ear to the steel. It is cold enough to burn, and far behind it something is humming on one note, like a great many people breathing in their sleep.")
     m.prop("console", 18, 6, id="e2_door_console", name="Door terminal", dialogue="e2_door_terminal", desc="The door's own terminal. The screen wakes as you look at it.")
     m.prop("fuse_box", 25, 6, name="Seal sockets, service side", desc="A service hatch behind the three sockets. Three keyed contacts, labelled CENSUS, RECORD and PASSAGE. All three read OPEN CIRCUIT.")
@@ -337,7 +338,7 @@ def b3():
               **{"if": "alive('e2_warden') and not flag('e2_pass') and not flag('e2_warden_hostile') and skill('stealth') < 55"})
     m.trigger("e2_b3_door", 9, 6, 28, 4, ["quest_set('main_silence', 80)"])
     # ---- spawns
-    m.spawn("default", 22, 40); m.spawn("from_b2", 22, 40); m.spawn("from_lift", 12, 33)
+    m.spawn("default", 22, 40); m.spawn("from_b2", 22, 40); m.spawn("from_lift", 12, 33); m.spawn("from_door", 22, 7)
     return m.save()
 
 
