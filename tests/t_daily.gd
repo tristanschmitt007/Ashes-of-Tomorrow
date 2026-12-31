@@ -3,7 +3,7 @@ extends Node
 ##  * Raiders at a campfire sit round it in the evening, sleep there at night, one keeps watch, the watch changes at two.
 ##  * Steps near a sleeper wake them, sneaking does not; a fight gets everybody up.
 ##  * Somebody with a day of their own sits on the chair, works, lies in the bed, and walks from one to the other.
-##  * Rain drives people under a roof. Somebody whose "if" comes true walks in from "arrive".
+##  * Rain drives people under a roof, at night they sleep there. Somebody whose "if" comes true walks in from "arrive".
 ##  * Two near each other talk, each conversation once a day. Far away nobody walks: they are simply where they should be.
 ##  * Companions sit by the fire after dark and sleep round the player's bag.
 ##  * Eisenheim: everybody of data/daily.json finds their place at any hour; a caravan has a fire and sleeps by it.
@@ -31,6 +31,7 @@ func _field(id: String, props: Array, actors: Array, w := 34, h := 24, zones: Ar
 func _enter(id: String, def: Dictionary, h: float, spawn := "default") -> void:
 	G.state["time"] = _day * 1440 + int(h * 60.0)
 	if not def.is_empty(): G.state["maps"][id] = {"def": def}
+	G.state["weather"] = "clear"
 	await gs.enter_map(id, spawn)
 	for i in 3: await get_tree().process_frame
 	gs.close_window()
@@ -70,6 +71,7 @@ func _ready() -> void:
 	await _test_camp()
 	await _test_own()
 	await _test_rain_and_arrival()
+	await _test_rain_at_night()
 	await _test_far()
 	await _test_party()
 	await _test_eisenheim()
@@ -179,6 +181,31 @@ func _test_own() -> void:
 	ok(a.rest == "", "  and stays up for a while")
 	_at(3.0)
 	ok(a.rest == "lie", "  later back in bed")
+
+func _test_rain_at_night() -> void:
+	print("rain in the night")
+	await _enter("t_daily_n", _field("t_daily_n", [{"id": "c", "prop": "campfire", "x": 12, "y": 12}],
+		[{"tpl": "traveller_m", "id": "n1", "x": 14, "y": 12, "daily": [[0, "sleep", 12, 12], [8, "stand", 14, 14, 2]]},
+		 {"tpl": "traveller_f", "id": "n2", "x": 10, "y": 12, "daily": [[0, "sleep", 12, 12], [8, "stand", 10, 14, 2]]},
+		 {"tpl": "traveller_m", "id": "n3", "x": 12, "y": 14, "daily": [[0, "sleep", 12, 12], [8, "stand", 12, 16, 2]]}], 34, 24,
+		[{"id": "h", "x": 16, "y": 8, "w": 6, "h": 5, "name": "Hut", "roof": "t_house"}]), 2.0)
+	var sky = m.ext["sky"]
+	var ns: Array = ["n1", "n2", "n3"].map(func(i): return _who(i))
+	ok(ns.filter(func(x): return x.rest == "lie" and sky.open_at(x.hex)).size() == 2, "a dry night: two asleep by the fire, one on watch")
+	m.set_weather("storm")
+	for i in 60: d._process(0.5)
+	_walk(ns, 20.0)
+	for i in 20: d._process(0.5)
+	var dry: Array = ns.filter(func(x): return x.rest == "lie" and not sky.open_at(x.hex))
+	ok(dry.size() == 2 and ns.all(func(x): return not sky.open_at(x.hex)), "it rains: all under the roof, two of them asleep there")
+	if dry.size() == 2: ok(dry[0]._rest_at[1].distance_to(dry[1]._rest_at[1]) > 0.9, "  not on top of each other")
+	m.set_weather("clear")
+	for i in 40: d._process(0.5)
+	ok(dry.all(func(x): return x.rest == "lie" and not sky.open_at(x.hex)), "it stops: they sleep on")
+	for x in ns: d._place(x)
+	m.set_weather("storm")
+	for x in ns: d._st[x].erase("roof_bed"); d._place(x)
+	ok(ns.filter(func(x): return x.rest == "lie" and not sky.open_at(x.hex)).size() == 2, "entering the map in the rain: asleep under the roof at once")
 
 func _test_rain_and_arrival() -> void:
 	print("rain, and somebody new")
@@ -298,3 +325,18 @@ func _test_eisenheim() -> void:
 		if h == 23.5 and not ids.is_empty():
 			var folk: Array = cv.people(ids[0])
 			ok(folk.any(func(a): return a.rest == "lie"), "  the travellers sleep by a fire (%s)" % [folk.map(func(a): return a.rest)])
+	for id in ["eisenheim", "kreuzweg"]:
+		if m.id != id: await _enter("t_daily_c", _field("t_daily_c", [], [], 34, 24), 2.0)
+		m.set_weather("rain")                 # (the map that is left hands it on)
+		G.state["time"] = _day * 1440 + 120 + 1440
+		_day += 1
+		await gs.enter_map(id, "from_world")
+		await get_tree().process_frame
+		m = gs.map
+		d = m.ext["daily"]
+		d.set_process(false)
+		var sky = m.ext["sky"]
+		var bed: Array = m.actors.filter(func(a): return is_instance_valid(a) and a.rest == "lie")
+		var wet: Array = bed.filter(func(a): return sky.open_at(MapView.hex_at(a._rest_at[1])) and not (d._st.has(a) and (d._st[a]["spot"] as Dictionary).has("lift")) and not a.id.begins_with("ola"))      # (ola: the camps out in the land have no roof)
+		var up: Array = m.actors.filter(func(a): return is_instance_valid(a) and d._st.has(a) and d.state(a) == "shelter")
+		ok(m.weather == "rain" and bed.size() >= 12 and wet.size() <= 1, "%s, two at night in the rain: %d asleep, %d of them in the wet %s, %d under a roof on their feet %s" % [id, bed.size(), wet.size(), wet.map(func(a): return a.id), up.size(), up.map(func(a): return a.id)])

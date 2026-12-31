@@ -11,7 +11,8 @@ extends Node
 ##  * Everybody else who lives beside a campfire (raiders, travellers, traders on the road) sits round it in the evening and
 ##    sleeps there from ten to six. Where two or more sleep, one keeps watch; the second takes over at two.
 ##  * People of generated places who go home at night (ext/sitelife.gd) lie in bed there.
-##  * In a downpour or a dust storm whoever has no post goes under the nearest roof and comes back when it is over.
+##  * In a downpour or a dust storm whoever has no post goes under the nearest roof and comes back when it is over; whoever
+##    slept in the open lies down on the floor there and stays till the morning.
 ##  * Who sleeps sees nothing. Steps wake: running three hexes away does, sneaking only right beside them (WAKE_K).
 ##  * The player's companions sit down by a fire when the player stops there after dark, and lie down round the player's
 ##    bedroll (ext/sleep.gd calls party_rest, party_settle, party_up); of two or more one stays up.
@@ -310,10 +311,50 @@ func _roof_near(a) -> Vector2i:
 		for dx in range(-13, 14):
 			var h: Vector2i = a.hex + Vector2i(dx, dy)
 			if not map.inside(h) or map.is_blocked(h) or map.occ.has(h) or sky.open_at(h): continue
-			if String(map.floor_type[map.ti(h)]) == "": continue
+			if String(map.floor_type[map.ti(h)]) == "" or map.prop_tile.has(h): continue      # (nobody waits in the doorway and holds the door open)
 			var d: int = map.hex_dist(a.hex, h) * 4 + (hash(a.id) + dx * 7 + dy * 3) % 4
 			if d < bd: bd = d; best = h
 	return best
+
+func _roof_bed(a) -> Dictionary:
+	## Two metres of free floor under a roof, not far, clear of doors and of everybody who lies there already.
+	var sky = map.ext.get("sky")
+	if sky == null: return {}
+	var near: Array = []
+	for dy in range(-15, 16):
+		for dx in range(-15, 16):
+			var h: Vector2i = a.hex + Vector2i(dx, dy)
+			if map.inside(h) and not map.is_blocked(h) and not map.prop_tile.has(h) and not sky.open_at(h) and String(map.floor_type[map.ti(h)]) != "": near.append([map.hex_dist(a.hex, h), h])
+	near.sort_custom(func(x, y): return x[0] < y[0])
+	for q in near:
+		var h: Vector2i = q[1]
+		if map.occ.has(h) and map.occ[h] != a and not map.occ[h].moving: continue
+		var at := Vector2(h) + Vector2(0.5, 0.5)
+		if MapView.hex_at(at) != h: at = MapView.hex_center(h)
+		for g in [2, 0, 6, 4]:
+			var dir := Vector2.from_angle(g * PI / 4.0)
+			var good := true
+			for u in [-1.0, -0.5, 0.0, 0.5, 1.0]:
+				for v in [-0.33, 0.33]:
+					var p := at + dir * float(u) + dir.orthogonal() * float(v)
+					if good and (not _open(p, a) or sky.open_at(MapView.hex_at(p))): good = false
+			if not good: continue
+			for b in _st:
+				if not good or b == a or not is_instance_valid(b): continue
+				var o: Dictionary = _st[b].get("roof_bed", {})
+				if o.is_empty() and b.rest == "lie": o = _st[b]["spot"]
+				if not o.is_empty() and o.has("at") and _across(at, true, g, o["at"], int(o.get("face", 0))): good = false
+			if good and _at_door(at): good = false
+			if good and map.player != null and MapView.s2w(map.player.position).distance_to(at) < 1.3: good = false
+			if good: return {"do": "sleep", "at": at, "face": g, "low": true, "hex": h}
+	return {}
+
+func _at_door(at: Vector2) -> bool:
+	for dy in range(-1, 2):
+		for dx in range(-1, 2):
+			var pr = map.prop_tile.get(Vector2i(floori(at.x) + dx, floori(at.y) + dy))
+			if pr is Dictionary and String(pr["def"].get("prop", "")).begins_with("door"): return true
+	return false
 
 # ---------------------------------------------------------------- doing it
 func target(a) -> Dictionary:
@@ -385,9 +426,14 @@ func _dry(a, out: Dictionary) -> Dictionary:
 	var s: Dictionary = _st[a]
 	if not out.has("hex") or a.hostile_now or out["do"] == "guard" or (out["do"] == "post" and int(out.get("r", 0)) == 0 and String(a.c.get("ai", "")) == "guard"):
 		return out
+	if out["do"] != "sleep": s.erase("roof_bed")
+	elif s.has("roof_bed") and not (s["roof_bed"] as Dictionary).is_empty(): return (s["roof_bed"] as Dictionary).duplicate()      # stays there for the night, also when it is dry again
 	if not _wet(out["hex"]):
 		s.erase("roof")
 		return out
+	if out["do"] == "sleep" and a.can_rest():
+		if not s.has("roof_bed"): s["roof_bed"] = _roof_bed(a)
+		if not (s["roof_bed"] as Dictionary).is_empty(): return (s["roof_bed"] as Dictionary).duplicate()
 	if not s.has("roof"): s["roof"] = _roof_near(a)
 	var r: Vector2i = s["roof"]
 	if r.x < 0: return out

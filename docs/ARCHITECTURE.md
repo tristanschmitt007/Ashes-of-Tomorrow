@@ -815,6 +815,8 @@ fights; fights count hexes and action points as before.
   come in at that spot and walk to their place.
 - **Small talk:** `data/smalltalk.json`, `{a, b, lines, fire?, hostile?, map?, weather?, from?, to?, if?, w?}`; `a` and `b` are an actor id,
   a template, a team or a kind (`folk`, `raider`, `soldier`, `trader`, `pilgrim`, `scholar`, `any`). Each is heard once a day.
+- **Rain at night:** whoever would lie in the open gets two metres of floor under a roof within 15 hexes (`_roof_bed`) and keeps it till the
+  morning; without one it sleeps in the rain. `sky` is attached before `daily`, so the weather is known when people are placed.
 - **Pictures:** `tools/art_sleep.py --only rest` (`sit_<sprite>`, `rest_<sprite>`, listed in `assets/fx/sleep.json`; an entry may have a `foot`
   and `frame` of its own). A figure without them stays on its feet.
 - **To see it:** `tools/shot.sh out.png --map=eisenheim --at=12,22 --hour=21 --day=4`; a camp at night:

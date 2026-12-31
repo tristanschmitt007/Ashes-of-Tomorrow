@@ -89,6 +89,7 @@ func attach(m) -> void:
 	var amb = map.ext.get("ambient")
 	cold = amb != null and bool(amb.biome.get("snow", false))
 	if cold: old_snow = clampf(float(amb.biome.get("snow_lies", OLD_SNOW)), 0.0, 1.0)
+	map.weather = kind_for(String(G.state.get("weather", "overcast")))      # (daily, the next extension, sends people under a roof)
 	_restore()
 	_build_ground()
 	_fall = _sheet("sky_fall")
