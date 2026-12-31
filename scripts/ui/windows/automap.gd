@@ -200,7 +200,7 @@ func _collect() -> void:
 				elif ROADS.has(ft): c = Color(0.05, 0.20, 0.11)
 				else: c = Color(0.025, 0.115, 0.06)
 				if _map.blocked[i] == 1 and ft != "water" and not _map.prop_tile.get(Vector2i(x, y), {}).get("def", {}).has("door"): c = c.lerp(WALL, 0.22)
-			if dim and not _seen_raw(Vector2i(x, y)) and not core.has_point(Vector2i(x, y)): c = c.darkened(0.55)      # wide land nobody has walked yet
+			if dim and not _seen_raw(Vector2i(x, y)) and not core.has_point(Vector2i(x, y)): c = c.darkened(0.35)      # wide land nobody has walked yet
 			img.set_pixel(x, y, c)
 			x0 = mini(x0, x); y0 = mini(y0, y); x1 = maxi(x1, x); y1 = maxi(y1, y)
 	_tex = ImageTexture.create_from_image(img)
@@ -233,7 +233,7 @@ func _collect() -> void:
 		var pname := String(pd.get("name", String(pd.get("prop", "door")).replace("_", " ").capitalize()))
 		var prop: String = pd.get("prop", "")
 		if pd.has("door"):
-			if not _any_seen(rect): continue
+			if not _any_seen(rect, dim and not core.has_point(rect.position)): continue
 			var dd: Dictionary = pd["door"]
 			var locked: bool = (int(dd.get("lock", 0)) > 0 or String(dd.get("key", "")) != "") and not dd.get("unlocked", false)
 			var kind := "door_open" if dd.get("open", false) else ("door_locked" if locked else "door_closed")

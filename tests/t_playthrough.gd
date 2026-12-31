@@ -1849,7 +1849,7 @@ func _stage_dungeon() -> void:
 		await _calm()
 		var left := await _clear_level()
 		if left < 0: return
-		opened += await _loot_level(10)
+		opened += await _loot_level(36)      # a key may lie in any of them, and the levels are wide
 		await _loot_bodies(40)
 		_say("%s level %d of %d: %d hostile left, %d containers opened so far, health %d/%d, %d rounds" % [site, lv, total, left, opened, int(G.player["hp"]), Rules.max_hp(G.player), _ammo_total()])
 	_ok(Sites.level_of(m.id) == total, "dungeon: the last level was not reached (on level %d of %d)" % [Sites.level_of(m.id), total])

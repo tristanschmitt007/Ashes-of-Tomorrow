@@ -562,7 +562,7 @@ func _game() -> void:
 		ok(G.quest(q_f2) == 30, "search: taking the keepsake sends the player home with it")
 	var victims: Array = []
 	for a in m.actors:
-		if a != m.player and not a.dead and not a.c.get("companion", false) and not Quests.NO_TEAM.has(String(a.c.get("team", "neutral"))): victims.append(a)
+		if a != m.player and not a.dead and not Quests.roams(a.id) and not a.c.get("companion", false) and not Quests.NO_TEAM.has(String(a.c.get("team", "neutral"))): victims.append(a)
 	ok(victims.size() == need, "clearance: %d people and beasts in the camp" % victims.size())
 	G.set_flag("rustpit_allied")
 	for i in victims.size():

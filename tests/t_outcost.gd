@@ -24,7 +24,6 @@ func _ready() -> void:
 	var m: MapView = gs.map
 	print("COST %s %dx%d enter %d ms, props %d actors %d ground left %d" % [mid, m.w, m.h, Time.get_ticks_msec() - t0, m.props.size(), m.actors.size(), m.stream.ground_left()])
 	gs.close_window()
-	for e in ["world", "shot"]: pass
 	var spots: Array = [Vector2i(-1, -1)]
 	for p in m.def.get("places", []): spots.append(Vector2i(int(p["x"]) + int(p["w"]) / 2, int(p["y"]) + int(p["h"]) / 2))
 	var n := 0
@@ -62,5 +61,10 @@ func _ready() -> void:
 			await RenderingServer.frame_post_draw
 			get_viewport().get_texture().get_image().save_png("%s_%d.png" % [_arg("png", ""), n])
 		n += 1
+	if _arg("png", "") != "":
+		m.cam_free = true
+		gs.open_window("automap")
+		for i in 4: await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png("%s_map.png" % _arg("png", ""))
 	print("COST OK")
 	get_tree().quit()
