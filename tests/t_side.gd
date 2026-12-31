@@ -327,6 +327,7 @@ func test_map() -> void:
 	ok(m != null and m.id == "roadhouse", "roadhouse loaded through a GameScreen")
 	ok(G.state["world"]["known"].has("roadhouse"), "first_enter marks the roadhouse on the world map")
 	for a in m.def.get("actors", []):
+		if String(a.get("id", "")).begins_with("ola"): continue      # what roams the wide land around
 		var act = m.actor_by_id(a["id"])
 		if not ok(act != null, "actor spawned: " + str(a["id"])): continue
 		ok(not act.hostile_now, "actor is not hostile: " + str(a["id"]))

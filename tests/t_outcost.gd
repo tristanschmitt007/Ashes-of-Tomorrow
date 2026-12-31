@@ -27,7 +27,15 @@ func _ready() -> void:
 	var spots: Array = [Vector2i(-1, -1)]
 	for p in m.def.get("places", []): spots.append(Vector2i(int(p["x"]) + int(p["w"]) / 2, int(p["y"]) + int(p["h"]) / 2))
 	var n := 0
-	for s in [0, spots.size() / 3, spots.size() / 2, spots.size() - 1]:
+	var show: Array = [0, spots.size() / 3, spots.size() / 2, spots.size() - 1]
+	if _arg("kinds", "") != "":                          # --kinds=farm,row: places whose names contain these words
+		show = []
+		for k in _arg("kinds", "").split(","):
+			for i in range(1, spots.size()):
+				if String(m.def["places"][i - 1]["name"]).to_lower().contains(k):
+					show.append(i)
+					break
+	for s in show:
 		if spots[s].x >= 0:
 			var hx := m.free_hex_near(spots[s])
 			m.occ.erase(m.player.hex)
