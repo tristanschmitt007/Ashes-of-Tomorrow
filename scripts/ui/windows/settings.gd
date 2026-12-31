@@ -36,6 +36,7 @@ func open(gs, _arg) -> void:
 	_choice(v, "tex_quality", "Texture detail", ["HALF", "FULL"], "Half: people, buildings and objects are loaded at half resolution and need less than half of the video memory. Applies from the next map you enter.")
 	_head(v, "GAME")
 	_choice(v, "survival", "Survival needs", ["OFF", "NORMAL", "HARD"], "Hunger, thirst and fatigue. Off: you never need food, water or sleep. Hard: they build up much faster.")
+	_choice(v, "blood", "Blood", ["OFF", "NORMAL", "STRONG"], "What a hit leaves behind: spray, pools and trails. Off: none of it, and no old stains either.")
 	_choice(v, "combat", "Combat difficulty", ["EASY", "NORMAL", "HARD"], "Easy: your group takes 30% less damage and deals 15% more. Hard: it takes 30% more and deals 10% less.")
 	_check(v, "permadeath_companions", "Companions can die for good", "Off: a companion who falls in a fight gets up again afterwards. On: death is final.")
 	_check(v, "hints", "Tutorial hints", "Short one-time explanations when something first matters: walking, the first fight, FOCUS, saving, the world map.")

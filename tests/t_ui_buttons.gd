@@ -321,6 +321,10 @@ func _ready() -> void:
 	verbose = _arg("verbose") == "1"
 	G.logged.connect(func(t, _k): lines.append(t))
 	await get_tree().process_frame
+	if G.list_saves().is_empty():                          # an empty save folder: LOAD GAME would be grey
+		await _fixture()
+		main.show_menu()
+		await _frames(3)
 	# --- the title screen and what it hosts
 	await _sweep("screen:main_menu", func():
 		if not (main.screen != null and is_instance_valid(main.screen) and String(main.screen.get_script().resource_path).ends_with("main_menu.gd")): main.show_menu()

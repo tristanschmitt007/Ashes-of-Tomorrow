@@ -819,3 +819,17 @@ fights; fights count hexes and action points as before.
   and `frame` of its own). A figure without them stays on its feet.
 - **To see it:** `tools/shot.sh out.png --map=eisenheim --at=12,22 --hour=21 --day=4`; a camp at night:
   `--wild=iron_basin:5:hostile:raider_scav*3 --near=campfire:3,5 --peace=1 --hour=23 --day=4`.
+
+## 24. Blood and oil
+
+- `scripts/world/ext/blood.gd` listens to `combat.hit` and `combat.killed` (the result carries the weapon as `res["w"]` and the part that was hit
+  as `res["part"]`). A stain is a dictionary (`cell`, `at` in metres, `rot`, `size`, `kind`, `grow`, `keep`, `born`); all stains of one kind in one
+  12 x 12 piece of the map are one MultiMesh, so a battlefield costs a handful of draw calls. At most 420 at once, 170 in a save.
+- **Kinds** (`data/blood.json`): colour, colour when dry, colour on snow, shine, glow, sparks. `sprites` wins over `tags`. How a weapon sprays
+  stands under `weapons` (`spread`, `amount`, `around`).
+- **Pictures:** `tools/art_blood.py` paints `assets/fx/blood.png` (8 x 4 cells: thickness, slope, and in alpha a field that says from which growth on
+  a pixel is wet, so a pool can grow without frames). `--bodies` works out `assets/fx/bodies.json`: where the middle of a dead body lies for each
+  figure and direction. **Run it again after new figure sheets**, or the pool lies at the feet.
+- **Shader:** `shaders/blood.gdshader`; `INSTANCE_CUSTOM` = cell, growth, wetness, snow under it.
+- **Setting:** `G.settings["blood"]` 0 / 1 / 2. Off hides what is there and adds nothing.
+- **To see it:** `tools/shot.sh out.png --land=1001,1249:3 --hour=12 --day=4 --weather=snow --zoom=1.6 --hurt="raider_scav:3:9:dead;wolf:3:6:dead" --hold=14`.

@@ -1,0 +1,20 @@
+{
+ "kinds": {
+  "red":   {"color": "#460a06", "thick": 0.34, "shine": 0.55, "dry": "#3a1a10", "snow": "#a01410"},
+  "dark":  {"color": "#300b0a", "thick": 0.30, "shine": 0.55, "dry": "#26130f", "snow": "#6e1216"},
+  "green": {"color": "#3a4416", "thick": 0.42, "shine": 0.70, "dry": "#33361a", "snow": "#5c6c20"},
+  "ichor": {"color": "#8a8420", "thick": 0.45, "shine": 0.75, "dry": "#4a4420", "snow": "#b0a82a"},
+  "pale":  {"color": "#3f8f8a", "thick": 0.50, "shine": 0.80, "dry": "#2c5552", "snow": "#58c4bb", "glow": 0.45},
+  "oil":   {"color": "#1c1712", "thick": 0.45, "shine": 1.00, "dry": "#17130f", "snow": "#221b15", "sparks": true}
+ },
+ "tags": [["robot", "oil"], ["machine", "oil"], ["insect", "ichor"], ["brute", "green"], ["hollow", "dark"], ["human", "red"], ["mutant", "dark"]],
+ "sprites": {"tp_alien": "pale", "tp_glasswalker": "pale", "tp_shambler": "green", "tp_choir": "green", "tp_mother": "green", "tp_lurker": "green", "tp_oren": "dark"},
+ "weapons": {
+  "shotgun": {"spread": 1.7, "amount": 1.5},
+  "blunt": {"spread": 1.0, "amount": 0.45, "around": true},
+  "blade": {"spread": 1.3, "amount": 1.0},
+  "energy": {"spread": 0.8, "amount": 0.25},
+  "fire": {"spread": 0.0, "amount": 0.0},
+  "explosive": {"spread": 2.0, "amount": 1.4, "around": true}
+ }
+}
