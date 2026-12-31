@@ -149,18 +149,29 @@ func _generator() -> void:
 				var used := false
 				for row in def["floor"]:
 					if String(row).contains(k): used = true; break
-				if used and not allowed.has(def["floor_key"][k]): bad_floor = def["floor_key"][k]
+				# a map edge closed by water has a shore, whatever the biome (scripts/systems/borders.gd)
+				var shore: bool = def["floor_key"][k] == "water" and (def.get("border", {}).get("closed", {}) as Dictionary).values().has("water")
+				if used and not allowed.has(def["floor_key"][k]) and not shore: bad_floor = def["floor_key"][k]
 			green += _share(def, GREEN_FLOORS) / 3.0
 			lush += _share(def, LUSH_FLOORS) / 3.0
 			trees += _count(def, "tree_")
 			bushes += _count(def, "bush_") + _count(def, "reed_")
+			# the rock of a closed edge stands in tiers behind each other outside the map and its panels overlap by design;
+			# inside the map nothing else may stand where a border piece stands
 			var taken := {}
+			var rock := {}
 			for pd in def["props"]:
+				if not pd.get("border", false): continue
+				var s := MapGen.prop_size(pd["prop"], int(pd.get("r", 0)))
+				for dy in s.y:
+					for dx in s.x: rock[Vector2i(int(pd["x"]) + dx, int(pd["y"]) + dy)] = true
+			for pd in def["props"]:
+				if pd.get("border", false): continue
 				var s := MapGen.prop_size(pd["prop"], int(pd.get("r", 0)))
 				for dy in s.y:
 					for dx in s.x:
 						var t := Vector2i(int(pd["x"]) + dx, int(pd["y"]) + dy)
-						if taken.has(t): overlap = true
+						if taken.has(t) or rock.has(t): overlap = true
 						taken[t] = true
 			var sp: Array = def["spawns"]["default"]
 			for pd in def["props"]:

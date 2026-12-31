@@ -122,7 +122,7 @@
   "runaways": {"kind": "neutral", "actors": [["traveller_m", [1, 2]], ["traveller_f", [1, 2]], ["scavenger_armed", 1]], "dialogue": "generic_settler"}
  },
  "themes": {
-  "bunker": {"entrance": "w_bunker_door", "enemies": ["secbot_patrol", "giant_rat", "hollow_clerk"]},
+  "bunker": {"entrance": "w_bunker_door", "entrance_by_biome": {"mountains": "bunker_gate", "forest": "t_bunker", "plains": "t_bunker", "orchard": "t_bunker", "heath": "t_bunker", "overgrown": "t_bunker", "swamp": "t_bunker"}, "enemies": ["secbot_patrol", "giant_rat", "hollow_clerk"]},
   "cave": {"entrance": "w_mine_entrance", "enemies": ["giant_rat", "slag_beetle", "tunnel_lurker"]},
   "mine": {"entrance": "w_mine_entrance", "enemies": ["giant_rat", "slag_beetle", "tunnel_lurker"]},
   "sewer": {"entrance": "w_tunnel_stairs", "enemies": ["giant_rat", "tunnel_lurker", "hollow_clerk"]},

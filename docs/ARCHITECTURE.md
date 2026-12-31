@@ -455,3 +455,32 @@ Written from the headers of `scripts/systems/caravans.gd` and `scripts/world/ext
   on one does not turn the settlement or other caravans hostile by itself.
 - The handcart is built by `tools/art_handcart.py` and rendered with `tools/art_tripo_props.py` (which also takes a
   `.blend`). Test: `t_caravans`.
+
+## 14. Map borders, rock walls and bunker doors
+
+- **What closes an edge** is decided by `scripts/systems/borders.gd` (static, `RefCounted`) from `data/borders.json`:
+  `kits` (the wall sprites of one kind of rock, its `family`, how many `tiers` it may have, `rise` in metres and `back`
+  in tiles per tier, `end_x`/`end_y` pieces, `low_x`/`low_y` pieces for front edges) and `styles` per biome (`close`
+  chance, weighted `rear` and `front` kinds). Kinds: a kit id (rock at a rear edge), `low:<kit>` (low rock at a front
+  edge), `trees`, `fence_wood`, `fence_chain`, `water`.
+- **Edges**: `n` (y = 0) and `w` (x = 0) are the rear edges at the top of the screen, `s` and `e` the front edges. Rock
+  taller than a person only stands at rear edges; at front edges everything is low or see-through.
+- **Two families of rock never share a map**: `tripo` (alp, moss, blocks, slope) and `mesa` (oed, tod, the ChatGPT
+  kit). `Borders.plan()` and `for_site()` drop the second family.
+- **Where the rock stands**: outside the map, the last row of its footprint on the edge row, so nothing inside the map
+  moves. Upper tiers stand `back` tiles further out and are raised with the prop key `lift` (metres, read by
+  `MapView._add_prop`). `def["border"] = {"closed": {edge: kind}, "rects": [...]}`; the flora layer grows nothing
+  inside `rects`. The exit of a closed edge is removed, so `def["exits"]` has between two and four entries.
+- **Wilderness** (`MapGen.wilderness`): only the two edges the road does not use may close; `def["road_edges"]` names
+  the road's two. `enc["no_border"] = true` leaves all four open (camps build on the map first).
+- **Generated places** (`Sites.build`): `B.to_def()` notes `def["edge_busy"]` (roads and kept yards at an edge);
+  `Borders.for_site()` closes free edges, never one within five tiles of a spawn. A builder can demand an edge with
+  `def["border_force"] = {"w": "<kind>"}` (the blast door). Tree lines never use props that hold something to pick.
+- **Wall sprites** are rendered by `tools/art_cliffs.py` (`list`, `<id>`, `--test`) into `assets/props/cl_*.png`: each
+  panel with a slice of its neighbours on both sides, so that two panels overlap instead of meeting at a cut.
+- **Bunker doors**: a location with `"number": n` (1..99, `data/locations/world.json`) gets it on its entrance prop
+  (`pd["number"]`, name "Blast door 12"). `Sites.entrance_props()` picks the prop: the place's own `entrance`, then
+  `themes.<id>.entrance_by_biome` in `data/sites.json`, then the theme's default. `bunker_gate` stands on the west
+  edge rows in the rock (`_gen_entrance`, branch `cliff`). The map extension `doorsigns` paints the two digits from
+  `assets/decals/digits.png` into the plane of the door, placed by the prop's `sign` in `data/props.json`
+  (`at` [x, y, z] in metres from the prop's tile, `h`, `face`, `gap`). Test: `t_borders`.

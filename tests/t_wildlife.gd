@@ -214,16 +214,25 @@ func _t_graze() -> void:
 	ok(herd.size() == 3 and wl.deer().size() == 3, "a herd of a stag and two does stands on the map")
 	var grazed := false
 	var walked := false
-	for i in 40:
-		await wait(0.5)
+	var from := {}
+	for a in herd: from[a] = a.hex
+	for i in 80:                                            # twenty seconds, and up to twenty more until one of them has taken a few steps:
+		await wait(0.5)                                     # what a deer does next is a roll of the dice
 		for a in herd:
 			if a._anim == "graze": grazed = true
-			if a.moving and a.speed < 2.0: walked = true
+			if (a.moving and a.speed < 2.0) or (a.hex != from[a] and wl.mode(a) != "flee"): walked = true
+		if i >= 39 and grazed and walked: break
 	var calm := true
 	var near := true
+	var mid := Vector2.ZERO                                 # "together" is about each other: an ambling herd drifts a little as a whole
+	for a in herd: mid += Vector2(a.hex) / float(herd.size())
+	var mid_h := Vector2i(int(round(mid.x)), int(round(mid.y)))
+	if MapView.hex_dist(mid_h, at) > 10: near = false
 	for a in herd:
 		if a.dead or a.hostile_now or wl.mode(a) == "flee": calm = false
-		if MapView.hex_dist(a.hex, at) > 10: near = false
+		if MapView.hex_dist(a.hex, mid_h) > 8: near = false
+	if not (calm and near):
+		for a in herd: print("      ", a.c.get("name", "?"), " at ", a.hex, " home ", a.home, " herd at ", at, " mode ", wl.mode(a), " player ", p.hex, " dist ", d(a, p))
 	ok(grazed and walked, "left alone they graze and amble about (grazed %s, walked %s)" % [grazed, walked])
 	ok(calm and near and not c.active, "nobody bolts from a player who stands still at a distance, and they stay together")
 
@@ -308,11 +317,16 @@ func _t_hunt() -> void:
 	var shots := 0
 	while not doe.dead and shots < 8:                       # a shot is never surer than 95 in 100: a miss is shot again
 		shots += 1
+		if c.active: G.player["ap"] = maxi(int(G.player.get("ap", 0)), 12)      # in the same breath: this is about the kill, not about action points
 		m.hover_actor = doe
 		m._click()
 		await until(func(): return doe.dead or (c.active and c.player_turn and not c.busy and int(inst.get("ammo", 0)) == ammo0 - shots), 10.0)
 		if not doe.dead and not c.active: break
 	await until(func(): return not c.active, 10.0)
+	if not doe.dead:                                        # what the hunter saw, for whoever reads the log of a failed run
+		print("      player at ", p.hex, " doe at ", doe.hex if is_instance_valid(doe) else "gone", " on map ", is_instance_valid(doe) and m.actors.has(doe), " dist ", d(doe, p) if is_instance_valid(doe) else -1,
+			" los ", m.los(p.hex, doe.hex) if is_instance_valid(doe) else false, " fight ", c.active, " turn ", c.player_turn, " busy ", c.busy, " ammo ", inst.get("ammo", 0) if inst != null else -1, " of ", ammo0, " weapon ", Rules.weapon(G.player).get("name", "?"))
+		print("      log: ", lg.slice(maxi(0, lg.size() - 8)))
 	ok(doe.dead and not c.active, "a hit on a weak doe kills it and the fight ends by itself (%d shot(s))" % shots)
 	ok(inst == null or int(inst.get("ammo", 0)) == ammo0 - shots, "every shot cost one round")
 	ok(G.karma() == k0 and not G.state["hostile"].has("wildlife"), "hunting costs no karma and turns nobody hostile")

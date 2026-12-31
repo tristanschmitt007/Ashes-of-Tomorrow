@@ -44,6 +44,7 @@ const DEFAULT_BIOME := {
 
 var map: MapView
 var active := false                # false on indoor maps: nothing was built
+var _rock: Array = []              # Rect2i beyond the edge where a border wall stands (scripts/systems/borders.gd): no tree grows out of the rock
 var biome_id := ""
 var biome: Dictionary = {}
 var level := 2                     # G.settings["flora"] as it was when the layer was built
@@ -106,6 +107,9 @@ func attach(m: MapView) -> void:
 	active = true
 	var t0 := Time.get_ticks_usec()
 	_seed = int(String(map.id).hash())
+	_rock.clear()
+	for r in (map.def.get("border", {}) as Dictionary).get("rects", []):      # rock of a closed edge stands outside the map here
+		_rock.append(Rect2i(int(r[0]), int(r[1]), int(r[2]), int(r[3])))
 	_noise.seed = _seed & 0x7fffffff
 	_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
 	_noise.frequency = 0.085
@@ -684,6 +688,8 @@ func _gen_objects(x: int, y: int, out: Array) -> void:
 	var dy := maxi(-y, y - (map.h - 1)) if (y < 0 or y >= map.h) else 0
 	var d := maxi(dx, dy)
 	if d < 2 or d > PLANT_REACH: return
+	for rr in _rock:
+		if (rr as Rect2i).has_point(Vector2i(x, y)): return
 	var ft := floor_at(x, y)
 	if ft == "" or _roads.has(ft) or ft == "water" or ft == "toxic": return
 	var alpha := 1.0 - _fog_at(float(d) + 0.5)

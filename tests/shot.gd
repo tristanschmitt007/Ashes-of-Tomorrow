@@ -50,6 +50,10 @@ func _ready() -> void:
 	main.game = gs
 	var map_id := _arg("map", "eisenheim")
 	if _arg("site") != "": map_id = String(load("res://scripts/systems/sites.gd").prepare(_arg("site")))      # --site=<location id>: a generated place
+	if _arg("wild") != "":                         # --wild=<region>:<seed>[:<encounter kind>]: a wilderness map as the world map makes it
+		var wf := _arg("wild").split(":")
+		var wenc := {"id": "shot", "kind": wf[2] if wf.size() > 2 else "event", "title": "Wilderness", "danger": 1, "actors": []}
+		map_id = String(load("res://scripts/systems/mapgen.gd").prepare(int(wf[1]) if wf.size() > 1 else 1, wf[0], wenc))
 	await gs.enter_map(map_id, _arg("spawn", "default"))
 	var m: MapView = gs.map
 	m.paused = _arg("live", "0") == "0"

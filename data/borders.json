@@ -1,0 +1,25 @@
+{
+ "_doc": "Map borders (scripts/systems/borders.gd). kits: rock walls made by tools/art_cliffs.py. family 'mesa' = the free-standing walls for wasteland and dead zone, 'tripo' = the one-sided rock faces for mountains, forest and hills; a map never mixes the two. x/y: panels [prop, weight] for an edge along x (north, south) or y (west, east); end_x/end_y: the piece a wall ends on; tiers [min, max]: rows of wall stepping back ('back' tiles) and up ('rise' metres) behind the first; low_x/low_y: low pieces for front edges. biomes: close = chance that an edge without a road closes; rear/front: [kind, weight] for the rear edges (north, west) and the front edges (south, east). Kinds: a kit id (rear only), 'low:<kit>', 'trees', 'fence_chain', 'fence_wood', 'water' (wilderness only).",
+ "kits": {
+  "alp": {"family": "tripo", "x": [["cl_alp_b_x", 3], ["cl_alp_a_x", 2]], "y": [["cl_alp_b_y", 3], ["cl_alp_a_y", 2]], "end_x": "cl_alp_end_x", "end_y": "cl_alp_end_y", "tiers": [2, 3], "rise": 6.6, "back": 5, "far_tint": "#d9dbe2", "name": "Rock face", "look": "Grey rock, straight up, old snow on every ledge. Nobody leaves the valley this way."},
+  "moss": {"family": "tripo", "x": [["cl_moss_b_x", 3], ["cl_moss_a_x", 2], ["cl_moss_c_x", 2]], "y": [["cl_moss_b_y", 3], ["cl_moss_a_y", 2], ["cl_moss_c_y", 2]], "end_x": "cl_moss_end_x", "end_y": "cl_moss_end_y", "tiers": [1, 2], "rise": 4.2, "back": 2, "far_tint": "#d4dad2", "name": "Mossy rock wall", "look": "Wet stone under a hand's depth of moss. Too steep and too slick to climb."},
+  "blocks": {"family": "tripo", "x": [["cl_blocks_b_x", 3], ["cl_blocks_a_x", 2]], "y": [["cl_blocks_b_y", 3], ["cl_blocks_a_y", 2]], "end_x": "cl_blocks_end_x", "end_y": "cl_blocks_end_y", "tiers": [1, 2], "rise": 2.7, "back": 3, "far_tint": "#d4dad2", "name": "Moss boulders", "look": "Boulders as big as carts, grown together under moss. There is no way between them."},
+  "slope": {"family": "tripo", "x": [["cl_slope_b_x", 3], ["cl_slope_a_x", 2]], "y": [["cl_slope_b_y", 3], ["cl_slope_a_y", 2]], "end_x": "cl_slope_end_x", "end_y": "cl_slope_end_y", "tiers": [1, 3], "rise": 2.6, "back": 2, "far_tint": "#dcdfd6", "name": "Steep bank", "look": "A grass bank, steeper than it looks. A goat would manage it."},
+  "oed": {"family": "mesa", "x": [["cl_oed_wall_x", 3], ["cl_oed_shelves_x", 3]], "y": [["cl_oed_wall_y", 3], ["cl_oed_shelves_y", 3]], "end_x": "cl_oed_terrace_x", "end_y": "cl_oed_cap_y", "tiers": [1, 2], "rise": 5.4, "back": 3, "far_tint": "#d8d4cf", "low_x": [["cl_oed_low_x", 5], ["cl_oed_rubble_x", 2], ["cl_oed_spire_x", 1]], "low_y": [["cl_oed_low_y", 5], ["cl_oed_rubble_x", 2], ["cl_oed_spire_x", 1]], "name": "Sandstone bluff", "look": "Layered stone split into pillars. The top is a long way up and nothing leads there.", "low_name": "Fallen rock", "low_look": "Blocks that came down from the bluff, piled higher than a man."},
+  "tod": {"family": "mesa", "x": [["cl_tod_wall_x", 3], ["cl_tod_shelves_x", 2], ["cl_tod_basalt_wall_x", 3]], "y": [["cl_tod_wall_y", 3], ["cl_tod_shelves_y", 2], ["cl_tod_basalt_wall_y", 3]], "end_x": "cl_tod_terrace_x", "end_y": "cl_tod_cap_y", "tiers": [1, 2], "rise": 5.4, "back": 3, "far_tint": "#d8d4cf", "low_x": [["cl_tod_low_x", 5], ["cl_tod_rubble_x", 2], ["cl_tod_spire_x", 1]], "low_y": [["cl_tod_low_y", 5], ["cl_tod_rubble_x", 2], ["cl_tod_spire_x", 1]], "name": "Burnt bluff", "look": "Rock baked black and glassy on the side that faced the flash.", "low_name": "Fallen rock", "low_look": "Split blocks, glazed on one side. Nothing grows between them."}
+ },
+ "biomes": {
+  "default": {"close": 0.4, "rear": [["trees", 2], ["fence_wood", 1]], "front": [["trees", 2], ["fence_wood", 1]]},
+  "mountains": {"close": 0.9, "rear": [["alp", 1]], "front": [["trees", 3], ["water", 1]]},
+  "forest": {"close": 0.65, "rear": [["moss", 3], ["blocks", 2], ["trees", 1]], "front": [["trees", 4], ["fence_wood", 1], ["water", 1]]},
+  "plains": {"close": 0.45, "rear": [["slope", 3], ["blocks", 1], ["trees", 1]], "front": [["fence_wood", 3], ["trees", 2], ["water", 1]]},
+  "orchard": {"close": 0.5, "rear": [["slope", 2], ["moss", 1], ["trees", 1]], "front": [["fence_wood", 4], ["trees", 1]]},
+  "wasteland": {"close": 0.55, "rear": [["oed", 4], ["fence_chain", 1]], "front": [["low:oed", 3], ["fence_chain", 2]]},
+  "heath": {"close": 0.45, "rear": [["oed", 3], ["trees", 1]], "front": [["low:oed", 2], ["fence_wood", 2]]},
+  "deadzone": {"close": 0.6, "rear": [["tod", 4], ["fence_chain", 1]], "front": [["low:tod", 3], ["fence_chain", 1]]},
+  "ruins": {"close": 0.4, "rear": [["fence_chain", 1]], "front": [["fence_chain", 1]]},
+  "overgrown": {"close": 0.45, "rear": [["moss", 1], ["fence_chain", 2], ["trees", 1]], "front": [["fence_chain", 2], ["trees", 2]]},
+  "swamp": {"close": 0.5, "rear": [["trees", 3], ["blocks", 1]], "front": [["water", 3], ["trees", 2]]},
+  "coast": {"close": 0.5, "rear": [["oed", 2], ["trees", 1]], "front": [["water", 3], ["fence_wood", 1]]}
+ }
+}

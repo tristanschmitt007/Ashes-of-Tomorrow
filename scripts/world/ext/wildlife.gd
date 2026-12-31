@@ -298,6 +298,9 @@ func _deer_tick(a, fighting: bool) -> void:
 				if th != null and map.hex_dist(a.hex, th) <= 3 and _now >= float(st["plan"]): _bolt(a, st, th, false)
 				return
 			if th != null: _bolt(a, st, th, false)
+			elif _now < float(st.get("run_until", 0.0)):
+				# halted in the middle of its flight (the start of a fight stops everybody on the map): it runs on from the noise
+				if _now >= float(st["plan"]): _bolt(a, st, st.get("run_from", st["spook_from"]), false)
 			else:
 				st["mode"] = "alert"
 				st["until"] = _now + randf_range(3.0, 6.0)
@@ -368,7 +371,7 @@ func _bolt(a, st: Dictionary, from: Vector2i, lead: bool) -> void:
 			var want: Vector2 = here + away.rotated(ang) * reach
 			var t := MapView.hex_at(want)
 			if not map.inside(t):
-				if _at_edge(a.hex) and absf(ang) < 0.5 and not hounded:
+				if _at_edge(a.hex) and absf(ang) < 0.5 and not hounded and _way_out(a.hex, t):
 					_remove(a, true)                       # over the edge of the map and away
 					return
 				t = Vector2i(clampi(t.x, 1, int(map.w) - 2), clampi(t.y, 1, int(map.h) - 2))
@@ -382,6 +385,7 @@ func _bolt(a, st: Dictionary, from: Vector2i, lead: bool) -> void:
 			best = p
 			break
 		if not best.is_empty(): break
+	if best.is_empty(): best = _flood_away(a, from)    # out of a pocket whose only opening faces the danger
 	if best.is_empty():
 		# no clear run in any direction (thicket, the edge of the map): step by step, every step away from the danger
 		var cur: Vector2i = a.hex
@@ -409,8 +413,49 @@ func _bolt(a, st: Dictionary, from: Vector2i, lead: bool) -> void:
 			so["spook_at"] = _now + randf_range(0.1, 0.5)
 			so["spook_from"] = from
 
+func _flood_away(a, from: Vector2i) -> Array:
+	## The way to the walkable hex furthest from the danger within 16 steps that never comes closer than two hexes to
+	## it: a deer in a thicket that opens only towards the hunter breaks out sideways instead of standing still.
+	var start: Vector2i = a.hex
+	var prev := {start: start}
+	var depth := {start: 0}
+	var q: Array = [start]
+	var far: Vector2i = start
+	var far_d: int = map.hex_dist(start, from)
+	var i := 0
+	while i < q.size():
+		var cur: Vector2i = q[i]
+		i += 1
+		if int(depth[cur]) >= 16: continue
+		for nb in MapView.neighbors(cur):
+			if prev.has(nb) or not map.inside(nb) or map.is_blocked(nb) or map.occ.has(nb): continue
+			var dn: int = map.hex_dist(nb, from)
+			if dn < 2: continue
+			prev[nb] = cur
+			depth[nb] = int(depth[cur]) + 1
+			q.append(nb)
+			if dn > far_d: far_d = dn; far = nb
+	if far == start or far_d < map.hex_dist(start, from) + 3: return []
+	var path: Array = []
+	var c: Vector2i = far
+	while c != start:
+		path.push_front(c)
+		c = prev[c]
+	return path
+
 func _at_edge(h: Vector2i) -> bool:
 	return h.x <= 2 or h.y <= 2 or h.x >= int(map.w) - 3 or h.y >= int(map.h) - 3
+
+func _way_out(h: Vector2i, beyond: Vector2i) -> bool:
+	## Can an animal at h leave the map towards `beyond`? Not through rock, a fence or water that closes that edge
+	## (scripts/systems/borders.gd): there it has to turn and run along the border.
+	var shut: Dictionary = (map.def.get("border", {}) as Dictionary).get("closed", {})
+	if shut.is_empty(): return true
+	if beyond.y < 0 and h.y <= 2 and shut.has("n"): return false
+	if beyond.x < 0 and h.x <= 2 and shut.has("w"): return false
+	if beyond.y >= int(map.h) and h.y >= int(map.h) - 3 and shut.has("s"): return false
+	if beyond.x >= int(map.w) and h.x >= int(map.w) - 3 and shut.has("e"): return false
+	return true
 
 func scare(from: Vector2i, radius := 30) -> void:
 	## A loud noise (a shot): every deer within the radius runs from it.
@@ -418,6 +463,8 @@ func scare(from: Vector2i, radius := 30) -> void:
 		if not _alive(a) or map.hex_dist(a.hex, from) > radius: continue
 		if map.combat.active and (map.combat.order as Array).has(a): continue
 		var st := _state(a)
+		st["run_from"] = from                          # a shot is not forgotten after the first leap: a doe that the start of
+		st["run_until"] = _now + 4.0                   # a fight halts in mid-flight runs on (_deer_tick, "flee")
 		if String(st["mode"]) == "flee" and a.moving: continue
 		st["spook_at"] = _now + randf_range(0.0, 0.35)
 		st["spook_from"] = from

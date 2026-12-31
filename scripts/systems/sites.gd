@@ -16,6 +16,7 @@ extends RefCounted
 
 const MapGen = preload("res://scripts/systems/mapgen.gd")
 const Buildings = preload("res://scripts/systems/buildings.gd")      # A40: Tristan's 3D building shells (data/buildings.json)
+const Borders = preload("res://scripts/systems/borders.gd")
 const Placement = preload("res://scripts/systems/placement.gd")      # A40: placement rules for generated places
 const DUNGEN := "res://scripts/systems/dungen.gd"
 const WALL_CH := {"concrete": "C", "brick": "B", "scrap": "S", "plaster": "P", "bunker": "K", "wood": "W", "rock": "R"}
@@ -154,6 +155,7 @@ static func build(loc_id: String) -> Dictionary:
 		def["id"] = map_id(loc_id)
 		def["loc"] = loc_id
 		last_attempt = attempt
+		Borders.for_site(def, seed_of(loc_id, 77), biome(c))      # rock, fences and trees close the edges nothing leads out of
 		# placement rules (scripts/systems/placement.gd): no tree against a house wall or in front of a sign, benches and
 		# lamps where they make sense. If carrying a bench somewhere cuts a way off, only the plants are tidied.
 		var before: Array = (def.get("props", []) as Array).duplicate(true)
@@ -820,6 +822,14 @@ class B extends RefCounted:
 				{"x": 0, "y": 1, "w": 1, "h": h - 2, "to": "world"}, {"x": w - 1, "y": 1, "w": 1, "h": h - 2, "to": "world"}],
 			"spawns": spawns, "triggers": triggers}, true)
 		if triggers.is_empty(): def.erase("triggers")
+		if def.get("outdoor", false):                    # for scripts/systems/borders.gd: an edge with a road or a kept yard on it stays a way out
+			var busy := {"n": false, "e": false, "s": false, "w": false}
+			for t in keep:
+				if t.y <= 1: busy["n"] = true
+				if t.x <= 1: busy["w"] = true
+				if t.y >= h - 2: busy["s"] = true
+				if t.x >= w - 2: busy["e"] = true
+			def["edge_busy"] = busy
 		for z in zones:                                  # A40: building shells need their map extension (scripts/world/ext/shells.gd)
 			if String(z.get("roof", "")).begins_with("tb_"):
 				Buildings.hook(def)
@@ -1637,8 +1647,10 @@ static func _gen_camp(loc_id: String, c: Dictionary, attempt: int) -> Dictionary
 	var enc := {"title": String(c.get("name", "Camp")), "kind": "hostile" if hostile else "neutral", "danger": danger, "actors": who}
 	if not hostile: enc["team"] = "s_" + loc_id
 	if c.has("biome"): enc["biome"] = c["biome"]
+	enc["no_border"] = true                             # the camp is laid out first; Borders.for_site() closes edges afterwards
 	var def: Dictionary = MapGen.wilderness(seed_of(loc_id, attempt), String(c.get("region", "")), enc)
 	if def.is_empty() or not def.has("floor"): return {}
+	var road_edges: Array = def.get("road_edges", [])
 	var focus := Vector2i(int(def.get("focus", [22, 22])[0]), int(def.get("focus", [22, 22])[1]))
 	var sp := Vector2i(int(def["spawns"]["default"][0]), int(def["spawns"]["default"][1]))
 	var meta := {}
@@ -1681,7 +1693,10 @@ static func _gen_camp(loc_id: String, c: Dictionary, attempt: int) -> Dictionary
 				var hut := _tb_at(b, hid, hr.position.x, hr.position.y, "hut", "", {"open": b.rng.randf() < 0.5})
 				if not hut.is_empty(): _furnish(b, hut, danger, 1.0)
 				break
-	return b.to_def(meta)
+	var out := b.to_def(meta)
+	if out.has("edge_busy"):
+		for e in road_edges: out["edge_busy"][e] = true    # the road through the camp runs on at both ends
+	return out
 
 # ================================================================ farms (A40)
 static func _gen_farm(loc_id: String, c: Dictionary, attempt: int) -> Dictionary:
@@ -2055,10 +2070,18 @@ static func _gen_park(loc_id: String, c: Dictionary, attempt: int, bare: bool) -
 	return b.to_def(_meta(c, bio, {"spawn_face": 4}))
 
 # ================================================================ entrances to what lies below
+static func entrance_props(c: Dictionary) -> Array:
+	## What the way down may be, best first: the place's own "entrance", then what its theme uses in this kind of
+	## country (themes.<id>.entrance_by_biome: a blast door in the rock in the mountains, an overgrown bunker in green
+	## hill country, a freestanding one on flat and built-up land), then the theme's default and plain hatches.
+	var th: Dictionary = DB.sites["themes"][theme_of(c)]
+	return [String(c.get("entrance", "")), String((th.get("entrance_by_biome", {}) as Dictionary).get(biome_id(c), "")), String(th.get("entrance", "")),
+		"w_ground_hatch", "t_bunker", "hatch_closed"]
+
 static func _entrance(b: B, c: Dictionary, loc_id: String, x1: int, cy: int) -> Vector2i:
 	## The way down, its opening on the +x side at column x1. Returns the tile in front of it (spawn "entrance").
 	var th := theme_of(c)
-	var want: Array = [String(c.get("entrance", "")), String(DB.sites["themes"][th].get("entrance", "")), "w_ground_hatch", "t_bunker", "hatch_closed"]
+	var want: Array = entrance_props(c)
 	var nm := b.first(want)
 	var sz := b.size(nm, 0)
 	var x := x1 - sz.x
@@ -2069,10 +2092,18 @@ static func _entrance(b: B, c: Dictionary, loc_id: String, x1: int, cy: int) -> 
 	b.keep[front] = true
 	b.keep[front + Vector2i(1, 0)] = true
 	var pd := b.put(nm, x, y, 0, {"to": "map:%s:from_up" % map_id(loc_id, 1)}, true)
+	if pd.is_empty() and nm.begins_with("bunker_gate") and x >= 0 and b.inb(x, y) and b.inb(x + sz.x - 1, y + sz.y - 1):
+		# a door in the rock face stands on the edge rows themselves, where nothing else may
+		pd = {"prop": nm, "x": x, "y": y, "to": "map:%s:from_up" % map_id(loc_id, 1)}
+		b.raw(pd)
 	if pd.is_empty():
 		pd = {"prop": "hatch_closed", "x": x1 - 1, "y": cy, "flat": true, "to": "map:%s:from_up" % map_id(loc_id, 1), "name": "Way down"}
 		b.props.append(pd)
 	if not DB.props.get(String(pd["prop"]), {}).has("name"): pd["name"] = "Way down"
+	var num := int(c.get("number", 0))
+	if num > 0:                                          # every bunker has its number, painted large on the door (scripts/world/ext/doorsigns.gd)
+		pd["number"] = num
+		pd["name"] = "%s %02d" % [String(DB.props.get(String(pd["prop"]), {}).get("name", "Bunker door")), num]
 	b.spawns["entrance"] = [front.x + 1, front.y]
 	return front
 
@@ -2088,9 +2119,13 @@ static func _gen_entrance(loc_id: String, c: Dictionary, attempt: int, bare: boo
 	var cy := H / 2
 	var cx := W / 2 - 3
 	var path := String(bio["path"])
-	var nm := b.first([String(c.get("entrance", "")), String(DB.sites["themes"][th].get("entrance", "")), "w_ground_hatch", "t_bunker", "hatch_closed"])
+	var nm := b.first(entrance_props(c))
 	var urban: bool = nm.begins_with("w_tunnel") or th == "metro" or th == "sewer"
 	var rocky: bool = nm.begins_with("w_mine") or th == "cave" or th == "mine"
+	# a blast door in a rock face: the rock is the west edge of the map (scripts/systems/borders.gd), the door stands
+	# in it with its back on the edge row, and the forecourt is fenced on the three other sides
+	var cliff: bool = nm.begins_with("bunker_gate") and not urban and not rocky
+	if cliff: cx = b.size(nm, 0).x
 	b.road([Vector2i(cx, cy), Vector2i(W - 1, cy)], _floor("asphalt", path) if urban else path, 3 if urban else 2)
 	if rocky:
 		# a rock face behind the mouth of the mine
@@ -2131,7 +2166,10 @@ static func _gen_entrance(loc_id: String, c: Dictionary, attempt: int, bare: boo
 		# a fenced compound: gate towards the road, a guard hut, cover in front of the door
 		var gaps := {}
 		for k in [-1, 0, 1]: gaps[Vector2i(cx + 11, cy + k)] = true
-		b.yard(cx - 9, cy - 9, 21, 19, "fence_chain", gaps)
+		if cliff:
+			b.fence(1, cy - 9, cx + 11, cy - 9, "fence_chain", gaps); b.fence(1, cy + 9, cx + 11, cy + 9, "fence_chain", gaps)
+			b.fence(cx + 11, cy - 8, cx + 11, cy + 8, "fence_chain", gaps)
+		else: b.yard(cx - 9, cy - 9, 21, 19, "fence_chain", gaps)
 		b.put("sandbags", front.x + 3, front.y - 3); b.put("sandbags", front.x + 3, front.y + 3)
 		b.put(["w_warning_post", "sign_post"], front.x + 1, front.y - 2, 0, {}, true); b.put(["w_warning_post", "sign_post"], front.x + 1, front.y + 2, 0, {}, true)
 		b.put(["sign_radiation", "sign_shelter", "sign_post"], cx + 13, cy + 2, 0, {"name": String(c.get("name", "Sign"))})
@@ -2147,10 +2185,13 @@ static func _gen_entrance(loc_id: String, c: Dictionary, attempt: int, bare: boo
 	if danger >= 2:
 		var foes := _foes(c, b.rng, 1)
 		for g in foes: _group(b, g, Vector2i(cx + 6, cy + 9))
-	if not bare: _wild(b, bio, Rect2i(cx - 2, cy - 4, 10, 9))
+	# in front of a door in the rock nothing tall grows: the door and its number stay in view
+	if not bare: _wild(b, bio, Rect2i(0, cy - 5, cx + 12, 16) if cliff else Rect2i(cx - 2, cy - 4, 10, 9))
 	b.spawns["default"] = [W - 3, cy]
 	b.prune(Vector2i(W - 3, cy))
-	return b.to_def(_meta(c, bio, {"spawn_face": 4}))
+	var meta := {"spawn_face": 4}
+	if cliff: meta["border_force"] = {"w": Borders.rock_of(String(bio["id"]))}
+	return b.to_def(_meta(c, bio, meta))
 
 # ================================================================ facility grounds
 static func _gen_facility(loc_id: String, c: Dictionary, attempt: int, bare: bool) -> Dictionary:

@@ -71,10 +71,12 @@ func _validate(tag: String, def: Dictionary, enc: Dictionary) -> void:
 		for dy in size.y:
 			for dx in size.x:
 				var t := Vector2i(int(pd["x"]) + dx, int(pd["y"]) + dy)
-				if t.x < 0 or t.y < 0 or t.x >= w or t.y >= h: _fail(tag, "prop %s outside the map" % pd["prop"]); continue
+				if t.x < 0 or t.y < 0 or t.x >= w or t.y >= h:
+					if not pd.get("border", false): _fail(tag, "prop %s outside the map" % pd["prop"])      # rock of a closed edge stands outside, its foot on the edge row
+					continue
 				if prop_tiles.has(t): _fail(tag, "props overlap at %s (%s, %s)" % [t, pd["prop"], prop_tiles[t]])
 				prop_tiles[t] = pd["prop"]
-				if blocked[t.y * w + t.x] == 1 and solid: _fail(tag, "prop %s on a blocked tile %s" % [pd["prop"], t])
+				if blocked[t.y * w + t.x] == 1 and solid and not pd.get("border", false): _fail(tag, "prop %s on a blocked tile %s" % [pd["prop"], t])
 		if pd.has("container") and not DB.loot.has(pd["container"].get("loot", "")): _fail(tag, "container loot table missing")
 	for pd in def.get("props", []):
 		if not man.has(pd.get("prop", "")): continue
@@ -115,7 +117,12 @@ func _validate(tag: String, def: Dictionary, enc: Dictionary) -> void:
 		if int(e["x"]) == 0 and int(e["h"]) > 1: edges[2] = true
 		if int(e["x"]) == w - 1: edges[3] = true
 		if Rect2i(int(e["x"]), int(e["y"]), int(e["w"]), int(e["h"])).has_point(spawn): _fail(tag, "spawn stands on an exit")
-	if edges.has(false): _fail(tag, "not all four edges have exits")
+	# an edge is a way out unless a border closes it (scripts/systems/borders.gd); at least the road's two edges are open
+	var shut: Dictionary = (def.get("border", {}) as Dictionary).get("closed", {})
+	var names := ["n", "s", "w", "e"]
+	for i in 4:
+		if edges[i] == shut.has(names[i]): _fail(tag, "edge %s: exit %s, border %s" % [names[i], edges[i], shut.get(names[i], "none")])
+	if shut.size() > 2: _fail(tag, "more than two edges closed")
 	for pd in def.get("props", []):
 		if pd.has("container"):
 			var near := false
@@ -268,7 +275,10 @@ func _ready() -> void:
 		var first: Dictionary = def["actors"][0]
 		var path := m.find_path(m.player.hex, Vector2i(int(first["x"]), int(first["y"])), m.player, 1)
 		if path.is_empty(): _fail("mapview", "no path from the player to the caravan")
-		for edge in [Vector2i(0, 20), Vector2i(43, 20), Vector2i(20, 0), Vector2i(20, 43)]:
+		var shut2: Dictionary = (def.get("border", {}) as Dictionary).get("closed", {})
+		for ek in {"w": Vector2i(0, 20), "e": Vector2i(43, 20), "n": Vector2i(20, 0), "s": Vector2i(20, 43)}:
+			if shut2.has(ek): continue                  # a closed edge is no way out
+			var edge: Vector2i = {"w": Vector2i(0, 20), "e": Vector2i(43, 20), "n": Vector2i(20, 0), "s": Vector2i(20, 43)}[ek]
 			if m.find_path(m.player.hex, m.free_hex_near(edge), m.player).is_empty(): _fail("mapview", "no path to edge %s" % edge)
 		print("mapview: %d actors, path to caravan %d hexes, props %d, weather %s" % [others, path.size(), m.props.size(), m.weather])
 		# a hostile map: the pack must be hostile in the engine

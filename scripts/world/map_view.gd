@@ -188,7 +188,7 @@ func _a39_prefetch(saved: Dictionary) -> void:
 
 ## Map extensions: every script res://scripts/world/ext/<name>.gd (extends Node) is added as a child named <name>
 ## after the map is built and gets attach(map) called. Order as listed. A missing file is skipped.
-const EXT := ["caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife"]      # caravans first: no grass grows through a trader's cart
+const EXT := ["caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns"]      # caravans first: no grass grows through a trader's cart
 var ext := {}
 func _load_ext() -> void:
 	for n in EXT:
@@ -438,6 +438,7 @@ func _add_prop(pd: Dictionary) -> void:
 		else:
 			var k := float(me.get("s", 1))
 			var tl := w2s(x + size.x * 0.5, y + size.y * 0.5) - Vector2(me["anchor"][0], me["anchor"][1])
+			if pd.has("lift"): tl.y -= float(pd["lift"]) * 58.8       # an upper tier of a rock wall (scripts/systems/borders.gd)
 			if Facing.base(String(pd.get("prop", ""))) != "" and not (pd.has("state_sprite") and pd.get("used", false)):
 				# a cupboard stands against its wall, not in the middle of its tile with a gap behind it
 				var push: Vector2 = Facing.push(Facing.base(String(pd["prop"])), name, x, y, man, func(tx: int, ty: int) -> bool: return _wall_mat(tx, ty) != "")

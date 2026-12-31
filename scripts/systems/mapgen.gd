@@ -9,6 +9,8 @@ extends RefCounted
 ## so two consecutive encounters must never share an id. prepare() takes care of that and drops stale wilderness maps.
 
 const Placement = preload("res://scripts/systems/placement.gd")
+const Borders = preload("res://scripts/systems/borders.gd")
+const EDGE_ID := ["n", "e", "s", "w"]          # edge numbers of this file (0 north, 1 east, 2 south, 3 west) as border ids
 const W := 44
 const H := 44
 const FLOORS := ["dirt", "grass_dry", "mud", "ash", "sand", "rubble", "rock", "gravel", "asphalt", "concrete", "concrete_cracked", "tiles_clinic",
@@ -193,9 +195,15 @@ static func _build(rng_seed: int, region_id: String, enc: Dictionary, bare: bool
 	road.append_array(_trail(rng, Vector2(gate), Vector2(spawn), 0.0))
 	road.append_array(_trail(rng, Vector2(spawn), Vector2(mid), 3.0))
 	road.append_array(_trail(rng, Vector2(mid), Vector2(far), 4.0))
+	# --- borders (scripts/systems/borders.gd): the old road needs its two edges, the other two may be closed by rock,
+	# a fence, a line of trees or water. A footpath only leads to an edge that is a way out.
+	# enc.no_border: the caller builds on this map and closes its edges itself afterwards (camps, Sites._gen_camp)
+	var bplan: Dictionary = {} if bool(enc.get("no_border", false)) else Borders.plan(rng_seed, biome_id, [EDGE_ID[edge], EDGE_ID[(edge + 2) % 4]], true)
 	var paths: Array = []
-	paths.append_array(_trail(rng, Vector2(mid), Vector2(side_a), 4.0))
-	paths.append_array(_trail(rng, Vector2(mid), Vector2(side_b), 4.0))
+	var path_a: Array = _trail(rng, Vector2(mid), Vector2(side_a), 4.0)
+	var path_b: Array = _trail(rng, Vector2(mid), Vector2(side_b), 4.0)
+	if not bplan.has("w" if edge % 2 == 0 else "n"): paths.append_array(path_a)
+	if not bplan.has("e" if edge % 2 == 0 else "s"): paths.append_array(path_b)
 	for t in road: keep[t] = true
 	for t in paths: keep[t] = true
 	for dy in range(-2, 3):
@@ -239,6 +247,13 @@ static func _build(rng_seed: int, region_id: String, enc: Dictionary, bare: bool
 		for y in H:
 			for x in W:
 				if not keep.has(Vector2i(x, y)) and noise[2].get_noise_2d(x, y) > pth: fl[y][x] = pool
+	for be in bplan:                                # a closed edge of water: a shore three to six tiles deep
+		if String(bplan[be]) != "water": continue
+		for i in W:
+			var deep := 3 + int(round((noise[1].get_noise_2d(i * 1.7, 40.0) + 1.0) * 1.5))
+			for d in deep:
+				var wt: Vector2i = {"n": Vector2i(i, d), "s": Vector2i(i, H - 1 - d), "w": Vector2i(d, i), "e": Vector2i(W - 1 - d, i)}[be]
+				if not keep.has(wt): fl[wt.y][wt.x] = "water"
 	var track: String = B["track"] if ["asphalt", "asphalt_overgrown"].has(String(B["track"])) else String(BD.get("path", B["track"]))
 	for t in road:                                  # a worn double track with gaps
 		for o in [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 1)]:
@@ -341,6 +356,7 @@ static func _build(rng_seed: int, region_id: String, enc: Dictionary, bare: bool
 	var reach := flood(blocked, spawn)
 	var ok := reach.has(spawn)
 	for e in 4:
+		if bplan.has(EDGE_ID[e]): continue           # a closed edge is no way out
 		var hit := false
 		for i in W:
 			var t := [Vector2i(i, 0), Vector2i(W - 1, i), Vector2i(i, H - 1), Vector2i(0, i)][e] as Vector2i
@@ -412,13 +428,16 @@ static func _build(rng_seed: int, region_id: String, enc: Dictionary, bare: bool
 		wrows.append(".".repeat(W))
 	var weather: Array = region.get("weather", BD.get("weather", ["overcast", "overcast", "clear", "ash", "fog", "rain"]))
 	if enc.has("biome") and BD.has("weather"): weather = BD["weather"]      # a place with its own biome has that biome's weather
-	return {"ok": ok, "id": "wild_%d" % (rng_seed & 0x7fffffff), "name": String(enc.get("title", "Wilderness")), "w": W, "h": H, "outdoor": true, "music": "wasteland", "amb": "wind",
+	var out := {"ok": ok, "id": "wild_%d" % (rng_seed & 0x7fffffff), "name": String(enc.get("title", "Wilderness")), "w": W, "h": H, "outdoor": true, "music": "wasteland", "amb": "wind",
 		"region": region_id, "weather": weather.duplicate(), "spawn_face": [2, 4, 6, 0][edge], "generated": true, "seed": rng_seed, "biome": biome_id,
 		"kind": kind, "focus": [focus.x, focus.y], "campfire": fire, "missing_actors": missing,
 		"floor_key": floor_key, "floor": rows, "wall_key": wall_key, "walls": wrows, "zones": [], "props": props, "actors": actors,
 		"exits": [{"x": 0, "y": 0, "w": W, "h": 1, "to": "world", "name": "North"}, {"x": 0, "y": H - 1, "w": W, "h": 1, "to": "world", "name": "South"},
 			{"x": 0, "y": 1, "w": 1, "h": H - 2, "to": "world", "name": "West"}, {"x": W - 1, "y": 1, "w": 1, "h": H - 2, "to": "world", "name": "East"}],
 		"spawns": {"default": [spawn.x, spawn.y]}, "triggers": []}
+	out["road_edges"] = [EDGE_ID[edge], EDGE_ID[(edge + 2) % 4]]      # the two edges the road leaves by: they never close
+	Borders.apply(out, bplan, rng_seed, BD)
+	return out
 
 # ---------------------------------------------------------------- prop placement
 static func _free_tile(ctx: Dictionary, t: Vector2i) -> bool:
