@@ -895,9 +895,10 @@ func _update_ambient(instant := false) -> void:
 		col = night.lerp(day, dl)
 		if dl > 0.02 and dl < 0.98: col = col.lerp(warm, sin(dl * PI) * 0.45)
 		if ext.has("sky"): col = col * ext["sky"].tint * ext["sky"].glare(dl)
+		var noon := smoothstep(8.0, 11.0, hr) * (1.0 - smoothstep(15.0, 18.5, hr))      # around noon it is bright enough to see far, also under clouds
+		col *= clampf(1.12 / maxf(0.1, col.get_luminance()), 1.0, 1.0 + 0.38 * noon)
 		nf = clampf(1.0 - dl * 0.9, 0.1, 1.0)
 		nf = maxf(nf, float(DB.weather(weather).get("lamps", 0.0)))
-		var _unused := hr
 	else:
 		var am = def.get("ambient", [0.3, 0.32, 0.34])
 		col = Color(am[0], am[1], am[2])

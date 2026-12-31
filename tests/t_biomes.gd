@@ -251,9 +251,17 @@ func _map() -> void:
 	var amb = m.ext["ambient"]
 	ok(amb.biome_id == "plains" and Ambient.biome_of(m.def) == "plains", "it knows the biome of the map")
 	m.set_weather("clear")
-	await get_tree().process_frame
+	var clock: int = G.state["time"]
+	G.state["time"] = int(clock / 1440) * 1440 + 13 * 60
+	m._update_ambient(true)
+	var noon: float = m._modulate.color.get_luminance()
+	G.state["time"] = int(clock / 1440) * 1440 + 8 * 60      # (full daylight, and not yet the brighter hours around noon)
+	m._update_ambient(true)
 	var base := Color(0.93, 0.9, 0.84)
+	ok(noon > m._modulate.color.get_luminance() * 1.1, "noon is brighter than the morning")
 	ok(m._modulate.color.is_equal_approx(amb.grade(base)) and not m._modulate.color.is_equal_approx(base), "daylight carries the biome tint %s" % m._modulate.color.to_html(false))
+	G.state["time"] = clock
+	m._update_ambient(true)
 	amb._refresh()
 	ok(_particle_nodes(amb) == 1, "pollen drifts over the plains at noon")
 	var seen := {}

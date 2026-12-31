@@ -42,7 +42,7 @@ def _bank(S, kind):
     S.pipe([(-W/2+.1, .1, H+.27), (W/2-.1, .1, H+.27)], .055, metal('#6f7f86', .3)); S.pipe([(-W/2+.1, -.12, H+.24), (W/2-.1, -.12, H+.24)], .032, steel('#8d8f88'))
     for x in (-1.1, 0, 1.1): S.box(x, 0, H+.15, .07, .40, .20, metal('#33383a', .3)); torus(S, x+.3, .1, H+.27, .062, .012, brass(), 'x', 20, 6)
     S.box(-.98, -.43, H+.035, .62, .02, .10, metal('#23282a', .1), bevel=.004); S.text(-.98, -.444, H+.083, {'a': 'A 001-108', 'b': 'A 109-216'}[kind], .072, matte('#c9c3a6'), depth=.002)
-    for i in range(26): x = S.r.uniform(-1.42, 1.42); S.rock(x, -.425+S.r.uniform(-.02, .02), 0, S.r.uniform(.06, .20), S.r.uniform(.04, .08), S.r.uniform(.010, .024), _frost(), 3, .4, False)
+    for i in range(7): x = S.r.uniform(-1.35, 1.35); S.rock(x, -.43+S.r.uniform(-.01, .01), 0, S.r.uniform(.03, .08), S.r.uniform(.02, .035), S.r.uniform(.008, .016), _frost(), 3, .4, False)      # (a few crumbs: a whole row looked like a cut edge)
 @prop(3, 1)
 def rg_drawers(S): _bank(S, 'a')
 @prop(3, 1)

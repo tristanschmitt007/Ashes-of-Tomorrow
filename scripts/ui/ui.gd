@@ -264,6 +264,12 @@ func make_window(title_text: String, size: Vector2, on_close = null) -> Dictiona
 	var v := vbox(6)
 	fr.add_child(v)
 	var head := hbox(10)
+	var edge := StyleBoxEmpty.new()
+	edge.content_margin_left = 10                          # (the title does not stick to the frame)
+	var strip := PanelContainer.new()
+	strip.add_theme_stylebox_override("panel", edge)
+	strip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	strip.add_child(head)
 	var ttl := title(title_text, 22)
 	ttl.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	head.add_child(ttl)      # the title stays the first child of the header: windows look it up there
@@ -276,7 +282,7 @@ func make_window(title_text: String, size: Vector2, on_close = null) -> Dictiona
 	for sn in ["normal", "hover", "pressed", "disabled"]: x.add_theme_stylebox_override(sn, sb("button_" + sn, 12, 3))
 	x.custom_minimum_size = Vector2(84, 30)
 	head.add_child(x)
-	v.add_child(head)
+	v.add_child(strip)
 	var body := screen(12)
 	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(body)

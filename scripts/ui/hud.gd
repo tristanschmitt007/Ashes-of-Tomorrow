@@ -126,6 +126,10 @@ func _ready() -> void:
 	add_child(_mut_bar)
 	# --- top-left clock
 	var cp := UI.screen(8)
+	var cs: StyleBox = cp.get_theme_stylebox("panel").duplicate()      # the frame of the picture is wide at the sides
+	cs.content_margin_left = 16
+	cs.content_margin_right = 16
+	cp.add_theme_stylebox_override("panel", cs)
 	cp.position = Vector2(12, 10)
 	_clock = UI.label("", 15)
 	_clock.mouse_filter = Control.MOUSE_FILTER_PASS      # its tooltip says what the weather does
