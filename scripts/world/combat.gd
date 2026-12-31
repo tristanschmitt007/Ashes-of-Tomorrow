@@ -624,6 +624,11 @@ func _provoke(tgt: Actor) -> void:
 			order.append(a)
 
 func _tracer(att: Actor, tgt: Actor, w: Dictionary) -> void:
+	var fire = map.ext.get("fire")
+	if fire != null and String(w.get("dtype", "")) == "fire" and (w.get("flags", []) as Array).has("close"):
+		# a flamethrower shoots no line but a jet of fire (ext/fire.gd)
+		fire.jet(att.position + (att.muzzle() * att.scale if att.hand_model() != "" else Vector2(0, -62)), tgt.position + Vector2(0, -50))
+		return
 	var l := Line2D.new()
 	l.width = 2.0
 	var energy: bool = w["dtype"] == "energy" or w["dtype"] == "electric"
@@ -653,6 +658,8 @@ func _blast(att: Actor, center: Vector2i, w: Dictionary) -> void:
 	Audio.sfx("explosion")
 	map._shake = 9.0
 	map.flash_light(MapView.hex_pos(center) + Vector2(0, -30), Color(1.0, 0.7, 0.4), 0.35)
+	if String(w.get("dtype", "")) == "fire" and map.ext.get("fire") != null:
+		map.ext["fire"].ignite(center, 1 if int(w.get("blast", 1)) >= 1 else 0)      # a fire bottle: the ground goes on burning
 	for o in map.actors:
 		if o.dead: continue
 		var d := MapView.hex_dist(o.hex, center)

@@ -588,3 +588,27 @@ fights; fights count hexes and action points as before.
   (measured in `t_ground`, which fails above 2.5 s).
 - **Open.** The ground is flat: no slopes, no height. Never looked at on a graphics card, only in software rendering.
   The maps made by hand were not redrawn for it; where they hold single odd tiles those no longer show.
+
+## 18. Fire
+
+- **Flames are data.** A prop kind with `"fire": {"z", "size", "smoke", "sparks", "flame"}` in `data/props.json` gets a
+  moving flame from the map extension `scripts/world/ext/fire.gd`; its own picture shows only wood, embers and stones
+  (`tools/art_env_props_b.py`). A single prop with `"lit": false` is cold; the kind `campfire_out` is a dead fire.
+  Kinds with a painted flame left in them must not get `"fire"`, or there are two.
+- **The frames** (`assets/fx/flame.webp`, `flame_low.webp`, `smoke.webp`, `ember.png`) come from `tools/art_fire.py`: a small gas simulation, coloured by heat and stored premultiplied, so that
+  the bright parts add light and the sooty parts cover. The same tool writes the two portraits of the fire's dialogue.
+- **The player's own fire.** Item `wood`, USE, calls `campfire_build()`: three pieces, ten minutes, a free hex beside the
+  player, not in a fight, not on wood, carpet or water. It is a dynamic prop (`"dyn": true, "camp": true`, `"fuel"`: the
+  minute of game time at which it goes out) and is saved with the map. Options of its dialogue (`data/dialogues/generic.json`
+  "campfire"): cook, rest, add wood, put out, light again, clear away; `fire_state()` tells which apply. Fires that belong
+  to a map burn for ever and can only be cooked and rested at.
+- **Burning ground.** `ext["fire"].ignite(hex, radius, rounds)`; `Combat._blast` calls it for weapons with `dtype` "fire"
+  (fire bottles). It burns three rounds of a fight, or six seconds a round outside one; who stands in it gets the status
+  `burning`, machines do not. Path finding weighs such hexes nine times (`Pathing.FIRE_W`): walked round unless that is
+  far longer. Water does not burn.
+- **Figures and flamethrowers.** Every figure with the status `burning` carries flames. A weapon with `dtype` "fire" and
+  the flag `close` shoots a jet (`jet(from, to)`) instead of a tracer.
+- **Plants** keep one tile away from a fire (`flora.gd`).
+- **Open.** No sound of its own for a crackling fire beyond the ambience; the cooking pot (`cooking_pot`) still has its
+  small painted flame; a direct hit with a fire weapon can still set a machine burning (an older combat rule); flames
+  were only looked at in software rendering.

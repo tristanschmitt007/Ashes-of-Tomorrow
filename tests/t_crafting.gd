@@ -80,6 +80,7 @@ func _ready() -> void:
 		G.add_item(G.player, G.make_item(id, 1))
 		var before := n_of(id)
 		ok(G.use_item(G.player, _inst(id)), "use_item works for " + id)
+		if d.has("use") and bool(d["use"].get("keep", false)): continue      # takes what it needs itself (wood: campfire_build(), tests/t_fire.gd)
 		if d.has("use") and not String(d["use"].get("do", [""])[0]).begins_with("repair("): ok(n_of(id) == before - 1, "%s is consumed when used" % id)
 		used += 1
 	ok(G.flag("read_book_surgery") and int(G.player["skill_pts"].get("medicine", 0)) >= 4, "reading a skill book trains the skill once")

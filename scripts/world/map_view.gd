@@ -190,7 +190,7 @@ func _a39_prefetch(saved: Dictionary) -> void:
 
 ## Map extensions: every script res://scripts/world/ext/<name>.gd (extends Node) is added as a child named <name>
 ## after the map is built and gets attach(map) called. Order as listed. A missing file is skipped.
-const EXT := ["caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove"]      # caravans first: no grass grows through a trader's cart
+const EXT := ["caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire"]      # caravans first: no grass grows through a trader's cart
 var ext := {}
 func _load_ext() -> void:
 	for n in EXT:
@@ -390,7 +390,11 @@ func _build_props(saved: Dictionary) -> void:
 		_add_prop(pd)
 	for pid in sp.keys():                       # bags of dropped items (see drop_items); empty ones are forgotten
 		var bd = sp[pid]
-		if not (bd is Dictionary) or not bd.get("dyn", false) or not (bd.get("container") is Dictionary) or props.has(pid): continue
+		if not (bd is Dictionary) or not bd.get("dyn", false) or props.has(pid): continue
+		if bd.get("camp", false):                # a campfire the player built (ext/fire.gd)
+			_add_prop(bd)
+			continue
+		if not (bd.get("container") is Dictionary): continue
 		if (bd["container"].get("inv", []) as Array).is_empty(): sp.erase(pid)
 		else: _add_prop(bd)
 

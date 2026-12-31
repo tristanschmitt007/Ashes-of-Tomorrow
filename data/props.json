@@ -1,6 +1,6 @@
 {
  "_doc": {
-  "doc": "Default behaviour per prop sprite (key = sprite name without _r). A map prop may override any key. Keys: name, look, solid, see_through, light{color,r,e,flicker,z,always}, container{loot,lock}, station (craft_at id), front (furniture f_*: \"x\" = the plain picture shows its front towards +x, so it stands with its back to the wall on the small-x side and takes r 1 at the wall on the small-y side; \"y\" = the plain picture faces +y and the r picture shows its back; read by Sites._furnish and tools/buildings.py)."
+  "doc": "Default behaviour per prop sprite (key = sprite name without _r). A map prop may override any key. Keys: name, look, solid, see_through, light{color,r,e,flicker,z,always}, container{loot,lock}, station (craft_at id), fire{z,size,flame,sparks,smoke,x,y} (a moving flame, scripts/world/ext/fire.gd), front (furniture f_*: \"x\" = the plain picture shows its front towards +x, so it stands with its back to the wall on the small-x side and takes r 1 at the wall on the small-y side; \"y\" = the plain picture faces +y and the r picture shows its back; read by Sites._furnish and tools/buildings.py)."
  },
  "w_fence_cardoor": {
   "name": "Scrap fence",
@@ -21,6 +21,7 @@
    "flicker": 0.25,
    "z": 0.8
   },
+  "fire": {"z": 1.75, "size": 0.6, "flame": false, "sparks": false, "x": 0.02, "y": -0.04},
   "station": "campfire"
  },
  "w_workbench": {
@@ -325,7 +326,22 @@
   "station": "campfire"
  },
  "campfire": {
-  "station": "campfire"
+  "name": "Campfire",
+  "station": "campfire",
+  "dialogue": "campfire",
+  "fire": {"z": 0.1, "size": 0.9},
+  "light": {"color": "#ff9a4a", "r": 7, "e": 1.1, "flicker": 0.35, "z": 0.4, "always": true}
+ },
+ "campfire_out": {
+  "name": "Cold campfire",
+  "dialogue": "campfire",
+  "solid": false,
+  "desc": "A ring of stones, charred ends of branches and grey ash. Nothing glows."
+ },
+ "fire_barrel": {
+  "name": "Fire barrel",
+  "fire": {"z": 0.86, "size": 0.72},
+  "light": {"color": "#ff9a4a", "r": 6, "e": 1.0, "flicker": 0.35, "z": 1.0, "always": true}
  },
  "tree_pine": {"name": "Pine", "see_through": true, "desc": "A pine. Old bark, plated like armour. The needles are grey with dust but alive."},
  "tree_birch": {"name": "Birch", "see_through": true, "desc": "A birch. White bark peeling in strips. Birches were the first to come back."},

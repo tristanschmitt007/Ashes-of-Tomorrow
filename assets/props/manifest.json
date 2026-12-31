@@ -311,6 +311,30 @@
 "height": 1.78,
 "s": 2
 },
+"bunker_gate": {
+"anchor": [
+202,
+369
+],
+"size": [
+2,
+6
+],
+"height": 4.52,
+"s": 2
+},
+"bunker_gate_bare": {
+"anchor": [
+199,
+359
+],
+"size": [
+2,
+6
+],
+"height": 4.38,
+"s": 2
+},
 "bush_bramble": {
 "anchor": [
 70.5,
@@ -530,13 +554,25 @@
 "campfire": {
 "anchor": [
 47.5,
-30.5
+25.5
 ],
 "size": [
 1,
 1
 ],
-"height": 0.51,
+"height": 0.25,
+"s": 2
+},
+"campfire_out": {
+"anchor": [
+47.5,
+25.5
+],
+"size": [
+1,
+1
+],
+"height": 0.25,
 "s": 2
 },
 "car_wreck": {
@@ -609,6 +645,630 @@
 1
 ],
 "height": 0.92,
+"s": 2
+},
+"cl_alp_a_x": {
+"anchor": [
+310,
+648
+],
+"size": [
+5,
+8
+],
+"height": 8.18,
+"s": 2
+},
+"cl_alp_a_y": {
+"anchor": [
+328,
+648
+],
+"size": [
+8,
+5
+],
+"height": 8.18,
+"s": 2
+},
+"cl_alp_b_x": {
+"anchor": [
+450,
+712
+],
+"size": [
+10,
+8
+],
+"height": 8.25,
+"s": 2
+},
+"cl_alp_b_y": {
+"anchor": [
+448,
+712
+],
+"size": [
+8,
+10
+],
+"height": 8.25,
+"s": 2
+},
+"cl_alp_end_x": {
+"anchor": [
+406,
+708
+],
+"size": [
+9,
+8
+],
+"height": 8.18,
+"s": 2
+},
+"cl_alp_end_y": {
+"anchor": [
+374,
+708
+],
+"size": [
+8,
+9
+],
+"height": 8.18,
+"s": 2
+},
+"cl_blocks_a_x": {
+"anchor": [
+301,
+336
+],
+"size": [
+8,
+4
+],
+"height": 3.15,
+"s": 2
+},
+"cl_blocks_a_y": {
+"anchor": [
+295,
+336
+],
+"size": [
+4,
+8
+],
+"height": 3.15,
+"s": 2
+},
+"cl_blocks_b_x": {
+"anchor": [
+691,
+531
+],
+"size": [
+24,
+4
+],
+"height": 3.18,
+"s": 2
+},
+"cl_blocks_b_y": {
+"anchor": [
+680,
+531
+],
+"size": [
+4,
+24
+],
+"height": 3.18,
+"s": 2
+},
+"cl_blocks_end_x": {
+"anchor": [
+229,
+321
+],
+"size": [
+5,
+4
+],
+"height": 3.15,
+"s": 2
+},
+"cl_blocks_end_y": {
+"anchor": [
+217,
+321
+],
+"size": [
+4,
+5
+],
+"height": 3.15,
+"s": 2
+},
+"cl_moss_a_x": {
+"anchor": [
+277,
+425
+],
+"size": [
+8,
+3
+],
+"height": 4.9,
+"s": 2
+},
+"cl_moss_a_y": {
+"anchor": [
+267,
+425
+],
+"size": [
+3,
+8
+],
+"height": 4.9,
+"s": 2
+},
+"cl_moss_b_x": {
+"anchor": [
+469,
+522
+],
+"size": [
+16,
+3
+],
+"height": 4.9,
+"s": 2
+},
+"cl_moss_b_y": {
+"anchor": [
+461,
+522
+],
+"size": [
+3,
+16
+],
+"height": 4.9,
+"s": 2
+},
+"cl_moss_c_x": {
+"anchor": [
+667,
+618
+],
+"size": [
+24,
+3
+],
+"height": 4.9,
+"s": 2
+},
+"cl_moss_c_y": {
+"anchor": [
+653,
+618
+],
+"size": [
+3,
+24
+],
+"height": 4.9,
+"s": 2
+},
+"cl_moss_end_x": {
+"anchor": [
+181,
+399
+],
+"size": [
+4,
+3
+],
+"height": 4.9,
+"s": 2
+},
+"cl_moss_end_y": {
+"anchor": [
+162,
+399
+],
+"size": [
+3,
+4
+],
+"height": 4.9,
+"s": 2
+},
+"cl_oed_cap_x": {
+"anchor": [
+287,
+518
+],
+"size": [
+5,
+4
+],
+"height": 6.28,
+"s": 2
+},
+"cl_oed_cap_y": {
+"anchor": [
+290,
+517
+],
+"size": [
+4,
+5
+],
+"height": 6.28,
+"s": 2
+},
+"cl_oed_low_x": {
+"anchor": [
+362,
+421
+],
+"size": [
+8,
+4
+],
+"height": 4.02,
+"s": 2
+},
+"cl_oed_low_y": {
+"anchor": [
+363,
+421
+],
+"size": [
+4,
+8
+],
+"height": 4.02,
+"s": 2
+},
+"cl_oed_rubble_x": {
+"anchor": [
+187,
+173
+],
+"size": [
+4,
+2
+],
+"height": 1.29,
+"s": 2
+},
+"cl_oed_shelves_x": {
+"anchor": [
+367,
+567
+],
+"size": [
+8,
+4
+],
+"height": 6.49,
+"s": 2
+},
+"cl_oed_shelves_y": {
+"anchor": [
+366,
+567
+],
+"size": [
+4,
+8
+],
+"height": 6.49,
+"s": 2
+},
+"cl_oed_spire_x": {
+"anchor": [
+225,
+440
+],
+"size": [
+4,
+4
+],
+"height": 5.53,
+"s": 2
+},
+"cl_oed_terrace_x": {
+"anchor": [
+361,
+541
+],
+"size": [
+8,
+4
+],
+"height": 6.05,
+"s": 2
+},
+"cl_oed_terrace_y": {
+"anchor": [
+364,
+532
+],
+"size": [
+4,
+8
+],
+"height": 6.05,
+"s": 2
+},
+"cl_oed_wall_x": {
+"anchor": [
+365,
+570
+],
+"size": [
+8,
+4
+],
+"height": 6.56,
+"s": 2
+},
+"cl_oed_wall_y": {
+"anchor": [
+363,
+571
+],
+"size": [
+4,
+8
+],
+"height": 6.56,
+"s": 2
+},
+"cl_slope_a_x": {
+"anchor": [
+330,
+344
+],
+"size": [
+10,
+3
+],
+"height": 2.99,
+"s": 2
+},
+"cl_slope_a_y": {
+"anchor": [
+329,
+344
+],
+"size": [
+3,
+10
+],
+"height": 2.99,
+"s": 2
+},
+"cl_slope_b_x": {
+"anchor": [
+570,
+464
+],
+"size": [
+20,
+3
+],
+"height": 3.0,
+"s": 2
+},
+"cl_slope_b_y": {
+"anchor": [
+569,
+464
+],
+"size": [
+3,
+20
+],
+"height": 3.0,
+"s": 2
+},
+"cl_slope_end_x": {
+"anchor": [
+186,
+298
+],
+"size": [
+4,
+3
+],
+"height": 2.99,
+"s": 2
+},
+"cl_slope_end_y": {
+"anchor": [
+213,
+298
+],
+"size": [
+3,
+4
+],
+"height": 2.99,
+"s": 2
+},
+"cl_tod_basalt_wall_x": {
+"anchor": [
+365,
+567
+],
+"size": [
+8,
+4
+],
+"height": 6.49,
+"s": 2
+},
+"cl_tod_basalt_wall_y": {
+"anchor": [
+365,
+566
+],
+"size": [
+4,
+8
+],
+"height": 6.49,
+"s": 2
+},
+"cl_tod_cap_x": {
+"anchor": [
+287,
+518
+],
+"size": [
+5,
+4
+],
+"height": 6.28,
+"s": 2
+},
+"cl_tod_cap_y": {
+"anchor": [
+290,
+517
+],
+"size": [
+4,
+5
+],
+"height": 6.28,
+"s": 2
+},
+"cl_tod_low_x": {
+"anchor": [
+362,
+421
+],
+"size": [
+8,
+4
+],
+"height": 4.02,
+"s": 2
+},
+"cl_tod_low_y": {
+"anchor": [
+363,
+421
+],
+"size": [
+4,
+8
+],
+"height": 4.02,
+"s": 2
+},
+"cl_tod_rubble_x": {
+"anchor": [
+187,
+173
+],
+"size": [
+4,
+2
+],
+"height": 1.29,
+"s": 2
+},
+"cl_tod_shelves_x": {
+"anchor": [
+367,
+567
+],
+"size": [
+8,
+4
+],
+"height": 6.49,
+"s": 2
+},
+"cl_tod_shelves_y": {
+"anchor": [
+366,
+567
+],
+"size": [
+4,
+8
+],
+"height": 6.49,
+"s": 2
+},
+"cl_tod_spire_x": {
+"anchor": [
+225,
+440
+],
+"size": [
+4,
+4
+],
+"height": 5.53,
+"s": 2
+},
+"cl_tod_terrace_x": {
+"anchor": [
+361,
+541
+],
+"size": [
+8,
+4
+],
+"height": 6.05,
+"s": 2
+},
+"cl_tod_terrace_y": {
+"anchor": [
+364,
+532
+],
+"size": [
+4,
+8
+],
+"height": 6.05,
+"s": 2
+},
+"cl_tod_wall_x": {
+"anchor": [
+365,
+570
+],
+"size": [
+8,
+4
+],
+"height": 6.56,
+"s": 2
+},
+"cl_tod_wall_y": {
+"anchor": [
+363,
+571
+],
+"size": [
+4,
+8
+],
+"height": 6.56,
 "s": 2
 },
 "console": {
@@ -1814,13 +2474,13 @@
 "fire_barrel": {
 "anchor": [
 43.5,
-73.5
+62.0
 ],
 "size": [
 1,
 1
 ],
-"height": 1.24,
+"height": 1.02,
 "s": 2
 },
 "footlocker": {
@@ -2325,6 +2985,42 @@
 1
 ],
 "height": 1.12,
+"s": 2
+},
+"handcart": {
+"anchor": [
+88,
+120
+],
+"size": [
+2,
+1
+],
+"height": 1.26,
+"s": 2
+},
+"handcart_bottles": {
+"anchor": [
+88,
+117
+],
+"size": [
+2,
+1
+],
+"height": 1.2,
+"s": 2
+},
+"handcart_sacks": {
+"anchor": [
+88,
+121
+],
+"size": [
+2,
+1
+],
+"height": 1.28,
 "s": 2
 },
 "hatch_closed": {
@@ -5457,690 +6153,6 @@
 2
 ],
 "height": 1.49,
-"s": 2
-},
-"handcart": {
-"anchor": [
-88,
-120
-],
-"size": [
-2,
-1
-],
-"height": 1.26,
-"s": 2
-},
-"handcart_sacks": {
-"anchor": [
-88,
-121
-],
-"size": [
-2,
-1
-],
-"height": 1.28,
-"s": 2
-},
-"handcart_bottles": {
-"anchor": [
-88,
-117
-],
-"size": [
-2,
-1
-],
-"height": 1.2,
-"s": 2
-},
-"cl_oed_wall_x": {
-"anchor": [
-365,
-570
-],
-"size": [
-8,
-4
-],
-"height": 6.56,
-"s": 2
-},
-"cl_alp_b_x": {
-"anchor": [
-450,
-712
-],
-"size": [
-10,
-8
-],
-"height": 8.25,
-"s": 2
-},
-"cl_alp_a_x": {
-"anchor": [
-310,
-648
-],
-"size": [
-5,
-8
-],
-"height": 8.18,
-"s": 2
-},
-"cl_oed_shelves_x": {
-"anchor": [
-367,
-567
-],
-"size": [
-8,
-4
-],
-"height": 6.49,
-"s": 2
-},
-"cl_oed_wall_y": {
-"anchor": [
-363,
-571
-],
-"size": [
-4,
-8
-],
-"height": 6.56,
-"s": 2
-},
-"cl_alp_b_y": {
-"anchor": [
-448,
-712
-],
-"size": [
-8,
-10
-],
-"height": 8.25,
-"s": 2
-},
-"cl_oed_shelves_y": {
-"anchor": [
-366,
-567
-],
-"size": [
-4,
-8
-],
-"height": 6.49,
-"s": 2
-},
-"cl_alp_a_y": {
-"anchor": [
-328,
-648
-],
-"size": [
-8,
-5
-],
-"height": 8.18,
-"s": 2
-},
-"cl_alp_end_x": {
-"anchor": [
-406,
-708
-],
-"size": [
-9,
-8
-],
-"height": 8.18,
-"s": 2
-},
-"cl_alp_end_y": {
-"anchor": [
-374,
-708
-],
-"size": [
-8,
-9
-],
-"height": 8.18,
-"s": 2
-},
-"cl_oed_low_x": {
-"anchor": [
-362,
-421
-],
-"size": [
-8,
-4
-],
-"height": 4.02,
-"s": 2
-},
-"cl_oed_low_y": {
-"anchor": [
-363,
-421
-],
-"size": [
-4,
-8
-],
-"height": 4.02,
-"s": 2
-},
-"cl_oed_cap_y": {
-"anchor": [
-290,
-517
-],
-"size": [
-4,
-5
-],
-"height": 6.28,
-"s": 2
-},
-"cl_oed_cap_x": {
-"anchor": [
-287,
-518
-],
-"size": [
-5,
-4
-],
-"height": 6.28,
-"s": 2
-},
-"cl_oed_terrace_y": {
-"anchor": [
-364,
-532
-],
-"size": [
-4,
-8
-],
-"height": 6.05,
-"s": 2
-},
-"cl_oed_terrace_x": {
-"anchor": [
-361,
-541
-],
-"size": [
-8,
-4
-],
-"height": 6.05,
-"s": 2
-},
-"cl_oed_rubble_x": {
-"anchor": [
-187,
-173
-],
-"size": [
-4,
-2
-],
-"height": 1.29,
-"s": 2
-},
-"cl_oed_spire_x": {
-"anchor": [
-225,
-440
-],
-"size": [
-4,
-4
-],
-"height": 5.53,
-"s": 2
-},
-"cl_moss_a_x": {
-"anchor": [
-277,
-425
-],
-"size": [
-8,
-3
-],
-"height": 4.9,
-"s": 2
-},
-"cl_moss_b_x": {
-"anchor": [
-469,
-522
-],
-"size": [
-16,
-3
-],
-"height": 4.9,
-"s": 2
-},
-"cl_moss_a_y": {
-"anchor": [
-267,
-425
-],
-"size": [
-3,
-8
-],
-"height": 4.9,
-"s": 2
-},
-"cl_moss_b_y": {
-"anchor": [
-461,
-522
-],
-"size": [
-3,
-16
-],
-"height": 4.9,
-"s": 2
-},
-"cl_moss_end_x": {
-"anchor": [
-181,
-399
-],
-"size": [
-4,
-3
-],
-"height": 4.9,
-"s": 2
-},
-"cl_moss_end_y": {
-"anchor": [
-162,
-399
-],
-"size": [
-3,
-4
-],
-"height": 4.9,
-"s": 2
-},
-"cl_moss_c_x": {
-"anchor": [
-667,
-618
-],
-"size": [
-24,
-3
-],
-"height": 4.9,
-"s": 2
-},
-"cl_moss_c_y": {
-"anchor": [
-653,
-618
-],
-"size": [
-3,
-24
-],
-"height": 4.9,
-"s": 2
-},
-"cl_tod_wall_x": {
-"anchor": [
-365,
-570
-],
-"size": [
-8,
-4
-],
-"height": 6.56,
-"s": 2
-},
-"cl_tod_wall_y": {
-"anchor": [
-363,
-571
-],
-"size": [
-4,
-8
-],
-"height": 6.56,
-"s": 2
-},
-"cl_tod_shelves_x": {
-"anchor": [
-367,
-567
-],
-"size": [
-8,
-4
-],
-"height": 6.49,
-"s": 2
-},
-"cl_tod_shelves_y": {
-"anchor": [
-366,
-567
-],
-"size": [
-4,
-8
-],
-"height": 6.49,
-"s": 2
-},
-"cl_tod_basalt_wall_x": {
-"anchor": [
-365,
-567
-],
-"size": [
-8,
-4
-],
-"height": 6.49,
-"s": 2
-},
-"cl_tod_basalt_wall_y": {
-"anchor": [
-365,
-566
-],
-"size": [
-4,
-8
-],
-"height": 6.49,
-"s": 2
-},
-"bunker_gate": {
-"anchor": [
-202,
-369
-],
-"size": [
-2,
-6
-],
-"height": 4.52,
-"s": 2
-},
-"cl_tod_low_x": {
-"anchor": [
-362,
-421
-],
-"size": [
-8,
-4
-],
-"height": 4.02,
-"s": 2
-},
-"bunker_gate_bare": {
-"anchor": [
-199,
-359
-],
-"size": [
-2,
-6
-],
-"height": 4.38,
-"s": 2
-},
-"cl_tod_low_y": {
-"anchor": [
-363,
-421
-],
-"size": [
-4,
-8
-],
-"height": 4.02,
-"s": 2
-},
-"cl_tod_cap_x": {
-"anchor": [
-287,
-518
-],
-"size": [
-5,
-4
-],
-"height": 6.28,
-"s": 2
-},
-"cl_tod_cap_y": {
-"anchor": [
-290,
-517
-],
-"size": [
-4,
-5
-],
-"height": 6.28,
-"s": 2
-},
-"cl_tod_terrace_y": {
-"anchor": [
-364,
-532
-],
-"size": [
-4,
-8
-],
-"height": 6.05,
-"s": 2
-},
-"cl_tod_terrace_x": {
-"anchor": [
-361,
-541
-],
-"size": [
-8,
-4
-],
-"height": 6.05,
-"s": 2
-},
-"cl_tod_rubble_x": {
-"anchor": [
-187,
-173
-],
-"size": [
-4,
-2
-],
-"height": 1.29,
-"s": 2
-},
-"cl_tod_spire_x": {
-"anchor": [
-225,
-440
-],
-"size": [
-4,
-4
-],
-"height": 5.53,
-"s": 2
-},
-"cl_blocks_a_x": {
-"anchor": [
-301,
-336
-],
-"size": [
-8,
-4
-],
-"height": 3.15,
-"s": 2
-},
-"cl_blocks_a_y": {
-"anchor": [
-295,
-336
-],
-"size": [
-4,
-8
-],
-"height": 3.15,
-"s": 2
-},
-"cl_blocks_b_x": {
-"anchor": [
-691,
-531
-],
-"size": [
-24,
-4
-],
-"height": 3.18,
-"s": 2
-},
-"cl_blocks_end_x": {
-"anchor": [
-229,
-321
-],
-"size": [
-5,
-4
-],
-"height": 3.15,
-"s": 2
-},
-"cl_blocks_end_y": {
-"anchor": [
-217,
-321
-],
-"size": [
-4,
-5
-],
-"height": 3.15,
-"s": 2
-},
-"cl_blocks_b_y": {
-"anchor": [
-680,
-531
-],
-"size": [
-4,
-24
-],
-"height": 3.18,
-"s": 2
-},
-"cl_slope_a_x": {
-"anchor": [
-330,
-344
-],
-"size": [
-10,
-3
-],
-"height": 2.99,
-"s": 2
-},
-"cl_slope_a_y": {
-"anchor": [
-329,
-344
-],
-"size": [
-3,
-10
-],
-"height": 2.99,
-"s": 2
-},
-"cl_slope_b_x": {
-"anchor": [
-570,
-464
-],
-"size": [
-20,
-3
-],
-"height": 3.0,
-"s": 2
-},
-"cl_slope_end_x": {
-"anchor": [
-186,
-298
-],
-"size": [
-4,
-3
-],
-"height": 2.99,
-"s": 2
-},
-"cl_slope_end_y": {
-"anchor": [
-213,
-298
-],
-"size": [
-3,
-4
-],
-"height": 2.99,
-"s": 2
-},
-"cl_slope_b_y": {
-"anchor": [
-569,
-464
-],
-"size": [
-3,
-20
-],
-"height": 3.0,
 "s": 2
 }
 }

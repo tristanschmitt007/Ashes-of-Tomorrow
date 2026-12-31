@@ -655,6 +655,11 @@ def check_dialogues(db, exprs):
     for d in db.actors.values():
         if d.get("dialogue"):
             referenced.add(d["dialogue"])
+    for k, d in db.props.items():                                          # kinds that can be spoken to wherever they stand (a campfire)
+        if isinstance(d, dict) and d.get("dialogue"):
+            referenced.add(d["dialogue"])
+            if d["dialogue"] not in db.dialogues:
+                err("dialogues", "data/props.json", k, "dialogue '%s' does not exist" % d["dialogue"])
     for mid, m in db.maps.items():
         for kind in ("actors", "props"):
             for e in A(m.get(kind)):

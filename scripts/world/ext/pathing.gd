@@ -28,6 +28,7 @@ const RUN_SPEED := 4.6
 const WALK_K := 0.6                    # walking pace compared with running
 const SWAP_W := 5.0                    # A* weight of a hex held by somebody who would make way (walk round when that is short)
 const QUEUE_W := 12.0                  # weight of a hex held by somebody who will not
+const FIRE_W := 9.0                    # weight of burning ground (ext/fire.gd): walked round, unless that is far longer
 const EXIT_W := 6.0                    # exit tiles are only crossed on purpose
 const GAIT_NOISE := {"run": 6.0, "walk": 3.2, "sneak": 1.6}      # hexes a step carries on a floor of noise 1.0
 const TICK := 0.3                      # seconds between two detect() calls for one actor (MapView._explore_ai)
@@ -225,6 +226,12 @@ func _route(from: Vector2i, to: Vector2i, a, near: int, partial: bool, goals: Ar
 			ast.set_point_weight_scale(oi, _wt[oi] * SWAP_W); heavy.append(oi)
 		else:
 			ast.set_point_disabled(oi, true); blockers.append(oi)
+	var fx = m.ext.get("fire")
+	if fx != null and a != null and not Rules.has_flag(a.c, "mechanical"):
+		for t in fx.burning_ground():
+			var bi: int = t.y * w + t.x
+			if bi == fi or ast.is_point_disabled(bi): continue
+			ast.set_point_weight_scale(bi, _wt[bi] * FIRE_W); heavy.append(bi)
 	var keyed := PackedInt32Array()
 	if a != null and a == m.player:
 		for p in _doors:

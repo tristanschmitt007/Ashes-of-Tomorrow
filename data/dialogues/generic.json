@@ -1134,5 +1134,35 @@
      {"text": "I'll be on my way.", "dumb_text": "BYE.", "to": "end"}]},
    "mean": {"text": "The child's face shuts like a door. For a moment it looks much older, and you can see exactly who it will be at forty. Then it runs, and the last you hear of it is a shout, to somebody out of sight, that the stranger is horrible.", "do": ["npc_set('angry', day() + 2)", "karma_add(-1)"], "options": [
      {"text": "[Let it go.]", "dumb_text": "[IT GONE.]", "to": "end"}]}
+  }},
+ "campfire": {"name": "Campfire", "portrait": "campfire",
+  "start": [{"if": "fire_state() == 'cold'", "to": "cold"}, {"if": "fire_state() == 'low'", "to": "low"}, {"if": "fire_state() == 'lit'", "to": "lit"}, {"to": "world"}],
+  "nodes": {
+   "world": {"text": "A fire somebody keeps going. The stones round it are black from years of it, and there is a flat one that has plainly held a great many pots.",
+    "options": [
+     {"text": "Cook something.", "any": true, "to": "end", "do": ["craft_at('campfire')"]},
+     {"text": "Sit down by it and rest.", "any": true, "to": "end", "do": ["window('rest')"]},
+     {"text": "Leave it.", "any": true, "to": "end"}]},
+   "lit": {"text": "Your fire. It burns steadily and gives more warmth than its size promises. The wood on it will last a few hours yet.",
+    "options": [
+     {"text": "Cook something.", "any": true, "to": "end", "do": ["craft_at('campfire')"]},
+     {"text": "Sit down by it and rest.", "any": true, "to": "end", "do": ["window('rest')"]},
+     {"text": "[1 wood] Lay another piece on.", "if": "has_item('wood')", "any": true, "to": "end", "do": ["campfire_feed()"]},
+     {"text": "Put it out.", "any": true, "to": "end", "do": ["campfire_douse()"]},
+     {"text": "Leave it.", "any": true, "to": "end"}]},
+   "low": {"text": "Your fire has burnt low: a bed of embers, a few flames that keep changing their minds. Less than an hour is left in it.",
+    "options": [
+     {"text": "[1 wood] Lay another piece on.", "if": "has_item('wood')", "any": true, "to": "end", "do": ["campfire_feed()"]},
+     {"text": "(You have no wood to feed it.)", "if": "not has_item('wood')", "any": true, "to": "end"},
+     {"text": "Cook something while it lasts.", "any": true, "to": "end", "do": ["craft_at('campfire')"]},
+     {"text": "Sit down by it and rest.", "any": true, "to": "end", "do": ["window('rest')"]},
+     {"text": "Put it out.", "any": true, "to": "end", "do": ["campfire_douse()"]},
+     {"text": "Leave it.", "any": true, "to": "end"}]},
+   "cold": {"portrait": "campfire_out", "text": "A ring of stones, charred ends of branches, grey ash. Your fire, and cold. The ash is dry; it would take again with very little.",
+    "options": [
+     {"text": "[1 wood] Light it again.", "if": "has_item('wood')", "any": true, "to": "end", "do": ["campfire_light()"]},
+     {"text": "(It needs at least one piece of wood.)", "if": "not has_item('wood')", "any": true, "to": "end"},
+     {"text": "Scatter the ashes and the stones.", "any": true, "to": "end", "do": ["campfire_clear()"]},
+     {"text": "Leave it.", "any": true, "to": "end"}]}
   }}
 }

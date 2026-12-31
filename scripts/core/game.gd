@@ -541,7 +541,7 @@ func swap_weapons(c: Dictionary) -> void:
 	changed.emit()
 
 func use_item(c: Dictionary, it: Dictionary) -> bool:
-	## Consumables: item def "use": {"heal":n, "rad":-n, "food":n, "water":n, "cure":[...], "status":[[id,dur]], "do":[...], "sfx":""}
+	## Consumables: item def "use": {"heal":n, "rad":-n, "food":n, "water":n, "cure":[...], "status":[[id,dur]], "do":[...], "sfx":"", "keep":bool}
 	var d: Dictionary = DB.item(it["id"])
 	var u: Dictionary = d.get("use", {})
 	if u.is_empty():
@@ -567,7 +567,7 @@ func use_item(c: Dictionary, it: Dictionary) -> bool:
 	if c == player and u.has("do"): run(u["do"])
 	Audio.sfx(u.get("sfx", "pickup"))
 	if mapview != null and mapview.has_method("item_used"): mapview.item_used(c, String(it["id"]))
-	remove_inst(c, it, 1)
+	if not u.get("keep", false): remove_inst(c, it, 1)      # "keep": the effect takes what it needs itself (wood for a fire)
 	return true
 
 # ---------------------------------------------------------------- time, survival
@@ -1249,6 +1249,34 @@ func actor_leave(map_id: String, actor_id: String) -> void:
 	remove_actor(actor_id)
 	var ms = state.get("maps", {}).get(map_id)
 	if ms is Dictionary and ms.get("actors") is Dictionary and ms["actors"].has(actor_id): ms["actors"][actor_id] = {"removed": true}
+# --- fire (scripts/world/ext/fire.gd): a campfire of the player's own. Effects: campfire_build() (item "wood", USE),
+# campfire_feed(), campfire_douse(), campfire_light(), campfire_clear() act on the fire the player is talking to
+# (ctx.prop). Query: fire_state() -> "world" (somebody else's fire), "lit", "low" (under an hour left), "cold".
+func _fire_ext():
+	return mapview.ext.get("fire") if mapview != null and mapview.get("ext") is Dictionary else null
+func _fire_prop() -> Dictionary:
+	var pd = ctx.get("prop")
+	return pd if pd is Dictionary else {}
+func campfire_build() -> void:
+	var f = _fire_ext()
+	if f == null: say("There is nowhere to build a fire here.", "bad")
+	else: f.build()
+func campfire_feed() -> void:
+	var f = _fire_ext()
+	if f != null: f.feed(_fire_prop())
+func campfire_douse() -> void:
+	var f = _fire_ext()
+	if f != null: f.douse(_fire_prop())
+func campfire_light() -> void:
+	var f = _fire_ext()
+	if f != null: f.relight(_fire_prop())
+func campfire_clear() -> void:
+	var f = _fire_ext()
+	if f != null: f.clear(_fire_prop())
+func fire_state() -> String:
+	var f = _fire_ext()
+	return String(f.state_of(_fire_prop())) if f != null else "world"
+
 # === end extensions
 # === A39 performance (docs/PERFORMANCE.md): quality settings.
 # tex_quality 0 half | 1 full (DB.apply_quality, takes effect with the next map), lights 0 simple | 1 full (MapView),
