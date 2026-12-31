@@ -108,12 +108,39 @@ func _test_builder() -> void:
 	ok(_tile_alpha(room["over"], "grass_lush", 2, 4).is_empty() and _tile_alpha(room["over"], "grass_lush", 1, 4).is_empty(), "a laid floor keeps whole tiles: no grass creeps into the room")
 	ok(_tile_alpha(room["over"], "grass_lush", 3, 4).size() == 2, "under the wall the ground from outside runs up to it")
 	ok(not room["area"].has("wood_planks"), "laid floor does not count as grown ground")
-	# water
+	# water: a sheet of its own over the ground, the shore where its field crosses one half
 	rows = []
-	for y in 8: rows.append("ggggwwww")
+	for y in 12: rows.append("ggggwwwwwwww")
 	var pond := _build(rows)
-	ok(_tile_alpha(pond["over"], "water", 3, 4).size() == 2 and _tile_alpha(pond["over"], "water", 2, 4).is_empty(), "water lies over its shore one tile wide and no further")
-	ok(_tile_alpha(pond["base"], "water", 5, 4) == [1.0, 1.0] and _sound(pond) and _sound(room) and _sound(path), "water itself is a plain sheet; all those meshes are sound")
+	ok(_sound(pond) and _sound(room) and _sound(path), "all those meshes are sound")
+	ok(not pond["base"].has("water") and not pond["over"].has("water") and pond["water"].has("water"), "water is no ground: it has a mesh of its own")
+	var wa: Array = pond["water"]["water"]
+	ok(wa[0].size() > 0 and wa[0].size() % 3 == 0 and wa[0].size() == wa[1].size() and wa[0].size() == wa[2].size(), "and that is sound too")
+	var dry := _mid(wa, 2, 6)
+	var last := _mid(wa, 3, 6)
+	var first := _mid(wa, 4, 6)
+	var deep := _mid(wa, 9, 6)
+	ok(last.a < 0.5 and first.a > 0.5 and (dry.a < 0.0 or dry.a <= 0.3), "the shore lies between the last dry tile and the first wet one (%.2f | %.2f)" % [last.a, first.a])
+	ok(deep.r > first.r + 0.2 and first.r > last.r, "it gets deeper away from the shore (%.2f, %.2f, %.2f)" % [last.r, first.r, deep.r])
+	ok(_tile_alpha(pond["base"], "grass_lush", 5, 6).size() == 2, "the ground runs on under it, so the shallows are not empty")
+	rows = []
+	for y in 9: rows.append("ggggwgggg" if y == 4 else "ggggggggg")
+	var puddle := _build(rows)
+	ok(_mid(puddle["water"]["water"], 4, 4).a > 0.5 and _mid(puddle["water"]["water"], 5, 4).a < 0.5, "a single tile of water stays a puddle")
+	for look in DB.water_data()["biomes"].values() + DB.water_data()["floors"].values():
+		if not DB.water_data()["looks"].has(look): ok(false, "water look %s exists" % look)
+	var bios: Array = []
+	for b in DB.biomes:
+		if not String(b).begins_with("_") and not DB.water_data()["biomes"].has(b): bios.append(b)
+	ok(bios.is_empty(), "every biome has its water %s" % [bios])
+
+func _mid(arr: Array, x: int, y: int) -> Color:
+	## Colour of a water mesh in the middle of tile x,y; alpha -1 where there is none.
+	var c := Vector2((x - y) * 48.0, (x + y + 1) * 24.0)
+	var vs: PackedVector2Array = arr[0]
+	for i in vs.size():
+		if vs[i].distance_to(c) < 2.0: return arr[2][i]
+	return Color(0, 0, 0, -1)
 
 func _test_tones() -> void:
 	print("the tones")

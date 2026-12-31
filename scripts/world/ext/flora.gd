@@ -2,7 +2,7 @@ extends Node
 ## Vegetation and detail layer: map extension "flora" (reach it with G.mapview.ext["flora"]).
 ##
 ## What it draws on every outdoor map:
-##  * ground cover from the sixteen flora sets of assets/flora (tools/art_flora.py), chosen per floor type by the biome
+##  * ground cover from the eighteen flora sets of assets/flora (tools/art_flora.py), chosen per floor type by the biome
 ##    (data/biomes.json "flora": [{"set", "density", "on": [floor ids]}]). Low plants are batched into one mesh per
 ##    chunk of 8x8 tiles and lie under the characters; plants taller than 0.5 m, and plants that stand right in front
 ##    of a wall or a solid object, are sprites in the y-sorted layer so that people wade through them.
@@ -266,6 +266,8 @@ func _build_masks() -> void:
 	_wear.resize(w * h); _wear.fill(0.0)
 	for i in w * h:
 		if String(map.floor_type[i]) == "": _ok[i] = 0
+	for t in map.lake_tile:
+		if t.x >= 0 and t.y >= 0 and t.x < w and t.y < h: _ok[t.y * w + t.x] = 0
 	for t in map.walls:
 		_ok[t.y * w + t.x] = 0
 		_solid[t.y * w + t.x] = 1
@@ -400,7 +402,7 @@ func _prepare_objects() -> void:
 	var own := {"trees": {}, "bushes": {}, "rocks": {}}
 	for pd in map.def.get("props", []):
 		var n := String(pd.get("prop", ""))
-		var kind := "trees" if n.begins_with("tree_") else ("bushes" if n.begins_with("bush_") else ("rocks" if n.begins_with("rock_") else ""))
+		var kind := "trees" if n.begins_with("tree_") else ("bushes" if n.begins_with("bush_") else ("rocks" if n.begins_with("rock_") or n.begins_with("rk_") else ""))
 		if kind == "" or pd.has("use") or pd.has("container") or pd.has("dialogue") or pd.has("text"): continue
 		own[kind][n] = float(own[kind].get(n, 0.0)) + 1.0
 	for kind in ["trees", "bushes", "rocks"]:

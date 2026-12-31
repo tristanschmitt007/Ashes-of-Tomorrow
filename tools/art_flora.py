@@ -4,7 +4,8 @@
     ~/tools/venv/bin/python tools/art_flora.py ferns reeds  # repaint only these sets (the atlas is always rebuilt)
     ~/tools/venv/bin/python tools/art_flora.py --sheet      # contact sheet only: /tmp/a02/sheet.png
 
-Sixteen sets with fixed names (the contract with data/biomes.json): grass_dry, grass_lush, grass_tall, meadow_flowers,
+Eighteen sets with fixed names (the contract with data/biomes.json): sward_lush, sward_dry (closed turf, patches
+1.5 m across that overlap to a meadow without gaps), grass_dry, grass_lush, grass_tall, meadow_flowers,
 weeds, ferns, reeds, heather, moss_tufts, ash_scrub, dead_grass, crop_stubble, mushrooms_small, rubble_weeds,
 salt_scrub, ivy_ground. Six to ten variants each. No Blender: every plant is painted with numpy and Pillow as
 tapered, curved strokes (dark roots, lit from the upper left, back blades darker than front blades), three times
@@ -35,7 +36,7 @@ MZ = 58.79 * S           # texture px per metre of height
 PAD = 6                  # transparent border around every sprite in the atlas
 
 SETS = ['grass_dry', 'grass_lush', 'grass_tall', 'meadow_flowers', 'weeds', 'ferns', 'reeds', 'heather', 'moss_tufts',
-        'ash_scrub', 'dead_grass', 'crop_stubble', 'mushrooms_small', 'rubble_weeds', 'salt_scrub', 'ivy_ground']
+        'ash_scrub', 'dead_grass', 'crop_stubble', 'mushrooms_small', 'rubble_weeds', 'salt_scrub', 'ivy_ground', 'sward_lush', 'sward_dry']
 
 # Placement hints read by flora.gd. n = plants per tile at biome density 1.0; clump = how patchy (0 even .. 1 islands);
 # wall = extra density beside walls and fences; jitter = scatter inside the tile; grid = planted in rows (no scatter).
@@ -55,6 +56,8 @@ PLACE = {
     'mushrooms_small': {'n': 0.8, 'clump': 0.85, 'wall': 1.5, 'scale': [0.8, 1.2]},
     'rubble_weeds':    {'n': 1.4, 'clump': 0.6, 'wall': 1.2, 'scale': [0.8, 1.2]},
     'salt_scrub':      {'n': 1.4, 'clump': 0.7, 'wall': 0.2, 'scale': [0.8, 1.2]},
+    'sward_lush':      {'n': 3.4, 'clump': 0.30, 'wall': 0.0, 'scale': [0.8, 1.15]},
+    'sward_dry':       {'n': 3.0, 'clump': 0.45, 'wall': 0.0, 'scale': [0.8, 1.15]},
     'ivy_ground':      {'n': 1.5, 'clump': 0.6, 'wall': 2.4, 'scale': [0.8, 1.25]},
 }
 
@@ -392,6 +395,28 @@ def g_grass_lush(sp, i):
         for k in range(int(rng.integers(3, 7))):                                 # clover and plantain leaves low in the clump
             p, a, d = in_disc(rng, r * 0.9)
             leaf(sp, (p[0], p[1], 0.0), rng.uniform(0.06, 0.10), a, 0.7, 1.35, rng.uniform(5, 8), jit(C(52, 96, 40), rng), p[1] + 0.02, (p[1] + r) / (2 * r), r, n=5)
+
+def sward(sp, i, pals, root, H, bend):
+    """A piece of closed turf: blades of about one height, evenly over a patch with a ragged edge."""
+    rng = sp.rng
+    r = [0.74, 0.62, 0.80, 0.68, 0.56, 0.76][i % 6]
+    lob = [rng.uniform(0, 6.28) for _ in range(3)]
+    n = int(1150 * r * r / 0.55)
+    for k in range(n):
+        p, a, d = in_disc(rng, r)
+        rim = 0.80 + 0.12 * math.sin(a * 2 + lob[0]) + 0.08 * math.sin(a * 5 + lob[1])         # where the patch ends in this direction
+        if d > rim and rng.uniform() < 0.35 + 3.0 * (d - rim): continue
+        L = H * rng.uniform(0.55, 1.1) * (1.0 + 0.18 * math.sin(p[0] * 9 + lob[2]) * math.cos(p[1] * 7 + lob[0])) * (1 - 0.35 * max(0.0, d - 0.6))
+        cols = [jit(c, rng, 0.11, 0.014, 0.10) for c in pals[int(rng.integers(len(pals)))]]
+        th0 = rng.uniform(0.0, 0.35); phi = rng.uniform(0, 6.28)
+        blade(sp, (p[0], p[1]), L, phi, th0, th0 + rng.uniform(*bend), rng.uniform(1.5, 2.9), cols, 0.85, r, light=0.25, dark_root=0.55)
+    sp.blob(0, 0, r * MX * 0.78, r * MX * 0.39, root, 0.50, r * MX * 0.14)
+
+def g_sward_lush(sp, i):
+    sward(sp, i, LUSH if i % 3 else [LUSH[0], LUSH[1], LUSH[1], LUSH[3]], C(14, 24, 11), [0.20, 0.17, 0.23, 0.19, 0.15, 0.25][i % 6], (0.3, 1.3))
+
+def g_sward_dry(sp, i):
+    sward(sp, i, DRY if i % 2 else [DRY[0], DRY[1], DRY[2], DRY[2]], C(30, 26, 14), [0.19, 0.16, 0.22, 0.18, 0.15, 0.23][i % 6], (0.3, 1.2))
 
 def g_grass_tall(sp, i):
     rng = sp.rng
@@ -858,7 +883,8 @@ def ivy_leaf(sp, g, L, a, col, depth):
 GEN = {'grass_dry': (g_grass_dry, 10), 'grass_lush': (g_grass_lush, 10), 'grass_tall': (g_grass_tall, 4), 'meadow_flowers': (g_meadow_flowers, 8),
        'weeds': (g_weeds, 8), 'ferns': (g_ferns, 8), 'reeds': (g_reeds, 8), 'heather': (g_heather, 8), 'moss_tufts': (g_moss_tufts, 8),
        'ash_scrub': (g_ash_scrub, 8), 'dead_grass': (g_dead_grass, 8), 'crop_stubble': (g_crop_stubble, 6), 'mushrooms_small': (g_mushrooms_small, 8),
-       'rubble_weeds': (g_rubble_weeds, 8), 'salt_scrub': (g_salt_scrub, 8), 'ivy_ground': (g_ivy_ground, 8)}
+       'rubble_weeds': (g_rubble_weeds, 8), 'salt_scrub': (g_salt_scrub, 8), 'ivy_ground': (g_ivy_ground, 8),
+       'sward_lush': (g_sward_lush, 6), 'sward_dry': (g_sward_dry, 6)}
 
 def paint(set_name, i):
     fn, _ = GEN[set_name]
@@ -866,7 +892,7 @@ def paint(set_name, i):
     sp._leafmark = 0
     fn(sp, i)
     img, anchor = sp.render()
-    out, anchor = finish(img, anchor, zlib.crc32(('g%s%d' % (set_name, i)).encode()), ao=0.0 if set_name in ('crop_stubble', 'ivy_ground', 'moss_tufts') else 0.22)
+    out, anchor = finish(img, anchor, zlib.crc32(('g%s%d' % (set_name, i)).encode()), ao=0.0 if set_name in ('crop_stubble', 'ivy_ground', 'moss_tufts', 'sward_lush', 'sward_dry') else 0.22)
     return out, anchor, round(max(0.04, sp.h), 2)
 
 # ---------------------------------------------------------------- Tristan's prairie grass

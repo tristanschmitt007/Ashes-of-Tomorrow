@@ -10,6 +10,7 @@ extends RefCounted
 
 const Placement = preload("res://scripts/systems/placement.gd")
 const Borders = preload("res://scripts/systems/borders.gd")
+const Lakes = preload("res://scripts/systems/lakes.gd")
 const EDGE_ID := ["n", "e", "s", "w"]          # edge numbers of this file (0 north, 1 east, 2 south, 3 west) as border ids
 const W := 44
 const H := 44
@@ -272,8 +273,25 @@ static func _build(rng_seed: int, region_id: String, enc: Dictionary, bare: bool
 		for x in W:
 			if String(fl[y][x]) == "water": blocked[y * W + x] = 1
 
+	# --- ponds and lakes with modelled banks (scripts/systems/lakes.gd): off the trails, on ground that is nothing else yet
+	var lakes: Array = []
+	var view := {}
+	if not bare and not bool(enc.get("no_border", false)):
+		var tight := {}
+		for be in bplan: tight[String(be)[0]] = true
+		lakes = Lakes.place(rng_seed, BD.get("lakes", {}), W, H, func(t: Vector2i, _k: String) -> bool:
+			if not _inside(t) or keep.has(t) or hex_dist(t, spawn) < 5 or hex_dist(t, focus) < 4: return false
+			return blocked[t.y * W + t.x] == 0 and String(fl[t.y][t.x]) != "toxic" and String(fl[t.y][t.x]) != track, tight)
+		var lt := Lakes.tiles({"lakes": lakes})
+		for t: Vector2i in lt:
+			used[t] = true
+			if lt[t] != ",": blocked[t.y * W + t.x] = 1
+			if lt[t] == "~":                          # trees leave the view of the water free: none on the seven tiles in front of it
+				for k in range(1, 8):
+					for d in [Vector2i(k, k), Vector2i(k + 1, k), Vector2i(k, k + 1)]: view[t + d] = true
+
 	var props: Array = []
-	var ctx := {"props": props, "blocked": blocked, "used": used, "keep": keep, "fl": fl, "man": man, "n": 0, "tex": {}, "trees": {}}
+	var ctx := {"props": props, "blocked": blocked, "used": used, "keep": keep, "fl": fl, "man": man, "n": 0, "tex": {}, "trees": {}, "view": view}
 
 	# --- focus point: something to stand around
 	var has_actors: bool = (enc.get("actors", []) as Array).size() > 0
@@ -348,6 +366,9 @@ static func _build(rng_seed: int, region_id: String, enc: Dictionary, bare: bool
 		while placed < junk_n and tries < junk_n * 30:
 			tries += 1
 			var jp := _pick(rng, B["junk"])
+			if jp == "rock_large" or jp == "rock_small":      # of the stone of this region
+				var own := "rk_%s_%s" % [BD.get("stone", "oed"), ("abg" if jp == "rock_large" else "cdeeff")[rng.randi() % (3 if jp == "rock_large" else 6)]]
+				if man.has(own): jp = own
 			if WRECKS.has(jp):
 				if _put_wreck(ctx, rng, road, spawn): placed += 1
 			elif _put(ctx, jp, rng.randi_range(1, W - 3), rng.randi_range(1, H - 3), rng.randi() % 2): placed += 1
@@ -436,6 +457,7 @@ static func _build(rng_seed: int, region_id: String, enc: Dictionary, bare: bool
 		"exits": [{"x": 0, "y": 0, "w": W, "h": 1, "to": "world", "name": "North"}, {"x": 0, "y": H - 1, "w": W, "h": 1, "to": "world", "name": "South"},
 			{"x": 0, "y": 1, "w": 1, "h": H - 2, "to": "world", "name": "West"}, {"x": W - 1, "y": 1, "w": 1, "h": H - 2, "to": "world", "name": "East"}],
 		"spawns": {"default": [spawn.x, spawn.y]}, "triggers": []}
+	if not lakes.is_empty(): out["lakes"] = lakes
 	out["road_edges"] = [EDGE_ID[edge], EDGE_ID[(edge + 2) % 4]]      # the two edges the road leaves by: they never close
 	Borders.apply(out, bplan, rng_seed, BD)
 	return out
@@ -566,6 +588,7 @@ static func _scatter(ctx: Dictionary, rng: RandomNumberGenerator, nz, table: Dic
 			var dens := clampf((float(nz.get_noise_2d(x, y)) + bias) * 2.2, 0.04, 1.0)
 			if rng.randf() > dens: continue
 		if spaced:
+			if (ctx["view"] as Dictionary).has(Vector2i(x, y)): continue
 			var near := false
 			for dy in [-1, 0, 1]:
 				for dx in [-1, 0, 1]:

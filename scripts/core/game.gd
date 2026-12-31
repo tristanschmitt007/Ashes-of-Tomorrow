@@ -20,8 +20,11 @@ var ctx := {}                               # script context: {"actor": char dic
 var _expr := {}
 var _uid := 1
 
+var quiet_window := false                   # --quiet-window: test runs that stay out of the way (scripts/main.gd)
+
 func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
+		if a == "--quiet-window": quiet_window = true
 		if a.begins_with("--test="):                 # automated runs must never touch real saves or settings
 			SAVE_DIR = "user://saves_test"
 			SETTINGS_PATH = "user://settings_test.json"
@@ -824,7 +827,7 @@ func load_settings(path := SETTINGS_PATH) -> void:
 func apply_settings() -> void:
 	## Makes the current settings take effect at once: audio buses, window mode, colour grade of the open map.
 	Audio.apply_volumes()
-	if DisplayServer.get_name() != "headless":
+	if DisplayServer.get_name() != "headless" and not quiet_window:
 		var win := get_window()
 		var full := bool(settings.get("fullscreen", false))
 		var is_full: bool = win.mode == Window.MODE_FULLSCREEN or win.mode == Window.MODE_EXCLUSIVE_FULLSCREEN

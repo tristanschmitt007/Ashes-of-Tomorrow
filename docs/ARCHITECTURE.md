@@ -307,7 +307,7 @@ one-line hooks for them. `shells` is not in `EXT`: a map starts it itself (`"on_
 
 | Extension | Author | What it does |
 |---|---|---|
-| `flora` | A02 | vegetation layer from the biome: chunks of 8x8 tiles, low cover as one mesh per chunk, wind shader. Setting `flora` 0/1/2. Map keys `flora` (false or a list), `flora_density` |
+| `flora` | A02 | vegetation layer from the biome: chunks of 8x8 tiles, low cover as one mesh per chunk, wind shader. The sets `sward_lush` and `sward_dry` are closed turf in patches 1.5 m across that overlap to meadows; tufts, flowers and tall grass stand in it. Setting `flora` 0/1/2. Map keys `flora` (false or a list), `flora_density` |
 | `ambient` | A15 | biome tint, haze, particles, fireflies, snow; trees in front of the player fade |
 | `pathing` | A14 | A* with terrain weights (`data/floors.json`: move, ap, noise, soil), path preview with AP, run and walk, walking to a thing and using it, swapping places, noise and the detection meter |
 | `survival` | A10 | hazard zones (map key `hazards`, or zone keys `rad`, `heat`, `cold`, `toxic`, `dust`), the keys T and H |
@@ -575,7 +575,7 @@ fights; fights count hexes and action points as before.
   picture (it still counts for steps, action points and plants); a strip one tile wide (a track, a path, a bed) keeps
   its place because it weighs more in the smoothing; roads and yards (`Ground.FIRM`) weigh a little more, so what grows
   beside them stays off them. Laid floors (`MapView.HARD`) keep whole tiles with a clean edge; under a wall the ground
-  from outside runs up to the wall. Water keeps a shore one tile wide.
+  from outside runs up to the wall. Water is no ground but a sheet over it, see section 20.
 - **Tones.** `Ground.tones()` draws the grown grounds of one map towards their common mean colour, by `TONE_K` of the
   way and never by more than about a sixth; roads, laid floors and water stay as they are and do not count.
   `MapView.floor_tones` holds the result and sets the `tone` parameter of the floor materials (`DB.floor_mat`). The
@@ -635,3 +635,29 @@ fights; fights count hexes and action points as before.
 - **To see it:** `tools/shot.sh out.png --wild=ashlands:7 --at=30,30 --hour=22 --do="give('wood',9);campfire_build()" --sleep=fall:0.2`.
 - **Open.** In a bed or a tent only the dark and the clock are shown. Companions stay where they stand. What the player
   wears over the coat (vest, helmet) is not seen in the bag.
+
+## 20. Water, ponds and lakes
+
+- **Two kinds of water.** Tiles of the floors `water`, `toxic` and `toxic_deep` (pools, the sea, flooded cellars), and
+  ponds and lakes with modelled banks, which are pictures placed on a map. Both are painted by the same shader code,
+  `shaders/water.gdshaderinc`: colour by depth, small ripples that only drift, the sky in it, light on the bottom of the
+  shallows, a film of scum or duckweed, and rings of drops while it rains (`DB.water_rain`, set by `MapView.set_weather`).
+- **Looks** are data: `data/water.json` names the waters (muddy, peat, swamp, sea, pond, clear, toxic, toxic_deep, sewage)
+  and which biome has which. A map may name another one with `"water_look"`.
+- **Water tiles** (`Ground._water`, `shaders/water.gdshader`): a mesh over the ground. Vertex alpha is the smoothed field
+  "here is water", the shore is where it crosses one half, pushed about by noise, with a wet dark rim on the land side; red
+  is a much wider field, the depth. The nearest dry ground runs on underneath.
+- **Ponds and lakes** (`"lakes": [{"id", "x", "y", "look"?}]` in a map, x and y the middle): `tools/art_lakes.py` renders a
+  basin of the Stillwater kit into three pictures in `assets/lakes/`: the bank and the bed lying on the ground, a mask of the
+  water (red depth, green how much of the pixel is water), and everything that stands on the bank, cut into slices one tile
+  deep. `scripts/world/ext/lakes.gd` draws them; `scripts/systems/lakes.gd` knows the ground plan: `~` water and `#` rock
+  cannot be walked (`#` gives cover, `H` blocks the view as well), `,` is bank, walkable and kept free of props and grass.
+  `MapView.lake_tile` holds it for the loaded map, `MapView.is_water(tile)` answers for both kinds of water.
+- **Where they come from.** Wild maps get one or two from `data/biomes.json` `"lakes"` (`chance`, `list` of ids with weights),
+  placed by `Lakes.place()` before anything else, never on a trail, at the spawn or the meeting point, and further away from an
+  edge that is closed. The five sets (`oed_`, `wald_`, `alp_`, `kue_`, `tod_`) are never mixed.
+- **Boulders** (`assets/props/rk_<set>_a..h`, `tools/art_boulders.py`) are cut out of the same banks, so that the rocks of a
+  region are of the stone its lakes lie in; a biome names its set with `"stone"`.
+- **Pictures without a map:** `--test=shot_water` shows every water side by side in a few seconds.
+- **Open.** Water cannot be entered or swum in, and nobody fishes or drinks from it; generated places and the maps made by
+  hand have no modelled lakes yet; only looked at in software rendering.

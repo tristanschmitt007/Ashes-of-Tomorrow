@@ -30,7 +30,7 @@ var biomes := {}         # data/biomes.json
 var sites := {}          # data/sites*.json: templates that turn a world location into a map
 var bosses := {}         # data/bosses.json
 var puzzles := {}        # data/puzzles.json
-var manifests := {"chars": {}, "props": {}, "walls": {}, "roofs": {}, "flora": {}, "hands": {}, "wear": {}}
+var manifests := {"chars": {}, "props": {}, "walls": {}, "roofs": {}, "flora": {}, "hands": {}, "wear": {}, "lakes": {}}
 var _maps := {}
 var map_adds := {}       # data/map_adds/*.json, see map()
 var _tex := {}
@@ -178,6 +178,39 @@ func floor_mat(ft: String) -> ShaderMaterial:
 	_floor_mats[ft] = m
 	return m
 
+# --- water (data/water.json, shaders/water.gdshader, shaders/lake.gdshader)
+var _water = null
+var _water_mats := {}
+var _water_rain := 0.0
+func water_data() -> Dictionary:
+	if _water == null:
+		var d = read_json("res://data/water.json", {})
+		_water = d if d is Dictionary else {}
+	return _water
+
+func water_of_biome(biome: String) -> String:
+	return String(water_data().get("biomes", {}).get(biome, "muddy"))
+
+func water_mat(ft: String, look: String, shader := "water") -> ShaderMaterial:
+	## The material of a sheet of water: `look` is a name in data/water.json; a floor with a look of its own (toxic) keeps it.
+	look = String(water_data().get("floors", {}).get(ft, look))
+	var key := shader + ":" + look
+	if _water_mats.has(key): return _water_mats[key]
+	floor_mat("dirt")                                        # makes the noise
+	var m := ShaderMaterial.new()
+	m.shader = load("res://shaders/%s.gdshader" % shader)
+	m.set_shader_parameter("noise_tex", _floor_noise)
+	var e: Dictionary = water_data().get("looks", {}).get(look, {})
+	for k in e: m.set_shader_parameter(k, Color(String(e[k])) if e[k] is String else float(e[k]))
+	m.set_shader_parameter("rain", _water_rain)
+	_water_mats[key] = m
+	return m
+
+func water_rain(k: float) -> void:
+	## Rings of falling drops on every water: 0 none, 1 rain.
+	_water_rain = k
+	for key in _water_mats: _water_mats[key].set_shader_parameter("rain", k)
+
 var _floor_rgb = null
 func floor_rgb() -> Dictionary:
 	## floor -> [red, green, blue]: the average colour of every ground texture (data/floor_tones.json, written by
@@ -193,7 +226,7 @@ func floor_rgb() -> Dictionary:
 ## left fits into tex_keep_bytes) and the missing textures are loaded on worker threads; tex() collects them, and
 ## tex_end() collects whatever was asked for but not used. Texture detail HALF (G.settings["tex_quality"] == 0) loads
 ## high resolution art (manifest "s": 2) without its largest mipmap and sets "s" to 1, so nothing else has to know.
-const TEX_EVICT := ["chars/", "props/", "roofs/", "walls/", "floors/", "flora/"]      # art that nodes hold by reference; interface art is never freed
+const TEX_EVICT := ["chars/", "props/", "roofs/", "walls/", "floors/", "flora/", "lakes/"]      # art that nodes hold by reference; interface art is never freed
 var tex_keep_bytes := 256 * 1024 * 1024    # video memory (estimate) that unused world art may keep for the way back
 var tex_threads := true                    # false: the main thread loads everything itself, as it did before (measurements)
 var tex_half := false
@@ -229,8 +262,9 @@ func _tex_hi(path: String) -> bool:
 	var parts := path.get_basename().split("/")
 	if parts.size() != 2: return false
 	if parts[0] == "flora": return path.get_file() == String(manifests["flora"].get("atlas", {}).get("file", ""))
+	if parts[0] == "lakes": parts[1] = parts[1].trim_suffix("_w").trim_suffix("_t")
 	var e = manifests.get(parts[0], {}).get(parts[1])
-	return e is Dictionary and int(e.get("s0", e.get("s", 1))) == 2
+	return e is Dictionary and int(e.get("s0", e.get("s", 1))) >= 2
 
 func _tex_halved(t: Texture2D) -> Texture2D:
 	## The same picture at half size: its own mipmap chain without the first level (no resampling, any format).
@@ -251,12 +285,12 @@ func apply_quality() -> void:
 	var half := int(G.settings.get("tex_quality", 1)) <= 0
 	if half == tex_half: return
 	tex_half = half
-	for cat in ["chars", "props", "walls", "roofs", "hands", "wear"]:
+	for cat in ["chars", "props", "walls", "roofs", "hands", "wear", "lakes"]:
 		for id in manifests[cat]:
 			var e = manifests[cat][id]
 			if not (e is Dictionary) or not e.has("s"): continue
 			if not e.has("s0"): e["s0"] = e["s"]
-			e["s"] = 1 if (half and int(e["s0"]) == 2) else e["s0"]
+			e["s"] = float(e["s0"]) / 2.0 if (half and int(e["s0"]) >= 2) else e["s0"]
 	var fl: Dictionary = manifests["flora"]
 	if fl.has("atlas") and fl.has("sprites"):
 		var f := 0.5 if half else 2.0

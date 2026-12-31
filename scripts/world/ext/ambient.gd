@@ -101,6 +101,8 @@ func attach(m) -> void:
 			if float(p.get("height", 0.0)) >= FADE_MIN_H: _tall.append({"p": p, "a": 1.0, "solid": false})
 		elif float(p.get("height", 0.0)) >= SOLID_MIN_H and not bool(p["def"].get("flat", false)) and not p["def"].has("door"):
 			_tall.append({"p": p, "a": 1.0, "solid": true})      # wrecks, containers, towers, tanks, cupboards: anything a person disappears behind
+	if map.ext.has("lakes"):
+		for e in map.ext["lakes"].tall(): _tall.append({"p": e, "a": 1.0, "solid": true})      # the rocks on the bank of a lake
 	_hole_mat = ShaderMaterial.new()
 	_hole_mat.shader = load("res://shaders/see_through.gdshader")
 	var rman: Dictionary = DB.manifests["roofs"]
@@ -396,7 +398,8 @@ func _fade_tall(dt: float) -> void:
 					if not _strip_over(node, pp): continue
 				elif node.position.y <= pp.y: continue
 				for off in (FADE_NEAR if wi == 0 and not solid else FADE_BODY):
-					if map._alpha_at(p["tex"], (pp + off - r.position) * k):
+					if p.has("reg") and not r.has_point(pp + off): continue      # one slice of a larger picture
+					if map._alpha_at(p["tex"], (pp + off - r.position) * k + (p.get("reg", Vector2.ZERO) as Vector2)):
 						hide = true
 						break
 			e["t"] = (SOLID_ALPHA if solid else FADE_ALPHA) if hide else 1.0
