@@ -15,6 +15,7 @@ extends RefCounted
 ## exit, door, entrance, actor and container.
 
 const MapGen = preload("res://scripts/systems/mapgen.gd")
+const Travel = preload("res://scripts/systems/travel.gd")
 const Buildings = preload("res://scripts/systems/buildings.gd")      # A40: Tristan's 3D building shells (data/buildings.json)
 const Lakes = preload("res://scripts/systems/lakes.gd")
 const Borders = preload("res://scripts/systems/borders.gd")
@@ -40,6 +41,9 @@ static func conf(loc_id: String) -> Dictionary:
 		for k in place: out[k] = place[k]
 	if loc.get("site") is Dictionary:
 		for k in loc["site"]: out[k] = loc["site"][k]
+	if not out.has("biome") and loc.has("x") and hand_map(loc_id) == "":      # the place lies in the country the world map shows
+		var own := Travel.own_biome(Travel.loc_pos(loc), DB.regions.get(String(loc.get("region", "")), {}))
+		if own != "": out["biome"] = own
 	return out
 
 static func hand_map(loc_id: String) -> String:
@@ -984,6 +988,7 @@ static func _style(c: Dictionary) -> Dictionary:
 static func _meta(c: Dictionary, bio: Dictionary, extra := {}) -> Dictionary:
 	var m := {"name": String(c.get("name", "Somewhere")), "outdoor": true, "region": String(c.get("region", "")), "biome": String(bio["id"])}
 	var weather = DB.regions.get(String(c.get("region", "")), {}).get("weather")
+	if c.has("biome") and DB.biomes.get(String(c["biome"]), {}).has("weather"): weather = DB.biomes[String(c["biome"])]["weather"]      # as MapGen does: no sandstorm in the snow
 	if weather is Array: m["weather"] = (weather as Array).duplicate()
 	m.merge(extra, true)
 	return m

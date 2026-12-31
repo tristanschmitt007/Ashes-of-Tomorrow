@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""World layout helper for data/locations/*.json (world map pixels on assets/ui/worldmap.png, 1500x1250).
+"""World layout helper for data/locations/*.json (pixels of assets/ui/worldmap_zones.png, 1500x1250).
 
   ~/tools/venv/bin/python tools/world_layout.py check            validate every location file (exit code 1 on errors)
   ~/tools/venv/bin/python tools/world_layout.py assign [seed]    give coordinates to entries of data/locations/world.json
@@ -8,7 +8,7 @@
   ~/tools/venv/bin/python tools/world_layout.py stats            markdown tables: counts by type and by region
 
 Rules that `check` enforces and `assign` obeys:
-  * a location stands on land: not on a blue (sea, lake, river) pixel, not on the dark map border, not in the margin
+  * a location stands on land: not on the sea of the zones picture, not in the margin
   * its region is the region with the nearest centre (data/regions.json "center")
   * at least MIN_DIST px to every other location, at least RESERVED_DIST px to the reserved first-region places
 Optional placement hints in an entry without coordinates (removed when coordinates are written):
@@ -19,12 +19,13 @@ import json, math, os, random, sys
 from PIL import Image, ImageDraw
 
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
-MAP = os.path.join(ROOT, 'assets/ui/worldmap.png')
+MAP = os.path.join(ROOT, 'assets/ui/worldmap_zones.png')      # biome of every map unit, 0 = sea (tools/art_worldmap.py)
+PICTURE = os.path.join(ROOT, 'assets/ui/worldmap.webp')
 LOC_DIR = os.path.join(ROOT, 'data/locations')
 WORLD = os.path.join(LOC_DIR, 'world.json')
 MIN_DIST = 16
 RESERVED_DIST = 14
-MARGIN = 44                       # the torn dark frame of the map
+MARGIN = 44                       # the dark rim of the map
 # places of the first region owned by other files (ARCHITECTURE.md section 8); used when their files do not exist yet
 RESERVED = {"eisenheim": (455, 540), "kreuzweg": (512, 528), "rustpit": (486, 566), "bonefield": (424, 508), "bastion_halden": (388, 566)}
 TYPES = ["settlement", "town", "camp", "ruin", "dungeon", "bunker", "park", "landmark", "facility", "cave"]
@@ -35,28 +36,24 @@ TYPE_COLOR = {"settlement": (90, 255, 120), "town": (255, 255, 255), "camp": (25
 _img = None
 def img():
     global _img
-    if _img is None: _img = Image.open(MAP).convert('RGB')
+    if _img is None: _img = Image.open(MAP).convert('L')
     return _img
 
 def water_px(x, y):
-    r, g, b = img().getpixel((int(x), int(y)))
-    return (r - b) < 24 or g > r + 1          # the sea and the rivers are the only blue-green pixels of the parchment
-def dark_px(x, y):
-    r, g, b = img().getpixel((int(x), int(y)))
-    return r + g + b < 120
+    return img().getpixel((int(x), int(y))) == 0
 def is_land(x, y, strict=True):
-    """True when (x, y) is a usable place: inside the frame, not blue, not black. strict also tests the pixels around it."""
+    """True when (x, y) is a usable place: inside the margin, not in the sea. strict also tests the pixels around it."""
     w, h = img().size
     if x < MARGIN or y < MARGIN or x >= w - MARGIN or y >= h - MARGIN: return False
     pts = [(0, 0)] + ([(3, 0), (-3, 0), (0, 3), (0, -3)] if strict else [])
     for dx, dy in pts:
-        if water_px(x + dx, y + dy) or dark_px(x + dx, y + dy): return False
+        if water_px(x + dx, y + dy): return False
     return True
 def near_sea(x, y, d=26):
     for k in range(16):
         a = k * math.pi / 8
         px, py = x + math.cos(a) * d, y + math.sin(a) * d
-        if 0 <= px < 1500 and 0 <= py < 620 and water_px(px, py) and not dark_px(px, py): return True
+        if 0 <= px < 1500 and 0 <= py < 620 and water_px(px, py): return True
     return False
 
 def regions():
@@ -144,7 +141,7 @@ def assign(seed=11):
 
 def plot(out, scale=0.8):
     reg = regions(); allp = load_all()
-    im = img().copy(); dr = ImageDraw.Draw(im)
+    im = Image.open(PICTURE).convert('RGB').resize(img().size); dr = ImageDraw.Draw(im)
     for y in range(0, 1250, 6):                    # region borders
         for x in range(0, 1500, 6):
             r = region_of(x, y, reg)
