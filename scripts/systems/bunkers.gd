@@ -141,9 +141,13 @@ static func _puzzle(src: Dictionary, tier: int, name: String, vault: bool) -> Di
 
 static func _clues(c: Dictionary, pid: String, pz: Dictionary, pools: Array, rng: RandomNumberGenerator, taken: Array) -> void:
 	var i := 0
+	var spots: Array = []
 	for cl in pz.get("clues", []):
-		_place(c, rng, pools, taken, {"id": "%s_clue%d" % [pid, i], "prop": String(cl["prop"]), "name": String(cl["name"]), "container": null, "solid": true,
-			"desc": "Something has been left here, and it has been written on.", "text": String(cl["text"]), "use": ["puzzle('%s', 'clue:%d')" % [pid, i]]})
+		# the pieces lie well apart, if the place is large enough for that
+		var apart: Array = (pools[0] as Array).filter(func(t): return spots.all(func(o): return MapView.hex_dist(o, t) >= 9))
+		if _place(c, rng, [apart] + pools, taken, {"id": "%s_clue%d" % [pid, i], "prop": String(cl["prop"]), "name": String(cl["name"]), "container": null, "solid": true,
+			"desc": "Something has been left here, and it has been written on.", "text": String(cl["text"]), "use": ["puzzle('%s', 'clue:%d')" % [pid, i]]}):
+			spots.append(taken[-1])
 		i += 1
 
 static func _levers(c: Dictionary, pid: String, pz: Dictionary, prop: String, pools: Array, rng: RandomNumberGenerator, taken: Array) -> void:
@@ -321,8 +325,8 @@ static func fit_vault(def: Dictionary, loc: String, rng: RandomNumberGenerator) 
 	props.append({"id": pid + "_prize", "prop": "w_flightcase", "x": mid.x, "y": mid.y, "solid": true, "name": "Sealed case %02d" % int(DB.locations[loc].get("number", 0)),
 		"desc": "It stands alone in the middle of the room, the way people put down something they mean to come back for.",
 		"container": {"items": (b["prize"] as Array).duplicate(true)}, "use": ["bunker_prize('%s')" % loc]})
-	var lamp := {"color": "#ffe9b0", "r": 6, "e": 1.0, "flicker": 0.04, "z": 2.2}
-	props.append({"id": pid + "_lamp", "x": mid.x, "y": mid.y - 1, "solid": false, "light": lamp})
+	props.append({"id": pid + "_lamp", "prop": "lamp_floor", "x": r0.x + ROOM.x - 1, "y": r0.y + ROOM.y - 1, "name": "Work lamp", "light": {"color": "#ffd9a0", "r": 7, "e": 1.2, "flicker": 0.03, "z": 1.5, "always": true}})
+	props.append({"id": pid + "_glow", "x": mid.x - 1, "y": mid.y - 1, "solid": false, "light": {"color": "#ffe9b0", "r": 8, "e": 1.3, "flicker": 0.04, "z": 2.2, "always": true}})
 	props.append({"id": pid + "_lamp2", "x": from.x, "y": from.y, "solid": false, "light": {"color": "#ff6a4a", "r": 4, "e": 0.8, "flicker": 0.1, "z": 2.2}})
 	def["zones"] = def.get("zones", [])
 	def["zones"].append({"id": "bk_vault", "x": r0.x, "y": r0.y, "w": ROOM.x, "h": ROOM.y, "name": "Strongroom", "indoor": true, "once": true,
