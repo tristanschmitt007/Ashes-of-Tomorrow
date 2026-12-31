@@ -546,6 +546,12 @@ Written from the headers of `scripts/systems/caravans.gd` and `scripts/world/ext
   edge rows in the rock (`_gen_entrance`, branch `cliff`). The map extension `doorsigns` paints the two digits from
   `assets/decals/digits.png` into the plane of the door, placed by the prop's `sign` in `data/props.json`
   (`at` [x, y, z] in metres from the prop's tile, `h`, `face`, `gap`). Test: `t_borders`.
+- **Bunkers: way in, strongroom, stores** (`scripts/systems/bunkers.gd`, texts and codes in `data/bunkers.json`, loot in
+  `data/loot/bunkers.json`, cards `bk_card_NN` in `data/items/bunkers.json`): `MapView.load_map` calls `Bunkers.fit(map_id)`,
+  which adds the door puzzle or card reader (surface), better stores (every level) and the strongroom with its two notes
+  (deepest level) to the stored map, once (`def["bk"]`). Older saves get it too; levels already visited stay as they are,
+  and a bunker already entered stays open. `entry.kind`: `open`, `card` (`at` = place where the card lies; must be reachable
+  without a card of its own chain) or a puzzle. Never put `card` on a bunker a quest names. Test: `t_bunkers`.
 
 ## 15. The flashlight
 

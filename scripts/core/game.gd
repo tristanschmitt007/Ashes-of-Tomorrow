@@ -1216,6 +1216,10 @@ func read_lore(id: String) -> void:
 func puzzle(id: String, part := "") -> void: load("res://scripts/systems/puzzles.gd").use(id, part)
 func puzzle_gate(id: String) -> bool: return load("res://scripts/systems/puzzles.gd").gate(id)
 func puzzle_solved(id: String) -> bool: return load("res://scripts/systems/puzzles.gd").solved(id)
+# --- bunkers (scripts/systems/bunkers.gd). Condition bunker_gate(loc): the numbered door of a bunker lets the player in
+# (otherwise it shows what it wants). Effect bunker_prize(loc): a rare weapon joins the case that is being opened.
+func bunker_gate(loc: String) -> bool: return load("res://scripts/systems/bunkers.gd").gate(loc)
+func bunker_prize(loc: String) -> void: load("res://scripts/systems/bunkers.gd").prize(loc)
 # --- A08 mutations (scripts/systems/mutations.gd: data schema, mods, flags, params and hooks are listed at its top).
 # `Mut` is the rule module (static functions): G.Mut.has(c, id), G.Mut.p(c, id, key), G.Mut.reaction(faction) ...
 # Conditions: mut_stage(id) (1..3, 0 = not active), mut_spec(id), stability() (0..100), mut_tier() (0 stable .. 3),

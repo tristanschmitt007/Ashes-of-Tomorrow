@@ -5,7 +5,7 @@ and for each one what is done, what is partly done and what is open. Version 0.4
 
 How to read it:
 
-- **Done** means: it is in the game and an automated test exercises it (`tools/run_tests.sh`, 38 suites in `tests/`).
+- **Done** means: it is in the game and an automated test exercises it (`tools/run_tests.sh`, 57 suites in `tests/`).
   It does not mean that a person has played it. Where a person or a screenshot has looked at something, it says so.
 - **Partial** means: it works in a narrower way than the brief asks for. The limit is named.
 - **Open** means: it is not in the game. Nothing in the game may pretend otherwise.

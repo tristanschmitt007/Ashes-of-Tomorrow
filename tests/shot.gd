@@ -58,6 +58,8 @@ func _ready() -> void:
 		var st := _arg("site").split(":")
 		var Sites = load("res://scripts/systems/sites.gd")
 		map_id = String(Sites.prepare(st[0])) if st.size() < 2 else String(Sites.ensure_level(st[0], int(st[1])))
+	if _arg("level") != "":                        # --level=<n>: with --site, that underground level of the place
+		for n in int(_arg("level")): map_id = String(load("res://scripts/systems/sites.gd").ensure_level(_arg("site"), n + 1))
 	if _arg("wild") != "":                         # --wild=<region>:<seed>[:<encounter kind>]: a wilderness map as the world map makes it
 		var wf := _arg("wild").split(":")
 		var wenc := {"id": "shot", "kind": wf[2] if wf.size() > 2 else "event", "title": "Wilderness", "danger": 1, "actors": []}
@@ -71,6 +73,17 @@ func _ready() -> void:
 		m.player.teleport(m.free_hex_near(Vector2i(int(p[0]), int(p[1]))))
 		m._update_cutaway()
 		m._center_cam(true)
+	if _arg("by") != "" and m.props.has(_arg("by")):      # --by=<prop id>: the player stands beside that object
+		var bd: Dictionary = m.props[_arg("by")]["def"]
+		m.player.teleport(m.free_hex_near(Vector2i(int(bd["x"]) + 1, int(bd["y"]) + 1)))
+		m._update_cutaway()
+		m._center_cam(true)
+	if _arg("alone", "0") == "1":                         # --alone=1: nobody else is there (no fight starts over a window)
+		for a in m.actors.duplicate():
+			if a != m.player and not a.c.get("companion", false): G.remove_actor(a.id)
+	for pid in _arg("use").split(",", false):             # --use=<prop id>[,<prop id>...]: these are used, one after the other
+		gs.close_window()
+		if m.props.has(pid): m.interact(m.props[pid])
 	if _arg("weather") != "":
 		m.set_weather(_arg("weather"))
 		if _arg("fresh", "0") == "0": m.ext["sky"].settle()      # after hours of it; --fresh=1: it has only just begun
