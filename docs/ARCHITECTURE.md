@@ -403,3 +403,28 @@ written `role[:keeper][@tb | @<shell id>]`), `camp`, `ruin` (`[shell, layout]`),
 reads `data/map_adds`. `tools/shot.sh out.png --site=<location id>` photographs a generated place;
 `godot -- --test=shot_buildings --b=<shell id>` one shell on an empty lot. `tests/t_buildings.gd` prints which shell
 stands where. `start_windows.bat` starts the game on Windows (imports the assets on the first start).
+
+## 12. Things in the hand and armour on the figure
+
+Written from the headers of `scripts/systems/hands.gd`, `tools/art_hands.py` and `tools/art_tripo_chars.py`; the headers win.
+
+A figure is one sheet. What it holds or wears is laid over it at run time from three kinds of pictures:
+
+| What | Pictures | Placed by |
+|---|---|---|
+| a weapon or item in the hand | `assets/hands/<model>.webp`: the model turned through 24 headings x 7 pitches, grip at the tile centre (`tools/art_hands.py`) | the hand tracks of the figure |
+| a helmet or mask | the same, hold `head`: 36 headings x 13 pitches, the joint of head and neck at the tile centre; the wearer's skull is rendered as a mask that only covers | the head track |
+| a stiff vest or plate | `assets/wear/<vest>__<figure>.webp`: the vest rendered on that figure in every frame, the figure itself only covering it (`tools/art_tripo_chars.py --wear`), cut out and packed; `assets/wear/manifest.json` has the six numbers a frame (`x, y, w, h` in the sheet, `dx, dy` in the frame) | nothing: it is already in the frame's place |
+
+`assets/chars/hands.json` holds the tracks of every figure that has hands: flat arrays, four numbers a frame, index
+`(facing * cols + column) * 4`. `gun1`, `gun2`, `melee`, `fist`, `left` are `[x*10, y*10, picture 0-167, before the body 0/1]`;
+`head` and `chest` are `[x*10, y*10, heading 0-35, pitch 0-12]` (pitch 6 is level). `tools/art_tripo_chars.py --hands`
+computes them from the rig; `--extra` renders the poses for drawing, reloading and using (`<figure>_x.webp`, columns 26-34).
+
+Which item shows which model: `data/hands.json` (weapons and things used) and `data/wear.json` (head items and body armour).
+Coats, jackets and whole suits are in neither: they would need figures of their own. Only the player's party is dressed
+from its equipment (`Hands.worn`); everybody else wears what the figure shows, unless the character has `show_gear`.
+What a companion wore when joining is part of the figure and is not laid over it again.
+
+`scripts/systems/hands.gd` is loaded with `preload` (no `class_name`), so that a copy of the game that was started
+without a fresh import pass still finds it. Tests: `t_hands`, `t_wear`.

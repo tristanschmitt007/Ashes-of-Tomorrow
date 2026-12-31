@@ -33,6 +33,7 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = os.path.join(ROOT, 'assets', 'hands')
 PX = 67.882; SS = 2; NYAW = 24; NPITCH = 7
 GRID = {'head': (36, 13)}               # what is worn on the head turns with it in finer steps: 36 headings x 13 pitches
+TONE = {'helm_goggles': 0.80, 'hood': 0.78}     # how much of its brightness a pale model keeps beside the dark figures
 
 MODELS = {
     # id            source                              tip in the file   length  hold     grip            tile
@@ -82,7 +83,7 @@ MODELS = {
     'helm_diver':  ('18_helm_taucher',                  (1, 0, 0),        0.330, 'head',  (0.45, -0.40),   64),
     'helm_welder': ('19_helm_schweisser',               (1, 0, 0),        0.300, 'head',  (0.42, -0.31),   56),
     'hood':        ('20_helm_weiss',                    (1, 0, 0),        0.310, 'head',  (0.44, -0.41),   56),
-    'helm_bucket': ('make:bucket',                      None,             0.265, 'head',  (0.47, -0.37),   56),
+    'helm_bucket': ('make:bucket',                      None,             0.252, 'head',  (0.50, -0.43),   56),
     'cap':         ('make:cap',                         None,             0.225, 'head',  (0.47, -0.62),   48),
 }
 
@@ -151,8 +152,13 @@ def make_bandage():
     cyl('roll', 0.042, 0.075, (0.0375, 0, 0), g); cyl('core', 0.013, 0.079, (0.0375, 0, 0), mat('core', (0.45, 0.35, 0.25), 0.9)); box('tail', (0.07, 0.004, 0.06), (0.0375, 0.04, -0.045), g)
 
 def make_bucket():
-    cyl('pail', 0.125, 0.27, (0, 0, 0.135), RUST(), axis='Z', r2=0.116, verts=20); cyl('rim', 0.131, 0.02, (0, 0, 0.012), STEEL(), axis='Z', verts=20)
-    box('slit', (0.03, 0.15, 0.028), (0.112, 0, 0.125), mat('dark', (0.01, 0.01, 0.01), 0.95)); box('weld', (0.01, 0.012, 0.25), (-0.122, 0, 0.135), STEEL())
+    # a scrap helmet: a cut-down pail with a welded brow band, an eye slit and a strip over the crown
+    rust = mat('scrap', (0.15, 0.085, 0.05), 0.85, 0.55); dk = mat('dark', (0.01, 0.01, 0.01), 0.95)
+    cyl('pail', 0.120, 0.215, (0, 0, 0.1075), rust, axis='Z', r2=0.106, verts=20); cyl('rim', 0.126, 0.018, (0, 0, 0.010), STEEL(), axis='Z', verts=20)
+    cyl('band', 0.117, 0.03, (0, 0, 0.150), STEEL(), axis='Z', r2=0.114, verts=20)
+    box('slit', (0.03, 0.14, 0.022), (0.108, 0, 0.105), dk); box('weld', (0.01, 0.012, 0.20), (-0.115, 0, 0.1075), STEEL())
+    box('crown', (0.20, 0.03, 0.008), (0, 0, 0.217), STEEL())
+    for y in (-0.05, 0.05): cyl('rivet', 0.008, 0.01, (0.112, y, 0.150), BRIGHT(), axis='X')
 def make_cap():
     wool = mat('wool', (0.045, 0.055, 0.075), 1.0)
     bpy.ops.mesh.primitive_uv_sphere_add(segments=20, ring_count=12, radius=0.105, location=(0, 0, 0))
@@ -226,6 +232,11 @@ def build(hid):
 def render(hid):
     src, tip, length, hold, grip, tile = MODELS[hid]
     root, tip_d, bore = build(hid)
+    if hold == 'head':
+        # the wearer's skull, a little small, as a mask that only covers: from behind a gas mask shows its straps, not its inside
+        bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=14, radius=1.0, location=(0, 0, 0))
+        sk = bpy.context.active_object; sk.name = 'skull'; sk.parent = root; sk.matrix_parent_inverse = Matrix.Identity(4)
+        sk.location = (0.012, 0, 0.085); sk.scale = (0.085, 0.068, 0.092); sk.is_holdout = True
     sc = scene(tile)
     tmp = '/tmp/hand_%s.png' % hid
     ny, npi = GRID.get(hold, (NYAW, NPITCH))
@@ -243,6 +254,8 @@ def render(hid):
     if TEST:
         bg = Image.new('RGBA', sheet.size, (70, 64, 58, 255)); bg.alpha_composite(sheet); bg.convert('RGB').save('/tmp/hand_test_%s.jpg' % hid, quality=88)
         return
+    if hid in TONE:
+        a = np.asarray(sheet).astype(np.float32); a[:, :, :3] *= TONE[hid]; sheet = Image.fromarray(a.clip(0, 255).astype(np.uint8), 'RGBA')
     os.makedirs(OUT, exist_ok=True)
     sheet.save(os.path.join(OUT, hid + '.webp'), 'WEBP', quality=92, method=4, alpha_quality=100)
     import fcntl

@@ -63,6 +63,7 @@ var _helm: Sprite2D
 var _helm_inf: Dictionary = {}
 var _vest: Sprite2D
 var _vest_inf: Dictionary = {}
+var _gear := "/"                       # head model "/" vest sheet that the figure shows now
 var _top: Sprite2D                     # the last of body, vest and helmet: what a hand in front of the body is drawn after
 
 func setup(m, chr: Dictionary, h: Vector2i, placement: Dictionary = {}) -> void:
@@ -118,6 +119,7 @@ func _build() -> void:
 	if not _trk.is_empty():
 		_xname = (sprite_id + "_x") if DB.manifests["chars"].has(sprite_id + "_x") else ""
 		var gear := Hands.worn(c, sprite_id)
+		_gear = gear["head"] + "/" + gear["body"]
 		if gear["body"] != "":
 			_vest_inf = DB.manifests["wear"][gear["body"]]
 			_vest = Sprite2D.new()
@@ -375,6 +377,9 @@ func _process(dt: float) -> void:
 		if _hand_t <= 0.0:
 			_hand_t = 0.2
 			_sync_hand()
+			if c.get("team", "") == "player" or c.get("show_gear", false):      # a helmet or vest put on or taken off by anything
+				var g := Hands.worn(c, String(c.get("sprite", "")))
+				if String(g["head"]) + "/" + String(g["body"]) != _gear: rebuild()
 	if moving:
 		_mt += dt * speed * pace * (0.55 if sneaking else 1.0)      # A14: pace
 		if _mt >= 1.0:

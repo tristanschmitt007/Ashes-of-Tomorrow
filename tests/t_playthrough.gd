@@ -1751,6 +1751,9 @@ func _clear_level() -> int:
 				fd = path.size(); foe = a
 		if foe == null: break
 		await _walk(foe.hex, 4, "toward the enemy")
+		# a wounded runaway keeps away and picks no fight of its own: the bot goes after it as a player does, by attacking it
+		if gs.map == mm and not mm.in_combat and is_instance_valid(foe) and not foe.dead and String(foe.c.get("ai_state", "")) == "flee" and MapView.hex_dist(mm.player.hex, foe.hex) <= 12:
+			mm.combat.start(null, true)
 	var left := 0
 	for a in mm.actors:
 		if is_instance_valid(a) and not a.dead and a != mm.player and a.hostile_now: left += 1
@@ -1811,7 +1814,7 @@ func _stage_dungeon() -> void:
 			await _loot_bodies(40)
 			var alive: Array = []
 			for a in m.actors:
-				if a != m.player and not a.dead and not a.c.get("companion", false): alive.append("%s (team %s%s)" % [a.c.get("name", "?"), a.c.get("team", "neutral"), ", hostile" if a.hostile_now else ""])
+				if a != m.player and not a.dead and not a.c.get("companion", false): alive.append("%s (team %s%s%s, %d steps away, health %d)" % [a.c.get("name", "?"), a.c.get("team", "neutral"), ", hostile" if a.hostile_now else "", ", ran away" if String(a.c.get("ai_state", "")) == "flee" else "", MapView.hex_dist(a.hex, m.player.hex), int(a.c.get("hp", 0))])
 			_say("job at %s (%s, map %dx%d): %d fight(s), %d hostile left; %s; counters %s; still alive there: %s" % [job_loc, DB.locations[job_loc].get("type", "?"), int(m.def["w"]), int(m.def["h"]), fights - f1, left1, _job_state(), str(Quests.summary(job_qid)["counts"]), str(alive)])
 			if await _travel("bastion_halden") and await _enter():
 				await _calm()

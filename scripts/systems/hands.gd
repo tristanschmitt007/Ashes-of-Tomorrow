@@ -97,6 +97,8 @@ static func worn(c: Dictionary, sprite: String) -> Dictionary:
 	var out := {"head": "", "body": ""}
 	if String(c.get("team", "")) != "player" and not c.get("show_gear", false): return out
 	var eq: Dictionary = c.get("eq", {})
-	if eq.get("head") is Dictionary: out["head"] = head_model(String(eq["head"]["id"]))
-	if eq.get("armor") is Dictionary: out["body"] = vest_sheet(String(eq["armor"]["id"]), sprite)
+	# what somebody wore when joining is what the figure itself shows: it is not laid over the figure a second time
+	var own: Dictionary = DB.actors.get(String(c.get("id", "")), {}).get("eq", {})
+	if eq.get("head") is Dictionary and String(eq["head"]["id"]) != String(own.get("head", "")): out["head"] = head_model(String(eq["head"]["id"]))
+	if eq.get("armor") is Dictionary and String(eq["armor"]["id"]) != String(own.get("armor", "")): out["body"] = vest_sheet(String(eq["armor"]["id"]), sprite)
 	return out

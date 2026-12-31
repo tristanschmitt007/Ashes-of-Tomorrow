@@ -1,5 +1,5 @@
 {
- "_doc": "Helmets, masks and stiff body armour that are seen on a figure (scripts/systems/hands.gd, scripts/world/actor.gd). head: item id -> head model of assets/hands (hold 'head', laid on the head of any figure). body: item id -> vest; a figure shows it if assets/wear has the sheet <vest>__<figure> (tools/art_tripo_chars.py --wear renders the vest on that figure). Jackets, coats and whole suits are not layers: they would need figures of their own.",
+ "_doc": "Helmets, masks and stiff body armour that are seen on a figure (scripts/systems/hands.gd, scripts/world/actor.gd). head: item id -> head model of assets/hands (hold 'head', laid on the head of any figure). body: item id -> vest; a figure shows it if assets/wear has the sheet <vest>__<figure> (tools/art_tripo_chars.py --wear renders the vest on that figure). What a companion wears when he or she joins is part of the figure and is not laid over it again. Jackets, coats and whole suits are not layers: they would need figures of their own.",
  "head": {
   "helmet": "helm_pot",
   "du_shift_lamp": "helm_pot",
@@ -27,6 +27,17 @@
   "apron_armor": "vest_apron",
   "medic_armor": "vest_medic",
   "frame_harness": "vest_frame",
-  "diver_cuirass": "vest_diver"
+  "diver_cuirass": "vest_diver",
+  "leather_reinforced": "vest_leather",
+  "hide_armor": "vest_leather",
+  "tire_armor": "vest_leather",
+  "metal_armor": "vest_plate",
+  "metal_armor_heavy": "vest_plate",
+  "chitin_armor": "vest_plate_mk2",
+  "mirror_vest": "vest_flak",
+  "du_slag_apron": "vest_apron",
+  "medic_frame": "vest_medic",
+  "power_frame": "vest_frame",
+  "power_frame_assault": "vest_frame"
  }
 }

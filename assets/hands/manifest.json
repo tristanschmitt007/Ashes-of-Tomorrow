@@ -59,6 +59,16 @@
   "tip": 0.055,
   "yaws": 24
  },
+ "cap": {
+  "bore": 0.14,
+  "hold": "head",
+  "length": 0.225,
+  "pitches": 13,
+  "s": 2,
+  "tile": 48,
+  "tip": 0.119,
+  "yaws": 36
+ },
  "chainblade": {
   "bore": -0.0,
   "hold": "melee",
@@ -119,6 +129,16 @@
   "tip": 0.827,
   "yaws": 24
  },
+ "gasmask": {
+  "bore": 0.078,
+  "hold": "head",
+  "length": 0.27,
+  "pitches": 13,
+  "s": 2,
+  "tile": 56,
+  "tip": 0.181,
+  "yaws": 36
+ },
  "grenade": {
   "bore": -0.0,
   "hold": "fist",
@@ -168,6 +188,86 @@
   "tile": 128,
   "tip": 0.817,
   "yaws": 24
+ },
+ "helm_bucket": {
+  "bore": 0.108,
+  "hold": "head",
+  "length": 0.252,
+  "pitches": 13,
+  "s": 2,
+  "tile": 56,
+  "tip": 0.126,
+  "yaws": 36
+ },
+ "helm_diver": {
+  "bore": 0.132,
+  "hold": "head",
+  "length": 0.33,
+  "pitches": 13,
+  "s": 2,
+  "tile": 64,
+  "tip": 0.182,
+  "yaws": 36
+ },
+ "helm_goggles": {
+  "bore": 0.107,
+  "hold": "head",
+  "length": 0.29,
+  "pitches": 13,
+  "s": 2,
+  "tile": 56,
+  "tip": 0.174,
+  "yaws": 36
+ },
+ "helm_pot": {
+  "bore": 0.12,
+  "hold": "head",
+  "length": 0.3,
+  "pitches": 13,
+  "s": 2,
+  "tile": 56,
+  "tip": 0.165,
+  "yaws": 36
+ },
+ "helm_riot": {
+  "bore": 0.124,
+  "hold": "head",
+  "length": 0.31,
+  "pitches": 13,
+  "s": 2,
+  "tile": 56,
+  "tip": 0.18,
+  "yaws": 36
+ },
+ "helm_visor": {
+  "bore": 0.09,
+  "hold": "head",
+  "length": 0.31,
+  "pitches": 13,
+  "s": 2,
+  "tile": 56,
+  "tip": 0.18,
+  "yaws": 36
+ },
+ "helm_welder": {
+  "bore": 0.093,
+  "hold": "head",
+  "length": 0.3,
+  "pitches": 13,
+  "s": 2,
+  "tile": 56,
+  "tip": 0.174,
+  "yaws": 36
+ },
+ "hood": {
+  "bore": 0.127,
+  "hold": "head",
+  "length": 0.31,
+  "pitches": 13,
+  "s": 2,
+  "tile": 56,
+  "tip": 0.174,
+  "yaws": 36
  },
  "hunting": {
   "bore": 0.022,

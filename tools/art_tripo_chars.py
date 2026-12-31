@@ -468,19 +468,20 @@ if HANDS:
 if WEAR:
     WEAR_SRC = opt('--wear-src', '/mnt/project-files/assets/tripo/ausruestung')
     VESTS = {
-        # id               file ("_godot.glb")          clip   top    len    in the file the front is +X, the wearer's left +Y
+        # id               file ("_godot.glb")          clip   top    len    tone   in the file the front is +X, the wearer's left +Y
         #   clip  cut everything further out than this share of the half width (sleeves and arm pieces would hang stiff)
         #   top   share of the height above the shoulder line (collar, neck ring)
         #   len   how far down it reaches, in lengths shoulder joint to hip joint
-        'vest_flak':      ('09_plattenweste_gruen',    None,  0.05,  1.00),
-        'vest_plate':     ('11_plattenweste_grau',     None,  0.06,  1.00),
-        'vest_plate_mk2': ('12_plattenweste_sand',     None,  0.08,  1.00),
-        'vest_leather':   ('21_lederweste_riemen',     None,  0.04,  1.05),
-        'vest_utility':   ('23_taschenweste',          None,  0.04,  1.05),
-        'vest_apron':     ('24_schuerzenruestung',     0.74,  0.06,  1.10),
-        'vest_medic':     ('02_sanitaeter_ruestung',   0.56,  0.10,  1.10),
-        'vest_frame':     ('03_rahmen_torso',          0.62,  0.10,  1.00),
-        'vest_diver':     ('04_taucher_torso',         None,  0.14,  1.05),
+        #   tone  how much of its brightness stays (pale plates would glow beside the dark coats of the figures)
+        'vest_flak':      ('09_plattenweste_gruen',    None,  0.05,  1.00,  0.62),
+        'vest_plate':     ('11_plattenweste_grau',     None,  0.06,  1.00,  0.95),
+        'vest_plate_mk2': ('12_plattenweste_sand',     None,  0.08,  1.00,  0.72),
+        'vest_leather':   ('21_lederweste_riemen',     None,  0.04,  1.05,  0.85),
+        'vest_utility':   ('23_taschenweste',          None,  0.04,  1.05,  0.72),
+        'vest_apron':     ('24_schuerzenruestung',     0.74,  0.06,  1.10,  0.90),
+        'vest_medic':     ('02_sanitaeter_ruestung',   0.56,  0.10,  1.10,  0.70),
+        'vest_frame':     ('03_rahmen_torso',          0.62,  0.10,  1.00,  0.90),
+        'vest_diver':     ('04_taucher_torso',         None,  0.14,  1.05,  0.90),
     }
     want = list(VESTS) if WEAR is True or WEAR == 'all' else [v for v in str(WEAR).split(',') if v]
     for v in want:
@@ -526,7 +527,7 @@ if WEAR:
     body_mats = set(bpy.data.materials)
     roots = {}
     for vid in want:
-        src, clip, top, ln = VESTS[vid]
+        src, clip, top, ln, _tone = VESTS[vid]
         before = set(bpy.data.objects)
         bpy.ops.import_scene.gltf(filepath=os.path.join(WEAR_SRC, src + '_godot.glb'))
         new = [o for o in bpy.data.objects if o not in before]
@@ -589,7 +590,9 @@ if WEAR:
             for vid in want:
                 show(vid)
                 sc.render.filepath = tmpw; bpy.ops.render.render(write_still=True)
-                frames[vid][(k_, c)] = Image.open(tmpw).convert('RGBA')
+                fr = np.asarray(Image.open(tmpw).convert('RGBA')).astype(np.float32)
+                fr[:, :, :3] *= VESTS[vid][4]
+                frames[vid][(k_, c)] = Image.fromarray(fr.clip(0, 255).astype(np.uint8), 'RGBA')
         print('wear col', c, '%.0f s' % (_time.time() - t0), flush=True)
     if TEST:
         for vid in want:

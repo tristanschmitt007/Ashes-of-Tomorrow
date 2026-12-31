@@ -436,6 +436,22 @@ func t_morale() -> void:
 	ok(logs("Combat ends.") == 1, "end of the fight is logged")
 	c.start(cw, false)
 	ok(not c.active, "a runaway far off does not restart the fight")
+	# --- and with the map alive it does not come back to pick one: the player walks about undisturbed
+	var begun := [0]
+	var count := func(): begun[0] += 1
+	c.started.connect(count)
+	p.teleport(m.free_hex_near(cw.hex + Vector2i(-4, 0)))
+	var d1 := dist(p, cw)
+	ok(d1 <= 7 and cw.hostile_now and m.los(cw.hex, p.hex), "(the player walks up to the wounded runaway: %d steps, in plain sight)" % d1)
+	m.paused = false
+	await wait(2.5)
+	m.paused = true
+	c.started.disconnect(count)
+	ok(begun[0] == 0 and not c.active, "a wounded runaway that sees the player starts no fight (%d begun)" % begun[0])
+	ok(not cw.dead and dist(p, cw) > d1, "it keeps away instead (distance %d -> %d)" % [d1, dist(p, cw)])
+	c.start(null, true)
+	ok(c.active, "attacking it starts a fight as always")
+	c.stop()
 	# --- surrender: alone, human, intimidated
 	await _reset()
 	cw = spawn("t_coward", 6, 4)
@@ -548,7 +564,9 @@ func t_companions() -> void:
 	for h in [h1, h2]:
 		if h.dead: dead += 1
 		ok(h.dead or (h.c.get("ai_state", "") == "flee" and dist(p, h) > 14), "hound is dead or has run off")
-	ok(logs("Ash Hound turns and runs.") == 2 - dead, "a hound that loses heart is announced (%d ran)" % (2 - dead))
+	# (a hound that turned and ran may still have been brought down while it ran)
+	var ran := logs("Ash Hound turns and runs.")
+	ok(ran >= 2 - dead and ran <= 2, "a hound that loses heart is announced (%d got away, %d announced)" % [2 - dead, ran])
 	ok(logs("Mara Voss hits Ash Hound") + logs("Mara Voss misses Ash Hound") > 0, "the companion attacks the enemies")
 	ok(not mara.hostile_now and logs("Mara Voss misses Kessler") == 0 and logs("Mara Voss hits Kessler") == logs("The stray shot hits Kessler!"),
 		"the companion never aims at the player (only a stray shot can hit: %d)" % logs("The stray shot hits Kessler!"))

@@ -979,6 +979,11 @@ func _explore_ai() -> void:
 				a.walk(find_path(a.hex, player.hex, a, 2))
 			continue
 		if a.hostile_now and not a.c.get("asleep", false):
+			if String(a.c.get("ai_state", "")) == "flee" and float(a.c.get("hp", 0)) <= Rules.max_hp(a.c) * 0.5:
+				# a wounded runaway does not come back to pick a fight (a fight that would end at once, again and again,
+				# and stop the player at every step): it keeps away. Attacking it starts a fight as always.
+				if not a.moving and hex_dist(a.hex, player.hex) <= 10: _run_from(a, player.hex)
+				continue
 			if a.has_meta("standoff"):             # left over from a fight nobody could fight: wait for a way or a line of fire
 				var n := int(a.get_meta("standoff")) + 1
 				a.set_meta("standoff", n)
@@ -1468,6 +1473,24 @@ func _on_request(what: String, arg) -> void:
 				a.c.erase("companion")
 				a.c["team"] = DB.actors.get(a.c.get("tpl", ""), {}).get("team", "neutral")
 				a.home = a.hex
+
+func _run_from(a: Actor, from: Vector2i) -> void:
+	## Some steps away from a place, each one further from it than the last (a wounded animal keeping its distance).
+	var cur := a.hex
+	var path: Array = []
+	for i in 6:
+		var cand := cur
+		var bd := hex_dist(cur, from)
+		for nb in MapView.neighbors(cur):
+			if is_blocked(nb) or occ.has(nb) or path.has(nb): continue
+			var d := hex_dist(nb, from)
+			if d > bd:
+				bd = d; cand = nb
+		if cand == cur: break
+		path.append(cand); cur = cand
+	if path.size() > 0:
+		a.speed = 5.0
+		a.walk(path)
 
 func refresh_hostility() -> void:
 	for a in actors:

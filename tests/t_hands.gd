@@ -49,14 +49,18 @@ func _test_data() -> void:
 	ok(none.is_empty(), "every weapon that is not a fist weapon has a hand model %s" % str(none))
 	ok(Hands.model("knuckles") == "" and Hands.model("power_fist") == "power_fist", "knuckles show nothing, the piston fist is worn")
 	var man: Dictionary = DB.manifests["hands"]
-	ok(man.size() >= 34, "%d hand models" % man.size())
+	ok(man.size() >= 34, "%d models for the hand and the head" % man.size())
 	var bad: Array = []
 	for hid in man:
 		var e: Dictionary = man[hid]
 		var t := DB.tex("hands/%s.png" % hid)
 		var side := int(e["tile"]) * int(e.get("s", 1))
-		if t == null or t.get_width() != side * 24 or t.get_height() != side * 7 or not ["gun1", "gun2", "melee", "fist"].has(String(e.get("hold", ""))): bad.append(hid)
-	ok(bad.is_empty(), "every hand model has 24 x 7 pictures and a way of holding it %s" % str(bad))
+		var head := String(e.get("hold", "")) == "head"      # helmets and masks (tests/t_wear.gd) turn in finer steps
+		var ny := 36 if head else 24
+		var np := 13 if head else 7
+		if t == null or t.get_width() != side * ny or t.get_height() != side * np or int(e.get("yaws", 0)) != ny or int(e.get("pitches", 0)) != np: bad.append(hid)
+		elif not ["gun1", "gun2", "melee", "fist", "head"].has(String(e.get("hold", ""))): bad.append(hid)
+	ok(bad.is_empty(), "every hand model has its 24 x 7 pictures (worn on the head: 36 x 13) and a way of holding it %s" % str(bad))
 	var used := {}
 	var doc: Dictionary = DB.read_json("res://data/hands.json", {})
 	for k in ["items", "class", "use", "use_items"]:
@@ -88,9 +92,13 @@ func _test_data() -> void:
 				break
 			for i in range(0, arr.size(), 4):
 				# a hand may reach a little past the edge of the frame (a blow overhead, a body lying towards the camera)
-				if absf(float(arr[i])) > fr * 5.0 + 80.0 or float(arr[i + 1]) > (fr - ay) * 10.0 + 80.0 or float(arr[i + 1]) < -ay * 10.0 - 200.0 or int(arr[i + 2]) < 0 or int(arr[i + 2]) >= 168:
+				if absf(float(arr[i])) > fr * 5.0 + 80.0 or float(arr[i + 1]) > (fr - ay) * 10.0 + 80.0 or float(arr[i + 1]) < -ay * 10.0 - 200.0 or int(arr[i + 2]) < 0:
 					good = false
 					break
+				# hands: [x, y, picture 0-167, before the body]; head and chest: [x, y, heading 0-35, pitch 0-12]
+				if (g == "head" or g == "chest") and (int(arr[i + 2]) >= 36 or int(arr[i + 3]) < 0 or int(arr[i + 3]) > 12): good = false
+				elif g != "head" and g != "chest" and int(arr[i + 2]) >= 168: good = false
+				if not good: break
 			if not good: break
 		if not good: wrong.append(sid)
 		if cols > 26:

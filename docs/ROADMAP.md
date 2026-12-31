@@ -114,6 +114,7 @@ Three limits stand over everything below:
 | Timed autosave | Done | every five minutes of walking about, besides the one on entering a place; test `t_save` |
 | Wolves and deer | Done | `scripts/world/ext/wildlife.gd`, test `t_wildlife` (93 checks); their calls are synthesised, not recorded |
 | Weapons and items in the hand | Partial | `scripts/systems/hands.gd`, test `t_hands` (66 checks): every weapon is seen in the hand by type, with drawing, putting away, reloading, throwing and using an item, and shots start at the muzzle. Open: the commander, the Brute and the Brute chief have no draw, reload and use poses and switch at once; pistols are fired from the rifle stance of the figures; the older `m_*`/`f_*` sheets keep their painted weapon layers |
+| Helmets, masks and vests seen on the figure | Partial | `data/wear.json`, test `t_wear` (38 checks): 14 head items show one of 10 helmets and masks on every figure with a head track; 22 pieces of stiff body armour show one of 9 vests on both player figures. Open: vest sheets for companion figures are being rendered (a helmet already fits them); coats, jackets and whole suits are not shown, they need figures of their own; scarf, goggles, bone mask and night sight have no model |
 
 ## Known loose ends of the building work (wave 4)
 
