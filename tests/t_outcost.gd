@@ -11,7 +11,7 @@ func _ready() -> void:
 	G.reset()
 	G.state["player"] = G.new_player({"name": "Kessler", "background": "watchman", "tags": ["pistols", "medicine", "survival"]})
 	G.state["time"] = 720
-	G.state["weather"] = "clear"
+	G.state["weather"] = _arg("weather", "clear")
 	var gs := GameScreen.new()
 	gs.main = main
 	main._swap(gs)
