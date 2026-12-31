@@ -1,0 +1,42 @@
+{
+ "flame": {
+  "frame": [
+   96,
+   144
+  ],
+  "frames": 24,
+  "cols": 8,
+  "s": 2,
+  "foot": [
+   48,
+   135
+  ]
+ },
+ "flame_low": {
+  "frame": [
+   96,
+   144
+  ],
+  "frames": 24,
+  "cols": 8,
+  "s": 2,
+  "foot": [
+   48,
+   135
+  ]
+ },
+ "ember": {
+  "size": [
+   16,
+   16
+  ]
+ },
+ "smoke": {
+  "frame": [
+   64,
+   64
+  ],
+  "frames": 4,
+  "cols": 4
+ }
+}

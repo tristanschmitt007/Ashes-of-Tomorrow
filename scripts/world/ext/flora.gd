@@ -278,6 +278,9 @@ func _build_masks() -> void:
 			if t.x < 0 or t.y < 0 or t.x >= w or t.y >= h: continue
 			_ok[t.y * w + t.x] = 0
 			if solid: _solid[t.y * w + t.x] = 1
+		if DB.props.get(String(pd.get("prop", "")), {}).has("fire"):      # nothing grows at the edge of a fire
+			for yy in range(maxi(0, int(pd["y"]) - 1), mini(h, int(pd["y"]) + int(p["size"].y) + 1)):
+				for xx in range(maxi(0, int(pd["x"]) - 1), mini(w, int(pd["x"]) + int(p["size"].x) + 1)): _ok[yy * w + xx] = 0
 		if pd.has("door"):
 			sources.append([int(pd["x"]), int(pd["y"]), 2.8])
 		elif pd.has("use") or pd.has("container") or pd.has("dialogue") or pd.has("to") or pd.has("station"):

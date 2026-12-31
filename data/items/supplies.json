@@ -56,7 +56,7 @@
  "bone": {"name": "Bones", "type": "material", "icon": "bones", "weight": 0.3, "value": 2, "desc": "For glue, needles and soup."},
  "chitin_plate": {"name": "Chitin Plate", "type": "material", "icon": "chitin", "weight": 0.4, "value": 16, "desc": "Slag beetle shell. Lighter than steel and almost as stubborn."},
  "sinew": {"name": "Sinew", "type": "material", "icon": "rope", "weight": 0.05, "value": 4, "desc": "Dried tendon. Thread that does not rot."},
- "wood": {"name": "Wood", "type": "material", "icon": "wood", "weight": 0.6, "value": 2, "desc": "Dry planks and branches."},
+ "wood": {"name": "Wood", "type": "material", "icon": "wood", "weight": 0.6, "value": 2, "desc": "Dry planks and branches. Three pieces make a campfire wherever there is open ground beside you (USE): to cook on, to rest by, to keep the cold off for about six hours. One more piece feeds it.", "use": {"do": ["campfire_build()"], "keep": true, "sfx": "pickup"}},
  "charcoal": {"name": "Charcoal", "type": "material", "icon": "powder", "weight": 0.2, "value": 3, "desc": "Burnt slow under earth. Fuel, filter and one third of black powder."},
  "chem_sulfur": {"name": "Sulfur", "type": "material", "icon": "powder", "weight": 0.2, "value": 9, "desc": "Yellow, stinking, indispensable."},
  "chem_saltpeter": {"name": "Saltpeter", "type": "material", "icon": "powder", "weight": 0.2, "value": 10, "desc": "Scraped from stable walls and cellar vaults."},

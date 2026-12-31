@@ -11,17 +11,25 @@ def stones_ring(S, R, n, s=.09, col='#6d675d'):
 def logs(S, n, L, r, z=.06, char=True):
     b = matte('#241d18', .5, 9, dirt=.1, edge=.5) if char else wood('#5a4330')
     for i in range(n): a = i/n*pi*2+S.r.uniform(-.2, .2); S.limb([(cos(a)*L, sin(a)*L, z), (cos(a)*L*.4, sin(a)*L*.4, z+.08), (-cos(a)*.03, -sin(a)*.03, z+.17)], [r, r*1.05, r*.8], b, 9, .2)
+# The flames of a campfire and of a fire barrel are not in these pictures: the game draws them moving
+# (scripts/world/ext/fire.gd, tools/art_fire.py). Here: the hearth with its glowing bed, and the same hearth gone cold.
+def _hearth(S, lit):
+    S.r.seed(sum(map(ord, 'campfire')))                      # both pictures show the same stones and logs
+    S.cyl(0, 0, 0, .3, .02, matte('#2b2723' if lit else '#3b3936', .4), r2=.24, seg=26); stones_ring(S, .33, 11); logs(S, 6, .22, .035)
+    for i in range(16):
+        a = S.r.uniform(0, 6.3); q = S.r.uniform(0, .17); c = S.r.choice((0, 1, 2))
+        m = emit(('#ff5a14', '#d63a0c', '#ff8c28')[c], 1.2) if lit else matte(('#5d5a56', '#474440', '#6f6c66')[c], .5)
+        S.rock(cos(a)*q, sin(a)*q, .035, .03, .03, .025, m, 1, .3)
 @prop(1, 1, rot=False)
-def campfire(S):
-    S.cyl(0, 0, 0, .3, .02, matte('#2b2723', .4), r2=.24, seg=26); stones_ring(S, .33, 11); logs(S, 6, .22, .035)
-    for i in range(16): a = S.r.uniform(0, 6.3); q = S.r.uniform(0, .17); S.rock(cos(a)*q, sin(a)*q, .035, .03, .03, .025, emit(S.r.choice(('#ff5a14', '#d63a0c', '#ff8c28')), 1.2), 1, .3)
-    flame(S, 0, 0, .06, .55, .17, 11)
+def campfire(S): _hearth(S, True)
+@prop(1, 1, rot=False)
+def campfire_out(S): _hearth(S, False)
 @prop(1, 1, rot=False)
 def fire_barrel(S):
     m = rust(.1); S.cyl(0, 0, 0, .28, .8, m, seg=34, bevel=.01, dent=.02, rings=8, ribs=[(.34, .013, .014), (.67, .013, .014)]); torus(S, 0, 0, .8, .275, .013, m, 'z')
     S.cyl(0, 0, .785, .262, .02, emit('#d8480e', 1., .6, 12), seg=28, bevel=0)
     for i in range(9): a = -pi/4+(i-4)*.42; z = .16+.13*(i % 2); S.box(cos(a)*.281, sin(a)*.281, z, .012, .045, .055, emit('#ff7a20', 1.3), rot=(0, 0, a), bevel=.004)
-    [S.box(S.r.uniform(-.1, .1), S.r.uniform(-.1, .1), .7, .04, .04, .32, matte('#231c17'), rot=(S.r.uniform(-.4, .4), S.r.uniform(-.4, .4), 0)) for _ in range(4)]; flame(S, 0, 0, .78, .6, .2, 12)
+    [S.box(S.r.uniform(-.1, .1), S.r.uniform(-.1, .1), .7, .04, .04, .32, matte('#231c17'), rot=(S.r.uniform(-.4, .4), S.r.uniform(-.4, .4), 0)) for _ in range(4)]
 @prop(1, 1)
 def lamp_post(S):
     m = metal('#4a524c', .5); S.cyl(0, 0, 0, .15, .1, matte('#6e6a61')); S.cyl(0, 0, .1, .085, .5, m, r2=.06); S.cyl(0, 0, .55, .05, 3.0, m, r2=.036, ribs=[(.02, .03, .03), (.5, .01, .02)])
