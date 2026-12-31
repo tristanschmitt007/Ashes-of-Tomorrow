@@ -134,7 +134,7 @@ func _hints() -> void:
 	Hints.muted = false
 	gs.close_window()
 	var got := await _wait(func(): return h.current == "move", 10.0)
-	ok(got and h.panel.visible and h._text.text.find("Left click") >= 0, "the first hint explains walking")
+	ok(got and h.panel.visible and h._text.text.find("Left click") >= 0 and h._text.text.find("W A S D") >= 0, "the first hint explains walking")
 	ok(h.seen("move") and bool(G.state["hints"].get("move", false)), "a shown hint is remembered in the save state")
 	await _frames(30)
 	var pr: Rect2 = h.panel.get_global_rect()

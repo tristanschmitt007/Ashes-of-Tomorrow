@@ -15,6 +15,7 @@ const ANIMS := {"idle": [0, 4, 3.0, true], "walk": [4, 8, 11.0, true], "melee": 
 	"draw": [[26, 27, 28, 27], 4, 9.0, false], "holster": [[27, 28, 27, 26], 4, 9.0, false],
 	"reload": [[29, 30, 31, 30, 29], 5, 7.0, false], "use": [[32, 33, 34, 33, 32], 5, 6.0, false], "throw": [12, 4, 10.0, false]}
 const XCOL := 26                        # first column of the extra poses
+const AIM_COL := 16                     # the weapon held up and pointed: the first frame of "shoot"
 
 var c: Dictionary = {}                 # character data
 var map                                # MapView
@@ -30,6 +31,11 @@ var aware := false                     # has noticed the player (AI)
 var speed := 4.4
 var sneaking := false
 var pace := 1.0                        # A14: speed factor of the running step (floor, gait), set by ext/pathing.gd
+var free_move := false                 # walked directly with the keys (ext/freemove.gd): the position comes from there, not from a path
+var free_speed := 0.0                  # metres per second of that walk, for the legs
+var free_back := false                 # ... and the figure faces against the way it goes (aiming): the legs step backwards
+var aim_pose := false                  # holds the weapon up while it stands (ext/freemove.gd, right mouse button)
+var stop_n := 0                        # counts stop(): whoever steers the figure from outside sees that it was halted
 var home := Vector2i.ZERO
 var wander_t := 0.0
 var bark_t := 0.0
@@ -399,25 +405,27 @@ func _process(dt: float) -> void:
 			var cb0 := _on_done
 			_on_done = Callable()
 			if cb0.is_valid(): cb0.call()
-		if moving:
+		if moving and not free_move:
 			_mt += dt * speed * pace      # A14
 			if _mt >= 1.0:
 				position = _to; moving = false; step_done.emit(); _next_step()
 			else: position = _from.lerp(_to, _mt)
 		return
 	var a: Array = ANIMS[_anim]
-	if _two and _anim == "idle": a = [_idle2[0], _idle2[1], a[2], true]
+	if aim_pose and _anim == "idle" and _hand_id != "": a = [AIM_COL, 1, 1.0, true]
+	elif _two and _anim == "idle": a = [_idle2[0], _idle2[1], a[2], true]
 	elif _two and _anim == "walk": a = [_walk2[0], _walk2[1], a[2], true]
 	if _anim == "walk" and moving and _run.size() == 2 and speed * pace >= RUN_FROM: a = [_run[0], _run[1], 12.0, true]
 	elif _anim == "graze" and _graze.size() == 2: a = [_graze[0], _graze[1], 1.5, true]
 	if _anim == "walk" and moving:
 		# the legs keep time with the ground covered: slower when walking or sneaking, quicker when running
-		_t += dt * clampf(speed * pace * (0.55 if sneaking else 1.0) / WALK_REF, 0.6, 1.25)
+		if free_move: _t += dt * clampf(free_speed / WALK_REF, 0.45, 1.25) * (-1.0 if free_back else 1.0)
+		else: _t += dt * clampf(speed * pace * (0.55 if sneaking else 1.0) / WALK_REF, 0.6, 1.25)
 	else:
 		_t += dt
-	var fi := int(_t * float(a[2]))
+	var fi := int(floor(_t * float(a[2])))
 	if a[3]:
-		fi = fi % int(a[1])
+		fi = posmod(fi, int(a[1]))
 		if _anim == "walk" and moving and fi != _walk_fi:
 			if fi % 4 == 0: footfall.emit()
 			_walk_fi = fi
@@ -444,7 +452,7 @@ func _process(dt: float) -> void:
 			if c.get("team", "") == "player" or c.get("show_gear", false):      # a helmet or vest put on or taken off by anything
 				var g := Hands.worn(c, String(c.get("sprite", "")))
 				if String(g["head"]) + "/" + String(g["body"]) != _gear: rebuild()
-	if moving:
+	if moving and not free_move:
 		_mt += dt * speed * pace * (0.55 if sneaking else 1.0)      # A14: pace
 		if _mt >= 1.0:
 			position = _to
@@ -457,11 +465,46 @@ func _process(dt: float) -> void:
 		bark_t -= dt
 
 func walk(p: Array) -> void:
+	if free_move: free_end()
 	path = p
 	if not moving: _next_step()
 
 func stop() -> void:
 	path = []
+	stop_n += 1
+
+func turn_to(f: int) -> void:
+	## Face one of the eight ways at once.
+	f = posmod(f, 8)
+	if f == facing: return
+	facing = f
+	_set_frame(_cur_frame)
+
+func free_walk(world: Vector2, sp: float, back := false) -> void:
+	## ext/freemove.gd walks the figure directly: `world` is where the feet are now (metres), `sp` how fast it goes
+	## (metres per second, 0 = it stands), `back` = it goes against the way it faces. The hex is the caller's business.
+	free_move = true
+	path = []
+	position = MapView.w2s(world.x, world.y)
+	free_speed = sp
+	free_back = back
+	moving = sp > 0.3
+	if _lock or dead: return
+	var want := "walk" if moving else "idle"
+	if _anim != want and (_anim == "walk" or _anim == "idle"):
+		_anim = want
+		_t = 0.0
+
+func free_end() -> void:
+	## The keys let go of the figure: it stands where it is, and paths, swaps and teleports work as ever.
+	if not free_move: return
+	free_move = false
+	free_speed = 0.0
+	free_back = false
+	moving = false
+	if _anim == "walk" and not _lock:
+		_anim = "idle"
+		_t = 0.0
 
 func _next_step() -> void:
 	if dead: return
@@ -496,6 +539,7 @@ func _next_step() -> void:
 
 func shift_to(h: Vector2i) -> void:
 	## A14: one visible step onto a hex the map has already given to this actor (somebody swapped places with it).
+	if free_move: free_end()
 	path = []
 	_from = position
 	_to = MapView.hex_pos(h)
@@ -510,6 +554,7 @@ func shift_to(h: Vector2i) -> void:
 		_anim = "walk"; _t = 0.0
 
 func teleport(h: Vector2i) -> void:
+	if free_move: free_end()
 	map.move_actor(self, h)
 	position = MapView.hex_pos(h)
 	moving = false

@@ -50,17 +50,21 @@ func _controls() -> String:
 		["Left click", "Walk there. On a person: talk. On a door, crate, switch: use it."],
 		["", "On a body: search it. On an enemy: attack."],
 		["Hold left button", "Keep walking towards the cursor."],
-		["Shift + left click", "Make this one move at the other pace: walk if you run, run if you walk."],
+		["W A S D", "Walk yourself: up, left, down and right on the screen. Two keys together go along the tiles."],
+		["Shift", "The other pace while held, or for one click: walk if you run, run if you walk."],
 		["Right click", "Look at whatever is under the cursor."],
+		["Hold right button", "With a weapon in your hand: raise it and aim at the cursor, also while you walk."],
+		["", "A left click then attacks whoever is under the cursor. That starts the fight."],
 		["Mouse wheel", "Zoom in and out."],
 		["Middle button drag", "Move the camera."],
 		["Arrow keys", "Move the camera.  Home brings it back to you."]])
 	t += "\n" + _h("ACTIONS")
 	t += _keys([
-		["W", "Walk or run. Walking is slower and quieter."],
-		["S", "Sneak on or off (not during a fight)."],
+		["E", "Use what is in reach: a door, a crate, a body, somebody to talk to."],
+		["G", "Walk or run. Walking is slower and quieter."],
+		["Ctrl", "Sneak on or off (not during a fight)."],
 		["L or F", "Flashlight on or off, if you carry one. It lights your way and gives you away."],
-		["A", "Attack mode: the next click attacks anyone, hostile or not."],
+		["B", "Attack mode: the next click attacks anyone, hostile or not."],
 		["V or Q", "FOCUS: aimed shots at the target under the cursor."],
 		["R", "Reload the weapon in your hands."],
 		["X", "Swap between your two weapons."],
@@ -121,7 +125,7 @@ func _rules() -> String:
 		t += "  - %s %s\n" % [UI.col(String(d["name"]).rpad(7), UI.AMBER), ", ".join(fx)]
 	t += "A plain attack goes for the torso: no penalty, normal damage.\n\n"
 	t += _h("SNEAKING")
-	t += "Press S to sneak. You move at about half speed, and the better your Stealth, the closer you can come before anyone notices you. An attack on somebody who has not noticed you deals half again as much damage and is far more likely to be a critical hit. Sneaking ends when a fight starts that you did not start yourself.\n\n"
+	t += "Press Ctrl to sneak. You move at about half speed, and the better your Stealth, the closer you can come before anyone notices you. An attack on somebody who has not noticed you deals half again as much damage and is far more likely to be a critical hit. Sneaking ends when a fight starts that you did not start yourself.\n\n"
 	t += _h("SAVING")
 	t += "F5 writes the quicksave, F9 loads it. The game also saves by itself every time you enter a place (slot AUTOSAVE). From the menu (Esc) you can save into twelve named slots and load or delete any of them. You cannot save during a fight.\n\n"
 	t += _h("STAYING ALIVE")

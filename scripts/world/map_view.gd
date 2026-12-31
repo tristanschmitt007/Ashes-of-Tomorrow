@@ -188,7 +188,7 @@ func _a39_prefetch(saved: Dictionary) -> void:
 
 ## Map extensions: every script res://scripts/world/ext/<name>.gd (extends Node) is added as a child named <name>
 ## after the map is built and gets attach(map) called. Order as listed. A missing file is skipped.
-const EXT := ["caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight"]      # caravans first: no grass grows through a trader's cart
+const EXT := ["caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove"]      # caravans first: no grass grows through a trader's cart
 var ext := {}
 func _load_ext() -> void:
 	for n in EXT:
@@ -1094,15 +1094,20 @@ func _unhandled_input(ev: InputEvent) -> void:
 			cam_free = true
 			cam.position -= ev.relative / cam.zoom
 		_update_hover()
+	elif ev is InputEventMouseButton and not ev.pressed:
+		if ev.button_index == MOUSE_BUTTON_RIGHT and ext.has("freemove") and ext["freemove"].aim_release():
+			_update_hover()                        # the weapon was up for a moment only: that was a look
+			_examine()
 	elif ev is InputEventMouseButton and ev.pressed:
 		if ev.button_index == MOUSE_BUTTON_WHEEL_UP: cam.zoom = (cam.zoom * 1.1).clamp(Vector2(0.6, 0.6), Vector2(1.8, 1.8))
 		elif ev.button_index == MOUSE_BUTTON_WHEEL_DOWN: cam.zoom = (cam.zoom / 1.1).clamp(Vector2(0.6, 0.6), Vector2(1.8, 1.8))
 		elif ev.button_index == MOUSE_BUTTON_LEFT:
 			_update_hover()
-			_click()
+			if ext.has("freemove") and ext["freemove"].aiming: ext["freemove"].fire()      # weapon up: attack what is under the cursor
+			else: _click()
 		elif ev.button_index == MOUSE_BUTTON_RIGHT:
 			_update_hover()
-			_examine()
+			if not (ext.has("freemove") and ext["freemove"].aim_press()): _examine()      # with a weapon in the hand the button aims while held
 
 func _update_hover() -> void:
 	var mp := mouse_world()

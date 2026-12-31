@@ -101,7 +101,7 @@ func _ready() -> void:
 	_bar.add_child(_ap_lbl)
 	# --- keys 960,39,328,56: two rows of six
 	var defs := [["INV", "inventory", "Inventory (I)"], ["CHAR", "character", "Character (C)"], ["MUT", "mutations", "Mutations (M)"], ["LOG", "journal", "Journal (J)"], ["MAP", "automap", "Map (Tab)"], ["REST", "rest", "Sleep or wait (T)"],
-		["SNEAK", "_sneak", "Sneak (S)"], ["AIM", "_aim", "FOCUS targeting: pick body parts (V)"], ["TURN", "_end", "End turn (Space)"], ["FLEE", "_flee", "Leave combat"], ["MED", "medical", "Injuries, sickness and treatment (H)"], ["MENU", "pause", "Menu (Esc)"]]
+		["SNEAK", "_sneak", "Sneak (Ctrl)"], ["AIM", "_aim", "FOCUS targeting: pick body parts (V)"], ["TURN", "_end", "End turn (Space)"], ["FLEE", "_flee", "Leave combat"], ["MED", "medical", "Injuries, sickness and treatment (H)"], ["MENU", "pause", "Menu (Esc)"]]
 	for i in defs.size():
 		var d: Array = defs[i]
 		var b := UI.button(d[0], _press.bind(d[1]), 0, d[2])

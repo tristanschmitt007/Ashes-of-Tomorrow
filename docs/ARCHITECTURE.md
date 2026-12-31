@@ -514,3 +514,38 @@ console. `GameScreen` calls `toggle()` on L and F.
   from darkness 8 (`DARK_FROM`); by day it burns and changes nothing.
 - `MapView.darkness()` reads `"dark": true` of a generated level as 14 (it used to read it as 1).
 - `tests/shot.gd`: `--lamp=1 --face=n` for pictures, `+lamp` among the items of a line-up figure.
+
+## 16. Walking with the keys and aiming
+
+`scripts/world/ext/freemove.gd` is the map extension `freemove` (`G.mapview.ext["freemove"]`). It only acts outside
+fights; fights count hexes and action points as before.
+
+- **Walking.** While W, A, S or D is held the player's figure is moved directly: `Actor.free_walk(world, speed, back)`
+  sets where it is drawn and how fast the legs go, `Actor.free_move` tells everybody that no path is being walked.
+  W is up the screen, D right; two keys together run along the tiles, so the eight key directions are the eight
+  facings. Speed follows the keys with `ACCEL` and `BRAKE`, the figure turns an eighth every `TURN` seconds. The pace
+  is `ext/pathing.gd pace()` as on a click-walk (floor, gait), times 0.55 when sneaking and `AIM_K` when aiming.
+- **Solid things.** The middle of the figure keeps `RADIUS` (0.3 m) from blocked tiles, taken as squares of one metre,
+  and `BODY` (0.72 m) from the feet of anybody who does not make way; it is pushed out along the shortest way, which
+  makes it slide. `RADIUS` is more than a quarter of a metre on purpose: the middle of a hex lies a quarter from the
+  edge of its tile, so the hex under the feet (`MapView.hex_at`) can never be a blocked one.
+- **The hex follows the feet.** When the feet come onto another hex, `_enter()` does what a step of a path does:
+  `pathing.before_step` (friends make way, a door opens with the key), `MapView.move_actor`, `Actor.step_done`
+  (triggers, exits, noise, what the player has seen). `_door_ahead()` opens an unlocked door a step early.
+- **Giving the figure back.** `Actor.walk()`, `shift_to()` and `teleport()` call `free_end()`; the extension notices and
+  lets go. `Actor.stop()` counts in `stop_n`: a trigger or a script that halts the player halts this walk, and the
+  keys must be let go once. When a fight starts the figure glides onto the middle of its hex.
+- **Aiming.** `MapView._unhandled_input` asks `aim_press()` on the right button (true only with a weapon equipped),
+  `aim_release()` when it comes up (true if it was a tap under `TAP` seconds: then the old "look at" happens) and
+  `fire()` on a left click while aiming. The figure faces the cursor (measured from its chest, `AIM_H`), stands in
+  `Actor.aim_pose` (column `AIM_COL`, the first frame of the shot), and `_Ov` draws the reticle with
+  `Combat.chance()` or the reason no attack is possible. `fire()` attacks through the same path as attack mode, so
+  the first shot opens the fight in turns. Nothing here knows about turns, so a fight in real time could reuse it.
+- **Camera.** `pathing.cam_target()` adds `freemove.lead()`: a little ahead of the walk, and towards the cursor while
+  aiming.
+- **Keys.** W A S D walk; the old meanings moved: G (or Caps Lock) walk or run, Shift held the other gait, Ctrl sneak,
+  B attack mode, E `use_near()` (the nearest thing, body or person in reach, what is in front first).
+- **Open.** While walking with the weapon up the figure shows the carrying walk, not a raised weapon; W A S D do
+  nothing during a fight; a gap between two tiles that touch only at their corners can be passed by a click-walk but
+  not with the keys.
+- `tests/shot.gd`: `--keys=x,y` holds the keys until the picture, `--aim=x,y` holds the right button on that hex.

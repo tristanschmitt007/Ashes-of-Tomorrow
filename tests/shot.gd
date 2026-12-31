@@ -89,6 +89,17 @@ func _ready() -> void:
 		if _arg("face") != "": m.player.facing = int(_arg("face"))
 		m.ext["flashlight"]._sync(true)
 	if _arg("lineup") != "": _lineup(m, _arg("lineup"))
+	var fm = m.ext.get("freemove")
+	if fm != null and _arg("aim") != "":            # --aim=x,y: the right button is held with the cursor on that hex
+		var ah := _arg("aim").split(",")
+		var ahx := Vector2i(int(ah[0]), int(ah[1]))
+		var tgt = m.actor_at(ahx)
+		fm.test_mouse = (tgt.position + Vector2(0, -52)) if tgt != null else MapView.hex_pos(ahx)
+		m.hover_actor = tgt
+		fm.aim_press()
+	if fm != null and _arg("keys") != "":           # --keys=x,y: W A S D are held (right - left, down - up) until the picture is taken
+		var kk := _arg("keys").split(",")
+		fm.test_keys = Vector2(float(kk[0]), float(kk[1]))
 	if _arg("caravan") != "":      # --caravan=<trader id>:<meet|raid|ambush|camp|fight|road>: a travelling trader's card, roadside camp or fight; road = put the cart on the road (--leg=n)
 		var cv := _arg("caravan").split(":")
 		var car = load("res://scripts/systems/caravans.gd")

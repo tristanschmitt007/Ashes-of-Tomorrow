@@ -127,9 +127,11 @@ func _unhandled_key_input(ev: InputEvent) -> void:
 		KEY_SPACE, KEY_ENTER:
 			if map.in_combat: map.combat.end_turn()
 		KEY_R: map.combat.player_reload()
-		KEY_A: hud.toggle_attack()
-		KEY_S:
+		KEY_B: hud.toggle_attack()
+		KEY_CTRL:
 			if not map.in_combat: map.toggle_sneak()
+		KEY_E:
+			if map.ext.has("freemove"): map.ext["freemove"].use_near()
 		KEY_L, KEY_F:
 			if map.ext.has("flashlight"): map.ext["flashlight"].toggle()
 		KEY_X:

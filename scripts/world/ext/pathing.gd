@@ -15,7 +15,8 @@ extends Node
 ##                    and when only other actors close the way the path leads up to the first of them.
 ##   step_ap / path_ap / afford / charge / to_pay / reach_hexes   combat movement costs by terrain.
 ##   can_swap / before_step   the party swaps places with companions, bystanders and the unconscious; keyed doors open.
-##   pace()           real time speed by floor and gait. W toggles run and walk, Shift+click uses the other gait once.
+##   pace()           real time speed by floor and gait. G (or Caps Lock) toggles run and walk, Shift uses the other gait
+##                    for one click-walk, or while it is held on a walk with the keys (ext/freemove.gd).
 ##   click()          walk to a person, a body or a thing and use it when there; tries again when the way was blocked.
 ##   detect()         sight and hearing of hostiles: noise by floor and gait, a detection meter per enemy,
 ##                    "?" and "!" over their heads, HIDDEN / CAUTION / DANGER over the sneaking player.
@@ -770,6 +771,8 @@ func cam_target(dt: float) -> Vector2:
 	if p.moving and p.path.size() > 0 and not m.in_combat:
 		var ahead: Vector2i = p.path[mini(p.path.size() - 1, 3)]
 		want = (MapView.hex_pos(ahead) - p.position).limit_length(LEAD)
+	elif not m.in_combat and m.ext.has("freemove"):
+		want = m.ext["freemove"].lead()            # walking with the keys, aiming
 	_lead = _lead.lerp(want, clampf(dt * 2.5, 0.0, 1.0))
 	var base := p.position + Vector2(0, -40)
 	if m.in_combat:
@@ -791,7 +794,7 @@ func zoom_by(f: float) -> void:
 func _unhandled_input(ev: InputEvent) -> void:
 	if map == null or map.paused or map.player == null: return
 	if ev is InputEventKey:
-		if ev.pressed and not ev.echo and ev.keycode == KEY_W and not ev.ctrl_pressed and not ev.alt_pressed: toggle_gait()
+		if ev.pressed and not ev.echo and (ev.keycode == KEY_G or ev.keycode == KEY_CAPSLOCK) and not ev.ctrl_pressed and not ev.alt_pressed: toggle_gait()
 	elif ev is InputEventMouseButton:
 		if ev.button_index == MOUSE_BUTTON_LEFT and not ev.pressed: _hold = false
 		elif ev.pressed and (ev.button_index == MOUSE_BUTTON_WHEEL_UP or ev.button_index == MOUSE_BUTTON_WHEEL_DOWN):

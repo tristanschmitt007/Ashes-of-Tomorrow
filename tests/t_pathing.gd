@@ -711,12 +711,12 @@ func s_input() -> void:
 	G.player.erase("walk")
 	for want in ["walk", "run"]:
 		var k := InputEventKey.new()
-		k.keycode = KEY_W
-		k.physical_keycode = KEY_W
+		k.keycode = KEY_G
+		k.physical_keycode = KEY_G
 		k.pressed = true
 		Input.parse_input_event(k)
 		await _frames(2)
-		ok(px.gait() == want, "key W: gait is now '%s'" % px.gait())
+		ok(px.gait() == want, "key G: gait is now '%s'" % px.gait())
 	# the wheel: one notch is one step, however many handlers see the event
 	m.cam.zoom = Vector2.ONE
 	px._zooming = false
