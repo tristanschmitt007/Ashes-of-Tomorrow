@@ -1,0 +1,5202 @@
+{
+ "gw_wendelin": {
+  "name": "Wendelin Kern",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "if": "flag('gw_veit_planted')",
+    "to": "lost"
+   },
+   {
+    "if": "(quest('gw_load') == 100 or quest('gw_load') == 105 or quest('gw_load') == 110 or quest('gw_load') == 120) and not flag('gw_wend_end')",
+    "to": "glad"
+   },
+   {
+    "if": "(quest('gw_load') == 100 or quest('gw_load') == 105 or quest('gw_load') == 110 or quest('gw_load') == 120)",
+    "to": "after"
+   },
+   {
+    "if": "flag('gw_wend_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A man comes towards you backwards. He's twisting a rope out of his own belly, or so it looks; the hemp is wound round his middle, and it runs out through his fingers, and becomes a rope in front of him while he walks. Behind him is the edge.\n\nYou want to say something. He stops, with his heel exactly above nothing, and turns round.\n\n\"Everybody wants to say something,\" says Wendelin Kern. \"Forty steps. My father did it with his eyes shut, but he was showing off.\"",
+    "options": [
+     {
+      "text": "You made the bridges?",
+      "to": "bridges",
+      "any": true
+     },
+     {
+      "text": "You look as if you hadn't slept.",
+      "to": "veit",
+      "any": true
+     },
+     {
+      "text": "[Leave him to it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('gw_wend_met')"
+    ]
+   },
+   "bridges": {
+    "text": "\"All of them. My father the ones before.\" He shows you the end of the rope. Three strands. \"Two and it turns. Four and they quarrel. Three.\" He holds it a little longer than one needs to for showing somebody a rope. \"I've one on the trestles I can't finish,\" he says.",
+    "options": [
+     {
+      "text": "What is it for?",
+      "to": "veit",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "veit": {
+    "text": "\"For my boy.\" He puts the rope down. He does it the way one puts down a cup that's too full. \"Nineteen. Veit. The forest has asked for him.\"\n\n\"That's how we say it. The Warden listens, at the Listener there, by the Great Fir, and she hears what it wants. Mostly it's small things. A clearing. A well shut. And then it leans, and goes on leaning, and a small thing isn't what it wants.\" He breathes out. \"The day after the next long table, he goes down to the soft ground, and we sing. You take a rope along. For holding on to, as far as one can. I make those as well.\"",
+    "options": [
+     {
+      "text": "And you let that happen?",
+      "to": "let",
+      "any": true
+     },
+     {
+      "text": "Nobody asked *him*?",
+      "to": "ask",
+      "any": true
+     },
+     {
+      "text": "What does *leaning* mean?",
+      "to": "lean",
+      "any": true
+     }
+    ]
+   },
+   "let": {
+    "text": "\"I'm a ropemaker,\" says Wendelin. \"I know what holds, and what it holds. A hundred and twelve people live on those trees. If she's right, and I say no...\" He looks along the bridge, where two children are running. They aren't holding on. \"And if she isn't right...\"\n\nHe doesn't finish this one either.",
+    "options": [
+     {
+      "text": "I'll find out whether she's right.",
+      "to": "yes",
+      "any": true,
+      "if": "quest('gw_load') == 0",
+      "do": [
+       "quest_set('gw_load', 10)"
+      ]
+     },
+     {
+      "text": "What does *leaning* mean?",
+      "to": "lean",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ask": {
+    "text": "\"She did. She asked him in front of everybody, and he said yes. He's a polite boy.\" His face does something complicated. \"His mother was the same. Would sooner have broken her neck than somebody's cup.\"",
+    "options": [
+     {
+      "text": "I'll find out what's leaning.",
+      "to": "yes",
+      "any": true,
+      "if": "quest('gw_load') == 0",
+      "do": [
+       "quest_set('gw_load', 10)"
+      ]
+     },
+     {
+      "text": "And you let that happen?",
+      "to": "let",
+      "any": true
+     }
+    ]
+   },
+   "lean": {
+    "text": "\"There's a wire on the Listener. Goes up into the crown. It hums, always has. When the forest is easy, it hums low. Since a week ago last Tuesday it's been humming like a wasp in a jar.\" He rubs his ear. \"*I* can hear it. In bed I can hear it. So I can't even say she's making it up.\"",
+    "options": [
+     {
+      "text": "Since a week ago last Tuesday? All at once?",
+      "to": "once",
+      "any": true
+     },
+     {
+      "text": "I'll have a look at it.",
+      "to": "yes",
+      "any": true,
+      "if": "quest('gw_load') == 0",
+      "do": [
+       "quest_set('gw_load', 10)"
+      ]
+     }
+    ]
+   },
+   "once": {
+    "text": "\"Overnight.\" He thinks about it. \"Ropes don't do that. A rope gets tired slowly. If one starts to sing overnight, somebody has hung something on it.\" Then he hears what he has said. He looks at you, and then very quickly at his hemp.",
+    "options": [
+     {
+      "text": "I'll have a look at it.",
+      "to": "yes",
+      "any": true,
+      "if": "quest('gw_load') == 0",
+      "do": [
+       "quest_set('gw_load', 10)",
+       "set_flag('gw_overnight')"
+      ]
+     },
+     {
+      "text": "I'll remember that.",
+      "to": "hub",
+      "any": true,
+      "if": "quest('gw_load') > 0",
+      "do": [
+       "set_flag('gw_overnight')"
+      ]
+     }
+    ]
+   },
+   "yes": {
+    "text": "\"Nobody touches the Listener,\" says Wendelin Kern. \"We don't even lean on it.\" He takes up his rope again. \"I'd be on the other side of the Great Fir then. With my back to you. I walk backwards, you see. I notice nothing.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('gw_load') >= 40",
+      "text": "\"Well?\" He has stopped even pretending to twist. \"What is it that's leaning?\""
+     },
+     {
+      "if": "quest('gw_load') >= 20",
+      "text": "\"It's iron, under the moss,\" says Wendelin quietly. \"I've always known that. One knows a good many things, up here, and doesn't look at them.\""
+     },
+     {
+      "text": "He walks backwards, and the rope gets longer. He is on step nineteen. He slows down there, every time."
+     }
+    ],
+    "options": [
+     {
+      "text": "Boxes. On the Thorns' deck. Six hundred kilos.",
+      "to": "boxes",
+      "any": true,
+      "if": "quest('gw_load') == 40"
+     },
+     {
+      "text": "What does *leaning* mean?",
+      "to": "lean",
+      "any": true,
+      "if": "quest('gw_load') < 20"
+     },
+     {
+      "text": "It starts at the bottom of the Great Fir, it says on the plate.",
+      "to": "plate",
+      "any": true,
+      "if": "quest('gw_load') == 20"
+     },
+     {
+      "text": "I'll go and find out.",
+      "to": "yes",
+      "any": true,
+      "if": "quest('gw_load') == 0",
+      "do": [
+       "quest_set('gw_load', 10)"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "plate": {
+    "text": "\"At the bottom. There's an old door, in the Root Hall, behind the roots. We hung our cloaks on it as boys, until Irmgard asked the roots to grow there.\" He twists, two turns, three. \"She'll have a key. She has a key to everything, and a second one. My axe isn't for lending. It's behind the crate.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "boxes": {
+    "text": "For some time he says nothing whatever. Then he laughs, once, and it's not a nice sound.\n\n\"Dorn,\" he says. \"On *my* ropes.\" He sits down on a coil. \"Tell her. Or don't tell her, and get them down from there, I don't mind how. But if you tell her, go gently. She's stood at that thing for thirty-four years. If it's a scale, then it was a scale the other times as well.\"",
+    "options": [
+     {
+      "text": "The other times?",
+      "to": "times",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "times": {
+    "text": "\"There've been four. Not in my time as a father. Before.\" He takes up the unfinished rope, and looks for the end of it. \"The first was hers.\"",
+    "options": [
+     {
+      "text": "Hers?",
+      "to": "hers",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('gw_four')"
+    ]
+   },
+   "hers": {
+    "text": "\"Liesel,\" says Wendelin Kern. \"In the winter of seventy-one. Everybody remembers the snow. You couldn't get the door open for the snow.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "glad": {
+    "text": [
+     {
+      "if": "quest('gw_load') == 110 or quest('gw_load') == 120",
+      "text": "\"It's stopped,\" says Wendelin. He holds up a finger. You listen, and there's nothing, only wind, and a hum so low that it might be a cat. \"She says it's changed its mind. Just like that. I've never been so glad of anything I didn't believe.\""
+     },
+     {
+      "text": "\"It's stopped,\" says Wendelin. He holds up a finger. There is nothing to hear but wind. \"I lay awake all night, because of the quiet.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "And the rope?",
+      "to": "rope",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('gw_wend_end')"
+    ]
+   },
+   "rope": {
+    "text": "\"I've finished it.\" He gives it to you. It's the best rope you have ever had in your hands. You could lower a piano with it, or go round a corner you didn't know. \"I didn't want it in the house. And it's too good to burn.\"\n\nHe wipes his eyes with his wrist. That's the hemp. It gets everywhere.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('gw_rope')"
+    ]
+   },
+   "after": {
+    "text": "\"Sixteen knots,\" says Wendelin Kern. \"Then I couldn't reach. Yesterday he's gone and tied one himself, at nineteen, from a chair.\" He walks backwards, and whistles.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "lost": {
+    "text": "He isn't twisting. The trestles are empty. He sits there with his back to the edge, where he has always walked, and looks at you, and then he looks at your hands, in case you should be carrying anything.\n\n\"He said thank you,\" says Wendelin Kern. \"To everybody. He shook hands with every one of them. He shook hands with *me*.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "gw_veit": {
+  "name": "Veit Kern",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "if": "(quest('gw_load') == 100 or quest('gw_load') == 105 or quest('gw_load') == 110 or quest('gw_load') == 120) and not flag('gw_veit_end')",
+    "to": "glad"
+   },
+   {
+    "if": "(quest('gw_load') == 100 or quest('gw_load') == 105 or quest('gw_load') == 110 or quest('gw_load') == 120)",
+    "to": "after"
+   },
+   {
+    "if": "flag('gw_veit_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Would you like a pair of mittens?\" says the boy. He's all elbows. He has mittens in one hand, and in the other a mouth organ, a pocket mirror and half a kite. \"They're good ones. I only wore them one winter. I'm giving my things away, you see, and I've got to the part where nobody wants them.\"",
+    "options": [
+     {
+      "text": "Why are you giving your things away?",
+      "to": "why",
+      "any": true
+     },
+     {
+      "text": "[Take the mittens.]",
+      "to": "mittens",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('gw_veit_met')"
+    ]
+   },
+   "mittens": {
+    "text": "\"Oh, good!\" He is honestly pleased. They are too small for you. They've got a little fir on the back of each hand, and one of the firs is upside down.",
+    "options": [
+     {
+      "text": "Why are you giving your things away?",
+      "to": "why",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('gw_mittens')"
+    ]
+   },
+   "why": {
+    "text": "\"The forest's asked for me.\" He says it like somebody who has been offered a job in another town. \"It's an honour. It doesn't ask for just anybody. The last one was Agathe, and she could whistle through her fingers.\"\n\nHe turns the mouth organ over. \"I don't mind,\" he says. \"Everybody asks whether I mind. I'd just have liked to know what it wants me *for*.\"",
+    "options": [
+     {
+      "text": "You could say no.",
+      "to": "no",
+      "any": true
+     },
+     {
+      "text": "What would you do, if it hadn't asked?",
+      "to": "else",
+      "any": true
+     },
+     {
+      "text": "I'll ask it for you.",
+      "to": "ask",
+      "any": true,
+      "if": "quest('gw_load') == 0",
+      "do": [
+       "quest_set('gw_load', 10)"
+      ]
+     }
+    ]
+   },
+   "no": {
+    "text": "\"To who?\" says Veit. He's thought about it, you can see that; he has gone all round it, and found no handle. \"She didn't say I *had* to. She cried. If I say no, it'll lean on somebody else, and then I'm walking about up here, and everybody is being nice to me.\"",
+    "options": [
+     {
+      "text": "What would you do, if it hadn't asked?",
+      "to": "else",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "else": {
+    "text": "He doesn't have to think. \"The sea,\" says Veit. \"I've got a book about it. It goes away twice a day! Nobody makes it, it just *goes*, and there's all sorts lying about, and then it comes back and covers it up again.\" He looks down over the edge, at the tops of the firs, rolling. \"Gisbert says it looks like that. But he's never been, either.\"",
+    "options": [
+     {
+      "text": "I've been there. It's true, all of it.",
+      "to": "sea",
+      "any": true,
+      "if": "quest('wh_high_water') > 0 or quest('wh_ferry') > 0 or quest('wh_salvage') > 0"
+     },
+     {
+      "text": "I'll ask the forest what it wants you for.",
+      "to": "ask",
+      "any": true,
+      "if": "quest('gw_load') == 0",
+      "do": [
+       "quest_set('gw_load', 10)"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "sea": {
+    "text": "\"*Is* it?\" For a moment he forgets completely that he's got no use for it. \"And do you really find shoes?\"\n\n\"Always one,\" you say.\n\nHe nods for a long while, as if this settled something.",
+    "options": [
+     {
+      "text": "I'll ask the forest what it wants you for.",
+      "to": "ask",
+      "any": true,
+      "if": "quest('gw_load') == 0",
+      "do": [
+       "quest_set('gw_load', 10)"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ask": {
+    "text": "\"Can you do that?\" says Veit. \"I thought only the Warden could.\" And then, because he's a polite boy: \"But don't be rude to it.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('gw_load') >= 40",
+      "text": "\"Dad's stopped walking backwards,\" says Veit. \"Is that good?\""
+     },
+     {
+      "text": "He's trying to give his kite to a child, who is explaining to him that it's half a kite."
+     }
+    ],
+    "options": [
+     {
+      "text": "What would you do, if it hadn't asked?",
+      "to": "else",
+      "any": true
+     },
+     {
+      "text": "It's a scale, Veit. Somebody has put six hundred kilos on it.",
+      "to": "scale",
+      "any": true,
+      "if": "quest('gw_load') == 40"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "scale": {
+    "text": "You watch him work it out. He's not stupid. It takes him about as long as it takes to lower a bucket.\n\n\"So it didn't ask for me,\" says Veit.\n\n\"No.\"\n\n\"It asked for... somebody to carry some boxes downstairs.\" He looks at the mittens. It is the first time that you've seen him angry, and he does it badly; he hasn't had the practice. \"I've given away my *knife*,\" he says.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "glad": {
+    "text": "\"I've got my knife back,\" says Veit, \"and the good shirt, and I asked Bastel for the mirror, but he'd swapped it.\" He is standing quite near the edge, and holding on to a rope. You have never seen him hold on before. \"I keep *noticing* things,\" he says. \"Is that normal?\"",
+    "options": [
+     {
+      "text": "It passes.",
+      "to": "passes",
+      "any": true
+     },
+     {
+      "text": "Go and look at the sea.",
+      "to": "go",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('gw_veit_end')"
+    ]
+   },
+   "passes": {
+    "text": "\"Pity,\" says Veit.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "go": {
+    "text": "\"Dad says in spring. He says he'd like to see what they use for ropes there.\" He digs in his pocket. \"Here. I want to give you something, and this time it's not because I have to.\" It's the mouth organ. \"I can't play it, either,\" he says.",
+    "options": [
+     {
+      "text": "Thank you, Veit.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('gw_organ')",
+     "deed('mercy')"
+    ]
+   },
+   "after": {
+    "text": "\"Do you know how far it is to Wrackhafen?\" says Veit. \"In *steps*?\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "gw_hedda": {
+  "name": "Hedda Tann",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "quest('gw_load') == 100",
+    "to": "farm"
+   },
+   {
+    "if": "flag('gw_veit_planted')",
+    "to": "planted"
+   },
+   {
+    "if": "quest('gw_load') == 105",
+    "to": "after105"
+   },
+   {
+    "if": "quest('gw_load') == 110 or quest('gw_load') == 120",
+    "to": "after_mind"
+   },
+   {
+    "if": "flag('gw_hedda_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "She is standing with her back to you and one hand on the wire. It's the hand that you see first. It is green. Not painted; it's green the way a pear is, from inside, and darker where the veins are.\n\n\"Don't tread so,\" says Warden Hedda Tann. \"It can hear you. It's hearing you now.\"\n\nThe wire hums, high and thin. She listens to it for as long as it takes, and you have time to notice that she's old, and very tired, and that in the grey light she throws a shadow as if it were noon.",
+    "options": [
+     {
+      "text": "You're the Warden.",
+      "to": "warden",
+      "any": true
+     },
+     {
+      "text": "What does it say?",
+      "to": "say",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('gw_hedda_met')",
+     "add_num('gw_know_hedda', 1)"
+    ]
+   },
+   "warden": {
+    "text": "\"Somebody has to stand here.\" She turns round. Her eyes are quite ordinary, brown, a bit red. \"Hedda Tann. I used to be a baker. You wouldn't think it. I haven't eaten bread in eleven years, and I still wake up at three.\"\n\n\"You may stay till you've seen it. People come up here to see it, and then they see it, and they go home and plant something. That's all we want, really. That, and the door.\"",
+    "options": [
+     {
+      "text": "What does it say?",
+      "to": "say",
+      "any": true
+     },
+     {
+      "text": "Which door?",
+      "to": "door",
+      "any": true
+     },
+     {
+      "text": "[Nod, and go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "say": {
+    "text": "\"It doesn't *say*. That's what the children ask as well.\" She lays the other hand on the wire. \"It leans. I've stood here for thirty-four years, and I know it like you'd know somebody through a wall. When it is easy, and when it's sad, and when it wants something.\" The wire sings. She closes her eyes.\n\n\"It wants Veit,\" says Hedda Tann. \"I've asked it three times. I said, take me. It's only gone higher.\"",
+    "options": [
+     {
+      "text": "Who decides that it's Veit it means?",
+      "to": "veit",
+      "any": true
+     },
+     {
+      "text": "And if it's wrong?",
+      "to": "wrong",
+      "any": true
+     },
+     {
+      "text": "What happens to him?",
+      "to": "soft",
+      "any": true
+     }
+    ]
+   },
+   "veit": {
+    "text": "\"It began on the night after he had been up in the crown, to grease the blocks. He'd put his hand on the wire.\" She sees your face. \"I *know*. I know how it sounds. Do you think I didn't look for anybody else? I looked for eleven nights. I'd have given it anything. I'd have given it a pump, a village, Ulrich would have liked that.\"\n\n\"It doesn't want a village.\"",
+    "options": [
+     {
+      "text": "And if it's wrong?",
+      "to": "wrong",
+      "any": true
+     },
+     {
+      "text": "What happens to him?",
+      "to": "soft",
+      "any": true
+     },
+     {
+      "text": "I'd like to hear it myself.",
+      "to": "listen",
+      "any": true,
+      "if": "quest('gw_load') == 0",
+      "do": [
+       "quest_set('gw_load', 10)"
+      ]
+     }
+    ]
+   },
+   "wrong": {
+    "text": "\"A forest isn't right or wrong,\" says Hedda. \"It's *there*. It was here before the mills, and it was here after them. Sixty-one of us went, and we'd asked nobody, we had just gone on and on deciding things.\" She shakes her head slowly. \"I'm not clever. I was a baker. If I can hear it and I don't do it, then what am I standing here for?\"",
+    "options": [
+     {
+      "text": "What happens to him?",
+      "to": "soft",
+      "any": true
+     },
+     {
+      "text": "I'd like to hear it myself.",
+      "to": "listen",
+      "any": true,
+      "if": "quest('gw_load') == 0",
+      "do": [
+       "quest_set('gw_load', 10)"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "soft": {
+    "text": "\"There's ground down there that doesn't hold. We walk with them as far as it goes. We sing. It doesn't hurt.\" She says this quickly, like a thing learned by heart, and then she stands there and has run out of words that she's learned by heart.\n\n\"And in spring there is a fir,\" says Hedda. \"There's always been a fir.\"",
+    "options": [
+     {
+      "text": "I'd like to hear it myself.",
+      "to": "listen",
+      "any": true,
+      "if": "quest('gw_load') == 0",
+      "do": [
+       "quest_set('gw_load', 10)"
+      ]
+     },
+     {
+      "text": "If it wants him, let it have him.",
+      "to": "let",
+      "any": true,
+      "if": "quest('gw_load') > 0"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "listen": {
+    "text": "\"Nobody touches it,\" says the Warden. And then, after a while, and not in her Warden's voice: \"I go in at ten, to sit in the light. I'm gone till two.\"\n\nYou look at one another. She has very ordinary eyes.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "door": {
+    "text": "\"The one in your mountain. The Second Door. There are people asleep behind it, they say, and underneath them there's something else that was dug up, and it ought not to have been.\" She runs her green thumb along the wire. \"We want it shut, and the mountain on top of it. Ulrich would do it tonight. Maren says, wake the people first.\"\n\n\"And you?\" you ask.\n\n\"I've asked the forest,\" says Hedda Tann. \"It didn't lean.\" It's the first time that she looks frightened.",
+    "options": [
+     {
+      "text": "Then you'll have to decide it yourself.",
+      "to": "self",
+      "any": true
+     },
+     {
+      "text": "[Nod.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "self": {
+    "text": "\"Yes,\" says the Warden. \"That's what I was afraid of.\"",
+    "options": [
+     {
+      "text": "[Nod.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('gw_load') == 40",
+      "text": "\"You've been downstairs,\" says Hedda Tann. She doesn't ask it. \"There's concrete dust on your sleeve. I was there once, when I was a girl. There was a man in a bed.\""
+     },
+     {
+      "if": "hour() >= 10 and hour() < 14",
+      "text": "She is sitting, or standing, in the light, with her sleeves rolled up, and the light goes into her and doesn't come out. \"Talk,\" she says, without opening her eyes. \"It's only lunch.\""
+     },
+     {
+      "text": "The wire hums, high and thin. Her hand is on it, as one keeps a hand on a child with a fever."
+     }
+    ],
+    "options": [
+     {
+      "text": "What does it say?",
+      "to": "say",
+      "any": true
+     },
+     {
+      "text": "[Show her the strip of paper.] It's a machine. It weighs things.",
+      "to": "strip",
+      "any": true,
+      "if": "quest('gw_load') == 40 and has_item('gw_strip')"
+     },
+     {
+      "text": "There are boxes on Dorn's deck. That's what is leaning.",
+      "to": "nostrip",
+      "any": true,
+      "if": "quest('gw_load') == 40 and not has_item('gw_strip')",
+      "skill": [
+       "persuasion",
+       60
+      ],
+      "fail": "nofail"
+     },
+     {
+      "text": "Which door?",
+      "to": "door",
+      "any": true
+     },
+     {
+      "text": "If it wants him, let it have him.",
+      "to": "let",
+      "any": true,
+      "if": "quest('gw_load') > 0 and quest('gw_load') <= 40"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "nofail": {
+    "text": "\"Ulrich has always got boxes,\" says Hedda Tann. \"You've found out that Ulrich has boxes.\" She has turned her back on you again. \"Everybody brings me something, these days. A dream, a draught. They're fond of the boy. Bring me something I can hold in my hand.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "nostrip": {
+    "text": "You tell her. You haven't got a paper. You've got only how you say it, and what was written on the plate, and that the thing has eight lamps and seven of them are green. She doesn't interrupt. At some point she takes her hand off the wire.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "strip2",
+      "any": true
+     }
+    ]
+   },
+   "strip": {
+    "text": "She takes the strip by the edges, like something hot. The pen has drawn a line on it: eleven days ago it runs along the bottom, straight as a plank. Then there is a night. Then it runs along the top.\n\n\"Tree five,\" you say. \"Plus six hundred and forty kilos. It's to do with snow, that's what it was built for. Somebody has put boxes on the Thorns' deck.\"\n\nHedda Tann looks at the line. She used to be a baker. She knows what a scale is.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "strip2",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('gw_strip')"
+    ]
+   },
+   "strip2": {
+    "text": "\"Liesel,\" says Hedda.\n\nIt's very quiet. Even the wire seems to have drawn breath.\n\n\"My daughter was called Liesel. In the winter of seventy-one it leaned for nine days. So hard that the planks sang. She was seventeen, and I'd had this for a week, this...\" She holds up her green hand, and looks at it as if somebody had left it there. \"What else can it have been?\" she says to you. \"What else was there, in the winter of seventy-one?\"",
+    "options": [
+     {
+      "text": "Snow. It was the snow, Hedda.",
+      "to": "snow",
+      "any": true
+     },
+     {
+      "text": "I don't know. The paper only goes back eleven days.",
+      "to": "mercy",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('gw_four')"
+    ]
+   },
+   "snow": {
+    "text": "She nods. She nods for a long time, and it isn't to you.\n\n\"It did snow,\" says Hedda Tann.\n\nThen she lets go of the wire, and she does something that nobody in Grünwehr has seen for thirty-four years. She shouts. She shouts one word, and it's a name, and on a deck two bridges away a man with eight fingers gets up from his table.\n\nYou don't stay for that. By the evening the boxes are down. By night she has walked down the three hundred and nine steps, by herself, with a folded apron under her arm, and has asked at the swallowed farm whether there's an oven.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('gw_load', 100)",
+     "set_flag('gw_hedda_gone')",
+     "set_flag('gw_gel_gone')"
+    ]
+   },
+   "mercy": {
+    "text": "She looks at you. She knows that it isn't true; you can see her know it, and you can see her pick it up, carefully, and decide to carry it.\n\n\"Eleven days,\" says Hedda Tann. \"Well. Then one can't say.\"\n\nThen she goes across two bridges to the Thorns' deck, in front of everybody, on a weekday, and says to Ulrich Dorn: \"Take that off my tree.\" And when he starts to explain, she says: \"No. I haven't asked the *forest*, Ulrich. I'm asking you.\"\n\nThe wire drops, a third, a fifth, until you feel it only in your feet.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('gw_load', 105)",
+     "set_flag('gw_gel_gone')"
+    ]
+   },
+   "let": {
+    "text": "She looks at you for a long while. Perhaps she had hoped that you would say something else. People had come a long way to say something else to her.\n\n\"Yes,\" says the Warden at last. \"Somebody from outside sees it clearer, I expect.\"",
+    "options": [
+     {
+      "text": "Yes. Tomorrow.",
+      "to": "plant",
+      "any": true
+     },
+     {
+      "text": "Wait. Let me look at it again.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "plant": {
+    "text": "They sing well in Grünwehr, it must be said. You can hear it from the Crowns, a hundred voices, going down between the trunks, further and further off; and then a good deal fewer.\n\nIn the morning the wire is humming just as it was. \"It takes a while,\" says Hedda Tann. \"It took a while the other times, too.\" Two nights later somebody is carrying boxes over the bridges, in felt shoes, twelve of them. And then it's quiet.\n\n\"You see,\" says the Warden.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(1440)",
+     "quest_set('gw_load', 130)",
+     "set_flag('gw_veit_planted')",
+     "set_flag('gw_gel_gone')",
+     "remove_actor('gw_veit')",
+     "deed('cruelty')"
+    ]
+   },
+   "planted": {
+    "text": "Her hand is on the wire. She isn't listening to it. She's only holding on.\n\n\"It's easy now,\" says Hedda Tann. \"It's quite easy.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after105": {
+    "text": [
+     {
+      "if": "chance(50)",
+      "text": "\"I've sent for a man with a grease gun,\" says the Warden. \"It hasn't been greased since before I was born. That's what it was asking for, the whole time. *Grease.*\" She is laughing. Then she isn't, for a bit, and then she wipes her nose, and it's all right again."
+     },
+     {
+      "text": "The long table has been pushed up to the Listener, and everybody is sitting at it, and shouting. \"They're deciding about the north well,\" says Hedda Tann. \"It's dreadful. It's been four hours. Nobody is *leaning* at all.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Which door?",
+      "to": "door",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after_mind": {
+    "text": "\"It's let go of him,\" says Hedda Tann. Her whole face has come undone with relief. \"In one night! I said to it, thank you, I said, *thank* you, and it hummed, so low. So it does listen. It listens to me as well.\"\n\nHer hand is lying on the wire. She'll be standing here the next time too.",
+    "options": [
+     {
+      "text": "Which door?",
+      "to": "door",
+      "any": true
+     },
+     {
+      "text": "[Say nothing, and go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "farm": {
+    "text": [
+     {
+      "if": "chance(50)",
+      "text": "She's got flour up to the elbows. Green underneath, white on top. \"Three in the morning,\" says Hedda Tann. \"I've been awake at three for thirty-four years, and at last there's something to *do*.\""
+     },
+     {
+      "text": "\"I've put the apron on,\" she says. \"It still fits. Maren stands up there now, and she doesn't put her hand on anything. She asks them. They shout. It's all right.\" She slides a tray in. It's the tray for the children.\n\n\"I've made one too many again,\" says Hedda Tann. It isn't a mistake. There's a small one, at the edge, with an L on it."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Take the roll she's holding out.]",
+      "to": "roll",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "roll": {
+    "text": "It's made of acorns. It is heavy, and sour, and it's still warm. You eat all of it, because she's watching.\n\n\"Well?\" says the Warden that was.\n\n\"It needs salt,\" you say.\n\n\"Yes,\" says Hedda Tann happily. \"Doesn't it?\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "heal(15)",
+     "karma_add(1)"
+    ]
+   }
+  }
+ },
+ "gw_ulrich": {
+  "name": "Ulrich Dorn",
+  "portrait": "m_soldier",
+  "start": [
+   {
+    "if": "quest('gw_load') == 110",
+    "to": "deal_after"
+   },
+   {
+    "if": "flag('gw_gel_gone') and (quest('gw_load') == 100 or quest('gw_load') == 105 or quest('gw_load') == 110 or quest('gw_load') == 120)",
+    "to": "after"
+   },
+   {
+    "if": "flag('gw_ulr_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Sit,\" says the man. \"Not on that.\"\n\nYou move to the other crate. He goes on with what he's doing, which is taking a clock apart. He has eight fingers, and he uses them as if the other two had only ever been in the way.\n\n\"Ulrich Dorn. You've come from a town. I can smell the pump on you.\" It isn't unfriendly. \"Do you know what a town is? It's a mouth. It's got a pipe down its throat, and it lies there and sucks, and it calls that history.\"",
+    "options": [
+     {
+      "text": "And what do you do about it?",
+      "to": "do",
+      "any": true
+     },
+     {
+      "text": "There are people in those towns.",
+      "to": "people",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('gw_ulr_met')"
+    ]
+   },
+   "do": {
+    "text": "\"I take the pipe out.\" He lays a small wheel next to another small wheel. \"Nineteen pumps. Four pylons. A bridge, but that was personal. Nobody was hurt, as long as they were awake.\" He considers this. \"I send a letter first. They never believe the letter.\"",
+    "options": [
+     {
+      "text": "There are people in those towns.",
+      "to": "people",
+      "any": true
+     },
+     {
+      "text": "And what do you want with the door in the mountain?",
+      "to": "door",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "people": {
+    "text": "\"Yes,\" says Ulrich Dorn. \"Maren says that as well. She gives them seed, and then there are more of them.\" He holds the spring up to the light. \"I was six in the grey year. I've got no quarrel with *people*. I carried eleven of them up here on a door. I just don't want to have to do it again.\"",
+    "options": [
+     {
+      "text": "And what do you want with the door in the mountain?",
+      "to": "door",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "door": {
+    "text": "\"Shut it,\" he says. \"Properly. So that nobody will have a clever idea about it in a hundred years. I know how, and I know where, and I need the Warden to say yes, and the Warden needs a *tree* to say yes.\" For a moment you can see how tired he is of that. \"Well. One has to be patient with trees.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('gw_load') == 40",
+      "text": "He looks at your hands, and then at your boots, and then at the corner behind the house, where the tarpaulin is. He puts down his tweezers.\n\n\"Ah,\" says Ulrich Dorn."
+     },
+     {
+      "text": "The clock is in forty pieces. He knows where every one of them is. \"Quietly,\" he says."
+     }
+    ],
+    "options": [
+     {
+      "text": "Six hundred and forty kilos of blasting gel. On a deck made of rope.",
+      "to": "gel",
+      "any": true,
+      "if": "quest('gw_load') == 40"
+     },
+     {
+      "text": "And what do you want with the door in the mountain?",
+      "to": "door",
+      "any": true
+     },
+     {
+      "text": "They're going to drown a boy because something's leaning.",
+      "to": "boy",
+      "any": true,
+      "if": "quest('gw_load') > 0 and quest('gw_load') < 40"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "boy": {
+    "text": "\"They are,\" says Dorn. He picks up a wheel, and puts it down again in the same place. \"I don't hold with it. I've told her so.\" It sounds like a sentence he has been practising. He doesn't look at the corner behind the house. He doesn't look at it very hard.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "gel": {
+    "text": "\"For the mountain. I couldn't leave it in the damp.\" He's got a voice for explaining things, and he hears it himself, and stops. \"I didn't know that the thing was a *scale*. I thought she... I thought it was what we do. Somebody gets asked for, every ten years. I thought, it's bad luck, it's the Kern boy. And then I lay here at night, and I heard it hum, and I thought: Ulrich, when did you bring the boxes up?\"\n\n\"And when did you think that?\" you ask.\n\n\"Six days ago,\" says Ulrich Dorn.",
+    "options": [
+     {
+      "text": "Then get it down. Tonight.",
+      "to": "down",
+      "any": true
+     },
+     {
+      "text": "It'll cost you something, if I'm to forget it.",
+      "to": "price",
+      "any": true
+     },
+     {
+      "text": "Tell the Warden yourself.",
+      "to": "tell",
+      "any": true,
+      "skill": [
+       "persuasion",
+       50
+      ],
+      "fail": "wont"
+     }
+    ]
+   },
+   "down": {
+    "text": "\"Tonight,\" he says. He is already getting up. \"In felt. She'll say it has changed its mind. She'll be happy.\" He stops. \"And the next time it snows...\"\n\n\"Yes,\" you say.\n\n\"One thing at a time,\" says Dorn.",
+    "options": [
+     {
+      "text": "Tonight, then.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('gw_load', 110)",
+       "set_flag('gw_gel_gone')",
+       "set_flag('gw_dorn_owes')"
+      ]
+     },
+     {
+      "text": "No. She has to know what it is.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "price": {
+    "text": "He counts it out on the table, between the wheels, without a word. A hundred and fifty. Then he puts two sticks of something wrapped in red paper next to it. \"And those,\" says Ulrich Dorn, \"so that you don't have to look at me again.\"",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('coin', 150)",
+       "give('dynamite', 2)",
+       "quest_set('gw_load', 110)",
+       "set_flag('gw_gel_gone')",
+       "karma_add(-3)",
+       "deed('greed')"
+      ]
+     },
+     {
+      "text": "[Leave it there.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "wont": {
+    "text": "\"I would,\" he says. \"I'd tell her about the boxes. And then she'd ask me what it was the other times. I was *there*, the other times. I carried the lantern.\" He shakes his head. \"I can get it down. I can't do the other thing.\"",
+    "options": [
+     {
+      "text": "Then get it down. Tonight.",
+      "to": "down",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "tell": {
+    "text": "He sits there for a good while. Somewhere inside the clock something falls over, and ticks, twice.\n\n\"On a door,\" says Ulrich Dorn. \"Eleven of them, on a door. And for her girl I carried the lantern.\" He gets up, and buttons his coat. He does it slowly, it's the two fingers. \"Come along,\" he says. \"If I turn round on the bridge, push me.\"\n\nHe doesn't turn round. He tells her all of it, standing, in front of the long table, in eight sentences. You have never heard a place be so quiet. And then Hedda Tann takes her hand off the wire, and puts it on his sleeve.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('gw_load', 100)",
+       "set_flag('gw_hedda_gone')",
+       "set_flag('gw_gel_gone')",
+       "set_flag('gw_dorn_told')",
+       "xp(120)",
+       "deed('honour')"
+      ]
+     }
+    ]
+   },
+   "deal_after": {
+    "text": "\"It's down,\" says Dorn. \"It's humming like a cat. She's baked. She hasn't baked for thirty-four years, and she doesn't even eat it.\" He doesn't look up. \"It was the worst bread that I've ever had in my life, and I've had two slices.\"",
+    "options": [
+     {
+      "text": "And the next time it snows?",
+      "to": "snow",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "snow": {
+    "text": "\"I've thought about that. I'm going to go up, in November, by myself, and let the wire off.\" He fits one wheel to another. \"Every year. Till I fall down.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": [
+     {
+      "if": "flag('gw_dorn_told')",
+      "text": "\"Nineteen pumps,\" says Ulrich Dorn, \"and I've never been as frightened as I was on that bridge.\" The clock stands in front of him. It's going. It's wrong, but it's going."
+     },
+     {
+      "text": "He's taking his clock apart, and he does it without looking at you. There is a paler square on the planks behind the house, where something has stood."
+     }
+    ],
+    "options": [
+     {
+      "text": "And what do you want with the door in the mountain?",
+      "to": "door",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "gw_thorn": {
+  "name": "Thorn",
+  "portrait": "m_raider",
+  "start": [
+   {
+    "if": "quest('gw_load') >= 30 and not flag('gw_gel_gone')",
+    "to": "gel"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "chance(50)",
+      "text": "\"Nobody asks the pumps,\" says the Thorn. You wait for a second sentence. There isn't one. It's printed on a cloth over the door as well."
+     },
+     {
+      "text": "\"You can look,\" he says. \"You can look from *there*.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "gel": {
+    "text": "\"There's nothing back there,\" says the big one. \"Sand.\" He thinks about it. \"It's very heavy sand.\"",
+    "options": [
+     {
+      "text": "[Nod.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "gw_winch": {
+  "name": "The Listener",
+  "portrait": "computer",
+  "start": [
+   {
+    "if": "(quest('gw_load') == 100 or quest('gw_load') == 105 or quest('gw_load') == 110 or quest('gw_load') == 120)",
+    "to": "quiet"
+   },
+   {
+    "if": "quest('gw_load') >= 20",
+    "to": "again"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "You put your ear near it. You don't touch it. It hums, high and thin, and it does sound like a voice, if you have been told that it is one.\n\nIt's as high as your chest. Ribbons, moss, a wreath of dried heather, a small shoe. Under the moss there is something square.",
+    "options": [
+     {
+      "text": "[Scratch the moss off.]",
+      "to": "plate",
+      "any": true
+     },
+     {
+      "text": "[Lay your hand on the wire.]",
+      "to": "hand",
+      "any": true
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hand": {
+    "text": "It's cold, and it trembles. It goes right up your arm and into your teeth. For a moment you're quite sure that something very large knows that you are there.\n\nThen you think: that's what a wire feels like when it's too tight.",
+    "options": [
+     {
+      "text": "[Scratch the moss off.]",
+      "to": "plate",
+      "any": true
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "plate": {
+    "text": "It comes off in one piece, like a lid. Green enamel, a stag's head, white letters:\n\n      STATE FORESTRY OFFICE\n      HERITAGE STAND 7. CROWN BRACING, TREE 1 OF 8\n      LOAD MONITOR IN STATION 1, AT THE FOOT OF THE TREE\n      IN CASE OF PERSISTENT ALARM: REDUCE LOAD\n\nBeside it there's a round dial. Somebody has painted an eye on it, a long time ago, and very carefully. The needle is right in the corner of the eye.",
+    "options": [
+     {
+      "text": "Reduce load.",
+      "to": "know",
+      "any": true,
+      "do": [
+       "only(quest('gw_load') < 20, \"quest_set('gw_load', 20)\")"
+      ]
+     }
+    ],
+    "do": [
+     "set_flag('gw_plate')"
+    ]
+   },
+   "know": {
+    "text": "You press the moss back on. It fits. It has been taken off before; on the inside there's the print of a thumb, a small one, and quite old.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "again": {
+    "text": "The wire hums. Under the moss it says REDUCE LOAD.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "quiet": {
+    "text": "You have to lay your hand on it now to be sure that it's humming at all. The needle is lying in the middle of the painted eye, and it makes it look as if the thing were looking straight at you, and not at all unkindly.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "gw_station": {
+  "name": "Load monitor",
+  "portrait": "computer",
+  "start": [
+   {
+    "if": "quest('gw_load') >= 30",
+    "to": "again"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "CROWN BRACING SYSTEM, HERITAGE STAND 7\nEIGHT TREES. LAST SERVICE: 09 OCT 2073\n\nEight lamps in a ring. Seven are green. The one under the 5 is red, and it is ticking, very softly, like a fingernail.\n\n      TREE 5      + 640 KG      SINCE 11 DAYS 02:14\n      TREE 1 IS CARRYING THE DIFFERENCE\n      PLEASE REDUCE LOAD\n\nIt says *please*.",
+    "options": [
+     {
+      "text": "[Tear off the last strip from the chart printer.]",
+      "to": "strip",
+      "any": true,
+      "do": [
+       "give('gw_strip')",
+       "only(quest('gw_load') < 30, \"quest_set('gw_load', 30)\")"
+      ]
+     },
+     {
+      "text": "[Look at the older alarms.]",
+      "to": "older",
+      "any": true
+     }
+    ]
+   },
+   "older": {
+    "text": "There's a list. It's short.\n\n      2171 FEB 03 - 12      ALL TREES      + 2100 KG      (SNOW)\n      2180 NOV 22 - 30      TREE 2         + 800 KG       (ICE)\n      2183 AUG 01 - 06      TREE 7         + 1150 KG      (WATER TANK?)\n      2188 DEC 24 - 29      ALL TREES      + 1900 KG      (SNOW)\n\nFour. Somebody asked you to remember that number, or somebody will.",
+    "options": [
+     {
+      "text": "[Tear off the last strip.]",
+      "to": "strip",
+      "any": true,
+      "if": "quest('gw_load') < 30",
+      "do": [
+       "give('gw_strip')",
+       "only(quest('gw_load') < 30, \"quest_set('gw_load', 30)\")"
+      ]
+     },
+     {
+      "text": "[Step back.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('gw_alarms')"
+    ]
+   },
+   "strip": {
+    "text": "The pen has drawn a line: along the bottom, straight as a plank; and then one night it goes up like a wall, and stays there. Tree 5. You work it out from the ring of lamps. It is the one to the east of the Great Fir.\n\nUp there is the deck where the Thorns live.",
+    "options": [
+     {
+      "text": "[Look at the older alarms.]",
+      "to": "older",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "again": {
+    "text": [
+     {
+      "if": "flag('gw_gel_gone')",
+      "text": "Eight lamps, and all of them are green. THANK YOU, it says under them. You wonder who wrote that, in a forestry office, in 2073, for whom."
+     },
+     {
+      "text": "TREE 5: + 640 KG. PLEASE REDUCE LOAD. The red lamp ticks."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Look at the older alarms.]",
+      "to": "older",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "gw_gel": {
+  "name": "Boxes",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('gw_gel_gone')",
+    "to": "gone"
+   },
+   {
+    "if": "quest('gw_load') >= 40",
+    "to": "again"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "gone": {
+    "text": "A pale square on the planks. The planks have straightened out, but one can still see where they bent.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "first": {
+    "text": "You lift the corner of the tarpaulin. Boxes, rope handles, a red stripe: BLASTING GEL, STATE COLLIERIES, KEEP DRY. Twelve of them. The gaps between the planks are wider here than they are elsewhere, and through them you can see down, quite a long way.",
+    "options": [
+     {
+      "text": "[Read the label on one of them.]",
+      "to": "label",
+      "any": true,
+      "do": [
+       "only(quest('gw_load') == 30, \"quest_set('gw_load', 40)\")"
+      ]
+     },
+     {
+      "text": "[Let go of the tarpaulin.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "only(quest('gw_load') == 30, \"quest_set('gw_load', 40)\")"
+      ]
+     }
+    ]
+   },
+   "label": {
+    "text": "53 KG GROSS. You do the sum. You do it again, because of the children on the bridges. It comes to six hundred and thirty-six, and a tarpaulin.\n\nA card hangs on the rope, in neat, small capitals: FOR THE MOUNTAIN. NOT BEFORE SHE SAYS SO. U.D.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "again": {
+    "text": [
+     {
+      "if": "night()",
+      "text": "The boxes stand on the edge, more or less. It's dark. Somewhere round the corner Severin is talking to a snail. If one untied the one rope here, and put one's back against it..."
+     },
+     {
+      "text": "Twelve boxes. It's broad daylight, and there are people everywhere. At night it would be a question of one rope, and of one's back."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Untie the rope, and push.] (Strength 6)",
+      "to": "push",
+      "any": true,
+      "if": "night() and attr('STR') >= 6"
+     },
+     {
+      "text": "[Untie the rope, and use the crate pole as a lever.]",
+      "to": "push",
+      "any": true,
+      "if": "night()",
+      "skill": [
+       "engineering",
+       35
+      ],
+      "fail": "caught"
+     },
+     {
+      "text": "[Creep up and do it a box at a time.]",
+      "to": "push",
+      "any": true,
+      "if": "night()",
+      "skill": [
+       "stealth",
+       40
+      ],
+      "fail": "caught"
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "caught": {
+    "text": "A hand like a shovel comes down on the box, quite gently, and holds it where it is.\n\n\"That's sand,\" says Severin. He looks at you sadly. \"You don't push sand.\" He walks you across to the next bridge, and waits until you've gone over it.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "rep_add('roots', -3)",
+     "pass_time(60)"
+    ]
+   },
+   "push": {
+    "text": "It goes without a sound. That is the worst of it. Twelve boxes, and a rope, and a tarpaulin that opens like something waking up; and then only the dark, and you lean over, and count, and about halfway to three it occurs to you what is in the boxes.\n\nAnd then you remember that it needs a fuse.\n\nFar below something heavy lands in something soft, twelve times. And over at the Great Fir the wire sighs, and sinks, and sinks, until you can hear the crickets.",
+    "options": [
+     {
+      "text": "[Be somewhere else.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('gw_load', 120)",
+       "set_flag('gw_gel_gone')",
+       "pass_time(30)"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "gw_irmgard": {
+  "name": "Irmgard Faller",
+  "portrait": "f_scientist",
+  "start": [
+   {
+    "if": "quest('gw_jar') == 100",
+    "to": "seen"
+   },
+   {
+    "if": "quest('gw_jar') == 110",
+    "to": "sixtyone"
+   },
+   {
+    "if": "quest('gw_jar') == 120",
+    "to": "back"
+   },
+   {
+    "if": "flag('gw_irm_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Dry hands?\" says the woman. She doesn't look at your face till she has looked at your hands. \"Good. Then you can come in. Breathe the other way, please.\"\n\nThere are four shelves. On them stand jars, with a handful of something in each, and a label.\n\n\"Irmgard Faller. I keep the jars. Wheat, rye, oats, flax. What was in their sheds when they died, of the good seed, from before. Every one is somebody.\"",
+    "options": [
+     {
+      "text": "Why don't you sow it?",
+      "to": "sow",
+      "any": true
+     },
+     {
+      "text": "How many are there?",
+      "to": "many",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('gw_irm_met')"
+    ]
+   },
+   "sow": {
+    "text": "\"Because there are only *these*.\" She's been asked this before. \"The ground isn't clean. It gets better. Maren says seven out of ten. But if I put Josef Brandt's wheat in the ground, and it's one of the three, then there is no more Josef Brandt.\" She straightens a jar by the width of a hair. \"When it's ten out of ten. Then all of them, on one day. I've got a list.\"",
+    "options": [
+     {
+      "text": "How many are there?",
+      "to": "many",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "many": {
+    "text": "\"Sixty-one,\" says Irmgard Faller. And then, since apparently it has to be said aloud to somebody some day: \"Sixty.\"\n\nShe takes off her glasses. \"Number seventeen. Oats. I count them in the morning and I count them in the evening, and three weeks ago on a Sunday I counted sixty. I haven't told anybody. Who would I tell? It's somebody from *here*. Nobody else gets in.\"",
+    "options": [
+     {
+      "text": "Whose was it?",
+      "to": "whose",
+      "any": true
+     },
+     {
+      "text": "I'll look for it.",
+      "to": "yes",
+      "any": true,
+      "if": "quest('gw_jar') == 0",
+      "do": [
+       "quest_set('gw_jar', 10)"
+      ]
+     }
+    ]
+   },
+   "whose": {
+    "text": "\"Genoveva Ill. She was eleven.\" She doesn't need to look it up. \"She'd sown a row of her own, behind the house, because she wanted to have a pony, and the pony was going to want oats.\"",
+    "options": [
+     {
+      "text": "I'll look for it.",
+      "to": "yes",
+      "any": true,
+      "if": "quest('gw_jar') == 0",
+      "do": [
+       "quest_set('gw_jar', 10)"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "yes": {
+    "text": "\"Quietly,\" says the keeper. \"If people hear of it, then they'll each want to have a look at theirs.\" She puts her glasses on again. \"The children know everything. I can't ask them. I was their teacher before Afra, and they still sit up straight.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('gw_jar') == 30",
+      "text": "\"Well?\" says Irmgard. She has gone pale before you've said anything at all."
+     },
+     {
+      "text": "She's counting. Her lips move. At seventeen she makes a pause, as one does for a step that's missing."
+     }
+    ],
+    "options": [
+     {
+      "text": "Why don't you sow it?",
+      "to": "sow",
+      "any": true
+     },
+     {
+      "text": "How many are there?",
+      "to": "many",
+      "any": true,
+      "if": "quest('gw_jar') == 0"
+     },
+     {
+      "text": "I know where number seventeen is. Come and have a look at it.",
+      "to": "look",
+      "any": true,
+      "if": "quest('gw_jar') == 30",
+      "skill": [
+       "persuasion",
+       40
+      ],
+      "fail": "nolook"
+     },
+     {
+      "text": "Notburga has sown it. She'd like to see it once.",
+      "to": "told",
+      "any": true,
+      "if": "quest('gw_jar') == 30"
+     },
+     {
+      "text": "[Put the jar on the shelf.] Here. Sixty-one.",
+      "to": "lie",
+      "any": true,
+      "if": "quest('gw_jar') == 30 and has_item('gw_jar_oats')"
+     },
+     {
+      "text": "[Put the jar with the dug-up grains on the shelf.]",
+      "to": "dug",
+      "any": true,
+      "if": "quest('gw_jar') == 30 and has_item('gw_jar_dug')"
+     },
+     {
+      "text": "There's a steel door behind the roots, in the hall. Do you have a key?",
+      "to": "key",
+      "any": true,
+      "if": "quest('gw_load') == 20 and not has_item('gw_station_key')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "key": {
+    "text": "\"Three,\" says Irmgard. \"One for the door, one in case of the first, and one that I don't know about.\" She has to take the string over her head. \"The roots are only for show. I asked them to grow there, and they were kind enough. Push to the left.\"\n\nShe keeps her hand on the key a little longer. \"I've been in there. One single time. I read what it says. And then I went up and heard her listening, and I thought: Irmgard, you are a *librarian*.\"",
+    "options": [
+     {
+      "text": "[Take the key.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('gw_station_key')"
+    ]
+   },
+   "nolook": {
+    "text": "\"I can't leave here,\" says Irmgard at once. \"Somebody has to count.\" She holds on to the edge of the table. \"Tell me. Where is it?\"",
+    "options": [
+     {
+      "text": "Notburga has sown it. She'd like to see it once.",
+      "to": "told",
+      "any": true
+     },
+     {
+      "text": "I'm not quite sure yet.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "told": {
+    "text": "It's a long time before she says anything.\n\n\"*Sown* it,\" says Irmgard Faller. \"In the ground. In *that* ground.\" She has sat down. \"She was five. She had the measles, and she couldn't get anything down, and that's why she's still here. She's never said one word about it to me. Every year, on the day, I let her hold the jar.\" She wipes her glasses, and it makes them worse.\n\n\"Is it... did it...\" says the keeper.\n\n\"Come and have a look,\" you say.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "look",
+      "any": true
+     }
+    ]
+   },
+   "look": {
+    "text": "She locks up. She locks it twice, goes three steps, comes back, and leaves it open.\n\nIt's a small bed, with one row in it. Old Notburga is standing beside it in her good apron, and when she sees who's coming she doesn't run away; she only gets a bit smaller. Nobody speaks. Irmgard Faller goes down on her knees in her clean skirt, and takes out the lens with which she looks at single grains.\n\n\"Eleven,\" she says after a while. And then: \"They've *all* come up.\"",
+    "options": [
+     {
+      "text": "Ten out of ten.",
+      "to": "ten",
+      "any": true
+     }
+    ]
+   },
+   "ten": {
+    "text": "\"Eleven out of eleven,\" says Irmgard severely. Then she starts to cry, and Notburga, who reaches up to about her collarbone, pats her on the back with a hand full of earth.\n\n\"She *did* want a pony,\" says Notburga Ill.",
+    "options": [
+     {
+      "text": "[Leave them alone.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('gw_jar_empty')",
+     "quest_set('gw_jar', 100)"
+    ]
+   },
+   "lie": {
+    "text": "She takes the jar. She holds it up against the light and turns it, and you remember that this woman looks at single grains, for a living, with a lens.\n\nShe puts it on the shelf, between sixteen and eighteen. She straightens it by the width of a hair.\n\n\"Sixty-one,\" says Irmgard Faller. And then, without turning round: \"That's Maren's spring oats. Tell her I said that she should water it in the evening. Not in the morning. It burns.\"\n\n\"Tell whom?\" you ask.\n\n\"I've no idea,\" says the keeper.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('gw_jar_oats')",
+     "take('gw_jar_empty')",
+     "quest_set('gw_jar', 110)"
+    ]
+   },
+   "dug": {
+    "text": "She counts them out onto the cloth. Eleven grains. Out of every one of them comes something white, as long as a fingernail.\n\n\"They had *sprouted*,\" says Irmgard Faller.\n\nYou say nothing. She writes a label. It takes her three tries. SIXTY-ONE, it says in the book that evening, and behind it there is a dot, where the pen has stood for a long time.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('gw_jar_dug')",
+     "quest_set('gw_jar', 120)"
+    ]
+   },
+   "seen": {
+    "text": "\"I've made a new list,\" says Irmgard. \"One row each. Everybody does their own. Ottilie has asked whether one can eat it afterwards, and there was a *silence*, and then old Brandt said: what else is it for?\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "sixtyone": {
+    "text": "\"Sixty-one,\" says Irmgard Faller. \"It's been sixty-one the whole time.\" She's reading a book about ponies.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "back": {
+    "text": "\"Sixty-one,\" says the keeper. She doesn't look at number seventeen. \"Dry hands?\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "gw_jars": {
+  "name": "The jars",
+  "portrait": "",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "chance(33)",
+      "text": "JOSEF BRANDT. WHEAT. Under it, in another hand: *He said it would be a good year.*"
+     },
+     {
+      "if": "chance(50)",
+      "text": "ANNA AND LUKAS SINGER. FLAX. One jar for two. They had asked for that."
+     },
+     {
+      "if": "quest('gw_jar') < 100",
+      "text": "15, 16, 18, 19. You look at it again. In the dust on the shelf there's a ring, where something round has stood for a long time."
+     },
+     {
+      "text": "61. NAME UNKNOWN. BARLEY. *Came in with the others. Was holding somebody's hand.*"
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go on to the next one.]",
+      "to": "hub",
+      "any": true
+     },
+     {
+      "text": "[Leave them.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "gw_notburga": {
+  "name": "Notburga Ill",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "quest('gw_jar') == 100",
+    "to": "pony"
+   },
+   {
+    "if": "quest('gw_jar') == 110",
+    "to": "evening"
+   },
+   {
+    "if": "quest('gw_jar') == 120",
+    "to": "empty"
+   },
+   {
+    "if": "quest('gw_jar') == 30",
+    "to": "wait"
+   },
+   {
+    "if": "quest('gw_jar') == 20",
+    "to": "caught"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "chance(50)",
+      "text": "\"Don't step there, dear,\" says the old woman. She's so light that she has put a stone in each of her apron pockets. \"It's only an old bed. But don't step there.\""
+     },
+     {
+      "text": "\"Six days' rain,\" says Notburga Ill. \"And then one of sun. You couldn't *order* it better.\" She looks as if she had ordered it."
+     }
+    ],
+    "options": [
+     {
+      "text": "Do you live here alone?",
+      "to": "alone",
+      "any": true
+     },
+     {
+      "text": "One of Irmgard's jars is missing.",
+      "to": "jar",
+      "any": true,
+      "if": "quest('gw_jar') == 10"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "alone": {
+    "text": "\"I was born here. It's the corner house, it used to have a street.\" She points at a fir. \"We were seven. I'd the measles, and I couldn't swallow. So they ate mine as well.\"\n\nShe says it in the voice in which one tells people the way. \"It tasted quite good, they said.\"",
+    "options": [
+     {
+      "text": "[Nod.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "jar": {
+    "text": "\"Is it?\" says Notburga. \"Well, I never.\" She puts both her hands behind her back. There's earth on them, up to the wrists. \"I expect it has been *mislaid*,\" she says.",
+    "options": [
+     {
+      "text": "[Let it be for now.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "Whose bed is that, with the one row in it?",
+      "to": "caught",
+      "any": true
+     }
+    ]
+   },
+   "caught": {
+    "text": [
+     {
+      "if": "flag('gw_jar_seen')",
+      "text": "\"There's an empty jar in your dresser,\" you say. \"Behind the plates.\"\n\nShe thinks it over, whether there's any sense in being surprised."
+     },
+     {
+      "text": "She looks at the bed. She looks at you. She weighs one against the other, and the bed wins."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "why",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(quest('gw_jar') < 20, \"quest_set('gw_jar', 20)\")"
+    ]
+   },
+   "why": {
+    "text": "\"She'd sown them in April,\" says Notburga Ill. \"Genoveva. And in June we buried her, and the oats were *that* high, and they pulled everything out and burned it. So I've never seen them. And I'm eighty-three. And Irmgard's got a list, and on the list it says, when it's ten out of ten.\" She holds up her hands, with all the earth on them. \"I can't *wait* for ten out of ten, dear. I haven't got the time.\"\n\n\"I only took the one. I left the other sixty.\"",
+    "options": [
+     {
+      "text": "Has anything come up?",
+      "to": "up",
+      "any": true
+     },
+     {
+      "text": "That's stealing, Notburga.",
+      "to": "steal",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('gw_jar', 30)",
+     "only(not has_item('gw_jar_empty'), \"give('gw_jar_empty')\")"
+    ]
+   },
+   "up": {
+    "text": "She takes you by the sleeve. You have to squat down, and then further down, with your cheek almost on the ground, and she squats beside you, and it cracks.\n\nEleven green hairs, in a row.\n\n\"On *Tuesday*,\" whispers Notburga Ill.",
+    "options": [
+     {
+      "text": "I'll talk to Irmgard.",
+      "to": "talk",
+      "any": true
+     },
+     {
+      "text": "I'll get you other oats for the jar. Nobody will notice.",
+      "to": "swap",
+      "any": true
+     },
+     {
+      "text": "That jar belongs to everybody. I'll have to dig it up.",
+      "to": "dig",
+      "any": true
+     }
+    ]
+   },
+   "steal": {
+    "text": "\"Yes,\" she says at once. \"Since I was five. I've stolen seventy-eight years.\" And then she takes your sleeve. \"Come here. Come down here. You've got to look from *below*.\"",
+    "options": [
+     {
+      "text": "[Squat down.]",
+      "to": "up",
+      "any": true
+     }
+    ]
+   },
+   "talk": {
+    "text": "\"Oh dear,\" says Notburga. \"She'll be so *fair* about it.\" She takes the stones out of her apron and puts them in again. \"I shall put on my good apron,\" she decides.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "swap": {
+    "text": "\"That's a lie,\" says Notburga Ill. She tries it on, like a hat. \"I've never told one. I'd have had nobody to tell it to.\" She gives you the jar's lid. GENOVEVA. \"Maren sells oats. But get the spring ones. The winter ones are darker, and Irmgard's got a lens.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "dig": {
+    "text": "She doesn't say anything. She steps aside. She has done that all her life; when somebody came to take something, she's stepped aside.",
+    "options": [
+     {
+      "text": "[Dig up the eleven grains.]",
+      "to": "dug",
+      "any": true
+     },
+     {
+      "text": "[Don't.]",
+      "to": "up",
+      "any": true
+     }
+    ]
+   },
+   "dug": {
+    "text": "It's loose, fine soil. Somebody has sieved it through her fingers. It takes no time at all. Eleven grains, and on each of them something white and something green.\n\nShe holds the jar for you. She holds it with both hands, and quite steady, so that nothing will go beside it.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('gw_jar_empty')",
+     "give('gw_jar_dug')",
+     "set_flag('gw_row_gone')",
+     "karma_add(-4)",
+     "deed('cruelty')"
+    ]
+   },
+   "wait": {
+    "text": [
+     {
+      "if": "has_item('gw_jar_dug')",
+      "text": "The bed has been raked smooth. She's standing beside it, and she's still weeding it."
+     },
+     {
+      "text": "\"One of them has got a second leaf,\" says Notburga. \"The third from the left. That'll be a strong one. That'll be the one for the pony.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "That jar belongs to everybody. I'll have to dig it up.",
+      "to": "dig",
+      "any": true,
+      "if": "not has_item('gw_jar_dug')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "pony": {
+    "text": "\"Irmgard comes every morning,\" says Notburga, \"with the lens. I tell her when it's grown, and she writes it down.\" She's taken the stones out of her apron. \"They don't lean at all,\" she says, and strokes the air above the row. \"They only *stand* there. Isn't that nice?\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "evening": {
+    "text": "\"I water it in the evening now,\" says Notburga Ill. \"Somebody told me that it burns.\" She winks. She needs both eyes for it.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "empty": {
+    "text": "She's sitting beside the bed. It's been weeded. There's nothing in it, and it's been weeded.\n\n\"Mind your foot, dear,\" she says.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "gw_row": {
+  "name": "A row of something green",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('gw_row_gone')",
+    "to": "gone"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "gone": {
+    "text": "Raked earth. In one place there is the print of a knee, and it's yours.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('gw_jar') == 100",
+      "text": "Eleven stalks. There's a board now, painted by a child: PONY."
+     },
+     {
+      "text": "You have to go right down to see it. Eleven green hairs, in a line. Somebody has put a twig at every one of them, to lean on, in case they should want to."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Get up.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "gw_blasius": {
+  "name": "Blasius",
+  "portrait": "m_old",
+  "start": [
+   {
+    "if": "flag('gw_bla_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "The man on the bench has been watching you for some time. He has a straw in the corner of his mouth, and it has travelled from the left side to the right.\n\n\"Looking for the path,\" he says.\n\n\"It was *here*,\" you say.\n\n\"It was,\" says Blasius. \"That's the nice thing about it.\"",
+    "options": [
+     {
+      "text": "Is this Grünwehr?",
+      "to": "is",
+      "any": true
+     },
+     {
+      "text": "How does one get in?",
+      "to": "in",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('gw_bla_met')"
+    ]
+   },
+   "is": {
+    "text": "\"That's a hedge,\" says Blasius. \"Grünwehr's upstairs.\" He points with the straw. \"Engine? Saw? Hurry? You can't take any of them in with you.\"",
+    "options": [
+     {
+      "text": "How does one get in?",
+      "to": "in",
+      "any": true
+     },
+     {
+      "text": "I've got a robot with me.",
+      "to": "pip",
+      "any": true,
+      "if": "companion('pip')"
+     }
+    ]
+   },
+   "pip": {
+    "text": "He gets up. He walks once round Pip, and looks him in the lens, and knocks on his chest with one knuckle, politely.\n\n\"THIS UNIT COMES IN PEACE,\" says Pip. \"THIS UNIT HAS ALWAYS LIKED MOSS.\"\n\n\"It's not an *engine*,\" Blasius decides after a while. \"It's too frightened.\"",
+    "options": [
+     {
+      "text": "How does one get in?",
+      "to": "in",
+      "any": true
+     }
+    ]
+   },
+   "in": {
+    "text": "\"Through the hedge. It's got a way in. It has always got a way in.\" The straw travels back. \"Only not the same one as yesterday. At five in the morning it turns over, and then it's a new day. It doesn't mean any harm.\"",
+    "options": [
+     {
+      "text": "And where is it today?",
+      "to": "where",
+      "any": true
+     },
+     {
+      "text": "Who makes it do that?",
+      "to": "who",
+      "any": true
+     },
+     {
+      "text": "[Look for it yourself.]",
+      "to": "self",
+      "any": true
+     }
+    ]
+   },
+   "where": {
+    "text": [
+     {
+      "if": "rep('roots') < -20",
+      "text": "\"Ah,\" says Blasius. He looks at you, quite kindly. \"For you? I shouldn't think it's open at all.\" The straw has stopped moving."
+     },
+     {
+      "text": "He takes his time. He looks at your boots, and at your hands, and at what you've got on your back.\n\n\"Have you eaten?\" says Blasius.\n\nYou say that you haven't."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "way",
+      "any": true,
+      "if": "rep('roots') >= -20"
+     },
+     {
+      "text": "[Look for it yourself.]",
+      "to": "self",
+      "any": true
+     }
+    ]
+   },
+   "way": {
+    "text": [
+     {
+      "if": "wehr_way() == 0",
+      "text": "\"Alder on top,\" he says. \"So, in from the south, where the beech leans, and then keep the town on your left hand, till it lets you in. From the east.\""
+     },
+     {
+      "if": "wehr_way() == 1",
+      "text": "\"Beech on top,\" he says. \"East side, where the clearing path comes down. And then keep the town on your *right*, mind, all the way round the corner. It lets you in from the south.\""
+     },
+     {
+      "text": "\"Larch on top,\" he says. \"Right round, to the south-west corner. Then up, and in from the west. It's the long one. It likes that one in autumn.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Thank you.",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "And when it gets dark?",
+      "to": "dark",
+      "any": true
+     },
+     {
+      "text": "Has anybody ever *not* come out?",
+      "to": "three",
+      "any": true,
+      "if": "quest('gw_three') == 0"
+     }
+    ],
+    "do": [
+     "set_flag('gw_told')"
+    ]
+   },
+   "dark": {
+    "text": "\"Then it's easier. There's mushrooms, they glow, on both sides of the gap. They like the draught.\" He shrugs. \"Nobody from outside's ever asked that. They all go home when it gets dark.\"",
+    "options": [
+     {
+      "text": "Has anybody ever *not* come out?",
+      "to": "three",
+      "any": true,
+      "if": "quest('gw_three') == 0"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "who": {
+    "text": "\"The Warden says, the forest. Dorn says, old Hannes, he bred it, from army stock, something for around barracks.\" He spits out a bit of straw. \"Wunibald, he's eight, he says it's counting. *I* say, it's a hedge, and it's got its own affairs.\"",
+    "options": [
+     {
+      "text": "And where is it today?",
+      "to": "where",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "self": {
+    "text": "\"That's right,\" says Blasius. \"That's how the other three did it.\"",
+    "options": [
+     {
+      "text": "Which other three?",
+      "to": "three",
+      "any": true,
+      "if": "quest('gw_three') == 0"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "three": {
+    "text": "\"From the Directorate. With a brass thing on legs. They were going to measure it. It was a Thursday.\" He holds up three fingers, and looks at them. \"They were very friendly. I said, leave the brass thing with me. They said, without the brass thing it would be no *use*. And then they went in.\"\n\n\"That's eleven days ago,\" says Blasius. \"The first week I still heard somebody shouting. But if you shout back, you know, they run towards you. And then they're in it even deeper.\"",
+    "options": [
+     {
+      "text": "I'll look for them.",
+      "to": "yes",
+      "any": true,
+      "do": [
+       "quest_set('gw_three', 10)"
+      ]
+     },
+     {
+      "text": "And you've been sitting here?",
+      "to": "sit",
+      "any": true
+     }
+    ]
+   },
+   "sit": {
+    "text": "\"I'm the gatekeeper,\" says Blasius. He says it slowly, as if he heard for the first time what it's called. He takes the straw out of his mouth.",
+    "options": [
+     {
+      "text": "I'll look for them.",
+      "to": "yes",
+      "any": true,
+      "do": [
+       "quest_set('gw_three', 10)"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "yes": {
+    "text": "\"There's six chambers in there, between the outer one and the inner one,\" says Blasius, \"and it never has all of them open. What's shut today is open tomorrow, or the day after. If it shuts you in, then sit down. Don't *run*. It's got three ways, and then it starts again at the beginning.\" He thinks about it. \"I've never told that to anybody. Now I've told you.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest_done('gw_three')",
+      "text": "\"There's nobody shouting any more,\" says Blasius. \"I'd got used to it. You do. That's what I think about, now.\" The straw lies next to him on the bench."
+     },
+     {
+      "if": "wehr_cut()",
+      "text": "\"Somebody's cut it,\" says Blasius. He doesn't say it accusingly. He's only got a very sad straw. \"It'll be off its food for a week.\""
+     },
+     {
+      "text": "\"Lost?\" says Blasius. He's pleased to see you."
+     }
+    ],
+    "options": [
+     {
+      "text": "Where is it open today?",
+      "to": "where",
+      "any": true
+     },
+     {
+      "text": "Has anybody ever *not* come out?",
+      "to": "three",
+      "any": true,
+      "if": "quest('gw_three') == 0"
+     },
+     {
+      "text": "They're found. All three of them. And they'd drawn a map.",
+      "to": "map",
+      "any": true,
+      "if": "quest('gw_three') == 20"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "map": {
+    "text": "You lay the three sheets side by side on the bench, on the side where nobody ever sits. It fits. Three ways, three days, a little arrow, and under it in neat engineer's letters: PERIOD = 3. TRIVIAL.\n\nBlasius looks at it for a long time. \"Is that *all*?\" he says.",
+    "options": [
+     {
+      "text": "Here. It's yours.",
+      "to": "give",
+      "any": true,
+      "if": "has_item('gw_map_a') and has_item('gw_map_b') and has_item('gw_map_c')"
+     },
+     {
+      "text": "The Directorate would pay for that.",
+      "to": "pay",
+      "any": true,
+      "if": "has_item('gw_map_a') and has_item('gw_map_b') and has_item('gw_map_c')"
+     },
+     {
+      "text": "[Strike a match.]",
+      "to": "burn",
+      "any": true,
+      "if": "has_item('gw_map_a') and has_item('gw_map_b') and has_item('gw_map_c')"
+     }
+    ]
+   },
+   "give": {
+    "text": "He folds it up small, and smaller. \"The one that's alive,\" says Blasius. \"Has he got it in his head?\"\n\n\"He's got dew in his head,\" you say.\n\n\"Then he can go home,\" says Blasius. And he puts the map in his mouth, where the straw used to be, and he chews it, for quite a while, because it's good paper.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('gw_map_a')",
+     "take('gw_map_b')",
+     "take('gw_map_c')",
+     "quest_set('gw_three', 100)"
+    ]
+   },
+   "pay": {
+    "text": "\"They would,\" says Blasius. He isn't threatening. He has simply gone on looking at the sheets. \"And then they come, with saws, on the right day. There'd be a hundred and twelve of us up there, and one staircase.\"",
+    "options": [
+     {
+      "text": "Here. It's yours.",
+      "to": "give",
+      "any": true
+     },
+     {
+      "text": "[Put it away.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Strike a match.]",
+      "to": "burn",
+      "any": true
+     }
+    ]
+   },
+   "burn": {
+    "text": "It burns quickly, with a green edge. You both watch it. When it's gone, the hedge behind you gives a creak, and that's surely the wind.\n\n\"It has never done that before,\" says Blasius.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('gw_map_a')",
+     "take('gw_map_b')",
+     "take('gw_map_c')",
+     "quest_set('gw_three', 120)"
+    ]
+   }
+  }
+ },
+ "gw_jonas": {
+  "name": "Jonas Abel",
+  "portrait": "m_scientist",
+  "start": [
+   {
+    "if": "flag('gw_found2')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Don't move!\" says the young man. He's got a measuring tape in both hands, and it's trembling. \"You're standing exactly on *B*.\"\n\nYou move. He makes a sound, and sits down on the moss.\n\n\"It was *there*,\" says Jonas Abel. \"The gap. I came in through it. I went back eleven paces to get the brass plate, and then there was a hedge. I've measured it! It's ten metres by thirty-four, it's always ten by thirty-four, and sometimes there's somebody singing on the other side.\"",
+    "options": [
+     {
+      "text": "When did you last eat?",
+      "to": "eat",
+      "any": true
+     },
+     {
+      "text": "It moves. Every morning at five.",
+      "to": "moves",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('gw_found2')",
+     "only(quest('gw_three') == 10 and flag('gw_found1') and flag('gw_found3'), \"quest_set('gw_three', 20)\")"
+    ]
+   },
+   "eat": {
+    "text": "\"Ferns,\" says Jonas. \"And dew. You have to be up early for the dew. There's a mushroom over there, but it *glows*.\" He looks at your bag like a dog that has been well brought up.",
+    "options": [
+     {
+      "text": "[Give him something to eat.]",
+      "to": "fed",
+      "any": true
+     },
+     {
+      "text": "It moves. Every morning at five.",
+      "to": "moves",
+      "any": true
+     }
+    ]
+   },
+   "fed": {
+    "text": "You find him a crust, and the rest of something. He eats it with his back to you, because he's ashamed of how he does it.\n\n\"Ruth's got the other half of the drawing,\" he says with his mouth full. \"And the chief's got the corner. We thought, if everybody goes a different way, then it's *faster*.\"",
+    "options": [
+     {
+      "text": "It moves. Every morning at five.",
+      "to": "moves",
+      "any": true
+     }
+    ],
+    "do": [
+     "karma_add(1)"
+    ]
+   },
+   "moves": {
+    "text": "\"It can't,\" says Jonas. \"It's a *hedge*.\" Then he's quiet. You watch him turn the thing over in his head. He lays his drawing on his knees, and turns it by a quarter, and by another quarter. His lips are moving.\n\n\"Three,\" he whispers. \"It's only *three*. Oh, how stupid. It's a *timetable*.\"",
+    "options": [
+     {
+      "text": "What about the other two?",
+      "to": "others",
+      "any": true
+     },
+     {
+      "text": "Come. Today it's open towards the town.",
+      "to": "out",
+      "any": true,
+      "if": "wehr_way() == 1 or wehr_cut()"
+     },
+     {
+      "text": "Sit still. I'll be back when it's open.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "others": {
+    "text": [
+     {
+      "if": "flag('gw_found1') and flag('gw_found3')",
+      "text": "You tell him. He nods at each sentence. \"The chief has still got my pencil,\" says Jonas Abel, and then he can't say any more."
+     },
+     {
+      "if": "flag('gw_found1') or flag('gw_found3')",
+      "text": "You tell him what you have found. He looks at his tape. \"Then it's just the two of us,\" he says. \"I mean... one and a half.\""
+     },
+     {
+      "text": "\"The chief went to the north-east corner. Ruth wanted to go west, she had a theory.\" He listens. \"The chief stopped shouting on Monday,\" says Jonas."
+     }
+    ],
+    "options": [
+     {
+      "text": "Come. Today it's open towards the town.",
+      "to": "out",
+      "any": true,
+      "if": "wehr_way() == 1 or wehr_cut()"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "wehr_way() == 1",
+      "text": "\"It's open!\" says Jonas. He hasn't taken one step towards it. \"I've been looking at it since five. What if it's only *pretending*?\""
+     },
+     {
+      "text": "\"It's shut,\" says Jonas Abel. He's quite calm now. \"But it'll be open again. It's a timetable.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Come. Today it's open towards the town.",
+      "to": "out",
+      "any": true,
+      "if": "wehr_way() == 1 or wehr_cut()"
+     },
+     {
+      "text": "What about the other two?",
+      "to": "others",
+      "any": true
+     },
+     {
+      "text": "[Sit down, and wait with him until five.]",
+      "to": "sit",
+      "any": true,
+      "if": "not (wehr_way() == 1)"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "sit": {
+    "text": "He shows you which ferns one can eat. At night the mushrooms glow, and somebody on the other side is singing to a child, and he knows all the verses. Then it's five, and there's a rustle, as if a very large animal were turning over.",
+    "options": [
+     {
+      "text": "[Get up.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(int(wehr_left() * 60) + 3)"
+    ]
+   },
+   "out": {
+    "text": "He shoulders nothing. He's only got the tape. At the gap he stops, so that you have to take his sleeve.\n\n\"The drawing,\" says Jonas. \"If you put the three of them together... They'd make me head of section for that.\" He looks up. Up there are lamps, and washing, and somebody's calling somebody in to supper. \"How many people live up there?\"\n\n\"A hundred and twelve,\" you say.",
+    "options": [
+     {
+      "text": "Give me the drawing, and go home.",
+      "to": "give",
+      "any": true
+     },
+     {
+      "text": "Take it with you. The Directorate pays well.",
+      "to": "sell",
+      "any": true,
+      "if": "flag('gw_found1') and flag('gw_found2') and flag('gw_found3') and has_item('gw_map_a') and has_item('gw_map_c')"
+     }
+    ]
+   },
+   "give": {
+    "text": "He gives it to you. He's honestly relieved; it's as if you had taken a wasp off him. \"I'll say it was foggy,\" says Jonas Abel. And then he runs. He runs across the whole of the meadow with his tape flying behind him, and nobody in Grünwehr stops him, since everybody has thought that somebody else has asked him in.",
+    "options": [
+     {
+      "text": "[Watch him go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('gw_map_b')",
+     "set_flag('gw_jonas_out')",
+     "remove_actor('gw_jonas')",
+     "deed('mercy')",
+     "karma_add(2)"
+    ]
+   },
+   "sell": {
+    "text": "You lay your two sheets on his. He looks at you, and then he counts out everything he's got on him, and what the chief had put in his shoe for emergencies, and writes you a note for the rest. Two hundred and twenty in all.\n\n\"They'll only put up a *fence*,\" says Jonas Abel. He's asking you.\n\nYou don't say anything. He goes. He doesn't run.",
+    "options": [
+     {
+      "text": "[Count the money.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('gw_map_a')",
+     "take('gw_map_c')",
+     "give('coin', 220)",
+     "set_flag('gw_jonas_out')",
+     "set_flag('gw_map_sold')",
+     "remove_actor('gw_jonas')",
+     "only(quest('gw_three') == 0, \"quest_set('gw_three', 10)\")",
+     "quest_set('gw_three', 110)"
+    ]
+   }
+  }
+ },
+ "gw_hedge_oa": {
+  "name": "The Wehr",
+  "portrait": "",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "wehr_left() < 1.5",
+      "text": "Canes as thick as your wrist. They are creaking. Very slowly, like people who get up before the alarm clock, the thorns are turning to the other side. It won't be long till five."
+     },
+     {
+      "if": "night()",
+      "text": "A wall of thorns. Nothing is glowing here. Where it glows, people say, there's a draught, and where there is a draught, there's a way."
+     },
+     {
+      "text": "This is the outer hedge, to the south. The canes are as thick as your wrist, and grown into each other. In one place they are thinner, over about four paces, as though something had been sewn up here. Tomorrow, perhaps, or the day after."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Cut your way through with the machete.]",
+      "to": "cut",
+      "any": true,
+      "if": "has_item('machete') or has_item('axe_fire') or has_item('r_machete') or has_item('r_axe_fire')"
+     },
+     {
+      "text": "[Crawl through underneath.]",
+      "to": "crawl",
+      "any": true,
+      "if": "attr('END') >= 6"
+     },
+     {
+      "text": "[Sit down, and wait until it moves.]",
+      "to": "wait",
+      "any": true
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "You sit down with your back to the thorns. They're warm. At some point you must have fallen asleep, because at five, when it starts to rustle, somebody has laid a leaf on your knee.",
+    "options": [
+     {
+      "text": "[Get up.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(int(wehr_left() * 60) + 3)"
+    ]
+   },
+   "crawl": {
+    "text": "It works, for about a metre and a half. Then it has you by the coat, and by the hair, and by things that you'd forgotten that you had. You come out again where you went in.",
+    "options": [
+     {
+      "text": "[Pull out the thorns.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "hurt(6)",
+     "pass_time(20)"
+    ]
+   },
+   "cut": {
+    "text": "It bleeds. That's only sap, and it is red only because of the light; but it smells like something, and the whole length of the hedge has stopped rustling.\n\nYou get through. Behind you it doesn't close. Everybody is going to see that, until tomorrow at five.",
+    "options": [
+     {
+      "text": "[Go through.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "wehr('cut', 'oa')",
+     "hurt(4)",
+     "pass_time(40)",
+     "rep_add('roots', -4)",
+     "add_num('gw_cuts', 1)"
+    ]
+   }
+  }
+ },
+ "gw_hedge_ob": {
+  "name": "The Wehr",
+  "portrait": "",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "wehr_left() < 1.5",
+      "text": "Canes as thick as your wrist. They are creaking. Very slowly, like people who get up before the alarm clock, the thorns are turning to the other side. It won't be long till five."
+     },
+     {
+      "if": "night()",
+      "text": "A wall of thorns. Nothing is glowing here. Where it glows, people say, there's a draught, and where there is a draught, there's a way."
+     },
+     {
+      "text": "This is the outer hedge, to the east. The canes are as thick as your wrist, and grown into each other. In one place they are thinner, over about four paces, as though something had been sewn up here. Tomorrow, perhaps, or the day after."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Cut your way through with the machete.]",
+      "to": "cut",
+      "any": true,
+      "if": "has_item('machete') or has_item('axe_fire') or has_item('r_machete') or has_item('r_axe_fire')"
+     },
+     {
+      "text": "[Crawl through underneath.]",
+      "to": "crawl",
+      "any": true,
+      "if": "attr('END') >= 6"
+     },
+     {
+      "text": "[Sit down, and wait until it moves.]",
+      "to": "wait",
+      "any": true
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "You sit down with your back to the thorns. They're warm. At some point you must have fallen asleep, because at five, when it starts to rustle, somebody has laid a leaf on your knee.",
+    "options": [
+     {
+      "text": "[Get up.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(int(wehr_left() * 60) + 3)"
+    ]
+   },
+   "crawl": {
+    "text": "It works, for about a metre and a half. Then it has you by the coat, and by the hair, and by things that you'd forgotten that you had. You come out again where you went in.",
+    "options": [
+     {
+      "text": "[Pull out the thorns.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "hurt(6)",
+     "pass_time(20)"
+    ]
+   },
+   "cut": {
+    "text": "It bleeds. That's only sap, and it is red only because of the light; but it smells like something, and the whole length of the hedge has stopped rustling.\n\nYou get through. Behind you it doesn't close. Everybody is going to see that, until tomorrow at five.",
+    "options": [
+     {
+      "text": "[Go through.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "wehr('cut', 'ob')",
+     "hurt(4)",
+     "pass_time(40)",
+     "rep_add('roots', -4)",
+     "add_num('gw_cuts', 1)"
+    ]
+   }
+  }
+ },
+ "gw_hedge_of": {
+  "name": "The Wehr",
+  "portrait": "",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "wehr_left() < 1.5",
+      "text": "Canes as thick as your wrist. They are creaking. Very slowly, like people who get up before the alarm clock, the thorns are turning to the other side. It won't be long till five."
+     },
+     {
+      "if": "night()",
+      "text": "A wall of thorns. Nothing is glowing here. Where it glows, people say, there's a draught, and where there is a draught, there's a way."
+     },
+     {
+      "text": "This is the outer hedge, at the south-west corner. The canes are as thick as your wrist, and grown into each other. In one place they are thinner, over about four paces, as though something had been sewn up here. Tomorrow, perhaps, or the day after."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Cut your way through with the machete.]",
+      "to": "cut",
+      "any": true,
+      "if": "has_item('machete') or has_item('axe_fire') or has_item('r_machete') or has_item('r_axe_fire')"
+     },
+     {
+      "text": "[Crawl through underneath.]",
+      "to": "crawl",
+      "any": true,
+      "if": "attr('END') >= 6"
+     },
+     {
+      "text": "[Sit down, and wait until it moves.]",
+      "to": "wait",
+      "any": true
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "You sit down with your back to the thorns. They're warm. At some point you must have fallen asleep, because at five, when it starts to rustle, somebody has laid a leaf on your knee.",
+    "options": [
+     {
+      "text": "[Get up.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(int(wehr_left() * 60) + 3)"
+    ]
+   },
+   "crawl": {
+    "text": "It works, for about a metre and a half. Then it has you by the coat, and by the hair, and by things that you'd forgotten that you had. You come out again where you went in.",
+    "options": [
+     {
+      "text": "[Pull out the thorns.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "hurt(6)",
+     "pass_time(20)"
+    ]
+   },
+   "cut": {
+    "text": "It bleeds. That's only sap, and it is red only because of the light; but it smells like something, and the whole length of the hedge has stopped rustling.\n\nYou get through. Behind you it doesn't close. Everybody is going to see that, until tomorrow at five.",
+    "options": [
+     {
+      "text": "[Go through.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "wehr('cut', 'of')",
+     "hurt(4)",
+     "pass_time(40)",
+     "rep_add('roots', -4)",
+     "add_num('gw_cuts', 1)"
+    ]
+   }
+  }
+ },
+ "gw_hedge_ia": {
+  "name": "The Wehr",
+  "portrait": "",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "wehr_left() < 1.5",
+      "text": "Canes as thick as your wrist. They are creaking. Very slowly, like people who get up before the alarm clock, the thorns are turning to the other side. It won't be long till five."
+     },
+     {
+      "if": "night()",
+      "text": "A wall of thorns. Nothing is glowing here. Where it glows, people say, there's a draught, and where there is a draught, there's a way."
+     },
+     {
+      "text": "This is the inner hedge, to the south. The canes are as thick as your wrist, and grown into each other. In one place they are thinner, over about four paces, as though something had been sewn up here. Tomorrow, perhaps, or the day after."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Cut your way through with the machete.]",
+      "to": "cut",
+      "any": true,
+      "if": "has_item('machete') or has_item('axe_fire') or has_item('r_machete') or has_item('r_axe_fire')"
+     },
+     {
+      "text": "[Crawl through underneath.]",
+      "to": "crawl",
+      "any": true,
+      "if": "attr('END') >= 6"
+     },
+     {
+      "text": "[Sit down, and wait until it moves.]",
+      "to": "wait",
+      "any": true
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "You sit down with your back to the thorns. They're warm. At some point you must have fallen asleep, because at five, when it starts to rustle, somebody has laid a leaf on your knee.",
+    "options": [
+     {
+      "text": "[Get up.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(int(wehr_left() * 60) + 3)"
+    ]
+   },
+   "crawl": {
+    "text": "It works, for about a metre and a half. Then it has you by the coat, and by the hair, and by things that you'd forgotten that you had. You come out again where you went in.",
+    "options": [
+     {
+      "text": "[Pull out the thorns.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "hurt(6)",
+     "pass_time(20)"
+    ]
+   },
+   "cut": {
+    "text": "It bleeds. That's only sap, and it is red only because of the light; but it smells like something, and the whole length of the hedge has stopped rustling.\n\nYou get through. Behind you it doesn't close. Everybody is going to see that, until tomorrow at five.",
+    "options": [
+     {
+      "text": "[Go through.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "wehr('cut', 'ia')",
+     "hurt(4)",
+     "pass_time(40)",
+     "rep_add('roots', -4)",
+     "add_num('gw_cuts', 1)"
+    ]
+   }
+  }
+ },
+ "gw_hedge_ib": {
+  "name": "The Wehr",
+  "portrait": "",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "wehr_left() < 1.5",
+      "text": "Canes as thick as your wrist. They are creaking. Very slowly, like people who get up before the alarm clock, the thorns are turning to the other side. It won't be long till five."
+     },
+     {
+      "if": "night()",
+      "text": "A wall of thorns. Nothing is glowing here. Where it glows, people say, there's a draught, and where there is a draught, there's a way."
+     },
+     {
+      "text": "This is the inner hedge, to the east. The canes are as thick as your wrist, and grown into each other. In one place they are thinner, over about four paces, as though something had been sewn up here. Tomorrow, perhaps, or the day after."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Cut your way through with the machete.]",
+      "to": "cut",
+      "any": true,
+      "if": "has_item('machete') or has_item('axe_fire') or has_item('r_machete') or has_item('r_axe_fire')"
+     },
+     {
+      "text": "[Crawl through underneath.]",
+      "to": "crawl",
+      "any": true,
+      "if": "attr('END') >= 6"
+     },
+     {
+      "text": "[Sit down, and wait until it moves.]",
+      "to": "wait",
+      "any": true
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "You sit down with your back to the thorns. They're warm. At some point you must have fallen asleep, because at five, when it starts to rustle, somebody has laid a leaf on your knee.",
+    "options": [
+     {
+      "text": "[Get up.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(int(wehr_left() * 60) + 3)"
+    ]
+   },
+   "crawl": {
+    "text": "It works, for about a metre and a half. Then it has you by the coat, and by the hair, and by things that you'd forgotten that you had. You come out again where you went in.",
+    "options": [
+     {
+      "text": "[Pull out the thorns.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "hurt(6)",
+     "pass_time(20)"
+    ]
+   },
+   "cut": {
+    "text": "It bleeds. That's only sap, and it is red only because of the light; but it smells like something, and the whole length of the hedge has stopped rustling.\n\nYou get through. Behind you it doesn't close. Everybody is going to see that, until tomorrow at five.",
+    "options": [
+     {
+      "text": "[Go through.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "wehr('cut', 'ib')",
+     "hurt(4)",
+     "pass_time(40)",
+     "rep_add('roots', -4)",
+     "add_num('gw_cuts', 1)"
+    ]
+   }
+  }
+ },
+ "gw_hedge_if": {
+  "name": "The Wehr",
+  "portrait": "",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "wehr_left() < 1.5",
+      "text": "Canes as thick as your wrist. They are creaking. Very slowly, like people who get up before the alarm clock, the thorns are turning to the other side. It won't be long till five."
+     },
+     {
+      "if": "night()",
+      "text": "A wall of thorns. Nothing is glowing here. Where it glows, people say, there's a draught, and where there is a draught, there's a way."
+     },
+     {
+      "text": "This is the inner hedge, to the west. The canes are as thick as your wrist, and grown into each other. In one place they are thinner, over about four paces, as though something had been sewn up here. Tomorrow, perhaps, or the day after."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Cut your way through with the machete.]",
+      "to": "cut",
+      "any": true,
+      "if": "has_item('machete') or has_item('axe_fire') or has_item('r_machete') or has_item('r_axe_fire')"
+     },
+     {
+      "text": "[Crawl through underneath.]",
+      "to": "crawl",
+      "any": true,
+      "if": "attr('END') >= 6"
+     },
+     {
+      "text": "[Sit down, and wait until it moves.]",
+      "to": "wait",
+      "any": true
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "You sit down with your back to the thorns. They're warm. At some point you must have fallen asleep, because at five, when it starts to rustle, somebody has laid a leaf on your knee.",
+    "options": [
+     {
+      "text": "[Get up.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(int(wehr_left() * 60) + 3)"
+    ]
+   },
+   "crawl": {
+    "text": "It works, for about a metre and a half. Then it has you by the coat, and by the hair, and by things that you'd forgotten that you had. You come out again where you went in.",
+    "options": [
+     {
+      "text": "[Pull out the thorns.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "hurt(6)",
+     "pass_time(20)"
+    ]
+   },
+   "cut": {
+    "text": "It bleeds. That's only sap, and it is red only because of the light; but it smells like something, and the whole length of the hedge has stopped rustling.\n\nYou get through. Behind you it doesn't close. Everybody is going to see that, until tomorrow at five.",
+    "options": [
+     {
+      "text": "[Go through.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "wehr('cut', 'if')",
+     "hurt(4)",
+     "pass_time(40)",
+     "rep_add('roots', -4)",
+     "add_num('gw_cuts', 1)"
+    ]
+   }
+  }
+ },
+ "gw_hedge_id": {
+  "name": "The Wehr",
+  "portrait": "",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "wehr_left() < 1.5",
+      "text": "Canes as thick as your wrist. They are creaking. Very slowly, like people who get up before the alarm clock, the thorns are turning to the other side. It won't be long till five."
+     },
+     {
+      "if": "night()",
+      "text": "A wall of thorns. Nothing is glowing here. Where it glows, people say, there's a draught, and where there is a draught, there's a way."
+     },
+     {
+      "text": "This is the inner hedge, to the north. The canes are as thick as your wrist, and grown into each other. In one place they are thinner, over about four paces, as though something had been sewn up here. Tomorrow, perhaps, or the day after."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Cut your way through with the machete.]",
+      "to": "cut",
+      "any": true,
+      "if": "has_item('machete') or has_item('axe_fire') or has_item('r_machete') or has_item('r_axe_fire')"
+     },
+     {
+      "text": "[Crawl through underneath.]",
+      "to": "crawl",
+      "any": true,
+      "if": "attr('END') >= 6"
+     },
+     {
+      "text": "[Sit down, and wait until it moves.]",
+      "to": "wait",
+      "any": true
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "You sit down with your back to the thorns. They're warm. At some point you must have fallen asleep, because at five, when it starts to rustle, somebody has laid a leaf on your knee.",
+    "options": [
+     {
+      "text": "[Get up.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(int(wehr_left() * 60) + 3)"
+    ]
+   },
+   "crawl": {
+    "text": "It works, for about a metre and a half. Then it has you by the coat, and by the hair, and by things that you'd forgotten that you had. You come out again where you went in.",
+    "options": [
+     {
+      "text": "[Pull out the thorns.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "hurt(6)",
+     "pass_time(20)"
+    ]
+   },
+   "cut": {
+    "text": "It bleeds. That's only sap, and it is red only because of the light; but it smells like something, and the whole length of the hedge has stopped rustling.\n\nYou get through. Behind you it doesn't close. Everybody is going to see that, until tomorrow at five.",
+    "options": [
+     {
+      "text": "[Go through.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "wehr('cut', 'id')",
+     "hurt(4)",
+     "pass_time(40)",
+     "rep_add('roots', -4)",
+     "add_num('gw_cuts', 1)"
+    ]
+   }
+  }
+ },
+ "gw_hedge_ab": {
+  "name": "The Wehr",
+  "portrait": "",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "wehr_left() < 1.5",
+      "text": "Canes as thick as your wrist. They are creaking. Very slowly, like people who get up before the alarm clock, the thorns are turning to the other side. It won't be long till five."
+     },
+     {
+      "if": "night()",
+      "text": "A wall of thorns. Nothing is glowing here. Where it glows, people say, there's a draught, and where there is a draught, there's a way."
+     },
+     {
+      "text": "This is a hedge across the belt. The canes are as thick as your wrist, and grown into each other. In one place they are thinner, over about four paces, as though something had been sewn up here. Tomorrow, perhaps, or the day after."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Cut your way through with the machete.]",
+      "to": "cut",
+      "any": true,
+      "if": "has_item('machete') or has_item('axe_fire') or has_item('r_machete') or has_item('r_axe_fire')"
+     },
+     {
+      "text": "[Crawl through underneath.]",
+      "to": "crawl",
+      "any": true,
+      "if": "attr('END') >= 6"
+     },
+     {
+      "text": "[Sit down, and wait until it moves.]",
+      "to": "wait",
+      "any": true
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "You sit down with your back to the thorns. They're warm. At some point you must have fallen asleep, because at five, when it starts to rustle, somebody has laid a leaf on your knee.",
+    "options": [
+     {
+      "text": "[Get up.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(int(wehr_left() * 60) + 3)"
+    ]
+   },
+   "crawl": {
+    "text": "It works, for about a metre and a half. Then it has you by the coat, and by the hair, and by things that you'd forgotten that you had. You come out again where you went in.",
+    "options": [
+     {
+      "text": "[Pull out the thorns.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "hurt(6)",
+     "pass_time(20)"
+    ]
+   },
+   "cut": {
+    "text": "It bleeds. That's only sap, and it is red only because of the light; but it smells like something, and the whole length of the hedge has stopped rustling.\n\nYou get through. Behind you it doesn't close. Everybody is going to see that, until tomorrow at five.",
+    "options": [
+     {
+      "text": "[Go through.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "wehr('cut', 'ab')",
+     "hurt(4)",
+     "pass_time(40)",
+     "rep_add('roots', -4)",
+     "add_num('gw_cuts', 1)"
+    ]
+   }
+  }
+ },
+ "gw_hedge_bc": {
+  "name": "The Wehr",
+  "portrait": "",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "wehr_left() < 1.5",
+      "text": "Canes as thick as your wrist. They are creaking. Very slowly, like people who get up before the alarm clock, the thorns are turning to the other side. It won't be long till five."
+     },
+     {
+      "if": "night()",
+      "text": "A wall of thorns. Nothing is glowing here. Where it glows, people say, there's a draught, and where there is a draught, there's a way."
+     },
+     {
+      "text": "This is a hedge across the belt. The canes are as thick as your wrist, and grown into each other. In one place they are thinner, over about four paces, as though something had been sewn up here. Tomorrow, perhaps, or the day after."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Cut your way through with the machete.]",
+      "to": "cut",
+      "any": true,
+      "if": "has_item('machete') or has_item('axe_fire') or has_item('r_machete') or has_item('r_axe_fire')"
+     },
+     {
+      "text": "[Crawl through underneath.]",
+      "to": "crawl",
+      "any": true,
+      "if": "attr('END') >= 6"
+     },
+     {
+      "text": "[Sit down, and wait until it moves.]",
+      "to": "wait",
+      "any": true
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "You sit down with your back to the thorns. They're warm. At some point you must have fallen asleep, because at five, when it starts to rustle, somebody has laid a leaf on your knee.",
+    "options": [
+     {
+      "text": "[Get up.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(int(wehr_left() * 60) + 3)"
+    ]
+   },
+   "crawl": {
+    "text": "It works, for about a metre and a half. Then it has you by the coat, and by the hair, and by things that you'd forgotten that you had. You come out again where you went in.",
+    "options": [
+     {
+      "text": "[Pull out the thorns.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "hurt(6)",
+     "pass_time(20)"
+    ]
+   },
+   "cut": {
+    "text": "It bleeds. That's only sap, and it is red only because of the light; but it smells like something, and the whole length of the hedge has stopped rustling.\n\nYou get through. Behind you it doesn't close. Everybody is going to see that, until tomorrow at five.",
+    "options": [
+     {
+      "text": "[Go through.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "wehr('cut', 'bc')",
+     "hurt(4)",
+     "pass_time(40)",
+     "rep_add('roots', -4)",
+     "add_num('gw_cuts', 1)"
+    ]
+   }
+  }
+ },
+ "gw_hedge_ef": {
+  "name": "The Wehr",
+  "portrait": "",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "wehr_left() < 1.5",
+      "text": "Canes as thick as your wrist. They are creaking. Very slowly, like people who get up before the alarm clock, the thorns are turning to the other side. It won't be long till five."
+     },
+     {
+      "if": "night()",
+      "text": "A wall of thorns. Nothing is glowing here. Where it glows, people say, there's a draught, and where there is a draught, there's a way."
+     },
+     {
+      "text": "This is a hedge across the belt. The canes are as thick as your wrist, and grown into each other. In one place they are thinner, over about four paces, as though something had been sewn up here. Tomorrow, perhaps, or the day after."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Cut your way through with the machete.]",
+      "to": "cut",
+      "any": true,
+      "if": "has_item('machete') or has_item('axe_fire') or has_item('r_machete') or has_item('r_axe_fire')"
+     },
+     {
+      "text": "[Crawl through underneath.]",
+      "to": "crawl",
+      "any": true,
+      "if": "attr('END') >= 6"
+     },
+     {
+      "text": "[Sit down, and wait until it moves.]",
+      "to": "wait",
+      "any": true
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "You sit down with your back to the thorns. They're warm. At some point you must have fallen asleep, because at five, when it starts to rustle, somebody has laid a leaf on your knee.",
+    "options": [
+     {
+      "text": "[Get up.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(int(wehr_left() * 60) + 3)"
+    ]
+   },
+   "crawl": {
+    "text": "It works, for about a metre and a half. Then it has you by the coat, and by the hair, and by things that you'd forgotten that you had. You come out again where you went in.",
+    "options": [
+     {
+      "text": "[Pull out the thorns.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "hurt(6)",
+     "pass_time(20)"
+    ]
+   },
+   "cut": {
+    "text": "It bleeds. That's only sap, and it is red only because of the light; but it smells like something, and the whole length of the hedge has stopped rustling.\n\nYou get through. Behind you it doesn't close. Everybody is going to see that, until tomorrow at five.",
+    "options": [
+     {
+      "text": "[Go through.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "wehr('cut', 'ef')",
+     "hurt(4)",
+     "pass_time(40)",
+     "rep_add('roots', -4)",
+     "add_num('gw_cuts', 1)"
+    ]
+   }
+  }
+ },
+ "gw_hedge_fa": {
+  "name": "The Wehr",
+  "portrait": "",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "wehr_left() < 1.5",
+      "text": "Canes as thick as your wrist. They are creaking. Very slowly, like people who get up before the alarm clock, the thorns are turning to the other side. It won't be long till five."
+     },
+     {
+      "if": "night()",
+      "text": "A wall of thorns. Nothing is glowing here. Where it glows, people say, there's a draught, and where there is a draught, there's a way."
+     },
+     {
+      "text": "This is a hedge across the belt. The canes are as thick as your wrist, and grown into each other. In one place they are thinner, over about four paces, as though something had been sewn up here. Tomorrow, perhaps, or the day after."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Cut your way through with the machete.]",
+      "to": "cut",
+      "any": true,
+      "if": "has_item('machete') or has_item('axe_fire') or has_item('r_machete') or has_item('r_axe_fire')"
+     },
+     {
+      "text": "[Crawl through underneath.]",
+      "to": "crawl",
+      "any": true,
+      "if": "attr('END') >= 6"
+     },
+     {
+      "text": "[Sit down, and wait until it moves.]",
+      "to": "wait",
+      "any": true
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "You sit down with your back to the thorns. They're warm. At some point you must have fallen asleep, because at five, when it starts to rustle, somebody has laid a leaf on your knee.",
+    "options": [
+     {
+      "text": "[Get up.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(int(wehr_left() * 60) + 3)"
+    ]
+   },
+   "crawl": {
+    "text": "It works, for about a metre and a half. Then it has you by the coat, and by the hair, and by things that you'd forgotten that you had. You come out again where you went in.",
+    "options": [
+     {
+      "text": "[Pull out the thorns.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "hurt(6)",
+     "pass_time(20)"
+    ]
+   },
+   "cut": {
+    "text": "It bleeds. That's only sap, and it is red only because of the light; but it smells like something, and the whole length of the hedge has stopped rustling.\n\nYou get through. Behind you it doesn't close. Everybody is going to see that, until tomorrow at five.",
+    "options": [
+     {
+      "text": "[Go through.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "wehr('cut', 'fa')",
+     "hurt(4)",
+     "pass_time(40)",
+     "rep_add('roots', -4)",
+     "add_num('gw_cuts', 1)"
+    ]
+   }
+  }
+ },
+ "gw_landolin": {
+  "name": "Landolin Grub",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "if": "quest('gw_burner') == 100",
+    "to": "good"
+   },
+   {
+    "if": "quest('gw_burner') == 110",
+    "to": "half"
+   },
+   {
+    "if": "quest('gw_burner') == 20",
+    "to": "morning"
+   },
+   {
+    "if": "quest('gw_burner') == 10",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Blue,\" says the man. He is black from his hat to his boots, except for the eyes. They are red. \"It's blue. Would you say that it's blue?\"\n\nYou look at the smoke that comes out of the earth mound. You say that it's rather white.\n\n\"White! White's good. White's water.\" He sits down on a stool with one short leg, and it tips, and he stands up again at once. \"That's why it's short,\" he explains. \"If I go to sleep, I fall over.\"",
+    "options": [
+     {
+      "text": "When did you last sleep?",
+      "to": "nine",
+      "any": true
+     },
+     {
+      "text": "What's in there?",
+      "to": "what",
+      "any": true
+     }
+    ]
+   },
+   "what": {
+    "text": "\"Forty metres of beech. On end. And then sods, and then earth, and a fire inside that mustn't know it's a fire.\" He has said this to somebody before, perhaps to the stool. \"Ten days and ten nights. If it gets too much air, it burns, and then I've got ash. If it gets too little, it goes out, and then I've got wood. I had wood already.\"",
+    "options": [
+     {
+      "text": "When did you last sleep?",
+      "to": "nine",
+      "any": true
+     }
+    ]
+   },
+   "nine": {
+    "text": "\"Nine days,\" says Landolin. \"My brother and I take turns. My brother's...\" He looks round for his brother. \"He died in March,\" he says, as if he were reading it somewhere. \"I keep *forgetting* that. He's got the night.\"\n\nThe stool tips. He stands up. \"One more night,\" says Landolin Grub to nobody. \"One. One's nothing.\"",
+    "options": [
+     {
+      "text": "Go to bed. I'll take the night.",
+      "to": "take",
+      "any": true
+     },
+     {
+      "text": "Good luck.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "take": {
+    "text": "It takes a while to get in. You can watch it arrive.\n\n\"You?\" says Landolin. And then, very fast, before you can change your mind: \"White's water, leave it. Brown's tar, leave it. *Blue's* the coal itself, that's bad, wherever it comes out blue you shut it, with earth, straight away. If it sinks in, sods on it, and *fast*. Never water! If you put water on it, you'll find me in Kreuzweg. And there's something in the trees at night, it comes for the water barrel. They don't like fire.\"\n\nHe has said the last of it lying down.",
+    "options": [
+     {
+      "text": "[Let him sleep.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('gw_burner', 10)"
+      ]
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "night()",
+      "text": "He's lying across the bed with his boots on. He's asleep the way other people are dead. The clamp stands outside, and nobody is watching it."
+     },
+     {
+      "text": "\"Blue, earth,\" says Landolin, with his eyes shut. \"Sinks, sods. Never water. From nine o'clock on. Wake me if... wake me.\" You could drop an anvil next to him."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "morning": {
+    "text": [
+     {
+      "if": "num('gw_kiln_ok') >= 3",
+      "text": "He comes out of the hut, and his hair is standing up on one side. He goes round the clamp once. He puts his hand on it, here, and here, and lays his ear against it. Then he takes off his hat, and under it he's white.\n\n\"It *rings*,\" says Landolin Grub. \"Hear that? That's how it ought to ring. I've slept till *nine*, and it rings!\""
+     },
+     {
+      "text": "He goes round the clamp once. On one side there is a hole in it that one could put a cow in. He looks in. He looks for quite a long time.\n\n\"Half,\" says Landolin. \"Well. I've slept. I'd have burnt down all of it, today.\" He isn't angry. He has slept for eleven hours, and it's made him into someone with a round, friendly face."
+     }
+    ],
+    "options": [
+     {
+      "text": "And?",
+      "to": "pay",
+      "any": true
+     }
+    ]
+   },
+   "pay": {
+    "text": [
+     {
+      "if": "num('gw_kiln_ok') >= 3",
+      "text": "\"A hundred and ten,\" says Landolin, \"and as much as you can carry. That's his half. My brother's. He had the night.\" He counts it into your hand. It makes your hand black. It'll be black till Sunday."
+     },
+     {
+      "text": "\"Forty,\" says Landolin, \"and a sack. It's for the sleep.\" He thinks about it. \"It's worth it. I'd forgotten that you *dream* something.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Shake hands.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(num('gw_kiln_ok') >= 3, \"give('coin', 110)\", \"give('coin', 40)\")",
+     "only(num('gw_kiln_ok') >= 3, \"give('charcoal', 12)\", \"give('charcoal', 4)\")",
+     "only(num('gw_kiln_ok') >= 3, \"quest_set('gw_burner', 100)\", \"quest_set('gw_burner', 110)\")"
+    ]
+   },
+   "good": {
+    "text": "\"I've asked Veit's father about a boy for the nights,\" says Landolin. \"And till then the stool has got four legs again.\" He sits down on it, to show you, and falls asleep.",
+    "options": [
+     {
+      "text": "[Go on tiptoe.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "half": {
+    "text": "\"White,\" says Landolin happily, and points. He's building the next one. \"White's good.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "gw_kiln": {
+  "name": "Charcoal clamp",
+  "portrait": "campfire_out",
+  "start": [
+   {
+    "if": "quest('gw_burner') == 10 and (hour() >= 20 or hour() < 3)",
+    "to": "start"
+   },
+   {
+    "if": "quest('gw_burner') == 10",
+    "to": "day"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "It is as big as a house, and it's breathing. You hold your hand against it. Inside there's something that would like very much to get out.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "day": {
+    "text": "By day it can be left alone for an hour or so. It's the nights. From about eight in the evening somebody has got to sit here.",
+    "options": [
+     {
+      "text": "[Wait till it's dark.]",
+      "to": "dusk",
+      "any": true,
+      "if": "hour() >= 3 and hour() < 20"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "dusk": {
+    "text": "You sit in the grass. The smoke goes up, white, and then grey, and then you only smell it.",
+    "options": [
+     {
+      "text": "[Begin the watch.]",
+      "to": "start",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(maxi(0, (20 - hour()) * 60))"
+    ]
+   },
+   "start": {
+    "text": "You sit down on the stool. It tips. You find the one way in which it doesn't, and it is not comfortable.\n\nAn hour. The clamp ticks. The stars come out, which takes them some time here, since there's so much in front of them. Then the smoke on the north side is a different colour.\n\nYou hold the lantern up. It's quite a pretty blue.",
+    "options": [
+     {
+      "text": "[Shut the hole there with earth.]",
+      "to": "n2",
+      "any": true,
+      "do": [
+       "add_num('gw_kiln_ok', 1)"
+      ]
+     },
+     {
+      "text": "[Open one on the other side, to draw it over.]",
+      "to": "n2b",
+      "any": true
+     },
+     {
+      "text": "[Leave it. It'll pass.]",
+      "to": "n2b",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('gw_kiln_ok', 0)",
+     "pass_time(150)"
+    ]
+   },
+   "n2": {
+    "text": "You slap earth on it with your hands, and press, and hold. It's hot, and then it's warm. The blue goes thin, and white comes out further up, obediently, where it ought to.\n\nIt's one o'clock. Something is standing at the water barrel. Then you see that it's three, and that they have been standing there for some time, and that they aren't looking at the barrel.",
+    "options": [
+     {
+      "text": "[Throw a burning log between them.]",
+      "to": "n3",
+      "any": true,
+      "do": [
+       "add_num('gw_kiln_ok', 1)"
+      ]
+     },
+     {
+      "text": "[Don't move at all.]",
+      "to": "n3b",
+      "any": true,
+      "skill": [
+       "survival",
+       35
+      ],
+      "fail": "bite",
+      "do": [
+       "add_num('gw_kiln_ok', 1)"
+      ]
+     },
+     {
+      "text": "[Shout, and run at them.]",
+      "to": "bite",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(150)"
+    ]
+   },
+   "n2b": {
+    "text": "It doesn't pass. By midnight the whole flank is smoking blue, and you burn your hands shutting it, and through the crack you can see right into it: orange, and quite still.\n\nIt's one o'clock. Something is standing at the water barrel. Then you see that it's three, and that they aren't looking at the barrel.",
+    "options": [
+     {
+      "text": "[Throw a burning log between them.]",
+      "to": "n3",
+      "any": true,
+      "do": [
+       "add_num('gw_kiln_ok', 1)"
+      ]
+     },
+     {
+      "text": "[Don't move at all.]",
+      "to": "n3b",
+      "any": true,
+      "skill": [
+       "survival",
+       35
+      ],
+      "fail": "bite",
+      "do": [
+       "add_num('gw_kiln_ok', 1)"
+      ]
+     },
+     {
+      "text": "[Shout, and run at them.]",
+      "to": "bite",
+      "any": true
+     }
+    ],
+    "do": [
+     "hurt(3)",
+     "pass_time(150)"
+    ]
+   },
+   "n3": {
+    "text": "Sparks. Three shadows go off in three directions, without hurrying very much. One of them stops at the edge of the trees, and looks back at you as if it were making a note of something.\n\nHalf past three. You haven't fallen asleep. You have only looked at the inside of your eyelids. There's a soft noise, like somebody sitting down, and the clamp has a dent in its left shoulder, and the dent is glowing.",
+    "options": [
+     {
+      "text": "[Sods on it, as fast as you can.]",
+      "to": "n4",
+      "any": true,
+      "do": [
+       "add_num('gw_kiln_ok', 1)"
+      ]
+     },
+     {
+      "text": "[Water! The barrels!]",
+      "to": "boom",
+      "any": true
+     },
+     {
+      "text": "[Climb up the ladder, and stamp it flat.]",
+      "to": "stamp",
+      "any": true,
+      "skill": [
+       "survival",
+       45
+      ],
+      "fail": "foot",
+      "do": [
+       "add_num('gw_kiln_ok', 1)"
+      ]
+     }
+    ],
+    "do": [
+     "pass_time(150)"
+    ]
+   },
+   "n3b": {
+    "text": "You breathe out, and don't breathe in again. They drink. It sounds like three people eating soup. The last one comes over and smells at the stool, and at you, for a long time; and then it goes away, and you've got the impression of having passed something.\n\nHalf past three. There's a soft noise, like somebody sitting down, and the clamp has a dent in its left shoulder, and the dent is glowing.",
+    "options": [
+     {
+      "text": "[Sods on it, as fast as you can.]",
+      "to": "n4",
+      "any": true,
+      "do": [
+       "add_num('gw_kiln_ok', 1)"
+      ]
+     },
+     {
+      "text": "[Water! The barrels!]",
+      "to": "boom",
+      "any": true
+     },
+     {
+      "text": "[Climb up the ladder, and stamp it flat.]",
+      "to": "stamp",
+      "any": true,
+      "skill": [
+       "survival",
+       45
+      ],
+      "fail": "foot",
+      "do": [
+       "add_num('gw_kiln_ok', 1)"
+      ]
+     }
+    ],
+    "do": [
+     "pass_time(150)"
+    ]
+   },
+   "bite": {
+    "text": "They aren't impressed. One of them has your sleeve, and then what's in the sleeve. You hit it with the lantern. That is what impresses them.\n\nHalf past three. You have tied a rag round your arm. There's a soft noise, like somebody sitting down, and the clamp has a dent in its left shoulder, and the dent is glowing.",
+    "options": [
+     {
+      "text": "[Sods on it, as fast as you can.]",
+      "to": "n4",
+      "any": true,
+      "do": [
+       "add_num('gw_kiln_ok', 1)"
+      ]
+     },
+     {
+      "text": "[Water! The barrels!]",
+      "to": "boom",
+      "any": true
+     }
+    ],
+    "do": [
+     "hurt(9)",
+     "pass_time(150)"
+    ]
+   },
+   "foot": {
+    "text": "You get as far as the third stamp. Then your leg is in it up to the knee, and for a moment you know exactly how it is in there.\n\nYou get it out again. The boot is still smoking when it gets light.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "dawn",
+      "any": true
+     }
+    ],
+    "do": [
+     "hurt(10)",
+     "pass_time(120)"
+    ]
+   },
+   "stamp": {
+    "text": "You go up, and walk on it, heel and toe, as if you were putting out a whole row of very large cigarettes. It gives, and then it stops giving. Somebody who can do that could do it for a living.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "n5",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(60)"
+    ]
+   },
+   "boom": {
+    "text": "It says *whoof*. It isn't loud. Something white and very hot goes past your face, and takes your eyebrows along, and when you can see again there's a hole in the side of the clamp, and out of the hole comes a great deal of light.\n\nYou throw earth at it till it gets dark again. That's about four hours later, and at that point it is light.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "dawn",
+      "any": true
+     }
+    ],
+    "do": [
+     "hurt(8)",
+     "pass_time(120)"
+    ]
+   },
+   "n4": {
+    "text": "Eleven sods. You count, because otherwise you'd have to think. The glow goes out behind them like a window where somebody has drawn the curtain.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "n5",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(60)"
+    ]
+   },
+   "n5": {
+    "text": "Now there is only the rest of it. It's the hour when nothing happens. The stool tips, and you stand up, and sit down, and the stool tips.\n\nThere is somebody sitting next to you. He's black from his hat to his boots, and looks at the smoke. He's got a round, friendly face. \"White,\" he says. \"White's good.\"",
+    "options": [
+     {
+      "text": "\"White's good.\"",
+      "to": "dawn",
+      "any": true,
+      "do": [
+       "add_num('gw_kiln_ok', 1)"
+      ]
+     },
+     {
+      "text": "[Pinch yourself.]",
+      "to": "dawn",
+      "any": true,
+      "do": [
+       "add_num('gw_kiln_ok', 1)"
+      ]
+     },
+     {
+      "text": "[Close your eyes, just for a moment.]",
+      "to": "dawn",
+      "any": true
+     }
+    ]
+   },
+   "dawn": {
+    "text": "A bird. Then all of them. The smoke stands over the clearing, straight up, and thin, and if one knows about such things, one can tell by it how the night has been.\n\nIn the hut somebody is turning over.",
+    "options": [
+     {
+      "text": "[Get up. Everything hurts.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(90)",
+     "quest_set('gw_burner', 20)"
+    ]
+   }
+  }
+ },
+ "gw_maren": {
+  "name": "Maren Lind",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "flag('gw_mar_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Mind the barley!\" You stand on one leg. A woman crawls out from between two beds, and looks past you, and under you, and then pats her hair, and finds a pencil in it.\n\n\"*There* it is. Maren Lind. Soltau has written about you, or about somebody like you. Look at this!\" She's holding a blade of grass under your nose. It looks like a blade of grass. \"It sets *true*! Seven out of ten! Last year it was four!\"",
+    "options": [
+     {
+      "text": "And what does that mean?",
+      "to": "mean",
+      "any": true
+     },
+     {
+      "text": "[Look at the seed.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('gw_maren')"
+      ]
+     }
+    ],
+    "do": [
+     "set_flag('gw_mar_met')"
+    ]
+   },
+   "mean": {
+    "text": "\"Bread,\" says Maren Lind. \"In about twelve years. *Clean* bread, for everybody, and for nothing, because it'll simply be standing about.\" She's very serious for a moment. \"Ulrich says, then there'll be more of them. I say, yes! That's what it's *for*!\"",
+    "options": [
+     {
+      "text": "What about the door in the mountain?",
+      "to": "door",
+      "any": true
+     },
+     {
+      "text": "[Look at the seed.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('gw_maren')"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "flag('gw_hedda_gone')",
+      "text": "\"They've made me Warden,\" says Maren. She's as pale as a radish. \"I said, I only know about *barley*. They said, that'll do.\" She has lost her pencil. It's in her hair."
+     },
+     {
+      "if": "flag('gw_veit_planted')",
+      "text": "She's planting something at the edge of the meadow, and she doesn't look up. \"He used to carry my water,\" says Maren Lind."
+     },
+     {
+      "text": "\"It wants rain,\" says Maren. \"It always wants rain. Have you seen my pencil?\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Look at the seed.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('gw_maren')"
+      ]
+     },
+     {
+      "text": "I need oats. Spring oats. In a jar.",
+      "to": "oats",
+      "any": true,
+      "if": "quest('gw_jar') == 30 and has_item('gw_jar_empty')"
+     },
+     {
+      "text": "What about the door in the mountain?",
+      "to": "door",
+      "any": true
+     },
+     {
+      "text": "What do you think of this business with Veit?",
+      "to": "veit",
+      "any": true,
+      "if": "quest('gw_load') > 0 and not quest_done('gw_load')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "oats": {
+    "text": "\"In a *jar*?\" Maren looks at the jar. She looks at the lid. She's known Irmgard's shelves since she could walk.\n\nShe doesn't ask. She fills it, grain by grain, and takes two out again that are too fat. \"Five tokens,\" she says, \"and I've never seen you. And she should water it in the *evening*.\"",
+    "options": [
+     {
+      "text": "[Pay five tokens.]",
+      "to": "end",
+      "any": true,
+      "cost": 5,
+      "do": [
+       "take('gw_jar_empty')",
+       "give('gw_jar_oats')"
+      ]
+     },
+     {
+      "text": "Later.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "door": {
+    "text": "\"Wake them up,\" says Maren at once. \"First wake them up, every single one, and give them something hot. And *then* shut it, and I'll plant something on it, with deep roots.\" She sticks her trowel in the ground. \"You can't heal a place by leaving the people out. That's not healing. That's *tidying*.\"",
+    "options": [
+     {
+      "text": "[Nod.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "veit": {
+    "text": "She goes on digging for a while.\n\n\"I've worked it out,\" says Maren Lind. \"I work everything out. In forty years it's asked for a clearing, a well, a dam, and four people. That doesn't go together. Plants aren't *like* that. If a plant wants something, it wants the same thing every day.\" She rubs her nose, and now there's earth on it. \"I've told Hedda. She said, you're very clever, Maren. And then I felt so stupid.\"",
+    "options": [
+     {
+      "text": "[Nod.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "gw_mechthild": {
+  "name": "Mechthild Vogt",
+  "portrait": "f_scientist",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "chance(50)",
+      "text": "\"Falls,\" says the healer. \"Seventeen metres, thirteen metres, off a chair. I do falls. And bees. What's yours?\""
+     },
+     {
+      "text": "\"Does it hurt there?\" says Mechthild Vogt. She's got you by the elbow before you have said good morning. \"And *there*? Good. Then it's not broken. If it's broken, people don't say ow. They say something quite different.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Be treated. Twelve tokens.]",
+      "to": "heal",
+      "any": true,
+      "cost": 12
+     },
+     {
+      "text": "[Look at the remedies.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('gw_mechthild')"
+      ]
+     },
+     {
+      "text": "The Warden's hands...",
+      "to": "hands",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "heal": {
+    "text": "Honey. Then moss. Then something that isn't honey, and you hear yourself saying something quite different. \"*Now* it's clean,\" says Mechthild.",
+    "options": [
+     {
+      "text": "Thank you. I think.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "heal(60)",
+     "pass_time(45)"
+    ]
+   },
+   "hands": {
+    "text": "\"It's in her blood. It makes sugar, in the sun. I've looked at it under the glass. They're quite pretty, little green coins.\" She rolls a bandage. \"It came on in a week, in the winter of seventy-one. I was the apprentice. She'd have lost her head over that alone. And then the business with the child, in the same week.\" She doesn't go on. \"Don't ask her about that,\" says Mechthild Vogt.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "gw_patient": {
+  "name": "Anselm",
+  "portrait": "m_old",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "chance(50)",
+      "text": "\"Seventeen metres!\" says the man in the splints. \"And do you know what I thought? I thought, the tomatoes. Who's going to *water* them? All the way down. And then there was moss.\""
+     },
+     {
+      "text": "\"I've unhooked myself for one moment,\" says Anselm. \"For one *moment*. There was a button.\" He shows it to you. It's a nice button."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Wish him well.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "gw_afra": {
+  "name": "Afra Singer",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "chance(50)",
+      "text": "\"Seventeen, eighteen,\" says the teacher. She looks along the railing, and under the bench. \"*Nineteen.* Get down from there!\" It's her whole life, this number. You can see that she has it at night as well."
+     },
+     {
+      "text": "\"We're doing roads today,\" says Afra Singer. \"None of them has ever seen one. Lene has drawn it with a fence on both sides, so that it can't run away.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Do they really not fall off?",
+      "to": "fall",
+      "any": true
+     },
+     {
+      "text": "Do you tell them about the Warden? And about Veit?",
+      "to": "tell",
+      "any": true,
+      "if": "quest('gw_load') > 0 and not quest_done('gw_load')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "fall": {
+    "text": "\"They've got hooks. They unhook themselves, and then I count.\" She rubs chalk over her nose. \"In eleven years, nobody. Anselm, but he's sixty. And he'd seen a *button*.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "tell": {
+    "text": "\"Kuni wrote it down. I've got it here.\" She has it in her apron, she hasn't put it with the others. \"*I asked what does it lean on her to do. She said, things I would not have chosen.*\" Afra folds it up again along the old fold. \"I've put a tick under it,\" she says. \"What else can you put under that?\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "gw_kids": {
+  "name": "Child",
+  "portrait": "",
+  "start": [
+   {
+    "if": "quest('gw_jar') == 10",
+    "to": "secret"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "wehr_left() > 20 and chance(40)",
+      "text": "\"Three, three, three,\" sings the child, hopping from plank to plank. \"One two three and round again.\" You ask what that is. \"The *hedge*,\" it says. \"The grown-ups think nobody's noticed.\""
+     },
+     {
+      "if": "chance(33)",
+      "text": "\"Is it true that roads are *flat*?\" the child asks you. You say that it is. It turns this over. \"And doesn't that make you feel sick?\""
+     },
+     {
+      "if": "chance(50)",
+      "text": "\"I can spit as far as the ground,\" says the child. \"You've got to lean out a good way.\" It leans out a good way. You find that you have got hold of its rope."
+     },
+     {
+      "text": "\"The Warden let me hold her hand,\" says the child. \"It's warm like a stone.\" It thinks. \"But afterwards she washed it.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "secret": {
+    "text": "\"We don't know anything,\" says the child before you've opened your mouth. There are four of them all at once. They are sitting up very straight.\n\n\"Notburga's got a *secret*,\" says the smallest one.\n\n\"Kuni!\"\n\n\"She has, though! She's got a flowerbed that she talks to. And when you come near, she stands in front of it, and she's so *thin*, you can see it anyway!\"",
+    "options": [
+     {
+      "text": "Where does she live?",
+      "to": "where",
+      "any": true
+     },
+     {
+      "text": "I haven't heard anything.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('gw_jar', 20)"
+      ]
+     }
+    ]
+   },
+   "where": {
+    "text": "\"In the farm with trees on the roof,\" says the child. \"Down. All the way down.\" It looks at you with its head on one side. \"You won't tell on her? She's only got the one.\"",
+    "options": [
+     {
+      "text": "I won't.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('gw_jar', 20)"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "gw_ottilie": {
+  "name": "Ottilie Brugger",
+  "portrait": "f_merchant",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "chance(50)",
+      "text": "\"Feet!\" says the cook. You wipe them. \"Have you eaten?\" You say that you have. \"What?\" says Ottilie Brugger, and you can't think of anything fast enough, and there's a bowl in your hand."
+     },
+     {
+      "text": "\"A hundred and twelve bowls,\" says Ottilie. \"I don't count heads. I count bowls. If one comes back full, I go and look who it belongs to.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Eat what's in the bowl.]",
+      "to": "eat",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Look at what she's got.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('gw_ottilie')"
+      ]
+     },
+     {
+      "text": "Did any come back full?",
+      "to": "full",
+      "any": true,
+      "if": "quest('gw_load') > 0 and not quest_done('gw_load')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "eat": {
+    "text": "Acorns, mushrooms, and something that crunches. You don't ask. It's hot, it fills every corner of you, and she watches till you've turned the bowl over.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "heal(20)"
+    ]
+   },
+   "full": {
+    "text": "\"Three,\" says Ottilie. \"The boy's. The father's. And *hers*, but hers is always full, it's only for show, she hasn't eaten since eighty-six. Only, since a week ago last Tuesday she *stirs* in it.\" She hits the pot with the spoon. \"I can't bear it if somebody stirs,\" says Ottilie Brugger.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "gw_folk": {
+  "name": "Resident",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "flag('gw_veit_planted') and chance(60)",
+      "text": "\"It was a lovely evening,\" people tell you. They all say the same sentence. \"The whole town was there.\""
+     },
+     {
+      "if": "(quest('gw_load') == 100 or quest('gw_load') == 105 or quest('gw_load') == 110 or quest('gw_load') == 120) and chance(40)",
+      "text": "\"Do you hear that?\" says the woman. You don't hear anything. \"*Exactly*,\" she says."
+     },
+     {
+      "if": "quest('gw_load') > 0 and not quest_done('gw_load') and chance(50)",
+      "text": "\"He's such a polite boy,\" says the man. He says it to the railing."
+     },
+     {
+      "if": "night() and chance(50)",
+      "text": "\"Mushrooms,\" says the woman, and hangs the lamp up again. \"You've got to feed them. Ours likes porridge.\""
+     },
+     {
+      "if": "chance(33)",
+      "text": "\"You get used to it,\" says the man. \"After a year you don't look down any more. After two you don't look *up*.\""
+     },
+     {
+      "if": "chance(50)",
+      "text": "\"We had a visitor from Eisenheim,\" the woman says. \"Nice man. He asked where the toilet was, and then he looked at where it goes, and then he went home.\""
+     },
+     {
+      "text": "\"Walk in the middle,\" the man tells you. \"If it swings, walk with it. If it swings the other way, somebody's coming.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Nod.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "gw_gard": {
+  "name": "Gardener",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "chance(50)",
+      "text": "\"Seven out of ten,\" says the gardener, and holds a grain up to you between two fingers, as if it had done something clever."
+     },
+     {
+      "text": "\"In the grey year it stood *this* high,\" says the gardener. \"Beautiful, it was. You couldn't see anything wrong with it. That's why I look at every one.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Nod.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "gw_watch": {
+  "name": "Warden of the Wehr",
+  "portrait": "m_soldier",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "wehr_cut()",
+      "text": "\"There's a hole in the hedge,\" says the guard. He's looking at your machete. \"With clean edges.\" He has all the time in the world."
+     },
+     {
+      "if": "wehr_left() < 3",
+      "text": "\"Nearly five,\" says the guard. \"If you want out, go now. If you're standing in it, it waits. But it *sighs*.\""
+     },
+     {
+      "if": "wehr_way() == 0",
+      "text": "\"Alder on top today,\" the guard says. \"Out by the east, and keep left along the inside. It lets you out at the south.\""
+     },
+     {
+      "if": "wehr_way() == 1",
+      "text": "\"Beech on top today,\" the guard says. \"Out by the south, and then round to the east.\""
+     },
+     {
+      "text": "\"Larch on top,\" says the guard. \"Out by the west, and down to the corner. And there's ham at the long table tonight, if you can be back.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Nod.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "gw_kuno": {
+  "name": "Kuno Feil",
+  "portrait": "m_merchant",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "chance(50)",
+      "text": "\"*Psst*,\" says the pedlar. \"Needles! Salt! Lamp glass!\" He whispers it, with one hand beside his mouth. It makes salt sound like something one could be hanged for."
+     },
+     {
+      "text": "The tortoise goes across the counter, *tick, tick, tick*, and Kuno catches it just before the edge. \"It's clockwork,\" he whispers to everybody who walks by. \"It's *allowed*. I asked.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Look at what he's got.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('gw_kuno')"
+      ]
+     },
+     {
+      "text": "Why do you whisper?",
+      "to": "why",
+      "any": true
+     },
+     {
+      "text": "How do you find the way in?",
+      "to": "way",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "why": {
+    "text": "\"The bees,\" whispers Kuno. He thinks about it. \"Or was it the trees? I've been coming here for nineteen years. Somebody told me, on the very first day.\" He looks round. \"Nobody else does it,\" he says slowly.",
+    "options": [
+     {
+      "text": "[Whisper goodbye.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "way": {
+    "text": "\"I go when Blasius has got his straw on the left,\" whispers Kuno. \"Left, go. Right, go to sleep. It took me six years to find that out.\"\n\nYou don't have the heart to tell him.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "gw_pirmin": {
+  "name": "Pirmin Klee",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "chance(50)",
+      "text": "\"Slowly,\" says the beekeeper. You have already stopped. There's one sitting on his ear. \"She says you smell of petrol. But nice.\""
+     },
+     {
+      "text": "\"You've got to tell them things,\" says Pirmin. \"If somebody's died, or somebody's come. Otherwise they're offended, and then they move out.\" He bends down to the hive. \"This is the one with the boots,\" he tells it."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Buy honey.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('gw_pirmin')"
+      ]
+     },
+     {
+      "text": "Did you tell them about Veit?",
+      "to": "veit",
+      "any": true,
+      "if": "quest('gw_load') > 0 and not quest_done('gw_load')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "veit": {
+    "text": "He shakes his head, slowly, so that nobody on it gets startled.\n\n\"I can't get it out,\" says Pirmin Klee. \"I stand in front of them, and I say: So. And they all wait.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "gw_oath": {
+  "name": "The oath-stone",
+  "portrait": "",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "*In the year 2163 the mills of the river towns washed their vats into the Kinzig. The wheat came up grey. We ate it because there was nothing else. Sixty-one are under this stone.*\n\n*We do not ask the towns to be sorry. We ask the towns to be fewer.*\n\nSomebody has laid a roll in front of it. It's fresh, and it's made of acorns, and something very small has already had a go at it.",
+    "options": [
+     {
+      "text": "[Run your finger over the notches.]",
+      "to": "count",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "count": {
+    "text": "You count them. It's sixty-one. People have done that before you, every one of the notches is smooth inside. The last one is a bit lower than the others, where a child would have been able to reach it.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "gw_sign": {
+  "name": "Today's leaves",
+  "portrait": "",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "wehr_way() == 0",
+      "text": "Five leaves on a cord, and the topmost is an alder.\n\nNobody will tell you what that means. But a boy with a goat comes by, looks up, and goes off to the east without slowing down."
+     },
+     {
+      "if": "wehr_way() == 1",
+      "text": "Five leaves on a cord, and the topmost is a beech.\n\nA woman with a basket looks at it in passing, clicks her tongue, and turns round towards the south."
+     },
+     {
+      "text": "Five leaves on a cord, and the topmost is a larch. It isn't even a leaf, strictly speaking.\n\n\"The long way,\" sighs somebody next to you, and goes off to the west."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "gw_board": {
+  "name": "Board",
+  "portrait": "",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "flag('gw_hedda_gone')",
+      "text": "LONG TABLE TONIGHT. 1. THE NORTH WELL. 2. WHO GREASES THE LISTENER. 3. WARDEN LIND HAS LOST HER PENCIL.\n\nUnder it, in another hand: 4. WHAT WE SAY TO THE KERNS. And under that, in many hands, nothing but names."
+     },
+     {
+      "if": "(quest('gw_load') == 100 or quest('gw_load') == 105 or quest('gw_load') == 110 or quest('gw_load') == 120)",
+      "text": "THE FOREST IS QUIET. THANKS TO ALL WHO HAVE LISTENED. And under it, small, with a thorn through it: HAS ANYBODY SEEN MY OTHER HALF OF A KITE? V.K."
+     },
+     {
+      "text": "THE FOREST HAS ASKED FOR VEIT KERN. HE HAS SAID YES. WE THANK HIM. SINGING PRACTICE TUESDAY, TENORS ALSO.\n\nFound: one mitten (left). Lost: one button. WHOEVER UNHOOKED ANSELM'S LADDER, PUT IT BACK."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ }
+}

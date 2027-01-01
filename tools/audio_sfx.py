@@ -358,6 +358,15 @@ def ship_horn(r):
     """the steam horn of a small ferry: two notes that do not quite agree, one long blast, and the echo from the other hulls"""
     d = 4.4; n = secs(d); t = tt(n); wob = 1+.0035*np.sin(TAU*4.6*t)+.02*(np.exp(-t/.12)-.6*np.clip(t-3.7, 0, 1)); y = Z(8.4); x = sum(np.sin(TAU*np.cumsum(f*wob*k)/SR+k)*a/k**.72 for f, a in ((146.8, 1.), (185.6, .8), (73.4, .55)) for k in range(1, 15))
     x = sat(nrm(x)*1.2, 1.6)*adsr(n, .16, r=.5)+bp(N(r, d), 500, 2600)*.05*adsr(n, .05, r=.4); put(y, lp(x, 2600), .02, 1.); put(y, lp(x, 900), .95, .16); put(y, lp(x, 600), 2.1, .09); return room(y, r, 3.4, .4, 1900)
+@sfx(-20)
+def hedge(r):
+    """the hedge round Gruenwehr turning over at five in the morning: canes that creak slowly, a long dry rustle that comes round and goes"""
+    d = 6.4; n = secs(d); u = np.linspace(0, 1, n); y = Z(d)
+    leaf = bp(N(r, d), 1400, 7000)*(np.clip(lp(np.abs(N(r, d)), 7)*9, 0, 1.6)**2); y += leaf*np.interp(u, [0, .12, .4, .7, 1], [0, .5, 1, .6, 0])*.5
+    y += bp(N(r, d), 180, 900)*np.interp(u, [0, .2, .5, 1], [0, .5, .9, 0])*.10
+    for t, l, f in ((.3, 1.5, 96), (1.3, 1.9, 71), (2.6, 1.3, 118), (3.1, 2.1, 62), (4.5, 1.2, 84)): put(y, creak(r, l, f, f*.35), t, r.uniform(.35, .6))
+    for t in np.sort(r.uniform(.6, 5.4, 26)): put(y, tick(r, r.uniform(700, 2200), .05, 300), t, r.uniform(.05, .22))
+    return room(y, r, 1.2, .22, 3200)
 # -------- small animals (scripts/world/ext/critters.gd)
 CR_ = ((1250, 260), (1900, 380), (3100, 600)); CO_ = ((900, 240), (1500, 340), (2800, 600))
 def _caw(r, f, d, g=1.):

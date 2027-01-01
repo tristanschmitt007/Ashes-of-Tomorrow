@@ -100,6 +100,26 @@ SINGLE.update({'wh_walk%d%s_%s' % (w, c, d): dict(size=(8, w) if d == 'x' else (
 SINGLE.update({'wh_' + n: (0, 0) for n in ('gauge', 'bollard', 'withy', 'lamp', 'oar_a', 'oar_b', 'oar_c')})
 # a jetty: size in tiles, its middle in the model, where its near edges are, how far down (m) its piles stand in the mud
 for n, sz, mid in (('x_deck', (8, 4), (4, 2)), ('x_side', (8, 1), (4, 3.5)), ('x_end', (1, 4), (7.5, 2)), ('y_deck', (4, 8), (2, 4)), ('y_side', (1, 8), (3.5, 4)), ('y_end', (4, 1), (2, 7.5))): SINGLE['wh_jetty_' + n] = dict(size=sz, mid=mid, down=0 if 'deck' in n else 1.95)
+# ---- Gruenwehr in the Black Forest (tools/art_gruenwehr.py): giant firs below, decks and bridges in their crowns, log houses, the hedge
+for h, door, nm in (('cab_a', (-1, 3), 'Cabin'), ('cab_b', (0, 3), 'Cabin'), ('cab_c', (1, 3), 'Cabin'), ('farm', (-2, 4), 'Swallowed farm')):
+    for sd in 'se':
+        if 'gw_' + h in PLANS: K['gw_%s_%s' % (h, sd)] = dict(name=nm, raw='gw_%s_%s' % (h, sd), plan='gw_' + h, turn=sd == 'e', flat=[('offen', 0)], parts=['front'], base=['front'], outside=lambda n: False, seed=(0, 0), door=door, fix={}, side=sd)
+# "fade": (from, to) metres above the ground (below it, when negative) between which the picture thins out into nothing
+SINGLE.update(gw_fir_a=dict(size=(5, 5), mid=(0, 0), down=0, fade=(8.5, 13)), gw_fir_b=dict(size=(5, 5), mid=(0, 0), down=0, fade=(8.5, 13)), gw_fir_c=dict(size=(6, 6), mid=(0, 0), down=0, fade=(8.5, 13)), gw_fir_hollow=dict(size=(7, 7), mid=(0, 0), down=0, fade=(9, 13.5)))
+for c in 'abc': SINGLE['gw_up_%s_low' % c] = dict(size=(5, 5), mid=(0, 0), down=0, fade=(-1.5, -11)); SINGLE['gw_up_%s_top' % c] = dict(size=(5, 5), mid=(0, 0), down=0, fade=(5.5, 9))
+for d in 'xy':
+    q = lambda w, h: (w, h) if d == 'x' else (h, w)
+    for c in 'abc': SINGLE['gw_deck_%s_%s' % (c, d)] = dict(size=(4, 4), mid=(2, 2), down=0)
+    for c in 'abo': SINGLE['gw_edge_%s_%s' % (c, d)] = dict(size=q(4, 1), mid=q(2, 3.5), down=0)
+    for c in 'ab': SINGLE['gw_rail_%s_%s' % (c, d)] = dict(size=q(4, 1), mid=q(2, .5), down=0); SINGLE['gw_briar_%s_%s' % (c, d)] = dict(size=q(4, 2), mid=q(2, 1), down=0); SINGLE['gw_bed_%s_%s' % (c, d)] = dict(size=q(3, 2), mid=(0, 0), down=0)
+    SINGLE['gw_bridge_%s_deck' % d] = dict(size=q(4, 2), mid=q(2, 1), down=0); SINGLE['gw_bridge_%s_far' % d] = dict(size=q(4, 1), mid=q(2, .5), down=0); SINGLE['gw_bridge_%s_near' % d] = dict(size=q(4, 1), mid=q(2, 1.5), down=0)
+    SINGLE['gw_post_' + d] = dict(size=q(1, 2), mid=q(.5, 1), down=0); SINGLE['gw_table_' + d] = dict(size=q(8, 2), mid=(0, 0), down=0); SINGLE['gw_jars_' + d] = dict(size=q(3, 1), mid=(0, 0), down=0)
+SINGLE.update(gw_briar_c=dict(size=(2, 2), mid=(1, 1), down=0), gw_briar_d=dict(size=(3, 3), mid=(1.5, 1.5), down=0), gw_kiln=dict(size=(5, 5), mid=(0, 0), down=0), gw_winch=dict(size=(3, 2), mid=(.2, 0), down=0, fade=(5, 8.5)), gw_lift=dict(size=(1, 1), mid=(0, 0), down=0, fade=(5, 8.5)),
+              gw_walk=dict(size=(12, 1), mid=(0, 0), down=0), gw_oath=dict(size=(2, 1), mid=(0, 0), down=0), gw_gel=dict(size=(2, 1), mid=(.2, -.2), down=0), gw_sign=dict(size=(2, 1), mid=(0, 0), down=0), gw_hive=(0, 0), gw_lamp=(0, 0), gw_caps_a=(0, 0), gw_caps_b=(0, 0))
+def thinned(im, j, a, b):
+    """a picture that thins out between the heights a and b (metres): the trunk of a fir that goes on above what one sees, or down into the haze"""
+    A = np.asarray(im).copy(); h = (j['anchor'][1] - np.arange(A.shape[0])) / (58.8 * j['s']); k = np.clip((b - h) / (b - a), 0, 1); k = k * k * (3 - 2 * k); A[..., 3] = (A[..., 3] * k[:, None]).astype(np.uint8); im = Image.fromarray(A, 'RGBA'); t = im.getchannel('A').point(lambda v: 255 if v > 3 else 0).getbbox()
+    return im.crop(t), dict(j, anchor=[j['anchor'][0] - t[0], j['anchor'][1] - t[1]], h=min(j['h'], max(a, b, 0)))
 def foot_line(F, ax, ay, w):
     """px from the top of a picture, for every 24 px of its width, where the thing stands on the ground"""
     out = []
@@ -249,12 +269,17 @@ for n, mid in SINGLE.items():
     if ONLY and n not in ONLY: continue
     im, j = raw(n)
     if im is None: continue
+    if isinstance(mid, dict) and 'fade' in mid: im, j = thinned(im, j, *mid['fade'])
     b, s = j['box'], j['s']; w, d = b[2] - b[0], b[3] - b[1]
     sz = None
     if isinstance(mid, dict): sz, mid, down = list(mid['size']), mid['mid'], mid['down']; w, d = sz
     elif mid is not None: w = d = .6
     sz = sz or [max(1, round(w)), max(1, round(d))]; cx, cz = mid or ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2); ux, uy = (cx - cz) * 48, (cx + cz) * 24
-    if 'walk' in n: im = drifted(im, j['anchor'], s, sz, zlib.crc32(n.encode()))
+    if n.startswith('wh_walk'): im = drifted(im, j['anchor'], s, sz, zlib.crc32(n.encode()))
+    if n.startswith('gw_edge_'):                          # the edge of a deck: what hangs below it is drawn under all planks (scripts/world/ext/height.gd), the railing among the people
+        A = np.asarray(im).copy(); yy, xx = np.mgrid[0:A.shape[0], 0:A.shape[1]]; u = (xx - j['anchor'][0]) / s; v = (yy - j['anchor'][1]) / s; deep = v > (u / 2 if n[-1] == 'x' else -u / 2) + 4.03 * 48 - 1; L = A.copy(); L[..., 3] = np.where(deep, A[..., 3], 0); A[..., 3] = np.where(deep, 0, A[..., 3])
+        low = Image.fromarray(L, 'RGBA'); save(low, 'props', n + '_low'); PM[n + '_low'] = dict(anchor=[round(j['anchor'][0] / s + ux, 1), round(j['anchor'][1] / s + uy, 1)], size=sz, height=0, s=s); im = Image.fromarray(A, 'RGBA')
+        if n.startswith('gw_edge_o'): continue
     save(im, 'props', n); PM[n] = dict(anchor=[round(j['anchor'][0] / s + ux, 1), round(j['anchor'][1] / s + uy, 1)], size=sz, height=round(j['h'], 2), s=s, edge=[round(sz[0] / 2 + w / 2, 2), round(sz[1] / 2 + d / 2, 2)])
     if 'jetty' in n and down:                            # its piles go down to the mud: that far below its edge the sea begins to climb
         ax, ay = PM[n]['anchor']; k = .5 if n[9:] in ('x_side', 'y_end') else -.5; PM[n]['foot'] = [round(ay + (i * 24 + 12 - ax) * k + 24 + down * 58.8, 1) for i in range(math.ceil(im.width / s / 24))]

@@ -869,6 +869,9 @@ func s_maps() -> void:
 			if not _in_reach(pr): locked += 1
 		px._sync()
 		for d in px._doors: m.set_blocked(Vector2i(int(d["def"]["x"]), int(d["def"]["y"])), false)
+		if m.ext.has("wehr"):                            # every gap of the hedge that moves, all three days at once (which of them on which: t_gruenwehr)
+			m.ext["wehr"].set_process(false)
+			for g in m.ext["wehr"].gates: m.ext["wehr"]._shut(g, true)
 		var bad: Array = []
 		var miss: Array = []                  # [spawn hex, exit or prop, is exit, text]
 		var known := 0

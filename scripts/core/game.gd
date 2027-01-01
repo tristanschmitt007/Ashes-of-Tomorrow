@@ -1378,6 +1378,20 @@ func zoo(what := "", arg := "") -> void:
 		n.attach(mapview)
 	if what == "gate": mapview.ext["zoo"].gate(arg)
 
+# The hedge round Gruenwehr (scripts/systems/wehr.gd; map key "wehr": scripts/world/ext/wehr.gd). Queries: wehr_way() = which of its three ways is
+# open (0..2, a new one every morning at five), wehr_left() = hours until it moves, wehr_cut() = somebody has cut a hole into it today.
+# Effect: wehr('cut', '<gate>') cuts one open until the morning.
+const Wehr := preload("res://scripts/systems/wehr.gd")
+func wehr_way() -> int: return Wehr.way(float(state["time"]))
+func wehr_left() -> float: return Wehr.left(float(state["time"])) / 60.0
+func wehr_cut() -> bool: return int(num("gw_cut")) == Wehr.count(float(state["time"])) + 1
+func wehr(what: String, arg := "") -> void:
+	if what == "cut":
+		var c := float(Wehr.count(float(state["time"])) + 1)
+		set_flag("gw_cut_" + arg, c)
+		set_flag("gw_cut", c)
+	if mapview != null and mapview.ext.has("wehr"): mapview.ext["wehr"].tick()
+
 # The tide (scripts/systems/tide.gd; maps with the key "tide": scripts/world/ext/tide.gd). Queries: sea() = how high it stands in metres,
 # ebb() = one can go out to the flats, flood() = it is coming in, tide_at('high') = when it is next high (or 'low') as a clock time.
 # Effects: tide('wait') = sit it out on a wreck, tide('high') = let time pass until it is nearly up, tide('bell') = the bell,

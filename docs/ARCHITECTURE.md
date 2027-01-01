@@ -1036,3 +1036,24 @@ front edge), inside the ships `tools/maps/wrackhafen_in.py` (`wrackhafen_atlas`,
   light of its panes at night. It is rendered by `tools/art_kit.py` (job key `glow`, by name of the material) and put in with `tools/kit_glow.py`; the manifest entry then has
   `"glow"`, the strips with light in them. Everything from a `.blend` file whose panes have a material of their own can have it.
 - **Test:** `t_wrackhafen`; one part alone: `WH=kit|tide|water|marlin|ferry|lurkers|day`. Where one can walk at which height of the sea: `tools/maps/wrackhafen.py --flood`.
+
+## 33. Gruenwehr, the hedge and the view down
+
+A town of the Roots in the Black Forest, on three maps: the forest floor `tools/maps/gruenwehr.py` (188 x 176), the inside of the Great Fir `tools/maps/gruenwehr_fir.py`
+(64 x 40: Root Hall, seed vault, Station 1) and the decks between the firs `tools/maps/gruenwehr_up.py` (108 x 104, "the Crowns"). Own pieces: `tools/art_gruenwehr.py`
+(it uses the materials and helpers of `tools/art_wrackhafen.py`), put in with `tools/kit.py`.
+
+- **The hedge that moves:** `scripts/systems/wehr.gd` is its clock, a new morning every day at five and three ways in turn. Conditions, also in talks and on other maps:
+  `wehr_way()` (0, 1 or 2), `wehr_left()` (hours until five), `wehr_cut()` (somebody has cut it open today). Effect: `wehr('cut', '<gate>')`.
+  On the map it is `scripts/world/ext/wehr.gd`, for every map with the key `wehr`: gates with `days`, `props` (the thicket), `rects` (what it blocks) and `caps` (foxfire
+  that marks an open gap at night). It never closes on somebody who stands in it, and from every chamber one gets out within three days (`t_gruenwehr`, part `hedge`).
+- **Looking down from a height:** `scripts/world/ext/height.gd`, for every map with the key `height`. The floor of the forest far below with its
+  trees, two banks of mist that drift, and the trunks that go down into it. The picture has no perspective, so nothing moves against the decks with the camera: what is
+  deep simply lies further down. Nothing of it can be walked on; the edges of the decks are blocked.
+- **Pictures that fade:** a piece in `tools/kit.py` with `fade=(from, to)` in metres loses itself upwards (trunks above the camera) or downwards (trunks below a deck).
+- **Foxfire windows:** `tools/kit_glow.py --fox` tints the light of the panes green; nobody up there burns a flame.
+- A fire spec with `"dense"` smokes thick and white (`scripts/world/ext/fire.gd`), for the charcoal clamp.
+- A bench with `"view": true` may stand alone: the view is the point (`tools/placement.py`).
+- **People, talk, quests:** `data/{actors,dialogues,quests,items,loot}/gruenwehr.json`. `gw_load` What the Forest Asks, `gw_jar` Sixty-One Jars, `gw_three` Three Went In,
+  `gw_burner` Nine Days Awake. Flags begin with `gw_`.
+- **Test:** `t_gruenwehr`; one part alone: `GW=kit|hedge|load|jar|three|burner|day`. `t_pathing` opens all gaps of a hedge at once.

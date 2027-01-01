@@ -1,0 +1,136 @@
+{
+ "gw_strip": {
+  "name": "Strip of Chart Paper",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "A hand's breadth of paper from the load monitor under the Great Fir. A line that runs along the bottom, and then, in one night, along the top. TREE 5. PLEASE REDUCE LOAD."
+ },
+ "gw_station_key": {
+  "name": "Key to Station 1",
+  "type": "quest",
+  "icon": "key",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "A steel key with a stag's head. STAATSFORST. It has hung round somebody's neck for so long that the edges have gone round."
+ },
+ "gw_rope": {
+  "name": "Kern's Last Rope",
+  "type": "misc",
+  "icon": "rope",
+  "weight": 1.5,
+  "value": 160,
+  "rarity": "rare",
+  "desc": "Forty metres of hemp, three strands, without one fault in it. He made it for his son, and then he did not need it."
+ },
+ "gw_mittens": {
+  "name": "Veit's Mittens",
+  "type": "misc",
+  "icon": "misc",
+  "weight": 0.1,
+  "value": 6,
+  "desc": "Green wool, a little fir on the back of each. One of them is upside down. They are too small for you."
+ },
+ "gw_organ": {
+  "name": "Mouth Organ",
+  "type": "misc",
+  "icon": "misc",
+  "weight": 0.2,
+  "value": 35,
+  "desc": "It has eleven notes, and three of them work. He could not play it, either."
+ },
+ "gw_jar_empty": {
+  "name": "Empty Seed Jar",
+  "type": "quest",
+  "icon": "chemicals",
+  "weight": 0.3,
+  "value": 0,
+  "desc": "Number 17. GENOVEVA. OATS. It has been washed."
+ },
+ "gw_jar_oats": {
+  "name": "Jar of Spring Oats",
+  "type": "quest",
+  "icon": "chemicals",
+  "weight": 0.4,
+  "value": 0,
+  "desc": "Number 17. GENOVEVA. OATS. The oats are from Maren Lind, and nobody has ever seen you."
+ },
+ "gw_jar_dug": {
+  "name": "Jar of Sprouted Grain",
+  "type": "quest",
+  "icon": "chemicals",
+  "weight": 0.4,
+  "value": 0,
+  "desc": "Number 17. Eleven grains. They had started."
+ },
+ "gw_oats": {
+  "name": "Handful of Genoveva's Oats",
+  "type": "misc",
+  "icon": "misc",
+  "weight": 0.1,
+  "value": 90,
+  "rarity": "uncommon",
+  "desc": "Seed from before, that sets true. Irmgard has counted it. \"Eleven,\" she said. \"Somewhere where there's sun.\""
+ },
+ "gw_map_a": {
+  "name": "Surveyor's Sheet, NE",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "The same corner, drawn eleven times. Under the last one: IT IS NOT WHERE I LEFT IT."
+ },
+ "gw_map_b": {
+  "name": "Surveyor's Sheet, N",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "Ten by thirty-four metres, with a small cross: ME. And in the corner, in a different ink: PERIOD = 3. TRIVIAL."
+ },
+ "gw_map_c": {
+  "name": "Surveyor's Sheet, NW",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "Arrows, a compass rose, eighteen short strokes for eighteen matches. WET WOOD? it says, and then: NO. IT DOES NOT WANT TO."
+ },
+ "gw_forester_log": {
+  "name": "Forester's Notebook",
+  "type": "misc",
+  "icon": "book",
+  "weight": 0.2,
+  "value": 25,
+  "desc": "11 OCT 2073. TREES STANDING. 12 OCT. TREES STANDING. So it goes on for five hundred and forty-one days. The last entry is in the same neat hand: TREES STANDING. I SHOULD THINK THEY WILL MANAGE."
+ },
+ "gw_honey": {
+  "name": "Fir Honey",
+  "type": "food",
+  "icon": "water_dirty",
+  "weight": 0.4,
+  "value": 24,
+  "desc": "Nearly black, and so thick that the spoon stands up in it. It tastes of resin and high summer. It is good on bread, and better on wounds.",
+  "use": {
+   "do": [
+    "heal(22)"
+   ],
+   "sfx": "eat"
+  }
+ },
+ "gw_acorn_bread": {
+  "name": "Acorn Bread",
+  "type": "food",
+  "icon": "bread",
+  "weight": 0.5,
+  "value": 9,
+  "desc": "Heavy, sour, and made with love. It keeps for a month, because nobody finishes it.",
+  "use": {
+   "do": [
+    "heal(12)"
+   ],
+   "sfx": "eat"
+  }
+ }
+}

@@ -9,7 +9,7 @@ camera (+x is screen right-down, +y is screen left-down, so "in front of" means 
   sign_crowded    a sign or a lamp stands directly beside a car, or a notice board has no free ground in front
   plant_on_road   a tree or a bush on a road, a path or a paved floor
   tall_at_path    a mast, a tank or a tower stands on a path or directly at its edge
-  lone_bench      a bench outdoors with nothing to sit at: no wall or fence behind it, no fire, well, table or board near
+  lone_bench      a bench outdoors with nothing to sit at: no wall or fence behind it, no fire, well, table or board near ("view": true on it = the view is the point)
   wrong_way       a cupboard, a desk or a machine with a front stands at a wall and cannot turn its back to it
   off_the_wall    a cupboard, a fridge or a shelf inside a house that does not stand against a wall
   indoors_out     furniture that belongs under a roof stands outside on soil
@@ -45,7 +45,7 @@ INDOOR = {"bed", "bed_hospital", "fridge", "w_fridge", "shelf", "shelf_empty", "
           "console", "printer_terminal", "t_pc", "safe", "iv_stand", "f_trolley_med"}
 FOCUS = {"campfire", "fire_barrel", "well", "w_well", "table", "table_round", "notice_board", "market_stall", "market_stall_b", "t_stall", "t_stall_r", "statue_broken",
          "w_barrel_stove", "cooking_pot", "f_table_round", "f_table_trestle", "f_table_drawer", "f_table_diner", "f_table_folding", "w_phonebooth", "w_vending",
-         "g_vending", "t_carousel", "t_ferris", "grave_marker", "water_pump", "w_purifier", "sign_stop"}
+         "g_vending", "gw_table_x", "gw_sign_leaves", "gw_kiln", "t_carousel", "t_ferris", "grave_marker", "water_pump", "w_purifier", "sign_stop"}
 SHELTER = {"tent", "shack_wall_junk", "t_stall", "t_stall_r", "market_stall", "market_stall_b", "cargo_container", "w_camper_bus", "truck_wreck"}
 
 # ---------------------------------------------------------------- which way furniture faces (the same rule as scripts/systems/facing.gd)
@@ -264,8 +264,8 @@ def lint(d):
             edge = [t for t in ts for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) if (t[0] + dx, t[1] + dy) not in ts and is_path(t[0] + dx, t[1] + dy)]
             if on or edge: add("tall_at_path", p, "on the path" if on else "at the edge of the path")      # a narrow way somebody walks, not a yard or a square
         # ---- benches
-        if n == "bench" and not m.in_zone(p["x"], p["y"], m.rooms):
-            back = any(m.in_zone(t[0], t[1], m.shells, 1) for t in ts) or any(m.wall(t[0] + dx, t[1] + dy) != "" or any(q is not p and (q["n"].startswith("fence") or q["n"] in ("sandbags", "barricade", "shack_wall_junk")
+        if n == "bench" and not p["src"].get("view") and not m.in_zone(p["x"], p["y"], m.rooms):
+            back = any(m.in_zone(t[0], t[1], m.shells, 1) for t in ts) or any(m.wall(t[0] + dx, t[1] + dy) != "" or any(q is not p and (q["n"].startswith(("fence", "gw_edge", "gw_rail", "gw_trunk")) or q["n"] in ("sandbags", "barricade", "shack_wall_junk")
                        or q["w"] * q["h"] >= 4 and height(q["pic"]) >= 2.0 and q["solid"] and "wreck" not in q["n"]) for q in m.occ.get((t[0] + dx, t[1] + dy), []))
                        for t in ts for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
             focus = any(q["n"] in FOCUS or is_tree(q["n"]) and height(q["n"]) >= 4 for dx in range(-3, 4) for dy in range(-3, 4) for t in ts[:1] for q in m.occ.get((t[0] + dx, t[1] + dy), []))

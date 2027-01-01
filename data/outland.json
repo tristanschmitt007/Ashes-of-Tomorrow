@@ -65,5 +65,11 @@
   "h": 280,
   "danger": 2,
   "groups": 0
+ },
+ "gruenwehr": {
+  "w": 304,
+  "h": 304,
+  "danger": 2,
+  "groups": 3
  }
 }

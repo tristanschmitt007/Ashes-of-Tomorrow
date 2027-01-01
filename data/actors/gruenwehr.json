@@ -1,0 +1,1708 @@
+{
+ "gw_hedda": {
+  "name": "Hedda Tann",
+  "sprite": "tp_villager_f",
+  "tint": "#86a878",
+  "portrait": "f_old",
+  "level": 6,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 40,
+   "persuasion": 70,
+   "survival": 90
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "gw_hedda",
+  "desc": "Sixty-seven, straight, and a little bit green. It begins at the hands. Her fingernails have veins in them, like leaves.",
+  "barks": [
+   "Hush. It's leaning.",
+   "You're standing in my light.",
+   "I'd sooner it had asked for something else."
+  ],
+  "faction": "roots"
+ },
+ "gw_maren": {
+  "name": "Maren Lind",
+  "sprite": "tp_villager_f",
+  "tint": "#b0b070",
+  "portrait": "f_villager",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "gw_maren",
+  "desc": "Forty or so. Earth to the elbows, and a pencil in her hair that she's always looking for.",
+  "barks": [
+   "Mind the barley!",
+   "Has anybody seen my pencil?",
+   "It sets true. *It sets true!*"
+  ],
+  "faction": "roots",
+  "barter": {
+   "stock": "gw_stock_seed",
+   "money": [
+    120,
+    200
+   ],
+   "markup": 1.2,
+   "buys": "all",
+   "restock_days": 3
+  }
+ },
+ "gw_ulrich": {
+  "name": "Ulrich Dorn",
+  "sprite": "tp_soldier",
+  "tint": "#7f9070",
+  "portrait": "m_soldier",
+  "level": 8,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 75,
+   "explosives": 90,
+   "melee": 60
+  },
+  "eq": {
+   "weapon": "rifle_hunting",
+   "armor": "jacket"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    12
+   ],
+   [
+    "dynamite",
+    2
+   ]
+  ],
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "gw_ulrich",
+  "desc": "Fifty. He sits like somebody who is used to waiting beside a fuse. Two fingers of the left hand are missing, and he counts with the others.",
+  "barks": [
+   "Sit. Not on that.",
+   "Every pump is a mouth.",
+   "Quietly."
+  ],
+  "faction": "roots"
+ },
+ "gw_wendelin": {
+  "name": "Wendelin Kern",
+  "sprite": "tp_villager_m",
+  "tint": "#a79a78",
+  "portrait": "m_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "gw_wendelin",
+  "desc": "Ropemaker. He walks backwards better than most people walk forwards. His hands are all one callus.",
+  "barks": [
+   "Mind the edge. There's a good deal of it.",
+   "Three strands. Always three.",
+   "He's nineteen."
+  ],
+  "faction": "roots"
+ },
+ "gw_veit": {
+  "name": "Veit Kern",
+  "sprite": "tp_villager_m",
+  "tint": "#9ab080",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "gw_veit",
+  "desc": "Nineteen, all elbows. He has given away his knife, his good shirt and his place at the long table, and now he doesn't know what to do with his hands.",
+  "barks": [
+   "I don't mind. I *don't*.",
+   "Do you want a pair of mittens?",
+   "What's the sea like?"
+  ],
+  "faction": "roots"
+ },
+ "gw_xaver": {
+  "name": "Xaver Rapp",
+  "sprite": "tp_raider",
+  "tint": "#7d8c68",
+  "portrait": "m_raider",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 60,
+   "melee": 55
+  },
+  "eq": {
+   "weapon": "rifle_hunting"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    8
+   ]
+  ],
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "gw_thorn",
+  "desc": "A Thorn, twenty-five, with a scar through one eyebrow. He has told three stories about it.",
+  "barks": [
+   "Nobody asks the pumps.",
+   "Who let you up?",
+   "Keep your hands where there's air."
+  ],
+  "faction": "roots"
+ },
+ "gw_severin": {
+  "name": "Severin Huck",
+  "sprite": "tp_raider",
+  "tint": "#6f7f66",
+  "portrait": "m_raider",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 55,
+   "melee": 70
+  },
+  "eq": {
+   "weapon": "axe_fire"
+  },
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "gw_thorn",
+  "desc": "A Thorn. Very large, very quiet, and careful with snails.",
+  "barks": [
+   "Not there.",
+   "Nothing under there. Sand.",
+   "Mind the snail."
+  ],
+  "faction": "roots"
+ },
+ "gw_mechthild": {
+  "name": "Mechthild Vogt",
+  "sprite": "tp_scientist",
+  "tint": "#a9b48c",
+  "portrait": "f_scientist",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "gw_mechthild",
+  "desc": "The healer. Short hair, short sentences, and forearms that have set a great many bones.",
+  "barks": [
+   "Does it hurt there? And *there*?",
+   "Falls. It's always falls.",
+   "Tongue."
+  ],
+  "faction": "roots",
+  "barter": {
+   "stock": "gw_stock_med",
+   "money": [
+    120,
+    200
+   ],
+   "markup": 1.2,
+   "buys": [
+    "meds"
+   ],
+   "restock_days": 3
+  }
+ },
+ "gw_patient": {
+  "name": "Anselm",
+  "sprite": "tp_villager_m",
+  "tint": "#b2a890",
+  "portrait": "m_old",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "gw_patient",
+  "desc": "His arm is in a sling and his leg is in a splint. He fell seventeen metres, and on the way he thought about his tomatoes.",
+  "barks": [
+   "Seventeen metres!",
+   "You do get time to think.",
+   "The moss did it. God bless moss."
+  ],
+  "faction": "roots"
+ },
+ "gw_afra": {
+  "name": "Afra Singer",
+  "sprite": "tp_villager_f",
+  "tint": "#a8a0c0",
+  "portrait": "f_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "gw_afra",
+  "desc": "Teacher. Chalk on her nose. She is always counting, under her breath, and the number is always nineteen.",
+  "barks": [
+   "Seventeen, eighteen...",
+   "No running on the bridges!",
+   "Who can tell me what *thou* is?"
+  ],
+  "faction": "roots"
+ },
+ "gw_lene": {
+  "name": "Lene",
+  "sprite": "tp_villager_f",
+  "tint": "#b8c090",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "gw_kids",
+  "desc": "Eight or nine years old, with a rope round the middle. The rope has a hook on it. They unhook themselves as soon as nobody is looking.",
+  "barks": [
+   "I can spit as far as the ground.",
+   "Do *you* lean?",
+   "I've lost a mitten."
+  ],
+  "faction": "roots",
+  "scale": 0.7
+ },
+ "gw_bastel": {
+  "name": "Bastel",
+  "sprite": "tp_villager_m",
+  "tint": "#a8b080",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "gw_kids",
+  "desc": "Eight or nine years old, with a rope round the middle. The rope has a hook on it. They unhook themselves as soon as nobody is looking.",
+  "barks": [
+   "I'm not scared of bridges.",
+   "Guess how many teeth.",
+   "It wasn't me."
+  ],
+  "faction": "roots",
+  "scale": 0.66
+ },
+ "gw_kuni": {
+  "name": "Kuni",
+  "sprite": "tp_villager_f",
+  "tint": "#c0a888",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "gw_kids",
+  "desc": "Eight or nine years old, with a rope round the middle. The rope has a hook on it. They unhook themselves as soon as nobody is looking.",
+  "barks": [
+   "Notburga's got a secret.",
+   "You've got a road on your boots.",
+   "The Warden's hand is warm."
+  ],
+  "faction": "roots",
+  "scale": 0.74
+ },
+ "gw_wunibald": {
+  "name": "Wunibald",
+  "sprite": "tp_villager_m",
+  "tint": "#98a898",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "gw_kids",
+  "desc": "Eight or nine years old, with a rope round the middle. The rope has a hook on it. They unhook themselves as soon as nobody is looking.",
+  "barks": [
+   "That's a *spruce*.",
+   "Actually it's seventeen point two.",
+   "Is it true that roads are flat?"
+  ],
+  "faction": "roots",
+  "scale": 0.72
+ },
+ "gw_ottilie": {
+  "name": "Ottilie Brugger",
+  "sprite": "tp_merchant",
+  "tint": "#c0a078",
+  "portrait": "f_merchant",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "gw_ottilie",
+  "desc": "Cook for a hundred and twelve. A wooden spoon as long as an oar, and she doesn't only use it for stirring.",
+  "barks": [
+   "Feet!",
+   "Who hasn't eaten?",
+   "Acorns. Don't make that face."
+  ],
+  "faction": "roots",
+  "barter": {
+   "stock": "gw_stock_food",
+   "money": [
+    70,
+    130
+   ],
+   "markup": 1.15,
+   "buys": [
+    "food"
+   ],
+   "restock_days": 3
+  }
+ },
+ "gw_stani": {
+  "name": "Stanislaus",
+  "sprite": "tp_villager_m",
+  "tint": "#9c9078",
+  "portrait": "m_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "gw_folk",
+  "desc": "He minds the smoke barrel. No eyebrows, and no opinion on it.",
+  "barks": [
+   "Two buckets. Always two.",
+   "It's only *smoke*.",
+   "Ham, if it matters."
+  ],
+  "faction": "roots"
+ },
+ "gw_gisbert": {
+  "name": "Gisbert",
+  "sprite": "tp_soldier",
+  "tint": "#8c9a7c",
+  "portrait": "m_soldier",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 75
+  },
+  "eq": {
+   "weapon": "rifle_hunting"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    10
+   ]
+  ],
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "gw_watch",
+  "desc": "He looks out over the tops of the firs all day long. His eyes are narrow even indoors.",
+  "barks": [
+   "A light, in the north. Again.",
+   "Nothing. I like nothing.",
+   "Four hundred acorns I owe her."
+  ],
+  "faction": "roots"
+ },
+ "gw_ruth": {
+  "name": "Ruth",
+  "sprite": "tp_villager_f",
+  "tint": "#8fa08a",
+  "portrait": "f_soldier",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 75
+  },
+  "eq": {
+   "weapon": "rifle_hunting"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    10
+   ]
+  ],
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "gw_watch",
+  "desc": "The night watch. She plays cards with one hand and looks out with the other, as it were.",
+  "barks": [
+   "He owes me four hundred.",
+   "It's greener in the dark.",
+   "Three long, come home."
+  ],
+  "faction": "roots"
+ },
+ "gw_folk1": {
+  "name": "Resident",
+  "sprite": "tp_villager_f",
+  "tint": "#a8b088",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "gw_folk",
+  "desc": "Her hair is plaited with a bit of green wool. There is a rope round her middle, and a hook on the rope, and the hook is shiny.",
+  "barks": [
+   "Walk in the middle.",
+   "You get used to it. Or you don't, and then you live downstairs.",
+   {
+    "if": "night()",
+    "text": "Put that lamp out! Oh. It's a mushroom."
+   },
+   "Did you eat?"
+  ],
+  "faction": "roots"
+ },
+ "gw_folk2": {
+  "name": "Resident",
+  "sprite": "tp_villager_m",
+  "tint": "#9aa47c",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "gw_folk",
+  "desc": "A cloak the colour of bark, and a leaf on a cord. He takes the bridges without holding on.",
+  "barks": [
+   "Walk in the middle.",
+   "You get used to it. Or you don't, and then you live downstairs.",
+   {
+    "if": "night()",
+    "text": "Put that lamp out! Oh. It's a mushroom."
+   },
+   "Did you eat?"
+  ],
+  "faction": "roots"
+ },
+ "gw_folk3": {
+  "name": "Resident",
+  "sprite": "tp_villager_f",
+  "tint": "#b8ac90",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "gw_folk",
+  "desc": "Her hair is plaited with a bit of green wool. There is a rope round her middle, and a hook on the rope, and the hook is shiny.",
+  "barks": [
+   "Walk in the middle.",
+   "You get used to it. Or you don't, and then you live downstairs.",
+   {
+    "if": "night()",
+    "text": "Put that lamp out! Oh. It's a mushroom."
+   },
+   "Did you eat?"
+  ],
+  "faction": "roots"
+ },
+ "gw_folk4": {
+  "name": "Resident",
+  "sprite": "tp_villager_m",
+  "tint": "#8c9c80",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "gw_folk",
+  "desc": "A cloak the colour of bark, and a leaf on a cord. He takes the bridges without holding on.",
+  "barks": [
+   "Walk in the middle.",
+   "You get used to it. Or you don't, and then you live downstairs.",
+   {
+    "if": "night()",
+    "text": "Put that lamp out! Oh. It's a mushroom."
+   },
+   "Did you eat?"
+  ],
+  "faction": "roots"
+ },
+ "gw_folk5": {
+  "name": "Resident",
+  "sprite": "tp_villager_f",
+  "tint": "#a4b4a0",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "gw_folk",
+  "desc": "Her hair is plaited with a bit of green wool. There is a rope round her middle, and a hook on the rope, and the hook is shiny.",
+  "barks": [
+   "Walk in the middle.",
+   "You get used to it. Or you don't, and then you live downstairs.",
+   {
+    "if": "night()",
+    "text": "Put that lamp out! Oh. It's a mushroom."
+   },
+   "Did you eat?"
+  ],
+  "faction": "roots"
+ },
+ "gw_folk6": {
+  "name": "Resident",
+  "sprite": "tp_villager_m",
+  "tint": "#b0a484",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "gw_folk",
+  "desc": "A cloak the colour of bark, and a leaf on a cord. He takes the bridges without holding on.",
+  "barks": [
+   "Walk in the middle.",
+   "You get used to it. Or you don't, and then you live downstairs.",
+   {
+    "if": "night()",
+    "text": "Put that lamp out! Oh. It's a mushroom."
+   },
+   "Did you eat?"
+  ],
+  "faction": "roots"
+ },
+ "gw_blasius": {
+  "name": "Blasius",
+  "sprite": "tp_villager_m",
+  "tint": "#8a9870",
+  "portrait": "m_old",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 60,
+   "survival": 80
+  },
+  "eq": {
+   "weapon": "rifle_hunting"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    8
+   ]
+  ],
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "gw_blasius",
+  "desc": "He sits outside the hedge, on a bench, and watches people look for the path. A straw in the corner of his mouth. He's had a good morning.",
+  "barks": [
+   "Lost?",
+   "It was there yesterday.",
+   "No engine, no saw, no hurry."
+  ],
+  "faction": "roots"
+ },
+ "gw_notburga": {
+  "name": "Notburga Ill",
+  "sprite": "tp_villager_f",
+  "tint": "#b4a8a0",
+  "portrait": "f_old",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "gw_notburga",
+  "desc": "Eighty-three, and so light that the wind asks her first. There's fresh earth under her fingernails.",
+  "barks": [
+   "Six days' rain. That's good.",
+   "I was five. I had the measles.",
+   "Don't step there, dear."
+  ],
+  "faction": "roots"
+ },
+ "gw_kuno": {
+  "name": "Kuno Feil",
+  "sprite": "tp_merchant",
+  "tint": "#b09c70",
+  "portrait": "m_merchant",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "gw_kuno",
+  "desc": "A pedlar with felt round his cartwheels and felt round his boots. He whispers out of habit.",
+  "barks": [
+   "*Psst.* Needles!",
+   "No, it's clockwork. It's allowed. I asked.",
+   "Felt. Everything in felt."
+  ],
+  "faction": "roots",
+  "barter": {
+   "stock": "gw_stock",
+   "money": [
+    150,
+    260
+   ],
+   "markup": 1.3,
+   "buys": "all",
+   "restock_days": 3
+  }
+ },
+ "gw_pirmin": {
+  "name": "Pirmin Klee",
+  "sprite": "tp_villager_m",
+  "tint": "#c0ac68",
+  "portrait": "m_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "gw_pirmin",
+  "desc": "The beekeeper. He moves as if the air was full of glass, and there is always one sitting on his ear.",
+  "barks": [
+   "Slowly. *Slowly.*",
+   "She says you smell of petrol.",
+   "Don't wave. They take it personally."
+  ],
+  "faction": "roots",
+  "barter": {
+   "stock": "gw_stock_honey",
+   "money": [
+    50,
+    90
+   ],
+   "markup": 1.15,
+   "buys": [
+    "food"
+   ],
+   "restock_days": 3
+  }
+ },
+ "gw_gard1": {
+  "name": "Gardener",
+  "sprite": "tp_villager_f",
+  "tint": "#a8a868",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "gw_gard",
+  "desc": "Straw hat, bare feet. She talks to the plants, and then she waits for the answer, which is where it gets odd.",
+  "barks": [
+   "Not on the bed!",
+   "Seven out of ten set true. Last year it was four.",
+   "It wants rain. It always wants rain."
+  ],
+  "faction": "roots"
+ },
+ "gw_gard2": {
+  "name": "Gardener",
+  "sprite": "tp_villager_m",
+  "tint": "#98a070",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "gw_gard",
+  "desc": "On his knees between the rows, with tweezers. He's been on this row since Tuesday.",
+  "barks": [
+   "Not on the bed!",
+   "Seven out of ten set true. Last year it was four.",
+   "It wants rain. It always wants rain."
+  ],
+  "faction": "roots"
+ },
+ "gw_gard3": {
+  "name": "Gardener",
+  "sprite": "tp_villager_f",
+  "tint": "#b0a880",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "gw_gard",
+  "desc": "Straw hat, bare feet. She talks to the plants, and then she waits for the answer, which is where it gets odd.",
+  "barks": [
+   "Not on the bed!",
+   "Seven out of ten set true. Last year it was four.",
+   "It wants rain. It always wants rain."
+  ],
+  "faction": "roots"
+ },
+ "gw_gard4": {
+  "name": "Gardener",
+  "sprite": "tp_villager_m",
+  "tint": "#a09c78",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "gw_gard",
+  "desc": "On his knees between the rows, with tweezers. He's been on this row since Tuesday.",
+  "barks": [
+   "Not on the bed!",
+   "Seven out of ten set true. Last year it was four.",
+   "It wants rain. It always wants rain."
+  ],
+  "faction": "roots"
+ },
+ "gw_watch1": {
+  "name": "Warden of the Wehr",
+  "sprite": "tp_soldier",
+  "tint": "#7f8f6c",
+  "portrait": "m_soldier",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 70,
+   "survival": 60
+  },
+  "eq": {
+   "weapon": "rifle_hunting"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    10
+   ]
+  ],
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "gw_watch",
+  "desc": "Moss-dyed cloak, bark-brown rifle. The boots have been wrapped in rag, and you didn't hear them coming.",
+  "barks": [
+   "You found it, then.",
+   "It lets in who it likes.",
+   {
+    "if": "wehr_left() < 2",
+    "text": "Nearly five. Stand clear of it."
+   }
+  ],
+  "faction": "roots"
+ },
+ "gw_watch2": {
+  "name": "Warden of the Wehr",
+  "sprite": "tp_soldier",
+  "tint": "#88946f",
+  "portrait": "m_soldier",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 70,
+   "survival": 60
+  },
+  "eq": {
+   "weapon": "rifle_hunting"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    10
+   ]
+  ],
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "gw_watch",
+  "desc": "Moss-dyed cloak, bark-brown rifle. The boots have been wrapped in rag, and you didn't hear them coming.",
+  "barks": [
+   "You found it, then.",
+   "It lets in who it likes.",
+   {
+    "if": "wehr_left() < 2",
+    "text": "Nearly five. Stand clear of it."
+   }
+  ],
+  "faction": "roots"
+ },
+ "gw_watch3": {
+  "name": "Warden of the Wehr",
+  "sprite": "tp_soldier",
+  "tint": "#748468",
+  "portrait": "m_soldier",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 70,
+   "survival": 60
+  },
+  "eq": {
+   "weapon": "rifle_hunting"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    10
+   ]
+  ],
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "gw_watch",
+  "desc": "Moss-dyed cloak, bark-brown rifle. The boots have been wrapped in rag, and you didn't hear them coming.",
+  "barks": [
+   "You found it, then.",
+   "It lets in who it likes.",
+   {
+    "if": "wehr_left() < 2",
+    "text": "Nearly five. Stand clear of it."
+   }
+  ],
+  "faction": "roots"
+ },
+ "gw_landolin": {
+  "name": "Landolin Grub",
+  "sprite": "tp_villager_m",
+  "tint": "#77706a",
+  "portrait": "m_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "gw_landolin",
+  "desc": "Black from top to toe, except for the eyes, which are red. He's talking to somebody. There is nobody there.",
+  "barks": [
+   "Blue. It's blue. Is it blue?",
+   "I'm awake! I'm awake.",
+   "Did you say something? Did *I*?"
+  ],
+  "faction": "roots"
+ },
+ "gw_jonas": {
+  "name": "Jonas Abel",
+  "sprite": "tp_villager_m",
+  "tint": "#a8a8a0",
+  "portrait": "m_scientist",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "gw_jonas",
+  "desc": "A young man in the remains of a grey coat. He has a measuring tape round his neck, and he's dropping dew into his mouth from a fern.",
+  "barks": [
+   "It was *there*. I measured it!",
+   "Don't go! Please don't go.",
+   "North is... wait."
+  ],
+  "faction": "directorate"
+ },
+ "gw_irmgard": {
+  "name": "Irmgard Faller",
+  "sprite": "tp_scientist",
+  "tint": "#a09c88",
+  "portrait": "f_scientist",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "gw_irmgard",
+  "desc": "Keeper of the jars. She wears a key on a string, and a second one on a second string in case of the first.",
+  "barks": [
+   "Dry hands?",
+   "Sixty. It was sixty this morning as well.",
+   "Breathe the other way, please."
+  ],
+  "faction": "roots"
+ },
+ "gw_gisel": {
+  "name": "Gisel",
+  "sprite": "tp_villager_f",
+  "tint": "#a8b498",
+  "portrait": "f_old",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "gw_folk",
+  "desc": "She makes the tea. Nobody's ever caught her at it.",
+  "barks": [
+   "There's tea.",
+   "Of a kind.",
+   "309 steps. I did it with a wardrobe once."
+  ],
+  "faction": "roots"
+ },
+ "gw_wolf": {
+  "name": "Forest Wolf",
+  "sprite": "tp_wolf",
+  "portrait": "wolf",
+  "level": 4,
+  "hp_max": 30,
+  "ap_max": 9,
+  "ac_base": 8,
+  "attrs": {
+   "STR": 6,
+   "PER": 8,
+   "END": 6,
+   "AGI": 8,
+   "INT": 3,
+   "CHA": 2
+  },
+  "skills": {
+   "unarmed": 62
+  },
+  "natural": {
+   "name": "Bite",
+   "dmg": [
+    5,
+    11
+   ],
+   "ap": 4,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "wolf_growl"
+  },
+  "flags": [
+   "night_vision"
+  ],
+  "team": "beasts",
+  "ai": "beast",
+  "brain": "wolf",
+  "wild": "wolf",
+  "morale": 45,
+  "xp": 60,
+  "tags": [
+   "animal",
+   "beast"
+  ],
+  "sfx": {
+   "hurt": "wolf_yelp",
+   "die": "wolf_yelp"
+  },
+  "loot": "wl_wolf",
+  "desc": "Grey, thin, and old in the face. It knows where the pits are. It has come to see whether you do.",
+  "tint": "#8b9488"
+ }
+}

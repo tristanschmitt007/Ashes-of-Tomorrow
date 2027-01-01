@@ -3,6 +3,7 @@ extends Node
 ##
 ##  * Fires that stand. A prop whose kind has "fire" in data/props.json gets a moving flame with sparks and smoke:
 ##      "fire": {"z": 0.1, "size": 0.9, "smoke": true, "sparks": true, "flame": true}
+##      ("dense": 2.5 = thick white smoke)
 ##    z: height of the flame's foot above the ground in metres; size: 1 = a flame of about 1.2 m; "flame": false gives
 ##    smoke only (a stove with a pipe). A prop def with "lit": false is cold and gets nothing. The pictures of those
 ##    props hold no flame of their own (tools/art_env_props_b.py); the frames come from tools/art_fire.py (assets/fx).
@@ -111,6 +112,19 @@ func _dress(p: Dictionary) -> void:
 	var fl := _make(String(spec.get("kind", "flame")), float(spec.get("size", 1.0)), float(spec.get("z", 0.1)),
 		spec.get("flame", true), spec.get("sparks", true), spec.get("smoke", true), false)
 	fl.position = MapView.w2s(float(pd["x"]) + sz.x * 0.5 + float(spec.get("x", 0.0)), float(pd["y"]) + sz.y * 0.5 + float(spec.get("y", 0.0))) + Vector2(0, 1.0 + float(pd.get("zb", 0.0)))
+	var dense := float(spec.get("dense", 1.0))             # a charcoal clamp smokes more than a stove, and whiter
+	if dense != 1.0:
+		for c in fl.get_children():
+			if c is CPUParticles2D:
+				c.amount = int(c.amount * dense)
+				c.lifetime *= 1.6
+				c.preprocess *= 1.6
+				c.scale_amount_min *= 1.5
+				c.scale_amount_max *= 1.7
+				var g: Gradient = c.color_ramp
+				for i in g.get_point_count():
+					var q := g.get_color(i)
+					g.set_color(i, Color(minf(1.0, q.r * 1.7), minf(1.0, q.g * 1.75), minf(1.0, q.b * 1.85), minf(1.0, q.a * 3.0)))
 	map._ysort.add_child(fl)
 	_by_prop[pid] = fl
 

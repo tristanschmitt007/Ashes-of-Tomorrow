@@ -1,0 +1,319 @@
+{
+ "gw_load": {
+  "name": "What the Forest Asks",
+  "cat": "side",
+  "giver": "Wendelin Kern",
+  "loc": "gruenwehr",
+  "pay": "a rope, or less",
+  "desc": "The forest has asked for Veit Kern, nineteen, and he has said yes. The Warden of Grünwehr hears it in a wire beside the Great Fir.",
+  "stages": {
+   "10": {
+    "log": "In Grünwehr they say that the forest *leans* when it wants something. Warden Hedda Tann hears it in the wire of the Listener, a thing under moss and ribbons beside the Great Fir, up in the Crowns. Since a week ago last Tuesday it has been humming high, and she says it wants Veit Kern, the ropemaker's son. They are going to lead him out onto soft ground, and sing. I want to see that thing from close by.",
+    "obj": "Look at the Listener, in the Crowns beside the Great Fir",
+    "mark": [
+     {
+      "prop": "gw_winch",
+      "on": "gruenwehr_up"
+     }
+    ]
+   },
+   "20": {
+    "log": "The Listener is a machine. Under the moss it says: STATE FORESTRY OFFICE, CROWN BRACING, LOAD MONITOR IN STATION 1, AT THE FOOT OF THE TREE. IN CASE OF PERSISTENT ALARM REDUCE LOAD. In the Root Hall, inside the Great Fir, there is a steel door behind roots. Irmgard Faller, who keeps the jars, has got a key to everything. Or one picks the lock.",
+    "obj": "Get into Station 1, behind the roots in the Root Hall",
+    "xp": 60,
+    "mark": [
+     {
+      "prop": "gw_station_door",
+      "on": "gruenwehr_fir"
+     },
+     {
+      "actor": "gw_irmgard",
+      "on": "gruenwehr_fir"
+     }
+    ]
+   },
+   "30": {
+    "log": "Tree 5 is carrying six hundred and forty kilos too much, since eleven days ago, overnight. Tree 5 is the one to the east of the Great Fir, where the Thorns live. I have got the strip of paper on which it says so.",
+    "obj": "Look round on the Thorns' deck for something heavy",
+    "xp": 80,
+    "mark": [
+     {
+      "prop": "gw_gel",
+      "on": "gruenwehr_up"
+     }
+    ]
+   },
+   "40": {
+    "log": "Twelve boxes of stolen blasting gel stand under a tarpaulin behind the Thorn House. Ulrich Dorn is keeping them for the door in the mountain. Nobody has asked for Veit. Somebody has put something down in the wrong place. I can show the Warden the strip. I can have a word with Dorn, and he takes it away quietly. I can push it over the edge at night. Or I say that the forest will know best.",
+    "obj": "Decide what the Warden gets to hear",
+    "mark": [
+     {
+      "actor": "gw_hedda",
+      "on": "gruenwehr_up"
+     },
+     {
+      "actor": "gw_ulrich",
+      "on": "gruenwehr_up"
+     },
+     {
+      "prop": "gw_gel",
+      "on": "gruenwehr_up"
+     }
+    ]
+   },
+   "100": {
+    "log": "Hedda Tann knows now what she has been listening to for thirty-four years, and what it was that leaned in the winter of seventy-one, when it asked for her daughter. It was snow. She has walked down the stairs and bakes bread at the swallowed farm. Maren Lind is Warden, and asks people instead of wires. Veit Kern wants to see the sea.",
+    "xp": 520,
+    "done": true,
+    "do": [
+     "rep_add('roots', 10)",
+     "karma_add(4)",
+     "deed('honour')"
+    ]
+   },
+   "105": {
+    "log": "I showed her the strip, and when she asked about the winter of seventy-one I said that the paper does not go back so far. She knew that it was not true. She has thanked me for it. The Warden of Grünwehr has had the boxes taken down, and she does not ask the forest any more. She asks the long table, and that shouts.",
+    "xp": 480,
+    "done": true,
+    "do": [
+     "rep_add('roots', 10)",
+     "karma_add(4)",
+     "deed('mercy')"
+    ]
+   },
+   "110": {
+    "log": "Dorn's people carried the boxes down in one night, in felt shoes. The wire hums like a cat. Hedda Tann says that the forest has changed its mind, and she has thanked it. Veit Kern is alive. The next time it snows she will stand there again.",
+    "xp": 320,
+    "done": true,
+    "do": [
+     "rep_add('roots', 5)",
+     "karma_add(1)"
+    ]
+   },
+   "120": {
+    "log": "Twelve boxes of blasting gel lie in the moss under tree 5, and nobody knows how they got there, and Ulrich Dorn is not asking. The wire hums like a cat. Hedda Tann says that the forest has changed its mind. The next time it snows she will stand there again.",
+    "xp": 340,
+    "done": true,
+    "do": [
+     "rep_add('roots', 3)",
+     "karma_add(2)"
+    ]
+   },
+   "130": {
+    "log": "They sang, and then they came back, and there was one fewer of them. Two nights later Dorn's people carried the boxes away, and the wire was quiet. In the meadow stands a young fir with a cap on it.",
+    "xp": 120,
+    "done": true,
+    "do": [
+     "karma_add(-10)"
+    ]
+   }
+  }
+ },
+ "gw_jar": {
+  "name": "Sixty-One Jars",
+  "cat": "side",
+  "giver": "Irmgard Faller",
+  "loc": "gruenwehr",
+  "pay": "a handful of oats",
+  "desc": "For each of the sixty-one dead of the grey year there stands a jar with their own seed in the vault of Grünwehr. Number seventeen is missing.",
+  "stages": {
+   "10": {
+    "log": "Irmgard Faller counts the jars in the vault every morning and every evening. For three weeks it has been sixty. Number seventeen is gone: oats, from Genoveva Ill, who was eleven. Nobody from outside gets in there. The keeper thinks that the children know everything. She cannot ask them; they still sit up straight.",
+    "obj": "Find out who has taken the jar. Ask the children in the Crowns, or look round below",
+    "mark": [
+     {
+      "actor": "gw_kuni",
+      "on": "gruenwehr_up"
+     },
+     {
+      "prop": "gw_nb_dresser",
+      "on": "gruenwehr"
+     }
+    ]
+   },
+   "20": {
+    "log": "Old Notburga Ill has got a secret. She lives on the swallowed farm, the one with trees on the roof, and talks to a flowerbed. Genoveva Ill was her sister.",
+    "obj": "Talk to Notburga Ill at the swallowed farm",
+    "xp": 50,
+    "mark": [
+     {
+      "actor": "gw_notburga",
+      "on": "gruenwehr"
+     }
+    ]
+   },
+   "30": {
+    "log": "Notburga has sown her sister's oats: eleven grains, one row. She is eighty-three, and would like to see it just once, and Irmgard's list says *when it is ten out of ten*. All eleven have come up. I can tell Irmgard. I can get spring oats from Maren Lind, fill the jar, and have known nothing. Or I dig it up, because it belongs to everybody.",
+    "obj": "Tell Irmgard, or fill the jar with other oats, or dig up the row",
+    "xp": 60,
+    "mark": [
+     {
+      "actor": "gw_irmgard",
+      "on": "gruenwehr_fir"
+     },
+     {
+      "actor": "gw_maren",
+      "on": "gruenwehr"
+     },
+     {
+      "actor": "gw_notburga",
+      "on": "gruenwehr"
+     }
+    ]
+   },
+   "100": {
+    "log": "Eleven out of eleven. Irmgard Faller has knelt in front of it with her lens, and then she has made a new list: one row each. She comes every morning, and writes down how much it has grown.",
+    "xp": 360,
+    "done": true,
+    "do": [
+     "rep_add('roots', 6)",
+     "karma_add(4)",
+     "deed('charity')",
+     "give('gw_oats')"
+    ]
+   },
+   "110": {
+    "log": "There are sixty-one jars. One of them has got Maren Lind's spring oats in it. Irmgard Faller saw that at the first glance, and has sent word that one should water in the evening.",
+    "xp": 280,
+    "done": true,
+    "do": [
+     "rep_add('roots', 4)",
+     "karma_add(3)",
+     "deed('lie')"
+    ]
+   },
+   "120": {
+    "log": "There are sixty-one jars. In number seventeen lie eleven grains that had sprouted. The bed at the swallowed farm is still being weeded.",
+    "xp": 160,
+    "done": true,
+    "do": [
+     "rep_add('roots', 2)",
+     "karma_add(-3)"
+    ]
+   }
+  }
+ },
+ "gw_three": {
+  "name": "Three Went In",
+  "cat": "side",
+  "giver": "Blasius",
+  "loc": "gruenwehr",
+  "pay": "nothing, or 220 tokens",
+  "desc": "Three surveyors of the Directorate wanted to measure the hedge round Grünwehr. That was eleven days ago, on a Thursday.",
+  "stages": {
+   "10": {
+    "log": "Three surveyors went into the Wehr eleven days ago, and have not come out. Between the outer hedge and the inner one lie six chambers, and never are all of them open. What is shut today is open tomorrow or the day after: every morning at five it moves, and after three days it begins again from the beginning. If it shuts me in, I am to sit down. At night foxfire glows on both sides of the gaps. The north-east corner can be reached from the east side, the north-west corner from the west side, and the north from inside the town, each on a different day.",
+    "obj": "Find the three surveyors in the chambers of the hedge",
+    "count": [
+     {
+      "flag": "gw_found1",
+      "n": 1,
+      "text": "The chief, in the north-east"
+     },
+     {
+      "flag": "gw_found2",
+      "n": 1,
+      "text": "One in the north"
+     },
+     {
+      "flag": "gw_found3",
+      "n": 1,
+      "text": "One in the north-west"
+     }
+    ]
+   },
+   "20": {
+    "log": "All three of them are found, and one is alive. Each of them had a third of a drawing. Put together it is the timetable of the hedge. Blasius at his bench ought to see it. Whoever has it can come to Grünwehr on the right day, and bring saws.",
+    "obj": "Get the third sheet from Jonas Abel, and decide about the map. Blasius sits outside, to the south-east",
+    "xp": 90,
+    "mark": [
+     {
+      "actor": "gw_blasius",
+      "on": "gruenwehr"
+     },
+     {
+      "actor": "gw_jonas",
+      "on": "gruenwehr"
+     }
+    ]
+   },
+   "100": {
+    "log": "Blasius has eaten the map. It took him some time, since it was good paper. Jonas Abel has gone home, and will say that it was foggy.",
+    "xp": 380,
+    "done": true,
+    "do": [
+     "rep_add('roots', 8)",
+     "karma_add(2)"
+    ]
+   },
+   "110": {
+    "log": "Jonas Abel has taken the map back to the Directorate. I have got two hundred and twenty tokens for it. They will only put up a fence, he said, and it was a question.",
+    "xp": 220,
+    "done": true,
+    "do": [
+     "rep_add('directorate', 8)",
+     "rep_add('roots', -15)",
+     "karma_add(-5)",
+     "deed('greed')"
+    ]
+   },
+   "120": {
+    "log": "I burned the map. Blasius watched. The hedge creaked, and that was surely the wind.",
+    "xp": 360,
+    "done": true,
+    "do": [
+     "rep_add('roots', 5)",
+     "karma_add(3)"
+    ]
+   }
+  }
+ },
+ "gw_burner": {
+  "name": "Nine Days Awake",
+  "cat": "side",
+  "giver": "Landolin Grub",
+  "loc": "gruenwehr",
+  "pay": "110 tokens and charcoal",
+  "desc": "A charcoal clamp wants watching for ten days and ten nights. Landolin Grub has done nine of them. His brother used to have the nights.",
+  "stages": {
+   "10": {
+    "log": "Landolin Grub, charcoal burner outside the hedge of Grünwehr, has not slept for nine days. I have taken on the last night. White smoke is water, brown is tar: leave it. Blue is bad: shut it with earth, at once. If it sinks in: sods, fast. Never water. Something comes to the barrels at night, and does not like fire.",
+    "obj": "Watch the charcoal clamp for a night, from eight in the evening",
+    "mark": [
+     {
+      "prop": "gw_kiln",
+      "on": "gruenwehr"
+     }
+    ]
+   },
+   "20": {
+    "log": "It is light. The smoke stands straight up over the clearing.",
+    "obj": "Show Landolin his clamp",
+    "xp": 60,
+    "mark": [
+     {
+      "actor": "gw_landolin",
+      "on": "gruenwehr"
+     }
+    ]
+   },
+   "100": {
+    "log": "It rings. Landolin slept until nine, and it rings. I have got his brother's half.",
+    "xp": 320,
+    "done": true,
+    "do": [
+     "karma_add(2)",
+     "rep_add('roots', 2)"
+    ]
+   },
+   "110": {
+    "log": "Half of it is charcoal, and half of it is a hole. Landolin has slept, and had a dream, and says that it was worth it.",
+    "xp": 180,
+    "done": true,
+    "do": [
+     "karma_add(1)"
+    ]
+   }
+  }
+ }
+}
