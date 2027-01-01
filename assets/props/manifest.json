@@ -1476,27 +1476,51 @@
 },
 "chair": {
 "anchor": [
-44.0,
-72.0
+45.67,
+71.67
 ],
 "size": [
 1,
 1
 ],
 "height": 1.0,
-"s": 2
+"s": 3
+},
+"chair_back": {
+"anchor": [
+46.33,
+59.0
+],
+"size": [
+1,
+1
+],
+"height": 1.0,
+"s": 3
 },
 "chair_r": {
 "anchor": [
-45.0,
-72.0
+45.33,
+71.67
 ],
 "size": [
 1,
 1
 ],
 "height": 1.0,
-"s": 2
+"s": 3
+},
+"chair_r_back": {
+"anchor": [
+44.33,
+59.0
+],
+"size": [
+1,
+1
+],
+"height": 1.0,
+"s": 3
 },
 "cl_alp_a_x": {
 "anchor": [
@@ -15197,10 +15221,34 @@
 "height": 1.32,
 "s": 3
 },
+"rg_chair_back": {
+"anchor": [
+49.67,
+79.0
+],
+"size": [
+1,
+1
+],
+"height": 1.32,
+"s": 3
+},
 "rg_chair_chief": {
 "anchor": [
 49.33,
 116.67
+],
+"size": [
+1,
+1
+],
+"height": 1.78,
+"s": 3
+},
+"rg_chair_chief_back": {
+"anchor": [
+49.67,
+103.0
 ],
 "size": [
 1,
@@ -15221,10 +15269,34 @@
 "height": 1.78,
 "s": 3
 },
+"rg_chair_chief_r_back": {
+"anchor": [
+50.33,
+103.0
+],
+"size": [
+1,
+1
+],
+"height": 1.78,
+"s": 3
+},
 "rg_chair_r": {
 "anchor": [
 50.0,
 93.33
+],
+"size": [
+1,
+1
+],
+"height": 1.32,
+"s": 3
+},
+"rg_chair_r_back": {
+"anchor": [
+50.67,
+78.67
 ],
 "size": [
 1,

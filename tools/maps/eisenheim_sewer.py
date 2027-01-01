@@ -82,7 +82,7 @@ def build():
     m.prop("stove", 26, 8, name="Stove", desc="Its pipe goes up into the brick and comes out, she says, in somebody else's chimney. Forty years and nobody has asked why their kitchen is warm.")
     m.prop("shelf", 28, 8, name="Flow books", text="DRAINS OF EISENHEIM, FLOW BOOK\nForty-one volumes. Twice a day, every day, in the same upright hand.\n\nThe last page:\n14 Oct. 03:17. Pump stopped. Steps overhead, in pairs, from the square to the pump house. One hundred and five pairs and one over. One voice, humming. None came back.\n14 Oct. 06:00. Level plus 2.\n14 Oct. 18:00. Level plus 5. Nobody has pulled a chain all day.", use=["set_flag('sew_read_flow')"])
     m.prop("table", 25, 11, name="Table"); m.prop("w_lantern_t", 25, 12, light=OIL, solid=False, name="Lantern", desc="Trimmed, filled, and turned down as far as it will go.")
-    m.prop("chair", 24, 12, solid=False); m.prop("barrel", 29, 14, name="Rain barrel", desc="A pipe comes down from some roof far above, and drips into a barrel of clear rainwater. A tin cup hangs on a nail. There is no tap on the main in here. Where one was, the pipe has been cut and hammered flat.", use=["give('rainwater', 2)"], once=True, used_text="You leave her the rest.")
+    m.prop("chair", 24, 11, solid=False); m.prop("barrel", 29, 14, name="Rain barrel", desc="A pipe comes down from some roof far above, and drips into a barrel of clear rainwater. A tin cup hangs on a nail. There is no tap on the main in here. Where one was, the pipe has been cut and hammered flat.", use=["give('rainwater', 2)"], once=True, used_text="You leave her the rest.")
     m.prop("f_tool_cabinet", 29, 10, r=1, name="Tool cabinet", container={"items": [["machine_oil", 1], ["wire", 2]], "loot": "toolbox", "lock": 30}, use=["set_flag('sew_robbed')", "karma_add(-1)"])
     m.prop("w_lantern", 19, 13, light=CANDLE, solid=False, name="Lantern")
     m.zone("sew_post", 19, 8, 11, 7, name="The warden's post", indoor=True)
@@ -132,7 +132,7 @@ def build():
     m.door(51, 23, "metal", name="Sluice chamber")
     m.prop("sw_sluice", 52, 20, solid=True, **gate("sew_sluice_e", "East"))
     m.prop("lamp_bunker", 56, 22, light=DEAD, name="Drain lamp"); m.prop("f_lockers_red", 56, 20, r=1, name="Locker", container={"loot": "locker"}) ; m.prop("sw_litter_a", 53, 25); m.prop("sw_sludge_a", 52, 22)
-    m.prop("chair", 55, 25, solid=False, name="Chair", desc="Facing the gate. The seat is dusty and the arms are not.")
+    m.prop("chair", 55, 25, solid=False, face="-y", name="Chair", desc="Facing the gate. The seat is dusty and the arms are not.")
 
     # ---------------- shaft under the workshop
     m.prop("ladder_up", 45, 32, id="sew_hatch", name="Ladder to the workshop", desc="A short ladder to an iron hatch with a bolt on this side.", use=["set_flag('sew_hatch_open')", "sfx('door_metal')", "goto_map('eisenheim', 'from_workshop')"])

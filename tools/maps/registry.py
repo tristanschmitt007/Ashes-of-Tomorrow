@@ -117,9 +117,9 @@ def registry():
     # ---- the Session Hall
     for i in range(12): m.prop("rg_chair", 17 + i, 5, name="A chair of the Committee", desc=("CHAIR. DR. W. ADELUNG. The leather is worn. Nobody has ever sat in it." if i == 5 else "An empty chair behind a microphone. The microphone is breathing."))
     for i in range(4): m.prop("rg_table", 17 + i * 3, 6, name="The Committee's table", desc="Twelve microphones, twelve blotters, twelve sharpened pencils.", light=dict(WARM, r=4.4, e=.8, z=1.3, always=True))
-    m.prop("rg_chair_chief", 12, 9, 1, id="reg_chair", name="The thirteenth chair", dialogue="a38_hearing", desc="A high-backed chair at the head of the room, with a small brass plate: PRESIDING.", light=dict(WARM, r=3.6, always=True))
+    m.prop("rg_chair_chief", 12, 9, 1, face="+x", id="reg_chair", name="The thirteenth chair", dialogue="a38_hearing", desc="A high-backed chair at the head of the room, with a small brass plate: PRESIDING.", light=dict(WARM, r=3.6, always=True))
     m.prop("rg_clerk", 31, 9, id="reg_clerk", name="The clerk's desk", desc="A green screen, three round sockets, and a telephone with its receiver off the hook. Somebody at the other end is listening.", light=dict(GLOW_GREEN))
-    for x in (17, 20, 25, 28): m.prop("bench", x, 12, name="Gallery", desc="Benches for the public. There has never been any.")
+    for x in (17, 20, 25, 28): m.prop("bench", x, 12, view=True, name="Gallery", desc="Benches for the public. There has never been any.")
     for x, y in ((10, 3), (35, 3), (10, 15), (35, 15)): m.prop("lamp_floor", x, y, light=dict(WARM, r=5.5))
     for x in (18, 27): m.light(x, 10, color="#ffd9a0", r=7, e=.7, flicker=.02, z=2.6)
     ush = {"if": "num('reg_end') == 0 or num('reg_end') == 7"}
@@ -141,6 +141,7 @@ def registry():
     after("num('reg_end') == 9", ("reg_scrapper", 21, 63, 2, G("reg_g91", "Scrap King Foreman")), ("reg_scrapper", 24, 57, 4, G("reg_g92", "Scrap King Hauler")), ("reg_scrapper", 18, 51, 4, G("reg_g93", "Scrap King Hauler")), ("reg_scrapper", 27, 50, 0, G("reg_g94", "Scrap King Hauler")))
     # ---- spawns
     m.spawn("default", 22, 69); m.spawn("chair", 14, 9); m.spawn("hall", 22, 47)
+    m.seats((16, 39), name="Chair"); m.seats((27, 37), (31, 8), prop="rg_chair", name="Clerk's chair")
     return m.save()
 
 if __name__ == "__main__":

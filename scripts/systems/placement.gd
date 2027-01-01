@@ -124,7 +124,7 @@ static func _own(pd: Dictionary) -> bool:
 		if pd.has(k): return true
 	var id := String(pd.get("id", ""))
 	if id == "": return false
-	return not ((id.begins_with("p") or id.begins_with("g")) and id.substr(1).is_valid_int())
+	return not (((id.begins_with("p") or id.begins_with("g")) and id.substr(1).is_valid_int()) or (id.begins_with("ol") and id.substr(2).is_valid_int()))       # "ol12": what Outland scattered
 
 static func _grid(def: Dictionary) -> Grid:
 	var g := Grid.new()

@@ -187,7 +187,8 @@
   {"prop": "sack_pile", "x": 20, "y": 34, "container": {"items": [["bandage", 2], ["ammo_9mm", [5, 9]], ["canned_food", 1], ["coin", [4, 10]]]}, "name": "Gnawed satchel", "id": "p78"},
   {"prop": "elevator", "x": 5, "y": 27, "id": "e2_lift_b1", "see_through": true, "name": "Service lift", "desc": "SERVICE LIFT. EXPRESS B1 / B3. NO STOP AT REGISTRY.", "req": "flag('e2_lift_on')", "req_fail": "The cage is dark and the call button is dead. A plate reads: SERVICE LIFT. CALL FROM B3 ONLY.", "use": ["say('The cage drops through the dark with a long, patient groan.', 'info')", "sfx('door_blast')", "goto_map('e2_b3', 'from_lift')"]},
   {"prop": "lamp_bunker", "x": 9, "y": 30, "light": {"color": "#ff5a40", "r": 4.5, "e": 0.55, "flicker": 0.25, "z": 2.2}, "id": "p80"},
-  {"prop": "fuse_box", "x": 4, "y": 25, "name": "Lift fuse box", "desc": "The fuses are good. The supply comes from below.", "id": "p81"}
+  {"prop": "fuse_box", "x": 4, "y": 25, "name": "Lift fuse box", "desc": "The fuses are good. The supply comes from below.", "id": "p81"},
+  {"prop": "chair", "x": 22, "y": 18, "solid": false, "name": "Chair", "id": "p82"}
  ],
  "actors": [
   {"tpl": "e2_rat", "x": 8, "y": 21, "id": "e2_rat_w1", "wander": 1},

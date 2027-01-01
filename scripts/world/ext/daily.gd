@@ -39,6 +39,7 @@ static var _data: Dictionary = {}
 static var _talks: Array = []
 static var _read := false
 
+const Facing = preload("res://scripts/systems/facing.gd")
 var map
 var benches: Array = []                 # props to sit on, and to sleep in (looked up once: a wide map has thousands of props)
 var beds: Array = []
@@ -245,10 +246,17 @@ func bench_seats(pr: Dictionary, to := Vector2.INF) -> Array:
 	if pd.has("r") and int(pd["r"]) % 2 == 1 and not kind.ends_with("_r"): kind += "_r"
 	var sz: Vector2i = pr["size"]
 	var mid := Vector2(float(pd["x"]) + sz.x * 0.5, float(pd["y"]) + sz.y * 0.5)
-	if kind.begins_with("chair") or kind == "wh_bollard": return [{"at": mid, "face": 0 if kind.ends_with("_r") else 2, "low": false, "by": null}]
+	if Facing.is_seat(kind):                 # whoever sits on a chair looks where the chair looks: at the table (scripts/systems/facing.gd)
+		var code := Facing.code_of(map._prop_sprite_name(pd))
+		return [{"at": mid + map.seat_push(pd), "face": {"+x": 0, "+y": 2, "-x": 4, "-y": 6}.get(code, 2), "low": false, "by": null}]
+	if kind == "wh_bollard": return [{"at": mid, "face": 2, "low": false, "by": null}]
 	var along := Vector2(1, 0) if sz.x >= sz.y else Vector2(0, 1)
 	var front := Vector2(0, 1) if sz.x >= sz.y else Vector2(1, 0)
-	if to != Vector2.INF and front.dot(to - mid) < 0.0: front = -front
+	var tb: Array = map.seat_of(pd, sz) if Facing.is_bench(kind) and not pd.has("view") else ["", 0.0]
+	if tb[0] != "" and to == Vector2.INF:                     # at a table one looks at the table
+		front = Vector2(Facing.DIRS[tb[0]])
+		mid += map.seat_push(pd, sz)
+	elif to != Vector2.INF and front.dot(to - mid) < 0.0: front = -front
 	elif to == Vector2.INF and not _open(mid + front): front = -front
 	var fc := posmod(int(round(front.angle() / (PI / 4.0))), 8)
 	return [{"at": mid - along * 0.48 + front * 0.06, "face": fc, "low": false, "by": null}, {"at": mid + along * 0.48 + front * 0.06, "face": fc, "low": false, "by": null}]

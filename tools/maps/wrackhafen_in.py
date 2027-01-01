@@ -44,7 +44,7 @@ def atlas():
     for x, y in ((18, 27), (30, 27)): P("bench", x, y, name="Bench", lint=False, desc="Out of the lifeboat.")
     P("fire_barrel", 20, 28, name="Fire barrel"); P("ladder_up", 43, 8, name="Ladder to the bulwark", desc="Up there one can read things out, and be heard in the whole town. It is not often done.")
     # the harbour office
-    P("f_desk_metal", 54, 8, name="Swantje Petersen's desk", desc="Three telephones. None of them has a wire. They stop people from sitting on the edge."); P("chair", 54, 10, solid=False, id="wh_chair", name="The chair", desc="It costs twelve tokens. It's a fair price."); P("chair", 56, 10, solid=False, name="The other chair")
+    P("f_desk_metal", 54, 8, name="Swantje Petersen's desk", desc="Three telephones. None of them has a wire. They stop people from sitting on the edge."); P("chair", 54, 10, solid=False, id="wh_chair", name="The chair", desc="It costs twelve tokens. It's a fair price."); P("chair", 55, 10, solid=False, name="The other chair")
     P("rg_drawers", 50, 5, name="Files", desc="FOUND. FOUND. FOUND. MARLIN, and that is a drawer of its own."); P("safe", 60, 5, name="Safe", desc="Her father's. Open, and empty, and dusted. She does her hiding elsewhere."); P("shelf", 58, 5, name="Log books", desc="The Atlas's own. The last entry is: a noise amidships."); P("f_sideboard", 54, 5, name="Sideboard", desc="A hat, a bell rope, a photograph of a man who is looking past the camera at a light."); P("lamp_floor", 60, 12, name="Lamp", light=OIL); P("lamp_floor", 49, 9, name="Lamp", light=OIL)
     m.container("f_tool_cabinet", 49, 7, r=1, items=[["coin", [20, 45]], ["val_watch", 1]], lock=55, name="Petty cash", use=["karma_add(-1)", "add_num('wh_thefts', 1)", say("Petty cash, it says. It isn't all that petty.", "dim")])
     P("bed", 64, 5, name="A narrow bed", desc="Her father's. She has never bought a wider one."); P("f_wardrobe", 67, 5, name="Wardrobe"); P("w_lantern", 67, 11, name="Lamp", light=OIL)
@@ -96,6 +96,7 @@ def oriole():
     for x in (44, 54): P("w_lantern", x, 9, name="Lamp", light=BRASS, solid=False)
     # the bridge
     P("wh_helm", 64, 7, 0, name="The wheel", desc="West-north-west, it says, and then there was something in the way. She dusts it at six."); P("desk_terminal", 62, 5, name="Radio", desc="Here is the Oriole, says a slip beside it. We are delayed. It was sent eleven thousand times and then the battery was needed for the lamps."); P("rg_ledger", 66, 5, name="Log", desc="21:00. Delayed. 21:00. Delayed. It fills nine volumes. The handwriting gets better."); P("lamp_floor", 68, 13, name="Lamp", light=BRASS); P("radio_set", 68, 5, name="Whistle cord", desc="A brass handle on a chain. She has polished it, and never pulled it."); P("bench", 64, 13, name="Pilot's bench", lint=False)
+    P("chair", 62, 6, solid=False, name="Chair")
     A = lambda t, x, y, f=2, id=None, **kw: m.actor(t, x, y, id=id or t, face=f, **kw)
     A("wh_dorothee", 34, 6, 2); A("wh_feldt", 24, 11, 2, **{"if": "quest('wh_ferry') != 110"})
     ROUND = [[7, 9], [11, 9], [15, 9], [19, 9], [23, 9], [27, 9], [7, 14], [11, 14], [15, 14], [18, 14]]

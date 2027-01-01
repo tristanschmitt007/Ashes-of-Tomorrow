@@ -54,9 +54,10 @@ O = m.kit("k_orbit", 40, 42, id="mn_orbit", name="Deck Zero", enter=[say("Orbit 
 def P(pid_, x, z, r=0, **kw): a, b = T(x, z); return m.prop(pid_, a, b, r, **kw)
 def C(pid_, x, z, r=0, **kw): a, b = T(x, z); return m.container(pid_, a, b, r=r, **kw)
 P("campfire", 10, -1, id="mn_fire", name="Deck fire", desc="Parquet from the third floor. It burns with a small blue edge.")
-for x, z, r in ((9, -4, 0), (9, 2, 0), (6, -1, 1), (13, -1, 1)): P("bench", x, z, r, solid=False, name="Bench", desc="From the plaza. They have been put back once, and then taken again.")
+for x, z, r in ((10, -3, 0), (10, 1, 0), (8, -1, 1), (12, -1, 1)): P("bench", x, z, r, solid=False, name="Bench", desc="From the plaza. They have been put back once, and then taken again.")
 P("w_camper_bus", 14, 7, 1, name="Prill's camper", desc="No wheels, curtains, a clock in the window. The clock is stopped; he likes the look of it.")
 P("f_desk_metal", 20, 4, name="Prill's desk", desc="An adding machine without paper, a book, nine years of a single sum."); C("safe", 23, 2, lint=False, lock=60, items=[["coin", [60, 110]], ["val_silver", 1]], name="Prill's safe", desc="It came out of the second floor. It took eleven people and two said sorry to the stairs. It stands where their backs gave out.", use=["karma_add(-3)", say("It's the wages of fourteen people who are asleep or at work.", "dim")])
+P("chair", 21, 5, solid=False, name="Prill's chair")
 P("market_stall", 9, -12, name="Dora's store", desc="Everything in the city that fits through a door."); P("stove", 13, -11, lint=False, name="Cooking place", desc="A stove from a show kitchen. The price is still on it."); P("cooking_pot", 14, -9) if "cooking_pot" in maplib.PROPS else None
 P("f_table_trestle", 16, -9, 1, name="Mess table", desc="A door on two trestles. The door says MANAGING DIRECTOR."); P("chair", 16, -8, solid=False); P("chair", 17, -10, solid=False)
 for x, z in ((20, -11), (23, -11), (20, -8), (23, -8)): P("bunk", x - 1, z, name="Bunk", desc="A conference table with a mattress on it. Very solid, and it sleeps six.")
@@ -79,7 +80,7 @@ for kid, x, y, zid, name in (("k_meridian", 104, 52, "mn_meridian", "Meridian Ho
 for x, y, t in ((98, 65, "MERIDIAN HOUSE. Forty-one firms on fourteen floors. Somebody has polished the plate as far up as one can reach."), (137, 65, "VESPER INSURANCE. WE THINK OF EVERYTHING."), (177, 65, "BEACON TOWER. VISITORS PLEASE WAIT TO BE CALLED.")): m.prop("sign_post", x, y, name="Brass plate", desc=t)
 for x in (92, 112, 131, 152, 170, 200): m.prop("g_planter", x, 65) if "g_planter" in maplib.PROPS else m.prop("bush_juniper_low", x, 65)
 # the visitors' bench
-m.prop("bench", 191, 63, id="mn_bench", solid=False, name="Visitors' bench", desc="Eleven days have not made it any softer.")
+m.prop("bench", 191, 62, id="mn_bench", solid=False, name="Visitors' bench", desc="Eleven days have not made it any softer.")
 for i in range(5): m.prop("fence_chain", 190 + i, 65, name="Chain", desc="A brass hook, a card. VISITORS WILL BE CALLED.")
 m.prop("w_newsbox", 189, 66, name="News box", text="MERKUR\nThursday morning, 6 November 2073\n\nNO CAUSE FOR CONCERN, SAYS MINISTER\n\nVESPER GIVES ITS STAFF A FUTURE: the whole house insured for Morgenrot, \"as a small thank you\". Gathering this evening in the canteen, wine is being provided.\n\nWeather: none expected.")
 
@@ -207,13 +208,13 @@ CH = [(p["x"], p["y"]) for p in AG["things"] if p["prop"] == "chair"]; BD = [(p[
 e = DAYS["mn_ernst"]; home = [[6.5, "seat", *CH[1]], [22, "sleep", *BD[0]]]; e2 = [x for x in e["flag('mn_paid')"] if x[0] < 17] + [[17.1, "stroll", ax + 9, ay + 14, 2], [17.97, "seat", *CH[1]], [22, "sleep", *BD[0]]]
 DAYS["mn_ernst"] = {"flag('mn_ernst_home')": home, "flag('mn_paid')": e2, "day() % 7 == 0": e["day() % 7 == 0"], "": e[""]}
 DAYS["mn_agathe"] = [[6.5, "post"], [17.9, "seat", *CH[0]], [20, "post"], [22.3, "sleep", *BD[1]]]
-DAYS["mn_mila"] = {"flag('mn_mila_free')": [[6, "stand", 50, 65, 3], [12, "fire", *T(10, -1)], [13, "stand", 50, 65, 3], [19, "fire", *T(10, -1)], [22, "sleep", *T(19, -11)]], "": [[0, "seat", 191, 63]]}
+DAYS["mn_mila"] = {"flag('mn_mila_free')": [[6, "stand", 50, 65, 3], [12, "fire", *T(10, -1)], [13, "stand", 50, 65, 3], [19, "fire", *T(10, -1)], [22, "sleep", *T(19, -11)]], "": [[0, "seat", 191, 62]]}
 DAYS["mn_tick"] = {"flag('mn_mila_free')": [[6, "post"], [12, "fire", *T(10, -1)], [13, "post"], [19, "fire", *T(10, -1)], [21, "sleep", *T(22, -11)]], "": [[5, "post"], [23, "sleep", *T(22, -11)]]}
 DAYS["mn_commissionaire"] = {"flag('mn_taxi')": [[0, "stand", 186, 68, 2]], "": [[0, "post"]]}
 DAYS["mn_prill"] = [[6, "post"], [19.6, "fire", *T(10, -1)], [22, "sleep", *T(19, -8)]]; DAYS["mn_dora"] = [[5.5, "post"], [21, "fire", *T(10, -1)], [22.5, "sleep", *T(22, -8)]]
 DAYS["mn_asch"] = [[7, "post"], [7.55, "stand", 92, 82, 0], [8.2, "post"], [16.9, "stand", 90, 78, 7], [19.7, "post"], [23.5, "sleep", *T(10, -1)]]
 DAYS["mn_ewald"] = [[7, "post"], [18, "fire", *T(10, -1)], [22, "sleep", *T(10, -1)]]
-for i in range(1, 7): DAYS["mn_folk%d" % i] = [[round(6.5 + i * .05, 2), "post"], [12, "seat", *T(9 + i % 2, -4)] if i < 3 else [12, "stroll", *T(14, 1), 3], [13, "post"], [round(18.5 + i * .1, 2), "fire", *T(10, -1)], [round(22 + i * .1, 2), "sleep", *T(10, -1)]]
+for i in range(1, 7): DAYS["mn_folk%d" % i] = [[round(6.5 + i * .05, 2), "post"], [12, "seat", *T(10 + i % 2, -3)] if i < 3 else [12, "stroll", *T(14, 1), 3], [13, "post"], [round(18.5 + i * .1, 2), "fire", *T(10, -1)], [round(22 + i * .1, 2), "sleep", *T(10, -1)]]
 maplib.daily("meridian_quarter", DAYS)
 
 # ---------------------------------------------------------------- ways in and out
@@ -225,4 +226,5 @@ m.trigger("mn_t_sick", 43, 112, 3, 16, [say("Somebody coughs. It comes from nine
 if "--ascii" in sys.argv:
     b = m.blocked(); at = {(a["x"], a["y"]): "@" for a in m.actors}
     for j in range(0, H, 1): print("%3d %s" % (j, "".join(at.get((i, j), "#" if b[j][i] else {"asphalt": "=", "concrete_cracked": "-", "gravel": ":", "grass_lush": "'", "cobble": "o"}.get(m.fl[j][i], " ")) for i in range(W))))
+m.seats((152, 87), (31, 143), name="Chair")
 m.save()

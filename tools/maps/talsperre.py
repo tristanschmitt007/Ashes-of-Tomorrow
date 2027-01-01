@@ -84,7 +84,7 @@ for g, x in GATES.items():
     light(x - 2, 62, "#ffb060", 4, .8, .03, 2.2)
 m.prop("ts_control", 93, 50, id="kw_house", name="Control house", desc="A ground floor of concrete, and on top of it a room of glass. Somebody is standing up there with their back to you, looking at the lake.", to="map:kaltwasser_wall:control", lit={})
 light(100, 58, "#ffd08a", 7, 1.0, .0, 3.0, always=False); light(104, 54, "#b8ffd0", 5, .6, .0, 5.0)
-m.prop("notice_board", 95, 59, name="Notice board", dialogue="kw_board", id="kw_board"); m.prop("bench", 103, 59, name="Bench", desc="It faces the lake. On the other side there is a better view, and nobody has ever put a bench there.")
+m.prop("notice_board", 95, 59, name="Notice board", dialogue="kw_board", id="kw_board"); m.prop("bench", 103, 59, view=True, name="Bench", desc="It faces the lake. On the other side there is a better view, and nobody has ever put a bench there.")
 m.prop("sign_post", 112, 59, name="Lake gauge", dialogue="kw_gauge", id="kw_gauge")
 m.prop("dr_bench_x", 78, 64, name="Tool bench", desc="A grease gun, a hammer with a brass head, a tin of tea. Everything has its outline painted under it."); m.prop("w_toolbox", 76, 64, name="Toolbox", solid=True)
 m.prop("crate", 146, 64, name="Grit", desc="Ashes and gravel, for the ice."); m.prop("crate", 147, 64, name="Grit", desc="Ashes and gravel, for the ice."); m.prop("barrel", 56, 64, name="Tar", desc="For the joints. They are done every summer, all of them, on one's knees.")
@@ -97,11 +97,11 @@ def house(kid, x, y, id, name, enter=None, lit=LIT):
     q = KIT[kid]["inner"][0]; light(x + q[0] + q[2] // 2, y + q[1] + q[3] // 2, "#ffc27a", 7, .95, .04, 2.2); return S
 BED = dict(name="Bed", desc="Grey blankets, tucked in so hard that one could drop a coin on them.")
 S = house("k_alder_s", 5, 61, "kw_ottla", "The Warden's house", [say("One chair at the table, one cup, one hook by the door. The radio is on, very low. It is only playing the hum.")]); P, C = S["P"], S["C"]
-P("bed", 2, 2, **BED); P("rg_chair", 6, 4, name="Chair", desc="Turned to the window. From here one sees the whole crest, and the lake behind it.", solid=False); P("table", 7, 5, name="Table", desc="Bread, a knife, six pencils of the same length."); P("shelf", 10, 2, name="Shelf", desc="Six log books with the same green back. The first one isn't there. It has left a gap, and the others lean into it.", id="kw_shelf")
-P("desk", 5, 2, name="The Warden's desk", dialogue="kw_drawer", id="kw_drawer"); C("footlocker", 2, 7, loot="kw_house", name="Chest", use=THEFT); P("w_barrel_stove", 11, 7, name="Stove")
+P("bed", 2, 5, **BED); P("rg_chair", 6, 5, name="Chair", desc="The only one in the house. It goes from the desk to the table and back, and there's a track in the boards. From here one sees the whole crest, and the lake behind it.", solid=False); P("table", 7, 5, name="Table", desc="Bread, a knife, six pencils of the same length."); P("shelf", 10, 2, name="Shelf", desc="Six log books with the same green back. The first one isn't there. It has left a gap, and the others lean into it.", id="kw_shelf")
+P("desk", 5, 2, lint=False, name="The Warden's desk", dialogue="kw_drawer", id="kw_drawer"); C("footlocker", 2, 7, loot="kw_house", name="Chest", use=THEFT); P("w_barrel_stove", 11, 7, name="Stove")
 S = house("k_alder_s", 5, 79, "kw_crew", "The crew house", [say("Four beds and five names on the door. They take it in turns.")]); P, C = S["P"], S["C"]
-for a in (2, 4, 6): P("bunk", a, 2, **BED)
-P("table", 7, 6, name="Table", desc="Cards. The joker is missing, and somebody has drawn one on a beer mat: it's the Warden."); P("chair", 6, 6, solid=False); P("chair", 9, 6, 1, solid=False); C("locker", 10, 2, loot="kw_house", name="Locker", use=THEFT); C("f_locker_green", 11, 2, loot="kw_house", lock=30, name="Locker", use=THEFT); P("stove", 2, 7, name="Stove", desc="Soup, for eleven. It has been the same soup since the autumn.")
+for a, b in ((5, 2), (7, 2), (2, 8)): P("bunk", a, b, **BED)
+P("table", 7, 6, name="Table", desc="Cards. The joker is missing, and somebody has drawn one on a beer mat: it's the Warden."); P("chair", 6, 6, solid=False); P("chair", 9, 6, 1, solid=False); C("locker", 10, 2, loot="kw_house", name="Locker", use=THEFT); C("f_locker_green", 11, 2, loot="kw_house", lock=30, name="Locker", use=THEFT); P("stove", 2, 6, name="Stove", desc="Soup, for eleven. It has been the same soup since the autumn.")
 # the boat house and the landing
 m.kit("wh_tar_s", 24, 42, id="kw_boat", name="Boat house", pave="gravel", lit={"from": 17, "to": 21}); m.prop("bed", 18, 39, **BED); m.prop("wh_nets", 23, 39, name="Nets", desc="Char nets. The mesh is so fine that it looks like breath."); m.container("crate", 28, 39, loot="kw_house", name="Fish box", desc="Smoked char, in newspaper. The newspaper is from 2071.", use=THEFT); light(24, 41, "#ffc27a", 6, .9, .06, 2.0)
 m.prop("dm_row_a_x", 33, 43, name="Urs Gamper's boat", desc="Flat, tarred, and patched with a road sign. NO ENTRY, it says, upside down, under the waterline.", id="kw_rowboat", **{"if": FULL}); m.prop("dm_row_a_x", 30, 44, name="Urs Gamper's boat", desc="It lies on the grass. He has turned it over and painted it. It's the first time that he has seen the bottom of it, he says, and the lake says the same.", **{"if": LOW})
@@ -116,7 +116,7 @@ for y in range(69, 79): m.prop("fence_chain", 30, y, 1); m.prop("fence_chain", 4
 m.fill(30, 68, 14, 12, "gravel"); m.prop("sign_radiation", 29, 74, name="Sign", desc="HIGH VOLTAGE. Under it, in a child's hand: *hello voltage*.") if 0 else None
 # the cable car
 m.fill(34, 85, 10, 8, "concrete_cracked"); m.prop("ts_cable", 35, 85, id="kw_cable", name="Cable car", desc="Two wheels as high as a man, two ropes, and a cabin for eleven. TO THE FOOT: 4 MINUTES.", dialogue="kw_cable", lit={"from": 16.5, "to": 22}); m.prop("ts_cabin_x", 41, 92, solid=False, name="The other cabin", desc="Number 2. It's only used for spare parts.") if 0 else None
-light(39, 91, "#ffd08a", 7, .9, .0, 4.2); m.prop("bench", 34, 93, name="Bench", desc="For those who'd rather think about it first.")
+light(39, 91, "#ffd08a", 7, .9, .0, 4.2); m.prop("bench", 34, 93, view=True, name="Bench", desc="For those who'd rather think about it first.")
 m.prop("grave_marker", 9, 97, name="Grave", desc="ALOIS KEMPF, SECOND WARDEN. *HE SLEPT BADLY.*"); m.prop("grave_marker", 12, 98, name="Grave", desc="MARGRIT SUTER, THIRD WARDEN. *SHE COUNTED.*"); m.prop("grave_marker", 15, 97, name="Grave", desc="JOST AND VRENA SENN, FOURTH AND FIFTH. *IT HELD.*"); m.prop("grave_marker", 6, 96, name="Grave", desc="There's no name on it. Under it, very small: FIRST WARDEN. And below that, scratched with a nail by somebody else, a number: 412.", id="kw_grave1", use=["set_flag('kw_saw_412')", say("There is no name on it. FIRST WARDEN. And under that, scratched with a nail: 412.")])
 
 # ---------------------------------------------------------------- right bank: rock, the tunnel, the Directorate
@@ -130,15 +130,25 @@ m.prop("ts_tunnel", 166, 38, name="Road tunnel", desc="KALTWASSER 1961. Eleven h
 m.exit(172, 41, 7, 1, name="Through the tunnel"); m.spawn("default", 175, 44); light(172, 41, "#ffc070", 7, .9, .05, 5.0); light(178, 41, "#ffc070", 7, .9, .05, 5.0)
 m.fill(160, 41, 40, 1, "gravel"); m.road([(175, 41), (175, 58), (172, 62), (158, 62)], "asphalt", 6); m.road([(176, 60), (190, 66), (194, 76)], "gravel", 3); m.road([(184, 62), (198, 48), (199, 30), (197, 14)], "dirt", 2)
 CAMP = "not flag('kw_ruhl_gone')"
-for i, (x, y) in enumerate(((182, 52), (187, 52), (182, 57), (192, 55))): m.prop("tent", x, y, name="Army tent", desc="Grey canvas, pegged out with a ruler.", **{"if": CAMP})
-for x in range(160, 168, 2): m.prop("sandbags", x, 67, **{"if": CAMP})
-for y in (57, 66): m.prop("sandbags_r", 160, y, name="Sandbags", desc="Laid by people who have been taught how.", **{"if": CAMP}) if y == 57 else None
-m.prop("banner_directorate", 163, 57, name="Banner", desc="The iron hand. It's been starched.", **{"if": CAMP}); m.prop("banner_directorate", 169, 66, name="Banner", **{"if": CAMP})
-m.prop("w_floodlight", 166, 58, name="Floodlight", light=dict(color="#dfe8ff", r=9, e=1.1, flicker=.0, z=2.2), desc="It's pointed at the control house, across a hundred metres of road. It's on all night. It's meant politely.", **{"if": CAMP})
-m.prop("rg_table", 178, 66, name="Map table", desc="Three valleys in three colours. Somebody has written numbers into them: bushels, rifles, hands.", dialogue="kw_table", id="kw_table", **{"if": CAMP}); m.prop("campfire", 186, 62, name="Camp fire", **{"if": CAMP}); m.prop("w_tow_truck", 186, 74, name="Army truck", desc="It got as far as this. Twelve mules pulled it.", **{"if": CAMP})
-m.container("w_ammo_box", 180, 60, loot="kw_army", lock=45, name="Ammunition", desc="PROPERTY OF THE IRON DIRECTORATE. Counted daily.", use=["set_hostile('kw_iron')", say("\"Hey!\"", "bad")], **{"if": CAMP}); m.container("crate", 181, 62, loot="kw_army2", name="Rations", use=["set_hostile('kw_iron')", say("\"Hey!\"", "bad")], **{"if": CAMP}); m.prop("crate_large", 179, 62, name="Cement", desc="Sixty sacks, and it's the good sort. One doesn't bring that along for a visit.", **{"if": CAMP}); m.prop("crate_large", 178, 62, name="Cement", **{"if": CAMP})
-m.prop("fire_barrel", 165, 65, name="Fire barrel", **{"if": CAMP}); m.prop("ts_pylon_x", 196, 88, name="Pylon", desc="The line to the Steintal goes off from here, over the ridge.")
-m.prop("w_wreck_sedan", 164, 78, name="Car", desc="Somebody drove it as far as the edge and then thought better of it."); m.prop("bench", 170, 97, name="Bench", desc="It looks at the wall. Somebody has carved into the back: SHE IS BIGGER THAN US, B. R."); m.prop("bench", 180, 97, name="Bench", desc="TO SIT HERE IS FREE OF CHARGE. KRAFTWERKE KALTWASSER AG, 1936.")
+# the camp is laid out with a ruler: a row of tents, before them the fire with its benches, and by the track the truck with what has come off it
+m.fill(181, 50, 15, 9, "dirt"); m.patches("gravel", 7, 1, 2, rect=(181, 50, 15, 9), only=["dirt"])
+m.fill(182, 60, 16, 5, "dirt"); m.patches("gravel", 9, 1, 2.2, rect=(182, 60, 16, 5), only=["dirt"]); m.fill(176, 65, 8, 5, "gravel"); m.patches("dirt", 4, 1, 2, rect=(176, 65, 8, 5), only=["gravel"])
+for y in range(40, 80):                                     # nothing wild in the camp, on the road or in front of the tunnel
+    for x in range(160, 203): m.keep.add((x, y))
+for y in range(80, 96):                                     # (and no fir stands between the map table and whoever looks)
+    for x in range(176, 203): m.keep.add((x, y))
+for x in (182, 185, 188, 191): m.prop("tent", x, 50, name="Army tent", desc="Grey canvas, pegged out with a ruler.", **{"if": CAMP})
+for x, y, r in ((187, 53, 0), (185, 55, 1), (189, 55, 1)): m.prop("bench", x, y, r, name="Bench", solid=False, desc="A plank on two ammunition boxes.", **{"if": CAMP})
+m.prop("cooking_pot", 191, 56, name="Field kitchen", desc="Barley. It's Tuesday.", **{"if": CAMP})
+# the post on the road: two arms of sandbags with a gap between them
+for y in (58, 64): m.prop("sandbags_r", 161, y, name="Sandbags", desc="Laid by people who have been taught how.", **{"if": CAMP})
+m.prop("sandbags", 162, 59, name="Sandbags", **{"if": CAMP}); m.prop("sandbags", 162, 65, name="Sandbags", **{"if": CAMP})
+m.prop("banner_directorate", 163, 57, name="Banner", desc="The iron hand. It's been starched.", **{"if": CAMP}); m.prop("banner_directorate", 163, 66, name="Banner", **{"if": CAMP})
+m.prop("w_floodlight", 165, 58, name="Floodlight", light=dict(color="#dfe8ff", r=9, e=1.1, flicker=.0, z=2.2), desc="It's pointed at the control house, across a hundred metres of road. It's on all night. It's meant politely.", **{"if": CAMP})
+m.seats((178, 66), (180, 68), prop="rg_chair", name="Field chair", **{"if": CAMP}); m.prop("banner_directorate", 182, 67, name="Banner", **{"if": CAMP}); m.prop("rg_table", 178, 67, name="Map table", desc="Three valleys in three colours. Somebody has written numbers into them: bushels, rifles, hands.", dialogue="kw_table", id="kw_table", **{"if": CAMP}); m.prop("campfire", 187, 55, name="Camp fire", **{"if": CAMP}); m.prop("w_tow_truck", 190, 61, name="Army truck", desc="It got as far as this. Twelve mules pulled it.", **{"if": CAMP})
+m.container("w_ammo_box", 187, 62, loot="kw_army", lock=45, name="Ammunition", desc="PROPERTY OF THE IRON DIRECTORATE. Counted daily.", use=["set_hostile('kw_iron')", say("\"Hey!\"", "bad")], **{"if": CAMP}); m.container("crate", 186, 62, loot="kw_army2", name="Rations", use=["set_hostile('kw_iron')", say("\"Hey!\"", "bad")], **{"if": CAMP}); m.prop("crate_large", 185, 62, name="Cement", desc="Sixty sacks, and it's the good sort. One doesn't bring that along for a visit.", **{"if": CAMP}); m.prop("crate_large", 184, 62, name="Cement", **{"if": CAMP})
+m.prop("fire_barrel", 165, 64, name="Fire barrel", **{"if": CAMP}); m.prop("ts_pylon_x", 196, 88, name="Pylon", desc="The line to the Steintal goes off from here, over the ridge.")
+m.prop("w_wreck_sedan", 164, 78, name="Car", desc="Somebody drove it as far as the edge and then thought better of it."); m.prop("bench", 170, 97, view=True, name="Bench", desc="It looks at the wall. Somebody has carved into the back: SHE IS BIGGER THAN US, B. R."); m.prop("bench", 180, 97, view=True, name="Bench", desc="TO SIT HERE IS FREE OF CHARGE. KRAFTWERKE KALTWASSER AG, 1936.")
 # the wood behind the rock: somebody has waited here for the lake to give something back
 m.prop("tent", 196, 12, name="Somebody's tent", desc="The canvas has grown green. Nobody has been here for years."); m.prop("campfire_out", 199, 14, name="Cold fire"); m.prop("grave_marker", 197, 18, name="Grave", desc="AGNES HINTER, 2064 TO 2139. *SHE WAS AT HER AUNT'S.*", id="kw_agnes", use=["set_flag('kw_agnes')", say("AGNES HINTER, 2064 TO 2139. SHE WAS AT HER AUNT'S.")])
 m.container("w_chest_locked", 195, 15, items=[["kw_doll", 1], ["coin", 85], ["ammo_shells", 6]], lock=40, name="Chest", desc="Under the flysheet, wrapped in oilcloth.")
@@ -160,6 +170,7 @@ m.meta["dam"] = {"deep": {"drop": 25, "river": [[66, 84], [88, 84], [90, 100], [
                  "spray": [dict(x=x + 9, y=66 + 14, r=8, e=[[OPEN, .55], .22 if i == 1 else 0]) for i, x in enumerate(GATES.values())],
                  "ropes": [[45.5, 87.2, 4.0, 57, 102, -19, .6], [45.5, 88.9, 4.0, 57, 104, -19, .8]] + [[40 + a, 75 + b, h, 198 + b * .2, 90 + a, h, 9] for a, b, h in ((0, -3.3, 12), (0, 3.3, 12), (0, 2.5, 14.5), (0, -2.5, 14.5))],
                  "bell": {"if": "quest('kw_bell') < 100 and " + FULL, "sfx": "tide_bell", "every": [50, 110], "db": -19, "at": [62, 24]}}
+m.meta["voices"] = m.meta.get("voices", []) + [{"id": "weir", "amb": "weir", "x": 82, "y": 74, "db": -13, "fall": .28, "reach": 66}]        # gate II runs all year: one hears it on the crest before one sees it
 m.meta["tide"] = {"steep": True, "still": [[LOW, .16], 2.2], "rows": ["".join("~" if v > 5 or (y >= 58) or xx[0][x] > RIGHT else chr(97 + int(np.clip(round((v + 1.2) / .15), 0, 24))) for x, v in enumerate(bed[y])) for y in range(H)], "decks": []}
 m.meta["tide"]["decks"] = [[90, 48, 20, 10]]
 
@@ -170,8 +181,8 @@ m.scatter(["rock_small", "rock_large", "bush_juniper", "bush_juniper_low"], 46, 
 # ---------------------------------------------------------------- people
 m.spawn("control", 100, 60); m.spawn("cable", 38, 93); m.spawn("lake", 30, 46)
 A = m.actor
-A("kw_ruhl", 176, 64, id="kw_ruhl", face=2, **{"if": CAMP + " and not flag('kw_ruhl')"})
-for i, (x, y, f) in enumerate(((162, 60, 4), (162, 65, 4), (184, 64, 6), (174, 47, 2))): A("kw_soldier", x, y, id="kw_soldier%d" % i, face=f, **{"if": CAMP})
+A("kw_ruhl", 176, 66, id="kw_ruhl", face=2, **{"if": CAMP + " and not flag('kw_ruhl')"})
+for i, (x, y, f) in enumerate(((162, 61, 4), (162, 63, 4), (186, 55, 0), (174, 47, 2))): A("kw_soldier", x, y, id="kw_soldier%d" % i, face=f, **{"if": CAMP})
 for i, (x, y, f) in enumerate(((98, 59, 2), (76, 61, 0), (122, 61, 4), (44, 60, 0))): A("kw_soldier", x, y, id="kw_guard%d" % i, face=f, **{"if": "flag('kw_ruhl')"})
 A("kw_ruhl", 104, 60, id="kw_ruhl2", face=2, **{"if": "flag('kw_ruhl')"})
 A("kw_kari", 92, 61, id="kw_kari", face=0, wander=3, **{"if": WARDENS}); A("kw_luzi", 79, 63, id="kw_luzi", face=6, **{"if": WARDENS}); A("kw_nell", 37, 92, id="kw_nell", face=2, **{"if": WARDENS})

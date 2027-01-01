@@ -119,7 +119,8 @@ def gen(off=0):
 piece('ts_gen', gen(), glow=GREENS, clips=DRY, samples=22); piece('ts_gen_off', gen(1), clips=DRY, samples=22)
 def desk():
     """the desk: four levers, four dials, and the fourth of each is a hole that somebody has dusted"""
-    W = 2.3; box('a', 'steel', -W, -.35, 0, W, .45, .78, PAINTG); face('a', 'steel', [(-W, .47, .80), (W, .47, .80), (W, -.30, 1.10), (-W, -.30, 1.10)], GREYG); face('a', 'steel', [(W, .47, .0), (W, .47, .80), (W, -.30, 1.10), (W, -.35, 0)], PAINTG); box('a', 'steel', -W, -.42, .78, W, -.28, 1.95, PAINTG); beam('a', 'wood', (-W, .50, .80), (W, .50, .80), .08, .05, (.3, .18, .10))
+    W = 2.3; box('a', 'steel', -W, -.35, 0, W, .45, .78, PAINTG); face('a', 'steel', [(-W, .47, .80), (W, .47, .80), (W, -.30, 1.10), (-W, -.30, 1.10)], GREYG); [face('a', 'steel', [(e * (W + .012), .47, .0), (e * (W + .012), -.35, 0), (e * (W + .012), -.30, 1.10), (e * (W + .012), .47, .80)][::e], PAINTG) for e in (1, -1)]; [box('a', 'plain', e * (W + .012) - .004, -.18, .30 + .07 * i, e * (W + .012) + .012, .30, .325 + .07 * i, (.03, .032, .03)) for e in (1, -1) for i in range(5)];       # closed ends, with slots for the warm air
+    box('a', 'steel', -W, -.42, .78, W, -.28, 1.95, PAINTG); beam('a', 'wood', (-W, .50, .80), (W, .50, .80), .08, .05, (.3, .18, .10))
     for i in range(4):
         x = -1.7 + 1.13 * i
         if i < 3: pipe('a', 'plain', [(x, -.27, 1.53), (x, -.22, 1.53)], .30, ENAMEL, 26); torus('a', 'steel', (x, -.22, 1.53), .30, .03, BRASS, 1, 26, 5); a = (.9, 1.3, 1.1)[i]; pipe('a', 'plain', [(x, -.20, 1.53), (x + .24 * math.cos(a + .6), -.20, 1.53 + .24 * math.sin(a + .6))], .012, (.02, .02, .02), 5); pipe('a', 'steel', [(x, .08, .98), (x, .02, 1.34)], .025, GREYG, 6); ball((x, .01, 1.38), .055, (.25, .03, .02)); pipe('a', 'glow', [(x + .30, .24, .88), (x + .30, .23, .92)], .035, (.9, .6, .25), 10)

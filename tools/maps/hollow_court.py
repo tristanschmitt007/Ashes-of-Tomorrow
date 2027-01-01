@@ -31,7 +31,7 @@ def build():
     m.exit(19, 40, 5, 1, to="world")
     m.spawn("default", 21, 38); m.spawn("from_world", 21, 38)
     m.prop("counter", 16, 34, name="Cloakroom", text="Three hundred numbered hooks, three hundred coats, gone to felt. On the counter a saucer of brass tokens. One hook is empty: number 1. He kept his coat on.")
-    m.prop("lamp_floor", 26, 34, light=dict(LAMP_WARM)); m.prop("bench", 17, 38); m.prop("statue_broken", 26, 39)
+    m.prop("lamp_floor", 26, 34, light=dict(LAMP_WARM)); m.prop("bench", 17, 40); m.prop("statue_broken", 26, 39)
     m.prop("notice_board", 23, 33, name="Order of business", text="CLOSED SESSION - 6 NOVEMBER 2073\n\n1. Report of the Continuity Office\n2. Allocation of places\n3. Any other business\n\nThe House sat at 21:00. There is no record that it rose.")
     m.container("locker", 16, 39, items=[["junk_forms", 2], ["val_ring", 1], ["coin", 40]], name="Usher's cupboard")
     # ---- the chamber
@@ -60,6 +60,7 @@ def build():
     m.prop("lamp_floor", 24, 4, light=dict(LAMP_WARM)); m.prop("chair", 21, 3)
     m.meta["boss"] = {"hc_king": {"summon": snap(m, [(9, 13), (33, 13), (9, 24), (33, 24)])}}
     ok = m.validate()
+    m.seats((21, 11), prop="rg_chair_chief", name="The King's chair"); m.seats((15, 11), name="Chair")
     m.save()
     return ok
 

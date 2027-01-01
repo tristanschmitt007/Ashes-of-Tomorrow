@@ -432,7 +432,7 @@
   {"x": 40, "y": 50, "door": {"type": "wood", "open": false}, "name": "Door", "id": "p273"},
   {"prop": "counter_r", "x": 41, "y": 47, "name": "Counter", "id": "p274"},
   {"prop": "crate", "x": 39, "y": 47, "container": {"loot": "pool_junk"}, "name": "Box of lost property", "desc": "Gloves, one of each. A century of them.", "id": "p275"},
-  {"prop": "locker", "x": 41, "y": 49, "container": {"loot": "locker", "lock": 25}, "name": "Attendants' locker", "id": "p276"},
+  {"prop": "locker", "x": 41, "y": 49, "container": {"loot": "locker", "lock": 25}, "name": "Attendants' locker", "id": "p276", "face": "-x"},
   {"prop": "fence_chain", "x": 3, "y": 52, "name": "Park fence", "id": "p277"},
   {"prop": "fence_chain", "x": 4, "y": 52, "name": "Park fence", "id": "p278"},
   {"prop": "fence_chain", "x": 5, "y": 52, "name": "Park fence", "id": "p279"},

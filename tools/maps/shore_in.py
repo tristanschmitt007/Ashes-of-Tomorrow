@@ -52,6 +52,7 @@ def trawler():
     m.actor("sh_lurker", 21, 8, id="sh_hold1", face=4, odds=.45); m.actor("sh_lurker", 23, 7, id="sh_hold2", face=4, odds=.22)
     # the wheelhouse
     P("wh_helm", 4, 14, name="The wheel", desc="Lashed, hard to port, with a good knot. Whoever did it came back once to check."); P("desk_terminal", 10, 13, name="Radio", desc="A handset hanging on its cord. Held to the ear: the sea, of course. What else."); m.prop("rg_ledger", 4, 16, **LOG)
+    P("chair", 10, 14, solid=False, name="Chair")
     m.container("f_tool_cabinet", 9, 17, loot="sh_wreck", name="Flare locker", lock=35, desc="Six hooks. Six empty hooks. He did try, then.")
     for x, y in ((6, 6), (16, 7), (23, 7), (8, 15)): m.light(x, y, **DAY)
     P("w_lantern", 9, 9, name="Lantern", solid=False, light=OIL, odds=.5)
@@ -70,7 +71,7 @@ def tug():
     m.actor("sh_lurker", 8, 9, id="sh_hold1", face=0, odds=.5); m.actor("sh_lurker", 11, 10, id="sh_hold2", face=0, odds=.25)
     # his cabin
     P("bed", 24, 4, name="The captain's bunk", desc="Made. He'd have slept in the chair, they do, the last weeks."); P("desk", 21, 4, name="Desk"); m.prop("rg_ledger", 21, 8, **LOG); m.container("footlocker", 27, 8, loot="sh_wreck", name="The captain's chest", lock=40, desc="The lock's brass, and the key will be at the bottom of something.")
-    P("chair", 23, 6, solid=False, name="The chair"); P("bone_pile", 24, 7, name="The captain", desc="In the chair, or what's left of the two of them.", solid=False, odds=.4)
+    P("chair", 22, 5, solid=False, name="The chair"); P("bone_pile", 22, 6, name="The captain", desc="In the chair, or what's left of the two of them.", solid=False, odds=.4)
     # the wheelhouse
     P("wh_helm", 16, 14, name="The wheel", desc="There's a worn place at ten and one at two, and in between a strip of varnish as good as new."); P("console_broken", 11, 14, name="Radar", desc="A green ring burnt into the glass, and near the middle of it a dot. It's burnt in as well. It must have been there for a long time."); m.container("f_tool_cabinet", 20, 14, loot="sh_pillbox", name="Gun locker", lock=45)
     for x, y in ((8, 8), (15, 8), (24, 6), (12, 16), (18, 16)): m.light(x, y, **DAY)
@@ -103,6 +104,7 @@ def light():
     # the lamp
     P("wh_lamp", 28, 12, name="The lamp", id="sh_lens", desc="A beehive of glass as tall as you are, every prism polished, and in the middle of it a flame that one could cover with a hat. Twenty-one sea miles.", light=dict(color="#fff0c0", r=13, e=1.7, flicker=.02, z=2.4, always=True, **{"if": "quest('sh_ships') != 110"}))
     P("desk", 24, 8, name="The watch desk", desc="A pencil, sharpened at both ends. He won't be the one who runs out."); m.prop("rg_ledger", 30, 9, name="The book", id="sh_book", solid=False, text="SHIPS PASSED TONIGHT\n\n1 January 2197: 0\n31 December: 0\n30 December: 0\n29 December: 0. Visibility good. I may have blinked.\n28 December: 0\n\n(It goes on like that for forty-five thousand nights. On six of them there's a 1, and after each of the ones, in very small writing: *aground. I don't understand it. The lamp was lit.*)")
+    P("chair", 24, 9, solid=False, name="Chair"); P("chair", 32, 14, solid=False, name="Chair")
     P("desk_terminal", 32, 13, name="Chart desk", id="sh_chart", desc="Chart 89, corrected to October 2073. The Red Sand lies two miles north of the light, and the channel leads in close to it, deep and clean, white all the way.\n\nThat's where you walked across."); m.light(24, 14, color="#cfd8dc", r=5, e=.4, z=3, always=True)
     m.actor("sh_lt3", 27, 15, id="sh_lt3", face=2)
     m.validate(); m.save()
@@ -140,6 +142,7 @@ def blackwater():
     P("notice_board", 35, 11, name="Drawings", id="bw_drawings", desc="MY SHIP. MY SHIP. MY SHIP. And one, in the corner, by Wren, seven: LAND. It's green, it has legs, and it's smiling.")
     for r in range(2):
         for c in range(3): P("desk", 30 + 3 * c, 15 + 2 * r, name="Desk", desc="Knots, tied to the leg: bowline, sheet bend, and one that's nobody's.")
+        for c in range(3): P("chair", 30 + 3 * c, 16 + 2 * r, solid=False, name="Chair", desc="Small, and screwed down.")
     P("shelf", 29, 12, name="Books", desc="Eleven of them. The last page of each has been copied out again by hand, several times."); P("specimen_tank", 39, 12, name="A tank", desc="A plaice. She's called Europa, and she's the only one on board who knows.")
     # the cabins
     for i in range(4): x = 43 + 5 * i; P("bunk", x, 15, name="Bunk", desc="With a strap, in case of heavy weather."); P("f_locker_green" if i % 2 else "footlocker", x + 3, 15, name="Locker"); P("w_lantern", x + 3, 18, solid=False, name="Lamp", light=dict(HALL, r=4, e=.8))
@@ -149,6 +152,7 @@ def blackwater():
     for x in (67, 70, 73, 76): P("console", x, 8, name="Bridge console", desc="All the needles stand where they should. Two of them have been drawn on.")
     P("wh_helm", 71, 11, name="The wheel", id="bw_helm", desc="It turns, quite easily, all the way round. It isn't connected to anything. Somebody stands at it, day and night, in watches of four hours."); P("desk", 76, 13, name="Chart table"); P("wall_clock_post", 79, 12, name="Chronometer")
     P("notice_board", 66, 11, name="A window", id="bw_window", desc="The sea, by evening: grey-green, with a bit of light on it. It's been painted on the inside of the glass, and it's been done well, by three hands, one after another. In the corner sits a gull. It's been sitting there for ninety years."); P("desk_terminal", 78, 17, name="Speaking tube", desc="Engine room. *Half ahead.* *Half ahead it is.* Every morning at six.")
+    P("chair", 76, 14, solid=False, name="Chair"); P("chair", 78, 18, solid=False, name="Chair")
     P("bed", 65, 18, name="The captain's couch", desc="She doesn't sleep in her cabin. It's the one with the thin wall: one can hear the birds.")
     # tank three: what they live on
     for x, y in ((8, 31), (13, 31), (22, 31), (27, 31), (8, 36), (13, 36), (22, 36)): P("gw_bed_a_x" if (x + y) % 2 else "gw_bed_b_x", x, y, name="Beds", desc="Potatoes, in what used to be crude oil. They taste of it a bit. They taste of nothing else on land."); m.light(x + 1, y + 1, **GROW)

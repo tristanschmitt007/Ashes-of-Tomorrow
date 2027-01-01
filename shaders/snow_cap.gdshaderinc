@@ -14,6 +14,12 @@ uniform float own_k = 0.0;						// 1: there is a second picture of it, painted w
 uniform float thin_k = 0.0;						// 1: that picture is buried in snow: take only the part of it that lies on top, more the more snow there is
 uniform sampler2D white_tex : filter_linear_mipmap, repeat_disable;
 
+float snow_hash(vec2 p) { return fract(sin(dot(p, vec2(41.37, 289.13))) * 24634.6345); }
+float snow_patch(vec2 p) {							// soft uneven patches, 0..1: where a roof is still bare while there is little snow
+	vec2 i = floor(p); vec2 f = p - i; f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(snow_hash(i), snow_hash(i + vec2(1.0, 0.0)), f.x), mix(snow_hash(i + vec2(0.0, 1.0)), snow_hash(i + vec2(1.0, 1.0)), f.x), f.y);
+}
+
 float snow_lum(vec4 t) { return dot(t.rgb, vec3(0.3, 0.59, 0.11)) / max(t.a, 0.25); }
 
 // run: how much of the thing there is above this pixel without a gap, logical px. lum: its own brightness, near: that of what
@@ -36,7 +42,10 @@ vec3 snow_mix(vec3 c, float run, float lum, float near, float above, float wide,
 			* mix(1.0 - smoothstep(2.0, 7.0, run), 1.0, smoothstep(0.62, 0.96, full))												// (an outline carries snow only where it faces up)
 			* (1.0 - 0.85 * bark_k * smoothstep(1.16, 1.42, c.r / max(c.g, 0.02))));												// (little on a red trunk)
 	}
-	k = max(k, roof * smoothstep(0.98 - snow * 2.30, 1.16 - snow * 2.30, 0.62 * wave + 0.38 * lump + (n - 0.5) * 0.05));				// bare patches only while there is little of it
+	if (roof > 0.0) {																							// bare patches only while there is little of it
+		float bare = 0.12 + 0.60 * snow_patch(world * vec2(0.013, 0.021)) + 0.28 * snow_patch(world * vec2(0.047, 0.071) + 17.0);
+		k = max(k, roof * smoothstep(0.98 - snow * 2.30, 1.16 - snow * 2.30, bare + (n - 0.5) * 0.05));
+	}
 	float light = clamp(0.70 + 0.38 * (mix(near, lum, 0.55) / w - 1.0) + 0.09 * (n - 0.5) + 0.10 * (wave - 0.5), 0.0, 1.0);
 	// a cushion on a thing has a shape of its own: a line where it ends against the snowy ground behind it, bright on top, in shade where it turns down
 	light = mix(light, clamp((0.92 + 0.55 * (lum / max(near, 0.02) - 1.0)) * (1.0 - 0.62 * smoothstep(0.35, 1.05, run / max(reach, 1.0))) * mix(0.55, 1.0, smoothstep(0.7, 2.6, run)), 0.0, 1.0), thing * 0.85);

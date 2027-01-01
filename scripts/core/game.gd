@@ -1433,6 +1433,11 @@ func tide(what := "") -> void:
 		if sea() < 1.3 and n > 0: pass_time(n, false)
 		if mapview != null and mapview.ext.has("tide"): mapview.ext["tide"].tick()
 		return
+	if what == "low":                       # until the sand is dry, wherever one sits
+		var m := Tides.until(float(state["time"]), 0.30, true)
+		if sea() > 0.32 and m > 0: pass_time(m, false)
+		if mapview != null and mapview.ext.has("tide"): mapview.ext["tide"].tick()
+		return
 	if mapview == null or not mapview.ext.has("tide"): return
 	if what == "sail": mapview.ext["tide"].sail("wh_marlin0_")
 	elif what == "wait": mapview.ext["tide"].wait()

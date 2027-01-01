@@ -215,6 +215,7 @@ static func build(spec: Dictionary) -> Dictionary:
 		push_error("DunGen: could not lay out %s (%dx%d)" % [S["id"], S["w"], S["h"]])
 		return def
 	if not ok: push_warning("DunGen: %s did not validate after %d attempts" % [S["id"], tries])
+	load("res://scripts/systems/furnish.gd").tidy(def, func() -> bool: return not ok or bool(validate(def, true)["ok"]))
 	def["gen"]["attempts"] = tries
 	def["gen"]["valid"] = ok
 	if not bool(S.get("no_decorate", false)): _decorate(def, S)

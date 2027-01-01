@@ -115,6 +115,8 @@
   {"prop": "wh_lamp", "x": 28, "y": 12, "name": "The lamp", "id": "sh_lens", "desc": "A beehive of glass as tall as you are, every prism polished, and in the middle of it a flame that one could cover with a hat. Twenty-one sea miles.", "light": {"color": "#fff0c0", "r": 13, "e": 1.7, "flicker": 0.02, "z": 2.4, "always": true, "if": "quest('sh_ships') != 110"}},
   {"prop": "desk", "x": 24, "y": 8, "name": "The watch desk", "desc": "A pencil, sharpened at both ends. He won't be the one who runs out.", "id": "p22"},
   {"prop": "rg_ledger", "x": 30, "y": 9, "name": "The book", "id": "sh_book", "solid": false, "text": "SHIPS PASSED TONIGHT\n\n1 January 2197: 0\n31 December: 0\n30 December: 0\n29 December: 0. Visibility good. I may have blinked.\n28 December: 0\n\n(It goes on like that for forty-five thousand nights. On six of them there's a 1, and after each of the ones, in very small writing: *aground. I don't understand it. The lamp was lit.*)"},
+  {"prop": "chair", "x": 24, "y": 9, "solid": false, "name": "Chair", "id": "p28"},
+  {"prop": "chair", "x": 32, "y": 14, "solid": false, "name": "Chair", "id": "p29"},
   {"prop": "desk_terminal", "x": 32, "y": 13, "light": {"color": "#5aff8a", "r": 3, "e": 0.6, "flicker": 0.12, "z": 1.0, "always": true}, "name": "Chart desk", "id": "sh_chart", "desc": "Chart 89, corrected to October 2073. The Red Sand lies two miles north of the light, and the channel leads in close to it, deep and clean, white all the way.\n\nThat's where you walked across."},
   {"x": 24, "y": 14, "solid": false, "light": {"color": "#cfd8dc", "r": 5, "e": 0.4, "flicker": 0.0, "z": 3, "always": true}, "id": "p25"}
  ],

@@ -113,7 +113,7 @@
   {"x": 21, "y": 7, "door": {"type": "wood", "open": false, "lock": 50}, "name": "Door behind the Chair", "desc": "The Chair's own door, behind the dais. Locked from the robing room side.", "id": "p3"},
   {"prop": "counter", "x": 16, "y": 34, "name": "Cloakroom", "text": "Three hundred numbered hooks, three hundred coats, gone to felt. On the counter a saucer of brass tokens. One hook is empty: number 1. He kept his coat on.", "id": "p4"},
   {"prop": "lamp_floor", "x": 26, "y": 34, "light": {"color": "#ffc070", "r": 6, "e": 0.8, "flicker": 0.1, "z": 2.2}, "id": "p5"},
-  {"prop": "bench", "x": 17, "y": 38, "id": "p6"},
+  {"prop": "bench", "x": 17, "y": 40, "id": "p51"},
   {"prop": "statue_broken", "x": 26, "y": 39, "id": "p7"},
   {"prop": "notice_board", "x": 23, "y": 33, "name": "Order of business", "text": "CLOSED SESSION - 6 NOVEMBER 2073\n\n1. Report of the Continuity Office\n2. Allocation of places\n3. Any other business\n\nThe House sat at 21:00. There is no record that it rose.", "id": "p8"},
   {"prop": "locker", "x": 16, "y": 39, "container": {"items": [["junk_forms", 2], ["val_ring", 1], ["coin", 40]]}, "name": "Usher's cupboard", "id": "p9"},
@@ -154,7 +154,9 @@
   {"prop": "footlocker", "x": 26, "y": 2, "container": {"items": [["coil_pistol", 1], ["ammo_coil", 12], ["medkit", 1]]}, "name": "Protection officer's case", "id": "p44"},
   {"prop": "desk", "x": 20, "y": 2, "name": "His desk", "use": ["lore('bs_hollow_king')", "xp(60)"], "text": "A fountain pen, a blotter, a framed photograph turned face down. Under the blotter, one typed sheet:\n\nPLACES: 11,400. MEMBERS AND HOUSEHOLDS: 9,870. STAFF, ESSENTIAL: 1,530. PUBLIC: 0.\n\nIn the margin, in ink: And one for the Chair. Do not minute this.", "id": "p45"},
   {"prop": "lamp_floor", "x": 24, "y": 4, "light": {"color": "#ffc070", "r": 6, "e": 0.8, "flicker": 0.1, "z": 2.2}, "id": "p46"},
-  {"prop": "chair", "x": 21, "y": 3, "id": "p47"}
+  {"prop": "chair", "x": 21, "y": 3, "id": "p47"},
+  {"prop": "rg_chair_chief", "x": 21, "y": 11, "solid": false, "name": "The King's chair", "id": "p49"},
+  {"prop": "chair", "x": 15, "y": 11, "solid": false, "name": "Chair", "id": "p50"}
  ],
  "actors": [
   {"tpl": "boss_hollow_king", "x": 21, "y": 10, "id": "hc_king", "face": 4},

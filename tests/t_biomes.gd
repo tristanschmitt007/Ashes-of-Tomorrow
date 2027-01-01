@@ -87,6 +87,7 @@ func _data() -> void:
 				floors.append(b[k])
 				if DB.tex("floors/%s.png" % b[k]) == null: problems.append("no texture for " + String(b[k]))
 		if floors.size() < 3: problems.append("fewer than three floors")
+		floors.append_array(b.get("beach", []))      # what its beaches lay besides (shore.gd)
 		doms[b["ground"][0][0]] = id
 		for fl in b.get("flora", []):
 			if not FLORA_SETS.has(fl.get("set", "")): problems.append("unknown flora set " + String(fl.get("set", "")))

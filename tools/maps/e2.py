@@ -141,6 +141,7 @@ def b1():
     m.prop("lamp_bunker", 9, 30, light=dict(LAMP_RED)); m.prop("fuse_box", 4, 25, name="Lift fuse box", desc="The fuses are good. The supply comes from below.")
     # ---- spawns
     m.spawn("default", 6, 6); m.spawn("from_top", 6, 6); m.spawn("from_b2", 40, 24); m.spawn("from_lift", 8, 27)
+    m.seats((22, 18), name="Chair")
     return m.save()
 
 
@@ -224,7 +225,7 @@ def b2():
     # ---- staff quarters
     m.light(38, 21, **LAMP_COLD)
     for y in (24, 26, 28, 30): m.prop("bunk", 31, y, name="Bunk", desc="Made up tight enough to bounce a token on. Nobody has slept here in a century and the sheets are clean.")
-    m.container("locker", 38, 24, loot="e2_locker", name="Staff locker"); m.container("locker", 38, 25, loot="e2_locker", lock=25, name="Staff locker"); m.container("locker", 38, 26, loot="e2_locker", name="Staff locker")
+    m.container("locker", 38, 24, face="-x", loot="e2_locker", name="Staff locker"); m.container("locker", 38, 25, loot="e2_locker", lock=25, name="Staff locker"); m.container("locker", 38, 26, loot="e2_locker", name="Staff locker")
     m.prop("table", 35, 31); m.prop("lamp_floor", 38, 31)
     m.actor("hollow_clerk", 34, 28, id="e2_h_dorm1", wander=1); m.actor("hollow_usher", 36, 29, id="e2_h_dorm2", wander=1)
     m.container("desk", 40, 24, items=[["e2_staff_badge", 1], ["e2_doc_engineer", 1], ["coin", [10, 20]]], name="Supervisor's desk")
@@ -271,6 +272,7 @@ def b2():
     m.prop("notice_board", 31, 50, name="Starting instructions", text="STANDBY SET 2: STARTING\n\n1. Open RETURN.\n2. Open FEED.\n3. Start engine.\n4. Close ONLY the breakers you need. The set carries two circuits, not three.\n\nSomebody has added in pencil: If the patrol unit is being difficult, it charges from circuit three. It does not like going hungry.")
     # ---- spawns
     m.spawn("default", 43, 6); m.spawn("from_b1", 43, 6); m.spawn("from_b3", 15, 43)
+    m.seats((36, 43), name="Chair")
     return m.save()
 
 
@@ -339,6 +341,7 @@ def b3():
     m.trigger("e2_b3_door", 9, 6, 28, 4, ["quest_set('main_silence', 80)"])
     # ---- spawns
     m.spawn("default", 22, 40); m.spawn("from_b2", 22, 40); m.spawn("from_lift", 12, 33); m.spawn("from_door", 22, 7)
+    m.seats((33, 35), name="Chair")
     return m.save()
 
 

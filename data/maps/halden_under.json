@@ -240,7 +240,7 @@
   {"prop": "iv_stand", "x": 75, "y": 9, "id": "p97"},
   {"prop": "iv_stand", "x": 84, "y": 21, "id": "p98"},
   {"prop": "rg_table", "x": 79, "y": 14, "name": "Ward table", "desc": "A chess set made of bread. It is black's move. It has been black's move for some weeks; they are waiting for somebody who was taken to the other room.", "id": "p99"},
-  {"prop": "bench", "x": 79, "y": 16, "solid": false, "id": "p100"},
+  {"prop": "bench", "x": 79, "y": 15, "solid": false, "id": "p155"},
   {"prop": "bench", "x": 79, "y": 13, "solid": false, "id": "p101"},
   {"prop": "f_trolley_med", "x": 73, "y": 15, "name": "Trolley", "container": {"items": [["painkiller", 2], ["morphine", 1], ["bandage", 2]], "lock": 20}, "desc": "Everything on it is to keep people quiet.", "id": "p102"},
   {"x": 78, "y": 24, "door": {"type": "metal", "open": false, "lock": 35, "key": "hd_ward_key"}, "name": "Treatment room", "id": "hd_treat_door"},
@@ -294,7 +294,8 @@
   {"prop": "lamp_floor", "x": 11, "y": 17, "light": {"color": "#ffe2b0", "r": 6.5, "e": 1.1, "flicker": 0.02, "z": 2.0, "always": true}, "name": "Lamp", "id": "p151"},
   {"prop": "lamp_floor", "x": 25, "y": 18, "light": {"color": "#ffe2b0", "r": 6.5, "e": 1.1, "flicker": 0.02, "z": 2.0, "always": true}, "name": "Lamp", "id": "p152"},
   {"prop": "banner_directorate", "x": 17, "y": 8, "name": "Banner", "desc": "ORDER REMEMBERS.", "id": "p153"},
-  {"prop": "safe", "x": 27, "y": 21, "name": "Count Room safe", "container": {"items": [["coin", [110, 170]], ["val_medal", 1]], "lock": 65}, "use": ["add_num('hd_thefts', 1)", "karma_add(-1)"], "id": "p154"}
+  {"prop": "safe", "x": 27, "y": 21, "name": "Count Room safe", "container": {"items": [["coin", [110, 170]], ["val_medal", 1]], "lock": 65}, "use": ["add_num('hd_thefts', 1)", "karma_add(-1)"], "id": "p154"},
+  {"prop": "chair", "x": 68, "y": 18, "solid": false, "name": "Chair", "id": "p156"}
  ],
  "actors": [
   {"tpl": "hd_swallower", "x": 48, "y": 29, "id": "hd_swallower", "face": 2, "on_death": ["quest_advance('hd_well', 30)", "set_flag('hd_swallower_dead')"], "if": "quest('hd_well') != 40 and not flag('hd_flushed')"},

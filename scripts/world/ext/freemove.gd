@@ -106,7 +106,7 @@ func lead() -> Vector2:
 		out = MapView.w2s(_v.x, _v.y).normalized() * LEAD * clampf(_v.length() / RUN, 0.0, 1.0)
 	if aiming and is_inside_tree() and test_mouse == null:
 		var vp := get_viewport()
-		var off: Vector2 = (vp.get_mouse_position() - vp.get_visible_rect().size * 0.5) / map.cam.zoom
+		var off: Vector2 = ((vp.get_mouse_position() - vp.get_visible_rect().size * 0.5) / map.cam.zoom).rotated(-map.lean)
 		out += (off * AIM_LEAD).limit_length(AIM_LEAD_MAX)
 	return out
 

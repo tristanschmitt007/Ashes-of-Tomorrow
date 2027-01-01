@@ -335,6 +335,7 @@ func _dress() -> void:
 	for t in map.walls:
 		var node = map.walls[t].get("s")
 		if node != null: cap(node, float(DB.manifests["walls"].get(map.walls[t]["full"], {}).get("s", 1)), "thing", 6.0)
+	for t in map._wall_caps: cap(map._wall_caps[t]["s"], 2.0, "roof", 6.0)      # the broad top of a wall two tiles thick
 	for z in map.zones:
 		if z.get("roof") == null: continue                       # (the roofs of building shells too: ext/shells.gd takes them over later)
 		var rn := "%s_%dx%d" % [String(z["def"].get("roof", "")), int(z["def"]["w"]), int(z["def"]["h"])]

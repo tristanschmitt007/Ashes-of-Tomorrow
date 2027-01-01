@@ -165,7 +165,8 @@
   {"prop": "locker", "x": 9, "y": 11, "r": 1, "name": "Effects locker 211", "desc": "EFFECTS 211. Sealed with a paper strip: HELD FOR OWNER.", "id": "p48"},
   {"prop": "locker", "x": 9, "y": 12, "r": 1, "name": "Effects locker 212", "desc": "EFFECTS 212. Sealed with a paper strip: HELD FOR OWNER.", "id": "p49"},
   {"prop": "locker", "x": 9, "y": 13, "r": 1, "container": {"items": [["e2_quiet_hour", 1], ["ammo_9mm", 30], ["e2_gown", 1]], "lock": 70, "key": "e2_key_213"}, "id": "e2_locker_213", "name": "Effects locker 213", "desc": "EFFECTS 213. The label is typed. The name under the number is yours."},
-  {"prop": "locker", "x": 9, "y": 14, "r": 1, "name": "Effects locker 214", "desc": "EFFECTS 214. Sealed with a paper strip: HELD FOR OWNER.", "id": "p51"}
+  {"prop": "locker", "x": 9, "y": 14, "r": 1, "name": "Effects locker 214", "desc": "EFFECTS 214. Sealed with a paper strip: HELD FOR OWNER.", "id": "p51"},
+  {"prop": "chair", "x": 33, "y": 35, "solid": false, "name": "Chair", "id": "p52"}
  ],
  "actors": [
   {"tpl": "e2_warden", "x": 22, "y": 10, "id": "e2_warden", "face": 2}

@@ -139,6 +139,9 @@ class Map:
         if prop in LIGHTS and "light" not in kw and not kw.pop("unlit", False): p["light"] = dict(LIGHTS[prop])
         p.update(kw)
         return self._add(p)
+    def seats(self, *at, prop="chair", **kw):
+        """Chairs where somebody sits: seats((x, y), ...). They turn to the table or desk beside them by themselves (scripts/systems/facing.gd)."""
+        for x, y in at: self.prop(prop, x, y, **dict(dict(solid=False), **kw))
     def light(self, x, y, color="#ffc070", r=5, e=1.0, flicker=0.0, z=1.5, always=False, **kw):
         return self._add(dict(x=x, y=y, solid=False, light=dict(color=color, r=r, e=e, flicker=flicker, z=z, always=always), **kw))
     def container(self, prop, x, y, items=None, loot=None, r=0, **kw):
@@ -288,12 +291,12 @@ class Map:
         for _ in range(4):
             left = []; drop = []
             for f, src in placement.culprits(self._dict()):
-                if src is not None and (src.get("_sc") or f[0] == "sign_covered" and placement.is_plant(src.get("prop", "")) and src.get("_sc")) and f[0] in ("plant_at_wall", "plant_on_road", "sign_covered", "plant_indoors"):
+                if src is not None and (src.get("_sc") or f[0] == "sign_covered" and placement.is_plant(src.get("prop", "")) and src.get("_sc")) and f[0] in ("plant_at_wall", "plant_on_road", "sign_covered", "plant_indoors", "rock_on_road"):
                     if not any(src is q for q in drop): drop.append(src)
                 else: left.append(f)
             if not drop: break
             self.props = [p for p in self.props if not any(p is q for q in drop)]; gone += len(drop)
-        if gone: print("  placement: %d scattered plants taken away (at a wall, on a path or in front of a sign)" % gone)
+        if gone: print("  placement: %d scattered plants and boulders taken away (at a wall, on a path or in front of a sign)" % gone)
         for f in left: print("  ~ placement %-14s %3d,%-3d %-18s %s" % f)
         return left
     def _stable_ids(self):

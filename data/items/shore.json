@@ -45,7 +45,7 @@
  "bw_spike": {
   "name": "The Bosun's Last Word",
   "type": "weapon",
-  "base": "pipe_wrench",
+  "base": "shiv",
   "tier": 2,
   "special": "finisher",
   "icon": "t_knife",

@@ -176,8 +176,8 @@
    {
     "prop": "footlocker",
     "id": "a24_timecards",
-    "x": 24,
-    "y": 21,
+    "x": 23,
+    "y": 22,
     "name": "Time-card box",
     "req": "quest('comp_oren') == 20 and comp_here('oren')",
     "req_fail": "A steel box of punched cards, rusted at the seam. Hours and numbers. You have no reason to break it open.",

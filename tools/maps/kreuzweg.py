@@ -83,13 +83,13 @@ m.prop("market_stall_b", 40, 39, name="Empty stall", desc="Reserved for the Eise
 
 # ---------------------------------------------------------------- north-west: homes, inn, bunkhouse
 m.building("kw_home_a", 10, 11, 6, 5, mat="wood", floor="wood_planks", roof="t_fachwerkb", name="Weigand house", doors=[(12, 15, "wood", {"lock": 20})])
-m.prop("bed", 11, 12); m.prop("stove", 14, 12); m.prop("table_round", 13, 13)
+m.prop("bed", 11, 12); m.prop("stove", 14, 12); m.prop("table_round", 14, 14); m.prop("chair", 13, 14, solid=False)
 m.container("footlocker", 11, 14, items=[["cloth", 2], ["bread", 1], ["coin", [6, 14]]], name="Footlocker", use=THEFT)
 m.light(13, 13, "#ffc070", 5, .9, .05)
 m.building("kw_home_b", 18, 10, 7, 6, mat="brick", floor="wood_planks", roof="t_houseb", name="Oster house", doors=[(20, 15, "wood")])
-m.prop("bed", 19, 11); m.prop("bed", 19, 13); m.prop("table", 22, 12, name="Table", desc="Three bowls, three spoons, a slate with sums on it. Someone is learning long division and resenting it.")
-m.prop("chair", 22, 13, solid=False); m.prop("stove", 23, 11); m.prop("shelf", 23, 14, name="Shelf", desc="Preserves, labelled in a careful hand. Not yours.")
-m.light(21, 13, "#ffc070", 5, .9, .05)
+m.prop("bed", 19, 11); m.prop("bed", 19, 13); m.prop("table", 22, 13, name="Table", desc="Three bowls, three spoons, a slate with sums on it. Someone is learning long division and resenting it.")
+m.prop("chair", 22, 12, solid=False); m.prop("stove", 23, 11); m.prop("shelf", 23, 14, name="Shelf", desc="Preserves, labelled in a careful hand. Not yours.")
+m.light(22, 13, "#ffc070", 5, .9, .05)
 m.building("kw_home_c", 26, 11, 6, 5, mat="wood", floor="wood_planks", roof="t_fachwerkb", name="Old Hartmann's house", doors=[(28, 15, "wood", {"lock": 15})])
 m.prop("bed", 27, 12); m.prop("table_round", 30, 12, name="Table", desc="A toll collector's cap from before the war, brushed and set exactly in the middle of the table.")
 m.container("shelf", 30, 14, items=[["vodka", 2], ["coin", [4, 10]], ["book_clockwork", 1]], name="Shelf", use=THEFT)
@@ -124,11 +124,11 @@ m.prop("desk", 41, 24, name="Tollmaster's desk", desc="Ink, sand, stamp, scales.
 m.container("safe", 40, 23, id="kw_toll_safe", items=[["coin", [220, 280]]], lock=55, name="Toll strongbox",
             desc="The week's tolls for Dreistrom. A lead seal with the scales on it hangs from the handle.", use=["set_flag('kw_robbed_toll')", "karma_add(-3)", "say('The lead seal breaks with a small, final sound.', 'bad')"])
 m.prop("shelf", 44, 23, name="Day books", text="TOLL STATION NINE - DAY BOOK, 14 OCTOBER\n\n02:50  Wagon, 1 (salt). 5 tokens. Stamp.\n03:05  Foot, 2. 10 tokens. Stamp.\n03:16  Foot, 1. 5 tokens. Stamp.\n03:17  -----  (ruled through in red; in the margin, in the Tollmaster's hand: 'CLOCK. See apprentice.')\n03:18  -----\n03:19  Foot, 1. 5 tokens. Stamp.\n\nBetween 03:17 and 03:18 the night clerk has written, very small: 'I counted. It was sixty-one.'")
-m.prop("lamp_floor", 44, 26); m.prop("chair", 43, 25, solid=False)
+m.prop("lamp_floor", 44, 26); m.prop("chair", 42, 25, solid=False)
 m.building("kw_store", 50, 22, 7, 6, mat="brick", floor="wood_planks", roof="t_houseb", name="Lindner's Sundries", doors=[(52, 27, "wood", {"open": True})],
            enter=["say('Shelves to the rafters: rope, lamp oil, boots in pairs and boots in singles. Everything has a price tag. Some have two.')"])
-m.prop("counter", 52, 24); m.prop("counter", 54, 24); m.prop("shelf", 55, 23); m.prop("shelf", 55, 25); m.prop("sack_pile", 51, 26)
-m.container("crate_large", 55, 26, items=[["canned_food", 3], ["lockpick", 1], ["duct_tape", 1]], lock=30, name="Stock crate", desc="Nailed shut and tagged LINDNER.", use=["set_flag('kw_stole_store')"] + THEFT)
+m.prop("counter", 52, 25); m.prop("counter", 54, 25); m.prop("shelf", 55, 23); m.prop("shelf", 51, 23); m.prop("sack_pile", 55, 26)
+m.container("crate_large", 54, 26, items=[["canned_food", 3], ["lockpick", 1], ["duct_tape", 1]], lock=30, name="Stock crate", desc="Nailed shut and tagged LINDNER.", use=["set_flag('kw_stole_store')"] + THEFT)
 m.light(53, 25, "#ffc070", 6, .9, .05)
 m.prop("sign_post", 54, 28, name="Shop sign", desc="LINDNER'S SUNDRIES. If we do not have it, you do not need it. If you need it anyway, ask.")
 # the Cinder: chapel corner of the Children of Ash
@@ -144,7 +144,7 @@ m.prop("water_tank", 47, 10, name="Cistern", desc="Rain off the overpass, filter
 
 # ---------------------------------------------------------------- south-west: homes, gardens, gunsmith, clock shop
 m.building("kw_home_d", 10, 37, 6, 7, mat="brick", floor="wood_planks", roof="t_house", name="Dietz quarters", doors=[(15, 41, "wood", {"lock": 25})])
-m.prop("bed", 11, 38); m.prop("bunk", 11, 42); m.prop("table", 12, 40, name="Table", desc="A disassembled rifle on an oilcloth, every part in its place, and a child's wooden horse standing guard over it.")
+m.prop("bed", 11, 38); m.prop("bunk", 11, 42); m.prop("table", 13, 40, name="Table", desc="A disassembled rifle on an oilcloth, every part in its place, and a child's wooden horse standing guard over it.")
 m.container("locker", 14, 38, items=[["ammo_rifle", 8], ["bandage", 2], ["coin", [10, 20]]], name="Locker", use=THEFT)
 m.light(13, 40, "#ffc070", 5, .9, .05)
 m.building("kw_home_e", 11, 46, 5, 6, mat="wood", floor="wood_planks", roof="t_fachwerk", name="Marta's house", doors=[(15, 49, "wood")])
@@ -163,7 +163,7 @@ m.container("locker", 30, 40, items=[["ammo_9mm", 20], ["ammo_shells", 8], ["pis
 m.prop("crate", 30, 44); m.light(29, 42, "#ffc070", 5, .9, .05)
 m.building("kw_clockshop", 27, 47, 5, 6, mat="wood", floor="wood_planks", roof="t_fachwerk", name="Clock repairs", doors=[(31, 50, "wood", {"open": True})],
            enter=["say('A dozen clocks, a dozen opinions about the time. Only one of them is ticking.')"])
-m.prop("desk", 28, 48, name="Bench", desc="Loupe, tweezers, a movement in pieces on green felt. A photograph is propped against the lamp: an old man in front of a clock tower.")
+m.prop("chair", 29, 49, solid=False); m.prop("desk", 28, 48, name="Bench", desc="Loupe, tweezers, a movement in pieces on green felt. A photograph is propped against the lamp: an old man in front of a clock tower.")
 m.prop("wall_clock_post", 30, 48, name="Regulator clock", desc="Tilda's regulator. A card is tucked into the case: 'Set by the tower. J.B.'")
 m.prop("bed", 28, 51); m.light(29, 49, "#ffd9a0", 4, .9, .03)
 m.prop("sign_post", 32, 48, name="Shop sign", desc="CLOCKS MENDED. T. MAREK, APPRENTICE TO J. BRANDT OF EISENHEIM. The second line has been repainted more often than the first.")

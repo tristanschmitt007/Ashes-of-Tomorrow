@@ -156,7 +156,7 @@
   {"prop": "ladder_up", "x": 43, "y": 8, "solid": false, "name": "Ladder to the bulwark", "desc": "Up there one can read things out, and be heard in the whole town. It is not often done.", "id": "p58"},
   {"prop": "f_desk_metal", "x": 54, "y": 8, "name": "Swantje Petersen's desk", "desc": "Three telephones. None of them has a wire. They stop people from sitting on the edge.", "id": "p59"},
   {"prop": "chair", "x": 54, "y": 10, "solid": false, "id": "wh_chair", "name": "The chair", "desc": "It costs twelve tokens. It's a fair price."},
-  {"prop": "chair", "x": 56, "y": 10, "solid": false, "name": "The other chair", "id": "p61"},
+  {"prop": "chair", "x": 55, "y": 10, "solid": false, "name": "The other chair", "id": "p97"},
   {"prop": "rg_drawers", "x": 50, "y": 5, "name": "Files", "desc": "FOUND. FOUND. FOUND. MARLIN, and that is a drawer of its own.", "id": "p62"},
   {"prop": "safe", "x": 60, "y": 5, "name": "Safe", "desc": "Her father's. Open, and empty, and dusted. She does her hiding elsewhere.", "id": "p63"},
   {"prop": "shelf", "x": 58, "y": 5, "name": "Log books", "desc": "The Atlas's own. The last entry is: a noise amidships.", "id": "p64"},

@@ -103,7 +103,7 @@ static var _color_cache := {}
 # ---------------------------------------------------------------- life cycle
 func attach(m: MapView) -> void:
 	map = m
-	if not bool(map.def.get("outdoor", true)) or map.def.has("height") or map.w <= 0 or map.h <= 0:      # (up in the trees nothing grows: ext/height.gd)
+	if not bool(map.def.get("outdoor", true)) or map.def.has("height") or (map.def.get("rig", {}) as Dictionary).has("below") or map.w <= 0 or map.h <= 0:      # (up in the trees and on a steel deck nothing grows: ext/height.gd, ext/rig.gd)
 		set_process(false)
 		return
 	active = true

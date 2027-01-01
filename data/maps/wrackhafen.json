@@ -1398,6 +1398,7 @@
   {"prop": "w_lantern", "x": 187, "y": 78, "solid": false, "name": "Lamp", "desc": "A riding light. Somewhere there is a mast without one.", "id": "p996"},
   {"prop": "w_lantern", "x": 192, "y": 81, "solid": false, "name": "Lamp", "desc": "A riding light. Somewhere there is a mast without one.", "id": "p997"},
   {"prop": "w_lantern", "x": 183, "y": 81, "solid": false, "name": "Lamp", "desc": "A riding light. Somewhere there is a mast without one.", "id": "p998"},
+  {"prop": "chair", "x": 181, "y": 80, "solid": false, "name": "Chair", "id": "p1524"},
   {"prop": "bunk", "x": 203, "y": 77, "name": "Watch bunk", "id": "p999"},
   {"prop": "bunk", "x": 206, "y": 77, "name": "Watch bunk", "id": "p1000"},
   {"prop": "bunk", "x": 209, "y": 77, "name": "Watch bunk", "id": "p1001"},

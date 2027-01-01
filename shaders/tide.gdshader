@@ -9,11 +9,13 @@ uniform float level = 0.0;
 uniform float top = 2.0;									// how high it comes: everything below it is wet sand
 uniform float surf = 0.0;									// open sea: rows of breakers run up the beach (0 = sheltered flats, 1 = an ordinary day, 1.7 = a storm)
 
+uniform bool own = false;								// seen from somewhere else (ext/rig.gd): the sheet has a place and a turn of its own
+
 varying vec2 wpos;
 varying vec2 slope;
 varying float wetness;
 
-void vertex() { wpos = (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy; }
+void vertex() { wpos = own ? VERTEX : (MODEL_MATRIX * vec4(VERTEX, 0.0, 1.0)).xy; }
 
 void fragment() {
 	vec2 p = vec2(wpos.y / 48.0 + wpos.x / 96.0, wpos.y / 48.0 - wpos.x / 96.0);			// metres on the ground

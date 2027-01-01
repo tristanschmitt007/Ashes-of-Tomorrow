@@ -11,6 +11,7 @@ const Stream = preload("res://scripts/world/stream.gd")
 var stream: Stream                          # what is near the screen (scripts/world/stream.gd)
 var _doors: Array = []                     # runtime props with a door
 var _low_walls := {}                       # walls cut down right now
+var _wall_caps := {}                       # front tile of four wall tiles in a square -> what lies on top between them (a wall two tiles thick)
 var floor_tones := {}                      # floor -> Vector3: how this map tints its grounds towards each other (Ground.tones)
 const FLOOR_ORDER := ["tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "metal_grate", "concrete", "concrete_cracked", "asphalt", "asphalt_overgrown", "cobble",
 	"gravel", "rock", "alpine_rock", "glass_ground", "salt_flat", "sand", "sand_wet", "dirt", "farmland", "mud", "swamp_mud", "grass_dry", "heather_ground", "leaf_litter", "forest_floor",
@@ -49,6 +50,7 @@ var weather := "clear"                  # a kind of data/weather.json; drawn by 
 var amb_col := Color.WHITE              # the light of the map without lightning
 var fx: Node2D
 var cam: Camera2D
+var lean := 0.0                         # radians, clockwise
 
 var _astar := AStar2D.new()
 var _floor_root: Node2D
@@ -207,7 +209,7 @@ func _a39_prefetch(saved: Dictionary) -> void:
 
 ## Map extensions: every script res://scripts/world/ext/<name>.gd (extends Node) is added as a child named <name>
 ## after the map is built and gets attach(map) called. Order as listed. A missing file is skipped.
-const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer", "sky", "daily", "blood", "longroad", "tide", "critters", "small", "tiny", "lit", "height", "wehr", "afloat", "voices", "beacon", "dam"]      # caravans first: no grass grows through a trader's cart
+const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer", "sky", "daily", "blood", "longroad", "tide", "critters", "small", "tiny", "lit", "height", "wehr", "afloat", "voices", "beacon", "dam", "rig"]      # caravans first: no grass grows through a trader's cart
 var ext := {}
 func _load_ext() -> void:
 	for n in EXT:
@@ -236,6 +238,10 @@ func _build_nodes() -> void:
 	_modulate = CanvasModulate.new(); add_child(_modulate)
 	cam = Camera2D.new(); add_child(cam); cam.make_current()
 	cam.position_smoothing_enabled = true; cam.position_smoothing_speed = 6.0
+	lean = deg_to_rad(float(def.get("lean", 0.0)))       # a floor that is not level (Platform Nordstern): the picture leans, people stand upright in it
+	if lean != 0.0:
+		cam.ignore_rotation = false
+		cam.rotation = -lean
 	combat = Combat.new(); combat.map = self; add_child(combat)
 	var g := Gradient.new()
 	g.set_color(0, Color(1, 1, 1, 1)); g.set_color(1, Color(0, 0, 0, 1))
@@ -460,6 +466,27 @@ func _build_walls() -> void:
 			walls[Vector2i(x, y)] = {"s": s, "full": fn, "low": ln, "low_on": false}
 			blocked[y * w + x] = 1
 			opaque[y * w + x] = 1
+	for t: Vector2i in walls:                  # a wall two tiles thick is closed on top, full or cut down
+		if not (walls.has(t + Vector2i(-1, 0)) and walls.has(t + Vector2i(0, -1)) and walls.has(t + Vector2i(-1, -1))): continue
+		var nm := "%s_cap_" % _wall_mat(t.x, t.y)
+		if not man.has(nm + "full"): continue
+		var s := Sprite2D.new()
+		s.centered = false
+		_set_spr(s, "walls", nm + "full")
+		s.scale = Vector2.ONE                      # (a child of the front wall: that one is scaled already, and when it goes thin this goes with it)
+		(walls[t]["s"] as Sprite2D).add_child(s)
+		_wall_caps[t] = {"s": s, "full": nm + "full", "low": nm + "low", "low_on": false}
+
+func _cap_low(t: Vector2i) -> void:
+	## The top between four wall tiles lies as low as the lowest of them.
+	var c = _wall_caps.get(t)
+	if c == null: return
+	var low := false
+	for o in [Vector2i.ZERO, Vector2i(-1, 0), Vector2i(0, -1), Vector2i(-1, -1)]: low = low or walls[t + o]["low_on"]
+	if low == c["low_on"]: return
+	c["low_on"] = low
+	_set_spr(c["s"], "walls", c["low"] if low else c["full"])
+	c["s"].scale = Vector2.ONE
 
 func _set_spr(s: Sprite2D, cat: String, nm: String) -> void:
 	## Texture, anchor and resolution scale of a single sprite from a manifest entry.
@@ -469,6 +496,17 @@ func _set_spr(s: Sprite2D, cat: String, nm: String) -> void:
 	s.texture = DB.tex("%s/%s.png" % [cat, nm])
 	s.scale = Vector2(1.0 / k, 1.0 / k)
 	s.offset = -Vector2(me["anchor"][0], me["anchor"][1]) * k
+
+func seat_of(pd: Dictionary, size := Vector2i.ONE) -> Array:
+	## [which way a chair or a bench of this map looks, how far it is pushed up to its table]: scripts/systems/facing.gd
+	var sort := func(tx, ty): return int(_sit_at.get(Vector2i(tx, ty), 0))
+	if Facing.is_bench(String(pd["prop"])): return Facing.bench(int(pd["x"]), int(pd["y"]), size, sort)
+	return Facing.seat(int(pd["x"]), int(pd["y"]), sort)
+func seat_push(pd: Dictionary, size := Vector2i.ONE) -> Vector2:
+	## A chair stands at its table, not in the middle of its tile with a gap before it.
+	if pd.has("face") or pd.has("view"): return Vector2.ZERO
+	var st := seat_of(pd, size)
+	return Vector2(Facing.DIRS[st[0]]) * float(st[1]) if st[0] != "" else Vector2.ZERO
 
 func _prop_sprite_name(pd: Dictionary) -> String:
 	var man: Dictionary = DB.manifests["props"]
@@ -481,12 +519,34 @@ func _prop_sprite_name(pd: Dictionary) -> String:
 	elif Facing.base(n) != "":
 		# furniture with a front shows it to the room: its back goes to the wall it stands at (scripts/systems/facing.gd)
 		var fb := Facing.base(n)
-		return Facing.pick(fb, 1 if fb != n else int(pd.get("r", 0)), int(pd["x"]), int(pd["y"]), man, _back_wall, String(pd.get("face", "")))
+		if Facing.is_seat(fb) and not pd.has("face"):
+			var st := seat_of(pd)
+			if st[0] != "": return Facing.picture(fb, st[0], man)
+		var to := String(pd.get("face", ""))
+		if to == "" and Facing.is_desk(fb):
+			var ds: Array = man.get(fb + "_r" if int(pd.get("r", 0)) == 1 and fb == n else n, {}).get("size", [1, 1])
+			to = Facing.desk(int(pd["x"]), int(pd["y"]), Vector2i(int(ds[0]), int(ds[1])), func(tx, ty): return _sit_at.get(Vector2i(tx, ty), 0) == -1)
+		return Facing.pick(fb, 1 if fb != n else int(pd.get("r", 0)), int(pd["x"]), int(pd["y"]), man, _back_wall, to)
 	if int(pd.get("r", 0)) == 1 and man.has(n + "_r"): n += "_r"
 	return n
 
+var _sit_at := {}                       # tile -> Facing.kind() of what stands on it (2 a table, 1 a stove), -1 a chair: chairs turn to their tables, desks to their chairs
+func _find_seats(list: Array) -> void:
+	var man: Dictionary = DB.manifests["props"]
+	for pd in list:
+		var n := String(pd.get("prop", ""))
+		var k := -1 if Facing.is_seat(n) else Facing.kind(n)
+		if k == 0 or pd.has("lift"): continue
+		if int(pd.get("r", 0)) == 1 and man.has(n + "_r"): n += "_r"
+		var sz: Array = man.get(n, {}).get("size", [1, 1])
+		for dy in int(sz[1]):
+			for dx in int(sz[0]):
+				var t := Vector2i(int(pd["x"]) + dx, int(pd["y"]) + dy)
+				if k > int(_sit_at.get(t, 0)) or not _sit_at.has(t): _sit_at[t] = k
+
 func _build_props(saved: Dictionary) -> void:
 	var man: Dictionary = DB.manifests["props"]
+	_find_seats(def.get("props", []))
 	var sp: Dictionary = saved.get("props", {})
 	var i := 0
 	for src in def.get("props", []):
@@ -541,7 +601,10 @@ func _add_prop(pd: Dictionary) -> void:
 			if pd.has("lift"): tl.y -= float(pd["lift"]) * 58.8       # an upper tier of a rock wall (scripts/systems/borders.gd)
 			if Facing.base(String(pd.get("prop", ""))) != "" and not (pd.has("state_sprite") and pd.get("used", false)):
 				# a cupboard stands against its wall, not in the middle of its tile with a gap behind it
-				var push: Vector2 = Facing.push(Facing.base(String(pd["prop"])), name, x, y, man, _back_wall)
+				var push: Vector2 = Facing.push(Facing.base(String(pd["prop"])), name, x, y, man, _back_wall) if not Facing.is_seat(String(pd["prop"])) else seat_push(pd)
+				tl += w2s(push.x, push.y)
+			elif Facing.is_bench(String(pd.get("prop", ""))):
+				var push := seat_push(pd, size)
 				tl += w2s(push.x, push.y)
 			var node := _make_sprite(tex, tl, x, y, size.x, size.y, flat, float(pd.get("zb", 0.0)), k, _sat_on(String(pd.get("prop", ""))), me)
 			if pd.has("tint"): node.modulate = Color(pd["tint"])
@@ -715,6 +778,7 @@ func _add_actor(c: Dictionary, hx: Vector2i, placement: Dictionary, face := 2) -
 	var a := Actor.new()
 	placement["face"] = face
 	a.setup(self, c, hx, placement)
+	a.rotation = -lean
 	_ysort.add_child(a)
 	actors.append(a)
 	if not a.dead: occ[hx] = a
@@ -1012,6 +1076,8 @@ func _update_cutaway() -> void:
 			else: _low_walls.erase(t)
 			var nm: String = wd["low"] if low else wd["full"]
 			_set_spr(wd["s"], "walls", nm)
+			if not _wall_caps.is_empty():
+				for o in [Vector2i.ZERO, Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)]: _cap_low(t + o)
 	for p in _doors:
 		if p["node"] and is_instance_valid(p["node"]):
 			var t := Vector2i(int(p["def"]["x"]), int(p["def"]["y"]))
@@ -1193,7 +1259,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 	if ev is InputEventMouseMotion:
 		if ev.button_mask & MOUSE_BUTTON_MASK_MIDDLE:
 			cam_free = true
-			cam.position -= ev.relative / cam.zoom
+			cam.position -= (ev.relative / cam.zoom).rotated(-lean)
 		_update_hover()
 	elif ev is InputEventMouseButton and not ev.pressed:
 		if ev.button_index == MOUSE_BUTTON_RIGHT and ext.has("freemove") and ext["freemove"].aim_release():

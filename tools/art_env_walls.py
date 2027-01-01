@@ -290,6 +290,16 @@ def build(name, mat, mask, low, vs):
     a, anc = render(b2, .25); a, anc = crop(a, anc); S.clear()
     Image.fromarray(a).save(f'{OUT}/{name}.png'); return anc
 
+CAP = dict(brick=(1.05, 1.05, 1.04), bunker=(.59, .60, .59), concrete=(1.05, 1.05, 1.05), plaster=(.61, .595, .58), scrap=(.76, .78, .76), wood=(.92, .92, .82))      # as light as the strip round it: measured
+def cap(name, mat, low, vs):
+    """the top of a wall that is two tiles thick: what lies between four wall tiles, drawn with the front one of them (map_view.gd, _build_walls)"""
+    S = Scene(vs); h = (HL if low else HF)-(0 if low or mat not in ('wood', 'scrap') else .12 if mat == 'wood' else .22); t = (.085 if mat in ('wood', 'scrap') else .13)-.02; mats(mat if mat not in ('wood', 'scrap') else 'concrete', 7000)
+    m = M['cut'] if low else wood('#4a3827', .3) if mat == 'wood' else rust(.2) if mat == 'scrap' else M['t_'+mat]
+    S.mesh([(-1+t, t, h+.001), (-t, t, h+.001), (-t, 1-t, h+.001), (-1+t, 1-t, h+.001)], [(0, 1, 2, 3)], m)
+    bd, _ = S.bounds(4); a, anc = render((min(bd[0], -50), bd[1], max(bd[2], 50), max(bd[3], 26)), .25); a, anc = crop(a, anc); S.clear()
+    a = a.copy(); a[..., :3] = np.clip(a[..., :3]*np.array((1.16, 1.14, 1.11) if low else CAP[mat]), 0, 255).astype(a.dtype)
+    Image.fromarray(a).save(f'{OUT}/{name}.png'); return anc
+
 MATS = 'concrete brick scrap plaster bunker wood rock'.split()
 if __name__ == '__main__':
     LIB.WALL['on'] = True; setup(9, sun=False)
@@ -301,6 +311,9 @@ if __name__ == '__main__':
                     n = f'{mat}_{mask}_{hh}'+(f'_v{v}' if v else '')
                     if want and not any(n.startswith(w) for w in want): continue
                     man[n] = LIB.man_entry(build(n, mat, mask, hh == 'low', 1000+mi*1000+mask*20+v))
+        for hh in ('full', 'low'):
+            n = f'{mat}_cap_{hh}'
+            if mat != 'rock' and (not want or any(n.startswith(w) for w in want)): man[n] = LIB.man_entry(cap(n, mat, hh == 'low', 9000+mi))
         print(mat, flush=True)
     old = json.load(open(mp)) if os.path.exists(mp) else {}
     old.update(man); json.dump(dict(sorted(old.items())), open(mp, 'w'), indent=0)

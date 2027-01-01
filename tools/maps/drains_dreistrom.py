@@ -36,7 +36,7 @@ def build():
     up(m, 23, 17, "map:s_dreistrom:under", "Ladder to the street", "Twenty-two rungs. The top one's been greased as well.")
     m.prop("dr_main_x", 5, 26, name="Water main", desc="The city's drinking water goes through the city's drains. Most people upstairs would rather not have known."); m.prop("dr_main_x", 9, 26, name="Water main")
     lamps(m, [(33, 12), (39, 7)], light=dict(DEAD, r=6.5, e=1.15, flicker=.2)); lamps(m, [(28, 20), (20, 33), (8, 33), (39, 22), (48, 26), (60, 33), (38, 43)], **{})
-    m.light(36, 27, **dict(DAY, e=1.5, r=8)); [m.prop("w_lantern", x, y, solid=False, name="Lantern", light=dict(OIL, r=6.5, e=1.15), desc="Somebody from the Commons fills it every evening.") for x, y in ((35, 32), (30, 27), (43, 34), (40, 24))]; m.prop("sw_litter_a", 35, 31); m.prop("bench", 24, 21, solid=False, name="Bench", desc="Somebody has put a bench here, with a cushion, for people who've just come down a ladder.")
+    m.light(36, 27, **dict(DAY, e=1.5, r=8)); [m.prop("w_lantern", x, y, solid=False, name="Lantern", light=dict(OIL, r=6.5, e=1.15), desc="Somebody from the Commons fills it every evening.") for x, y in ((35, 32), (30, 27), (43, 34), (40, 24))]; m.prop("sw_litter_a", 35, 31); m.prop("bench", 24, 23, solid=False, name="Bench", desc="Somebody has put a bench here, with a cushion, for people who've just come down a ladder.")
     m.prop("notice_board", 27, 17, name="Notice", text="YOU ARE IN THE COMMONS OF LOWER DREISTROM\n\nWipe your feet.\nWhat you find belongs to the Kitchen.\nWhat you drop belongs to us.\nIf the water goes quiet: LADDERS.\n\nUnder it, in another hand: There was going to be a line here about the bell.")
     # ---------------- the Commons
     m.door(16, 36, "wood", name="A house door", desc="A good oak door with a brass number on it, 41. It must've stood in a street once.")
@@ -46,12 +46,12 @@ def build():
     stuff = []
     def own(p, x, y, r=0, **k): m.prop(p, x, y, r, **dict(k, **{"if": HERE}))
     [own("f_table_trestle_r", x, 42, name="Table", desc="Twenty-seven stools. They eat in one go, so that nobody has to say who was late.") for x in (12, 14, 16, 18, 20)]
-    for x in (13, 15, 18, 20): own("bench", x, 44, solid=False, name="Bench")
+    for x in (13, 15, 18, 20): own("bench", x, 43, solid=False, name="Bench")
     own("w_lantern_t", 15, 41, light=dict(OIL, r=8, e=1.45), solid=False, name="Lantern"); own("stove", 12, 38, name="Kitchen stove", desc="It came down the north drain in the autumn of '88, all of a piece, and killed a pig. They ate the pig and cooked it on the stove.", light=dict(color="#ff9a4a", r=6, e=1.2, flicker=.25, z=1.0, always=True))
     own("shelf", 13, 38, name="Kitchen shelf", container={"loot": "du_kitchen"}, desc="Onions in nets, dried eel, and eleven sorts of salt."); own("f_dresser_kitchen", 14, 38, 1, name="Dresser"); own("barrel", 15, 38, name="Rainwater")
     for i, (x, y) in enumerate(((6, 42), (6, 44), (6, 46), (6, 48), (9, 49), (12, 49))): own("bunk" if i < 4 else "bed", x, y, 1 if i < 4 else 0, name="Bunk", desc="Made, with a stone in the blanket, to keep it there when the draught comes.")
     own("f_wardrobe", 25, 43, 1, name="Sunday clothes", container={"loot": "du_rags"}); own("w_chest_locked", 25, 45, 1, name="The Kitchen's purse", container={"items": [["coin", 64], ["val_ring", 2]], "lock": 45}, use=["karma_add(-3)", "deed('greed')"], desc="Everything that's found goes in here, and on Saturdays it's divided by twenty-seven.")
-    own("table_round", 23, 47, name="Table"); own("chair", 22, 47, solid=False); own("chair", 24, 48, solid=False); own("w_lantern_t", 23, 46, light=CANDLE, solid=False, name="Lantern")
+    own("table_round", 23, 47, name="Table"); own("chair", 22, 47, solid=False); own("chair", 24, 47, solid=False); own("w_lantern_t", 23, 46, light=CANDLE, solid=False, name="Lantern")
     for x, y in ((8, 43), (8, 47), (11, 49), (17, 48), (22, 44)): own("w_lantern", x, y, light=dict(OIL, r=5, e=.95), solid=False, name="Lantern")
     m.prop("notice_board", 19, 38, id="du_coats", name="Nine hooks", text="Nine coats hang on nine hooks by the door. Two of them are very small.\n\nEach hook has a name over it, painted, in red: Anton. Liesel. Old Wim. Marta, and Marta's. Jost. Fee. The Hungarian. Paulchen.\n\nThere's no dust on the coats. Somebody brushes them.", use=["set_flag('du_names')"], desc="A row of hooks by the door, with coats on them.", **{"if": HERE})
     for x, y in ((8, 41), (14, 45), (21, 43), (11, 47), (18, 48), (24, 49)): m.prop(m.seed_.choice(("sw_sludge_a", "sw_sludge_b", "sw_litter_b")), x, y, **{"if": GONE})

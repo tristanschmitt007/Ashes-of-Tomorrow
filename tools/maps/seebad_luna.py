@@ -215,7 +215,7 @@ m.container("shelf", 31, 47, loot="luna_kiosk", name="Kiosk shelf", desc="What W
 m.prop("chair", 30, 49, name="Folding stool")
 m.building("luna_booth_e", 38, 46, 5, 5, "wood", "wood_planks", "flat_concrete", "Old ticket booth", doors=[(40, 50, "wood")])
 m.prop("counter_r", 41, 47, name="Counter"); m.container("crate", 39, 47, loot="pool_junk", name="Box of lost property", desc="Gloves, one of each. A century of them.")
-m.container("locker", 41, 49, loot="locker", lock=25, name="Attendants' locker")
+m.container("locker", 41, 49, face="-x", loot="locker", lock=25, name="Attendants' locker")
 m.fence(3, 52, 68, 52, "fence_chain", name="Park fence")
 m.prop("fence_chain", 37, 52, name="Park fence")
 m.prop("gate_big_open", 34, 52, solid=False, name="Park gate", desc="Wrought iron, a moon in each leaf. One leaf has rusted open; the other is tied open with rope, to keep it company.")

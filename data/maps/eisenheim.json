@@ -202,9 +202,9 @@
   {"x": 22, "y": 24, "solid": false, "light": {"color": "#ffc070", "r": 5, "e": 0.9, "flicker": 0.05, "z": 1.5, "always": false}, "id": "p51"},
   {"x": 29, "y": 17, "door": {"type": "wood", "open": true}, "name": "Door", "id": "p52"},
   {"prop": "bed", "x": 28, "y": 13, "id": "p53"},
-  {"prop": "table_round", "x": 31, "y": 14, "name": "Table", "desc": "Two cups of chicory coffee. Both full, both cold.", "id": "p54"},
-  {"prop": "chair", "x": 30, "y": 14, "solid": false, "id": "p55"},
-  {"prop": "chair", "x": 32, "y": 14, "r": 1, "solid": false, "id": "p56"},
+  {"prop": "table_round", "x": 31, "y": 15, "name": "Table", "desc": "Two cups of chicory coffee. Both full, both cold.", "id": "p54"},
+  {"prop": "chair", "x": 30, "y": 15, "solid": false, "id": "p55"},
+  {"prop": "chair", "x": 32, "y": 15, "r": 1, "solid": false, "id": "p56"},
   {"prop": "shelf", "x": 32, "y": 13, "container": {"items": [["book_clockwork", 1], ["vodka", 1]]}, "name": "Shelf", "id": "p57"},
   {"prop": "wall_clock_post", "x": 28, "y": 16, "name": "Clock", "desc": "Brandt's own clock, the one he sets the tower by. 03:17.", "id": "p58"},
   {"x": 30, "y": 15, "solid": false, "light": {"color": "#ffc070", "r": 5, "e": 0.9, "flicker": 0.05, "z": 1.5, "always": false}, "id": "p59"},
@@ -678,7 +678,8 @@
   {"prop": "water_puddle", "x": 29, "y": 10, "r": 1, "flat": true, "solid": false, "id": "p806"},
   {"prop": "water_puddle", "x": 26, "y": 41, "flat": true, "solid": false, "id": "p807"},
   {"prop": "water_puddle", "x": 16, "y": 40, "flat": true, "solid": false, "id": "p808"},
-  {"prop": "water_puddle", "x": 16, "y": 28, "flat": true, "solid": false, "id": "p809"}
+  {"prop": "water_puddle", "x": 16, "y": 28, "flat": true, "solid": false, "id": "p809"},
+  {"prop": "chair", "x": 53, "y": 33, "solid": false, "id": "p811"}
  ],
  "actors": [
   {"tpl": "mara_voss", "x": 47, "y": 17, "id": "mara_voss", "face": 3, "dialogue": "mara"},

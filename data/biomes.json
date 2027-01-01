@@ -34,7 +34,7 @@
   "name": "Drowned shore",
   "desc": "Wet sand, salt marsh and reed. Green, but a cold grey-blue green that smells of tide.",
   "ground": [["sand_wet", 30], ["grass_lush", 32], ["sand", 14], ["swamp_mud", 10], ["moss", 8], ["gravel", 6]],
-  "path": "sand",
+  "beach": ["grass_dry"], "path": "sand",
   "water": "water",
   "water_density": 0.09,
   "flora": [

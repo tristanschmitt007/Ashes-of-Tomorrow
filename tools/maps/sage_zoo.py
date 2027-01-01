@@ -103,6 +103,7 @@ for n, v in Z["things"].items():
 B = m.blocked(); OCC = m._occupied()
 def tree(x, z, s):
     x, z = round(x), round(z); w, h = m.size(s)
+    if (x, z) == (26, 130): return                                    # it would grow into the wall of the lodge
     if not all(m.inside(a, b) and not B[b][a] and (a, b) not in OCC and m.fl[b][a] not in ("water", PV) for a in range(x, x + w) for b in range(z, z + h)): return
     m.prop(s, x, z); OCC.update((a, b) for a in range(x, x + w) for b in range(z, z + h))
 LEAF = ["tree_oak", "tree_oak_autumn", "tree_beech_autumn", "tree_birch", "tree_beech"]; BARE = ["tree_dead", "tree_dead_gnarled", "tree_dead_forked"]
@@ -143,12 +144,12 @@ crops("palm_hall", (-7, -5), range(-17, -8, 2), ["g_yucca", "w_agave", "g_fern"]
 crops("palm_hall", (-7, -5), range(-2, 7, 2), ["bush_fern", "g_fern"], name="Beans", desc="Mind the beans.")
 put("palm_hall", "water_tank", -4, -6, name="Rain water", desc="It comes through the roof, where the glass is out. That is why the glass is out there."); put("palm_hall", "w_toolbox", -13, 7, name="Garden tools")
 for n in ("z_planter",): pass
-put("palm_hall", "f_dresser_kitchen", 2, -18, name="Dresser"); put("palm_hall", "stove", 4, -18, name="Kitchen range"); put("palm_hall", "sink", 6, -18, name="Sink"); box("palm_hall", "f_pantry_blue", 8, -18, items=[["canned_food", 2], ["bread", 1] if False else ["water_clean", 1]], name="Larder", use=["karma_add(-1)", say("Omnivorous, says the sign. It seems to be true of you as well.", "dim")])
-put("palm_hall", "f_table_trestle", 5, -12, 1, name="Kitchen table", desc="Eight chairs for four people. One never knows, says Lise."); 
-for x in (4, 5, 6): put("palm_hall", "chair", x, -14, solid=False); put("palm_hall", "chair", x, -10, 1, solid=False)
+put("palm_hall", "f_dresser_kitchen", 2, -18, name="Dresser"); put("palm_hall", "stove", 4, -18, name="Kitchen range"); put("palm_hall", "sink", 6, -18, name="Sink"); box("palm_hall", "f_pantry_blue", 8, -18, face="+y", items=[["canned_food", 2], ["bread", 1] if False else ["water_clean", 1]], name="Larder", use=["karma_add(-1)", say("Omnivorous, says the sign. It seems to be true of you as well.", "dim")])
+put("palm_hall", "f_table_trestle", 5, -12, 1, name="Kitchen table", desc="Six chairs for four people. One never knows, says Lise."); 
+for x, z in ((5, -13), (6, -13), (5, -11), (6, -11), (4, -12), (7, -12)): put("palm_hall", "chair", x, z, solid=False)
 PALM = [(11, -17), (11, -14), (11, -11), (11, -8)]
 for x, z in PALM: put("palm_hall", "bed", x, z, name="Bed", desc="A patchwork cover. Every patch used to be a uniform.")
-put("palm_hall", "f_wardrobe", 9, -18, name="Wardrobe"); put("palm_hall", "table_round", 5, 2, name="Painting table", desc="Green paint, white paint, a jar of brushes, and a board on which it says: IS."); put("palm_hall", "chair", 4, 3, solid=False)
+put("palm_hall", "f_wardrobe", 9, -18, name="Wardrobe"); put("palm_hall", "table_round", 5, 2, name="Painting table", desc="Green paint, white paint, a jar of brushes, and a board on which it says: IS."); put("palm_hall", "chair", 4, 2, solid=False)
 for x, z in ((3, -2), (11, 1), (-3, 3), (-12, -18)): put("palm_hall", "w_lantern", x, z, name="Lamp")
 put("palm_hall", "rug" if "rug" in maplib.PROPS else "overgrowth_leaves", 5, -12, flat=True, solid=False) if "rug" in maplib.PROPS else None
 for x, z in ((11, 5), (11, 7), (8, 7)): put("palm_hall", "sack_pile", x, z, name="Onions")
@@ -167,7 +168,7 @@ put(k, "pipe_cluster", 7, -19, name="The warm pipe"); put(k, "pipe_cluster", 11,
 for x in (7, 9): put(k, "bench", x, -8, solid=False); put(k, "bench", x, -5, solid=False)
 
 for z in (-8, -5): put(k, "specimen_tank", -17, z, name="Empty terrarium", desc="MONITOR. In it, seven pairs of children's boots, by size.")
-for x in (-14, -12, -10, -8): put(k, "bench", x - (x % 4 == 2), -1 if x % 4 else -2, solid=False, name="Public bench", desc="For whoever wants to listen to the council. It is mostly the same four.") if x in (-14, -10) else None
+for x in (-14, -12, -10, -8): put(k, "bench", x - (x % 4 == 2), -1 if x % 4 else -2, view=True, solid=False, name="Public bench", desc="For whoever wants to listen to the council. It is mostly the same four.") if x in (-14, -10) else None
 put(k, "rg_drawers", -7, 6, name="Register", desc="Born, died, moved into the palm house."); put(k, "f_table_drawer", -4, 4, name="Dr. Falk's desk"); put(k, "chair", -5, 4, solid=False); put(k, "shelf", -13, 8, name="Dressings") if False else None
 for x, z in ((-16, -19), (-3, -9), (15, -19), (1, -18), (2, 8), (15, 8)): put(k, "g_fern", x, z, solid=False, name="Fern", desc="It was here before anybody. The warm pipe suits it.")
 for x, z in ((15, -8), (15, -5)): put(k, "f_lockers_blue", x, z, name="Lockers", desc="The staff lockers of 2049, in the middle of the floor now, as a wall for somebody's corner.", lint=False)
@@ -215,7 +216,7 @@ m.prop("g_terminal", 137, 216, id="zoo_guidebox", name="Audio guide", dialogue="
 m.prop("sign_post", 153, 214, name="Board", desc="Adults 18, children 9, groups by arrangement. It has been painted over: VISITORS FREE. BE INSIDE BY EIGHT."); m.prop("g_vending", 134, 218, name="Ice cream", desc="Empty. Somebody looks every spring, to be sure.")
 for x, y in ((128, 224), (161, 224), (136, 244), (153, 244), (136, 262), (153, 262)): m.prop("w_streetlamp", x, y)
 for x in (126, 158): m.prop("z_bank_x", x, 220, solid=False, name="Bench")
-m.prop("tent", 176, 230, name="Von Stetten's tent", desc="Green canvas, a flag, a boot-scraper."); m.prop("f_table_folding", 173, 233, 1, name="Folding table", desc="A white cloth. Two forks, for the asparagus."); m.prop("chair", 172, 235, solid=False); m.prop("w_trunk_duffel", 179, 231, name="Trunk"); m.prop("w_chest_locked", 179, 233, name="Gun case", desc="Velvet inside. There is a hollow in it, in the shape of a rifle."); m.prop("fire_barrel", 170, 231, name="Fire barrel"); m.prop("w_lantern", 175, 234)
+m.prop("tent", 176, 230, name="Von Stetten's tent", desc="Green canvas, a flag, a boot-scraper."); m.prop("f_table_folding", 173, 233, 1, name="Folding table", desc="A white cloth. Two forks, for the asparagus."); m.prop("chair", 173, 234, solid=False); m.prop("w_trunk_duffel", 179, 231, name="Trunk"); m.prop("w_chest_locked", 179, 233, name="Gun case", desc="Velvet inside. There is a hollow in it, in the shape of a rifle."); m.prop("fire_barrel", 170, 231, name="Fire barrel"); m.prop("w_lantern", 175, 234)
 m.prop("campfire", 190, 252, id="zoo_travfire", name="Carters' fire"); m.prop("handcart_sacks", 193, 248, name="Cart"); m.prop("handcart", 186, 248, name="Cart"); m.prop("tent", 194, 254); m.prop("log_fallen", 188, 255, name="Log")
 WR = [("w_wreck_sedan", 52, 229), ("w_wreck_wagon_red", 52, 233), ("w_wreck_sedan", 52, 241), ("w_wreck_burnt", 53, 249), ("w_wreck_wagon_red", 52, 257), ("car_wreck", 66, 229), ("w_wreck_sedan", 66, 237), ("t_car", 66, 245), ("car_wreck", 67, 253), ("w_wreck_wagon_red", 80, 229), ("w_wreck_burnt", 81, 233), ("w_wreck_sedan", 80, 249), ("t_car", 80, 257), ("w_wreck_sedan", 94, 229), ("car_wreck", 95, 237), ("w_wreck_burnt", 95, 253), ("w_wreck_wagon_red", 94, 257)]
 for i, (n, x, y) in enumerate(WR): (m.container(n, x, y, items=[["scrap_metal", 2], ["wire", 1]], name="Wreck", desc="A sticker on the rear window: I LOVE SAGE ZOO. Two child seats.") if i % 5 == 1 else m.prop(n, x, y, name="Wreck", desc="Parked, locked, and a note under the wiper: BACK AT FIVE."))
@@ -255,7 +256,7 @@ DAYS = {}
 for n, b in RB:
     e = .01 * b; home = {"zoo_samira": 19.3, "zoo_falk": 20, "zoo_magda": 20}.get(n, 19.1 + e * 2)
     DAYS[n] = day(round((8.6 if "pupil" in n else 6.2) + e, 2), round(home, 2), BEDS[b], "reptiles", *([[13, "stroll", CX + (-6 + b % 4 * 4), CZ + 16, 4]] if "pupil" in n else []))
-for i, n in enumerate(("zoo_jakob", "zoo_lise", "zoo_erna", "zoo_nele")): DAYS[n] = day([5.2, 6.5, 7, 7.5][i], [21, 19.2, 20.5, 20][i], PALM[i], "palm_hall", *([[12.5, "seat", *at("palm_hall")(4, -14)], [13.5, "post"]] if i in (0, 2) else []))
+for i, n in enumerate(("zoo_jakob", "zoo_lise", "zoo_erna", "zoo_nele")): DAYS[n] = day([5.2, 6.5, 7, 7.5][i], [21, 19.2, 20.5, 20][i], PALM[i], "palm_hall", *([[12.5, "seat", *at("palm_hall")(5 if i == 0 else 6, -13)], [13.5, "post"]] if i in (0, 2) else []))
 for i, n in enumerate(("zoo_ottilie", "zoo_wilma", "zoo_oswin")): DAYS[n] = day([4.8, 7, 9][i], [22.5, 21.5, 19.5][i], KB[i], "bison")
 e = at("savanna"); DAYS["zoo_hedwig"] = day(5.1, 22, (-11, -12), "savanna"); DAYS["zoo_guest1"] = day(8, 21.5, VB[1], "savanna"); DAYS["zoo_guest2"] = day(8.5, 21.2, VB[2], "savanna")
 DAYS["zoo_theo"] = {"quest('zoo_gates') < 100": [[1.5, "sleep", *e(-15, -12)], [5, "post"], [19.6, "stroll", *e(-4, -8), 3], [22.4, "stand", *e(12, -9), 2]], "": [[5, "post"], [20, "stroll", *e(-4, -8), 3], [22, "sleep", *e(-15, -12)]]}

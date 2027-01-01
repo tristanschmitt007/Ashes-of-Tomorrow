@@ -127,6 +127,12 @@ func backs(def: Dictionary) -> Array:
 		var nm := String(pd.get("prop", ""))
 		var front := String(DB.props.get(nm, {}).get("front", ""))
 		if front == "" or nm.begins_with("f_table"): continue
+		if pd.has("face"):                    # Furnish has turned it: then the picture that looks that way must have a wall behind it
+			var F = preload("res://scripts/systems/facing.gd")
+			var w := func(tx: int, ty: int) -> bool: return is_wall.call(tx, ty)
+			var pic: String = F.pick(F.base(nm), int(pd.get("r", 0)), int(pd["x"]), int(pd["y"]), DB.manifests["props"], w, String(pd["face"]))
+			if F.code_of(pic) != String(pd["face"]) or F.back_of(F.base(nm), pic, int(pd["x"]), int(pd["y"]), DB.manifests["props"], w) != 2: out.append("%s at %d,%d faces %s" % [nm, pd["x"], pd["y"], pd["face"]])
+			continue
 		var r := int(pd.get("r", 0))
 		var man: Dictionary = DB.manifests["props"]
 		var key := nm + "_r" if r == 1 and man.has(nm + "_r") else nm

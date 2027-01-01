@@ -279,6 +279,20 @@
 ],
 "s": 2
 },
+"brick_cap_full": {
+"anchor": [
+38.0,
+196.5
+],
+"s": 2
+},
+"brick_cap_low": {
+"anchor": [
+38.0,
+70.0
+],
+"s": 2
+},
 "bunker_0_full": {
 "anchor": [
 31.5,
@@ -556,6 +570,20 @@
 "anchor": [
 44.0,
 43.0
+],
+"s": 2
+},
+"bunker_cap_full": {
+"anchor": [
+38.0,
+196.5
+],
+"s": 2
+},
+"bunker_cap_low": {
+"anchor": [
+38.0,
+70.0
 ],
 "s": 2
 },
@@ -839,6 +867,20 @@
 ],
 "s": 2
 },
+"concrete_cap_full": {
+"anchor": [
+38.0,
+196.5
+],
+"s": 2
+},
+"concrete_cap_low": {
+"anchor": [
+38.0,
+70.0
+],
+"s": 2
+},
 "plaster_0_full": {
 "anchor": [
 31.5,
@@ -1116,6 +1158,20 @@
 "anchor": [
 44.0,
 43.0
+],
+"s": 2
+},
+"plaster_cap_full": {
+"anchor": [
+38.0,
+196.5
+],
+"s": 2
+},
+"plaster_cap_low": {
+"anchor": [
+38.0,
+70.0
 ],
 "s": 2
 },
@@ -1679,6 +1735,20 @@
 ],
 "s": 2
 },
+"scrap_cap_full": {
+"anchor": [
+42.0,
+185.5
+],
+"s": 2
+},
+"scrap_cap_low": {
+"anchor": [
+42.5,
+72.5
+],
+"s": 2
+},
 "wood_0_full": {
 "anchor": [
 31.0,
@@ -1956,6 +2026,20 @@
 "anchor": [
 44.0,
 43.0
+],
+"s": 2
+},
+"wood_cap_full": {
+"anchor": [
+42.0,
+191.5
+],
+"s": 2
+},
+"wood_cap_low": {
+"anchor": [
+42.5,
+72.5
 ],
 "s": 2
 }

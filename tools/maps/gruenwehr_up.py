@@ -59,7 +59,7 @@ def house(kid, x, y, id, name, enter=None, lit=LIT):
 BED = dict(name="Bed", desc="Moss, sewn into sacking. It is changed twice a year, and it smells of the day it was changed.")
 # A: the Warden
 S = house("gw_cab_a_s", 57, 33, "gw_warden", "The Warden's house", [say("There is no bread in this house, no stove that has been lit, and no lamp. There is a skylight, and under it a chair.")]); P, C = S["P"], S["C"]
-P("bed", 1, 1, **BED); P("rg_chair", 5, 3, name="The chair under the skylight", desc="She sits here from ten until two. Where the arms are, the wood has gone pale, and everywhere else it hasn't.", solid=False, id="gw_chair")
+P("bed", 1, 1, **BED); P("rg_chair", 5, 3, face="+y", name="The chair under the skylight", desc="She sits here from ten until two. Where the arms are, the wood has gone pale, and everywhere else it hasn't.", solid=False, id="gw_chair")
 P("table", 7, 1, name="Table", desc="Seven pressed leaves, a magnifying glass, a letter from Soltau. At the top somebody has practised a sentence: THE FOREST THANKS YOU. Four times."); P("shelf", 3, 1, name="Shelf", desc="The Warden's books. Forestry, all of them, before the war: thinning, drainage, yield. In the margins, in pencil, somebody has been arguing for forty years.", use=["set_flag('gw_books')"], id="gw_books")
 C("footlocker", 8, 5, items=[["sb_leaf_primer", 1], ["herb_woundwort", 2]], name="Chest", desc="A cloak, folded. Under it, a baker's apron.", use=THEFT); P("overgrowth_leaves", 2, 4, flat=True, solid=False)
 # C: the healer

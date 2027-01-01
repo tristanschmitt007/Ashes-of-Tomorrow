@@ -221,7 +221,7 @@
   {"prop": "bunk", "x": 31, "y": 26, "name": "Bunk", "desc": "Made up tight enough to bounce a token on. Nobody has slept here in a century and the sheets are clean.", "id": "p90"},
   {"prop": "bunk", "x": 31, "y": 28, "name": "Bunk", "desc": "Made up tight enough to bounce a token on. Nobody has slept here in a century and the sheets are clean.", "id": "p91"},
   {"prop": "bunk", "x": 31, "y": 30, "name": "Bunk", "desc": "Made up tight enough to bounce a token on. Nobody has slept here in a century and the sheets are clean.", "id": "p92"},
-  {"prop": "locker", "x": 38, "y": 24, "container": {"loot": "e2_locker"}, "name": "Staff locker", "id": "p93"},
+  {"prop": "locker", "x": 38, "y": 24, "container": {"loot": "e2_locker"}, "face": "-x", "name": "Staff locker", "id": "p93"},
   {"prop": "locker", "x": 38, "y": 25, "container": {"loot": "e2_locker", "lock": 25}, "name": "Staff locker", "id": "p94"},
   {"prop": "locker", "x": 38, "y": 26, "container": {"loot": "e2_locker"}, "name": "Staff locker", "id": "p95"},
   {"prop": "table", "x": 35, "y": 31, "id": "p96"},
@@ -262,7 +262,8 @@
   {"prop": "lamp_bunker", "x": 24, "y": 50, "light": {"color": "#ffe9b0", "r": 6, "e": 0.9, "flicker": 0.08, "z": 2.2}, "id": "p131"},
   {"prop": "barrel", "x": 39, "y": 50, "id": "p132"},
   {"prop": "barrel", "x": 38, "y": 50, "id": "p133"},
-  {"prop": "notice_board", "x": 31, "y": 50, "name": "Starting instructions", "text": "STANDBY SET 2: STARTING\n\n1. Open RETURN.\n2. Open FEED.\n3. Start engine.\n4. Close ONLY the breakers you need. The set carries two circuits, not three.\n\nSomebody has added in pencil: If the patrol unit is being difficult, it charges from circuit three. It does not like going hungry.", "id": "p134"}
+  {"prop": "notice_board", "x": 31, "y": 50, "name": "Starting instructions", "text": "STANDBY SET 2: STARTING\n\n1. Open RETURN.\n2. Open FEED.\n3. Start engine.\n4. Close ONLY the breakers you need. The set carries two circuits, not three.\n\nSomebody has added in pencil: If the patrol unit is being difficult, it charges from circuit three. It does not like going hungry.", "id": "p134"},
+  {"prop": "chair", "x": 36, "y": 43, "solid": false, "name": "Chair", "id": "p135"}
  ],
  "actors": [
   {"tpl": "hollow_clerk", "x": 21, "y": 12, "id": "e2_h_queue1", "face": 4},

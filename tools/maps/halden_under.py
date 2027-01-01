@@ -95,7 +95,7 @@ def build():
     for y in (12, 15): m.prop("bed_hospital", 86, y, name="Bed %d" % (37 if y == 12 else 41), desc="The last bed. There is a place on the floor beside it that is polished, the size of a small hand." if y == 15 else "The rubber sheet has been bitten through.")
     for x in (75, 81, 87): m.prop("w_lantern", x, 11, light=OIL, name="Ward lantern", desc="Lamp oil, six litres a month. There is no electricity down here; it would show on the meter.")
     for x in (78, 84): m.prop("w_lantern", x, 18, light=OIL, name="Ward lantern")
-    m.prop("iv_stand", 75, 9); m.prop("iv_stand", 84, 21); m.prop("rg_table", 79, 14, name="Ward table", desc="A chess set made of bread. It is black's move. It has been black's move for some weeks; they are waiting for somebody who was taken to the other room."); m.prop("bench", 79, 16, solid=False); m.prop("bench", 79, 13, solid=False)
+    m.prop("iv_stand", 75, 9); m.prop("iv_stand", 84, 21); m.prop("rg_table", 79, 14, name="Ward table", desc="A chess set made of bread. It is black's move. It has been black's move for some weeks; they are waiting for somebody who was taken to the other room."); m.prop("bench", 79, 15, solid=False); m.prop("bench", 79, 13, solid=False)
     m.prop("f_trolley_med", 73, 15, name="Trolley", container={"items": [["painkiller", 2], ["morphine", 1], ["bandage", 2]], "lock": 20}, desc="Everything on it is to keep people quiet.")
     for i, (t, x, y, f) in enumerate((("hd_patient_m", 75, 21, 7), ("hd_patient_f", 78, 10, 1), ("hd_patient_f", 77, 10, 0), ("hd_patient_m", 81, 15, 4), ("hd_patient_f", 81, 21, 7), ("hd_patient_m", 84, 10, 1), ("hd_patient_m", 87, 18, 4), ("hd_patient_m", 73, 12, 1))): m.actor(t, x, y, id="hd_pat%d" % (i + 1), face=f, **{"if": WARD})
     m.actor("hd_jaro", 85, 16, id="hd_jaro", face=2, **{"if": WARD + " and quest('hd_lower') < 40"})
@@ -134,6 +134,7 @@ def build():
 
     m.spawns = {"default": [83, 47], "culvert": [83, 47], "shaft": [59, 19], "lift": [70, 29], "count": [10, 12], "vent": [18, 30], "count_vent": [25, 21]}
     m.apart = m.meta["apart"] = ["count", "count_vent"]
+    m.seats((68, 18), name="Chair")
     return m
 
 

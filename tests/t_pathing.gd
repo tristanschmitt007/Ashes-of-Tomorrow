@@ -57,6 +57,9 @@ func _fresh() -> void:
 
 func _enter(id: String, def := {}) -> void:
 	if not def.is_empty(): G.state["maps"][id] = {"def": def}
+	var td: Dictionary = DB.read_json("res://data/maps/%s.json" % id, {}).get("tide", {}) if def.is_empty() and FileAccess.file_exists("res://data/maps/%s.json" % id) else {}
+	if not td.is_empty() and not td.has("still"):      # a shore is judged at low water: that is when one is meant to cross it
+		G.state["time"] = load("res://scripts/systems/tide.gd").next_low(float(G.state["time"]))
 	await gs.enter_map(id, "default")
 	for i in 3: await get_tree().process_frame
 	gs.close_window()

@@ -20,6 +20,7 @@ const Buildings = preload("res://scripts/systems/buildings.gd")      # A40: Tris
 const Lakes = preload("res://scripts/systems/lakes.gd")
 const Borders = preload("res://scripts/systems/borders.gd")
 const Placement = preload("res://scripts/systems/placement.gd")      # A40: placement rules for generated places
+const Furnish = preload("res://scripts/systems/furnish.gd")          # chairs at tables, nothing in front of a cupboard
 const Outland = preload("res://scripts/systems/outland.gd")          # the wide land around every place
 const Undertown = preload("res://scripts/systems/undertown.gd")      # drains under generated towns
 const DUNGEN := "res://scripts/systems/dungen.gd"
@@ -174,11 +175,15 @@ static func build(loc_id: String, grow := true) -> Dictionary:
 		if fine and not check(def).is_empty():
 			def["props"] = before
 			Placement.tidy(def, false, false)
+		Furnish.tidy(def, func() -> bool: return not fine or check(def).is_empty())
 		def["tidy"] = true
 		if check(def).is_empty(): break
 	if def.is_empty(): return def
 	if grow:
 		Outland.for_site(def, c, seed_of(loc_id, 55))
+		Placement.tidy(def, false, false)      # what the wide land has planted against a house or in the middle of a path
+		var fine := check(def).is_empty()
+		Furnish.tidy(def, func() -> bool: return not fine or check(def).is_empty())
 		def["id"] = map_id(loc_id)
 	else:
 		for k in ["ways", "gn", "gbase"]: def.erase(k)

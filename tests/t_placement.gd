@@ -91,7 +91,7 @@ func _test_facing() -> void:
 			return ty >= 0 and ty < rows.size() and tx >= 0 and tx < String(rows[ty]).length() and String(wk.get(String(rows[ty])[tx], "")) != ""
 		for pd in d.get("props", []):
 			var b := Facing.base(String(pd.get("prop", "")))
-			if b == "" or pd.get("face", "") == "keep": continue
+			if b == "" or pd.get("face", "") == "keep" or (Facing.is_seat(b) and pd.has("face")) or Facing.is_seat(b): continue      # (a chair looks at its table, not at the room: below)
 			var codes: Array = f[b]
 			if codes.has("") or codes.has("cam"): continue
 			var r := 1 if b != String(pd["prop"]) else int(pd.get("r", 0))
@@ -107,6 +107,16 @@ func _test_facing() -> void:
 			var pic := Facing.pick(b, r, x, y, man, wall, String(pd.get("face", "")))
 			if Facing.back_of(b, pic, x, y, man, wall) != 2: bad.append("%s %s@%d,%d %s" % [fn, pd["prop"], x, y, pic])
 	ok(seen > 40 and bad.is_empty(), "%d pieces at walls on the hand-made maps all face the room %s" % [seen, str(bad.slice(0, 6))])
+	# chairs look at their table, a desk at its chair (scripts/systems/facing.gd)
+	var tb := {Vector2i(5, 5): 2, Vector2i(6, 5): 2}
+	var sort := func(tx: int, ty: int) -> int: return int(tb.get(Vector2i(tx, ty), 0))
+	for c in [[5, 4, "+y", 0.16], [6, 6, "-y", 0.16], [4, 5, "+x", 0.16], [7, 5, "-x", 0.16], [5, 7, "-y", 0.6], [9, 9, "", 0.0]]:
+		ok(Facing.seat(c[0], c[1], sort) == [c[2], c[3]], "a chair at %d,%d looks %s at its table" % [c[0], c[1], c[2]])
+	ok(Facing.seat(5, 4, func(tx: int, ty: int) -> int: return 2 if Vector2i(tx, ty) == Vector2i(5, 2) else (1 if Vector2i(tx, ty) == Vector2i(5, 5) else 0)) == ["-y", 0.6], "a table two steps off comes before a stove beside it")
+	for code in ["+y", "+x", "-y", "-x"]: ok(Facing.code_of(Facing.picture("chair", code, man)) == code and man.has(Facing.picture("rg_chair", code, man)), "there is a picture of a chair that looks %s" % code)
+	ok(Facing.bench(5, 4, Vector2i(2, 1), sort) == ["+y", 0.1] and Facing.bench(3, 5, Vector2i(1, 2), sort)[0] == "+x" and Facing.bench(5, 9, Vector2i(2, 1), sort)[0] == "", "a bench moves up to the table at its long side")
+	ok(Facing.desk(5, 5, Vector2i(2, 1), func(tx: int, ty: int) -> bool: return Vector2i(tx, ty) == Vector2i(6, 4)) == "-y", "a desk knows on which side its chair stands")
+	_furnish()
 
 func _town() -> Dictionary:
 	var floor: Array = []
@@ -267,3 +277,27 @@ func _ready() -> void:
 	if fails == 0: print("PLACEMENT OK")
 	else: print("PLACEMENT FAILED: ", fails)
 	get_tree().quit()
+
+const Furnish = preload("res://scripts/systems/furnish.gd")
+func _furnish() -> void:
+	## A room of 8 x 6 inside walls: a crate before the cupboard, a chair in the middle of nowhere, a desk nobody can sit at.
+	var fl: Array = []
+	var wl: Array = []
+	for y in 12:
+		fl.append("t".repeat(14))
+		wl.append("".join(range(14).map(func(x: int) -> String: return "#" if (x in [2, 11] and y >= 2 and y <= 9) or (y in [2, 9] and x >= 2 and x <= 11) else ".")))
+	var def := {"id": "t_furnish", "w": 14, "h": 12, "outdoor": false, "floor": fl, "floor_key": {"t": "tiles_clinic"}, "walls": wl, "wall_key": {"#": "concrete"}, "actors": [], "spawns": {"default": [7, 7]}, "zones": [],
+		"props": [{"id": "p1", "prop": "locker", "x": 5, "y": 3}, {"id": "p2", "prop": "crate_large", "x": 5, "y": 4}, {"id": "p3", "prop": "chair", "x": 7, "y": 6, "solid": false}, {"id": "p4", "prop": "table", "x": 4, "y": 7}, {"id": "p5", "prop": "desk", "x": 8, "y": 3}]}
+	var twin: Dictionary = def.duplicate(true)
+	var did: Dictionary = Furnish.tidy(def, func() -> bool: return true)
+	var by := {}
+	for p in def["props"]: by[p["id"]] = p
+	ok(Vector2i(by["p2"]["x"], by["p2"]["y"]) != Vector2i(5, 4) and did["fronts"] == 1, "the crate steps away from the locker %s" % str(by["p2"]))
+	ok(absi(int(by["p3"]["x"]) - 4) + absi(int(by["p3"]["y"]) - 7) <= 2 or absi(int(by["p3"]["y"]) - 3) == 1, "the lost chair goes to a table %s" % str(by["p3"]))
+	ok((def["props"] as Array).filter(func(p): return p["prop"] == "chair").size() >= 1 and did["added"] + did["chairs"] >= 1, "the desk has a chair %s" % str(did))
+	var again: Dictionary = Furnish.tidy(twin, func() -> bool: return true)
+	ok(str(twin["props"]) == str(def["props"]) and str(again) == str(did), "the same place comes out the same way")
+	var shut: Dictionary = def.duplicate(true)
+	shut["props"] = [{"id": "p1", "prop": "locker", "x": 5, "y": 3}, {"id": "p2", "prop": "crate_large", "x": 5, "y": 4}]
+	Furnish.tidy(shut, func() -> bool: return int(shut["props"][1]["x"]) == 5 and int(shut["props"][1]["y"]) == 4)
+	ok(int(shut["props"][1]["x"]) == 5 and int(shut["props"][1]["y"]) == 4, "a move that would close a way is taken back")

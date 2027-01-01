@@ -85,7 +85,7 @@ P(U, "handcart_sacks", 1, -14, name="Issue cart", desc="Forty sacks, forty tags.
 for x, z in ((-19, -14), (-18, -14), (-19, -13), (28, -18), (28, -17), (3, -19), (4, -19), (13, -14)): P(U, "crate" if (x + z) % 2 else "crate_large", x, z, name="Stock crate", desc="Nailed shut and initialled over the nails.")
 for x, z in ((-19, 14), (28, -14), (-7, 17), (-8, 17)): P(U, "sack_pile", x, z, name="Sacks", desc="Turnips, grade B.")
 P(U, "barrel", -19, 9, name="Lamp oil"); P(U, "barrel", -19, 10, name="Lamp oil"); P(U, "w_crate_bottles", -12, 9); P(U, "w_crate_bottles", 9, 18)
-P(U, "fire_barrel", -1, 8, name="Fire barrel", desc="The only warm place in the hall, and the only one without a number."); P(U, "bench", -4, 10, solid=False); P(U, "bench", 1, 7, solid=False)
+P(U, "fire_barrel", -1, 8, name="Fire barrel", desc="The only warm place in the hall, and the only one without a number."); P(U, "bench", -2, 10, solid=False); P(U, "bench", 1, 7, solid=False)
 P(U, "fence_chain", 9, 12, name="Queue rail"); P(U, "fence_chain", 10, 12); P(U, "fence_chain", 11, 12)
 for a, it in (("auto4", [["scrap_metal", 2], ["cloth", 1]]), ("auto7", [["wire", 2], ["duct_tape", 1]]), ("auto3", [["scrap_metal", 1], ["wire", 1]])):
     if a in U: U[a].update(name="Wreck", container={"items": it}, desc="It has stood in bay %s since the last morning. The tyres went long ago; somebody keeps the windscreen clean." % a[4:])
@@ -260,4 +260,5 @@ m.trigger("hd_gate_t", 176, 64, 2, 8, ["dialogue('hd_gate')"], **{"if": "not fla
 if "--ascii" in sys.argv:
     b = m.blocked(); at = {(a["x"], a["y"]): "@" for a in m.actors}
     for j in range(0, H, 1): print("%3d %s" % (j, "".join(at.get((i, j), "#" if b[j][i] else {"asphalt": "=", "concrete_cracked": "-", "gravel": ":", "farmland": "f"}.get(m.fl[j][i], " ")) for i in range(W))))
+m.seats((92, 84), (95, 84), prop="rg_chair"); m.seats((143, 85), (169, 60), name="Chair")       # the census clerks, the guard room, the gate
 m.save()

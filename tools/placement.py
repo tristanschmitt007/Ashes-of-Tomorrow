@@ -15,18 +15,24 @@ camera (+x is screen right-down, +y is screen left-down, so "in front of" means 
   indoors_out     furniture that belongs under a roof stands outside on soil
   pumps_bare      fuel pumps without a paved island under them
   plant_indoors   a tree or a bush inside a building
+  chair_lost      a chair with nothing to sit at (no table, desk, stove, bed within two tiles) and no wall behind it
+  bench_lost      the same for a bench inside a building (four and more together are rows for an audience)
+  front_blocked   something stands directly in front of a cupboard, a shelf, a fridge, a desk or a control panel (a chair at a desk is fine)
+  desk_bare       a desk nobody can sit at: no chair anywhere at it
+  rock_on_road    a boulder on a road or on a paved floor somebody has to walk over
 """
 import json, os, sys, glob, re
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 PROPS = json.load(open(os.path.join(ROOT, 'assets/props/manifest.json')))
 ROOFS = json.load(open(os.path.join(ROOT, 'assets/roofs/manifest.json')))
 BUILD = json.load(open(os.path.join(ROOT, 'data/buildings.json')))
+NATURE = json.load(open(os.path.join(ROOT, 'data/props.json')))            # what can be walked through although it stands there
 
 SOIL = {"dirt", "grass_dry", "mud", "ash", "sand", "sand_wet", "farmland", "swamp_mud", "heather_ground", "leaf_litter", "forest_floor", "orchard_grass",
         "grass_lush", "meadow", "moss", "snow", "salt_flat", "glass_ground", "rock", "alpine_rock", "rubble"}
 PAVED = {"gravel", "cobble", "asphalt", "concrete", "concrete_cracked"}
 LAID = {"tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "metal_grate"}
-RULES = ["plant_at_wall", "sign_covered", "sign_crowded", "plant_on_road", "tall_at_path", "lone_bench", "wrong_way", "off_the_wall", "indoors_out", "pumps_bare", "plant_indoors"]
+RULES = ["plant_at_wall", "sign_covered", "sign_crowded", "plant_on_road", "tall_at_path", "lone_bench", "wrong_way", "off_the_wall", "indoors_out", "pumps_bare", "plant_indoors", "chair_lost", "bench_lost", "front_blocked", "desk_bare", "rock_on_road"]
 
 def base(n): return n[:-2] if n.endswith("_r") and n[:-2] in PROPS else n
 def height(n): return float(PROPS.get(n, {}).get("height", 1.0))
@@ -49,7 +55,39 @@ FOCUS = {"campfire", "fire_barrel", "well", "w_well", "table", "table_round", "n
 SHELTER = {"tent", "shack_wall_junk", "t_stall", "t_stall_r", "market_stall", "market_stall_b", "cargo_container", "w_camper_bus", "truck_wreck"}
 
 # ---------------------------------------------------------------- which way furniture faces (the same rule as scripts/systems/facing.gd)
-FACING = {k: v for k, v in json.load(open(os.path.join(ROOT, 'data/facing.json'))).items() if isinstance(v, list)}
+_F = json.load(open(os.path.join(ROOT, 'data/facing.json')))
+FACING = {k: v for k, v in _F.items() if isinstance(v, list) and k[0] != "_"}
+SEATS = set(_F["_seats"]); BENCHES = set(_F["_benches"]); DESKLIKE = set(_F["_desks"])
+CUPBOARDS = set(_F["_fronts"]); DESKS = set(_F["_chairs_at"])
+ROCKS = {"rock_small", "rock_large", "g_rock", "boulder", "rock_pile"}
+DIRS = {"+y": (0, 1), "+x": (1, 0), "-y": (0, -1), "-x": (-1, 0)}
+def sort_of(n):
+    """2 = something one sits down at, 1 = something one sits and looks at, 0 = neither (kind() in scripts/systems/facing.gd)."""
+    ks = (n, n[:-2] if n.endswith(("_r", "_x", "_y")) else n)
+    return 2 if any(k in _F["_tables"] for k in ks) else 1 if any(k in _F["_focus"] for k in ks) else 0
+def seat(x, y, sort):
+    """Which way a chair on this tile looks: seat() in scripts/systems/facing.gd."""
+    for k, far in ((2, 1), (2, 2), (1, 1), (1, 2)):
+        best = ""; bs = 0.0
+        for c, d in DIRS.items():
+            if sort(x + d[0] * far, y + d[1] * far) != k: continue
+            sc = 1.0 + sum(.3 for o in (1, -1) if sort(x + d[0] * far + d[1] * o, y + d[1] * far + d[0] * o) == k) + (.05 if c[0] == "+" else 0)
+            if sc > bs: bs = sc; best = c
+        if best: return best
+    return ""
+def bench_to(x, y, w, h, sort):
+    for k, far in ((2, 1), (2, 2), (1, 1), (1, 2)):
+        for c, d in DIRS.items():
+            if (w > h) != (d[1] != 0): continue
+            if any(sort(x + (i if w > h else 0) + d[0] * far, y + (0 if w > h else i) + d[1] * far) == k for i in range(max(w, h))): return c
+    return ""
+def desk_to(x, y, w, h, chair):
+    for far in (1, 2):
+        for c, d in DIRS.items():
+            for k in range(w if d[1] else h):
+                tx = x + (k if d[1] else 0) + (d[0] * far if d[0] < 0 else d[0] * (w - 1 + far)); ty = y + (0 if d[1] else k) + (d[1] * far if d[1] < 0 else d[1] * (h - 1 + far))
+                if chair(tx, ty): return c
+    return ""
 SUF = ["", "_r", "_back", "_r_back"]
 def _side(x, y, sz, d, wall):
     if d[0]: ts = [(x + sz[0] if d[0] > 0 else x - 1, y + j) for j in range(sz[1])]
@@ -146,6 +184,16 @@ class M:
         self.outdoor = bool(d.get("outdoor", True))
         self.props = []
         self.doors = set()
+        self.sit_at = {}                                                    # tile -> 2 a table, 1 a stove, -1 a chair (map_view.gd: _find_seats)
+        for p in d.get("props", []):
+            n = p.get("prop", ""); k = -1 if base(n) in SEATS else sort_of(n)
+            if not k or "lift" in p: continue
+            sz = PROPS.get(n + "_r" if int(p.get("r", 0)) == 1 and n + "_r" in PROPS else n, {}).get("size", [1, 1])
+            for j in range(sz[1]):
+                for i in range(sz[0]):
+                    t = (int(p["x"]) + i, int(p["y"]) + j)
+                    if k > self.sit_at.get(t, -2): self.sit_at[t] = k
+        sort = lambda x, y: self.sit_at.get((x, y), 0)
         for p in d.get("props", []):
             if "door" in p: self.doors.add((int(p["x"]), int(p["y"])))
             if "prop" not in p: continue
@@ -155,10 +203,14 @@ class M:
             n = base(n)
             back = 2
             if n in FACING and "state_sprite" not in p:
-                pic, back = face_pick(n, r, int(p["x"]), int(p["y"]), lambda tx, ty: self.wall(tx, ty) != "", str(p.get("face", "")))
+                x, y = int(p["x"]), int(p["y"]); to = str(p.get("face", "")); sz = PROPS.get(pic, {}).get("size", [1, 1])
+                if not to and n in DESKLIKE: to = desk_to(x, y, sz[0], sz[1], lambda tx, ty: sort(tx, ty) == -1)
+                code = seat(x, y, sort) if n in SEATS and not to else ""
+                if code and n + SUF[FACING[n].index(code)] in PROPS: pic = n + SUF[FACING[n].index(code)]
+                else: pic, back = face_pick(n, r, x, y, lambda tx, ty: self.wall(tx, ty) != "", to)
             sw, sh = PROPS.get(pic, {}).get("size", [1, 1])
             if p.get("lint") is False: sw, sh = PROPS.get(pic, {}).get("size", [1, 1]); self.quiet = getattr(self, "quiet", []) + [(int(p["x"]), int(p["y"]))]
-            self.props.append(dict(n=n, pic=pic, back=back, x=int(p["x"]), y=int(p["y"]), w=sw, h=sh, src=p, solid=p.get("solid", not p.get("flat", False)), shell=bool(p.get("sh"))))
+            self.props.append(dict(n=n, pic=pic, back=back, x=int(p["x"]), y=int(p["y"]), w=sw, h=sh, src=p, solid=p.get("solid", NATURE.get(n, {}).get("solid", not p.get("flat", False))), shell=bool(p.get("sh"))))
         self.zones = [z for z in d.get("zones", []) if all(k in z for k in "xywh")]
         self.roofed = [z for z in self.zones if z.get("roof") or z.get("indoor")]
         self.shells = [z for z in self.zones if str(z.get("roof", "")).startswith("tb_")]
@@ -207,12 +259,42 @@ def crown(p, m):
     if is_tree(p["n"]): return (r[0], r[1], r[2], r[1] + (r[3] - r[1]) * .62)
     return r
 
+def on_way(m, x, y):
+    """A gravel or cobbled way somebody walks or drives: at most seven tiles wide and much longer than that."""
+    if m.floor(x, y) not in PAVED: return False
+    def run(dx, dy):
+        n = 1
+        for s in (1, -1):
+            k = 1
+            while k < 24 and m.floor(x + dx * k * s, y + dy * k * s) in PAVED: k += 1
+            n += k - 1
+        return n
+    a = run(1, 0); b = run(0, 1)
+    return min(a, b) <= 7 and max(a, b) >= 2.5 * min(a, b)
+
 def lint(d):
     m = M(d); out = []
     def add(rule, p, msg, culprit=None):
         if p["src"].get("lint") is False or (culprit or p)["src"].get("lint") is False: return      # placed like this on purpose (the map script says why)
         out.append((rule, p["x"], p["y"], p["n"], msg, id((culprit or p)["src"])))
     m.by_id = {id(p["src"]): p["src"] for p in m.props}
+    sort = lambda x, y: m.sit_at.get((x, y), 0)
+    beside = lambda ts: [(t[0] + dx, t[1] + dy) for t in ts for dx, dy in DIRS.values() if (t[0] + dx, t[1] + dy) not in ts]
+    solid = lambda t: m.wall(*t) != "" or t in m.low
+    for p in m.props:
+        n = p["n"]; ts = m.tiles(p)
+        if n in SEATS and "face" not in p["src"] and not seat(p["x"], p["y"], sort) and not any(solid(t) for t in beside(ts)): add("chair_lost", p, "nothing to sit at and no wall behind it")
+        if n in BENCHES and (not m.outdoor or m.in_zone(p["x"], p["y"], m.rooms)) and not p["src"].get("view") and not any(solid(t) for t in beside(ts)) and not bench_to(p["x"], p["y"], p["w"], p["h"], sort) and len({id(q["src"]) for dx in range(-6, 7) for dy in range(-6, 7) for q in m.occ.get((p["x"] + dx, p["y"] + dy), []) if q["n"] in BENCHES}) < 4: add("bench_lost", p, "stands free in the room")
+        if n in DESKS and not any(q["n"] in SEATS for dx in range(-2, p["w"] + 2) for dy in range(-2, p["h"] + 2) for q in m.occ.get((p["x"] + dx, p["y"] + dy), [])): add("desk_bare", p, "no chair at it")
+        if n in CUPBOARDS:
+            code = next((c for c, sf in zip(FACING.get(n, []), SUF) if n + sf == p["pic"]), "")
+            d = DIRS.get(code)
+            if d:
+                fr = [(t[0] + d[0], t[1] + d[1]) for t in ts if (t[0] + d[0], t[1] + d[1]) not in ts]
+                hid = [q for t in fr for q in m.occ.get(t, []) if q is not p and q["solid"] and not q["src"].get("lift") and height(q["pic"]) > .25 and q["n"] not in SEATS and "door" not in q["src"] and not q["n"].startswith("door")]
+                if hid: add("front_blocked", p, "%s at %d,%d stands before it" % (hid[0]["n"], hid[0]["x"], hid[0]["y"]))
+                elif all(solid(t) for t in fr): add("front_blocked", p, "its front is a wall")
+        if n in ROCKS and p["solid"] and not p["shell"] and "name" not in p["src"] and (on_way(m, p["x"], p["y"]) or m.floor(p["x"], p["y"]) in LAID or m.floor(p["x"], p["y"]) in PAVED and m.floor(p["x"], p["y"]) != "gravel"): add("rock_on_road", p, "on %s" % m.floor(p["x"], p["y"]))
     if not m.outdoor:
         for p in m.props:
             if is_tree(p["n"]): add("plant_indoors", p, "a tree underground")

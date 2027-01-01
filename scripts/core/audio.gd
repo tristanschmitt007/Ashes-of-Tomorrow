@@ -62,6 +62,8 @@ func pop_music() -> void:
 		_saved_music = ""
 		music(m, 2.5)
 
+func loop(id: String) -> AudioStream: return _stream("res://assets/audio/amb/%s.ogg" % id)      # for a source of its own (world/ext/voices.gd)
+
 func amb(id: String) -> void:
 	if id == _cur_amb: return
 	_cur_amb = id

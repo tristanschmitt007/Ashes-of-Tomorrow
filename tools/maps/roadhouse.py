@@ -142,14 +142,15 @@ def surface():
     m.zone("rh_canopy", 11, 34, 4, 6, name="Forecourt canopy")
     m.light(13, 36, "#e8f4ff", 7, .9, .1, z=2.4, **{"if": POWER})
     # the lube bay
-    m.container(P("f_lockers_red", "locker"), *t(1, 1), items=[["rags", 2], ["machine_oil", 1]], name="Attendants' lockers",
+    m.container(P("f_lockers_red", "locker"), *t(1, 1), face="+y", items=[["rags", 2], ["machine_oil", 1]], name="Attendants' lockers",
                 desc="Four doors, four name plates: SAUER, SAUER, TESSEN, TESSEN. Two of them have been dead longer than the rust.", use=THEFT)
     m.container(P("f_tool_cabinet", "locker"), *t(2, 1), items=[["machine_oil", 1], ["duct_tape", 1]], loot="toolbox", name="Oil cabinet", use=THEFT)
     m.prop("barrel", *t(4, 1), name="Drum", desc="WASTE OIL. Full since before the war, and nobody has come for it.")
     m.prop("scrap_pile", *t(1, 6), name="Tyres and rims", desc="Bald tyres, stacked by size. Tessen dusts them.")
     m.prop("crate", *t(1, 4), name="Crate of wiper blades", desc="Wiper blades, unsold. They make good splints; ask the woman in Room 1.")
-    lamp(m, "w_floodlight", *t(1, 2), name="Work light")
+    lamp(m, "w_floodlight", *t(1, 3), name="Work light")
     # the pay office
+    m.seats(t(3, 9), name="Chair")
     m.container(P("f_desk_metal", "desk"), *t(3, 8), items=[["junk_forms", 1], ["coin", [3, 9]], ["junk_stamp", 1]], name="Pay desk",
                 desc="A cash drawer with compartments for coins nobody mints. Tessen still balances it every night: nothing in, nothing out, correct.", use=THEFT)
     m.container(P("f_lockers_blue", "locker"), *t(1, 8), r=1, loot="locker", name="Uniform lockers", desc="Two pump attendants' coats, brushed, with the Litre's badge sewn on by hand.", use=THEFT)
@@ -203,7 +204,7 @@ def surface():
     m.prop("barrel", *t(8, 1), name="Drum", desc="Stencilled SUPER. It smells of petrol, strongly, and it is not as old as it should be.")
     m.prop("w_toolbox", *t(1, 3), solid=False, name="Henk's toolbox", container={"items": [["tool_kit", 1], ["wire", 2], ["duct_tape", 1]]}, use=["set_flag('rh_stole_henk')"] + THEFT)
     m.prop("scrap_pile", *t(1, 5), name="Scrap")
-    lamp(m, "w_floodlight", *t(1, 2), name="Work light")
+    lamp(m, "w_floodlight", *t(1, 4), name="Work light")
     m.prop(P("w_tow_truck", "truck_wreck"), 49, 22, 1, name="Tow truck",
            desc="SAUER & SONS, RECOVERY, DAY AND NIGHT. Four flat tyres and a full set of tools. Henk starts the engine on the first of every month, to show it who is master.")
     m.prop(P("w_wreck_van_yellow", "car_wreck"), 48, 30, name="Delivery van", desc="Booked in for a clutch. The docket under the wiper says: READY THURSDAY.")
@@ -236,13 +237,13 @@ def surface():
     lamp(m, "w_desk_lamp", 25, 13, zb=6, solid=False)
     # room 3: the man who is not here
     m.prop("bed", 29, 11, name="Bed", desc="Not slept in. He sleeps on the floor, behind it, with the door in view.")
-    m.prop("desk", 29, 13, 1, name="Desk", desc="Columns of figures on the back of a menu. Every column ends in the same number, underlined until the paper tore.")
+    m.prop("chair", 30, 13, solid=False); m.prop("desk", 29, 13, 1, name="Desk", desc="Columns of figures on the back of a menu. Every column ends in the same number, underlined until the paper tore.")
     m.container("footlocker", 31, 11, id="rh_thal_box", items=[["sq_census_cards", 1], ["doc_census_form", 1], ["coin", [5, 12]]], lock=45, name="Grey footlocker",
                 desc="Directorate grey, the stencil scraped off with a knife.", use=["set_flag('sq_cards_stolen')", "karma_add(-2)"], **{"if": "not flag('sq_cards_given')"})
     m.light(30, 13, "#ffb060", 3, .6, .1)
     # room 4: Henk's
     m.prop("bed", 33, 11, name="Henk's bed"); m.prop("sink", 35, 11); m.prop("toilet", 35, 14)
-    m.container("desk", 33, 13, items=[["rh_henk_notes", 1], ["coin", [6, 14]]], r=1, name="Henk's desk", desc="Valve diagrams. A girl's hair ribbon. An exercise book with a rubber band round it.",
+    m.prop("chair", 34, 13, solid=False); m.container("desk", 33, 13, items=[["rh_henk_notes", 1], ["coin", [6, 14]]], r=1, name="Henk's desk", desc="Valve diagrams. A girl's hair ribbon. An exercise book with a rubber band round it.",
                 use=["set_flag('rh_read_notes')"] + THEFT)
     m.light(34, 13, "#ffc070", 4, .8, .05, **{"if": POWER})
     # the court in front of the rooms

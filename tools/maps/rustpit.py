@@ -72,7 +72,7 @@ m.actor("rp_elster", 24, 36, id="rp_elster", team=TEAM, face=1, dialogue="rp_els
 # ---------------------------------------------------------------- boss shack
 m.building("rp_shack", 33, 11, 7, 5, mat="scrap", floor="wood_planks", roof="gable_rust", name="Krall's shack",
            doors=[(36, 15, "metal", {"name": "Shack door"})], enter=["say('The shack smells of gun oil and boiled coffee substitute.')"])
-m.prop("desk", 34, 12, name="Desk", desc="Ledgers. Krall keeps books: who owes, who paid, who is in the ground.")
+m.prop("chair", 34, 13, solid=False); m.prop("desk", 34, 12, name="Desk", desc="Ledgers. Krall keeps books: who owes, who paid, who is in the ground.")
 m.prop("bed", 37, 12)
 m.container("footlocker", 38, 14, items=[["rp_cage_key", 1], ["coin", [30, 60]], ["ammo_shells", [4, 8]], ["stim", 1]], lock=35, name="Krall's footlocker")
 m.container("shelf", 34, 14, items=[["bf_tally", 1], ["vodka", 1]], name="Trophy shelf", desc="Number plates, a child's shoe, and a long string of cattle bones scratched with marks.",

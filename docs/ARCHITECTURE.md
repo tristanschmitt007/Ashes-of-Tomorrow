@@ -1145,3 +1145,22 @@ and the inside (`kaltwasser_wall`: control room, two galleries, gate chambers, t
 - **Models:** `tools/art_talsperre.py` and `art_talsperre_b.py` (own work, no Tripo), rendered by `tools/art_kit.py`, brought in by `tools/kit.py` and `tools/kit_glow.py`. `rocky()` is broken rock that repeats every
   12 m. The wall pieces are 12 m wide and fade out in the haze.
 - **Sound:** loops `weir` and `turbines` (`tools/audio_amb.py`). **Test:** `t_kaltwasser`; one part alone: `KW=reach|water|truth|mend|iron|flood|pledge|bell|grete`.
+
+## 38. Furniture stands where somebody would use it
+
+A rule for everything that is built, indoors and outdoors: a chair stands at a table and looks at it, a desk has a chair, nothing stands in front of a cupboard, a bench has a table, a fire, a wall or a
+view, no boulder lies on a road, a camp has a layout. Three places keep it:
+
+- **What the pictures do** (`scripts/systems/facing.gd`, data `data/facing.json`): chairs have four pictures (`chair`, `chair_r`, `chair_back`, `chair_r_back`) and turn to the nearest table, desk, stove or
+  counter; they are also pushed towards it a little (`seat_push`), and whoever sits there is pushed with them. `_seats`, `_tables`, `_focus`, `_benches`, `_desks` and `_fronts` in the file say what is what.
+  A chair that belongs elsewhere says so with `"face"`; a bench with a view has `"view": true`; `"lint": false` means placed like this on purpose.
+- **Generated places** (`scripts/systems/furnish.gd`, called by `sites.gd` and `dungen.gd` after `Placement.tidy`): frees the fronts of cupboards, moves lost chairs and benches, gives desks a chair. Where people
+  stand by day or go at night stays free. If a move closes a way, it is found by halving and taken back. The same place comes out the same way every time. Places that are already in a saved game keep what
+  they have; only their chairs turn.
+- **The check** (`tools/placement.py [maps]`, `--dir` for dumped places, `--rule`): rules `chair_lost`, `bench_lost`, `front_blocked`, `desk_bare`, `rock_on_road` besides the older ones. All hand-made maps pass it.
+- In map scripts: `m.seats((x, y), ...)` sets chairs; `m.tidy()` also takes scattered boulders off the roads.
+- **Thick walls are closed on top:** a wall two tiles thick is drawn by four wall tiles, and what lies between them was open. `assets/walls/<material>_cap_full|low.png` (made by `cap()` in `tools/art_env_walls.py`) lies
+  on it, as a child of the front wall tile, so that it goes thin and low with it (`_wall_caps` and `_cap_low` in `map_view.gd`). Snow lies on it as on a roof.
+- **Snow on roofs** melts in uneven patches (`snow_patch` in `shaders/snow_cap.gdshaderinc`), not in a pattern.
+- **Sound as a voice:** an entry in `"voices"` with `"amb": "<loop>"` plays an ambient loop from a place (the weir on the crest of the dam).
+- **Tests:** `t_placement` (the rules and a room that furnishes itself), `t_buildings`, `t_sites`.

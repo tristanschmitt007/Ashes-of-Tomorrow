@@ -28,7 +28,7 @@ def build():
     m.prop("desk", 12, 8, name="Cellar mistress's desk", desc="Invoices, corks, and a plate with half a pretzel."); m.prop("w_desk_lamp", 13, 8, light=dict(color="#ffd9a0", r=5.5, e=1.15, flicker=0, z=1.2, always=True), solid=False, name="Lamp")
     m.prop("shelf", 15, 5, id="hr_books", name="Cellar books", text="CELLAR BOOK, 2073, in a big square hand:\n\n14 May. Walled up the festival cellar at the wish of the gentlemen inside. For a fortnight, till it's blown over. They have food for three weeks. They are singing.\n28 May. Knocked. They are singing.\n14 June. They are singing.\n\nAfter that there's one line a year. The hands change. The words don't. The last one is from May, and it's in Radka Holub's handwriting: They are singing.", use=["set_flag('hr_book')"], desc="A hundred and twenty-four years of temperatures.")
     m.prop("f_workbench", 17, 11, name="Cooper's bench", container={"loot": "toolbox"}); m.prop("dr_casks_x", 15, 15, name="New casks", desc="They still smell of the wood."); m.prop("barrel", 10, 15, name="Cask, half a cask", desc="The staves stand in a ring, held together by one hoop and by the good will of the cooper."); m.prop("crate_large", 6, 14, name="Staves"); m.prop("stove", 5, 9, 1, name="Stove", light=dict(color="#ff9a4a", r=4.5, e=1.0, flicker=.2, z=1.0, always=True))
-    m.prop("f_lockers_blue", 18, 5, 1, name="Lockers of the night shift", container={"loot": "hr_locker"}, desc="Six. Five of them are empty, and the key's in the door."); m.prop("bench", 12, 13, solid=False, name="Bench")
+    m.prop("f_lockers_blue", 18, 5, 1, name="Lockers of the night shift", container={"loot": "hr_locker"}, desc="Six. Five of them are empty, and the key's in the door."); m.prop("bench", 12, 17, solid=False, name="Bench")
     m.prop("notice_board", 10, 5, name="Roster", text="NIGHT SHIFT, LAGER HALL\n\nHanus -- crossed out\nPetr B. -- crossed out\nPetr K. -- crossed out\nDorota -- crossed out, twice\nOld Hanus -- crossed out\nVitek\n\nUnder it: DOUBLE PAY. Under that, in pencil: it isn't about the pay.")
     lamps(m, [(13, 5), (20, 16)], light=dict(OIL, r=7.5, e=1.2), name="Cellar lamp", desc="Brass, and polished.")
     # ---------------- the lager hall
@@ -42,7 +42,7 @@ def build():
     m.prop("dr_tun_y", 62, 21, id="hr_nine", name="Tun nine", desc="It stands on its own, at the end, next to the wall. Somebody's put a wreath on it. COUNCIL ONLY, it says, and underneath: seventeen medals.")
     m.prop("dr_brickup_x", 65, 28, id="hr_brick", name="Bricked-up door", dialogue="hr_brick", desc="A good sandstone arch with bad brick in it. Somebody was in a hurry, and hasn't come back to scrape off the mortar.", solid=True, **{"if": "not flag('hr_open')"})
     m.prop("dr_brickup_open_x", 65, 28, id="hr_gap", name="Hole in the brick", solid=False, desc="It's a fortnight's wall. It's held for a hundred and twenty-four years because nobody leant on it.", **{"if": "flag('hr_open')"})
-    m.prop("chair", 64, 17, solid=False, name="Night watchman's chair", desc="It's lying on its back. There's a mug beside it, and it's lying as well."); m.prop("w_lantern", 65, 17, solid=False, name="Lantern", light=dict(CANDLE, r=4.5, e=1.0), desc="Still burning. He can't have been gone long.")
+    m.prop("chair", 66, 17, solid=False, name="Night watchman's chair", desc="Pushed back to the wall. There's a mug beside it, and it's lying on its side."); m.prop("w_lantern", 66, 16, solid=False, name="Lantern", light=dict(CANDLE, r=4.5, e=1.0), desc="Still burning. He can't have been gone long.")
     lamps(m, [(64, 7), (66, 24)], light=dict(DEAD, r=5.5, e=1.0), name="Cellar lamp", desc="It dips, now and then. Every time at the same place in the tune."); m.trigger("hr_hear", 62, 15, 5, 4, [say("Now you can hear it properly. There are a lot of them, men and women, and they're singing in parts. It's coming through the brick.")], **{"if": SING})
     m.trigger("hr_hear0", 24, 9, 6, 5, [say("There's singing, somewhere. It's so low that you thought at first it was the pipes.")], stop=False, **{"if": SING})
     # ---------------- the ice
@@ -84,6 +84,7 @@ def build():
     m.meta["voices"] = [{"id": "hr_song", "sfx": "dr_choir", "x": 64, "y": 38, "db": -2, "fall": .42, "reach": 64, "wall": 7, "gap": [2.5, 5], "if": SING}]
     dirt(m, 16, kinds=("water_puddle", "sw_litter_b"), only=(C,))
     m.spawns = {"default": [9, 7], "ladder": [9, 7], "brick": [65, 26], "hall": [65, 31], "basin": [27, 25]}
+    m.seats((12, 7), name="Chair")
     return m
 
 if __name__ == "__main__":

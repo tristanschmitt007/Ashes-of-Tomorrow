@@ -11,6 +11,7 @@ extends RefCounted
 ## camera), "-x" "-y" (back to the camera), "x" "y" (open racks: the same from both sides), "cam" (one painted view,
 ## right at either far wall) or "" (no such picture). A map prop can say "face": "+x" to fix its direction, or
 ## "face": "keep" to be left as it was placed.
+## Chairs ("_seats") do not care for walls first: they look at the table, desk, stove or bed they stand beside ("_tables"), and are pushed up to it.
 
 const SUF := ["", "_r", "_back", "_r_back"]
 static var _data := {}
@@ -94,6 +95,73 @@ static func pick(prop: String, r: int, x: int, y: int, man: Dictionary, wall: Ca
 			bs = sc
 			best = nm
 	return best
+
+static func is_seat(prop: String) -> bool: return (data().get("_seats", []) as Array).has(base(prop))
+static func is_bench(prop: String) -> bool: return (data().get("_benches", []) as Array).has(prop.trim_suffix("_r"))
+static func has_open_front(prop: String) -> bool: return (data().get("_fronts", []) as Array).has(base(prop))
+static func needs_chair(prop: String) -> bool: return (data().get("_chairs_at", []) as Array).has(prop) or (data().get("_chairs_at", []) as Array).has(base(prop))
+static func is_desk(prop: String) -> bool: return (data().get("_desks", []) as Array).has(base(prop))
+static func kind(prop: String) -> int:
+	## 2 = something one sits down at (a table, a desk), 1 = something one sits and looks at (a stove, a bed with somebody ill in it), 0 = neither.
+	for w in ["_tables", "_focus"]:
+		for n in [prop, prop.trim_suffix("_r"), prop.trim_suffix("_x"), prop.trim_suffix("_y")]:
+			if (data().get(w, []) as Array).has(n): return 2 if w == "_tables" else 1
+	return 0
+
+const DIRS := {"+y": Vector2i(0, 1), "+x": Vector2i(1, 0), "-y": Vector2i(0, -1), "-x": Vector2i(-1, 0)}
+
+static func seat(x: int, y: int, sort: Callable) -> Array:
+	## [which way a chair on this tile looks, how far it is pushed that way], ["", 0.0] when there is nothing to sit at.
+	## sort(tx, ty) = kind() of what stands there. Beside the middle of a table beats its corner; all else equal it shows its front.
+	for q in [[2, 1, 0.16], [2, 2, 0.6], [1, 1, 0.0], [1, 2, 0.0]]:
+		var best := ""
+		var bs := 0.0
+		for c in DIRS:
+			var d: Vector2i = DIRS[c] * int(q[1])
+			if sort.call(x + d.x, y + d.y) != q[0]: continue
+			var o: Vector2i = Vector2i(DIRS[c].y, DIRS[c].x)
+			var sc := 1.0 + (0.3 if sort.call(x + d.x + o.x, y + d.y + o.y) == q[0] else 0.0) + (0.3 if sort.call(x + d.x - o.x, y + d.y - o.y) == q[0] else 0.0)
+			if String(c).begins_with("+"): sc += 0.05
+			if sc > bs:
+				bs = sc
+				best = c
+		if best != "": return [best, float(q[2])]
+	return ["", 0.0]
+
+static func bench(x: int, y: int, sz: Vector2i, sort: Callable) -> Array:
+	## The same for a bench, which has no front: only its long sides count.
+	for q in [[2, 1, 0.1], [2, 2, 0.6], [1, 1, 0.0], [1, 2, 0.0]]:
+		for c in DIRS:
+			var d: Vector2i = DIRS[c]
+			if (sz.x > sz.y) != (d.y != 0): continue
+			for k in maxi(sz.x, sz.y):
+				var t := Vector2i(x, y) + (Vector2i(k, 0) if sz.x > sz.y else Vector2i(0, k)) + d * int(q[1])
+				if sort.call(t.x, t.y) == q[0]: return [c, float(q[2])]
+	return ["", 0.0]
+
+static func desk(x: int, y: int, sz: Vector2i, chair: Callable) -> String:
+	## On which side of a desk its chair stands, "" without one.
+	for far in [1, 2]:
+		for c in DIRS:
+			var d: Vector2i = DIRS[c]
+			for k in (sz.x if d.y != 0 else sz.y):
+				var t := Vector2i(x, y) + (Vector2i(k, 0) if d.y != 0 else Vector2i(0, k))
+				t += Vector2i(d.x * far if d.x < 0 else d.x * (sz.x - 1 + far), d.y * far if d.y < 0 else d.y * (sz.y - 1 + far))
+				if chair.call(t.x, t.y): return c
+	return ""
+
+static func picture(prop: String, code: String, man: Dictionary) -> String:
+	var f = data().get(base(prop))
+	if f is Array:
+		for i in mini(4, (f as Array).size()):
+			if String(f[i]) == code and man.has(base(prop) + SUF[i]): return base(prop) + SUF[i]
+	return prop
+
+static func code_of(pic: String) -> String:
+	## Which way a picture looks: "rg_chair_r_back" -> "-x". "" when it has no front.
+	for i in [3, 2, 1, 0]:
+		if pic.ends_with(SUF[i]) and has_front(pic.trim_suffix(SUF[i])): return String(data()[pic.trim_suffix(SUF[i])][i])
+	return ""
 
 static func back_of(prop: String, picture: String, x: int, y: int, man: Dictionary, wall: Callable) -> int:
 	## 2 when the piece, drawn with `picture`, has its whole back against a wall (tests and tools).

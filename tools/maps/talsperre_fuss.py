@@ -63,7 +63,7 @@ m._add(dict(x=126, y=8, size=[3, 1], solid=False, name="Steel door", text="Welde
 for i, (x, y, v) in enumerate(((100, 10, "x"), (104, 11, "x"), (108, 10, "x"), (102, 14, "y"), (110, 14, "y"))): m.prop("ts_candles_" + v, x, y, no_snow=True, name="Candles", desc="Jam jars. Three of them are burning. Somebody was here this morning.", light=dict(color="#ffb45a", r=4, e=.8, flicker=.30, z=.3, always=True), **{"if": "not flag('kw_drowned')"})
 m.prop("rock_small", 105, 9, id="kw_stones", name="Stones", dialogue="kw_stones", solid=False)
 # ---------------------------------------------------------------- left bank: cable car
-m.fill(20, 32, 10, 7, "concrete_cracked"); m.prop("ts_cabin_y", 23, 33, id="kw_cabin", name="Cable car", desc="Number 1. Room for eleven. On the bench inside there is a cushion, and the cushion has a name on it: DORLI.", dialogue="kw_cable2"); m.prop("bench", 20, 33, 1, name="Bench"); light(27, 36, "#ffd08a", 6, .9, .0, 3.0); m.prop("notice_board", 21, 39, name="Sign", desc="UP: 4 MINUTES. DOWN: 4 MINUTES. IN A THUNDERSTORM: NOT AT ALL.")
+m.fill(20, 32, 10, 7, "concrete_cracked"); m.prop("ts_cabin_y", 23, 33, id="kw_cabin", name="Cable car", desc="Number 1. Room for eleven. On the bench inside there is a cushion, and the cushion has a name on it: DORLI.", dialogue="kw_cable2"); m.prop("bench", 20, 33, 1, view=True, name="Bench", desc="For those who are waiting for number 1."); light(27, 36, "#ffd08a", 6, .9, .0, 3.0); m.prop("notice_board", 21, 39, name="Sign", desc="UP: 4 MINUTES. DOWN: 4 MINUTES. IN A THUNDERSTORM: NOT AT ALL.")
 m.prop("sandbags", 30, 56, name="Flood wall", desc="Two rows of sandbags, and behind them nothing that one could protect with them. They were laid for the feeling of it."); m.prop("sandbags", 32, 56)
 # ---------------------------------------------------------------- the hamlet
 LIT = {"from": 16.5, "to": 22.0, "morning": [4.5, 7.5], "tint": "#f5b261"}; ALIVE = "not flag('kw_truth')"
@@ -86,7 +86,7 @@ m.prop("fence_wood", 86, 72, 1, name="A fourth pole", dialogue="kw_pole", id="kw
 for x, y in ((84, 70), (85, 70), (88, 70), (89, 70), (84, 77), (89, 77)): m.prop("rock_small", x, y, solid=False, name="Foundation", desc="Somebody has laid out a house here, in stones, and then never built it.")
 m.fill(84, 70, 6, 8, "moss")
 # the green between the houses
-m.prop("gw_table_x", 99, 56, name="The long table", desc="Three sit here, and there's room for sixteen."); m.prop("w_well", 109, 53, name="Well", desc="It tastes of stone. It's the only water here that hasn't been through the wall."); m.prop("bench", 106, 60, name="Bench"); m.prop("fire_barrel", 97, 60, name="Fire barrel"); m.prop("clothesline", 91, 52) if "clothesline" in maplib.PROPS else None
+m.prop("gw_table_x", 99, 56, name="The long table", desc="Three sit here, and there's room for sixteen."); m.prop("w_well", 109, 53, name="Well", desc="It tastes of stone. It's the only water here that hasn't been through the wall."); [m.prop("bench", x, y, name="Bench", solid=False) for y in (55, 58) for x in (99, 101, 103, 105)]; m.prop("fire_barrel", 97, 57, name="Fire barrel", desc="It stands at the head of the table, like a grandfather."); m.prop("clothesline", 91, 52) if "clothesline" in maplib.PROPS else None
 for x, y, v in ((88, 54, "dm_garden_a_x"), (88, 58, "dm_garden_b_x"), (128, 58, "dm_garden_a_x"), (118, 66, "dm_garden_b_x")): m.prop(v, x, y, name="Vegetable bed", desc="Cabbage, leeks, beet. The soil came down by cable car, in sacks.", solid=True)
 m.prop("ts_pylon_x", 130, 30, name="Pylon", desc="From here it goes over the ridge: one line to the Steintal, one to the Mühltal, one to the Lärchental. A fourth arm sticks out, and there's nothing on it."); m.prop("ts_pylon_x", 132, 88, name="Pylon")
 m.fill(90, 25, 20, 7, "gravel"); m.prop("ts_trafo_x", 92, 27, name="Transformer", desc="ROSA feeds this one."); m.prop("ts_trafo_x", 97, 27, name="Transformer", desc="ANNELI feeds this one."); m.prop("ts_trafo_x", 105, 27, name="Transformer", desc="GRETE feeds this one. It's the loud one."); m.prop("ts_bars_x", 91, 25, name="Insulators"); m.prop("ts_bars_x", 104, 25, name="Insulators")
@@ -110,6 +110,8 @@ for p in list(m.props): pass
 for y in range(H):
     for x in range(W):
         if WET[y, x]: m.keep.add((x, y))
+for y in range(48, 66):                                     # (nobody plants a fir in front of the table)
+    for x in range(92, 116): m.keep.add((x, y))
 m.scatter(TREES, 74, rect=(0, 12, 36, 90), floors=SOIL); m.scatter(TREES, 60, rect=(112, 10, 37, 92), floors=SOIL); m.scatter(TREES, 26, rect=(62, 76, 60, 26), floors=SOIL); m.scatter(TREES, 8, rect=(64, 30, 22, 12), floors=SOIL)
 m.scatter(["rock_small", "rock_large", "bush_juniper", "bush_juniper_low"], 80, rect=(0, 12, 150, 90), floors=SOIL)
 # ---------------------------------------------------------------- people

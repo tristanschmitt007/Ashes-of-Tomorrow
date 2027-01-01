@@ -197,7 +197,8 @@
   {"prop": "rg_ledger", "x": 66, "y": 5, "name": "Log", "desc": "21:00. Delayed. 21:00. Delayed. It fills nine volumes. The handwriting gets better.", "id": "p120"},
   {"prop": "lamp_floor", "x": 68, "y": 13, "name": "Lamp", "light": {"color": "#ffe0a8", "r": 6.5, "e": 1.0, "flicker": 0.02, "z": 2.2, "always": true}, "id": "p121"},
   {"prop": "radio_set", "x": 68, "y": 5, "name": "Whistle cord", "desc": "A brass handle on a chain. She has polished it, and never pulled it.", "id": "p122"},
-  {"prop": "bench", "x": 64, "y": 13, "name": "Pilot's bench", "lint": false, "id": "p123"}
+  {"prop": "bench", "x": 64, "y": 13, "name": "Pilot's bench", "lint": false, "id": "p123"},
+  {"prop": "chair", "x": 62, "y": 6, "solid": false, "name": "Chair", "id": "p132"}
  ],
  "actors": [
   {"tpl": "wh_dorothee", "x": 34, "y": 6, "id": "wh_dorothee", "face": 2},

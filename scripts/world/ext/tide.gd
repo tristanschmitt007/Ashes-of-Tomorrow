@@ -10,10 +10,13 @@ extends Node
 ##  * "still": metres = a lake or a flooded polder that neither rises nor falls (Drijfmarkt): no clock, no bell, and its sheet lies deeper, so that
 ##    what floats on it can be drawn in layers over it (ext/afloat.gd). Instead of a number: [[condition, metres], .., metres], the first that
 ##    holds (the lake of Kaltwasser when it has been let down); what lay under the highest of them is mud.
+##  * "less": metres (or [[condition, metres], .., metres]) = the water in here stands lower than the sea outside: a flooded hull with a pump going.
+##  * "steep": true = it ends at walls and steps, and is not drawn as a slope towards them.
 ##  * People with "ebb": {"at": [x, y], "home": [x, y], "door"?: [x, y]} go out to the flats at low water and come back in time. At
 ##    night they go in at their door instead.
 ##  * Beasts with "under": true lie where they are, under water and out of sight while it is deep there.
-##  * Who is still out there when the bank goes under is carried ashore, and pays for it. The bell on land rings when the water turns.
+##  * Who is still out there when the bank goes under is carried ashore, and pays for it ("ashore": other words for that). The bell on
+##    land rings when the water turns ("bell": false = there is none). "warn": other words for the warning before, with %d for the minutes.
 ## Effects: tide('wait') = sit it out on a wreck until one can walk again; tide('bell') = the bell. Conditions: see G.tide_*.
 const Tide = preload("res://scripts/systems/tide.gd")
 const Dam = preload("res://scripts/world/ext/dam.gd")
@@ -44,6 +47,7 @@ var busy := false
 var _hour := -1
 var _last := -1.0
 var _still := false
+var _less := 0.0                        # metres by which the water stands lower here than the sea outside
 
 func attach(m) -> void:
 	map = m
@@ -60,7 +64,7 @@ func attach(m) -> void:
 		if td["still"] is Array:
 			for q in td["still"]: top = maxf(top, float(q[1]) if q is Array else float(q))
 		top += 0.10
-	_read(td.get("rows", []))
+	bed = heights(td.get("rows", []), map.w, map.h)
 	_deck.resize(map.w * map.h)
 	for r in td.get("decks", []):
 		for y in range(int(r[1]), int(r[1]) + int(r[3])):
@@ -79,7 +83,8 @@ func attach(m) -> void:
 	for a in map.actors:
 		if (a.def.has("ebb") or _under(a)) and not a.dead: _people.append({"a": a, "out": null, "new": true})
 	_was_rising = Tide.rising(now())
-	set_level(rest if _still else Tide.level(now()))
+	_less = Dam.value(td.get("less", 0))
+	set_level(rest if _still else here(now()))
 	if map.player != null and deep(map.player.hex): _ashore(true)
 	if _still:
 		set_process(false)
@@ -88,6 +93,7 @@ func attach(m) -> void:
 	_t = TICK                                # people go where the hour wants them with the first frame
 
 func now() -> float: return float(G.state["time"])
+func here(t: float) -> float: return Tide.level(t) - _less      # how high it stands on this map
 func sand(t: Vector2i) -> bool: return not _deck.is_empty() and map.inside(t) and _deck[map.ti(t)] == 0      # not land for sure, but no jetty either
 func wet(t: Vector2i) -> bool: return sand(t) and bed[map.ti(t)] < level
 func deep(t: Vector2i) -> bool: return sand(t) and level - bed[map.ti(t)] > Tide.WADE
@@ -95,25 +101,24 @@ func depth(t: Vector2i) -> float: return maxf(0.0, level - bed[map.ti(t)]) if sa
 func on_boards(t: Vector2i) -> bool: return map.inside(t) and not _deck.is_empty() and _deck[map.ti(t)] == 1      # a jetty, or a street of planks
 func on_flats(t: Vector2i) -> bool: return sand(t) and bed[map.ti(t)] < top - Tide.WADE
 
-func _read(rows: Array) -> void:
-	## The letters become heights, and a soft average takes the steps out of them.
-	var w: int = map.w
-	var h: int = map.h
-	bed.resize(w * h)
-	bed.fill(DRY)
+static func heights(rows: Array, w: int, h: int) -> PackedFloat32Array:
+	## The letters become heights.
+	var out := PackedFloat32Array()
+	out.resize(w * h)
+	out.fill(DRY)
 	for y in mini(h, rows.size()):
 		var r := String(rows[y])
 		for x in mini(w, r.length()):
 			var c := r.unicode_at(x)
-			if c != 126: bed[y * w + x] = LOW + STEP * (c - 97)
+			if c != 126: out[y * w + x] = LOW + STEP * (c - 97)
+	return out
 
-func _sheet() -> void:
-	var w: int = map.w
-	var h: int = map.h
+static func soft(b: PackedFloat32Array, w: int, h: int, top_: float) -> PackedFloat32Array:
+	## A soft average takes the steps out of them: rows, then columns, five tiles wide.
 	var s := PackedFloat32Array()
 	s.resize(w * h)
-	for i in w * h: s[i] = minf(bed[i], top + 0.9)
-	for turn in 2:                       # rows, then columns: five tiles wide
+	for i in w * h: s[i] = minf(b[i], top_ + 0.9)
+	for turn in 2:
 		var o := s.duplicate()
 		for y in h:
 			for x in w:
@@ -121,6 +126,12 @@ func _sheet() -> void:
 				for q in range(-2, 3):
 					sum += o[y * w + clampi(x + q, 0, w - 1)] if turn == 0 else o[clampi(y + q, 0, h - 1) * w + x]
 				s[y * w + x] = sum * 0.2
+	return s
+
+func _sheet() -> void:
+	var w: int = map.w
+	var h: int = map.h
+	var s := soft(bed, w, h, top)
 	if map.def["tide"].get("steep", false):                      # masonry, not a beach: the average would let the lake run over the wall
 		for i in w * h:
 			if bed[i] >= DRY: s[i] = top + 0.9
@@ -229,7 +240,8 @@ func tick() -> void:
 		_mat.set_shader_parameter("surf", float(map.def["surf"]) * float({"storm": 1.7, "rain": 1.15, "fog": 0.7}.get(String(G.state.get("weather", "")), 1.0)))
 	## Twice a second, and at once after hours that were slept or waited away.
 	if busy or _still: return
-	set_level(Tide.level(now() + (map._clock if not map.in_combat else 0.0)))
+	if map.def["tide"].has("less"): _less = move_toward(_less, Dam.value(map.def["tide"]["less"]), 0.02)      # a pump takes its time
+	set_level(here(now() + (map._clock if not map.in_combat else 0.0)))
 	var up := Tide.rising(now())
 	if up != _was_rising:
 		_was_rising = up
@@ -247,7 +259,7 @@ func _horn() -> void:
 
 func bell() -> void:
 	## From the land: the water has turned and is coming back.
-	if map.player == null: return
+	if map.player == null or not (map.def.get("tide", {}) as Dictionary).get("bell", true): return
 	Audio.sfx("tide_bell", 0.02, -7.0 if not on_flats(map.player.hex) else -11.0)
 	if on_flats(map.player.hex): G.say("A bell on land, slow, one stroke at a time. The water has turned.", "warn")
 
@@ -264,13 +276,13 @@ func _mind_player() -> void:
 	var left := minutes_dry(pl.hex)
 	if not _warned and left >= 0 and left <= WARN:
 		_warned = true
-		G.say("The sand is going soft underfoot, and the ripples are filling. This bank will be under in about %d minutes." % maxi(5, int(round(left / 5.0)) * 5), "bad")
+		G.say(String(map.def["tide"].get("warn", "The sand is going soft underfoot, and the ripples are filling. This bank will be under in about %d minutes.")) % maxi(5, int(round(left / 5.0)) * 5), "bad")
 
 func minutes_dry(t: Vector2i) -> int:
 	## How long one can still stand here; -1: as long as one likes.
 	if not on_flats(t): return -1
 	if deep(t): return 0
-	return Tide.until(now(), bed[map.ti(t)] + Tide.WADE, false)
+	return Tide.until(now(), bed[map.ti(t)] + Tide.WADE + _less, false)
 
 func dry_hex(from: Vector2i) -> Vector2i:
 	## The nearest place on land.
@@ -299,11 +311,11 @@ func _ashore(quiet := false) -> void:
 	if not quiet:
 		var hp := int(G.player["hp"])
 		G.player["hp"] = maxi(1, hp - maxi(4, int(Rules.max_hp(G.player) * 0.22)))
-		G.say("The sea has you. For a while there is no up and no down; then there is gravel, under your cheek. You have lost blood, warmth and the better part of an hour.", "bad")
+		G.say(String(map.def["tide"].get("ashore", "The sea has you. For a while there is no up and no down; then there is gravel, under your cheek. You have lost blood, warmth and the better part of an hour.")), "bad")
 		Audio.sfx("water_big", 0.0, -4.0)
 		G.pass_time(50)
 	busy = false
-	if not _still: set_level(Tide.level(now()))
+	if not _still: set_level(here(now()))
 
 # ---------------------------------------------------------------- the cocklers
 func _walk_people() -> void:
@@ -323,7 +335,7 @@ func _walk_people() -> void:
 		var at := Vector2i(int(e["at"][0]), int(e["at"][1]))
 		var home := Vector2i(int(e["home"][0]), int(e["home"][1]))
 		var b: float = bed[map.ti(at)]
-		var left := Tide.until(now(), b + 0.05, false)
+		var left := Tide.until(now(), b + 0.05 + _less, false)
 		var h: float = fposmod(now(), 1440.0) / 60.0
 		var bed_time: bool = e.has("door") and (h >= 21.0 or h < 5.2)
 		var out: bool = level < b - 0.05 and (not Tide.rising(now()) or left > 70) and not bed_time
@@ -365,12 +377,12 @@ func wait() -> void:
 		return
 	var t := now()
 	var back := _way_height(pl.hex)
-	var m := Tide.until(t, back + 0.20, true)
+	var m := Tide.until(t, back + 0.20 + _less, true)
 	if m < 0: m = 60
 	busy = true
 	G.pass_time(m)
 	busy = false
-	set_level(Tide.level(now()))
+	set_level(here(now()))
 	G.say("You climb up. The sea comes in underneath you, lifts what will float, knocks a while at the plates and goes away again. Then you climb down. It is %s." % Tide.clock(now()), "info")
 	tick()
 

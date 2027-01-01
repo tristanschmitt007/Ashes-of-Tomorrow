@@ -76,15 +76,15 @@ building("tb_diner", name="Diner", kind="diner", size=[8, 14], side="e", out=[8,
                "#######."],
          layouts=[dict(id="diner", role="inn", keeper=[1, 4], free=[3, 11], props=[
              [["w_fridge", "fridge"], 1, 1, 0, {"name": "Diner fridge"}], [["f_dresser_kitchen", "shelf"], 2, 1, 0, {"name": "Bar dresser"}], ["stove", 3, 1, 0, {"name": "Range"}],
-             ["counter", 2, 2, 1, {"name": "Counter"}], ["counter", 2, 4, 1, {"name": "Counter"}], ["counter", 2, 6, 1, {"name": "Counter"}],
-             ["chair", 3, 3, 0, {"solid": False, "name": "Stool"}], ["chair", 3, 5, 0, {"solid": False, "name": "Stool"}],
+             ["counter", 2, 3, 1, {"name": "Counter"}], ["counter", 2, 5, 1, {"name": "Counter"}], ["counter", 2, 7, 1, {"name": "Counter"}],
+             ["chair", 3, 4, 0, {"solid": False, "name": "Stool"}], ["chair", 3, 6, 0, {"solid": False, "name": "Stool"}],
              [["f_table_diner", "table_r"], 5, 2, 0, {"name": "Booth"}], ["chair", 4, 2, 0, {"solid": False}], ["chair", 4, 3, 0, {"solid": False}],
              [["f_table_diner", "table_r"], 5, 10, 0, {"name": "Booth"}], ["chair", 4, 10, 0, {"solid": False}], ["chair", 4, 11, 0, {"solid": False}],
              ["w_jukebox", 1, 9, 0], ["w_crate_bottles", 5, 1, 0, {"name": "Empties"}],
              ["bunk", 1, 11, 1, {"name": "Back-room cot", "use": ["pay(10)", "rest(8)"], "req": "money() >= 10", "req_fail": "A cot is 10 tokens a night, paid first."}],
              [["f_table_round", "table_round"], 3, 9, 0], ["w_lantern_t", 2, 4, 0, {"zb": 6, "solid": False}]]),
                   dict(id="diner_ruin", role="ruin_shop", keeper=[1, 4], free=[3, 11], props=[
-             [["w_fridge", "fridge"], 1, 1, 0, {"opt": .7}], ["counter", 2, 2, 1], ["counter", 2, 4, 1], ["counter", 2, 6, 1, {"opt": .6}],
+             [["w_fridge", "fridge"], 1, 1, 0, {"opt": .7}], ["counter", 2, 3, 1], ["counter", 2, 5, 1], ["counter", 2, 7, 1, {"opt": .6}],
              [["f_table_diner", "table_r"], 5, 2, 0], [["f_table_diner", "table_r"], 5, 10, 0, {"opt": .7}], ["w_jukebox", 1, 9, 0, {"opt": .6}],
              ["rubble_pile", 3, 8, 0, {"opt": .7}], ["w_crate_broken", 1, 12, 0, {"opt": .7}], ["corpse_bag", 3, 11, 0, {"opt": .3, "solid": False, "c": "corpse_civilian", "name": "Remains"}],
              ["w_crate_bottles", 5, 1, 0, {"opt": .6}]])])

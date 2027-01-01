@@ -49,7 +49,7 @@ def build():
     m.trigger("sa_first", 36, 16, 10, 4, [say("There are people standing here. In rows. They're all looking at you, and not one of them blinks.")], **{"if": STAND}); m.trigger("sa_later", 36, 16, 10, 4, [say("You'd have said that the tall one stood further to the left, the last time.")], stop=False, **{"if": STAND + " and num('sa_in') >= 2"})
     # ---------------- the chamberlain
     m.prop("desk", 65, 8, name="The chamberlain's desk", container={"items": [["sa_key", 1], ["coin", 35]], "lock": 40}, use=["karma_add(-1)"], id="sa_desk", desc="Nothing on it but a pen, an inkwell and a pair of scales. The drawer's locked."); m.prop("w_desk_lamp", 66, 8, solid=False, name="Lamp", light=dict(color="#ffd9a0", r=6, e=1.3, flicker=0, z=1.2, always=True))
-    m.prop("elevator", 70, 5, name="The King's cage", desc="Up there it's a throne. Down here it's the bottom of one: an iron basket on a rope as thick as your arm. A petitioner who lies goes down a metre. There's a dent in the floor under it, and it's been polished."); m.prop("f_sideboard", 61, 12, name="Files", container={"loot": "sa_files"}); m.prop("bench", 66, 13, solid=False, name="Petitioners' bench", desc="Hard, and half a hand too low."); m.prop("locker", 72, 14, 1, name="Guards' locker", container={"loot": "locker"})
+    m.prop("elevator", 70, 5, name="The King's cage", desc="Up there it's a throne. Down here it's the bottom of one: an iron basket on a rope as thick as your arm. A petitioner who lies goes down a metre. There's a dent in the floor under it, and it's been polished."); m.prop("f_sideboard", 61, 12, name="Files", container={"loot": "sa_files"}); m.prop("bench", 64, 17, solid=False, name="Petitioners' bench", desc="Hard, and half a hand too low."); m.prop("locker", 72, 14, 1, name="Guards' locker", container={"loot": "locker"})
     lamps(m, [(61, 7), (72, 10)], light=COLD, name="Lamp"); m.door(66, 18, "metal", name="Chamberlain's office", desc="PETITIONS: TUESDAYS. It's always been Tuesdays."); m.zone("sa_office", 61, 5, 12, 13, name="Chamberlain's office", indoor=True)
     # ---------------- the channel, the pans
     for x, y, r in ((18, 21, 0), (24, 21, 0), (31, 21, 0), (46, 21, 0), (53, 21, 0), (20, 27, 0), (30, 27, 0), (48, 27, 0), (56, 27, 0)): m.prop("dr_crust_x", x, y, name="Salt crust", solid=False)
@@ -74,6 +74,7 @@ def build():
     m.actor("sa_wendelin", 15, 10, id="sa_wendelin", face=2); m.actor("sa_kern", 67, 10, id="sa_kern", face=2); m.actor("sa_guard", 63, 15, id="sa_guard", face=7); m.actor("sa_ortwin", 41, 42, id="sa_ortwin", face=0); m.actor("sa_hedda", 32, 32, id="sa_hedda", face=2)
     m.meta["voices"] = [{"id": "sa_moan", "sfx": "hollow_moan", "x": 13, "y": 40, "db": -8, "fall": .9, "reach": 30, "wall": 5, "gap": [14, 40], "if": "alive('sa_drip0') or alive('sa_drip1') or alive('sa_drip2')"}]
     m.spawns = {"default": [9, 8], "ladder": [9, 8], "gallery": [41, 18], "river": [64, 50]}
+    m.seats((65, 7), name="Chair")
     return m
 
 if __name__ == "__main__":

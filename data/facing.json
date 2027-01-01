@@ -1,5 +1,5 @@
 {
- "_doc": "Which way each picture of a piece of furniture faces, so that the game can turn its front to the room (scripts/systems/facing.gd, tools/placement.py). List: [<id>, <id>_r, <id>_back, <id>_r_back]; +x is screen right-down, +y is screen left-down, -x and -y show the back to the camera; \"cam\" = one painted view that faces the camera and belongs at either far wall; \"\" = no such picture. The _back pictures are rendered by tools/art_env_props.py --back.",
+ "_doc": "Which way each picture of a piece of furniture faces, so that the game can turn its front to the room (scripts/systems/facing.gd, tools/placement.py). List: [<id>, <id>_r, <id>_back, <id>_r_back]; +x is screen right-down, +y is screen left-down, -x and -y show the back to the camera; \"cam\" = one painted view that faces the camera and belongs at either far wall; \"\" = no such picture. The _back pictures are rendered by tools/art_env_props.py --back. _seats turn to what they belong to: the nearest piece of _tables within two tiles, they are pushed up to it, or else one of _focus (a stove, a bed), which they only look at. _desks that stand beside a chair turn their front to it. _benches are pushed up to a table too. _fronts need a free tile before them, and _chairs_at need a chair (scripts/systems/furnish.gd, tools/placement.py).",
  "locker": ["+y", "+x", "-y", "-x"],
  "fridge": ["+y", "+x", "-y", "-x"],
  "medical_cabinet": ["+y", "+x", "-y", "-x"],
@@ -37,5 +37,15 @@
  "t_pc": ["cam", "", "", ""],
  "shelf": ["y", "x", "", ""],
  "shelf_empty": ["y", "x", "", ""],
- "_back": {"locker": 0.24, "fridge": 0.33, "medical_cabinet": 0.26, "stove": 0.33, "sink": 0.33, "toilet": 0.38, "safe": 0.31, "server_rack": 0.38, "console": 0.36, "console_broken": 0.36, "desk": 0.39, "desk_terminal": 0.44, "printer_terminal": 0.44, "radio_set": 0.25, "workbench": 0.33, "fuse_box": 0.13, "lever_panel": 0.23, "machine_press": 0.43, "generator": 0.37, "shelf": 0.22, "shelf_empty": 0.22, "f_desk_metal": 0.69, "f_workbench": 0.65, "f_wardrobe": 0.46, "f_dresser_kitchen": 0.39, "f_sideboard": 0.32, "f_pantry_blue": 0.64, "f_locker_green": 0.47, "f_lockers_blue": 0.33, "f_tool_cabinet": 0.51, "f_lockers_red": 0.31}
+ "_back": {"locker": 0.24, "fridge": 0.33, "medical_cabinet": 0.26, "stove": 0.33, "sink": 0.33, "toilet": 0.38, "safe": 0.31, "server_rack": 0.38, "console": 0.36, "console_broken": 0.36, "desk": 0.39, "desk_terminal": 0.44, "printer_terminal": 0.44, "radio_set": 0.25, "workbench": 0.33, "fuse_box": 0.13, "lever_panel": 0.23, "machine_press": 0.43, "generator": 0.37, "shelf": 0.22, "shelf_empty": 0.22, "f_desk_metal": 0.69, "f_workbench": 0.65, "f_wardrobe": 0.46, "f_dresser_kitchen": 0.39, "f_sideboard": 0.32, "f_pantry_blue": 0.64, "f_locker_green": 0.47, "f_lockers_blue": 0.33, "f_tool_cabinet": 0.51, "f_lockers_red": 0.31},
+ "chair": ["+y", "+x", "-y", "-x"],
+ "rg_chair": ["+y", "+x", "-y", "-x"],
+ "rg_chair_chief": ["+y", "+x", "-y", "-x"],
+ "_seats": ["chair", "rg_chair", "rg_chair_chief"],
+ "_tables": ["table", "table_round", "f_table_diner", "f_table_drawer", "f_table_folding", "f_table_round", "f_table_trestle", "rg_table", "rg_clerk", "desk", "desk_terminal", "f_desk_metal", "counter", "console", "console_broken", "printer_terminal", "t_pc", "g_terminal", "w_terminal", "dr_feast", "gw_table", "lr_long_table", "lr_telegraph", "ts_desk", "workbench", "f_workbench", "w_workbench", "rg_press", "wh_machine"],
+ "_focus": ["bed", "bed_hospital", "bunk", "w_barrel_stove", "stove", "campfire", "fire_barrel", "ts_mimic", "operating_table", "w_jukebox", "generator", "wh_nets", "ts_trafo", "market_stall", "market_stall_b", "radio_set", "t_radio"],
+ "_benches": ["bench", "dr_bench_x", "dr_bench_y"],
+ "_desks": ["desk", "desk_terminal", "f_desk_metal", "workbench", "f_workbench"],
+ "_fronts": ["fridge", "w_fridge", "shelf", "locker", "medical_cabinet", "f_wardrobe", "f_dresser_kitchen", "f_pantry_blue", "f_locker_green", "f_lockers_blue", "f_lockers_red", "f_tool_cabinet", "server_rack", "w_vending", "g_vending", "safe", "stove", "sink", "f_sideboard", "console", "desk", "desk_terminal", "f_desk_metal", "workbench", "f_workbench", "w_workbench"],
+ "_chairs_at": ["desk", "desk_terminal", "f_desk_metal", "rg_clerk", "ts_desk"]
 }
