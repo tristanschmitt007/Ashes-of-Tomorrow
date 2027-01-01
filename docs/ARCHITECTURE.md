@@ -1125,3 +1125,23 @@ Two rules that came out of this:
   squares when a map is large or has more than 14 lamps.
 - **Open kit houses:** what stands in the room must not be painted on the floor picture (`*_offen`), or people stand on top of it. `tools/kit_floor.py` takes posts out of the floors of alder, aspen, dune and
   solis; they stay in the `*_front` picture. Run it after `tools/kit.py` for these four. The back walls (`*_hinten`) are sorted 14 px further back than their foot, so that a bed against the wall is in front of them.
+
+## 37. Talsperre Kaltwasser
+
+Three hand-made maps: the crest and the lake (`talsperre_kaltwasser`, 216 x 116), the foot of the wall with the power house and the hamlet (`kaltwasser_foot`, 150 x 104; it lies under the crest at x + 24, y + 64)
+and the inside (`kaltwasser_wall`: control room, two galleries, gate chambers, turbine hall). Generators: `tools/maps/talsperre.py`, `talsperre_fuss.py`, `talsperre_wand.py`. The cable car and the stairs join them.
+
+- **`scripts/world/ext/dam.gd`**, map key `"dam"`: the wall seen downwards from its crest (`face`, `deep`) or upwards from its foot, falling water (`falls`), white water (`foam`), its cloud (`spray`), cables in the
+  air (`ropes`), turning crowns of machines (`rotors`), something that rings now and then (`bell`). The head of the file explains every key. With `deep` the front edges of the map end in the air:
+  below lie a wood, a river, roofs and two layers of mist. `ext/flora.gd` then draws no land there; `bare` are strips of ground that the wall is drawn over (no plants, no snow).
+- **Numbers with conditions:** `[["<condition>", number], .., number]` in `dam` and in `tide.still`. The first condition that holds decides, when the map is entered. So one map shows the full lake and the empty one.
+- **`tide.steep`**: the edge of the lake is masonry; its soft average would let the water run over the wall. Still water takes the snow off (`sky.no_snow()`), also where it has just been let down.
+  A prop with `"no_snow": true` has none on it. Houses whose picture holds the walls too need a `_top.png` for the snow (`tools/art_snow_roofs.py`).
+- **`border_gap`** with `border_force`: rock along the rear edges of a map that does not grow, with a gap for the wall (`outland.gd: _rock_only()`).
+- **`lit.tint`**: panes in another colour than their picture (`shaders/lit_tint.gdshader`).
+- **States** (flags): `kw_truth` (the lake let down, the lamps out), `kw_fixed` (the fourth gate mended in secret), `kw_ruhl` (the Directorate holds the wall), `kw_drowned` (all gates open, the hamlet gone).
+- **Quests:** `kw_four` with the four endings 100, 110, 120, 130, `kw_pledge`, `kw_bell` (dye at a gate tower, then the troughs in the lower gallery), `kw_grete`. Data: `data/{actors,dialogues,quests,items,loot}/kaltwasser.json`.
+  An option that leaves the map (`goto_map`) carries the effect itself; on a node it would run before anybody has read the text.
+- **Models:** `tools/art_talsperre.py` and `art_talsperre_b.py` (own work, no Tripo), rendered by `tools/art_kit.py`, brought in by `tools/kit.py` and `tools/kit_glow.py`. `rocky()` is broken rock that repeats every
+  12 m. The wall pieces are 12 m wide and fade out in the haze.
+- **Sound:** loops `weir` and `turbines` (`tools/audio_amb.py`). **Test:** `t_kaltwasser`; one part alone: `KW=reach|water|truth|mend|iron|flood|pledge|bell|grete`.

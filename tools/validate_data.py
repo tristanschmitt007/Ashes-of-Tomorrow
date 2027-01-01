@@ -376,6 +376,9 @@ def collect_exprs(db):
             for k, v in node.items():
                 walk(v, file, ident, path + [str(k)], str(k))
         elif isinstance(node, list):
+            if path and path[0] in ("dam", "tide") and len(node) == 2 and isinstance(node[0], str) and isinstance(node[1], (int, float)):
+                out.append((file, ident, ".".join(path), "cond", node[0]))      # [condition, number]: scripts/world/ext/dam.gd value()
+                return
             for i, v in enumerate(node):
                 label = "%d" % i
                 if isinstance(v, dict) and isinstance(v.get("id"), str):

@@ -26,12 +26,15 @@ for f in sorted(glob.glob(os.path.join(RAW, '*_glow.png'))):
         def off(dx, dy):                                     # how badly the two outlines fit with this shift
             H, W = min(A.shape[0], B.shape[0] + dy) - max(0, dy), min(A.shape[1], B.shape[1] + dx) - max(0, dx)
             return float(np.mean(A[max(0, dy):max(0, dy) + H:3, max(0, dx):max(0, dx) + W:3] != B[max(0, -dy):max(0, -dy) + H:3, max(0, -dx):max(0, -dx) + W:3]))
-        bad, dx, dy = min((off(x, y), x, y) for x in range(-4, 5) for y in range(-4, 5)); assert bad < .01, (n, bad, day.size, g.size)
+        thin = n.startswith(('ts_dn', 'ts_up', 'ts_crag')); ox = oy = 0      # these fade out in the haze: fitted by the origin of the model, and their light thins out with them
+        if thin: j = json.load(open(f[:-4] + '.json')); ox, oy = (round(me['anchor'][i] * s - j['anchor'][i]) for i in (0, 1))
+        bad, dx, dy = min((off(x, y), x, y) for x in range(ox - 4, ox + 5) for y in range(oy - 4, oy + 5)); assert bad < (.3 if thin else .01), (n, bad, day.size, g.size)
         L = np.zeros((day.height, day.width, 3), np.float32); q = np.asarray(g, np.float32) / 255; q = q[..., :3] * q[..., 3:]
         y0, x0 = max(0, dy), max(0, dx); h, w = min(day.height - y0, q.shape[0] - max(0, -dy)), min(day.width - x0, q.shape[1] - max(0, -dx)); L[y0:y0 + h, x0:x0 + w] = q[max(0, -dy):max(0, -dy) + h, max(0, -dx):max(0, -dx) + w]
         hot = np.clip((L.max(2) - .62) / .36, 0, 1)[..., None]; L *= 1 - hot * (1 - np.array(PANE))      # a pane is a yellow lamp behind dirty glass, not a hole in the night
         m = Image.fromarray((hot[..., 0] * 255).astype('uint8'))
         for r, k in ((4, .20), (15, .16)): L += np.asarray(m.filter(ImageFilter.GaussianBlur(r * s)), np.float32)[..., None] / 255 * k * np.array(HALO)
+        if thin: L *= np.asarray(day.getchannel('A'), np.float32)[..., None] / 255
         L[L < .012] = 0; im = Image.fromarray((np.clip(L, 0, 1) * 255).astype('uint8')); st = int(24 * s); v = L.max(2).max(0)
         me['glow'] = [i for i in range((day.width + st - 1) // st) if v[i * st:(i + 1) * st].max() > .05]; p = os.path.join(ROOT, 'assets', cat, name + '_glow.webp'); im.save(p, quality=88, method=5)
         print('%-26s shift %d,%d  %d of %d strips  %d KB' % (name, dx, dy, len(me['glow']), (day.width + st - 1) // st, os.path.getsize(p) // 1024))

@@ -77,6 +77,7 @@ Three limits stand over everything below:
 | Eleven biomes with their own ground, plants, weather and light | Done | wave 4 added the 3D trees, bushes and ground plants to the plant lists |
 | Enterable buildings | Done | every building of a generated place has a door and a furnished interior. Wave 4: the sixteen 3D building shells stand in generated villages, towns, farms, camps and ruins and at the roadhouse, mixed with the older roofs; sixteen pieces of 3D furniture furnish them. Each shell was looked at in a screenshot from outside and inside |
 | Beaches along the whole coast | Done | about 220 stretches, two tides a day, wrecks one can climb into, three places with quests (Red Sand Light, Strand Seven, the Blackwater); `t_shore`. Looked at in pictures; nobody has heard the surf |
+| Talsperre Kaltwasser, by hand | Done | the crest with the lake on one side and twenty-five metres of air on the other, the hamlet at its foot, two galleries and the turbine hall inside; 18 people, four quests, four endings that change all three maps; `t_kaltwasser`. Looked at in pictures; nobody has heard the weir or the turbines |
 | Farmsteads | Done | three farms are built entirely from the 3D shells (generator `farm`) |
 | Six factions: standing, ranks, crimes, bounties, disguise, an entry quest line each | Done | ranks give pay, issue and a discount only; factions have no stock tables of their own |
 | Survival and medicine | Done | hunger, thirst, fatigue, radiation, injuries, diseases, rest; for the player only, companions do not hunger |

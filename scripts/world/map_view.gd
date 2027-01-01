@@ -207,7 +207,7 @@ func _a39_prefetch(saved: Dictionary) -> void:
 
 ## Map extensions: every script res://scripts/world/ext/<name>.gd (extends Node) is added as a child named <name>
 ## after the map is built and gets attach(map) called. Order as listed. A missing file is skipped.
-const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer", "sky", "daily", "blood", "longroad", "tide", "critters", "small", "tiny", "lit", "height", "wehr", "afloat", "voices", "beacon"]      # caravans first: no grass grows through a trader's cart
+const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer", "sky", "daily", "blood", "longroad", "tide", "critters", "small", "tiny", "lit", "height", "wehr", "afloat", "voices", "beacon", "dam"]      # caravans first: no grass grows through a trader's cart
 var ext := {}
 func _load_ext() -> void:
 	for n in EXT:

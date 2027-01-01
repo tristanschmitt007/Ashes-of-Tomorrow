@@ -132,6 +132,21 @@ def hull():
     for t in rnd(T, 9): T.add(lp(scrape(r, r.uniform(.8, 1.9), r.uniform(170, 420)), 1400), t, .030, r.uniform(-.9, .9), 1.4)
     for t in rnd(T, 16): T.add(drip(r, r.uniform(500, 1500), .2), t, r.uniform(.01, .03), r.uniform(-1, 1), 1.5)
     return fin(T, -25, rt=2.6, wet=.7, dark=2400, size=2)
-ALL = dict(sea=sea, hull=hull, rain_light=rain_light, rain_heavy=rain_heavy, rain_roof=rain_roof, sandstorm=sandstorm, snow_wind=snow_wind, wind=wind, bunker_hum=bunker_hum, cave_drips=cave_drips, town_day=town_day, night=night, geiger_storm=geiger_storm, machinery=machinery, radio_static=radio_static)
+def weir():
+    """under the wall of Kaltwasser: one gate a hand's breadth open, twenty metres of falling water, and the ground that answers"""
+    T = Track(44, 71); r = T.rng; T.layer(T.noise(38, 150, .5), .085*T.lfo(6, .8, 1), .2); T.layer(T.noise(180, 900, .5), .050*T.lfo(5, .75, 1), .25); T.layer(T.noise(1200, 6500, .7), .021*T.lfo(7, .6, 1), .3)
+    for t in rnd(T, 46): n = secs(r.uniform(.35, 1.1)); T.add(bp(r.standard_normal(n), 300, 2600)*np.hanning(n)*np.clip(smooth_rand(r, n, 30), 0, 2), t, r.uniform(.02, .06), r.uniform(-.8, .8), .3)
+    T.layer(T.cloud([(50, .5, .02), (100, .25, .02)]), .020, .1)
+    return fin(T, -25, rt=1.8, wet=.35, low=34, dark=6000)
+def turbines():
+    """inside it: three machines that have never stopped, one of them coughs; further off, water that drips"""
+    T = Track(48, 73); r = T.rng; T.layer(T.cloud([(50*k, a, .02) for k, a in [(1, 1), (2, .55), (3, .18), (4, .22), (6, .10), (8, .05)]]), .060, .1); T.layer(T.cloud([(116.5, .5, .1), (233, .2, .1)]), .018*T.lfo(4, .5, 1), .3); T.layer(T.noise(50, 240, .5), .030*T.lfo(5, .6, 1), .3)
+    for i in range(12):
+        t = i*4.0+r.uniform(-.25, .25)
+        for k in range(2 if i % 3 else 3): T.add(boom(r, 92, 52, .5, .10), t+.21*k, .055, .3, .8)
+    for t in rnd(T, 20): T.add(drip(r, r.uniform(600, 1600), .2), t, r.uniform(.008, .022), r.uniform(-1, 1), 1.8)
+    for t in rnd(T, 5): T.add(clank(r, r.uniform(140, 300), 1.3, 1.8), t, .020, r.uniform(-.9, .9), 1.4)
+    return fin(T, -26, rt=2.8, wet=.6, dark=2600, size=2)
+ALL = dict(weir=weir, turbines=turbines, sea=sea, hull=hull, rain_light=rain_light, rain_heavy=rain_heavy, rain_roof=rain_roof, sandstorm=sandstorm, snow_wind=snow_wind, wind=wind, bunker_hum=bunker_hum, cave_drips=cave_drips, town_day=town_day, night=night, geiger_storm=geiger_storm, machinery=machinery, radio_static=radio_static)
 if __name__ == '__main__':
     for k in sys.argv[1:] or ALL: save('amb', k, ALL[k](), 4)

@@ -8,13 +8,15 @@ extends Node
 ##  * Things in the flats stand in the water up to where it reaches (shaders/tide_hull.gdshader). Big ones know their foot line from
 ##    the manifest ("foot", tools/kit.py). A prop with "float": metres of draught rides on the water and lies on the mud when there is none.
 ##  * "still": metres = a lake or a flooded polder that neither rises nor falls (Drijfmarkt): no clock, no bell, and its sheet lies deeper, so that
-##    what floats on it can be drawn in layers over it (ext/afloat.gd).
+##    what floats on it can be drawn in layers over it (ext/afloat.gd). Instead of a number: [[condition, metres], .., metres], the first that
+##    holds (the lake of Kaltwasser when it has been let down); what lay under the highest of them is mud.
 ##  * People with "ebb": {"at": [x, y], "home": [x, y], "door"?: [x, y]} go out to the flats at low water and come back in time. At
 ##    night they go in at their door instead.
 ##  * Beasts with "under": true lie where they are, under water and out of sight while it is deep there.
 ##  * Who is still out there when the bank goes under is carried ashore, and pays for it. The bell on land rings when the water turns.
 ## Effects: tide('wait') = sit it out on a wreck until one can walk again; tide('bell') = the bell. Conditions: see G.tide_*.
 const Tide = preload("res://scripts/systems/tide.gd")
+const Dam = preload("res://scripts/world/ext/dam.gd")
 const STEP := 0.15
 const LOW := -1.2
 const DRY := 9.0
@@ -50,7 +52,14 @@ func attach(m) -> void:
 		set_process(false)
 		return
 	_still = td.has("still")
-	top = float(td["still"]) + 0.10 if _still else Tide.MEAN + Tide.WIDE + Tide.MORE
+	top = Tide.MEAN + Tide.WIDE + Tide.MORE
+	var rest := 0.0
+	if _still:
+		rest = Dam.value(td["still"])
+		top = rest
+		if td["still"] is Array:
+			for q in td["still"]: top = maxf(top, float(q[1]) if q is Array else float(q))
+		top += 0.10
 	_read(td.get("rows", []))
 	_deck.resize(map.w * map.h)
 	for r in td.get("decks", []):
@@ -70,9 +79,11 @@ func attach(m) -> void:
 	for a in map.actors:
 		if (a.def.has("ebb") or _under(a)) and not a.dead: _people.append({"a": a, "out": null, "new": true})
 	_was_rising = Tide.rising(now())
-	set_level(float(td["still"]) if _still else Tide.level(now()))
+	set_level(rest if _still else Tide.level(now()))
 	if map.player != null and deep(map.player.hex): _ashore(true)
-	if _still: set_process(false)
+	if _still:
+		set_process(false)
+		if map.ext.has("sky"): map.ext["sky"].no_snow(func(t: Vector2i): return sand(t) and bed[map.ti(t)] < top - 0.16)      # (nor where the water has only just gone)
 	_last = now()
 	_t = TICK                                # people go where the hour wants them with the first frame
 
@@ -110,6 +121,9 @@ func _sheet() -> void:
 				for q in range(-2, 3):
 					sum += o[y * w + clampi(x + q, 0, w - 1)] if turn == 0 else o[clampi(y + q, 0, h - 1) * w + x]
 				s[y * w + x] = sum * 0.2
+	if map.def["tide"].get("steep", false):                      # masonry, not a beach: the average would let the lake run over the wall
+		for i in w * h:
+			if bed[i] >= DRY: s[i] = top + 0.9
 	var img: Image
 	var ln: Array = map.def["tide"].get("line", [])
 	if ln.is_empty():

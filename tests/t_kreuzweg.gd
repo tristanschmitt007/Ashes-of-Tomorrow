@@ -13,6 +13,9 @@ const ERR := "__KW_ERR__"
 const MAP := "kreuzweg"
 const QUESTS := ["kw_late_caravan", "kw_missing_minute", "kw_two_sermons"]
 
+## Talsperre Kaltwasser says kw_ as well: only what is in the files of this town counts.
+var OURS := {"dialogues": DB.read_json("res://data/dialogues/kreuzweg.json", {}), "items": DB.read_json("res://data/items/kreuzweg.json", {})}
+
 func ok(cond: bool, what: String) -> bool:
 	checks += 1
 	if not cond:
@@ -196,7 +199,7 @@ func test_scripts() -> void:
 	var rx := RegEx.new()
 	rx.compile("(?:give|take|has_item)\\('([^']+)'")
 	for did in DB.dialogues:
-		if not String(did).begins_with("kw_"): continue
+		if not OURS["dialogues"].has(did): continue
 		n_dlg += 1
 		var d: Dictionary = DB.dialogues[did]
 		var nodes: Dictionary = d.get("nodes", {})
@@ -264,7 +267,7 @@ func test_scripts() -> void:
 		if tr.has("if"): ev(tr["if"], "trigger.if"); n_expr += 1
 		for e in tr.get("do", []): ev(e, "trigger.do"); n_expr += 1
 	for id in DB.items:
-		if String(id).begins_with("kw_"):
+		if OURS["items"].has(id):
 			ok(DB.items[id].get("type", "") == "quest", "Kreuzweg item is a quest item: " + id)
 			ok(ResourceLoader.exists("res://assets/ui/icons/%s.png" % DB.items[id].get("icon", id)), "icon exists for " + id)
 	print("   %d dialogues, %d nodes, %d script strings evaluated" % [n_dlg, n_nodes, n_expr])

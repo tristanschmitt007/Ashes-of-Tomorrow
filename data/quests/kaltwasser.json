@@ -1,0 +1,328 @@
+{
+ "kw_four": {
+  "name": "The Fourth Dial",
+  "cat": "side",
+  "giver": "Nobody at all",
+  "loc": "talsperre_kaltwasser",
+  "pay": "an oilskin, or five hundred coins, or nothing",
+  "desc": "Three levers, three dials, and a hole that's dusted every day.",
+  "stages": {
+   "10": {
+    "log": "On the desk in the control room of Kaltwasser there are three levers and three dials, for three valleys. To the right of them there's a hole where a fourth would fit. The Warden says that it's nothing. Everybody here walks round it: on the board, at the table, at the coat hooks. There's a machine under a sheet in the turbine hall, a chute that nothing has come down for a hundred years, a plumb line in the upper gallery, and the Warden's bottom drawer.",
+    "obj": "Find out what the fourth dial was for",
+    "count": [
+     {
+      "flag": "kw_clues",
+      "n": 4,
+      "text": "Things that somebody has walked round"
+     }
+    ],
+    "mark": [
+     {
+      "prop": "kw_gen4",
+      "on": "kaltwasser_wall"
+     },
+     {
+      "prop": "kw_plumb",
+      "on": "kaltwasser_wall"
+     },
+     {
+      "prop": "kw_phone",
+      "on": "kaltwasser_wall"
+     },
+     {
+      "prop": "kw_first",
+      "on": "kaltwasser_wall"
+     },
+     {
+      "prop": "kw_stones",
+      "on": "kaltwasser_foot"
+     },
+     {
+      "prop": "kw_drawer",
+      "on": "talsperre_kaltwasser"
+     }
+    ],
+    "xp": 60
+   },
+   "20": {
+    "log": "There was a fourth valley, the Hintertal. In the night of 14 March 2081 the first Warden opened the fourth gate to save the wall and the other three. 412 people died. There were two hours and a working telephone, and nobody rang. Since then the gate has been jammed, the wall has been cracking, and it won't outlast the thaw.",
+    "obj": "Talk to Warden Ottla Senn about the Hintertal",
+    "mark": [
+     {
+      "actor": "kw_ottla",
+      "on": "kaltwasser_wall"
+     }
+    ],
+    "xp": 90
+   },
+   "30": {
+    "log": "Ottla Senn has known for thirty-six years. The lake would have to be let down for a winter to mend the wall, and then they'd have to say why. She could say it, to the pledges' faces and to the three valleys. Or Balz Ruoff mends the fourth gate in secret, with the seal from 1934. Or Captain Ruhl of the Iron Directorate is let in: she'd mend it, and she'd keep it. And on the desk there are levers that would open everything.",
+    "obj": "Decide what's to become of Kaltwasser",
+    "mark": [
+     {
+      "actor": "kw_ottla",
+      "on": "kaltwasser_wall"
+     },
+     {
+      "actor": "kw_balz",
+      "on": "kaltwasser_wall"
+     },
+     {
+      "prop": "kw_gate4",
+      "on": "kaltwasser_wall"
+     },
+     {
+      "actor": "kw_ruhl",
+      "on": "talsperre_kaltwasser"
+     }
+    ],
+    "xp": 60
+   },
+   "40": {
+    "log": "Ottla Senn wants to say it. At the table with the four chairs: to Dorli Kast, Matthis Zumbach and Sepp Amrein, who live in the hamlet under the wall, and to whoever lives behind the last buttress of the upper gallery and carries out the stones. They needn't be kind, she says. They need only sit.",
+    "obj": "Ask all four of them to the table",
+    "count": [
+     {
+      "flag": "kw_seats",
+      "n": 4,
+      "text": "Chairs taken"
+     }
+    ],
+    "mark": [
+     {
+      "actor": "kw_dorli",
+      "on": "kaltwasser_foot"
+     },
+     {
+      "actor": "kw_matthis",
+      "on": "kaltwasser_foot"
+     },
+     {
+      "actor": "kw_sepp",
+      "on": "kaltwasser_foot"
+     },
+     {
+      "actor": "kw_vreni",
+      "on": "kaltwasser_wall"
+     },
+     {
+      "prop": "kw_fourchairs",
+      "on": "kaltwasser_wall"
+     }
+    ],
+    "xp": 60
+   },
+   "100": {
+    "log": "They sat down, all four of them, and it was said. Then Sepp rang the three valleys, and they talked till morning. \"Put it out,\" said the Steintal. \"One can't see anything in this light.\" All the gates of Kaltwasser are open. It's dark in three valleys this winter, the church stands in the mud, and people are coming up the valley with shovels.",
+    "done": true,
+    "xp": 620
+   },
+   "110": {
+    "log": "Balz held the lamp, and I put in the seal from 1934. The fourth gate is shut, for the first time in a hundred and sixteen years. The wall will hold. Nobody will ever know. There's a clock in the hole on the desk now.",
+    "done": true,
+    "xp": 420
+   },
+   "120": {
+    "log": "I let Captain Ruhl in through the gallery. She had the gate mended in two days. Now the Iron Directorate has the desk, and three valleys deliver on time. She put the first Warden's log back into the drawer.",
+    "done": true,
+    "xp": 380
+   },
+   "130": {
+    "log": "I opened all four gates. It took a few hours. There's nobody left in the Steintal, the Mühltal and the Lärchental. It doesn't hum any more.",
+    "done": true,
+    "xp": 60
+   }
+  }
+ },
+ "kw_pledge": {
+  "name": "Seven Years on Thursday",
+  "cat": "side",
+  "giver": "Sepp Amrein",
+  "loc": "talsperre_kaltwasser",
+  "pay": "a drawing",
+  "desc": "A boy has been a pledge under the wall of Kaltwasser since he was four. His time's up on Thursday, and nobody has said who's coming for him.",
+  "stages": {
+   "10": {
+    "log": "Sepp Amrein is eleven and the pledge of the Lärchental. On Thursday his seven years are up, and he has packed. He'd like somebody to ring his uncle and ask if they know what day it is. The telephone hangs in the control room. Line three.",
+    "obj": "Ring the Lärchental from the control room",
+    "mark": [
+     {
+      "prop": "kw_phone",
+      "on": "kaltwasser_wall"
+     }
+    ],
+    "xp": 30
+   },
+   "20": {
+    "log": "They aren't coming. They wrote in the autumn: *You may keep him. We have managed without.* The Warden has the letter in her drawer. Somebody has to tell him. And somebody has to be there for him afterwards: Dorli Kast asks every evening whether he's eaten. Or else the Warden lets him go wherever he'd like to go.",
+    "obj": "Talk to Sepp, to Dorli Kast, or to the Warden",
+    "mark": [
+     {
+      "actor": "kw_sepp",
+      "on": "kaltwasser_foot"
+     },
+     {
+      "actor": "kw_dorli",
+      "on": "kaltwasser_foot"
+     },
+     {
+      "actor": "kw_ottla",
+      "on": "kaltwasser_wall"
+     }
+    ],
+    "xp": 40
+   },
+   "100": {
+    "log": "Sepp has moved in with Dorli Kast. She's sawn the legs off a shelf so that he can reach it. They argue about jam.",
+    "done": true,
+    "xp": 220
+   },
+   "110": {
+    "log": "Sepp isn't a pledge any more. He's gone up to the lake, to Urs Gamper's boat. He can keep quiet, he says.",
+    "done": true,
+    "xp": 220
+   },
+   "120": {
+    "log": "I told Sepp that they'd come for him in the spring. He's counting the days.",
+    "done": true,
+    "xp": 60
+   },
+   "130": {
+    "log": "Since that night there aren't any pledges any more. Sepp's uncle has come up to the wall, with a cup that has a mended handle. Sepp says he may stay until Thursday.",
+    "done": true,
+    "xp": 160
+   },
+   "140": {
+    "log": "The captain has sent the pledges home. Nobody asked Sepp where that is.",
+    "done": true,
+    "xp": 20
+   }
+  }
+ },
+ "kw_bell": {
+  "name": "What Rings",
+  "cat": "side",
+  "giver": "Urs Gamper",
+  "loc": "talsperre_kaltwasser",
+  "pay": "smoked char",
+  "desc": "Since September a bell has been ringing in the lake of Kaltwasser, and it has been under water for two hundred and sixty years.",
+  "stages": {
+   "10": {
+    "log": "The lake has fallen by three metres, and nobody has opened a gate. Since then there's been air round the bell in the drowned belfry. Urs Gamper wants to know where the water's going. He has given me four tins of red dye.",
+    "obj": "Look at the lake gauge by the control house",
+    "mark": [
+     {
+      "prop": "kw_gauge",
+      "on": "talsperre_kaltwasser"
+     }
+    ],
+    "xp": 30
+   },
+   "20": {
+    "log": "The lake can only be going out at one of the four gates. If I tip a tin of dye into the intake of a gate, up on the crest, it must come out again in the lower gallery, where the seepage of each gate runs through a trough.",
+    "obj": "Tip dye in at the gate towers, then look at the troughs in the lower gallery",
+    "mark": [
+     {
+      "prop": "kw_tower1",
+      "on": "talsperre_kaltwasser"
+     },
+     {
+      "prop": "kw_tower2",
+      "on": "talsperre_kaltwasser"
+     },
+     {
+      "prop": "kw_tower3",
+      "on": "talsperre_kaltwasser"
+     },
+     {
+      "prop": "kw_tower4",
+      "on": "talsperre_kaltwasser"
+     },
+     {
+      "prop": "kw_seep1",
+      "on": "kaltwasser_wall"
+     },
+     {
+      "prop": "kw_seep2",
+      "on": "kaltwasser_wall"
+     },
+     {
+      "prop": "kw_seep3",
+      "on": "kaltwasser_wall"
+     },
+     {
+      "prop": "kw_seep4",
+      "on": "kaltwasser_wall"
+     }
+    ],
+    "xp": 30
+   },
+   "30": {
+    "log": "At the gate without a number it comes out again, red as paint, and as thick as my wrist. The lake is going out through the wall.",
+    "obj": "Tell Urs Gamper",
+    "mark": [
+     {
+      "actor": "kw_urs",
+      "on": "talsperre_kaltwasser"
+     }
+    ],
+    "xp": 50
+   },
+   "100": {
+    "log": "Now Urs knows what rings. He liked it better before.",
+    "done": true,
+    "xp": 180
+   },
+   "110": {
+    "log": "The lake has been let down, and the bell hangs high and dry. Nobody needs to ask any more what rings.",
+    "done": true,
+    "xp": 120
+   }
+  }
+ },
+ "kw_grete": {
+  "name": "Grete Coughs",
+  "cat": "side",
+  "giver": "Balz Ruoff",
+  "loc": "talsperre_kaltwasser",
+  "pay": "180 coins and something off Ida",
+  "desc": "The third turbine of Kaltwasser is getting wet feet, and something blind is sitting on the pump.",
+  "stages": {
+   "10": {
+    "log": "Water is coming up into the turbine hall from the lower gallery, and Grete, the third machine, has a cough. Balz Ruoff can't get at the pump. There are five long white things without eyes in the flooded part of the gallery, right at the east end.",
+    "obj": "Clear the lower gallery and start the pump",
+    "count": [
+     {
+      "flag": "kw_lurks",
+      "n": 5,
+      "text": "Gallery lurkers killed"
+     }
+    ],
+    "mark": [
+     {
+      "prop": "kw_pump",
+      "on": "kaltwasser_wall"
+     }
+    ],
+    "xp": 30
+   },
+   "20": {
+    "log": "The pump's drinking. The gallery's getting dry.",
+    "obj": "Tell Balz Ruoff in the turbine hall",
+    "mark": [
+     {
+      "actor": "kw_balz",
+      "on": "kaltwasser_wall"
+     }
+    ],
+    "xp": 50
+   },
+   "100": {
+    "log": "Grete runs like a cat that somebody has paid. Balz has given me something off Ida, the fourth machine, with a handle on it.",
+    "done": true,
+    "xp": 240
+   }
+  }
+ }
+}

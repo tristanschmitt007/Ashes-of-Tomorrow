@@ -1,0 +1,4874 @@
+{
+ "kw_ottla": {
+  "name": "Warden Ottla Senn",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "flag('kw_truth')",
+    "to": "truth"
+   },
+   {
+    "if": "flag('kw_fixed')",
+    "to": "fixed"
+   },
+   {
+    "if": "quest('kw_four') >= 30",
+    "to": "after"
+   },
+   {
+    "if": "quest('kw_four') == 20",
+    "to": "knows"
+   },
+   {
+    "if": "flag('kw_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"You came through the tunnel,\" says the woman at the window. She doesn't turn round. \"Without a lamp. One could hear you swearing.\"\n\nThen she does turn round, and holds out a hand. \"Senn. I'm the Warden. You may look at everything. You may touch nothing. There's soup at six.\"",
+    "options": [
+     {
+      "text": "What is this place?",
+      "to": "place",
+      "any": true
+     },
+     {
+      "text": "Who's that with the floodlight out there?",
+      "to": "ruhl",
+      "any": true
+     },
+     {
+      "text": "There are four levers' worth of room on that desk, and three levers.",
+      "to": "hole",
+      "any": true
+     },
+     {
+      "text": "[Nod, and look around.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_met')"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "night()",
+      "text": "\"You can't sleep either,\" says the Warden. It doesn't sound like a question."
+     },
+     {
+      "text": "\"Yes?\" says Ottla Senn. One of her eyes stays on the dials."
+     }
+    ],
+    "options": [
+     {
+      "text": "What is this place?",
+      "to": "place",
+      "any": true
+     },
+     {
+      "text": "Who's that with the floodlight out there?",
+      "to": "ruhl",
+      "any": true,
+      "if": "(quest('kw_four') < 100) and not flag('kw_ruhl_gone')"
+     },
+     {
+      "text": "What's the fourth dial for?",
+      "to": "hole",
+      "any": true,
+      "if": "quest('kw_four') < 10"
+     },
+     {
+      "text": "About the fourth dial.",
+      "to": "hole2",
+      "any": true,
+      "if": "quest('kw_four') == 10"
+     },
+     {
+      "text": "Who are the people down there, with the lamps?",
+      "to": "pledges",
+      "any": true
+     },
+     {
+      "text": "Sepp's seven years are up on Thursday.",
+      "to": "sepp",
+      "any": true,
+      "if": "quest('kw_pledge') == 20 and not flag('kw_sepp_free')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "place": {
+    "text": "\"It's a wall,\" says Ottla Senn. \"On that side there's a lake, and on this side there are forty thousand people. We let a bit of the one down to the other, and it gets light there. Steintal, Mühltal, Lärchental. It's been going on since 1934 and hasn't stopped for a day. Not even for the end of the world. It was a Wednesday. My predecessor but four put the kettle on.\"",
+    "options": [
+     {
+      "text": "Forty thousand people trust eleven.",
+      "to": "trust",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "trust": {
+    "text": "\"They don't,\" she says. \"They have pledges here. Each valley sends one, for seven years, and they live down there, under it. If it goes, it takes them first. That way nobody up here gets careless and nobody down there gets ideas.\" She straightens a pencil. \"It was a good idea. It was somebody's *only* idea.\"",
+    "options": [
+     {
+      "text": "Whose?",
+      "to": "whose",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "whose": {
+    "text": "\"The first Warden's,\" says Ottla Senn, and then it's as if somebody had turned a key. \"It's ten to. I have to read the gauges.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "pledges": {
+    "text": "\"Dorli Kast, Steintal. Matthis Zumbach, Mühltal. And the boy.\" She's quiet for a moment. \"The Lärchental used to send grown men. Then it got harder to find any. I ought to have sent him back at the time. But he'd *drawn* something, you see, on the way up. He'd drawn the wall. I've got it in the drawer.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "ruhl": {
+    "text": "\"Captain Ruhl. She's asking,\" says the Warden. \"She's been asking for three weeks. She asks every morning at nine, and on each occasion she's got a little more cement.\n\nWhoever's got this desk has got three valleys, and with three valleys one can have a fourth and a fifth. She's quite right about that. It's in every one of her letters.\"",
+    "options": [
+     {
+      "text": "And what do you say?",
+      "to": "say",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "say": {
+    "text": "\"I say: not today,\" says Ottla Senn. \"It's a complete sentence. People underestimate it.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hole": {
+    "text": "Her face does nothing at all. It does it with great care.\n\n\"It's a hole,\" says the Warden. \"There was something planned. Then there was a war. One keeps the dust out of it.\"\n\nBehind her the young man at the log has stopped writing. He's looking at his pencil.",
+    "options": [
+     {
+      "text": "[Leave it at that, for now.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(quest('kw_four') < 10, \"quest_set('kw_four', 10)\")",
+     "only(quest('kw_four') == 10 and num('kw_clues') >= 4, \"quest_set('kw_four', 20)\")"
+    ]
+   },
+   "hole2": {
+    "text": "\"You've asked that before,\" says Ottla Senn, \"and I've answered it before. Look at the lake, if you want to look at something.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "knows": {
+    "text": "She sees it at once. She must have been waiting for it for a long time, in every face that came through that door.\n\n\"Toni,\" says the Warden. \"Go and see whether the lake's still there.\"\n\nHe goes. The door shuts. The three needles stand still, and it hums.",
+    "options": [
+     {
+      "text": "The Hintertal. Four hundred and twelve people.",
+      "to": "say1",
+      "any": true
+     },
+     {
+      "text": "The wall's moving. It's been moving since 2081.",
+      "to": "say2",
+      "any": true
+     },
+     {
+      "text": "[Not yet. Leave.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "say1": {
+    "text": "\"Four hundred and twelve,\" says Ottla Senn. \"Yes.\"\n\nShe sits down. You've never seen her sit. \"The fourteenth of March. It had rained on the snow for two days, and the lake came up three metres in nine hours. He had a wall that was about to go over, and under it forty thousand people. And he had four gates, and three of them wouldn't have been enough. So he opened the fourth. It goes down into the Hintertal. It went down into the Hintertal. It's quite a narrow valley.\"",
+    "options": [
+     {
+      "text": "They could have been warned.",
+      "to": "warned",
+      "any": true
+     }
+    ]
+   },
+   "say2": {
+    "text": "\"Nine millimetres,\" says Ottla Senn. \"It doesn't sound much, does it? Balz can show you what nine millimetres are on a shaft.\"\n\nShe sits down. You've never seen her sit. \"The fourth gate was opened once. The fourteenth of March 2081, for a night. It had never been meant for that much water. It tore at the wall, and since then it doesn't shut, and it doesn't open, and every spring there's a bit more. And under it, in that night, there lay a valley. There were four of them, you know. There were *four*.\"",
+    "options": [
+     {
+      "text": "They could have been warned.",
+      "to": "warned",
+      "any": true
+     }
+    ]
+   },
+   "warned": {
+    "text": "\"There was a telephone,\" says the Warden. \"There's always been a telephone. It's that one.\"\n\nShe doesn't look at it.\n\n\"They had two hours. The eleven of them stood in this room, and they didn't ring. They were ashamed. They agreed that they'd say the line was down.\" She says it as one says a thing that one has learnt by heart. \"*The line was not down.* It's the last sentence in the first log. Each Warden reads it, on the first day. And then one puts it back into the drawer, and there's soup.\"",
+    "options": [
+     {
+      "text": "And the wall?",
+      "to": "wall",
+      "any": true
+     }
+    ]
+   },
+   "wall": {
+    "text": "\"It'll go in the thaw,\" says Ottla Senn. \"This year. Or the next. I've got the figures. I've had them for three years.\n\nOne would have to let the lake down, for a whole winter, and then go in there and mend it in the dry. No light in three valleys. And they'd ask why. And I'd have to say: because of the gate. Which gate? they'd say.\" She looks at the hole in the desk, at last, quite openly. \"Well. That one.\"",
+    "options": [
+     {
+      "text": "[Listen.]",
+      "to": "choose",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(quest('kw_four') < 30, \"quest_set('kw_four', 30)\")",
+     "set_flag('kw_told')"
+    ]
+   },
+   "choose": {
+    "text": "\"So you tell me,\" says the Warden. \"You've come in through the tunnel without a lamp. Perhaps that's a qualification.\"",
+    "options": [
+     {
+      "text": "Say it. At that table, to their faces, and on that telephone.",
+      "to": "sayit",
+      "any": true
+     },
+     {
+      "text": "Mend the gate. Nobody needs to know why.",
+      "to": "mend",
+      "any": true
+     },
+     {
+      "text": "Captain Ruhl has got engineers, and sixty sacks of cement.",
+      "to": "ruhl2",
+      "any": true,
+      "if": "not flag('kw_ruhl_gone')"
+     },
+     {
+      "text": "I'll think about it.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": [
+     {
+      "if": "num('kw_seats') >= 4",
+      "text": "She's moved the table a hand's breadth out from the wall. \"Four chairs,\" says Ottla Senn. \"One forgets how big it is, with four.\"\n\nHer hands are quite steady. It's only the pencil that isn't."
+     },
+     {
+      "text": "\"Well?\" says the Warden. She's had the kettle on. She hasn't poured it."
+     }
+    ],
+    "options": [
+     {
+      "text": "Say it. At that table, to their faces, and on that telephone.",
+      "to": "sayit",
+      "any": true,
+      "if": "not flag('kw_say')"
+     },
+     {
+      "text": "They'll sit down with you. All four of them.",
+      "to": "ready",
+      "any": true,
+      "if": "num('kw_seats') >= 4"
+     },
+     {
+      "text": "Who'd have to sit there?",
+      "to": "who",
+      "any": true,
+      "if": "flag('kw_say') and not (num('kw_seats') >= 4)"
+     },
+     {
+      "text": "Mend the gate. Nobody needs to know why.",
+      "to": "mend",
+      "any": true,
+      "if": "not flag('kw_mend')"
+     },
+     {
+      "text": "Captain Ruhl has got engineers, and sixty sacks of cement.",
+      "to": "ruhl2",
+      "any": true,
+      "if": "not flag('kw_ruhl_gone')"
+     },
+     {
+      "text": "Sepp's seven years are up on Thursday.",
+      "to": "sepp",
+      "any": true,
+      "if": "quest('kw_pledge') == 20 and not flag('kw_sepp_free')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "sayit": {
+    "text": "It takes her a long time.\n\n\"I've got it written down,\" says Ottla Senn. \"Thirty-six drafts. The early ones had a good deal about the rain in them.\"\n\nShe goes to the corner, lifts the old newspapers off the fourth chair, and doesn't know where to put them. \"If one says it, one says it to all of them. The three down there. And there's somebody in the wall. You'll think that I'm seeing things. But somebody's been carrying the stones out of the chute, one a day, for over a year, and I've left the heating on in the upper gallery.\"",
+    "options": [
+     {
+      "text": "I'll ask them.",
+      "to": "who",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_say')",
+     "only(quest('kw_four') == 30, \"quest_set('kw_four', 40)\")"
+    ]
+   },
+   "who": {
+    "text": "\"Dorli Kast. Zumbach. The boy: he's a pledge, he's got a chair, he's got the right. And whoever it is that lives behind the last buttress.\" She wipes the fourth chair with her sleeve. \"They needn't be *kind*. Tell them that. They need only sit.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ready": {
+    "text": "\"Yes,\" says Ottla Senn. \"Then it's now.\"\n\nShe takes off the oilskin with WARDEN on the back of it, and hangs it on the first hook: on the one that's got no name.",
+    "options": [
+     {
+      "text": "[Go over to the table.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "mend": {
+    "text": "She lets her breath out, and she's ashamed of it before it's quite gone.\n\n\"Balz knows,\" says the Warden. \"He's got the drawings. He only hasn't got anybody with good nerves. There's a seal down there in a crate, from 1934, and it's never been opened, because somebody would have had to sign for it.\n\nIt might hold. Forty years. I'd be a hundred and seven.\" She pours the tea after all. \"It'd be a very quiet way of doing it.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_mend')"
+    ]
+   },
+   "ruhl2": {
+    "text": "\"She'd mend it,\" says Ottla Senn. \"Oh, she'd mend it *beautifully*. And then she'd have a wall that holds, and a hand on the lever, and she'd have read in our own book how well that works.\"\n\nShe looks at you, for some time. \"I can't stop you. I've noticed that people who say they can't decide have mostly got one foot out of the door.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "sepp": {
+    "text": "\"I know what day it is,\" says the Warden. She opens the drawer and takes out a letter, one page, folded very small. \"It came in the autumn. *You may keep him. We have managed without.* I've been meaning to tell him. I've been meaning to tell several people several things.\"",
+    "options": [
+     {
+      "text": "Let him go, then. Nobody's holding the other end.",
+      "to": "free",
+      "any": true,
+      "skill": [
+       "persuasion",
+       40
+      ],
+      "fail": "notfree"
+     },
+     {
+      "text": "Who's going to tell him?",
+      "to": "tell",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub2",
+      "any": true
+     }
+    ]
+   },
+   "free": {
+    "text": "\"Then he's not a pledge,\" says Ottla Senn slowly. \"Then he's only a boy who lives here.\" It seems to surprise her, how light that is. \"He can go where he likes. He might *like* to be asked.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_sepp_free')"
+    ]
+   },
+   "notfree": {
+    "text": "\"And the yellow lamp? One sees it from up there. If it goes out, they'll say the wall's given up on them.\" She folds the letter up again. \"Find him somebody,\" says the Warden. \"Somebody who's staying. It's all that he needs, and it's the one thing I can't sign for.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "tell": {
+    "text": "\"I've gone down there four times,\" she says. \"He showed me his drawings. The fourth time I took him some pencils.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub2",
+      "any": true
+     }
+    ]
+   },
+   "hub2": {
+    "text": "It hums.",
+    "options": [
+     {
+      "text": "[Stay.]",
+      "to": "hub",
+      "any": true,
+      "if": "quest('kw_four') < 20"
+     },
+     {
+      "text": "[Stay.]",
+      "to": "after",
+      "any": true,
+      "if": "quest('kw_four') >= 30"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "fixed": {
+    "text": "\"It sits,\" says the Warden. \"The plumb line hasn't moved since Tuesday.\"\n\nShe has put a new dial into the hole in the desk. It's a clock. It goes very well with the other three.\n\n\"One can see the time now,\" says Ottla Senn. \"Everybody says how practical.\" She's got shadows under her eyes like thumbprints.",
+    "options": [
+     {
+      "text": "Are you sleeping?",
+      "to": "sleep",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "sleep": {
+    "text": "\"I've never said that I wasn't,\" says the Warden.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "truth": {
+    "text": [
+     {
+      "if": "not flag('kw_coat')",
+      "text": "She's sitting on an upturned crate by the shore, and there's hardly any shore any more: just a slope of grey mud, and at the bottom of it a church.\n\nShe isn't wearing the oilskin. \"They haven't got a Warden,\" says Ottla Senn. \"They've got a *table*. It takes for ever. Yesterday they talked about a spanner for two hours.\" She smiles; it isn't used to it. \"Somebody from the Mühltal spat on my shoe. Then he stayed and carried stones until it got dark. I don't think there's a word for that.\""
+     },
+     {
+      "text": "\"Another eleven,\" says Ottla Senn. She means the stones. Vreni Hinter has started to carry them back. \"I'm allowed to do the small ones.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Take what she's holding out to you.]",
+      "to": "coat",
+      "any": true,
+      "if": "not flag('kw_coat')"
+     },
+     {
+      "text": "What'll you do now?",
+      "to": "now",
+      "any": true
+     },
+     {
+      "text": "[Sit with her for a while.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "pass_time(30)"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "coat": {
+    "text": "It's the oilskin. Somebody has unpicked the letters on the back; one can still read them in the darker yellow where the sun's not been.\n\n\"It's kept the water off six people,\" she says. \"It's not its fault what they had on underneath. And this is from the three valleys. They had a collection. It's mostly buttons.\"",
+    "options": [
+     {
+      "text": "[Put it on.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_coat')",
+     "give('kw_oilskin', 1)",
+     "give('coin', 320)"
+    ]
+   },
+   "now": {
+    "text": "\"Sleep,\" says Ottla Senn. \"It's a great deal of work. I'm thirty-six years behind.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_desk": {
+  "name": "The desk",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('kw_drowned')",
+    "to": "gone"
+   },
+   {
+    "if": "flag('kw_truth')",
+    "to": "truth"
+   },
+   {
+    "if": "flag('kw_fixed')",
+    "to": "fixed"
+   },
+   {
+    "if": "flag('kw_ruhl')",
+    "to": "iron"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "Three levers with porcelain grips, rubbed yellow. Three dials: STEINTAL, MÜHLTAL, LÄRCHENTAL. And on the right, where a fourth of each would fit exactly, a round hole, a slot, and four screw holes.\n\nThere isn't any dust on the desk. There isn't any in the hole either. Somebody cleans it, every day, with something very thin.",
+    "options": [
+     {
+      "text": "[Ask what belongs there.]",
+      "to": "ask",
+      "any": true,
+      "if": "quest('kw_four') < 10"
+     },
+     {
+      "text": "[Put your hand on a lever.]",
+      "to": "lever",
+      "any": true
+     },
+     {
+      "text": "[Leave it alone.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ask": {
+    "text": "You haven't asked it very loudly. \"Nothing,\" says the young man at the log, too quickly. And then, under his breath, to his pencil: \"I asked that too. In my first week.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(quest('kw_four') < 10, \"quest_set('kw_four', 10)\")",
+     "only(quest('kw_four') == 10 and num('kw_clues') >= 4, \"quest_set('kw_four', 20)\")"
+    ]
+   },
+   "lever": {
+    "text": "The porcelain's warm. Under it one can feel the whole of it: the gates, the lake, the weight.\n\nThere are red wires across all three levers, with lead seals on them, and under the desk there's a hand crank for the fourth, in case. One would have to *want* it. All four of them, open right up: that's two hundred and sixty thousand tons a minute. It'd be in the hamlet before anybody there had got their shoes on. It'd be in the Steintal by supper.",
+    "options": [
+     {
+      "text": "[Break the seals. Open all four gates.]",
+      "to": "sure",
+      "any": true,
+      "if": "(quest('kw_four') < 100)"
+     },
+     {
+      "text": "[Take your hand away.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "sure": {
+    "text": "Three windows are lit down there. One red, one blue, one yellow.\n\nBeyond the ridge there are forty thousand people. They've never heard of you. Nobody's making you do it, there's nothing to be got for it, and it can't be taken back. All of it goes: the hamlet, the three valleys, everybody that lives there.",
+    "options": [
+     {
+      "text": "[Do it.]",
+      "to": "done",
+      "any": true
+     },
+     {
+      "text": "[No.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "done": {
+    "text": "The seals come off like buttons.\n\nAt first there's nothing. Then the floor moves. It's a sound that one doesn't hear, one's simply in it. Somebody screams, \"*The telephone!*\", and somebody gets hold of your arm, and it's the Warden, and she isn't even angry. She only looks at you, with an enormous, weary recognition.\n\nFrom up here it looks slow. It looks like a white cloth that somebody draws over a table. The red lamp goes first. Then the blue one. Then, because it hangs a little lower, the yellow one.\n\nThe needles fall to nought, one after the other. It stops humming. It's the first time in two hundred and sixty-three years.",
+    "options": [
+     {
+      "text": "[Stand there.]",
+      "to": "silence",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_drowned')",
+     "only(quest('kw_four') < 10, \"quest_set('kw_four', 10)\")",
+     "quest_set('kw_four', 130)",
+     "karma_add(-30)",
+     "deed('cruelty', 10)",
+     "rep_add('free_cities', -25)",
+     "rep_add('directorate', -8)",
+     "sfx('alarm')",
+     "shake(14)",
+     "pass_time(360)"
+    ]
+   },
+   "silence": {
+    "text": "When you turn round there's nobody in the room any more. They've gone down. They've all gone down, with ropes, with lanterns, with their bare hands, as if there were still something to be held on to.\n\nThe telephone's ringing. It's line two. It rings for quite a while.",
+    "options": [
+     {
+      "text": "[Let it ring.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "gone": {
+    "text": "The needles lie at nought. The levers stand all the way forward. On the log somebody has written the time, and nothing after it.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "truth": {
+    "text": "The levers are all the way back. The three dials stand at nought, and on each of them hangs a small card: BACK IN SPRING.\n\nIn the fourth hole there's a brass plate now, and it's been polished, and it says HINTERTAL. There isn't a lever. \"It doesn't need to *do* anything,\" says Toni Brand. \"It only needs to be there.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "fixed": {
+    "text": "Three levers, three dials, and a clock. It goes very well with the rest. If you didn't know you'd think that it had always been one.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "iron": {
+    "text": "They've screwed steel plates over the levers, with a hasp and two locks. Next to it lies an instruction, typed: IN CASE OF REFUSAL OF DELIVERIES, VALLEY 1. IN CASE OF REFUSAL OF DELIVERIES, VALLEY 2. IN CASE OF REFUSAL...",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_phone": {
+  "name": "Telephone",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('kw_drowned')",
+    "to": "gone"
+   },
+   {
+    "if": "flag('kw_truth')",
+    "to": "truth"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A telephone, and under it four switches. Three of them have a label. The fourth has been snipped off short, but the wire behind it goes into the wall with the others.",
+    "options": [
+     {
+      "text": "[Line one: Steintal.]",
+      "to": "l1",
+      "any": true
+     },
+     {
+      "text": "[Line two: Mühltal.]",
+      "to": "l2",
+      "any": true
+     },
+     {
+      "text": "[Line three: Lärchental.]",
+      "to": "l3",
+      "any": true
+     },
+     {
+      "text": "[Hold the fourth wire against the contact.]",
+      "to": "l4",
+      "any": true
+     },
+     {
+      "text": "[Hang up.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "l1": {
+    "text": "\"Steintal post office,\" says a woman with her mouth full. \"Is it the quarter already?\" And when you say that it isn't: \"Then what's *happened*? Nobody ever rings. Ottla reads out the numbers on New Year's Eve, and that's that. Is it Dorli? Tell me that it isn't Dorli. My gran went to school with her.\"",
+    "options": [
+     {
+      "text": "Dorli's fine. She's making jam.",
+      "to": "l1b",
+      "any": true
+     },
+     {
+      "text": "[Hang up.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "l1b": {
+    "text": "\"Of *course* she is,\" says the voice, and one can hear it smile. \"Somebody ought to have fetched her home, you know. It was our turn in '53, and the mayor had died, and then it was harvest. And after that it was a bit late to bring it up.\"",
+    "options": [
+     {
+      "text": "[Hang up.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "l2": {
+    "text": "\"Mühltal mill,\" says a very small voice, \"this is Lisi, I'm four, Mama's in the flour.\"\n\nIt breathes. \"Are you the *wall*?\"",
+    "options": [
+     {
+      "text": "Your papa bakes very good bread.",
+      "to": "l2b",
+      "any": true
+     },
+     {
+      "text": "[Hang up.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "l2b": {
+    "text": "There's a long silence, with a great deal of thinking in it.\n\n\"I know,\" says Lisi. \"He sends one up in the basket. It's hard when it gets here. I *suck* it.\"",
+    "options": [
+     {
+      "text": "[Hang up, slowly.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_lisi')"
+    ]
+   },
+   "l3": {
+    "text": "It rings for a long time. \"Amrein,\" says a man.",
+    "options": [
+     {
+      "text": "It's about Sepp. His seven years are up on Thursday.",
+      "to": "l3b",
+      "any": true,
+      "if": "quest('kw_pledge') == 10"
+     },
+     {
+      "text": "[Hang up.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "l3b": {
+    "text": "You can hear a clock in the room over there, and somebody who was setting a table and has stopped.\n\n\"We wrote,\" says the man. \"In the autumn. It was to the Warden.\" And then, because you don't say anything: \"There were five of them, and my brother was dead. He was the one who ate least. One gets used to it. My wife says that he wouldn't know us. *You may keep him*, we wrote. We have managed without.\"\n\nThe clock. \"Does he still draw?\" asks Sepp Amrein's uncle.",
+    "options": [
+     {
+      "text": "He does.",
+      "to": "l3c",
+      "any": true
+     },
+     {
+      "text": "[Hang up.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('kw_pledge', 20)"
+      ]
+     }
+    ]
+   },
+   "l3c": {
+    "text": "\"On everything,\" says the man. \"On the *tablecloth*.\" Then there's only the hum in the line.",
+    "options": [
+     {
+      "text": "[Hang up.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('kw_pledge', 20)"
+    ]
+   },
+   "l4": {
+    "text": "It crackles. Then it's quite clear, and quite quiet, and very large, and there's wind in it. Somewhere at the other end a receiver must be lying off its hook.\n\nIt's been lying there since the fourteenth of March 2081. Nobody's ever told them that they're cut off.",
+    "options": [
+     {
+      "text": "[Listen.]",
+      "to": "l4b",
+      "any": true
+     },
+     {
+      "text": "[Let go of the wire.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "l4b": {
+    "text": "You listen for longer than you meant to. You catch yourself holding your breath, in case somebody's just about to say something.\n\nSo the line's working. It's always been working.",
+    "options": [
+     {
+      "text": "[Let go of the wire.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(not flag('kw_c_line'), \"add_num('kw_clues', 1)\")",
+     "set_flag('kw_c_line')",
+     "only(quest('kw_four') == 10 and num('kw_clues') >= 4, \"quest_set('kw_four', 20)\")"
+    ]
+   },
+   "truth": {
+    "text": "There's a queue for it now. A woman from the Steintal's shouting into it: \"No! DARK! It's LOVELY! You should see what they've got on the CEILING up here!\"\n\nFour switches, four labels. The fourth is new. Every evening at six somebody puts it through, and listens for a minute, and doesn't say anything.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "gone": {
+    "text": "You lift the receiver. Line one: nothing. Line two: nothing. Line three: nothing.\n\nAt some point it was line four that still had the wind in it.",
+    "options": [
+     {
+      "text": "[Hang up.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_log": {
+  "name": "The log",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('kw_drowned')",
+    "to": "gone"
+   },
+   {
+    "if": "flag('kw_truth')",
+    "to": "truth"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "1 JANUARY 2197. WATER LEVEL 2004.1. ROSA STEADY. ANNELI STEADY. GRETE COUGHS. GATE II ONE HAND. VISITORS: 1, THROUGH THE TUNNEL.\n\nYou leaf back. Four times a day, every day, in six different hands. In August the level's 2007.2. Nobody's opened a gate. Nobody's remarked on it.\n\nThis is volume forty-one. It starts with *continued from volume one*. Two to forty aren't missing either: they stand on the Warden's shelf, all but the one.",
+    "options": [
+     {
+      "text": "Three metres since August. Where's it gone?",
+      "to": "toni",
+      "any": true,
+      "if": "quest('kw_bell') < 100"
+     },
+     {
+      "text": "[Close it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_saw_log')"
+    ]
+   },
+   "toni": {
+    "text": "\"Evaporated,\" says Toni Brand. He goes red. \"That's what I'm supposed to put. In *December*.\"",
+    "options": [
+     {
+      "text": "[Close it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "truth": {
+    "text": "WATER LEVEL 1983.0. ROSA OFF. ANNELI OFF. GRETE OFF. ALL FOUR GATES OPEN.\n\nAnd in the new column, in a young man's best handwriting: *because we finally asked.*",
+    "options": [
+     {
+      "text": "[Close it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "gone": {
+    "text": "There's a time. There's nothing after it.",
+    "options": [
+     {
+      "text": "[Close it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_fourchairs": {
+  "name": "The table",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('kw_truth')",
+    "to": "truth"
+   },
+   {
+    "if": "(quest('kw_four') < 100) and flag('kw_say') and num('kw_seats') >= 4",
+    "to": "begin"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A table for meetings. Once a year, on the fourteenth of March, the Warden sits here with the three pledges, and she reads out that everything's in order, and they drink a glass of something. Nobody has ever told them why it's the fourteenth of March.\n\nIt's got room for four on the long side. In the wood there are four worn places, and one of them's been polished over.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_saw_table')"
+    ]
+   },
+   "begin": {
+    "text": "They're all there. Dorli Kast has brought jam. Matthis Zumbach's got his hands on the table and doesn't know how they got so white. Sepp's sitting on two log books so that his chin's above the edge.\n\nAnd in the doorway, barefoot, stands Vreni Hinter. She looks at the fourth chair as one looks at a dog that one's been told is friendly.\n\nThen she sits down. Kari Brand, who's walked past the gallery door every night for a year and a half, makes a small noise.",
+    "options": [
+     {
+      "text": "[Let the Warden speak.]",
+      "to": "ottla",
+      "any": true
+     },
+     {
+      "text": "[Say to Vreni: you first, if you want to.]",
+      "to": "vreni",
+      "any": true
+     },
+     {
+      "text": "[Not yet.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ottla": {
+    "text": "\"There were four valleys,\" says Ottla Senn.\n\nIt isn't one of the thirty-six drafts. She says it standing, and she says it in eleven sentences, with the rain in none of them. The gate. The two hours. The telephone. \"*We agreed that we'd say the line was down,*\" she says. \"*The line was not down.* I've known that for thirty-six years. I let you sit here every March and I read out that everything was in order.\"",
+    "options": [
+     {
+      "text": "[Be quiet.]",
+      "to": "quiet",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_spoke_o')"
+    ]
+   },
+   "vreni": {
+    "text": "\"My great-grandmother was called Agnes,\" says Vreni Hinter. \"She was sixteen, and she was at her aunt's, over the hill, because of a dress. When she came home there wasn't a home. There was a lake with a chimney in it, and on the chimney sat a hen.\"\n\nShe tells it to the table. It doesn't take long. \"She rang up,\" says Vreni. \"Here. From the post office in the Steintal. She asked what had happened, and somebody said the line had been down. And she said: *but you've just picked it up.*\"\n\nNobody looks at anybody.\n\n\"That's true,\" says Ottla Senn then. \"All of it. And I've known for thirty-six years.\"",
+    "options": [
+     {
+      "text": "[Be quiet.]",
+      "to": "quiet",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_spoke_v')"
+    ]
+   },
+   "quiet": {
+    "text": "It hums.\n\nIt's Dorli Kast who says something. \"There are four *poles*,\" she says. \"I've been looking at that fourth pole for fifty-one years. In the beginning I asked. And then I thought: Dorli, they're being so nice. Don't ask.\" She pushes the jam an inch towards Vreni. \"So that makes two of us who knew, if one's honest.\"\n\n\"They'd *do* it again,\" says Matthis Zumbach. He's gone as white as the rest of him. \"If it came up three metres tonight. Which one of us, hm? By whom would one *start*?\"\n\n\"That's why,\" says Ottla Senn. \"Yes. That's why I've got to ask you something, and for that you had to know it first.\"",
+    "options": [
+     {
+      "text": "[Let her ask.]",
+      "to": "ask",
+      "any": true
+     }
+    ]
+   },
+   "ask": {
+    "text": "She tells them about the nine millimetres, and about the thaw. The lake would have to go, for a winter. No light, in any of the valleys.\n\n\"That's not for me to decide,\" says the sixth Warden of Kaltwasser. \"It never was. That's all that I've got to say.\"\n\nNobody answers. Then a chair scrapes. It's Sepp, he's climbed down from his log books. He goes over to the telephone, and looks up at it, and turns round.\n\n\"Can somebody *lift* me?\" says Sepp.",
+    "options": [
+     {
+      "text": "[Lift him up.]",
+      "to": "ring",
+      "any": true
+     }
+    ]
+   },
+   "ring": {
+    "text": "It takes until morning. He does all three of them. He says: \"This is Sepp at the wall. We've got to tell you something, and then we've got to ask you something. It's quite long.\" And then he hands over the receiver, to whoever's turn it is.\n\nThere's shouting. In the Mühltal somebody rings the church bell. In the Lärchental a man's voice says, \"We thought they'd had the cough,\" and after that nothing for a long time. Somebody says never. Somebody says: how many candles is that? Somebody says: *four hundred and twelve, and we've been boiling our eggs with it.*\n\nAt twenty to six the Steintal rings back. It's a woman with her mouth full, and she's crying into it. \"Put it out,\" she says. \"We've talked about it. Put it out, for heaven's sake. One can't see *anything* in this light.\"",
+    "options": [
+     {
+      "text": "[Go to the desk with them.]",
+      "to": "levers",
+      "any": true
+     }
+    ]
+   },
+   "levers": {
+    "text": "Balz says good night to each of them by name. Rosa runs down, and Anneli, and, with a last cough, Grete.\n\nThen it's quiet. It's so quiet that somebody on the far side of the lake can be heard shutting a door.\n\nFor the fourth gate there's only the crank. It needs four people. It doesn't matter who starts.\n\nIt takes three days until one can see the church.",
+    "options": [
+     {
+      "text": "[Turn.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('kw_truth')",
+       "set_flag('kw_ruhl_gone')",
+       "quest_set('kw_four', 100)",
+       "only(quest('kw_pledge') > 0 and quest('kw_pledge') < 100, \"quest_set('kw_pledge', 130)\")",
+       "only(quest('kw_bell') > 0 and quest('kw_bell') < 100, \"quest_set('kw_bell', 110)\")",
+       "karma_add(12)",
+       "deed('honour', 4)",
+       "deed('mercy', 3)",
+       "rep_add('free_cities', 12)",
+       "rumour('far')",
+       "pass_time(4320)",
+       "goto_map('talsperre_kaltwasser', 'lake')"
+      ]
+     }
+    ]
+   },
+   "truth": {
+    "text": "Four chairs. On the back of the fourth somebody's written HINTERTAL, and they've taken trouble over it. There's jam on the table, and under the jam are the minutes, forty pages of them, about a spanner.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_toni": {
+  "name": "Toni Brand",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "if": "flag('kw_truth')",
+    "to": "truth"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Two thousand and four point one,\" says Toni Brand, and writes it down. \"Point *one*.\" He looks at you as if the point one were good news.",
+    "options": [
+     {
+      "text": "You're not allowed to ask about the hole.",
+      "to": "hole",
+      "any": true,
+      "if": "quest('kw_four') >= 10"
+     },
+     {
+      "text": "Who was the first Warden?",
+      "to": "firstw",
+      "any": true,
+      "if": "quest('kw_four') >= 10"
+     },
+     {
+      "text": "How do I get into the fourth gate chamber?",
+      "to": "key",
+      "any": true,
+      "if": "(quest('kw_four') >= 20 and quest('kw_four') < 100) and not has_item('kw_key4') and not flag('kw_key_got')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hole": {
+    "text": "\"I asked in my first week,\" he says to the pencil. \"The Warden said, *there's soup at six.* Then in my second week I found out that the fourth cable isn't cut off. It goes down. I've followed it. It goes all the way down to the last machine in the hall, the one with the sheet.\"\n\nHe starts a new line. \"I haven't *said* anything,\" says Toni Brand.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "firstw": {
+    "text": "\"There's a hook,\" says Toni. \"The name's been filed off. And there's a grave, over on the left bank, and it's got no name on it either. He must have done something awful. Or else he was very modest.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "key": {
+    "text": "\"You can't,\" he says. \"There's a key, but it's not in the cabinet. I've looked. It's on Balz's ring. It's the only one that isn't shiny.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "truth": {
+    "text": "\"Nineteen eighty-three point nought,\" says Toni Brand happily. \"It's the lowest that anybody's ever written. And look: I've got a *column*.\"",
+    "options": [
+     {
+      "text": "[Look at the column.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_drawer": {
+  "name": "The Warden's desk",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('kw_c_log')",
+    "to": "read"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "Six pencils, a ruler, a child's drawing of a wall. The bottom drawer is locked. It's the only lock in this house.",
+    "options": [
+     {
+      "text": "[Pick the lock.]",
+      "to": "open",
+      "any": true,
+      "skill": [
+       "lockpicking",
+       50
+      ],
+      "fail": "no"
+     },
+     {
+      "text": "[Force it with something flat.]",
+      "to": "force",
+      "any": true,
+      "if": "attr('STR') >= 7"
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "no": {
+    "text": "It's a small lock, and an honest one. It doesn't give.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "force": {
+    "text": "It gives, with a sound like a tooth. She's going to see that. She'd have known anyway.",
+    "options": [
+     {
+      "text": "[Look inside.]",
+      "to": "open",
+      "any": true
+     }
+    ],
+    "do": [
+     "add_num('kw_pilfer', 1)"
+    ]
+   },
+   "open": {
+    "text": "A book with a green back. VOLUME ONE. It opens by itself at the last page that's been written on, as a book does that has been opened at the same place by six people.",
+    "options": [
+     {
+      "text": "[Read.]",
+      "to": "read",
+      "any": true
+     }
+    ]
+   },
+   "read": {
+    "text": "*14 MARCH 2081. 21:40. Level 2011.3, rising 30 cm an hour. She will go over at six. Gates I to III full open. It is not enough.*\n\n*22:15. I have given the order for gate IV. It goes down into the Hintertal. They have until about midnight.*\n\n*22:20. Somebody asked if we should ring them.*\n\n*03:00. It is holding.*\n\nAnd then, in a handwriting that has no lines any more:\n\n*We had two hours. We did not ring them. We were ashamed. We agreed that we'd say the line was down. The line was not down.* K. RUOFF, WARDEN.",
+    "options": [
+     {
+      "text": "[Close the book.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(not flag('kw_c_log'), \"add_num('kw_clues', 1)\")",
+     "set_flag('kw_c_log')",
+     "only(quest('kw_four') == 10 and num('kw_clues') >= 4, \"quest_set('kw_four', 20)\")",
+     "set_flag('kw_saw_412')"
+    ]
+   }
+  }
+ },
+ "kw_board": {
+  "name": "Notice board",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('kw_truth')",
+    "to": "truth"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "SOUP 18:00. TAR: LUZI. CREST: KARI. KARI AGAIN. WHO HAS THE BRASS HAMMER?\n\n*To the Warden, for the twenty-second time, with the usual respect: the Iron Directorate offers protection, cement, and a pension. I. Ruhl, Captain.* Under it, in pencil: NOT TODAY. O. S.\n\nAnd right at the bottom a slip of paper in block letters: I HEAR IT TOO. U. G., BOAT HOUSE.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_saw_note')"
+    ]
+   },
+   "truth": {
+    "text": "TABLE 18:00. THEN SOUP. SPANNER: ADJOURNED.\n\nCANDLES PLEASE BACK TO MATTHIS. WHO HAS GOT A SECOND SHOVEL?\n\nAnd a drawing: the wall, with a face. It's got its eyes shut. Somebody has drawn a blanket over it.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_gauge": {
+  "name": "Lake gauge",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('kw_truth') or flag('kw_drowned')",
+    "to": "low"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "An enamel staff on the lake side, with figures. 2004.1. On the concrete above it there are white rims of lime, one over the other, like the rings in a bath. The highest is a good three metres up, and it's quite fresh.\n\nAll the gates are shut, bar a hand's breadth at number two. That's what it takes for the machines, and the streams bring as much again. It ought to stand still.",
+    "options": [
+     {
+      "text": "So where's the rest going?",
+      "to": "rest",
+      "any": true,
+      "if": "quest('kw_bell') == 10"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_saw_gauge')"
+    ]
+   },
+   "rest": {
+    "text": "There are only four places where the lake touches anything that's got a hole in it. They've got numbers on them. One of them hasn't.\n\nUrs Gamper has red dye, for his nets. If one tipped a tin of it in at each gate, and then went to look down in the lower gallery to see which trough turns red...",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('kw_bell', 20)"
+    ]
+   },
+   "low": {
+    "text": "The staff goes down to 1990. After that it's just wall, and then it's just air, and then it's mud.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_tower1": {
+  "name": "Gate tower I",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('kw_truth') or flag('kw_drowned')",
+    "to": "low"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "The door's been oiled. Behind it there's a winch as big as a cart, and a stool, and on the stool a knitted cushion. Through a grating one looks down into the intake: green, then black.",
+    "options": [
+     {
+      "text": "[Tip a tin of red dye into the intake.]",
+      "to": "dye",
+      "any": true,
+      "if": "quest('kw_bell') == 20 and has_item('kw_dye')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "dye": {
+    "text": "A red cloud, as big as a cow. It hangs there and makes up its mind.",
+    "options": [
+     {
+      "text": "[Go and look at the troughs in the lower gallery.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('kw_dye', 1)",
+     "set_flag('kw_dye1')"
+    ]
+   },
+   "low": {
+    "text": "The grating hangs over dry air. Twenty metres down there's a puddle with a rowing boat's anchor in it.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_tower2": {
+  "name": "Gate tower II",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('kw_truth') or flag('kw_drowned')",
+    "to": "low"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "Here it roars. The gate's open by a hand's breadth, and what goes through under it is as hard as wood. Somebody has put up a sign: DO NOT PUT YOUR HAND IN. FRANZ DID.",
+    "options": [
+     {
+      "text": "[Tip a tin of red dye into the intake.]",
+      "to": "dye",
+      "any": true,
+      "if": "quest('kw_bell') == 20 and has_item('kw_dye')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "dye": {
+    "text": "A red cloud, as big as a cow. It hangs there and makes up its mind.",
+    "options": [
+     {
+      "text": "[Go and look at the troughs in the lower gallery.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('kw_dye', 1)",
+     "set_flag('kw_dye2')"
+    ]
+   },
+   "low": {
+    "text": "The grating hangs over dry air. Twenty metres down there's a puddle with a rowing boat's anchor in it.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_tower3": {
+  "name": "Gate tower III",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('kw_truth') or flag('kw_drowned')",
+    "to": "low"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "It sings, in some winds. It's only the packing. They've got used to it: on those nights the wardens sleep with their heads at the other end.",
+    "options": [
+     {
+      "text": "[Tip a tin of red dye into the intake.]",
+      "to": "dye",
+      "any": true,
+      "if": "quest('kw_bell') == 20 and has_item('kw_dye')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "dye": {
+    "text": "A red cloud, as big as a cow. It hangs there and makes up its mind.",
+    "options": [
+     {
+      "text": "[Go and look at the troughs in the lower gallery.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('kw_dye', 1)",
+     "set_flag('kw_dye3')"
+    ]
+   },
+   "low": {
+    "text": "The grating hangs over dry air. Twenty metres down there's a puddle with a rowing boat's anchor in it.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_tower4": {
+  "name": "A gate tower without a number",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('kw_truth') or flag('kw_drowned')",
+    "to": "low"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "Where the other towers have an enamel plate there's a round pale patch with four screws in it. The door's rusted shut, but the grating in front of it isn't: it's been lifted, and often. Down there the water isn't still. Very slowly, like a thought, a fir needle goes round, and is gone.",
+    "options": [
+     {
+      "text": "[Tip a tin of red dye into the intake.]",
+      "to": "dye",
+      "any": true,
+      "if": "quest('kw_bell') == 20 and has_item('kw_dye')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "dye": {
+    "text": "A red cloud, as big as a cow. It hangs there and makes up its mind.\n\nThen it gets thinner at one end. It draws itself out, like wool on a spindle, and goes down the wall, faster and faster, and through a place where there isn't a place.",
+    "options": [
+     {
+      "text": "[Go and look at the troughs in the lower gallery.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('kw_dye', 1)",
+     "set_flag('kw_dye4')"
+    ]
+   },
+   "low": {
+    "text": "The grating hangs over dry air. Twenty metres down there's a puddle with a rowing boat's anchor in it.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_cable": {
+  "name": "Cable car",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('kw_drowned')",
+    "to": "gone"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": [
+     {
+      "if": "flag('kw_foot')",
+      "text": "The wheels are turning. Number 1's just coming in, with a loaf on the bench."
+     },
+     {
+      "text": "The cabin's painted red, and it's the size of a wardrobe. Under it there's nothing for twenty-five metres, and then there's a hamlet, and somebody very small is looking up and waving."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Get in. Down to the foot of the wall.]",
+      "to": "down",
+      "any": true
+     },
+     {
+      "text": "[Rather not.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "down": {
+    "text": "It drops, and then it remembers that it's got a rope. The wall goes past on the right, grey, streaked, with ferns in the joints, and it goes past, and goes past, and it doesn't stop going past.",
+    "options": [
+     {
+      "text": "[Hold on.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "sfx('door_metal')",
+       "pass_time(4)",
+       "goto_map('kaltwasser_foot', 'cable')"
+      ]
+     }
+    ]
+   },
+   "gone": {
+    "text": "The ropes go down into brown water. There isn't any down any more.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_cable2": {
+  "name": "Cable car",
+  "portrait": "",
+  "start": [
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "There's a cushion on the bench, and a basket with a label: FOR NELL, FROM DA. THE SPROCKET, AND DO EAT SOMETHING.",
+    "options": [
+     {
+      "text": "[Get in. Up to the crest.]",
+      "to": "up",
+      "any": true
+     },
+     {
+      "text": "[Rather not.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "up": {
+    "text": "You pull the bell cord. Up there somebody rings back, twice, and then it takes you by the collar.",
+    "options": [
+     {
+      "text": "[Hold on.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "pass_time(4)",
+       "goto_map('talsperre_kaltwasser', 'cable')"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "kw_kari": {
+  "name": "Kari Brand",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "flag('kw_truth')",
+    "to": "truth"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "She doesn't stop, so you walk alongside. \"Thirty-eight,\" says Kari Brand. \"Is it about the Directorate? Or about the soup?\"",
+    "options": [
+     {
+      "text": "Is there somebody living in the wall?",
+      "to": "wall",
+      "any": true,
+      "if": "(quest('kw_four') >= 20 and quest('kw_four') < 100)"
+     },
+     {
+      "text": "What about the Directorate?",
+      "to": "dir",
+      "any": true
+     },
+     {
+      "text": "Is it safe?",
+      "to": "safe",
+      "any": true
+     },
+     {
+      "text": "[Fall behind.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "dir": {
+    "text": "\"Five of them, and she's worth five more. They've got the tunnel. We've got the wall. If they shoot, they're shooting at the thing that they want. If *we* shoot, we're eleven.\" She turns on her heel at the lamp, exactly at the lamp. \"So nobody shoots. It's quite restful, really. It's only the floodlight.\"",
+    "options": [
+     {
+      "text": "[Walk on.]",
+      "to": "first2",
+      "any": true
+     }
+    ]
+   },
+   "first2": {
+    "text": "\"Thirty-nine,\" says Kari.",
+    "options": [
+     {
+      "text": "Is there somebody living in the wall?",
+      "to": "wall",
+      "any": true,
+      "if": "(quest('kw_four') >= 20 and quest('kw_four') < 100)"
+     },
+     {
+      "text": "Is it safe?",
+      "to": "safe",
+      "any": true
+     },
+     {
+      "text": "[Fall behind.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "safe": {
+    "text": "\"It's been standing for two hundred and sixty-three years,\" says Kari Brand, \"and it's only ever been built for a hundred.\" She listens to that. \"I used to find that reassuring.\"",
+    "options": [
+     {
+      "text": "[Walk on.]",
+      "to": "first2",
+      "any": true
+     }
+    ]
+   },
+   "wall": {
+    "text": "For four paces she says nothing.\n\n\"I walk past the gallery door at two in the morning,\" says Kari. \"There's light under it. There's nobody on duty there. First I thought I'd report it. Then I saw that somebody had put a saucer out. With *milk*. For the hedgehog.\" She looks straight ahead. \"The last buttress, right at the back. Mind the fifth step. And I didn't tell you.\"",
+    "options": [
+     {
+      "text": "[Fall behind.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_heard_vreni')"
+    ]
+   },
+   "truth": {
+    "text": "She's leaning on the parapet. You've never seen her lean.\n\n\"I did forty a day so that I'd be tired,\" says Kari Brand. \"Now I go to the end and back, and then I go and look at the stars like a *tourist*.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_luzi": {
+  "name": "Luzi Caflisch",
+  "portrait": "m_old",
+  "start": [
+   {
+    "if": "flag('kw_truth')",
+    "to": "truth"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Mind the pot,\" says Luzi Caflisch, from the ground. He's got his cheek on the concrete, and one eye shut, and he's looking along a joint. \"You could land a fly on that. *Look* at it.\"",
+    "options": [
+     {
+      "text": "And that one there?",
+      "to": "hair",
+      "any": true
+     },
+     {
+      "text": "How long have you been doing this?",
+      "to": "long",
+      "any": true
+     },
+     {
+      "text": "[Step over the pot.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hair": {
+    "text": "\"That's a hairline,\" he says, rather quickly. He puts tar on it. \"They all come from the same side, have you noticed? They all start at the last tower. I told the Warden. She gave me a second pot.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_hair')"
+    ]
+   },
+   "long": {
+    "text": "\"Forty-two summers. A hundred and sixty joints. It's about two kilometres of tar a year, if you laid it end to end.\" He thinks. \"That'd take me home. I worked it out once. And then there was another joint.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "truth": {
+    "text": "He's got a proper trowel, and two people from the Steintal who hand him things. \"From the *wet* side!\" says Luzi. \"I've waited for forty-two years to see her from the wet side. She's got *mussels*.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_nell": {
+  "name": "Nell Ruoff",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "flag('kw_truth')",
+    "to": "truth"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Down?\" says Nell Ruoff. \"It's free, it's four minutes, and you're not to look at the left-hand bolt.\"",
+    "options": [
+     {
+      "text": "What's wrong with the left-hand bolt?",
+      "to": "bolt",
+      "any": true
+     },
+     {
+      "text": "Is your father down there?",
+      "to": "da",
+      "any": true
+     },
+     {
+      "text": "[Let her get on.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "bolt": {
+    "text": "\"Nothing,\" says Nell. \"It's only that people look at it.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "da": {
+    "text": "\"In the hall. Ask him about Grete, and then you've got time to sit down.\" She wipes the brake with her sleeve. \"If you want something from him, tell him that she sounds *better*. It's the only way to his heart, it goes via the bearings.\n\nAnd don't ask him about the one with the sheet. My grandfather asked him once. They had a whole Christmas like that.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_nell_ida')"
+    ]
+   },
+   "truth": {
+    "text": "\"By *hand*!\" says Nell. There isn't any current, so she's put a treadle to it. Two boys from the Lärchental are taking turns. \"It takes half an hour, and they're paying to be *allowed*.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_urs": {
+  "name": "Urs Gamper",
+  "portrait": "m_old",
+  "start": [
+   {
+    "if": "flag('kw_truth')",
+    "to": "truth"
+   },
+   {
+    "if": "quest('kw_bell') == 100",
+    "to": "after"
+   },
+   {
+    "if": "quest('kw_bell') == 30",
+    "to": "red"
+   },
+   {
+    "if": "quest('kw_bell') >= 10",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "He puts a finger to his lips. You stand there, the two of you, and look at the lake. Nothing happens for about as long as it takes to get cold feet.\n\nThen, quite far out and quite low, something says: *dong.*\n\n\"That,\" says Urs Gamper, \"is a bell. And it's in the lake.\"",
+    "options": [
+     {
+      "text": "There's a belfry out there.",
+      "to": "belfry",
+      "any": true
+     },
+     {
+      "text": "It'll be the wind.",
+      "to": "wind",
+      "any": true
+     },
+     {
+      "text": "[Tiptoe away.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wind": {
+    "text": "\"That's what I said,\" he says. \"In September. I thought: Urs, you've been alone too long. But the wind's been blowing over that lake since there's been a lake. And *she* has only been ringing since September.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "belfry",
+      "any": true
+     }
+    ]
+   },
+   "belfry": {
+    "text": "\"Old Kaltwasser. They drowned it when they built the wall. They were all paid, and they all went, apart from the cow. The top of the church has always stuck out a bit: the cross, and some roof. I tie up to it.\" He holds his hand flat in front of his chest. \"But the *window*, where the bell hangs, that was under water. It was under water all my life. In September I tied up there, and I looked in, and there was the bell, and it was dripping.\"",
+    "options": [
+     {
+      "text": "So the lake's falling.",
+      "to": "falling",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "falling": {
+    "text": "\"Three metres,\" says Urs. \"They write it down up there every day, four times, with a pencil. I asked the Warden. Evaporated, she said. She's known me for forty years, and she looked at my *ear*.\n\nI'd like to know what rings. I mean: I know what rings. I'd like to know why.\"",
+    "options": [
+     {
+      "text": "I'll find out.",
+      "to": "yes",
+      "any": true
+     },
+     {
+      "text": "Ask her again.",
+      "to": "no",
+      "any": true
+     }
+    ]
+   },
+   "no": {
+    "text": "\"I'm not good at asking,\" he says. \"I fish.\"",
+    "options": [
+     {
+      "text": "All right. I'll find out.",
+      "to": "yes",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "yes": {
+    "text": "\"Look at the gauge, by the control house,\" says Urs Gamper. \"And take these.\" He puts four tins into your arms. \"Net dye. Red. If you pour that into a lake you can see where it's going. My grandfather found a hole in his boat like that. He also found out that he'd got red feet.\"",
+    "options": [
+     {
+      "text": "[Take the tins.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('kw_bell', 10)",
+     "give('kw_dye', 4)",
+     "only(flag('kw_saw_gauge'), \"quest_set('kw_bell', 20)\")"
+    ]
+   },
+   "hub": {
+    "text": "\"*Dong*,\" says Urs Gamper softly. He isn't asking.",
+    "options": [
+     {
+      "text": "I've run out of dye.",
+      "to": "more",
+      "any": true,
+      "if": "quest('kw_bell') == 20 and not has_item('kw_dye')"
+     },
+     {
+      "text": "What have you caught?",
+      "to": "hub",
+      "any": true,
+      "do": [
+       "barter('kw_urs')"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "more": {
+    "text": "He sighs, goes in, and comes back with four more tins. \"I'll just have to fish with brown nets,\" says Urs.",
+    "options": [
+     {
+      "text": "[Take them.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('kw_dye', 4)"
+    ]
+   },
+   "red": {
+    "text": "You tell him about the trough, and about how it ran red, and how much of it there was. He listens with his head on one side, like somebody who's being told what a fish has died of.\n\n\"Through the *wall*,\" says Urs Gamper. \"Where there's no number on it.\"\n\nHe looks at the lake, and then he looks at the wall, and then for the first time he looks at his house, and how low down it is.",
+    "options": [
+     {
+      "text": "It'd be as well if you slept somewhere else in the spring.",
+      "to": "spring",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('kw_bell', 100)",
+     "give('kw_char', 4)",
+     "give('coin', 60)"
+    ]
+   },
+   "spring": {
+    "text": "\"I've never slept anywhere else,\" says Urs. He gives you what he's got in the smoke, and something in a sock. \"One ought to tell them. Somebody ought to *say* it. I'd do it myself.\" He thinks about that, honestly. \"No, I wouldn't,\" says Urs Gamper.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": "\"She's still ringing,\" says Urs. \"But now I know what she's saying. I liked it better before.\"",
+    "options": [
+     {
+      "text": "What have you caught?",
+      "to": "after",
+      "any": true,
+      "do": [
+       "barter('kw_urs')"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "truth": {
+    "text": "He's standing in the mud in front of the church door, and he's got his hat off.\n\n\"I've tied up to that cross for thirty years,\" says Urs Gamper. \"I never once knocked.\" He points. \"That's the baker's. That's the school. That's somebody with a pear tree. I went in and wiped my feet.\"",
+    "options": [
+     {
+      "text": "What have you caught?",
+      "to": "truth",
+      "any": true,
+      "do": [
+       "barter('kw_urs')"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_church": {
+  "name": "The church of Kaltwasser",
+  "portrait": "",
+  "start": [
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "It's cold in there, and it smells like the inside of a vase. The pews have gone. Somebody has walked through the silt before you: barefoot, up to the front, and back again.\n\nWhere the altar was there stands a row of jam jars. And on the hymn board somebody has changed the numbers. It says 4, 1, 2 now.",
+    "options": [
+     {
+      "text": "[Ring the bell.]",
+      "to": "ring",
+      "any": true,
+      "if": "not flag('kw_rang')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ring": {
+    "text": "There's a rope. It's new. You pull, and up there it makes up its mind, and then it goes out over the mud and the lake and the wall, and comes back from the other side.\n\nOn the crest a few people have stopped. Nobody asks what it is.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_rang')",
+     "sfx('tide_bell')",
+     "xp(40)",
+     "karma_add(1)"
+    ]
+   }
+  }
+ },
+ "kw_stones": {
+  "name": "Stones",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('kw_truth')",
+    "to": "truth"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "Nothing has come down this chute for a hundred and sixteen years. There are ferns in it, and a little birch. And at the bottom, as high as a person can reach, stones: as big as two fists, washed clean, in rows.\n\nIn front of them stand jam jars with candles. Three of them are burning.",
+    "options": [
+     {
+      "text": "[Count them.]",
+      "to": "count",
+      "any": true
+     },
+     {
+      "text": "[Leave.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "count": {
+    "text": "It takes a while, and one oughtn't to do it out loud.\n\nFour hundred and twelve. Somebody has carried them here one at a time: there's a path, as narrow as a foot, and it comes out of the steel door on the other side of the river and leads here, and then goes back.",
+    "options": [
+     {
+      "text": "[Leave them as they are.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(not flag('kw_c_stones'), \"add_num('kw_clues', 1)\")",
+     "set_flag('kw_c_stones')",
+     "only(quest('kw_four') == 10 and num('kw_clues') >= 4, \"quest_set('kw_four', 20)\")",
+     "set_flag('kw_saw_412')"
+    ]
+   },
+   "truth": {
+    "text": "The water's coming down over them now, white, from all the way up. They're still there. One can see them through it, when the wind takes it to the side: row upon row, and they shine.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_pole": {
+  "name": "A fourth pole",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('kw_truth')",
+    "to": "truth"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A pole like the other three, with a hook for a lamp. There's no lamp on it. At its foot somebody has laid out the ground plan of a house in stones, and it's been there for so long that the moss has grown over it in straight lines.\n\nThe pole's been painted, though. They're painted every year, says a tin on the ground. All four.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_saw_pole')"
+    ]
+   },
+   "truth": {
+    "text": "There's a lamp on it. It isn't in any colour: it's just a light. They fill it in turns.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_dorli": {
+  "name": "Dorli Kast",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "flag('kw_truth')",
+    "to": "truth"
+   },
+   {
+    "if": "flag('kw_dorli')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"There you are,\" says Dorli Kast, as if you were late. \"You're the one with the bad language, out of the tunnel. Nell wrote it all down for me. Sit. It's plum.\"",
+    "options": [
+     {
+      "text": "You live right under it.",
+      "to": "under",
+      "any": true
+     },
+     {
+      "text": "How long have you been here?",
+      "to": "long",
+      "any": true
+     },
+     {
+      "text": "[Eat.]",
+      "to": "hub",
+      "any": true,
+      "do": [
+       "feed(15)"
+      ]
+     }
+    ],
+    "do": [
+     "set_flag('kw_dorli')"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('kw_pledge') == 100",
+      "text": "There are two cups on the table, and one of them's got a wall drawn on it. \"He *draws* on them,\" says Dorli Kast. She sounds as if it were an achievement of her own."
+     },
+     {
+      "text": "\"Plum?\" says Dorli Kast."
+     }
+    ],
+    "options": [
+     {
+      "text": "How long have you been here?",
+      "to": "long",
+      "any": true
+     },
+     {
+      "text": "You live right under it.",
+      "to": "under",
+      "any": true
+     },
+     {
+      "text": "What's the fourth pole for?",
+      "to": "pole",
+      "any": true,
+      "if": "quest('kw_four') >= 10 and (quest('kw_four') < 100)"
+     },
+     {
+      "text": "The Warden wants to tell you something. At the table, all of you.",
+      "to": "seat",
+      "any": true,
+      "if": "flag('kw_say') and not flag('kw_seat_d')"
+     },
+     {
+      "text": "Nobody's coming for Sepp.",
+      "to": "sepp",
+      "any": true,
+      "if": "quest('kw_pledge') == 20"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "long": {
+    "text": "\"It was for seven years,\" she says. \"I was twenty-one, and I'd got a young man, and I thought, he'll wait. He did, too. He waited for nine. Then my time was up and nobody came, and I thought: they'll have mislaid the date. One doesn't want to *push*.\"\n\nShe turns a card over, and it's the wrong one. \"His granddaughter's at the post office now. She's got a lovely voice. She always eats when she's on the telephone.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "under": {
+    "text": "\"One gets used to it,\" says Dorli. \"It's like living with a big man. You've just got to know when he turns over.\" She nods at the wall, without looking. \"He's been sleeping badly. Since the autumn. I hear it in the cups.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "pole": {
+    "text": "For a moment she sorts her cards.\n\n\"Do you know,\" says Dorli Kast, \"in my first week I asked that. And Jost Senn, that was Ottla's father, went as white as that wall. And afterwards he was so *kind* to me. He brought me a stove. And so I thought: Dorli, that's a stove. Don't ask twice.\"\n\nShe lays the cards together. \"That's fifty-one years ago. It's a good stove.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_dorli_pole')"
+    ]
+   },
+   "seat": {
+    "text": "She puts down the jar. She wipes both her hands on her apron, one finger after the other.\n\n\"Is it about the pole?\" says Dorli Kast.",
+    "options": [
+     {
+      "text": "Yes.",
+      "to": "seat2",
+      "any": true
+     },
+     {
+      "text": "Yes. And it isn't nice.",
+      "to": "seat2",
+      "any": true
+     }
+    ]
+   },
+   "seat2": {
+    "text": "\"No,\" she says. \"It wouldn't be. It's taken them long enough.\" She gets up, and looks round her kitchen, as one looks round before a journey. \"I'll bring some jam,\" says Dorli. \"Whatever it is. People shouldn't have to hear such things on an empty stomach.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_seat_d')",
+     "add_num('kw_seats', 1)"
+    ]
+   },
+   "sepp": {
+    "text": "\"I know,\" says Dorli Kast. \"I told Ottla in October that I can read an envelope from the *outside*.\" She's looking out of the window. He's drawing something on the well. \"He comes over every evening and asks if I need wood. I've got wood until 2230.\"",
+    "options": [
+     {
+      "text": "He needs somebody who's staying. So do you.",
+      "to": "take",
+      "any": true,
+      "skill": [
+       "persuasion",
+       35
+      ],
+      "fail": "take2"
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "take2": {
+    "text": "\"I'm seventy-two,\" says Dorli. \"And what if I take him, and then I go and *die*? He'd be standing there all over again.\" She turns a card. It's the right one; she doesn't notice. \"...Somebody'd have to see to it that he eats in the meantime, of course.\"",
+    "options": [
+     {
+      "text": "[Say nothing, and wait.]",
+      "to": "take",
+      "any": true
+     }
+    ]
+   },
+   "take": {
+    "text": "\"I've got a second bed,\" says Dorli Kast. \"It's only got jam on it.\"\n\nShe's already at the door. \"SEPP!\" she shouts across the green, in a voice that one wouldn't have thought was in there. \"Bring your pillow! And *wipe* it!\"",
+    "options": [
+     {
+      "text": "[Watch.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('kw_pledge', 100)",
+     "karma_add(4)",
+     "deed('mercy', 2)"
+    ]
+   },
+   "truth": {
+    "text": "There are sixteen people at the long table, and she's feeding all of them. \"They'd have taken me *home*,\" says Dorli Kast. \"With a brass band. I said: I'd only be homesick. But the girl from the post office has come to stay for a bit. She eats! It's a joy to see.\"",
+    "options": [
+     {
+      "text": "[Eat.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "feed(30)"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_matthis": {
+  "name": "Matthis Zumbach",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "if": "flag('kw_truth')",
+    "to": "truth"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Hot,\" says Matthis Zumbach, and then you're holding a roll, and it *is*. \"You're the seventh today. I bake for forty. There are fourteen of us.\"",
+    "options": [
+     {
+      "text": "Why are you here?",
+      "to": "why",
+      "any": true
+     },
+     {
+      "text": "I've talked to your daughter.",
+      "to": "lisi",
+      "any": true,
+      "if": "flag('kw_lisi')"
+     },
+     {
+      "text": "The Warden wants to tell you something. At the table.",
+      "to": "seat",
+      "any": true,
+      "if": "flag('kw_say') and not flag('kw_seat_m')"
+     },
+     {
+      "text": "[Eat, and go.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "feed(10)"
+      ]
+     }
+    ]
+   },
+   "why": {
+    "text": "\"We drew lots,\" he says. \"Everybody does who's between twenty and forty. I'd only just put the sign up: ZUMBACH & DAUGHTER. She was three weeks old. I thought it was *funny*.\"\n\nHe presses his thumb into a piece of dough. \"Seven years. She'll be able to read it by then.\"",
+    "options": [
+     {
+      "text": "And if the wall goes?",
+      "to": "goes",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "goes": {
+    "text": "\"Then I'm the first to know,\" says Matthis. \"That's the whole point of me. Somebody down in the Mühltal sleeps well because up here there's a baker who'd be dead. I think about that a lot, when I'm kneading. It's good for the bread. It's not so good for me.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "lisi": {
+    "text": "He puts down the tray.\n\n\"On the *telephone*?\" says Matthis Zumbach. \"What did she... is it a high voice? Or more of a low one? I've only ever got it in *writing*. My wife writes down what she says. But she doesn't write down how.\"",
+    "options": [
+     {
+      "text": "High. And very thorough. She sucks the bread.",
+      "to": "lisi2",
+      "any": true
+     }
+    ]
+   },
+   "lisi2": {
+    "text": "He laughs so much that he has to hold on to the oven, and then it turns into something else, and he still has to hold on to it.\n\n\"She *sucks* it,\" says Matthis Zumbach. \"Of course. Of course she does. Four weeks in a basket.\" He's already looking for the soft flour. \"I'd do anything for you. You know that? Just so that it's been said.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_matthis_owes')"
+    ]
+   },
+   "seat": {
+    "text": "\"At the table,\" says Matthis. \"It isn't the fourteenth.\" His eyes narrow. \"What's she done? If it's about the flour, I've got the receipts.\"",
+    "options": [
+     {
+      "text": "You said that you'd do anything.",
+      "to": "yes",
+      "any": true,
+      "if": "flag('kw_matthis_owes')"
+     },
+     {
+      "text": "Dorli's coming too. She's bringing jam.",
+      "to": "yes",
+      "any": true,
+      "if": "flag('kw_seat_d')"
+     },
+     {
+      "text": "You've got a right to hear it. So has Lisi.",
+      "to": "yes",
+      "any": true,
+      "skill": [
+       "persuasion",
+       45
+      ],
+      "fail": "no"
+     },
+     {
+      "text": "[Later.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "no": {
+    "text": "\"The last time somebody told me that I had a right to something, I ended up *here*,\" says Matthis Zumbach. \"Ask Dorli. If Dorli goes, I'll go.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "yes": {
+    "text": "He takes his apron off, looks at it, and puts it on again. \"I'd better keep it on,\" he says. \"I think better in it.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_seat_m')",
+     "add_num('kw_seats', 1)"
+    ]
+   },
+   "truth": {
+    "text": "There's somebody sitting on his shoulders, and she's got flour in her hair, and is giving orders.\n\n\"HIGHER,\" says Lisi Zumbach. \"I can't see the *wall*.\"\n\n\"It's behind you, mouse,\" says Matthis.",
+    "options": [
+     {
+      "text": "[Wave.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_sepp": {
+  "name": "Sepp Amrein",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('kw_truth')",
+    "to": "truth"
+   },
+   {
+    "if": "quest('kw_pledge') == 100",
+    "to": "dorli"
+   },
+   {
+    "if": "quest('kw_pledge') == 120",
+    "to": "lied"
+   },
+   {
+    "if": "flag('kw_sepp_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "He doesn't look up. He's got his tongue between his teeth. On the paper there's a wall, and it's got a hundred and sixty joints, and he's putting in the last one.\n\n\"Are you from the Lärchental?\" says Sepp. He says it in a very ordinary voice. \"They've got to come this week, you see. Because on Thursday it's seven years.\"",
+    "options": [
+     {
+      "text": "No. I came through the tunnel.",
+      "to": "tunnel",
+      "any": true
+     },
+     {
+      "text": "What happens on Thursday?",
+      "to": "thursday",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_sepp_met')"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "flag('kw_sepp_free')",
+      "text": "\"Ottla was here,\" says Sepp. \"She brought me *pencils*. Something's up.\""
+     },
+     {
+      "text": "\"Did you know that it's got a *sound*?\" says Sepp."
+     }
+    ],
+    "options": [
+     {
+      "text": "What happens on Thursday?",
+      "to": "thursday",
+      "any": true,
+      "if": "quest('kw_pledge') < 10"
+     },
+     {
+      "text": "I've talked to your uncle.",
+      "to": "uncle",
+      "any": true,
+      "if": "quest('kw_pledge') == 20"
+     },
+     {
+      "text": "Your picture with the crack in it.",
+      "to": "crack",
+      "any": true,
+      "if": "flag('kw_drawn') and (quest('kw_four') < 100)"
+     },
+     {
+      "text": "[Show him the marble.]",
+      "to": "marble",
+      "any": true,
+      "if": "has_item('kw_marble')"
+     },
+     {
+      "text": "There's going to be a talk, at the table. You've got a chair there.",
+      "to": "seat",
+      "any": true,
+      "if": "flag('kw_say') and not flag('kw_seat_s')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "tunnel": {
+    "text": "\"Oh,\" says Sepp. \"Then you can't have met them.\"",
+    "options": [
+     {
+      "text": "What happens on Thursday?",
+      "to": "thursday",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "thursday": {
+    "text": "\"Then somebody else comes, and I go home,\" he says. \"That's how it goes. I've packed. Only nobody's said *who*. So I thought perhaps they're going to surprise me.\"\n\nHe rubs something out that was quite all right. \"There's a telephone upstairs. I'm not tall enough. Could you ask if they know what day it is? You needn't say that it's from me. My uncle's called Amrein as well.\"",
+    "options": [
+     {
+      "text": "I'll ring them.",
+      "to": "ring",
+      "any": true
+     },
+     {
+      "text": "I'm sure they know.",
+      "to": "sure",
+      "any": true
+     }
+    ]
+   },
+   "sure": {
+    "text": "\"Yes,\" says Sepp. He draws a very straight line. \"That's what Ottla said.\"",
+    "options": [
+     {
+      "text": "I'll ring them anyway.",
+      "to": "ring",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ring": {
+    "text": "\"Line three!\" he says. \"It's the one on the right. I've *seen* it.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('kw_pledge', 10)"
+    ]
+   },
+   "uncle": {
+    "text": "He puts the pencil down, and lines it up with the edge of the paper.\n\n\"He's forgotten,\" says Sepp. He's watching your face, and he's better at it than most. \"Or he hasn't.\"",
+    "options": [
+     {
+      "text": "They wrote in the autumn. They aren't coming, Sepp.",
+      "to": "truth1",
+      "any": true
+     },
+     {
+      "text": "They're snowed in. In the spring, he says.",
+      "to": "lie",
+      "any": true
+     },
+     {
+      "text": "You can go where you like. The Warden says so. You aren't a pledge any more.",
+      "to": "free",
+      "any": true,
+      "if": "flag('kw_sepp_free')"
+     },
+     {
+      "text": "[Not now.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "truth1": {
+    "text": "\"Aha,\" says Sepp.\n\nAfter a while he takes the pencil up again, and draws a chimney on the wall. It hasn't got one. \"I knew it,\" he says. \"I can *count*, you know. There were five of us and four chairs. I thought only... on Thursday. Since it says so.\"\n\nHe blows the crumbs off the paper. \"Dorli says that when nobody fetches you, then at some point you live there.\"",
+    "options": [
+     {
+      "text": "Dorli has a second bed.",
+      "to": "dorli1",
+      "any": true
+     },
+     {
+      "text": "[Sit down beside him.]",
+      "to": "sit",
+      "any": true
+     }
+    ]
+   },
+   "sit": {
+    "text": "You sit. He pushes a sheet across to you, and the second-best pencil. You draw the wall. Yours is rather crooked.\n\n\"That's *good*,\" says Sepp kindly.",
+    "options": [
+     {
+      "text": "[Go and see Dorli.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_sepp_knows')",
+     "karma_add(2)",
+     "pass_time(40)"
+    ]
+   },
+   "dorli1": {
+    "text": "\"It's got jam on it,\" says Sepp. But he's already looking over there. \"You'd have to ask her. I can't ask her. If one asks, it isn't...\" He can't find the word. He draws it: it's a door, and it stands open a bit.",
+    "options": [
+     {
+      "text": "[Go and see Dorli.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_sepp_knows')",
+     "karma_add(1)"
+    ]
+   },
+   "lie": {
+    "text": "\"In the *spring*,\" says Sepp. You can watch how he puts it away, carefully, somewhere where it'll keep. \"That's sensible. Because of the snow.\" And he turns over the paper, and begins to work out how many days that is.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('kw_pledge', 120)",
+     "deed('lie', 2)",
+     "karma_add(-2)"
+    ]
+   },
+   "free": {
+    "text": "\"*Anywhere?*\" says Sepp. He needs a moment with that.\n\n\"I've never been on the lake,\" he says. \"I've been under it for seven years. Urs has a boat. He says I may come along if I can keep quiet.\" He looks at his drawings, all hundred and sixty of them. \"I can keep quiet,\" says Sepp Amrein. \"I'm a *pledge*.\"",
+    "options": [
+     {
+      "text": "Go and get your pillow.",
+      "to": "left",
+      "any": true
+     },
+     {
+      "text": "And Dorli?",
+      "to": "dorli1",
+      "any": true
+     }
+    ]
+   },
+   "left": {
+    "text": "He takes the pencils, and a marble, and the suitcase, which has been standing behind the door since October. At the cable car he turns round and looks up at the wall for quite a long time. Then he gives it a pat.\n\n\"See you,\" says Sepp.",
+    "options": [
+     {
+      "text": "[Wave.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_sepp_left')",
+     "quest_set('kw_pledge', 110)",
+     "karma_add(4)",
+     "deed('mercy', 2)",
+     "remove_actor('kw_sepp')"
+    ]
+   },
+   "crack": {
+    "text": "\"That's the crack,\" says Sepp. \"It starts at the last tower. Luzi puts tar on it, and then it's gone, and the year after it's further down. I've drawn it every spring. Do you want to see? You can *flip* them.\"\n\nHe takes the corner of the pile between finger and thumb. The wall stands still. The crack runs down it like something that knows where it wants to go.",
+    "options": [
+     {
+      "text": "Have you shown that to anybody?",
+      "to": "shown",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(not flag('kw_c_flip'), \"add_num('kw_clues', 1)\")",
+     "set_flag('kw_c_flip')",
+     "only(quest('kw_four') == 10 and num('kw_clues') >= 4, \"quest_set('kw_four', 20)\")"
+    ]
+   },
+   "shown": {
+    "text": "\"Ottla,\" says Sepp. \"She gave me a pencil.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "marble": {
+    "text": "\"That's *mine*,\" says Sepp. And then, because he's a guest here too: \"You can have it if you need it. But it's the best one.\"",
+    "options": [
+     {
+      "text": "[Give it back.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "take('kw_marble', 1)",
+       "karma_add(1)"
+      ]
+     },
+     {
+      "text": "[Keep it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "seat": {
+    "text": "\"Me?\" says Sepp. \"But that's for the fourteenth of March. I get a glass with a *stem*.\" He looks at you more closely. \"Is it about the crack?\"",
+    "options": [
+     {
+      "text": "It's about where the crack comes from. It's a sad story. You may say no.",
+      "to": "seat2",
+      "any": true
+     }
+    ]
+   },
+   "seat2": {
+    "text": "He thinks it over. He takes it very seriously, as a person does who has never been asked before.\n\n\"If it's about the wall,\" says Sepp, \"then I ought to know. I'm *under* it.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_seat_s')",
+     "add_num('kw_seats', 1)"
+    ]
+   },
+   "dorli": {
+    "text": "\"I've got a shelf,\" says Sepp. \"It's *low*. She sawed the legs off.\" He's drawing a house with two people in it. They're having an argument about jam.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "lied": {
+    "text": "\"Eighty-one,\" says Sepp. \"Days. I've already started to practise. What one says. *Hello, I'm Sepp. I can help with things.*\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "truth": {
+    "text": "He's got a tape measure, and a pencil behind each ear. \"I'm the one who knows where it *is*,\" says Sepp. They've built him a scaffold. Every evening he tells them where they've got to dig tomorrow, and they write it down.\n\n\"My uncle's here,\" he adds. \"He's brought my old cup. I've said he may stay until Thursday.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_balz": {
+  "name": "Balz Ruoff",
+  "portrait": "m_old",
+  "start": [
+   {
+    "if": "flag('kw_truth')",
+    "to": "truth"
+   },
+   {
+    "if": "quest('kw_grete') == 20 and flag('kw_pumped')",
+    "to": "paid"
+   },
+   {
+    "if": "flag('kw_balz')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "He's holding up one finger. You've learnt by now that up here one waits.\n\n\"*There*,\" says Balz Ruoff. \"Did you hear that? She's coughing. Every fortieth turn. That's water in the cable duct, and it's coming up from the lower gallery, and I can't get at it, because there's something *in* there.\"",
+    "options": [
+     {
+      "text": "What sort of something?",
+      "to": "some",
+      "any": true
+     },
+     {
+      "text": "She sounds better than yesterday.",
+      "to": "better",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_balz')"
+    ]
+   },
+   "better": {
+    "text": "He looks at you. His eyes go quite soft.\n\n\"*Yes*, doesn't she?\" says Balz Ruoff. \"That's what I say! Nobody else can hear it! Sit down. Have some bread. Mind Anneli, she spits.\"",
+    "options": [
+     {
+      "text": "What's in the gallery?",
+      "to": "some",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_balz_likes')"
+    ]
+   },
+   "some": {
+    "text": "\"Long ones,\" he says. \"White. They've got no eyes, and you wouldn't believe how fast they get along without. Five, or it's one that's in a great hurry. I went down there in November with a spanner. I came back without it.\"\n\nHe rubs his sleeve over a gauge that's already clean. \"If somebody saw to them, and then started the pump, I'd be very much obliged. I've got a hundred and eighty put by. It was going to be a holiday, but who'd look after *them*?\"",
+    "options": [
+     {
+      "text": "I'll see to it.",
+      "to": "job",
+      "any": true,
+      "if": "quest('kw_grete') < 10"
+     },
+     {
+      "text": "Not my sort of job.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "job": {
+    "text": "\"The stairs are right at the east end of the upper gallery,\" says Balz. \"Or in through the steel door at the foot of the wall. Stay out of the water, if you can. They can't see, but they can *hear* you thinking about it.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('kw_grete', 10)",
+     "only(num('kw_lurks') >= 5, \"quest_set('kw_grete', 20)\")"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "flag('kw_fixed')",
+      "text": "\"She's running like silk,\" says Balz. He says it to Grete. He hardly looks at you: he hardly looks at anyone, since that night."
+     },
+     {
+      "if": "flag('kw_ruhl')",
+      "text": "\"ONE,\" says Balz. \"They've painted it on her. With a *stencil*.\""
+     },
+     {
+      "if": "quest('kw_grete') == 100",
+      "text": "\"Listen!\" says Balz Ruoff. You listen. \"Nothing!\" he says, and beams."
+     },
+     {
+      "text": "\"*There*,\" says Balz. \"No. Yes. *There.*\""
+     }
+    ],
+    "options": [
+     {
+      "text": "I'll see to the gallery.",
+      "to": "job",
+      "any": true,
+      "if": "quest('kw_grete') < 10"
+     },
+     {
+      "text": "What's under the sheet?",
+      "to": "ida",
+      "any": true,
+      "if": "(quest('kw_four') < 100)"
+     },
+     {
+      "text": "The Warden says that you've got the drawings for the fourth gate.",
+      "to": "gate",
+      "any": true,
+      "if": "flag('kw_mend') and (quest('kw_four') < 100) and not flag('kw_key_got')"
+     },
+     {
+      "text": "I need the key to the fourth gate chamber.",
+      "to": "key",
+      "any": true,
+      "if": "(quest('kw_four') >= 20 and quest('kw_four') < 100) and not flag('kw_key_got') and not flag('kw_mend')"
+     },
+     {
+      "text": "There was a K. Ruoff.",
+      "to": "ruoff",
+      "any": true,
+      "if": "flag('kw_c_log') and (quest('kw_four') < 100)"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ida": {
+    "text": "His face shuts like a fuse box.\n\n\"A machine,\" says Balz Ruoff. \"It's never run. It's in the way. I dust it.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "ruoff": {
+    "text": "For a time he only listens to Rosa.\n\n\"Konrad,\" says Balz. \"My great-great-grandfather. It's in the family Bible, and there's a line through it, and *then* somebody has tried to get rid of the line. He put the water down that valley. And the next night he went down to the gate, and he shut the door behind him, and that's the last that anybody saw. They dug him a grave up there. It's empty. We go there at Christmas.\"\n\nHe wipes his nose with the hand that's got the spanner in it. \"*Ida*, she was called,\" says Balz. \"The fourth one. I thought that somebody ought to know.\"",
+    "options": [
+     {
+      "text": "Is that why you've never been in there?",
+      "to": "never",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_ida')"
+    ]
+   },
+   "never": {
+    "text": "He works a key off his ring. It takes a while. All the others are bright from use, and this one's black.\n\n\"If you find him,\" says Balz Ruoff, \"then tell him...\" He thinks about it. He's a man who can't bear it when something doesn't fit. \"Tell him that it's held,\" he says.",
+    "options": [
+     {
+      "text": "[Take the key.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_key_got')",
+     "give('kw_key4', 1)"
+    ]
+   },
+   "key": {
+    "text": "\"There's nothing in there,\" says Balz. \"There's a gate in there that doesn't open and doesn't shut.\"",
+    "options": [
+     {
+      "text": "And a wall that won't outlast the thaw.",
+      "to": "key2",
+      "any": true,
+      "skill": [
+       "persuasion",
+       40
+      ],
+      "fail": "keyno"
+     },
+     {
+      "text": "[You won't get any further like this.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "key2": {
+    "text": "He opens his mouth, and then Grete coughs. They both listen to it.\n\n\"It isn't the bearing,\" says Balz Ruoff after a while, in a small voice. \"Is it. I've known it isn't the bearing.\" He works a key off his ring. It's the only one that isn't bright.",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_key_got')",
+     "give('kw_key4', 1)"
+    ]
+   },
+   "keyno": {
+    "text": "\"*Nothing's* going anywhere,\" says Balz, and he turns his back on you and starts to oil something that's already dripping.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "gate": {
+    "text": "He sits down on the step. It takes a while, he does it in several stages.\n\n\"So she's said so,\" says Balz Ruoff. \"Good. Then here.\" He works a key off his ring; it's black. \"There's a crate in there, a seal, from when they built it. It needs two people who can read a drawing, and one night, and one's got to go right under the gate with the lake on top. I'm fifty. I get stuck.\n\nIf you do it, I'll hold the lamp. And it *can't* go wrong, because if it goes wrong we'll never know.\"",
+    "options": [
+     {
+      "text": "[Take the key.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_key_got')",
+     "give('kw_key4', 1)"
+    ]
+   },
+   "paid": {
+    "text": "He's standing in the middle of the hall with his arms hanging down. Tears are running into his beard.\n\n\"Forty,\" says Balz Ruoff. \"And forty-one. And forty-*two*.\" Grete goes round. She sounds like a cat that somebody's paid.\n\nHe gives you a purse, and then he goes over to the fourth machine, and lifts a corner of the sheet, and comes back with something wrapped in oilcloth. \"It's off Ida. Her exciter, and I've put it on a handle. It's been sitting there for a hundred and sixteen years, with nothing to *do*. Don't touch the end that hums.\"",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('kw_grete', 100)",
+     "give('coin', 180)",
+     "give('kw_spark', 1)"
+    ]
+   },
+   "truth": {
+    "text": "It's quiet in the hall. It's so quiet that he's whispering.\n\n\"She's *cold*,\" says Balz. He's got his hand on Rosa. \"I've never... you can hear the building. Did you know that it creaks?\"\n\nThe sheet's gone. Underneath there was a machine, green and gold, like new. IDA, says the plate. HINTERTAL. \"She'll run in the spring,\" says Balz Ruoff. \"I've asked. They all said yes. Nobody knows what *for*. They'll just let her run.\"",
+    "options": [
+     {
+      "text": "Your great-great-grandfather. I found him.",
+      "to": "found",
+      "any": true,
+      "if": "flag('kw_c_first')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "found": {
+    "text": "\"We've fetched him up,\" says Balz. \"Vreni said that one may. He's in his grave now. It was a bit short.\" He blows his nose. \"She helped *carry*,\" he says.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_ida": {
+  "name": "The fourth machine",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('kw_truth')",
+    "to": "truth"
+   },
+   {
+    "if": "flag('kw_c_ida')",
+    "to": "again"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "Under the sheet it's as round and as big as the others. The sheet has been washed so often that one could read through it. There's dust on the floor of the hall, here and there. There's none here.\n\nAt the front, where the other three have their plates, there's something flat under the cloth.",
+    "options": [
+     {
+      "text": "[Lift the sheet.]",
+      "to": "lift",
+      "any": true
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "lift": {
+    "text": "IDA, it says. HINTERTAL. 11 MEGAWATTS.\n\nThe brass is as bright as on the day that it was screwed on. Somebody polishes it. Somebody comes here at night, and lifts the sheet, and polishes a name, and puts the sheet back.",
+    "options": [
+     {
+      "text": "[Put it back as it was.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(not flag('kw_c_ida'), \"add_num('kw_clues', 1)\")",
+     "set_flag('kw_c_ida')",
+     "only(quest('kw_four') == 10 and num('kw_clues') >= 4, \"quest_set('kw_four', 20)\")"
+    ]
+   },
+   "again": {
+    "text": "You know what it says.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "truth": {
+    "text": "Green and gold, and quite still. On the crown lies a fir twig.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_pump": {
+  "name": "Pump",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('kw_pumped')",
+    "to": "runs"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A big old piston pump, up to its knees in water. The switch is on. It isn't doing anything. Something's wound itself round the shaft: weed, a bootlace, a good deal of what was once a lurker.",
+    "options": [
+     {
+      "text": "[Clear the shaft and turn it over.]",
+      "to": "go",
+      "any": true,
+      "if": "num('kw_lurks') >= 5",
+      "skill": [
+       "engineering",
+       25
+      ],
+      "fail": "hard"
+     },
+     {
+      "text": "[There's something in the water. Not now.]",
+      "to": "notnow",
+      "any": true,
+      "if": "num('kw_lurks') < 5"
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "notnow": {
+    "text": "Further along, in the dark, something turns over. You decide that one thing at a time is quite enough.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hard": {
+    "text": "It takes an hour, and the skin off two knuckles, and words that they'd have liked to write down upstairs. But then it takes hold.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "go",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(60)",
+     "hurt(3)"
+    ]
+   },
+   "go": {
+    "text": "It clears its throat. It spits a boot against the wall. And then it starts to drink, in long, greedy gulps, and very slowly a line appears along the concrete where the water was.",
+    "options": [
+     {
+      "text": "[Listen to it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_pumped')",
+     "only(quest('kw_grete') == 10, \"quest_set('kw_grete', 20)\")",
+     "xp(40)"
+    ]
+   },
+   "runs": {
+    "text": "*Gulp,* and *gulp.* It's the most contented thing in the whole building.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_plumb": {
+  "name": "The plumb line",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('kw_truth')",
+    "to": "truth"
+   },
+   {
+    "if": "flag('kw_fixed')",
+    "to": "fixed"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A wire comes out of a hole in the ceiling. It starts at the crest and ends here, in a pot of oil, in a brass weight, above a scale. If the wall leans, the wire doesn't.\n\nIt stands at nine. There's a pencil mark for each spring. From 1935 to 2080 they're so close together that they make one black line. Then they begin to walk.",
+    "options": [
+     {
+      "text": "[Look at the last three.]",
+      "to": "last",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(not flag('kw_c_plumb'), \"add_num('kw_clues', 1)\")",
+     "set_flag('kw_c_plumb')",
+     "only(quest('kw_four') == 10 and num('kw_clues') >= 4, \"quest_set('kw_four', 20)\")"
+    ]
+   },
+   "last": {
+    "text": "One and a half. Two. Three. Somebody's done the sum beside it, in very small figures, and has underlined the result, and then breathed on the brass and tried to rub it out. MARCH, it says. And a year. It's this one.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_saw_sum')"
+    ]
+   },
+   "fixed": {
+    "text": "Nine. It was nine yesterday, and it's nine today.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "truth": {
+    "text": "Eight and a half. \"She's leaning *back*,\" says somebody behind you, in the accent of the Mühltal, \"now that nobody's pushing.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_gate1": {
+  "name": "Gate I",
+  "portrait": "",
+  "start": [
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A pipe that one could ride through, and a wheel to shut it. Oiled, greased, sealed. On the wall hangs a card with a signature for every month, back to 1934.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_gate2": {
+  "name": "Gate II",
+  "portrait": "",
+  "start": [
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "The pipe trembles. Put a hand on it, and your teeth hum. One hand's breadth, that's what gets the Mühltal through the winter.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_gate3": {
+  "name": "Gate III",
+  "portrait": "",
+  "start": [
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "It's quiet today. In a south wind it sings, and always the same three notes. Somebody's written a text to them, on the wall, and it's not fit for children.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_gate4": {
+  "name": "Gate without a number",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('kw_truth')",
+    "to": "truth"
+   },
+   {
+    "if": "flag('kw_fixed')",
+    "to": "fixed"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "The wheel stands at half. It's been forced: the spokes are bent, on the one side, by something that had the strength of a good many people or the despair of one. Where the pipe goes into the wall a black crack as wide as a finger runs up to the ceiling. It's weeping. It's not weeping drop by drop.\n\nPut your ear to it, and you can hear the lake, breathing in.",
+    "options": [
+     {
+      "text": "[Put in the seal from 1934. Balz holds the lamp.]",
+      "to": "mend",
+      "any": true,
+      "if": "(quest('kw_four') >= 20 and quest('kw_four') < 100) and flag('kw_mend') and has_item('kw_seal')"
+     },
+     {
+      "text": "[It'd take a new seal, and a reason.]",
+      "to": "need",
+      "any": true,
+      "if": "(quest('kw_four') >= 20 and quest('kw_four') < 100) and not (flag('kw_mend') and has_item('kw_seal'))"
+     },
+     {
+      "text": "[Step back.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "need": {
+    "text": "In the corner there's a crate that nobody's ever opened. SPARE SEAL, GATE 4. And then somebody would have to decide that one mends it, and says nothing about it: Ottla Senn, for instance.",
+    "options": [
+     {
+      "text": "[Step back.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "mend": {
+    "text": "It takes all night. You lie on your back under a gate that weighs sixty tons, with a lake on top of it, and somebody's holding the lamp, and it only shakes a little.\n\nThe old seal comes out in pieces. There's something in it. It's been jammed in there since 1881 or 2081, it's so flat that it takes you a while: it's a slate, from a school, with a hole in it for a string.",
+    "options": [
+     {
+      "text": "[Put the new seal in. Turn the wheel.]",
+      "to": "turn",
+      "any": true,
+      "skill": [
+       "engineering",
+       55
+      ],
+      "fail": "turn2"
+     },
+     {
+      "text": "[Show the slate to Balz.]",
+      "to": "slate",
+      "any": true
+     }
+    ]
+   },
+   "slate": {
+    "text": "He holds it up to the lamp. There are sums on it. Seven times eight is fifty-six. Somebody's ticked it.\n\n\"Put it back in,\" says Balz hoarsely. And then: \"No. No, give it here.\" He puts it inside his shirt. \"Go on. Go on, *mend* it, for God's sake, before I start to think.\"",
+    "options": [
+     {
+      "text": "[Put the new seal in. Turn the wheel.]",
+      "to": "turn",
+      "any": true
+     }
+    ]
+   },
+   "turn2": {
+    "text": "It slips, and for the length of one breath the whole lake's looking at you. Then Balz has dropped the lamp and hung himself on the wheel with everything that he's got, and in the dark you turn it, the two of you, a tooth at a time, and it's impossible to say which of you is praying.",
+    "options": [
+     {
+      "text": "[Turn.]",
+      "to": "turn",
+      "any": true
+     }
+    ],
+    "do": [
+     "hurt(18)",
+     "pass_time(60)"
+    ]
+   },
+   "turn": {
+    "text": "It closes. For the first time in a hundred and sixteen years it closes, with a sound like a very large book.\n\nYou both lie there and listen. The crack drips. It drips more slowly. Then it's thinking about it. Then there's nothing.\n\n\"That's that,\" says Balz Ruoff in the dark. \"Nobody'll ever know.\" It ought to have sounded happier.",
+    "options": [
+     {
+      "text": "[Go up and tell the Warden.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('kw_seal', 1)",
+     "set_flag('kw_fixed')",
+     "quest_set('kw_four', 110)",
+     "karma_add(1)",
+     "deed('lie', 2)",
+     "pass_time(420)",
+     "give('coin', 350)"
+    ]
+   },
+   "fixed": {
+    "text": "Shut. Dry. There's a card on the wall, and on the card there's a signature, the first one. It's from Tuesday.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "truth": {
+    "text": "It stands wide open. You could walk through it, if you liked, and out on the other side onto the bed of the lake. Somebody has hung up a lantern in it, as in a hallway.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_first": {
+  "name": "Somebody",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('kw_c_first')",
+    "to": "again"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A man in oilskins. He's sitting with his back to the gate and his heels against a pipe, as if he'd wanted to hold it shut like that. WARDEN, it says on his back; one can read it on the concrete as well, where it's printed itself off.\n\nThe door was locked from the inside. The key's in his lap.",
+    "options": [
+     {
+      "text": "[Look in his pocket.]",
+      "to": "plate",
+      "any": true
+     },
+     {
+      "text": "[Say: it's held.]",
+      "to": "held",
+      "any": true,
+      "if": "flag('kw_key_got')"
+     },
+     {
+      "text": "[Leave him in peace.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "held": {
+    "text": "It's very quiet down here. Just the weeping of the crack.\n\nIt's possible that he's sitting a little differently now. But that'll be the lamp.",
+    "options": [
+     {
+      "text": "[Look in his pocket.]",
+      "to": "plate",
+      "any": true
+     },
+     {
+      "text": "[Leave him in peace.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "karma_add(1)"
+    ]
+   },
+   "plate": {
+    "text": "A strip of brass with two screw holes. HINTERTAL. He unscrewed it from the board himself. He didn't throw it away. He had the whole lake to throw it into.",
+    "options": [
+     {
+      "text": "[Take it along.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(not flag('kw_c_first'), \"add_num('kw_clues', 1)\")",
+     "set_flag('kw_c_first')",
+     "only(quest('kw_four') == 10 and num('kw_clues') >= 4, \"quest_set('kw_four', 20)\")",
+     "give('kw_plate', 1)"
+    ]
+   },
+   "again": {
+    "text": "He's still holding it shut.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_seep1": {
+  "name": "Seepage",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('kw_truth')",
+    "to": "dry"
+   },
+   {
+    "if": "quest('kw_bell') == 20 and flag('kw_dye1')",
+    "to": "clear"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A trough with a notch in it, and a scale. What seeps through the wall at gate I runs in here, and is measured. It's a thin clear string. 0.4 litres a minute, for a hundred years.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "dry": {
+    "text": "Dry. There's a spider in the notch.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "clear": {
+    "text": "You wait for an hour with your feet in the wet. The string stays as clear as glass. Not here.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_seep2": {
+  "name": "Seepage",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('kw_truth')",
+    "to": "dry"
+   },
+   {
+    "if": "quest('kw_bell') == 20 and flag('kw_dye2')",
+    "to": "clear"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A trough with a notch in it, and a scale. What seeps through the wall at gate II runs in here, and is measured. It's a thin clear string. 0.4 litres a minute, for a hundred years.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "dry": {
+    "text": "Dry. There's a spider in the notch.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "clear": {
+    "text": "You wait for an hour with your feet in the wet. The string stays as clear as glass. Not here.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_seep3": {
+  "name": "Seepage",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('kw_truth')",
+    "to": "dry"
+   },
+   {
+    "if": "quest('kw_bell') == 20 and flag('kw_dye3')",
+    "to": "clear"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A trough with a notch in it, and a scale. What seeps through the wall at gate III runs in here, and is measured. It's a thin clear string. 0.4 litres a minute, for a hundred years.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "dry": {
+    "text": "Dry. There's a spider in the notch.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "clear": {
+    "text": "You wait for an hour with your feet in the wet. The string stays as clear as glass. Not here.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_seep4": {
+  "name": "Seepage",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('kw_truth')",
+    "to": "dry"
+   },
+   {
+    "if": "flag('kw_fixed')",
+    "to": "fixed"
+   },
+   {
+    "if": "quest('kw_bell') == 20 and flag('kw_dye4')",
+    "to": "red"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A trough with a notch in it, and a scale. What seeps through the wall at gate number four, which hasn't got a number runs in here, and is measured. It isn't a string. It fills the notch from edge to edge, and it's as thick as your wrist, and the scale ends at ten.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "dry": {
+    "text": "Dry. There's a spider in the notch.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "fixed": {
+    "text": "A thin clear string, like the other three.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "red": {
+    "text": "You don't have to wait. It's running red, bright red, over the notch and down the wall and away along the gutter, out into the dark, and there's so much of it that for a moment you look at your own hands.\n\nIt's the gate without a number. The lake's going out through the wall.",
+    "options": [
+     {
+      "text": "[Go and tell Urs Gamper.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(not flag('kw_c_leak'), \"add_num('kw_clues', 1)\")",
+     "set_flag('kw_c_leak')",
+     "only(quest('kw_four') == 10 and num('kw_clues') >= 4, \"quest_set('kw_four', 20)\")",
+     "quest_set('kw_bell', 30)"
+    ]
+   }
+  }
+ },
+ "kw_vreni": {
+  "name": "Vreni Hinter",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "flag('kw_truth')",
+    "to": "truth"
+   },
+   {
+    "if": "flag('kw_fixed')",
+    "to": "fixed"
+   },
+   {
+    "if": "flag('kw_vreni')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "She's heard you coming since the fifth step. She's got a stone in her hand, and for the time being she's holding it like a stone.\n\n\"You're not a warden,\" says the young woman. \"Wardens walk as if it belonged to them.\"",
+    "options": [
+     {
+      "text": "You've carried out four hundred and twelve stones.",
+      "to": "stones",
+      "any": true,
+      "if": "flag('kw_saw_412')"
+     },
+     {
+      "text": "Who are you?",
+      "to": "who",
+      "any": true
+     },
+     {
+      "text": "I'm not going to tell anybody.",
+      "to": "tell",
+      "any": true
+     },
+     {
+      "text": "[Go back the way you came.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "tell": {
+    "text": "\"That's what they all do here,\" she says. \"*Not tell anybody.* They're *excellent* at it.\" But she puts the stone down.",
+    "options": [
+     {
+      "text": "Who are you?",
+      "to": "who",
+      "any": true
+     }
+    ]
+   },
+   "stones": {
+    "text": "\"Counted them?\" she asks. Something in her face gives way, just a little, and moves over. \"Nobody's ever counted them. They put a *candle* there, sometimes, and then they run.\"",
+    "options": [
+     {
+      "text": "Who are you?",
+      "to": "who",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_vreni_ok')"
+    ]
+   },
+   "who": {
+    "text": "\"Hinter,\" says Vreni. \"Like the valley. It's not a name that one hears any more.\"\n\nShe says it lightly, and watches what it does to you. \"My great-grandmother was at her aunt's. That's all. That's the whole reason why there's a me. It was about a *dress*.\"",
+    "options": [
+     {
+      "text": "What valley?",
+      "to": "valley",
+      "any": true,
+      "if": "not flag('kw_told')"
+     },
+     {
+      "text": "What happened there?",
+      "to": "valley",
+      "any": true,
+      "if": "not flag('kw_told')"
+     },
+     {
+      "text": "I know about the fourth gate.",
+      "to": "know",
+      "any": true,
+      "if": "quest('kw_four') >= 20"
+     },
+     {
+      "text": "[Listen.]",
+      "to": "valley",
+      "any": true,
+      "if": "flag('kw_told')"
+     }
+    ],
+    "do": [
+     "set_flag('kw_vreni')"
+    ]
+   },
+   "valley": {
+    "text": "\"There were four,\" says Vreni Hinter. \"Steintal, Mühltal, Lärchental, Hintertal. A hundred and nine houses, a school, a dentist. On the fourteenth of March 2081 they opened the fourth gate up there, so that the other three should be all right. That's the sum: four hundred and twelve against forty thousand. I've done it often. It comes out.\"\n\nShe turns the stone over. \"Only there was a telephone. And they'd got two hours. And nobody rang. *That* doesn't come out.\"",
+    "options": [
+     {
+      "text": "And why are you here?",
+      "to": "why",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(quest('kw_four') < 20, \"quest_set('kw_four', 20)\")",
+     "set_flag('kw_saw_412')"
+    ]
+   },
+   "know": {
+    "text": "\"Do you,\" says Vreni. She listens to what you know. In two places she corrects you.",
+    "options": [
+     {
+      "text": "And why are you here?",
+      "to": "why",
+      "any": true
+     }
+    ]
+   },
+   "why": {
+    "text": "\"To break it,\" she says at once.\n\nThen it hums for a bit.\n\n\"I got in at the bottom, a year and a half ago, with a crowbar. I thought I'd find some wheel. And then I saw the crack. It doesn't *need* me. It'll go on its own, in March. I need only sit here and wait. And while I was waiting I thought, I could tidy up the chute.\" She wipes her nose on the jersey. \"And then the boy put his ear to the wall, on the outside, and I was on the inside, and we both *listened*. So now I don't know.\"",
+    "options": [
+     {
+      "text": "[Let her be.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": "\"Well?\" says Vreni Hinter. \"Have they caught you yet?\"",
+    "options": [
+     {
+      "text": "The Warden wants to say it. Out loud. There's a fourth chair.",
+      "to": "seat",
+      "any": true,
+      "if": "flag('kw_say') and not flag('kw_seat_v')"
+     },
+     {
+      "text": "What are the stones for?",
+      "to": "forwhat",
+      "any": true
+     },
+     {
+      "text": "I've found your great-grandmother's grave.",
+      "to": "agnes",
+      "any": true,
+      "if": "flag('kw_agnes') and not flag('kw_agnes_told')"
+     },
+     {
+      "text": "There's an old man in the fourth gate chamber.",
+      "to": "old",
+      "any": true,
+      "if": "flag('kw_c_first') and not flag('kw_old_told')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "forwhat": {
+    "text": "\"They were in the chute,\" says Vreni. \"It brought them down with it. I thought: one each. So that somebody's picked them up *once*.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "agnes": {
+    "text": "\"By the lake? On the other side?\" She's quiet. \"She went up there every summer. We thought that she went to be *alone*. My gran always said: she's gone to shout at it.\"\n\nShe smiles at her feet. \"She'd have got on with you. She went into places too.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_agnes_told')"
+    ]
+   },
+   "old": {
+    "text": "\"I know,\" says Vreni Hinter. \"There's a grille in the door. I used to go and call him things.\" She looks at her hands. \"After a while I ran out. He's just sitting there, you know. He just goes on and on *sitting* there. I thought that hell would be busier.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_old_told')"
+    ]
+   },
+   "seat": {
+    "text": "\"No,\" says Vreni.\n\nAnd then, because you don't go away: \"One doesn't sit down with them. One *haunts* them. It's the only thing that I've got! If I sit down there, then I'm a young woman on a chair, and she says she's sorry, and then it's *over*.\"",
+    "options": [
+     {
+      "text": "[Give her the brass plate: HINTERTAL.]",
+      "to": "plate",
+      "any": true,
+      "if": "has_item('kw_plate')"
+     },
+     {
+      "text": "It isn't over. It'd be the first time that it's begun.",
+      "to": "yes",
+      "any": true,
+      "skill": [
+       "persuasion",
+       60
+      ],
+      "fail": "no"
+     },
+     {
+      "text": "Your great-grandmother shouted at a lake. You'd have a table.",
+      "to": "yes",
+      "any": true,
+      "if": "flag('kw_agnes_told')"
+     },
+     {
+      "text": "The boy's going to be sitting there as well.",
+      "to": "yes",
+      "any": true,
+      "if": "flag('kw_seat_s')"
+     },
+     {
+      "text": "[Leave her to it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "no": {
+    "text": "\"That's a nice sentence,\" says Vreni. \"Did you make it up on the stairs?\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "plate": {
+    "text": "She takes it. She rubs it on the jersey, and holds it under the lantern, and reads it. It's only one word. She reads it several times.\n\n\"He *had* it,\" says Vreni Hinter. \"All that time. In his *pocket*.\" She turns it round and looks at the screw holes. \"That'd go on again,\" she says. \"One would only need two screws.\"",
+    "options": [
+     {
+      "text": "[Nod.]",
+      "to": "yes",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('kw_plate', 1)",
+     "set_flag('kw_plate_given')"
+    ]
+   },
+   "yes": {
+    "text": "She picks up the second cup from the shelf, the one that's never been used, and looks into it, and puts it in her pocket.\n\n\"I'm not putting any shoes on,\" says Vreni Hinter.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_seat_v')",
+     "add_num('kw_seats', 1)"
+    ]
+   },
+   "fixed": {
+    "text": "There's a stone in her hand, and this time she's holding it quite differently.\n\n\"I heard you,\" says Vreni. \"All night. I was on the other side of the wall. I could've...\" She doesn't finish. \"It's shut,\" she says. \"It's *fine* now. It'll hold for another forty years, and nobody'll ever have to say anything. You did that really *well*.\"\n\nShe puts the stone down in front of your feet. \"Four hundred and thirteen,\" says Vreni Hinter.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "truth": {
+    "text": "She's barefoot in the mud, up to the ankles, with a stone in her arms. She's carrying them back. Not to the Hintertal: that's a day's walk, and there's a wood there now. She's building something with them, where the two roads meet. It's about as high as a table.\n\n\"The ones here got paid, at least,\" says Vreni. \"And they got time to take the windows out. But nobody's ever asked *them* either. I thought they might like company.\"",
+    "options": [
+     {
+      "text": "[Hand her a stone.]",
+      "to": "hand",
+      "any": true,
+      "if": "not flag('kw_stone')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hand": {
+    "text": "She shows you where it goes. It takes some turning. Then it sits.\n\n\"Thanks,\" says Vreni Hinter. She wipes her hands. \"She came every day, the first week. Ottla. She didn't say anything. She just stood up there with her hands in front of her like a schoolgirl. On the eighth day I gave her a bucket.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_stone')",
+     "karma_add(1)",
+     "xp(30)"
+    ]
+   }
+  }
+ },
+ "kw_soldier": {
+  "name": "Soldier",
+  "portrait": "m_soldier",
+  "start": [
+   {
+    "if": "flag('kw_ruhl')",
+    "to": "iron"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Captain's over by the table,\" says the soldier. \"Tea's at four. It's all very *civilised*.\" He doesn't take his eyes off the lit windows.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "iron": {
+    "text": "\"It's warm in there,\" says the soldier. \"You wouldn't believe it. There's a heater for each *foot*.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_table": {
+  "name": "Map table",
+  "portrait": "",
+  "start": [
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "STEINTAL: 14,000. 3,000 BUSHELS. 600 FIT FOR SERVICE. MÜHLTAL: 19,000. 11,000 BUSHELS. 900. LÄRCHENTAL: 7,000. TIMBER. 250.\n\nAnd in a small, tidy hand in the margin: *Pressure: interruption of supply. Duration until compliance: est. 4 days (winter). Alternative: full opening. NOT to be threatened unless prepared to. Am I?*",
+    "options": [
+     {
+      "text": "[Leave it as it lies.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_saw_plan')"
+    ]
+   }
+  }
+ },
+ "kw_ruhl": {
+  "name": "Captain Ilse Ruhl",
+  "portrait": "f_soldier",
+  "start": [
+   {
+    "if": "flag('kw_drowned')",
+    "to": "gone"
+   },
+   {
+    "if": "flag('kw_ruhl')",
+    "to": "iron"
+   },
+   {
+    "if": "flag('kw_ruhl_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Good morning,\" says the captain. She's laid a small spirit level on the parapet of the sandbags, and she's looking at the bubble. \"You've come through the tunnel. So you'll have seen how the seams run. 1961. They took trouble.\"\n\nShe puts the level away. \"Ruhl. Iron Directorate. I'd like to have that wall. I've asked for it.\"",
+    "options": [
+     {
+      "text": "And if they say no?",
+      "to": "no",
+      "any": true
+     },
+     {
+      "text": "What do you want with it?",
+      "to": "want",
+      "any": true
+     },
+     {
+      "text": "[Wish her a good day.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_ruhl_met')"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "flag('kw_saw_plan')",
+      "text": "\"You've read my table,\" says Captain Ruhl. \"Good. I don't like explaining things twice.\""
+     },
+     {
+      "text": "\"Well?\" says Captain Ruhl. \"What does it say at the bottom?\""
+     }
+    ],
+    "options": [
+     {
+      "text": "What do you want with it?",
+      "to": "want",
+      "any": true
+     },
+     {
+      "text": "Is there something that I could do for you?",
+      "to": "job",
+      "any": true,
+      "if": "quest('kw_four') < 20"
+     },
+     {
+      "text": "I know what's wrong with the wall.",
+      "to": "know",
+      "any": true,
+      "if": "(quest('kw_four') >= 20 and quest('kw_four') < 100)"
+     },
+     {
+      "text": "*Am I?* it says in the margin.",
+      "to": "ami",
+      "any": true,
+      "if": "flag('kw_saw_plan') and not flag('kw_ami')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "no": {
+    "text": "\"They've said no twenty-two times,\" says the captain. \"I have five people. I could take it in ten minutes. And then I'd have a desk, and eleven dead, and not one person who knows which of the levers sticks.\" She sounds as if she were reading off a drawing. \"I'd rather that somebody opened the door for me.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "want": {
+    "text": "\"Forty thousand people who've got light,\" says Ilse Ruhl, \"and not one of them has ever paid for it with anything but *flour*. There's a war on in the north. There are children in Halden who do their homework in the stairwell, because the emergency lamp's there.\n\nWith that desk I've got three valleys, without a shot. They'd hate it. They'd also have a doctor. I've seen it work.\"",
+    "options": [
+     {
+      "text": "And if they don't deliver?",
+      "to": "deliver",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "deliver": {
+    "text": "\"Then it gets dark,\" says the captain. \"For four days. I've worked it out.\" She looks at the bubble. \"It's the cheapest war that there's ever been.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "ami": {
+    "text": "She's silent for so long that one of the soldiers looks round.\n\n\"I've built eleven bridges,\" says Ilse Ruhl. \"I've blown up three. One of the three was mine.\" She smooths out the map. \"It's a fair question. I write it down so that somebody's asked it.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_ami')"
+    ]
+   },
+   "job": {
+    "text": "\"Look at it for me,\" says the captain. \"You can go in there, and I can't. They've got something in that wall that they don't talk about. One of their dials is a hole. I'm an engineer: I can see it when somebody walks round a thing.\n\nTell me what it is. I pay by the fact, not by the word.\"",
+    "options": [
+     {
+      "text": "I'll keep my eyes open.",
+      "to": "eyes",
+      "any": true
+     },
+     {
+      "text": "Ask them yourself.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "eyes": {
+    "text": "\"That's all that one can ask of anybody,\" says Captain Ruhl.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(quest('kw_four') < 10, \"quest_set('kw_four', 10)\")",
+     "only(quest('kw_four') == 10 and num('kw_clues') >= 4, \"quest_set('kw_four', 20)\")",
+     "set_flag('kw_ruhl_job')"
+    ]
+   },
+   "know": {
+    "text": "She takes the level out of her pocket, and holds it, and waits.",
+    "options": [
+     {
+      "text": "The fourth gate's cracked the wall. It'll go in the thaw.",
+      "to": "tell",
+      "any": true
+     },
+     {
+      "text": "[Think better of it.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "tell": {
+    "text": "\"How far out?\" says Ilse Ruhl. Nine millimetres, you say. She shuts her eyes. One can see her build it, in her head, from the rock upwards, and then see it go.\n\n\"And they *know* that,\" says the captain. \"They sit up there and say *not today*.\" For the first time there's something in her voice that isn't level. \"I can mend that. I've got cement, I've got divers in Halden, I could be in there tomorrow. But not as a guest. Take me in through the gallery tonight, and it's done by morning, without a shot. You'll have five hundred for it. And you'll have saved forty thousand people. *And* you'll have handed them over to me. I want you to know both.\"",
+    "options": [
+     {
+      "text": "Tonight, then.",
+      "to": "sure",
+      "any": true
+     },
+     {
+      "text": "And the eleven?",
+      "to": "eleven",
+      "any": true
+     },
+     {
+      "text": "No.",
+      "to": "nope",
+      "any": true
+     }
+    ]
+   },
+   "eleven": {
+    "text": "\"They can stay,\" she says. \"On full rations. I'd be a fool to send away somebody who knows the joints by name. The Warden can't. She'll be the first to understand that.\"",
+    "options": [
+     {
+      "text": "Tonight, then.",
+      "to": "sure",
+      "any": true
+     },
+     {
+      "text": "No.",
+      "to": "nope",
+      "any": true
+     }
+    ]
+   },
+   "nope": {
+    "text": "\"Then I'll go on asking,\" says Captain Ruhl. \"But you see that I've got to be faster than March.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "sure": {
+    "text": "\"Think about it once more,\" says the captain. \"I'll put the kettle on. It's a thing that one can't take back.\"",
+    "options": [
+     {
+      "text": "[Take her in through the gallery.]",
+      "to": "done",
+      "any": true
+     },
+     {
+      "text": "[Think about it once more.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "done": {
+    "text": "It takes eleven minutes. She'd allowed for ten.\n\nNobody shoots. Kari Brand puts her rifle on the ground as if it were asleep. The Warden's standing in front of the desk; she's put her oilskin on and done it up. \"Not today,\" says Ottla Senn.\n\n\"It's past midnight,\" says Ilse Ruhl. \"It's tomorrow.\" And then she takes off her cap. \"How *could* you,\" she says, very quietly, and she doesn't mean the no.\n\nIn the morning there are soldiers on the crest. They're mixing cement.",
+    "options": [
+     {
+      "text": "[Take the money.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('kw_ruhl')",
+       "quest_set('kw_four', 120)",
+       "give('coin', 520)",
+       "rep_add('directorate', 14)",
+       "rep_add('free_cities', -12)",
+       "karma_add(-4)",
+       "deed('greed', 1)",
+       "only(quest('kw_pledge') > 0 and quest('kw_pledge') < 100, \"quest_set('kw_pledge', 140)\")",
+       "pass_time(300)",
+       "goto_map('talsperre_kaltwasser', 'control')"
+      ]
+     }
+    ]
+   },
+   "iron": {
+    "text": [
+     {
+      "if": "not flag('kw_iron1')",
+      "text": "\"The gate's done,\" says Captain Ruhl. \"It was two days' work. *Two days*. They'd been carrying that about for a hundred and sixteen years.\"\n\nShe looks along the parapet with one eye shut. \"I've let the pledges go. I don't need any. It's all in writing now.\" A little later she says: \"The Lärchental's asked for a week's grace. With the timber. I've given them four days.\""
+     },
+     {
+      "text": "\"It held off for four days,\" says Ilse Ruhl. \"Exactly as I'd worked it out. I'd rather have been wrong.\" She's got the level in her hand. She isn't looking at it."
+     }
+    ],
+    "options": [
+     {
+      "text": "Did you find the Warden's first log?",
+      "to": "log",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('kw_iron1')"
+    ]
+   },
+   "log": {
+    "text": "\"I've read it,\" says the captain. \"I've had it put back into the drawer.\"\n\nShe seems to hear that, herself, a moment later.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "gone": {
+    "text": "The captain's standing at the parapet with her hands on the stone. Behind her somebody's folding a tent, and dropping it, and folding it.\n\n\"I'd have *threatened* with it,\" says Ilse Ruhl. She doesn't turn round. \"That's what it's for. Every one of them knows that, and I know that, and then nobody has to. That was the whole... There were forty thousand people down there.\"\n\nAnd then, quite conversationally, as one points out a loose step: \"Go away. Go a long way away. My people are very young, and in a minute they'll have understood.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_guest0": {
+  "name": "Woman from the Steintal",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"I'm at the post office,\" she says, with her mouth full. \"I'm the one who rang back. They were all talking at once in the hall, and somebody said, *what do we need it for, actually?* And then it went quite quiet. And then somebody said: *for reading.* And somebody else said: *reading what?*\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_guest1": {
+  "name": "Man from the Mühltal",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"I was against it,\" he says. \"I'd like that to be known. I've got three hundred chicks under a lamp. I *had*.\" He looks into his cup. \"We've got them in the bed now. All three hundred. My wife says she's never been so warm.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "kw_guest2": {
+  "name": "Man from the Lärchental",
+  "portrait": "m_old",
+  "start": [
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"He shook my *hand*,\" says Sepp's uncle. \"He said, *hello, I'm Sepp. I can help with things.* As if I were somebody who'd come about a job.\"\n\nHe turns his hat, a quarter turn, and another one. \"I've brought his cup. It's got a handle that's been stuck on again. I did that at the time. I don't suppose he'd know.\"",
+    "options": [
+     {
+      "text": "He'd like to hear it.",
+      "to": "hear",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hear": {
+    "text": "He nods for a long time. \"Yes,\" says the man. \"That's the sort of thing one ought to *say*. Isn't it.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ }
+}

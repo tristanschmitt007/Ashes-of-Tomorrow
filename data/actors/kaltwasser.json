@@ -1,0 +1,779 @@
+{
+ "kw_ottla": {
+  "name": "Warden Ottla Senn",
+  "sprite": "tp_villager_f_y",
+  "tint": "#8c9aa4",
+  "portrait": "f_old",
+  "level": 6,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 70,
+   "rifles": 40
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "kw_ottla",
+  "desc": "Sixty-seven, grey plait, and a back like a plumb line. She's the sixth Warden of Kaltwasser. She has the sort of politeness that one puts up like a fence, and behind it somebody hasn't slept since she was thirty-one.",
+  "barks": [
+   {
+    "if": "flag('kw_truth')",
+    "text": "I slept till eight. *Eight.* I thought that somebody had died."
+   },
+   {
+    "if": "flag('kw_truth')",
+    "text": "One can see the church from here. One always could. It only used to be lower down."
+   },
+   {
+    "if": "flag('kw_fixed')",
+    "text": "It sits. Balz says that it sits."
+   },
+   "Water level, two thousand and four. Write it down, Toni.",
+   "Not that lever, please.",
+   "It hums. That's how one knows."
+  ]
+ },
+ "kw_toni": {
+  "name": "Toni Brand",
+  "sprite": "tp_villager_m",
+  "tint": "#94a0a4",
+  "portrait": "m_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "kw_toni",
+  "desc": "Warden on duty, twenty-two, with ink on his chin. He writes down what the dials say. He's been told that he isn't to ask about the hole.",
+  "barks": [
+   "Rosa steady. Anneli steady. Grete... Grete.",
+   "Two thousand and four. It was two thousand and *seven* in the autumn. I only write it down.",
+   {
+    "if": "flag('kw_truth')",
+    "text": "I've put in a new column. It says: *why*."
+   }
+  ]
+ },
+ "kw_kari": {
+  "name": "Kari Brand",
+  "sprite": "tp_villager_f",
+  "tint": "#a0988c",
+  "portrait": "f_villager",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 55,
+   "melee": 40
+  },
+  "eq": {
+   "weapon": "rifle_hunting"
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "kw_kari",
+  "desc": "Warden, walks the crest from one end to the other and back, a hundred and twenty metres, forty times a day. She could do it blind. In a fog she does.",
+  "barks": [
+   "Mind the edge. It's the one without the water.",
+   "Forty-one.",
+   "They've got sixty sacks of cement back there. One doesn't bring sixty sacks for a *visit*.",
+   {
+    "if": "night()",
+    "text": "Did you hear it? No. Of course not. Me neither."
+   },
+   {
+    "if": "flag('kw_truth')",
+    "text": "It's so *dark*. Have there always been that many?"
+   }
+  ]
+ },
+ "kw_luzi": {
+  "name": "Luzi Caflisch",
+  "sprite": "tp_villager_m_z",
+  "tint": "#9c9484",
+  "portrait": "m_old",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "kw_luzi",
+  "desc": "Warden, sixty, on his knees. He does the joints: a hundred and sixty of them, with a pot of tar and a spoon. By the time that he gets to the end he can start again.",
+  "barks": [
+   "You see that? That's from '19. *Lovely* work.",
+   "It's only a hairline.",
+   "It was only a hairline last year as well. It was a different hair."
+  ]
+ },
+ "kw_nell": {
+  "name": "Nell Ruoff",
+  "sprite": "tp_villager_f_z",
+  "tint": "#a89478",
+  "portrait": "f_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "kw_nell",
+  "desc": "She runs the cable car: a lever, a brake, and a bell that she rings although nobody's ever missed it. Balz is her father. They write each other notes, and the notes go up and down by cabin.",
+  "barks": [
+   "Mind the gap. It's twenty-five metres.",
+   "One at a time and no dancing.",
+   "Da says that Grete's coughing. He says it the way other people talk about the weather.",
+   {
+    "if": "flag('kw_truth')",
+    "text": "Eleven people on Sunday! From the *Mühltal*! They wanted to go again."
+   }
+  ]
+ },
+ "kw_urs": {
+  "name": "Urs Gamper",
+  "sprite": "tp_villager_m_y",
+  "tint": "#8a9490",
+  "portrait": "m_old",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "survival": 70
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "kw_urs",
+  "desc": "Fisher, fifty-eight, the only boat on the lake. He talks softly, because of the char, and because of something else.",
+  "barks": [
+   "Ssh.",
+   {
+    "if": "night() and not flag('kw_truth')",
+    "text": "There. *There.* Tell me that you heard it."
+   },
+   "Char like it deep and cold and quiet. I get on with them.",
+   {
+    "if": "flag('kw_truth')",
+    "text": "I've been rowing over her roof for thirty years. I never knew that she'd got a pear tree."
+   }
+  ],
+  "barter": {
+   "stock": "kw_fish",
+   "money": [
+    40,
+    90
+   ],
+   "markup": 1.1,
+   "buys": [
+    "food"
+   ],
+   "restock_days": 3
+  }
+ },
+ "kw_balz": {
+  "name": "Balz Ruoff",
+  "sprite": "tp_villager_m_z",
+  "tint": "#9c8c70",
+  "portrait": "m_old",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 60,
+   "engineering": 90
+  },
+  "eq": {
+   "weapon": "wrench"
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "kw_balz",
+  "desc": "The mechanic, fifty, with hands like spanners and hair in his ears that he claims keeps out the noise. There are three women in his life, and each of them weighs forty tons.",
+  "barks": [
+   "Rosa, my treasure.",
+   "She's coughing. Do you hear? *There.* No. *There.*",
+   "Don't put that down there. Don't put it down *anywhere*.",
+   {
+    "if": "flag('kw_truth')",
+    "text": "Off! All three! I went home and there was *nothing*. I had to go and stand next to the fridge."
+   },
+   {
+    "if": "flag('kw_ruhl')",
+    "text": "They've put numbers on them. ONE. TWO. THREE. I call them by their names when nobody's listening."
+   }
+  ]
+ },
+ "kw_vreni": {
+  "name": "Vreni Hinter",
+  "sprite": "tp_ada",
+  "tint": "#a8a498",
+  "portrait": "f_villager",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "stealth": 85,
+   "melee": 45
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "kw_vreni",
+  "desc": "Twenty-four, in a warden's jersey three sizes too big, and barefoot on concrete. She's got the sort of eyes that have got used to forty-watt bulbs. There's stone dust in the lines of her hands.",
+  "barks": [
+   "Left foot. Right foot. It's how one doesn't get heard.",
+   "Four hundred and twelve. It's a lot, when one has to *carry* it.",
+   {
+    "if": "flag('kw_truth')",
+    "text": "That's the school. That was the school of the *other* village. They had one too. Everybody here has drowned somebody."
+   }
+  ]
+ },
+ "kw_dorli": {
+  "name": "Dorli Kast",
+  "sprite": "tp_villager_f_z",
+  "tint": "#b0a090",
+  "portrait": "f_old",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 65
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "kw_dorli",
+  "desc": "Pledge of the Steintal, seventy-two. She came for seven years, at twenty-one, and when they were over nobody had remembered to send the next one. She's small and round and very well informed.",
+  "barks": [
+   "Sit down, you're making the place look untidy.",
+   "Fifty-one years. I only brought the one bag.",
+   "Plum or plum?",
+   {
+    "if": "flag('kw_truth')",
+    "text": "They wanted to take me home. *Home!* I said, who'd do the plums?"
+   }
+  ]
+ },
+ "kw_matthis": {
+  "name": "Matthis Zumbach",
+  "sprite": "tp_villager_m",
+  "tint": "#b8a888",
+  "portrait": "m_villager",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 45
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "kw_matthis",
+  "desc": "Pledge of the Mühltal, thirty-three, baker, white up to the eyebrows. He's got a daughter. She's four, and he's met her twice.",
+  "barks": [
+   "Take one. Take two. I can't stop, you see.",
+   "Four years and two months to go.",
+   "It's the same flour as at home. It doesn't *rise* the same.",
+   {
+    "if": "flag('kw_truth')",
+    "text": "She's lost a tooth! She *showed* me! She had it with her, in a bag!"
+   }
+  ]
+ },
+ "kw_sepp": {
+  "name": "Sepp Amrein",
+  "sprite": "tp_villager_m",
+  "tint": "#a8a078",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "kw_sepp",
+  "desc": "Pledge of the Lärchental, eleven. He was four when he came. He's drawn the wall a hundred and sixty times, and he knows it better than anybody who has the keys.",
+  "barks": [
+   "A hundred and twenty metres across, and twenty-five high, and I've licked it.",
+   "Thursday! Seven years on Thursday!",
+   {
+    "if": "has_item('kw_marble')",
+    "text": "Is that a *cat's-eye*?"
+   },
+   "If you put your ear on it, it sounds like when someone's asleep."
+  ],
+  "scale": 0.74
+ },
+ "kw_soldier": {
+  "name": "Directorate Soldier",
+  "sprite": "tp_soldier",
+  "tint": "#9aa2ae",
+  "portrait": "m_soldier",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 65,
+   "pistols": 50,
+   "melee": 45,
+   "unarmed": 45
+  },
+  "eq": {
+   "weapon": "rifle_hunting",
+   "armor": "fa_dir_greatcoat"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    12
+   ],
+   [
+    "coin",
+    [
+     4,
+     10
+    ]
+   ]
+  ],
+  "team": "kw_iron",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "kw_soldier",
+  "desc": "Grey coat, grey gloves. He's been told to look at the control house in a friendly way, and he's doing what he can.",
+  "barks": [
+   "Keep to the right.",
+   "We're guests here. That's what it says on the order.",
+   "Nice and warm, that place. All those *lamps*.",
+   {
+    "if": "flag('kw_ruhl')",
+    "text": "Papers. No, leave it, I know you."
+   },
+   {
+    "if": "flag('kw_truth')",
+    "text": "Sixty sacks. Twelve mules. And now one's supposed to go *home*."
+   }
+  ],
+  "xp": 110
+ },
+ "kw_ruhl": {
+  "name": "Captain Ilse Ruhl",
+  "sprite": "tp_commander",
+  "tint": "#8e97a6",
+  "portrait": "f_soldier",
+  "level": 8,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 75,
+   "pistols": 75,
+   "melee": 55,
+   "engineering": 70
+  },
+  "eq": {
+   "weapon": "pistol_9mm",
+   "armor": "fa_dir_greatcoat"
+  },
+  "inv": [
+   [
+    "ammo_9mm",
+    24
+   ],
+   [
+    "coin",
+    [
+     30,
+     60
+    ]
+   ]
+  ],
+  "team": "kw_iron",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "kw_ruhl",
+  "desc": "Iron Directorate, forty-four. She has a level voice, a level gaze, and a spirit level in the breast pocket of her greatcoat. Before the army she built bridges.",
+  "barks": [
+   "Good concrete. You don't get that any more.",
+   "I've asked politely. I've got it in writing that I've asked politely.",
+   {
+    "if": "flag('kw_ruhl')",
+    "text": "Nine millimetres. And they *knew*."
+   },
+   {
+    "if": "flag('kw_truth')",
+    "text": "Remarkable. I wouldn't have thought of that. I don't think that it's in the manual."
+   }
+  ],
+  "xp": 240
+ },
+ "kw_guest0": {
+  "name": "Woman from the Steintal",
+  "sprite": "tp_villager_f",
+  "tint": "#a89c94",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "kw_guest0",
+  "desc": "In her Sunday coat, with a shovel. She's come to look at the thing that's been lighting her kitchen all her life.",
+  "barks": [
+   "Three days on foot. And it's *grey*.",
+   "So that's her. That's the one who reads out the numbers on New Year's Eve."
+  ]
+ },
+ "kw_guest1": {
+  "name": "Man from the Mühltal",
+  "sprite": "tp_villager_m_z",
+  "tint": "#a8a48c",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "kw_guest1",
+  "desc": "He's brought four sacks of flour and doesn't know whom to give them to.",
+  "barks": [
+   "We'd have said no. If they'd asked. I've thought about it and I think we'd have said no.",
+   "Candles are *all right*, you know. You see less of the washing-up."
+  ]
+ },
+ "kw_guest2": {
+  "name": "Man from the Lärchental",
+  "sprite": "tp_villager_m_y",
+  "tint": "#98a088",
+  "portrait": "m_old",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "kw_guest2",
+  "desc": "He holds his hat in front of him with both hands. He's been standing there for a while.",
+  "barks": [
+   "I'm his uncle. I don't know whether I should... No. I'll wait.",
+   "My father told me that they'd had the cough up there. In the Hintertal. *The cough*, he said."
+  ]
+ },
+ "kw_lurker": {
+  "name": "Gallery Lurker",
+  "sprite": "tp_lurker",
+  "level": 5,
+  "hp_max": 50,
+  "ap_max": 9,
+  "ac_base": 9,
+  "attrs": {
+   "STR": 7,
+   "PER": 8,
+   "END": 6,
+   "AGI": 9,
+   "INT": 3,
+   "CHA": 1
+  },
+  "skills": {
+   "unarmed": 75,
+   "stealth": 80
+  },
+  "natural": {
+   "name": "Hooked Claws",
+   "dmg": [
+    8,
+    15
+   ],
+   "ap": 4,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "creature_growl",
+   "status": "poisoned",
+   "status_chance": 30
+  },
+  "mods": {
+   "bright_penalty": 10
+  },
+  "flags": [
+   "night_vision"
+  ],
+  "team": "beasts",
+  "ai": "beast",
+  "morale": 65,
+  "xp": 170,
+  "tags": [
+   "animal",
+   "beast",
+   "mutant"
+  ],
+  "sfx": {
+   "hurt": "creature_growl",
+   "die": "creature_die"
+  },
+  "loot": "wl_lurker",
+  "desc": "Long, pale and blind. It came up through the seep when it was as big as an eel, and it's been growing in the dark on whatever fell down the stairs.",
+  "tint": "#65715c",
+  "scale": 1.25,
+  "under": true,
+  "on_death": [
+   "add_num('kw_lurks', 1)"
+  ]
+ }
+}

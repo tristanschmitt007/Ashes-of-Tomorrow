@@ -64,13 +64,33 @@ static func for_wild(def: Dictionary, enc: Dictionary, rng_seed: int) -> void:
 static func for_hand(def: Dictionary, map_id: String) -> void:
 	## A hand-made map (DB.map): grows to the south and east, by the entry of data/outland.json.
 	var conf: Dictionary = (DB.read_json(CONF, {}) as Dictionary).get(map_id, {})
-	if conf.is_empty() or not bool(def.get("outdoor", true)): return
+	if not bool(def.get("outdoor", true)): return
+	if conf.is_empty():
+		if def.has("dam") and def.has("border_force"): _rock_only(def, map_id)
+		return
 	var c := {"region": String(def.get("region", "")), "danger": int(conf.get("danger", 1)), "name": String(def.get("name", ""))}
 	if def.has("biome"): c["biome"] = def["biome"]
 	grow(def, c, String(map_id).hash() & 0x7fffffff, Vector2i(int(conf["w"]), int(conf["h"])), "nw", {"danger": c["danger"], "groups": int(conf.get("groups", 2)), "settled": true})
 	if def.has("border_force"):                      # rock along the two edges the core stands at: {"n": "tod", "w": "tod"}
 		def["edge_busy"] = {"n": true, "e": true, "s": true, "w": true}
 		S().Borders.for_site(def, String(map_id).hash() & 0x7fffffff, S().biome(c))
+
+static func _rock_only(def: Dictionary, map_id: String) -> void:
+	## A map that does not grow, but has rock along its rear edges (Talsperre Kaltwasser). "border_gap": {"n": [from, to]} = no rock there:
+	## the wall of the dam stands in its place, and nothing takes root behind it.
+	var c := {"region": String(def.get("region", "")), "biome": String(def.get("biome", "")), "name": String(def.get("name", ""))}
+	def["edge_busy"] = {"n": true, "e": true, "s": true, "w": true}
+	S().Borders.for_site(def, String(map_id).hash() & 0x7fffffff, S().biome(c))
+	var gap: Dictionary = def.get("border_gap", {})
+	for e in gap:
+		var a := int(gap[e][0])
+		var b := int(gap[e][1])
+		var keep: Array = []
+		for p in def["props"]:
+			var q := int(p["x"]) if e == "n" or e == "s" else int(p["y"])
+			if not (String(p.get("id", "")).begins_with("bd_" + String(e)) and q >= a and q < b): keep.append(p)
+		def["props"] = keep
+		if def.has("border"): def["border"]["rects"].append([a, -24, b - a, 24] if e == "n" else [-24, a, 24, b - a])
 
 static func for_saved(def: Dictionary) -> void:
 	## A small place out of an older save: it grows to the south and east, so everything the save knows stays where it is.

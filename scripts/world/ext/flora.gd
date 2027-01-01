@@ -45,6 +45,8 @@ const DEFAULT_BIOME := {
 var map: MapView
 var active := false                # false on indoor maps: nothing was built
 var _tide: Array = []              # the rows of a shore the sea covers
+var _air := false                       # the front edges of the map lie in the air (ext/dam.gd, "deep")
+var _clear: Array = []                  # edges without haze
 var _rock: Array = []              # Rect2i beyond the edge where a border wall stands (scripts/systems/borders.gd): no tree grows out of the rock
 var biome_id := ""
 var biome: Dictionary = {}
@@ -359,6 +361,10 @@ func floor_at(x: int, y: int) -> String:
 
 func _build_ext_floor() -> void:
 	_tide = (map.def.get("tide", {}) as Dictionary).get("rows", [])
+	var dam: Dictionary = map.def.get("dam", {})
+	_air = dam.has("deep")
+	_clear = ["e", "s"] if _air else dam.get("no_haze", [])
+	var bare: Array = dam.get("bare", []).map(func(r): return Rect2i(int(r[0]), int(r[1]), int(r[2]), int(r[3])))
 	var w := map.w
 	var h := map.h
 	_ew = w + 2 * PAD
@@ -396,6 +402,12 @@ func _build_ext_floor() -> void:
 				_ext_ft[ey * _ew + ex] = "sand_wet"
 				continue
 			var edge := String(map.floor_type[clampi(y, 0, h - 1) * w + clampi(x, 0, w - 1)])
+			if bare.any(func(r): return (r as Rect2i).has_point(Vector2i(x, y))):       # something stands in front of it (the wall of a dam)
+				_ext_ft[ey * _ew + ex] = "concrete"
+				continue
+			if edge == "" and _air:                                    # the map ends in the air here (ext/dam.gd)
+				_ext_ft[ey * _ew + ex] = ""
+				continue
 			var ft := ""
 			if edge != "" and not MapView.HARD.has(edge):
 				if _roads.has(edge):
@@ -484,6 +496,7 @@ func _build_static() -> void:
 	_back.polygon = PackedVector2Array([c + Vector2(-far, -far), c + Vector2(far, -far), c + Vector2(far, far), c + Vector2(-far, far)])
 	_back.color = fog_color
 	_back.z_index = -30
+	_back.visible = not _air
 	_back.light_mask = 0      # A39: it lies under the ground everywhere a lamp can reach; lighting the whole screen once more for nothing was a quarter of the light cost
 	map.add_child(_back)
 	# the ground beyond the edge is drawn by MapView._build_floor together with the map's own (see ring())
@@ -497,6 +510,7 @@ func _build_static() -> void:
 		var p0 := [Vector2(-r0, -r0), Vector2(w + r0, -r0), Vector2(w + r0, h + r0), Vector2(-r0, h + r0)]
 		var p1 := [Vector2(-r1, -r1), Vector2(w + r1, -r1), Vector2(w + r1, h + r1), Vector2(-r1, h + r1)]
 		for s in 4:
+			if _clear.has(["n", "e", "s", "w"][s]): continue
 			var q := [p0[s], p0[(s + 1) % 4], p1[(s + 1) % 4], p1[s]]
 			var qa := [a0, a0, a1, a1]
 			for i in [0, 1, 2, 0, 2, 3]:

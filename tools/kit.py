@@ -147,6 +147,15 @@ for d in 'xy':
     q = lambda w, h: (w, h) if d == 'x' else (h, w)
     for n, sz, mid in (('crust', (3, 1), (1.5, .5)), ('tun', (3, 3), (0, 0)), ('feast', (6, 1), (0, 0)), ('bench', (3, 1), (0, 0)), ('wheel', (4, 3), (0, 0)), ('pump', (3, 1), (.1, 0)), ('main', (4, 1), (2, 0)), ('flush', (5, 1), (0, 0)), ('loco', (7, 3), (-1, 0)), ('shrine', (2, 1), (0, 0)),
                        ('skulls', (3, 1), (1.5, .3)), ('punt', (4, 1), (0, 0)), ('separator', (3, 2), (0, 0)), ('brickup', (2, 1), (0, 0)), ('brickup_open', (2, 1), (0, 0)), ('casks', (3, 1), (0, 0))): SINGLE['dr_%s_%s' % (n, d)] = dict(size=q(*sz), mid=q(*mid), down=0)
+# ---- Talsperre Kaltwasser (tools/art_talsperre.py). ts_dn_*, ts_up_* and ts_crag_* are drawn by scripts/world/ext/dam.gd, which sets them by the origin of the model
+for n in ('dn_a', 'dn_b', 'dn_g', 'dn_d', 'crag_x', 'crag_y'): SINGLE['ts_' + n] = dict(size=(1, 1), mid=(0, 0), down=0, fade=(-11, -23.5))
+for n in ('up_a', 'up_b', 'up_g', 'up_d'): SINGLE['ts_' + n] = dict(size=(1, 1), mid=(0, 0), down=0, fade=(13, 17.5))
+for d in 'xy':
+    q = lambda w, h: (w, h) if d == 'x' else (h, w)
+    for n, sz, mid in (('par', (4, 1), (0, 0)), ('par_b', (4, 1), (0, 0)), ('lamp', (1, 1), (0, 0)), ('tower', (5, 4), (0, 0)), ('cabin', (3, 2), (0, 0)), ('trafo', (4, 2), (0, 0)), ('bars', (6, 1), (0, 0)), ('pylon', (4, 4), (0, 0)), ('desk', (5, 1), (0, 0)), ('mimic', (6, 1), (0, .4)),
+                       ('phone', (1, 1), (0, .4)), ('valve', (4, 2), (0, 0)), ('notch', (3, 1), (0, 0)), ('candles', (3, 2), (0, 0)), ('drown_a', (6, 5), (0, 0)), ('drown_b', (6, 4), (0, 0)), ('drown_c', (6, 4), (0, 0))): SINGLE['ts_%s_%s' % (n, d)] = dict(size=q(*sz), mid=q(*mid), down=0)
+SINGLE.update(ts_control=dict(size=(14, 8), mid=(0, .1), down=0), ts_cable=dict(size=(8, 6), mid=(0, 0), down=0), ts_power=dict(size=(25, 9), mid=(0, .1), down=0), ts_gen=dict(size=(5, 5), mid=(0, 0), down=0), ts_gen_off=dict(size=(5, 5), mid=(0, 0), down=0), ts_plumb=dict(size=(2, 1), mid=(0, 0), down=0),
+              ts_church_top=dict(size=(5, 5), mid=(0, 0), down=0), ts_church=dict(size=(5, 5), mid=(0, 0), down=0), ts_tunnel=dict(size=(18, 3), mid=(0, -.3), down=0), **{'ts_num_%d' % i: (0, 0) for i in (1, 2, 3, 4)}, **{'ts_pledge_' + c: (0, 0) for c in ('red', 'blue', 'yellow')})
 def thinned(im, j, a, b):
     """a picture that thins out between the heights a and b (metres): the trunk of a fir that goes on above what one sees, or down into the haze"""
     A = np.asarray(im).copy(); h = (j['anchor'][1] - np.arange(A.shape[0])) / (58.8 * j['s']); k = np.clip((b - h) / (b - a), 0, 1); k = k * k * (3 - 2 * k); A[..., 3] = (A[..., 3] * k[:, None]).astype(np.uint8); im = Image.fromarray(A, 'RGBA'); t = im.getchannel('A').point(lambda v: 255 if v > 3 else 0).getbbox()

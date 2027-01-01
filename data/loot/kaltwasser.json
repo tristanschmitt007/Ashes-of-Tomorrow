@@ -1,0 +1,240 @@
+{
+ "kw_house": {
+  "rolls": [
+   2,
+   4
+  ],
+  "items": [
+   [
+    "@pool_junk",
+    3
+   ],
+   [
+    "@pool_food",
+    2.5
+   ],
+   [
+    "@pool_drink",
+    1.5
+   ],
+   [
+    "@pool_coins_small",
+    2
+   ],
+   [
+    "@pool_books",
+    1
+   ],
+   [
+    "@pool_materials",
+    1.5
+   ]
+  ],
+  "always": []
+ },
+ "kw_gear": {
+  "rolls": [
+   2,
+   4
+  ],
+  "items": [
+   [
+    "@pool_components",
+    3
+   ],
+   [
+    "@pool_tools",
+    3
+   ],
+   [
+    "@pool_materials",
+    2.5
+   ],
+   [
+    "scrap_metal",
+    2
+   ],
+   [
+    "gears",
+    2
+   ],
+   [
+    "electronics",
+    1
+   ]
+  ],
+  "always": []
+ },
+ "kw_army": {
+  "rolls": [
+   2,
+   3
+  ],
+  "items": [
+   [
+    "@pool_ammo_mil",
+    5
+   ],
+   [
+    "@pool_weapons_mil",
+    0.6
+   ],
+   [
+    "@pool_explosives",
+    0.8
+   ]
+  ],
+  "always": []
+ },
+ "kw_army2": {
+  "rolls": [
+   2,
+   4
+  ],
+  "items": [
+   [
+    "@pool_food",
+    4
+   ],
+   [
+    "@pool_meds",
+    1.5
+   ],
+   [
+    "@pool_drink",
+    1
+   ]
+  ],
+  "always": []
+ },
+ "kw_cache": {
+  "rolls": [
+   3,
+   4
+  ],
+  "items": [
+   [
+    "@pool_ammo",
+    3
+   ],
+   [
+    "@pool_weapons_civ",
+    1.2
+   ],
+   [
+    "@pool_meds",
+    2
+   ],
+   [
+    "@pool_coins",
+    2
+   ],
+   [
+    "@pool_armor",
+    1
+   ]
+  ],
+  "always": []
+ },
+ "kw_mud": {
+  "rolls": [
+   2,
+   4
+  ],
+  "items": [
+   [
+    "@pool_valuables",
+    3.5
+   ],
+   [
+    "@pool_coins",
+    2.5
+   ],
+   [
+    "@pool_junk",
+    2
+   ],
+   [
+    "@pool_components",
+    1
+   ]
+  ],
+  "always": []
+ },
+ "kw_bread": {
+  "rolls": [
+   2,
+   3
+  ],
+  "items": [
+   [
+    "bread",
+    4
+   ],
+   [
+    "@pool_food",
+    1
+   ]
+  ],
+  "always": []
+ },
+ "kw_deep": {
+  "rolls": [
+   3,
+   4
+  ],
+  "items": [
+   [
+    "@pool_valuables",
+    2
+   ],
+   [
+    "@pool_ammo",
+    3
+   ],
+   [
+    "@pool_components",
+    2
+   ],
+   [
+    "@pool_tools",
+    2
+   ],
+   [
+    "@pool_coins",
+    2
+   ],
+   [
+    "@pool_weapons_civ",
+    1
+   ]
+  ],
+  "always": []
+ },
+ "kw_fish": {
+  "rolls": [
+   3,
+   5
+  ],
+  "items": [
+   [
+    "kw_char",
+    4
+   ],
+   [
+    "rope",
+    1
+   ],
+   [
+    "@pool_food",
+    1
+   ]
+  ],
+  "always": [
+   [
+    "kw_char",
+    5
+   ]
+  ]
+ }
+}

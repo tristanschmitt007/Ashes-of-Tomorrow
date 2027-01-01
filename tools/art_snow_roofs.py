@@ -26,6 +26,12 @@ TOPS = {
     'tb_shack_4x5': [[(24.0, 43.3), (52.1, 23.7), (68.8, 16.8), (96.5, 44.3), (75.0, 54.6), (62.5, 63.1), (44.2, 65.0)], [(6.2, 46.1), (52.1, 21.5), (68.8, 16.8), (25.0, 42.9)]],
     'tb_shop_9x9': [[(18.3, 43.0), (64.6, 16.7), (83.3, 34.2), (34.4, 59.4)], [(2.1, 43.4), (49.0, 17.3), (64.6, 16.7), (20.8, 41.9)], [(40.6, 58.3), (81.2, 37.5), (97.3, 46.9), (54.2, 70.4)]],
     'tb_station_13x16': [[(3.1, 45.6), (54.6, 5.3), (75.0, 19.3), (39.6, 41.8), (50.0, 47.1), (66.2, 58.2), (55.2, 66.1), (33.3, 54.4), (24.0, 58.2), (8.3, 52.9)]],
+    # the log cabins of Gruenwehr, a house of the city kit and the boat house of Wrackhafen, as they stand at Talsperre Kaltwasser
+    'gw_cab_a_s_10x10': [[(21.0, 0.0), (78.5, 37.5), (57.0, 83.5), (1.0, 47.5)], [(78.5, 37.0), (100, 54.0), (98.0, 55.0), (77.5, 39.0)]],
+    'gw_cab_b_s_10x10': [[(21.0, 0.5), (79.0, 36.5), (57.5, 83.0), (0.0, 49.0)], [(79.0, 36.0), (100, 57.0), (98.0, 58.0), (78.0, 38.0)]],
+    'gw_cab_c_s_14x10': [[(20.0, 0.5), (81.5, 45.0), (62.0, 84.0), (0.0, 42.5)], [(81.5, 44.5), (100, 57.0), (98.0, 58.0), (80.5, 46.5)]],
+    'k_alder_s_16x12': [[(40.5, 1.0), (64.5, 25.0), (99.5, 39.5), (63.5, 65.0), (31.0, 53.0), (3.5, 27.0)]],
+    'wh_tar_s_14x10': [[(3.0, 24.0), (6.0, 14.0), (17.0, 3.0), (30.0, 1.0), (46.0, 6.0), (62.0, 14.0), (75.0, 27.0), (84.0, 42.0), (87.0, 52.0), (84.0, 63.5), (72.0, 63.0), (50.0, 57.0), (30.0, 46.0), (12.0, 33.0)]],
 }
 
 def mask(name, size):
@@ -37,7 +43,7 @@ def mask(name, size):
 if __name__ == '__main__':
     sheet = []
     for name in TOPS:
-        src = Image.open(os.path.join(D, name + '.png')); m = mask(name, src.size); m.save(os.path.join(D, name + '_top.png'), optimize=True)
+        p = os.path.join(D, name); src = Image.open(p + ('.png' if os.path.exists(p + '.png') else '.webp')); m = mask(name, src.size); m.save(os.path.join(D, name + '_top.png'), optimize=True)
         s = 390 / max(src.size); a = src.convert('RGBA').resize((int(src.width * s), int(src.height * s)))
         red = Image.new('RGBA', a.size, (255, 255, 255, 0)); red.putalpha(m.resize(a.size).point(lambda v: int(v * .75))); bg = Image.new('RGBA', a.size, (60, 70, 80, 255)); bg.alpha_composite(a); bg.alpha_composite(red); sheet.append(bg)
     if '--check' in sys.argv:

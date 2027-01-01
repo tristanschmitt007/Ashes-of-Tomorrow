@@ -58,6 +58,9 @@ var _fall_of := {}                      # the entry the sheet is showing right n
 var _veil_of := {}
 var _wet_node: MeshInstance2D
 var _snow_node: MeshInstance2D
+var _cover: Image                       # what the two sheets of wet and snow read: r = open and dry ground, g = puddles, b = paved
+var _cover_tex: ImageTexture
+var _ring := 0
 var _mask: PackedByteArray              # per tile of the map: 1 = under the open sky
 var _pool: PackedByteArray              # per tile of the map: 1 = soil that takes a print when wet
 var _wet_s := 0.0                       # what is drawn, a little behind `wet` and `snow`
@@ -242,12 +245,30 @@ func _build_ground() -> void:
 			data[o + 1] = int(255.0 * float(POOL.get(ft, 0.3 if dry else 0.0)))
 			data[o + 2] = 255 if PAVED.has(ft) else 0
 			if on and dry and _mask[ty * map.w + tx] == 1 and data[o + 1] >= 100 and not PAVED.has(ft) and not NOBLE.has(ft): _pool[ty * map.w + tx] = 1
-	var tex := ImageTexture.create_from_image(Image.create_from_data(gw, gh, false, Image.FORMAT_RGB8, data))
+	_cover = Image.create_from_data(gw, gh, false, Image.FORMAT_RGB8, data)
+	_cover_tex = ImageTexture.create_from_image(_cover)
+	_ring = ring
+	var tex := _cover_tex
 	_wet_node = _ground_sheet("sky_wet", tex, ring, gw, gh, -19)
 	var look := {"shallow": Color(0.115, 0.105, 0.085), "deep": Color(0.045, 0.05, 0.052), "sky": Color(0.47, 0.51, 0.55), "murk": 0.60, "mirror": 0.40, "scum": 0.0, "speed": 0.6}
 	for k in look: _wet_node.material.set_shader_parameter(k, look[k])
 	if cold: _snow_node = _ground_sheet("sky_snow", tex, ring, gw, gh, -9)      # over the roads and stains that are decals, under the plants
 	_ground(999.0)
+
+func no_snow(wet_at: Callable) -> void:
+	## Water that is no floor of its own but lies over one (ext/tide.gd with "still"): no snow and no puddles on it. Beyond the edge of
+	## the map it goes on as it was at the edge.
+	for y in _cover.get_height():
+		for x in _cover.get_width():
+			if wet_at.call(Vector2i(clampi(x - _ring, 0, map.w - 1), clampi(y - _ring, 0, map.h - 1))): _cover.set_pixel(x, y, Color(0, 0, 0))
+	_cover_tex.update(_cover)
+
+func bare(rects: Array) -> void:
+	## Strips of ground that something else is drawn over, flat and standing up (ext/dam.gd): [x, y, w, h] in tiles, beyond the edge as well.
+	for r in rects:
+		for y in range(maxi(0, int(r[1]) + _ring), mini(_cover.get_height(), int(r[1]) + int(r[3]) + _ring)):
+			for x in range(maxi(0, int(r[0]) + _ring), mini(_cover.get_width(), int(r[0]) + int(r[2]) + _ring)): _cover.set_pixel(x, y, Color(0, 0, 0))
+	_cover_tex.update(_cover)
 
 func _ground_sheet(shader: String, mask_tex: Texture2D, ring: int, gw: int, gh: int, z: int) -> MeshInstance2D:
 	var m := ArrayMesh.new()
@@ -308,7 +329,7 @@ func _dress() -> void:
 	## Gives everything that stands outside a material that lets snow lie on its upper edges, and roofs one that covers them.
 	for pid in map.props:
 		var p: Dictionary = map.props[pid]
-		if p.get("node") == null or bool(p["def"].get("flat", false)): continue
+		if p.get("node") == null or bool(p["def"].get("flat", false)) or bool(p["def"].get("no_snow", false)): continue
 		var at := Vector2i(int(p["def"].get("x", 0)), int(p["def"].get("y", 0)))
 		if not map.inside(at) or open_at(at): cap_prop(p["node"], String(p["def"].get("prop", "")), float(p.get("k", 1.0)))
 	for t in map.walls:

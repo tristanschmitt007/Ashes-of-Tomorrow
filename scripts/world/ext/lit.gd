@@ -1,6 +1,6 @@
 extends Node
 ## Map extension "lit": windows with a lamp behind them. A ship or a house that somebody lives in gets "lit" on the map (a prop or a zone with a roof):
-##   "lit": {"from": 17.5, "to": 22.5, "morning": [5, 8], "if": "<condition>", "e": 1.0}     everything may be left out: {} = from dusk to dawn
+##   "lit": {"from": 17.5, "to": 22.5, "morning": [5, 8], "if": "<condition>", "e": 1.0, "tint": "#ffffff"}     everything may be left out: {} = from dusk to dawn
 ## and its picture a second one with nothing in it but the light of its panes (tools/kit_glow.py; "glow" in the manifests says which strips have any).
 ## The light is laid over the picture strip by strip, so that somebody in front of the house stays in front of it. By day it is off and costs nothing.
 const TICK := 0.5
@@ -61,6 +61,11 @@ func _light(node: Node2D, cat: String, name: String, d: Dictionary, id: String) 
 		g.add_child(s)
 	node.add_child(g)
 	g.visible = false
+	if d.has("tint"):                        # foxfire behind the same panes as a lamp, or the other way round: the picture in grey, and then the colour
+		var sh := ShaderMaterial.new()
+		sh.shader = load("res://shaders/lit_tint.gdshader")
+		sh.set_shader_parameter("tint", Color(String(d["tint"])))
+		for s in g.get_children(): s.material = sh
 	_all.append({"node": g, "def": d, "off": float(absi(hash(id)) % 100) / 100.0, "now": -1.0, "want": 0.0, "id": id})
 
 func want(L: Dictionary) -> float:

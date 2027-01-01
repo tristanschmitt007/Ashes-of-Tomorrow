@@ -1,0 +1,126 @@
+{
+ "kw_seal": {
+  "name": "Spare Seal, Gate 4",
+  "type": "quest",
+  "icon": "misc",
+  "weight": 9,
+  "value": 0,
+  "desc": "A ring of rubber and brass as wide as a cartwheel, in oiled paper. 1934. Nobody has ever signed for it."
+ },
+ "kw_key4": {
+  "name": "Black Key",
+  "type": "quest",
+  "icon": "key",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "To the gate chamber without a number. All the other keys on that ring are bright from use."
+ },
+ "kw_dye": {
+  "name": "Tin of Net Dye",
+  "type": "quest",
+  "icon": "misc",
+  "weight": 0.5,
+  "value": 0,
+  "desc": "Red. IT DOES NOT COME OFF, it says on the lid, and there's a thumbprint to prove it."
+ },
+ "kw_plate": {
+  "name": "Brass Plate: HINTERTAL",
+  "type": "quest",
+  "icon": "misc",
+  "weight": 0.2,
+  "value": 0,
+  "desc": "It's got two screw holes. Somebody unscrewed it, and then kept it in his pocket until the end."
+ },
+ "kw_doll": {
+  "name": "Doll from the Lake",
+  "type": "misc",
+  "icon": "misc",
+  "weight": 0.3,
+  "value": 90,
+  "desc": "The lake gave it back in some dry summer. Somebody has sewn a new dress for it. It's rather a good dress. It's the sort that one would go to one's aunt's for."
+ },
+ "kw_marble": {
+  "name": "Cat's-Eye Marble",
+  "type": "misc",
+  "icon": "misc",
+  "weight": 0,
+  "value": 6,
+  "desc": "Green, with a twist in it. The best one."
+ },
+ "kw_plum": {
+  "name": "Dorli's Plum Jam",
+  "type": "food",
+  "icon": "canned_food",
+  "weight": 0.4,
+  "value": 14,
+  "desc": "There's a year on the label. They're all good years, according to the label.",
+  "use": {
+   "food": 22,
+   "heal": 3,
+   "sfx": "eat"
+  }
+ },
+ "kw_char": {
+  "name": "Smoked Char",
+  "type": "food",
+  "icon": "meat_dried",
+  "weight": 0.3,
+  "value": 16,
+  "desc": "Out of the deepest part of the lake. It tastes of juniper, and a little of church.",
+  "use": {
+   "food": 30,
+   "heal": 4,
+   "sfx": "eat"
+  }
+ },
+ "kw_oilskin": {
+  "name": "The Warden's Oilskin",
+  "type": "armor",
+  "icon": "coat",
+  "weight": 3.2,
+  "value": 980,
+  "rarity": "unique",
+  "fixed": true,
+  "desc": "Yellow once, now the colour of old butter. Somebody has unpicked the letters on the back. It kept the water off six people, and the lightning too. Unique: no damp, no cold and hardly any current gets through it, and people tell somebody who's wearing it things.",
+  "armor": {
+   "slot": "armor",
+   "mods": {
+    "ac": 6,
+    "dr_normal": 18,
+    "dr_electric": 60,
+    "dt_electric": 3,
+    "dr_cold": 55,
+    "dr_fire": 10,
+    "skill_persuasion": 8
+   }
+  }
+ },
+ "kw_spark": {
+  "name": "Ida",
+  "type": "weapon",
+  "icon": "t_shock_baton",
+  "weight": 2.4,
+  "value": 1450,
+  "rarity": "unique",
+  "fixed": true,
+  "desc": "The exciter of the fourth machine of Kaltwasser, mounted on an axe handle by a man who can't bear to see anything idle. She was built for eleven megawatts and has never been allowed to. Unique: she stuns what she touches, and machines stop to think.",
+  "weapon": {
+   "skill": "melee",
+   "dmg": [
+    13,
+    22
+   ],
+   "ap": 4,
+   "range": 1,
+   "crit": 8,
+   "dtype": "electric",
+   "status": "stunned",
+   "status_chance": 32,
+   "vs": {
+    "machine": 60
+   },
+   "sfx": "spark",
+   "sprite": "w_club"
+  }
+ }
+}

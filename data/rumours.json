@@ -214,6 +214,10 @@
     {"id": "av_edelweiss", "loc": "tresor_edelweiss", "text": "The very rich bought places in Tresor Edelweiß by the square metre. The door opened once from the inside, sixty years back. Somebody looked out. Then it was pulled shut again."},
     {"id": "av_stern", "loc": "sternwarte_hohenlicht", "text": "The Archive left the observatory at Hohenlicht in a hurry. The last page of the log records a new star in the east, falling slowly. And then turning."},
     {"id": "av_dam", "loc": "talsperre_kaltwasser", "text": "The turbines at Kaltwasser have never stopped. Whoever holds the control room lights three valleys. And can drown them, which comes up in negotiations."},
+    {"id": "av_dark", "loc": "talsperre_kaltwasser", "if": "not flag('kw_truth') and not flag('kw_drowned')", "text": "There are four valleys on the old school map: Steintal, Mühltal, Lärchental, and then there's a thumbprint. My grandfather said that one doesn't talk with one's mouth full. He hadn't got anything in his mouth."},
+    {"id": "av_bell", "loc": "talsperre_kaltwasser", "if": "quest('kw_bell') < 100 and not flag('kw_truth') and not flag('kw_drowned')", "text": "Since September there's been a bell ringing in the lake at Kaltwasser. *In* it. The wardens say that it's the wind. There isn't any wind down there."},
+    {"id": "av_out", "loc": "talsperre_kaltwasser", "if": "flag('kw_truth')", "text": "They've put the light out in the three valleys. On purpose! They rang each other up about it, all night, and then they put it out. My sister-in-law says that you can see your own breath by the stars. She's going back up with a shovel."},
+    {"id": "av_four", "loc": "talsperre_kaltwasser", "if": "flag('kw_drowned')", "text": "Nothing's come out of the three valleys for days. No flour, no timber. Somebody went to look. He came back and sat down, and he hasn't said anything except how *clean* it is."},
     {"id": "av_throat", "loc": "blue_throat", "text": "A whole supply convoy is frozen into the walls of the Blue Throat, drivers at the wheel. The ice gives back a truck a year. This year's is due."}]
   },
   "bohemian_ring": {
