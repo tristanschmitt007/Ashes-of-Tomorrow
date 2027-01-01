@@ -67,7 +67,7 @@ A script error prints `SCRIPT ERROR:` to the output; grep for it. A test passes 
 Only JSON-compatible values (no Objects, no Vector2; use arrays).
 
 ### Character dict (player, companions, NPCs)
-`id, name, level, xp, attrs {STR..WIL}, hp, ap, team, inv [item instances], eq {weapon, weapon2, armor, head},
+`id, name, level, xp, attrs {STR..WIL}, hp, ap, team, inv [item instances], eq {weapon, weapon2, armor, head, back},
 statuses {id: turns_or_minutes}, muts {id: {lvl, active, spec, xp}}, perks {id: rank}, traits [ids] (empty for new characters, kept for old saves), rad, sprite, portrait`.
 Player only: `skill_pts {skill: points}`, `tags [3 skills]`, `background`, `unspent_skill`, `unspent_perk`, `hunger`, `thirst`,
 `fatigue`, `gender` ("m"/"f"), `age`, `body`. NPCs: `skills {skill: value}`, `ai`, `tpl`, optional `natural` (natural weapon), `hp_max`.
@@ -1200,3 +1200,30 @@ running: `actor.gd` lets the legs keep time with the ground, so that no foot sli
 
 The sheet has the blocks `run` (26-31, shown from 4 tiles a second on) and `listen` (32-37, manifest key `"listen"`): now and then, outside a fight, the animal raises its head and turns it (`actor.gd`, `_ear`).
 `tools/film.sh out.mp4 <seconds> <sprite> "<steps>" [options of shot.sh]` films figures in the game; the steps are explained in `tests/shot.gd`, `_film`.
+
+## 41. Backpacks
+
+A backpack is an item with `"pack": {"mods": {...}}` (`data/items/backpacks.json`), worn in the slot `eq.back`. `G.slot_for`
+answers `back` for it and `Rules.sources` adds its mods while it is worn; packs inside the pack add nothing. `mods.carry`
+is required (the validator checks it), other mods are allowed (`sequence`, `skill_stealth`). Packs have no condition, no uid
+and no affixes, so equal ones stack. Their `type` is `armor`: who buys armour buys them, and the list shows them under ARMOUR.
+
+| Pack | Carry | Also | kg | Value |
+|---|---|---|---|---|
+| `pack_road`, `pack_pouch` (the start) | +5 | | 0.9 / 0.5 | 20 |
+| `pack_satchel` School Satchel | +10 | | 1.2 | 45 |
+| `pack_day` Canvas Day Pack | +15 | | 1.3 | 110 |
+| `pack_courier` Post Runner's Pack | +20 | Initiative +1 | 1.1 | 340 |
+| `pack_army` Conscript's Rucksack | +25 | | 2.6 | 360 |
+| `pack_porter` Porter's Frame | +40 | Initiative -2, Stealth -15 | 5.5 | 780 |
+| `pack_expedition` Expedition Pack | +45 | Stealth -5 | 2.9 | 1900 |
+
+They add up with the armour that carries (Scavenger's Vest +15 up to Bollwerk Assault Frame +70) and stay below the powered
+frames. `G.start_pack` gives the player what the figure shows: the man his road pack, the woman her belt pouch, once in a
+game (`player.pack0`), also to saves from before. The figure itself does not change with the pack.
+Loot: `pool_packs` (lockers, crates, dead civilians, caches), `pool_packs_mil`, `pool_packs_trade` (shops) in
+`data/loot/backpacks.json`; the general stores in Kreuzweg, Halden and at the Last Litre always have one. Icons:
+`tools/art_backpacks.py`, in the look of the pack on the man's back. Test: `tests/t_backpacks.gd`.
+
+**Too much load:** `Rules.load_pace` slows the player on foot (`pathing.gd`, `pace()`): 75% of the speed just above the limit, down
+to 45% from half as much again. Not in a fight, where steps cost the same action points. On the world map it is 60% (`Travel.walk_kmh`).

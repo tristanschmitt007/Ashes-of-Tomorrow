@@ -40,6 +40,10 @@
    [
     "flashlight",
     1
+   ],
+   [
+    "@pool_packs_trade",
+    1.5
    ]
   ],
   "always": [

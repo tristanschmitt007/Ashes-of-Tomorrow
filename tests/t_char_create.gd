@@ -332,6 +332,7 @@ func _ready() -> void:
 	var post: Dictionary = cc.derived(p) if is_instance_valid(cc) else {}
 	if post.is_empty():
 		post = {"hp": Rules.max_hp(p), "ap": Rules.max_ap(p), "carry": int(Rules.carry_cap(p)), "seq": Rules.sequence(p), "crit": int(Rules.crit_chance(p)), "sp": Rules.skill_points_per_level(p)}
+	post["carry"] = int(post["carry"]) - 5      # the form shows the body alone; the pack on the back (G.start_pack) adds 5 kg
 	ok(post == pre, "derived values shown on the form are the real ones (form %s, game %s)" % [str(pre), str(post)])
 	ok(int(p.get("hp", 0)) == Rules.max_hp(p), "the player starts at full health")
 	var skills_ok := true

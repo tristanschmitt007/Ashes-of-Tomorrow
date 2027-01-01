@@ -441,6 +441,8 @@ def check_items(db, exprs):
                 err("items", f, i, "weapon.status '%s' is not a status id" % w.get("status"))
         if "armor" in d and D(d["armor"]).get("slot", "armor") not in ("armor", "head"):
             err("items", f, i, "armor.slot must be 'armor' or 'head'")
+        if "pack" in d and ("armor" in d or "weapon" in d or not D(D(d["pack"]).get("mods")).get("carry", 0) > 0):
+            err("items", f, i, "a pack needs mods.carry > 0 and is neither armor nor weapon")
         u = d.get("use")
         if isinstance(u, dict):
             for s in A(u.get("cure")):
@@ -1617,6 +1619,8 @@ def check_mods(db, exprs):
     for i, d in db.items.items():
         if "armor" in d:
             block(sfile("items", i), i, d["armor"], "armor.")
+        if "pack" in d:
+            block(sfile("items", i), i, d["pack"], "pack.")
     wflags = set(re.findall(r"flags\", \[\]\)\.has\(\"(\w+)\"\)", txt)) | set(re.findall(r"\"flags\"\]\.has\(\"(\w+)\"\)", txt))
     for i, d in list(db.items.items()) + [(a, {"weapon": x.get("natural")}) for a, x in db.actors.items() if x.get("natural")]:
         for k in A(D(d.get("weapon")).get("flags")):

@@ -264,7 +264,7 @@ func _build_status() -> Control:
 	c2.add_child(_kv("Critical chance", "%s%%" % num(Rules.crit_chance(p)), "Base chance of a critical hit, before weapon and body-part bonuses. From Luck."))
 	var cw := Rules.inv_weight(p)
 	var cc := Rules.carry_cap(p)
-	c2.add_child(_kv("Carry weight", "%.1f / %.0f kg" % [cw, cc], "What you carry and what you can carry. From Strength.", UI.RED if cw > cc else UI.GREEN))
+	c2.add_child(_kv("Carry weight", "%.1f / %.0f kg" % [cw, cc], "What you carry and what you can carry. From Strength and what you wear on your back. Above it you are slow, on foot and on the world map.", UI.RED if cw > cc else UI.GREEN))
 	c2.add_child(_kv("Sight range", "%d" % Rules.sight(p), "How far you notice things, in steps."))
 	c2.add_child(_kv("Skill points per level", "%d" % Rules.skill_points_per_level(p), "8 plus twice your Intelligence."))
 	c2.add_child(_kv("Mutation stability", "%d   slots %d / %d" % [Rules.stability(p), Rules.active_muts(p), Rules.mut_slots(p)], "How well your body holds its active mutations together."))
