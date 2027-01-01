@@ -1,6 +1,6 @@
 # Mutations
 
-Content and balance of the 24 mutations (agent A09, on the system built by A08). The rules live in
+Content and balance of the 25 mutations (agent A09, on the system built by A08). The rules live in
 `scripts/systems/mutations.gd` (its header documents the data schema), the content in `data/mutations.json`,
 `data/items/mutagens.json`, `data/statuses/mutations.json` and `data/loot/mutagens.json`. The whole game can be
 finished without a single mutation; nothing here is required anywhere.
@@ -12,11 +12,12 @@ clinic) and `tests/t_mutations.gd` (A08, the system). Run one with
 ## Rules in short
 
 - **Slots.** Two mutations can be awake at the start, four at most: +1 when the first mutation is fully grown,
-  +1 from the perk Wider Vessel (level 10, Willpower 7, needs Mutation Specialist) or the trait Ash-Touched.
+  +1 from the perk Wider Vessel (level 10, Willpower 7, needs Mutation Specialist) or the trait Ash-Touched (only
+  in saves from before the starting mutations).
   A mutation you carry but have no slot for sleeps; waking one takes an hour.
 - **Stages.** Every mutation has three stages and grows through use (100 and 300 growth). Growth is not a choice,
   so a stage never makes the drawback worse and never buys it off: the drawback is the same number at all three
-  stages (tested for all 24).
+  stages (tested for all 25).
 - **Final shapes.** At stage 3 you choose one of two shapes, once. One of them deepens the gift, usually at a price;
   at most one of them softens the drawback (tested), and it never removes the cost entirely except for Ironhide's
   Supple Plate, which pays with 10 points of the resistance itself.
@@ -39,6 +40,7 @@ clinic) and `tests/t_mutations.gd` (A08, the system). Run one with
 
 | Source | Detail |
 |---|---|
+| Character creation | Up to two of the eight marked `"start": true` in the data, at stage 1 and awake: Tendon Coil, Nightglass Eyes, Scent Reader, Gill Lungs, Filter Blood, Cold Heart, Bone Bloom, Static Veil. The strong ones (and everything mental) have to be found. They replaced the starting traits (`scripts/ui/char_create.gd`). |
 | Radiation | Crossing 200 / 400 / 600 / 800 rads offers a random mutation with a 35 / 50 / 65 / 80% chance (weights: `rad` in the tables below; the mental ones are rare). |
 | Mutagen vials | `mutagen_raw` (any category), `mutagen_physical`, `_sensory`, `_survival`, `_regeneration`, `_bioelectric`, `_mental`. Using one offers a mutation of that category. 240 to 460 tokens. |
 | Loot (share of rolls with a vial, 400 rolls each, seed fixed) | laboratory container 6.8%, lab-themed dungeon cache 9.2%, cave cache 2.2%, tier 4 cache 11.0%, tier 5 cache 21.5%, brute shaman 6.8%, Brute Field shaman's bundle 9.8%. Never in crates, lockers, desks, kitchens, civilian corpses or raider drops (tested). |
@@ -59,7 +61,7 @@ A surgeon cuts a mutation out for good: 150 tokens plus 100 for every stage, two
 ## Design notes
 
 - Every mutation follows the brief: one clear gift, one drawback that is a number in the rules. `p_costs` in the
-  test reads the drawback of all 24 on a real character at every stage and with both final shapes, and measures
+  test reads the drawback of all 25 on a real character at every stage and with both final shapes, and measures
   the six damage weaknesses on real hits (a hit of 20 becomes about 27; 29.7 for Choir Link's +40%).
 - Changes to A08's first data pass that alter numbers: Hollow Bones stage 3 gives +1 action point and +1 more in
   the first round only (was +2 always: twice the level 8 perk Restless); Rapid Knit knits 5 / 5 / 6% (was 5 / 6 / 8%)
@@ -155,7 +157,7 @@ What the numbers support, and what they do not:
   each of them locks out. If Rapid Knit should also be a trade-off inside long fights, it needs a rule change in
   `scripts/systems/mutations.gd` (for example: 5% of the health you are missing, or no knitting in a round in
   which you were hit), not another number.
-- The cost of every single mutation is proven separately on the rules (`p_costs`, all 24, every stage, both
+- The cost of every single mutation is proven separately on the rules (`p_costs`, all 25, every stage, both
   shapes).
 
 The default test run uses 20 fights per cell (2400 fights, about 45 seconds) and asserts the robust parts of the
@@ -353,6 +355,7 @@ grow past seven.
 | Ability | Dive (3 AP, cooldown 2): Standing at the water's edge: swim under the surface to any free shore hex the water reaches. |
 | Final shape: Deep Diver (`deep_diver`) | You stop thinking of the surface as home. +6 hexes of water, and outside a fight you come up unseen, already sneaking. |
 | Final shape: Moist Skin (`moist_skin`) | Your skin holds water. Dry heat no longer troubles you unless you are already thirsty. |
+| Synergy: Pond Life (with Sump Gut) | You drink where you dive: thirst grows 10% slower, Survival +5. |
 | Synergy: Brackish (with Filter Blood) | You can live on water nothing else would touch: thirst grows 20% slower, +5% poison resistance. |
 | Incompatible | none |
 | Grows | Grows with every dive and every hex swum. |
@@ -376,6 +379,26 @@ grow past seven.
 | Synergy: Clean Restart (with Spare Heart) | The second heart starts on clean blood: you come back with 10% more health, +5 radiation resistance. |
 | Incompatible | none |
 | Grows | Grows when poison is in you, and slowly with time. |
+| Radiation weight | 1 |
+
+### Sump Gut (`sump_gut`)
+
+| | |
+|---|---|
+| Advantage | Drink dirty water without illness or radiation, from a bottle or straight from any shore; later even glowing water, and foul water heals |
+| Drawback | Clean drinks quench only half as much |
+| Instability | 8 (+5 per stage above the first) |
+| Visible | No |
+| Offer text | "You have been looking at a puddle for some time now. It looks back like supper." |
+| Stage 1 | Ditch stomach. Dirty water and rainwater are harmless. Glowing water cannot make you ill and leaves half its radiation. |
+| Stage 2 | House guest. Glowing water is harmless too. Foul water quenches 25% more. |
+| Stage 3 | Sump. Foul water quenches 50% more, and every drink of it heals 5 health. |
+| Ability | Drink (outside fights, cooldown 10): Standing at the water's edge: kneel down and drink your fill, whatever is in it. |
+| Final shape: Pond Soup (`pond_soup`) | Foul water also takes the edge off your hunger. Clean drinks quench another 20% less. |
+| Final shape: Two Taps (`two_taps`) | Clean drinks quench only 15% less. |
+| Synergy: Pond Life (with Gill Lungs) | You drink where you dive: thirst grows 10% slower, Survival +5. |
+| Incompatible | none |
+| Grows | Grows with every drink of foul water, as long as you are thirsty. |
 | Radiation weight | 1 |
 
 ### Sunskin (`sunskin`)

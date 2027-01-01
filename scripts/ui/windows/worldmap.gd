@@ -369,6 +369,7 @@ func _ration(kind: String):
 		var d: Dictionary = DB.item(it["id"])
 		if d.get("type", "") != kind: continue
 		var u: Dictionary = d.get("use", {})
+		if kind == "drink": u = G.Mut.drink_use(G.player, String(it["id"]), u)      # Sump Gut prefers the dirty bottle
 		if float(u.get(key, 0)) <= 0.0: continue
 		var sc := float(u.get(key, 0)) - float(u.get("rad", 0)) * 2.0 - (40.0 if u.has("status") else 0.0)
 		if sc > best_s:

@@ -25,7 +25,7 @@ Three limits stand over everything below:
 | Item | Status | Notes |
 |---|---|---|
 | Main menu, settings, save and load | Done | quicksave, autosave on entering a place, twelve named slots; no saving in a fight |
-| Character creation | Done | eight attributes, traits, tagged skills, backgrounds |
+| Character creation | Done | eight attributes, up to two starting mutations, tagged skills, backgrounds |
 | Movement and camera | Done | click to walk, run, walk and sneak, terrain costs, path preview, zoom, free camera |
 | Inventory, equipment, barter, crafting | Done | 488 items, 119 recipes, random perks on rare finds |
 | Combat | Done | turns on a hex grid, action points, aimed shots, the FOCUS mode, non-lethal blows |
@@ -49,7 +49,7 @@ Three limits stand over everything below:
 
 | Item | Status | Notes |
 |---|---|---|
-| 24 mutations in six categories, stages, two final forms, stability, synergies | Done | rules in `scripts/systems/mutations.gd`, content and tables in `docs/MUTATIONS.md` |
+| 25 mutations in six categories, stages, two final forms, stability, synergies | Done | rules in `scripts/systems/mutations.gd`, content and tables in `docs/MUTATIONS.md` |
 | Ability bar, mutation screen, offers that can be refused | Done | |
 | What people make of visible mutations | Done | faction standing and dialogue react |
 | Quest pages in the journal | Done | what is wanted, counters, time left, the pay (of the notice, of a promise, or the range over the endings), the place with distance and direction, a button that opens the world map there; tests `t_quests`, `t_journal` |

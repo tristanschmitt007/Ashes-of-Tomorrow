@@ -68,7 +68,7 @@ Only JSON-compatible values (no Objects, no Vector2; use arrays).
 
 ### Character dict (player, companions, NPCs)
 `id, name, level, xp, attrs {STR..WIL}, hp, ap, team, inv [item instances], eq {weapon, weapon2, armor, head},
-statuses {id: turns_or_minutes}, muts {id: {lvl, active, spec, xp}}, perks {id: rank}, traits [ids], rad, sprite, portrait`.
+statuses {id: turns_or_minutes}, muts {id: {lvl, active, spec, xp}}, perks {id: rank}, traits [ids] (empty for new characters, kept for old saves), rad, sprite, portrait`.
 Player only: `skill_pts {skill: points}`, `tags [3 skills]`, `background`, `unspent_skill`, `unspent_perk`, `hunger`, `thirst`,
 `fatigue`, `gender` ("m"/"f"), `age`, `body`. NPCs: `skills {skill: value}`, `ai`, `tpl`, optional `natural` (natural weapon), `hp_max`.
 Item instance: `{id, n}` plus for weapons and armour `cond` (0-100), `uid`, optional `rarity`, `affixes [ids]`, `ammo` (rounds loaded).
