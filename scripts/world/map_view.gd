@@ -27,6 +27,7 @@ var blocked := PackedByteArray()        # per tile: 1 = cannot stand here
 var opaque := PackedByteArray()         # per tile: 1 = blocks line of sight
 var coverg := PackedByteArray()         # per tile: cover value given by a prop
 var lake_tile := {}                     # tile -> what of a pond or lake lies there (scripts/systems/lakes.gd)
+var block_tile := {}                         # tile -> 1 (nobody sees across) | 2 (cover) for def["blocks"]
 var floor_type: Array = []
 var actors: Array = []
 var occ := {}                           # hex -> Actor
@@ -282,6 +283,16 @@ func _build_grids() -> void:
 				if not inside(t): continue
 				floor_type[ti(t)] = q["floor"]
 				blocked[ti(t)] = 1 if q["floor"] in ["", "water", "toxic_deep"] else 0
+	block_tile.clear()
+	for b in def.get("blocks", []):                    # [x, y, w, h, kind]: walls, pillars and wrecks that are part of a picture (tools/kit.py)
+		for y in range(int(b[1]), int(b[1]) + int(b[3])):
+			for x in range(int(b[0]), int(b[0]) + int(b[2])):
+				var t := Vector2i(x, y)
+				if not inside(t): continue
+				blocked[ti(t)] = 1
+				block_tile[t] = int(b[4])
+				if int(b[4]) == 1: opaque[ti(t)] = 1
+				else: coverg[ti(t)] = 40
 	lake_tile = Lakes.tiles(def)                       # ponds and lakes with modelled banks: their water and rocks
 	for t: Vector2i in lake_tile:
 		if not inside(t): continue
@@ -403,6 +414,10 @@ func _wall_mat(x: int, y: int) -> String:
 	if x >= row.length(): return ""
 	return def.get("wall_key", {}).get(row[x], "")
 
+func _back_wall(x: int, y: int) -> bool:
+	## Is there something for furniture to stand against? (scripts/systems/facing.gd)
+	return _wall_mat(x, y) != "" or int(block_tile.get(Vector2i(x, y), 0)) == 1
+
 func _is_wallish(x: int, y: int) -> bool:
 	if _wall_mat(x, y) != "": return true
 	var p = prop_tile.get(Vector2i(x, y))
@@ -462,7 +477,7 @@ func _prop_sprite_name(pd: Dictionary) -> String:
 	elif Facing.base(n) != "":
 		# furniture with a front shows it to the room: its back goes to the wall it stands at (scripts/systems/facing.gd)
 		var fb := Facing.base(n)
-		return Facing.pick(fb, 1 if fb != n else int(pd.get("r", 0)), int(pd["x"]), int(pd["y"]), man, func(tx: int, ty: int) -> bool: return _wall_mat(tx, ty) != "", String(pd.get("face", "")))
+		return Facing.pick(fb, 1 if fb != n else int(pd.get("r", 0)), int(pd["x"]), int(pd["y"]), man, _back_wall, String(pd.get("face", "")))
 	if int(pd.get("r", 0)) == 1 and man.has(n + "_r"): n += "_r"
 	return n
 
@@ -497,6 +512,7 @@ func _add_prop(pd: Dictionary) -> void:
 	var man: Dictionary = DB.manifests["props"]
 	var dflt: Dictionary = DB.props.get(String(pd.get("prop", "")), {})      # data/props.json: lamps shine, crates hold loot
 	for dk in dflt:
+		if dk == "container" and pd.has("dialogue"): continue               # what one can talk about is not rummaged through
 		if not pd.has(dk): pd[dk] = dflt[dk].duplicate(true) if dflt[dk] is Dictionary else dflt[dk]
 	for dk in ["light", "container", "station", "look"]:
 		if pd.has(dk) and pd[dk] == null: pd.erase(dk)                      # a map can switch a default off with null
@@ -520,9 +536,9 @@ func _add_prop(pd: Dictionary) -> void:
 			if pd.has("lift"): tl.y -= float(pd["lift"]) * 58.8       # an upper tier of a rock wall (scripts/systems/borders.gd)
 			if Facing.base(String(pd.get("prop", ""))) != "" and not (pd.has("state_sprite") and pd.get("used", false)):
 				# a cupboard stands against its wall, not in the middle of its tile with a gap behind it
-				var push: Vector2 = Facing.push(Facing.base(String(pd["prop"])), name, x, y, man, func(tx: int, ty: int) -> bool: return _wall_mat(tx, ty) != "")
+				var push: Vector2 = Facing.push(Facing.base(String(pd["prop"])), name, x, y, man, _back_wall)
 				tl += w2s(push.x, push.y)
-			var node := _make_sprite(tex, tl, x, y, size.x, size.y, flat, float(pd.get("zb", 0.0)), k, _sat_on(String(pd.get("prop", ""))))
+			var node := _make_sprite(tex, tl, x, y, size.x, size.y, flat, float(pd.get("zb", 0.0)), k, _sat_on(String(pd.get("prop", ""))), me)
 			if pd.has("tint"): node.modulate = Color(pd["tint"])
 			p["node"] = node
 			p["tex"] = tex
@@ -552,11 +568,13 @@ func _add_prop(pd: Dictionary) -> void:
 static func _sat_on(kind: String) -> bool:
 	return kind.begins_with("bench") or kind.begins_with("bed") and kind != "bedroll" or kind.begins_with("bunk")
 
-func _make_sprite(tex: Texture2D, tl: Vector2, x: int, y: int, sw: int, sh: int, flat := false, zb := 0.0, k := 1.0, far := false) -> CanvasItem:
+func _make_sprite(tex: Texture2D, tl: Vector2, x: int, y: int, sw: int, sh: int, flat := false, zb := 0.0, k := 1.0, far := false, me := {}) -> CanvasItem:
 	## Sprite whose image top-left is at `tl`. Big footprints are cut into vertical strips with their own
 	## depth keys so that characters in front of either visible face are drawn over the object and others behind it.
 	## far: sorted by the edge away from the camera, for what people sit and lie on: they are drawn over all of it.
-	if flat or (sw == 1 and sh == 1):
+	## me (manifest entry) may say it better: "edge" [x, y] = where the near faces really are, "base" = for every 24 px the
+	## lowest row with something in it, for pictures of several things (tools/kit.py).
+	if flat or (sw == 1 and sh == 1 and not me.has("base")):
 		var s := Sprite2D.new()
 		s.centered = false
 		s.texture = tex
@@ -570,12 +588,16 @@ func _make_sprite(tex: Texture2D, tl: Vector2, x: int, y: int, sw: int, sh: int,
 	stream.put(g, x, y, Rect2(tl, tex.get_size() / k), false)
 	var tw := int(tex.get_width() / k)      # logical size; k = texture pixels per logical pixel
 	var th := int(tex.get_height() / k)
-	var d0 := float(x + sw - y - sh)
+	var ex := x + float(me["edge"][0]) if me.has("edge") else float(x + sw)
+	var ey := y + float(me["edge"][1]) if me.has("edge") else float(y + sh)
+	var base: Array = me.get("base", [])
+	var d0 := ex - ey
 	var px := 0
 	while px < tw:
 		var wd := mini(24, tw - px)
 		var d := (tl.x + px + wd * 0.5) / 48.0
-		var key := 24.0 * ((2.0 * (x + sw) - d) if d >= d0 else (2.0 * (y + sh) + d)) - 3.0 + zb
+		var key := 24.0 * ((2.0 * ex - d) if d >= d0 else (2.0 * ey + d)) - 3.0 + zb
+		if px / 24 < base.size(): key = tl.y + float(base[px / 24]) - 3.0 + zb
 		if far: key = minf(24.0 * ((2.0 * y + d) if d >= float(x - y) else (2.0 * x - d)), 24.0 * (x + y + (sw + sh) * 0.5) - 1.0) + zb
 		var s := Sprite2D.new()
 		s.centered = false

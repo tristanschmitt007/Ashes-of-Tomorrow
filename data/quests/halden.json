@@ -1,0 +1,281 @@
+{
+ "hd_short": {
+  "name": "Short Measure",
+  "cat": "side",
+  "giver": "Major Jonas Wieland",
+  "loc": "bastion_halden",
+  "pay": "150 tokens",
+  "desc": "Every sack weighs ten kilos, and at the end of the month two tons are missing. The Director of Supply would like to know it before the Director of Census does.",
+  "stages": {
+   "10": {
+    "log": "Ten kilos leave the mountain, ten kilos cross the scale in the Issue Hall of Bastion Halden, and every month two tons are gone. Major Wieland cannot ask Colonel Brenner, because then it would be written down, and there is only one punishment for bread. I am to find the hole quietly. The ledger lies on his desk. The scale stands at the back by the sacks.",
+    "obj": "Find out where the missing bread goes: the ledger, the scale",
+    "mark": [
+     {
+      "prop": "hd_scale",
+      "on": "bastion_halden"
+     },
+     {
+      "prop": "hd_ledger",
+      "on": "bastion_halden"
+     }
+    ]
+   },
+   "20": {
+    "log": "Half a kilo of lead, filed to fit, under the pan of the ration scale. Anselm Grote, the scale clerk, asked me not to drop it, because it makes a noise.",
+    "obj": "Speak to Clerk Grote at the scale",
+    "xp": 80,
+    "mark": [
+     {
+      "actor": "hd_grote",
+      "on": "bastion_halden"
+     }
+    ]
+   },
+   "30": {
+    "log": "Grote takes a slice as thick as a pencil from everybody in Halden, himself included, and carries it out through the drain at night, to the people who sit in front of the gate and are in nobody's count. Two of them had starved in a night. Now I have to tell the Major something.",
+    "obj": "Tell Major Wieland something",
+    "xp": 60,
+    "mark": [
+     {
+      "actor": "hd_wieland",
+      "on": "bastion_halden"
+     }
+    ]
+   },
+   "100": {
+    "log": "I told the Major. Anselm Grote's number was taken away, and then the gate was opened for him. Nobody laid a hand on him. The scale is exact again. Outside the wall they wait for a man with two milk cans.",
+    "xp": 250,
+    "done": true,
+    "do": [
+     "give('coin', 150)",
+     "rep_add('directorate', 6)",
+     "karma_add(-4)",
+     "remove_actor('hd_grote')"
+    ]
+   },
+   "110": {
+    "log": "The spring had stretched, I said, and the Major wrote it down. Clerk Grote still has his number. The scale has a new spring and weighs correctly, and so there is nothing left over for anybody.",
+    "xp": 300,
+    "done": true,
+    "do": [
+     "give('coin', 150)",
+     "rep_add('directorate', 3)",
+     "karma_add(1)"
+    ]
+   },
+   "120": {
+    "log": "Wastage, external: two and a half per cent. Major Wieland has ruled a new column into the ledger of the Iron Directorate, with a 43 at the top. At six in the evening a pot is carried out through the Count Gate, with spoons. Anselm Grote has to carry it. That is his punishment.",
+    "xp": 450,
+    "done": true,
+    "do": [
+     "give('coin', 150)",
+     "rep_add('directorate', 5)",
+     "karma_add(6)",
+     "deed('charity')",
+     "set_flag('hd_soup')"
+    ]
+   },
+   "130": {
+    "log": "I told the Major that the spring had stretched, and I did not do it for nothing. I have Anselm Grote's watch and his wedding ring. Nineteen grams, he said.",
+    "xp": 180,
+    "done": true,
+    "do": [
+     "karma_add(-6)",
+     "give('coin', 150)"
+    ]
+   }
+  }
+ },
+ "hd_well": {
+  "name": "The Dry Well",
+  "cat": "side",
+  "giver": "Works Corporal Lene Dreher",
+  "loc": "bastion_halden",
+  "pay": "180 tokens",
+  "desc": "The pump under the water tower of Bastion Halden has begun to swallow. One man went down and did not come back. Another met him on the ladder.",
+  "stages": {
+   "10": {
+    "log": "Something sits in the intake basin under the water tower of Halden. The fitter Harro Petzold went down and stayed there; the man who was sent after him met him on the ladder and was told to go home. Corporal Dreher wants it out of her water. I have the key to the shaft. There is also a flushing gate on the far side of the basin, which would empty the whole of it into the storm drain. The storm drain comes out at the camp before the gate, where they fetch their water.",
+    "obj": "Climb down the intake shaft beside the water tower and get rid of what is in the basin",
+    "mark": [
+     {
+      "prop": "hd_shaft",
+      "on": "bastion_halden"
+     },
+     {
+      "actor": "hd_swallower",
+      "on": "halden_under"
+     }
+    ]
+   },
+   "30": {
+    "log": "It is dead. At the end it said \"It's all right, go home\", four times, and the last time I nearly did.",
+    "obj": "Tell Corporal Dreher that the basin is clear",
+    "xp": 150,
+    "mark": [
+     {
+      "actor": "hd_dreher",
+      "on": "bastion_halden"
+     }
+    ]
+   },
+   "40": {
+    "log": "I opened the flushing gate. The basin went out through the storm drain, and it went with the water.",
+    "obj": "Tell Corporal Dreher that the basin is clear",
+    "xp": 80,
+    "mark": [
+     {
+      "actor": "hd_dreher",
+      "on": "bastion_halden"
+     }
+    ]
+   },
+   "100": {
+    "log": "The pump of Halden runs like a sewing machine, and the water tastes of water. I told Lene Dreher about Harro.",
+    "xp": 350,
+    "done": true,
+    "do": [
+     "give('coin', 180)",
+     "rep_add('directorate', 5)",
+     "karma_add(2)"
+    ]
+   },
+   "110": {
+    "log": "The water of Halden is clean. What was in it went out by the storm drain, where other people fetch theirs.",
+    "xp": 250,
+    "done": true,
+    "do": [
+     "give('coin', 180)",
+     "rep_add('directorate', 4)"
+    ]
+   }
+  }
+ },
+ "hd_lower": {
+  "name": "Lower Down",
+  "cat": "side",
+  "giver": "Walburga Senn",
+  "loc": "bastion_halden",
+  "pay": "nothing",
+  "desc": "A boy of nine who hears with his hands was taken into the hospital of Bastion Halden for a week. Now there is no such boy.",
+  "stages": {
+   "10": {
+    "log": "Walburga Senn sits in front of the gate of Halden and darns a stocking for her grandson. Jaro hears things through the ground. The Health Directorate took him in, for a week, on a Form 9, and now the book says that there never was a Jaro. A lady doctor at the hospital had a sugar lump for him. Walburga has nothing to pay with.",
+    "obj": "Ask after Jaro at Mercy Hospital in Bastion Halden",
+    "mark": [
+     {
+      "actor": "hd_quandt",
+      "on": "bastion_halden"
+     }
+    ]
+   },
+   "20": {
+    "log": "Dr. Quandt says there is no such patient. Meanwhile the linen cart goes down in the laundry lift, and there is a strap on it with a buckle.",
+    "obj": "Find a way below the hospital: the laundry lift, or the drains",
+    "xp": 60,
+    "mark": [
+     {
+      "prop": "hd_lift",
+      "on": "bastion_halden"
+     },
+     {
+      "prop": "hd_culvert",
+      "on": "bastion_halden"
+     },
+     {
+      "actor": "hd_jaro",
+      "on": "halden_under"
+     }
+    ]
+   },
+   "30": {
+    "log": "Jaro lies in the last bed of the Lower Ward, with his palm on the floor. No surgeon has signed his form, so he is not in the book, so he is not there. He would rather be not there somewhere else. Ward Sister Kolb sits before the door.",
+    "obj": "Get Jaro past Ward Sister Kolb",
+    "xp": 120,
+    "mark": [
+     {
+      "actor": "comp_ward_sister",
+      "on": "halden_under"
+     },
+     {
+      "actor": "hd_jaro",
+      "on": "halden_under"
+     }
+    ]
+   },
+   "40": {
+    "log": "Jaro is with me. Nobody is going to miss him; officially there is nobody to miss. The drains come out beside the camp.",
+    "obj": "Bring Jaro to his grandmother in the camp before the gate",
+    "xp": 80,
+    "mark": [
+     {
+      "actor": "hd_walburga",
+      "on": "bastion_halden"
+     }
+    ]
+   },
+   "110": {
+    "log": "Walburga Senn has had a stone in her shoe since October. Jaro told her so from four steps away. Both stockings fit.",
+    "xp": 420,
+    "done": true,
+    "do": [
+     "guest_leave('hd_jaro')",
+     "karma_add(6)",
+     "deed('mercy')",
+     "set_flag('hd_jaro_home')",
+     "give('bedroll', 1)"
+    ]
+   },
+   "115": {
+    "log": "The Lower Ward of Halden was opened, and Jaro came up the stairs with the rest. Walburga Senn has had a stone in her shoe since October. He told her so.",
+    "xp": 350,
+    "done": true,
+    "do": [
+     "karma_add(3)",
+     "set_flag('hd_jaro_home')"
+    ]
+   },
+   "120": {
+    "log": "Major Wieland went down one flight of stairs, and then forty people and a boy came up it. He had signed for linen. The Lower Ward of Bastion Halden is open, and I am told that the First Director has asked for the minutes.",
+    "xp": 700,
+    "done": true,
+    "do": [
+     "rep_add('directorate', 4)",
+     "karma_add(8)",
+     "deed('mercy')",
+     "set_flag('hd_jaro_home')"
+    ]
+   }
+  }
+ },
+ "hd_count": {
+  "name": "An Hour and a Half",
+  "cat": "side",
+  "giver": "Pim Vandersloot",
+  "loc": "bastion_halden",
+  "pay": "the Seal of the Census",
+  "desc": "From five until half past six in the morning the whole watch of the Count Room is upstairs, saluting.",
+  "stages": {
+   "10": {
+    "log": "Pim Vandersloot sells ways. This one was free: at five every morning the watch carries the day's books from the Count Room up into the Census Hall, and the salute goes on until half past six. In that time nobody is below except the machines. The old mine gallery comes out behind the boiler. He says that they will miss it, and that he does not mean the soldiers.",
+    "obj": "Reach the Count Room under the Census Hall between 5:00 and 6:30, or by any other way, and take the Seal of the Census out of the machine",
+    "mark": [
+     {
+      "prop": "hd_culvert",
+      "on": "bastion_halden"
+     },
+     {
+      "prop": "hd_machine",
+      "on": "halden_under"
+     }
+    ]
+   },
+   "100": {
+    "log": "I took the Seal of the Census out of the machine that stamps the ration books of the Iron Directorate. The arm went up and stayed up. Then the whole town lifted its head.",
+    "xp": 300,
+    "done": true
+   }
+  }
+ }
+}

@@ -36,6 +36,12 @@
   "danger": 2,
   "groups": 4
  },
+ "bastion_halden": {
+  "w": 304,
+  "h": 304,
+  "danger": 2,
+  "groups": 3
+ },
  "fallen_star": {
   "w": 256,
   "h": 256,

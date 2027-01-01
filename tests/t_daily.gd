@@ -71,6 +71,7 @@ func _ready() -> void:
 	main.game = gs
 	await _test_camp()
 	await _test_own()
+	await _test_inside()
 	await _test_rain_and_arrival()
 	await _test_rain_at_night()
 	await _test_movement()
@@ -202,6 +203,41 @@ func _test_own() -> void:
 	ok(a.rest == "", "  and stays up for a while")
 	_at(3.0)
 	ok(a.rest == "lie", "  later back in bed")
+
+func _test_inside() -> void:
+	print("in a house nobody else can enter")
+	var own := [[8, "inside", 20, 11, 20, 7], [17, "stand", 8, 16, 0]]
+	var def := _field("t_daily_in", [], [{"tpl": "traveller_m", "id": "t1", "x": 15, "y": 14, "daily": own}, {"tpl": "raider_thug", "id": "r1", "x": 21, "y": 13}])
+	def["blocks"] = [[18, 5, 5, 5, 1]]
+	await _enter("t_daily_in", def, 7.0)
+	var a := _who("t1")
+	var r := _who("r1")
+	ok(a.visible and a.hex != Vector2i(20, 7), "at seven outside (%s)" % a.hex)
+	_at(7.95)
+	_at(8.1)
+	ok(a.visible and a.moving, "at eight on the way to the door")
+	_walk([a], 20.0)
+	ok(not a.visible and a.hex == Vector2i(20, 7) and a.c.get("inside", false), "  in at the door and out of sight (%s, %s)" % [a.hex, d.state(a)])
+	ok(not d._talks_now(a), "  nobody hears them talk")
+	m.combat.start(r)
+	await get_tree().process_frame
+	ok(m.in_combat and not m.combat.order.has(a), "a fight before the door is none of theirs")
+	d._process(0.5)
+	ok(not a.visible, "  and does not bring them out")
+	m.combat.stop()
+	r.hostile_now = false
+	r.c["team"] = "neutral"
+	for i in 5: await get_tree().process_frame
+	_at(16.9)
+	_at(17.05)
+	ok(a.visible and not a.c.get("inside", false), "at five out again")
+	_walk([a], 30.0)
+	ok(a.hex == Vector2i(8, 16), "  and to where they belong (%s)" % a.hex)
+	await _enter("t_daily_in2", def.duplicate(true), 12.0)
+	a = _who("t1")
+	ok(not a.visible and a.hex == Vector2i(20, 7), "who comes at noon finds them inside already")
+	_at(20.0)
+	ok(a.visible, "  and sees them come out")
 
 func _test_rain_at_night() -> void:
 	print("rain in the night")

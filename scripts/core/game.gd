@@ -66,7 +66,7 @@ func run(effects) -> void:
 
 func fmt(text: String) -> String:
 	if text.find("{") < 0: return text
-	return text.replace("{name}", player.get("name", "Wanderer")).replace("{bg}", DB.backgrounds.get(player.get("background", ""), {}).get("name", "drifter"))
+	return text.replace("{name}", player.get("name", "Wanderer")).replace("{bg}", DB.backgrounds.get(player.get("background", ""), {}).get("name", "drifter")).replace("{time}", "%d:%02d" % [(int(state["time"]) / 60) % 24, int(state["time"]) % 60])
 
 func say(text: String, kind := "info") -> void:
 	logged.emit(fmt(text), kind)
@@ -1367,8 +1367,24 @@ func shells() -> void:
 	mapview.ext["shells"] = n
 	n.attach(mapview)
 
+# Effect: zoo(): starts the hours of the Sage Zoo (scripts/world/ext/zoo.gd); in the map's "on_enter". zoo('gate', 'bison') lifts a latch.
+func zoo(what := "", arg := "") -> void:
+	if mapview == null: return
+	if not mapview.ext.has("zoo"):
+		var n: Node = load("res://scripts/world/ext/zoo.gd").new()
+		n.name = "zoo"
+		mapview.add_child(n)
+		mapview.ext["zoo"] = n
+		n.attach(mapview)
+	if what == "gate": mapview.ext["zoo"].gate(arg)
+
 # --- A38 (gameplay QA). Query: jobs_done(): how many notice board jobs the player has finished, for people who judge
 # a stranger by the boards (Colonel Brenner, data/dialogues/a38_main.json).
 func jobs_done() -> int:
 	var qs = state.get("questsys")
 	return int(qs.get("done", 0)) if qs is Dictionary else 0
+
+func only(cond: bool, effect: String, otherwise := "") -> void:
+	## An effect with a condition of its own: only(quest('a') < 20, "quest_set('a', 20)"). (An Expression knows no "if ... else".)
+	var what := effect if cond else otherwise
+	if what != "": run(what)

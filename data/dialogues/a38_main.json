@@ -4,6 +4,10 @@
   "portrait": "f_soldier",
   "start": [
    {
+    "if": "flag('hd_seal_stolen')",
+    "to": "stolen"
+   },
+   {
     "if": "quest_done('seal_census')",
     "to": "after"
    },
@@ -247,6 +251,17 @@
    },
    "after": {
     "text": "\"The instrument is out on issue,\" says Colonel Brenner. \"The machines below have stopped stamping. I have told the wards it is maintenance. I am not in the habit of telling the wards things that are not so.\"\n\nShe looks at the gate behind you, and counts it.",
+    "options": [
+     {
+      "text": "Colonel.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": "COLONEL BRENNER"
+   },
+   "stolen": {
+    "text": "The ledger is shut. You have never seen it shut.\n\n\"The instrument is not on issue,\" says Colonel Brenner. \"It is not in the Count Room. It is therefore nowhere, and I have no column for that.\" She looks at the back of your hand, where the number is, and then for a good while at your pockets.\n\n\"Four thousand, one hundred and eighteen people can prove where they were this morning. One can't.\" Her pencil has rolled to the edge of the table. She does not pick it up. \"I could have you searched. Then I would have to write down what I found, and where it was while I was sitting here.\"",
     "options": [
      {
       "text": "Colonel.",

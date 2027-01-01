@@ -1,0 +1,1204 @@
+{
+ "hd_guard": {
+  "name": "Soldier of the Wall",
+  "sprite": "tp_soldier",
+  "tint": "#9aa2ae",
+  "portrait": "m_soldier",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 65,
+   "pistols": 50,
+   "melee": 45,
+   "unarmed": 45
+  },
+  "eq": {
+   "weapon": "rifle_hunting",
+   "armor": "fa_dir_greatcoat"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    12
+   ],
+   [
+    "coin",
+    [
+     4,
+     10
+    ]
+   ]
+  ],
+  "team": "directorate",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "hd_guard",
+  "desc": "Grey coat, grey gloves, grey breath. The boots have been polished so often that they have begun to get thinner.",
+  "barks": [
+   "Keep right.",
+   "Move along, please. Or stand still, but properly.",
+   "No whistling.",
+   {
+    "if": "night()",
+    "text": "Who goes there? Oh. Go on, then."
+   },
+   {
+    "if": "quest_done('seal_census')",
+    "text": "Do you hear that? That's it, I don't either."
+   }
+  ],
+  "faction": "directorate",
+  "xp": 110
+ },
+ "hd_vaultguard": {
+  "name": "Soldier of the Count Room",
+  "sprite": "tp_soldier",
+  "tint": "#868e9c",
+  "portrait": "m_soldier",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 68,
+   "pistols": 55,
+   "melee": 50,
+   "unarmed": 50
+  },
+  "eq": {
+   "weapon": "rifle_hunting",
+   "armor": "fa_dir_greatcoat"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    12
+   ],
+   [
+    "coin",
+    [
+     4,
+     10
+    ]
+   ]
+  ],
+  "team": "hd_vault",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "hd_vaultguard",
+  "desc": "He has the night watch under the Hall, and the day watch. He moves a little when the machine does.",
+  "barks": [
+   "Four thousand and seven. Four thousand and eight.",
+   "..."
+  ],
+  "faction": "directorate",
+  "xp": 140
+ },
+ "hd_reuss": {
+  "name": "First Director Henrike Reuss",
+  "sprite": "tp_soldier",
+  "tint": "#7c8698",
+  "portrait": "f_old",
+  "level": 6,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "directorate",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "hd_reuss",
+  "desc": "Fifty-eight, small, tireless. The darn on her elbow is her own work, and regulation.",
+  "barks": [
+   "Four minutes.",
+   "Write that down, somebody."
+  ],
+  "faction": "directorate"
+ },
+ "hd_wieland": {
+  "name": "Major Jonas Wieland",
+  "sprite": "tp_soldier",
+  "tint": "#a8a294",
+  "portrait": "m_soldier",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "directorate",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "hd_wieland",
+  "desc": "Director of Supply. Shirt sleeves, pencil behind each ear, a raw turnip within reach.",
+  "barks": [
+   "Left is soap. Right is patience.",
+   "Who has my other pencil?",
+   "So many sacks by so many mouths."
+  ],
+  "faction": "directorate"
+ },
+ "hd_grote": {
+  "name": "Clerk Anselm Grote",
+  "sprite": "tp_villager_m",
+  "tint": "#b6b4b0",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "halden",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "hd_grote",
+  "desc": "Scale clerk. Ink on his cuffs, flour on his sleeves, and he puts the weights down without a sound.",
+  "barks": [
+   "Book left, bag right.",
+   "Exact, please. It has to be exact."
+  ]
+ },
+ "hd_matthes": {
+  "name": "Quartermaster Egon Matthes",
+  "sprite": "tp_merchant",
+  "tint": "#aab0b8",
+  "portrait": "m_merchant",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "halden",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "hd_matthes",
+  "desc": "General stores, second window. He believes in the price board as others believe in the saints.",
+  "barks": [
+   "Prices are on the board.",
+   "Sign here. And here. And under that."
+  ],
+  "barter": {
+   "stock": "hd_stock_general",
+   "money": [
+    140,
+    240
+   ],
+   "markup": 1.35,
+   "buys": "all",
+   "restock_days": 3
+  }
+ },
+ "hd_bohm": {
+  "name": "Armourer Ruth Bohm",
+  "sprite": "tp_villager_f",
+  "tint": "#8f979f",
+  "portrait": "f_merchant",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 60,
+   "unarmed": 35,
+   "melee": 35
+  },
+  "team": "halden",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "hd_bohm",
+  "desc": "Arms Directorate. Three fingers on the left hand and no wish to talk about it.",
+  "barks": [
+   "Muzzle down.",
+   "That's not a toy. Nothing here is a toy. I've checked."
+  ],
+  "barter": {
+   "stock": "stock_weapons",
+   "money": [
+    130,
+    220
+   ],
+   "markup": 1.45,
+   "buys": [
+    "weapon",
+    "ammo",
+    "armor",
+    "material"
+   ],
+   "restock_days": 4
+  }
+ },
+ "hd_kunze": {
+  "name": "Gisela Kunze",
+  "sprite": "tp_villager_f",
+  "tint": "#c8bca0",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "halden",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "hd_kunze",
+  "desc": "Issue stall 7. She knows the first names of her turnips.",
+  "barks": [
+   "Turnips!",
+   "Firm ones on the right.",
+   "One per book, love. I don't make it up."
+  ],
+  "barter": {
+   "stock": "stock_food",
+   "money": [
+    30,
+    70
+   ],
+   "markup": 1.2,
+   "buys": [
+    "food",
+    "drink"
+   ],
+   "restock_days": 1
+  }
+ },
+ "hd_quandt": {
+  "name": "Dr. Ilse Quandt",
+  "sprite": "tp_scientist",
+  "tint": "#dfe6ea",
+  "portrait": "f_scientist",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "medicine": 80,
+   "science": 60
+  },
+  "team": "halden",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "hd_quandt",
+  "desc": "Health Directorate. Spotless. There is a sugar lump in her pocket, and it isn't for her.",
+  "barks": [
+   "Shoes.",
+   "Next."
+  ],
+  "barter": {
+   "stock": "stock_medic",
+   "money": [
+    90,
+    160
+   ],
+   "markup": 1.35,
+   "buys": [
+    "med"
+   ],
+   "restock_days": 4
+  }
+ },
+ "hd_orderly": {
+  "name": "Orderly",
+  "sprite": "tp_villager_m",
+  "tint": "#d4dadd",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "halden",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "hd_orderly",
+  "desc": "White coat, grey face. He pushes things.",
+  "barks": [
+   "Mind the beds, they're made.",
+   "Linen. Coming through."
+  ]
+ },
+ "hd_dreher": {
+  "name": "Works Corporal Lene Dreher",
+  "sprite": "tp_villager_f",
+  "tint": "#8fa0a8",
+  "portrait": "f_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "engineering": 70,
+   "melee": 35
+  },
+  "team": "halden",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "hd_dreher",
+  "desc": "Works Directorate, water. Waders, spanner, and one ear always on the pump.",
+  "barks": [
+   "Shh.",
+   "It's swallowing again."
+  ]
+ },
+ "hd_uhl": {
+  "name": "Clerk Traute Uhl",
+  "sprite": "tp_villager_f",
+  "tint": "#a7adb6",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "halden",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "hd_uhl",
+  "desc": "Census Directorate, counter two. She has never made a blot.",
+  "barks": [
+   "Births Monday.",
+   "Next. No, *next*."
+  ]
+ },
+ "hd_pietsch": {
+  "name": "Olga Pietsch",
+  "sprite": "tp_villager_f",
+  "tint": "#cdb8a4",
+  "portrait": "f_old",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "halden",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "hd_pietsch",
+  "desc": "Cook of Canteen Number One. Her ladle is the same model as the one on the monument.",
+  "barks": [
+   "Book, bowl, spoon!",
+   "There's more. There's always more, it's water."
+  ]
+ },
+ "hd_lauterbach": {
+  "name": "Warden Lauterbach",
+  "sprite": "tp_villager_m",
+  "tint": "#9c9890",
+  "portrait": "m_old",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "halden",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "hd_lauterbach",
+  "desc": "Keeps the Guest Barracks, and a book about the guests.",
+  "barks": [
+   "Lights out at ten.",
+   "Boots *under* the bunk."
+  ]
+ },
+ "hd_krall": {
+  "name": "Drill Sergeant Udo Krall",
+  "sprite": "tp_soldier",
+  "tint": "#8b94a2",
+  "portrait": "m_soldier",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 65,
+   "pistols": 50,
+   "melee": 45,
+   "unarmed": 45
+  },
+  "eq": {
+   "weapon": "rifle_hunting",
+   "armor": "fa_dir_greatcoat"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    12
+   ],
+   [
+    "coin",
+    [
+     4,
+     10
+    ]
+   ]
+  ],
+  "team": "directorate",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "hd_krall",
+  "desc": "Thirty years of parade grounds have given him a voice like a gate. He sucks lozenges for it.",
+  "barks": [
+   "*Breathe out*, Hansen!",
+   "Again!",
+   "And *why* is that man smiling?"
+  ],
+  "faction": "directorate",
+  "xp": 110
+ },
+ "hd_conscript": {
+  "name": "Conscript",
+  "sprite": "tp_soldier",
+  "tint": "#b2b6ae",
+  "portrait": "m_soldier",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 30,
+   "unarmed": 25,
+   "melee": 25
+  },
+  "eq": {
+   "weapon": "rifle_hunting",
+   "armor": "fa_dir_greatcoat"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    5
+   ]
+  ],
+  "team": "directorate",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "hd_conscript",
+  "desc": "The coat was made for somebody else, and so were the boots.",
+  "barks": [
+   "Yes, Sergeant!",
+   "No, Sergeant!",
+   "My arm's gone to sleep.",
+   "Which one is left?"
+  ],
+  "faction": "directorate",
+  "xp": 40
+ },
+ "hd_townsman": {
+  "name": "Citizen of Halden",
+  "sprite": "tp_villager_m",
+  "tint": "#a9abae",
+  "portrait": "m_villager",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "halden",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "hd_folk",
+  "desc": "Collar buttoned, book in the breast pocket, walking on the right.",
+  "barks": [
+   "Morning. If it is.",
+   "Was that the siren? No. Pity, in a way.",
+   "Keep right."
+  ]
+ },
+ "hd_townswoman": {
+  "name": "Citizen of Halden",
+  "sprite": "tp_villager_f",
+  "tint": "#aeb0b4",
+  "portrait": "f_villager",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "halden",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "hd_folk",
+  "desc": "A grey scarf, a string bag, a number on the back of her hand that she has stopped seeing.",
+  "barks": [
+   "There was soap on Tuesday.",
+   "You have to be there before they open.",
+   "I'm not complaining. It's Wednesday."
+  ]
+ },
+ "hd_outman": {
+  "name": "One of the uncounted",
+  "sprite": "tp_villager_m",
+  "tint": "#8a7f70",
+  "portrait": "m_villager",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "hd_out",
+  "desc": "He has shaved for the gate. He shaves for it every morning.",
+  "barks": [
+   "Did they say anything? In there?",
+   "Spring, they said."
+  ]
+ },
+ "hd_outwoman": {
+  "name": "One of the uncounted",
+  "sprite": "tp_villager_f",
+  "tint": "#8f8272",
+  "portrait": "f_villager",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "hd_out",
+  "desc": "Everything she owns is on the cart, and she has tidied it.",
+  "barks": [
+   "You'll want to walk on the right.",
+   "We had a house with a number. It was a *good* number."
+  ]
+ },
+ "hd_walburga": {
+  "name": "Walburga Senn",
+  "sprite": "tp_villager_f",
+  "tint": "#9a8a80",
+  "portrait": "f_old",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "hd_walburga",
+  "desc": "Old, upright, a needle in her mouth. There is a boy's stocking on her knee.",
+  "barks": [
+   "Left one's done.",
+   "Spring."
+  ]
+ },
+ "hd_pim": {
+  "name": "Pim Vandersloot",
+  "sprite": "tp_merchant",
+  "tint": "#b89a70",
+  "portrait": "m_merchant",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "pistols": 55,
+   "stealth": 70
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "hd_pim",
+  "desc": "The only one in the camp who has brought a pillow. Scrap Kings, if anybody asks; nobody does.",
+  "barks": [
+   "Lovely wall.",
+   "I'm not waiting. It confuses them."
+  ]
+ },
+ "hd_laundress": {
+  "name": "Berta Kunz",
+  "sprite": "tp_villager_f",
+  "tint": "#b8c0c4",
+  "portrait": "f_old",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 50
+  },
+  "team": "halden",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "hd_laundress",
+  "desc": "Laundress of the Lower Ward. Forearms like a smith's, and eyes that look at the sheet.",
+  "barks": [
+   "I don't look.",
+   "Forty-one sets. Since Thursday."
+  ]
+ },
+ "hd_patient_m": {
+  "name": "Patient",
+  "sprite": "tp_hollow",
+  "tint": "#a8b098",
+  "portrait": "hollow",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "hd_patient",
+  "desc": "A nightshirt with a number. Under it, something that grew in a pattern.",
+  "barks": [
+   "Hmmm.",
+   "Is it Sunday?"
+  ]
+ },
+ "hd_patient_f": {
+  "name": "Patient",
+  "sprite": "tp_villager_f",
+  "tint": "#b9c8c4",
+  "portrait": "f_villager",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "hd_patient",
+  "desc": "A grey nightshirt. She keeps her left hand under the blanket.",
+  "barks": [
+   "Lower. Hum lower.",
+   "Shh. Somebody's on the stairs."
+  ]
+ },
+ "hd_jaro": {
+  "name": "Jaro",
+  "sprite": "tp_villager_m",
+  "tint": "#c4b49c",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "hd_jaro",
+  "desc": "Nine years old, big ears that do nothing, and hands that hear everything.",
+  "barks": [
+   "Somebody's coming. No. It's only water.",
+   "Your boot's got a nail in it."
+  ],
+  "scale": 0.72
+ },
+ "hd_swallower": {
+  "name": "What Is Being Harro",
+  "sprite": "tp_lurker",
+  "scale": 1.42,
+  "tint": "#dfe4dc",
+  "level": 7,
+  "hp_max": 118,
+  "ap_max": 10,
+  "ac_base": 10,
+  "attrs": {
+   "STR": 9,
+   "PER": 9,
+   "END": 8,
+   "AGI": 8,
+   "INT": 4,
+   "CHA": 1
+  },
+  "skills": {
+   "unarmed": 84,
+   "stealth": 80
+  },
+  "natural": {
+   "name": "Hooked Claws",
+   "dmg": [
+    11,
+    20
+   ],
+   "ap": 4,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "creature_growl",
+   "status": "poisoned",
+   "status_chance": 35
+  },
+  "mods": {
+   "bright_penalty": 10
+  },
+  "flags": [
+   "night_vision"
+  ],
+  "team": "beasts",
+  "ai": "beast",
+  "morale": 90,
+  "xp": 420,
+  "tags": [
+   "animal",
+   "beast",
+   "mutant"
+  ],
+  "sfx": {
+   "hurt": "creature_growl",
+   "die": "creature_die"
+  },
+  "loot": "wl_lurker",
+  "desc": "Long, pale and wet, with a great many elbows. Where the mouth should be it has a voice, and the voice is somebody's.",
+  "barks": [
+   "All right down there?",
+   "It's all right. Go home.",
+   "Matz? Is that you, Matz?"
+  ]
+ },
+ "hd_spawn": {
+  "name": "Basin Spawn",
+  "sprite": "tp_lurker",
+  "scale": 0.66,
+  "tint": "#cfd8d0",
+  "level": 4,
+  "hp_max": 118,
+  "ap_max": 10,
+  "ac_base": 10,
+  "attrs": {
+   "STR": 9,
+   "PER": 9,
+   "END": 8,
+   "AGI": 8,
+   "INT": 4,
+   "CHA": 1
+  },
+  "skills": {
+   "unarmed": 84,
+   "stealth": 80
+  },
+  "natural": {
+   "name": "Hooked Claws",
+   "dmg": [
+    11,
+    20
+   ],
+   "ap": 4,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "creature_growl",
+   "status": "poisoned",
+   "status_chance": 35
+  },
+  "mods": {
+   "bright_penalty": 10
+  },
+  "flags": [
+   "night_vision"
+  ],
+  "team": "beasts",
+  "ai": "beast",
+  "morale": 90,
+  "xp": 90,
+  "tags": [
+   "animal",
+   "beast",
+   "mutant"
+  ],
+  "sfx": {
+   "hurt": "creature_growl",
+   "die": "creature_die"
+  },
+  "loot": "wl_lurker",
+  "desc": "The size of a dog. It has learnt two words so far.",
+  "barks": [
+   "Matz?",
+   "right down there?"
+  ]
+ }
+}

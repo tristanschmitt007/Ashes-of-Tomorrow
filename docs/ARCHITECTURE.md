@@ -102,7 +102,9 @@ Effects: `set_flag(n, v=true)`, `add_num(n, v)`, `give(id, n=1)`, `give_random(i
 `barter(actor_id='')`, `dialogue(id)`, `start_combat(team='')`, `set_hostile(team, v=true)`, `sfx(id)`, `music(id)`, `note(text)`,
 `lore(id)`, `discover(loc_id)`, `ending(id)`, `window(name)`, `show_text(title, text)`, `spawn(tpl, x, y, team='')`,
 `kill(actor_id)`, `remove_actor(actor_id)`, `set_prop(prop_id, key, value)`, `unlock(prop_id)`, `shake(amount)`, `weather(kind)`,
-`train(skill, n)`, `perk(id)`, `mut_slot()`.
+`train(skill, n)`, `perk(id)`, `mut_slot()`, `only(condition, "effect", "otherwise")`.
+Conditions and effects are Godot expressions, which know no `a if b else c`: an effect that depends on something is written with `only()`, e.g.
+`only(quest('a') < 20, "quest_set('a', 20)")`. `{time}` in a text is the hour on the clock.
 `G.say(text, kind)` writes to the log (kinds: info, good, bad, loot, quest, xp, combat, mut, dim).
 Signals: `G.changed` (any state change, refresh your UI), `G.logged`, `G.quest_changed(id)`, `G.time_passed(minutes)`,
 `G.request(what, arg)`. If you need a new effect, append it to the section `# === extensions` at the end of
@@ -804,8 +806,9 @@ fights; fights count hexes and action points as before.
   sitting on the ground (`fire`, `warm`, `doze`), on a bench or chair (`seat`, `lean`, `talk`) or lying (`lie`);
   `Actor.get_up()` ends it, and so does every step, hit or fight. The hex somebody stands on stays theirs.
 - **A day of one's own:** `data/daily.json`, `{map: {actor: [[hour, what, x, y, more], ...]}}`; what holds until the next entry, the
-  last one over midnight. `what` is one of `post`, `stand`, `stroll`, `seat`, `fire`, `sleep`, `lie`, `work`, `guard` (the head of
-  `daily.gd` explains each). `{condition: [...], "": [...]}` gives different days by what has happened. A placement can carry
+  last one over midnight. `what` is one of `post`, `stand`, `stroll`, `seat`, `fire`, `sleep`, `lie`, `work`, `guard`, `inside` (the head of
+  `daily.gd` explains each). `[8, "inside", doorX, doorY, x, y]`: walks to the door and is gone; until the next entry nobody sees, hits or wakes them
+  (`c["inside"]`), and they come out of the same door again. `x, y` is any tile within the walls of a house the player cannot enter. `{condition: [...], "": [...]}` gives different days by what has happened. A placement can carry
   the same list as `"daily"`. `tools/validate_data.py --only daily` checks that hours rise, that a bench, bed or fire is
   where the entry says, and that nobody is sent into a wall.
 - **Everybody else** who lives within `NEAR_FIRE` hexes of a campfire (raiders, travellers, `guest`s, everybody on a wilderness map
@@ -902,3 +905,36 @@ in Kreuzweg, two at the Last Litre. Each can end two to four ways, with differen
 - **White animals:** `"pale": 0..1` in `data/actors` takes the brown out of a sheet (`shaders/pale.gdshader`), used by the White Stag.
 - **Test:** `t_longroad` (20 scenarios, about 1,900 checks) plays every job through the real dialogue window along each way it can end.
 - **To see it:** `tools/shot.sh out.png --site=heath_halt --level=last --who=lr_kranich:2,3 --day=4 --hour=12 --pre="quest_set('lr_train', 10)"`.
+
+## 27. The city kit (big houses one can walk into)
+
+Tristan's car parks, hospital, water tower, office towers and houses are .blend files with named layers. They come into the game as a *closed house* (one
+picture, drawn as the roof of a zone like every building shell) and as *rooms*: a flat floor picture and single sorted pictures for walls, pillars, wrecks, beds.
+
+- **Making the pictures:** `tools/art_kit.py <file.blend> <out> <jobs.json>` renders layers with the camera and the suns of all other props.
+  `tools/kit.py <folder of raw pictures> [--only ids] [--ascii]` puts them into `assets/props/k_*`, `assets/roofs/k_*`, both manifests and `data/kit.json`.
+  Ground plans and part boxes: `tools/data/kit_plans.json`. The gate of Halden is modelled by `tools/art_halden_gate.py`.
+- **`data/kit.json`** (generated, do not edit): for every building `plan` (letters as in `data/buildings.json`), `flat`, `parts`, `inner`, `paved`, `base`
+  and `blocks` = `[x, y, w, h, kind]`, kind 1 stops feet and eyes, kind 2 is cover to shoot over.
+- **On a map:** `m.kit("k_mercy", x, y, id=..., name=...)` in `tools/maplib.py` lays one out with the origin of the model on tile (x, y) and returns its parts,
+  so that a wreck or a shelf can be given a name, a container or a lock. The map needs `on_enter=["shells()"]`. Blocks go into the map's `"blocks"`.
+- **In the engine:** `MapView.block_tile` (walls without a wall picture), `Buildings.shell(id)`, `ext/shells.gd` (props with `"shell": zone id` are
+  seen only while that house is open). A manifest entry may carry `"edge"` (where the near faces really are) or `"base"` (lowest row every 24 px) for sorting.
+- **Houses** are cut into the floor (flat), the back walls (`_hinten`, sorted, so that bushes behind the house stay behind it) and what stands in front of the room (`_front`).
+- Towers and ruins are scenery: one block, no rooms. In `tools/kit.py` a tower has `line=(x0, x1, z)`, the near edge of the house behind its canopy (who stands
+  under the canopy is drawn in front of the house), and `extra=[(x0, z0, x1, z1, letter)]` for the recess of the door and the posts.
+
+## 28. Bastion Halden
+
+The capital of the Iron Directorate is made by hand: `tools/maps/bastion_halden.py` (206 x 146 tiles) and `tools/maps/halden_under.py` (drains, intake basin,
+laundry, Lower Ward, mine gallery, Count Room). `data/locations/world.json` names the map, `data/outland.json` lets the country around it grow.
+
+- **People, talk, quests:** `data/actors/halden.json`, `data/dialogues/halden.json`, `data/quests/halden.json` (`hd_short` Short Measure, `hd_well` The Dry
+  Well, `hd_lower` Lower Down, `hd_count` An Hour and a Half), `data/items/halden.json`, `data/loot/halden.json`. Flags begin with `hd_`.
+- **What hangs together with the main story:** the Seal of the Census can be taken out of the machine in the Count Room (`hd_seal_stolen`; Colonel Brenner
+  then has a start node `stolen`). Mara's quest `comp_mara` has its scene in the Lower Ward; `lower_ward_freed` is set by Mara or by Major Wieland.
+- **The Count Room** cannot be walked to, only entered by `goto_map` (stairs, gallery grating), because its guards carry an `if`: from 5:00 to 6:30 they are upstairs.
+- **Days:** the map script writes the town's block in `data/daily.json` (`maplib.daily`). At half past eleven people gather on the Square; who has no
+  house sleeps between the wrecks in the Issue Hall.
+- **Test:** `t_halden` (about 760 checks). One part alone: `HALDEN=kit|short|well|lower|mara|count|day`.
+- **To see it:** `tools/shot.sh out.png --map=bastion_halden --at=184,68 --hour=12 --day=4`.

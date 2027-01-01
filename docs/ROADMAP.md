@@ -158,5 +158,6 @@ Three limits stand over everything below:
 1. A person plays the first two hours and the list in `docs/QA_REPORT.md` is worked off.
 2. Frame rate on a graphics card; then decide about texture compression.
 3. Vehicles: one obtainable motorcycle with fuel, before any other vehicle.
-4. Authored headquarters for the six factions, starting with the two closest to Eisenheim.
+4. Authored headquarters for the six factions. Done: Bastion Halden (Iron Directorate). Next places made by hand: a dead
+   metropolis, the zoo, Wrackhafen, Grünwehr, Drijfmarkt.
 5. Patrols that walk their waypoints; water that can be swum with Gill Lungs.

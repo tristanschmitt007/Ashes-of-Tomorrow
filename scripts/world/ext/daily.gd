@@ -6,6 +6,7 @@ extends Node
 ##    post   back to where the map put them            stand  there, facing `more` (0..7)      stroll  walks about, `more` hexes round it
 ##    seat   on the chair or bench on that tile        fire   on the ground round that fire   sleep   in the bed on that tile, or in a
 ##    lie    in a bedroll on that spot, the feet towards `more`
+##    inside goes to x, y (a door) and is out of sight in a house nobody else can enter: `more` = x, y of a tile within its walls
 ##    A day may depend on what happened: {condition: [...], "": [...]}, the first one that holds is lived.
 ##    work   stands there facing `more[0]` and works   guard  walks from point to point: x = [[x, y], ...]     bedroll beside that fire
 ##  * Everybody else who lives beside a campfire (raiders, travellers, traders on the road) sits round it in the evening and
@@ -127,9 +128,9 @@ func _take_new() -> void:
 	var wild: bool = map.def.get("campfire") is bool and map.def["campfire"]      # a meeting in the open: everybody there camps
 	for a in map.actors:
 		if a == map.player or _st.has(a) or a.dead or a.c.get("companion", false) or a.c.get("team", "") == "player": continue
-		if not (a.c.get("tags", []) as Array).has("human"): continue
 		if a.c.get("immobile", false) or a.c.get("static", false): continue
 		var own = data().get(String(map.id), {}).get(String(a.id), [])
+		if own.is_empty() and not (a.c.get("tags", []) as Array).has("human"): continue       # a beast has a day only if it was written down
 		var list: Array = _which(own)
 		var kind := "own"
 		if list.is_empty() and a.def.get("daily") is Array: list = a.def["daily"]
@@ -279,6 +280,10 @@ func _prop_at(x: int, y: int) -> Dictionary:
 	for pid in map.props:
 		var pr: Dictionary = map.props[pid]
 		if int(pr["def"]["x"]) == x and int(pr["def"]["y"]) == y: return pr
+	for pid in map.props:                                    # the far end of a bench one can walk through
+		var pr: Dictionary = map.props[pid]
+		var sz: Vector2i = pr.get("size", Vector2i.ONE)
+		if (sz.x > 1 or sz.y > 1) and Rect2i(Vector2i(int(pr["def"]["x"]), int(pr["def"]["y"])), sz).has_point(Vector2i(x, y)) and not pr["def"].get("flat", false): return pr
 	return {}
 
 func _bed_spot(pr: Dictionary, a) -> Dictionary:
@@ -387,6 +392,8 @@ func target(a) -> Dictionary:
 			var lh := _stand_hex(c, a)
 			if lh.x < 0 or not a.can_rest(): return {"do": "stand", "hex": s["post"], "face": s["face"]}
 			out.merge({"at": c, "face": int(e[4]) if e.size() > 4 else 0, "low": true, "hex": lh}, true)
+		"inside":
+			out["hex"] = Vector2i(x, y); out["in"] = Vector2i(int(e[4]), int(e[5]))
 		"stroll":
 			out["hex"] = Vector2i(x, y); out["r"] = int(e[4]) if e.size() > 4 else 4
 		"guard":
@@ -482,7 +489,7 @@ func settle_all() -> void:
 		if _free(a): _place(a)
 
 func _place(a) -> void:
-	if a.rest != "" or _st[a]["state"] != "": _wake(a, false)
+	if a.rest != "" or _st[a]["state"] != "" or a.c.get("inside", false): _wake(a, false)
 	var t := target(a)
 	_st[a]["i"] = _index(_st[a]["list"])
 	if t.is_empty(): return
@@ -525,6 +532,12 @@ func _arrive(a, t: Dictionary, quick := false) -> void:
 	s["spot"] = t
 	s["t"] = randf_range(5.0, 14.0)
 	match String(t["do"]):
+		"inside":
+			a.teleport(t["in"])
+			a.home = t["in"]
+			a.visible = false
+			a.c["inside"] = true
+			s["door"] = t["hex"]
 		"sleep":
 			if a.settle("lie", int(t["face"]), t["at"], float(t.get("lift", 0.0)), quick):
 				a.c["asleep"] = true
@@ -575,6 +588,10 @@ func _in_hours(t: Dictionary) -> bool:
 
 func _wake(a, soft := true) -> void:
 	a.c.erase("asleep")
+	if a.c.get("inside", false):
+		a.c.erase("inside")
+		a.visible = true
+		a.teleport(map.free_hex_near(_st[a].get("door", _st[a]["post"])))
 	if a.rest != "": a.get_up(soft and not a.hostile_now)
 	_leave(a)
 	_st[a]["state"] = ""
@@ -598,7 +615,7 @@ func _process(dt: float) -> void:
 	if map.in_combat:
 		party_up()
 		for a in _st:
-			if is_instance_valid(a) and (a.rest != "" or _st[a]["state"] != ""): _wake(a)
+			if is_instance_valid(a) and (a.rest != "" or _st[a]["state"] != "") and not a.c.get("inside", false): _wake(a)
 		_clock = float(G.state["time"])
 		return
 	if map.props.size() != _props_n: _find_fires()
@@ -884,7 +901,7 @@ func _chat(dt: float) -> void:
 	begin_talk()
 
 func _talks_now(a) -> bool:
-	return not a.dead and not a.aware and a.rest != "lie" and not a.c.get("asleep", false) and not a.c.get("companion", false)
+	return not a.dead and not a.aware and a.rest != "lie" and not a.c.get("inside", false) and not a.c.get("asleep", false) and not a.c.get("companion", false)
 
 func begin_talk() -> bool:
 	## Two who are near each other and near the player begin to talk. False: nobody, or nothing to say.

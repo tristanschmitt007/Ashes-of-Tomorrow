@@ -15,6 +15,7 @@ import sys, os, json, math
 A0 = sys.argv[1:]
 HERE = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(HERE, 'art_tripo_chars.py')).read()
+src = src.replace("and has('fire') and has('idle')", "and has('idle')").replace("set_clip('fire')", "set_clip('fire' if has('fire') else 'idle')")      # (the Hollows have never fired anything)
 def arg(n, d=None): return A0[A0.index(n) + 1] if n in A0 else d
 sys.argv = ['x', A0[0], A0[1], '--frame', arg('--frame', '144'), '--hands', '--extra']
 __file__ = os.path.join(HERE, 'art_tripo_chars.py')

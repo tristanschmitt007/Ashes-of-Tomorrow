@@ -2827,7 +2827,15 @@
     "to": "done"
    },
    {
-    "if": "comp_here('mara_voss')",
+    "if": "flag('lower_ward_freed') and comp_here('mara_voss') and quest('comp_mara') >= 20",
+    "to": "late"
+   },
+   {
+    "if": "flag('lower_ward_freed')",
+    "to": "empty"
+   },
+   {
+    "if": "comp_here('mara_voss') and quest('comp_mara') >= 30",
     "to": "with"
    },
    {
@@ -2838,6 +2846,24 @@
    "alone": {
     "text": "Lower Ward. No visitors, no deliveries, no inquiries. If you have a form, show it. If you have a question, you have the wrong door.",
     "options": [
+     {
+      "text": "There is a boy in your last bed.",
+      "to": "boy",
+      "any": true,
+      "if": "quest('hd_lower') >= 30 and quest('hd_lower') < 40 and not flag('hd_jaro_free')"
+     },
+     {
+      "text": "[Show her the discharge slip.]",
+      "to": "slip",
+      "any": true,
+      "if": "has_item('hd_discharge') and quest('hd_lower') < 40 and not flag('hd_jaro_free')"
+     },
+     {
+      "text": "I want to see the ward. I have no form.",
+      "to": "see",
+      "any": true,
+      "if": "quest('hd_lower') >= 10 and not flag('hd_ward_seen')"
+     },
      {
       "text": "I will be back, with someone you know.",
       "any": true,
@@ -2953,6 +2979,135 @@
       "text": "Good day, Sister.",
       "any": true,
       "to": "end"
+     }
+    ]
+   },
+   "see": {
+    "text": "\"No form,\" says the Ward Sister, and writes it down. \"Then you have not been here.\" She slides the hatch open with one finger, and then, when you don't understand, she takes a key off her belt and lays it on the far side of the desk.\n\n\"I am going to count the lamp oil,\" says Kolb. \"Six litres. It takes as long as it takes.\"",
+    "options": [
+     {
+      "text": "[Take the key.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('hd_ward_seen')",
+       "unlock('hd_ward_door')",
+       "give('hd_ward_key', 1)"
+      ]
+     }
+    ]
+   },
+   "boy": {
+    "text": "\"No, there is not.\" The pen has stopped. \"There is no certificate for a boy. No surgeon has signed one. In law the bed is empty, and I have reported it empty for nine days, and for nine days I've been told that this is not possible.\"\n\n\"I can't release him,\" says Ward Sister Kolb. \"I can't release what isn't there.\"",
+    "options": [
+     {
+      "text": "Then nobody can miss him if he goes.",
+      "to": "logic",
+      "any": true,
+      "skill": [
+       "persuasion",
+       35
+      ],
+      "fail": "logic_no"
+     },
+     {
+      "text": "[Show her the discharge slip.]",
+      "to": "slip",
+      "any": true,
+      "if": "has_item('hd_discharge')"
+     },
+     {
+      "text": "I'll take him either way.",
+      "to": "either",
+      "any": true
+     },
+     {
+      "text": "I'll come back.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "logic_no": {
+    "text": "\"That is a very dangerous sentence,\" she says. \"It would apply to most of us.\"",
+    "options": [
+     {
+      "text": "I'll take him either way.",
+      "to": "either",
+      "any": true
+     },
+     {
+      "text": "I'll come back.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "logic": {
+    "text": "She turns that over. She holds it up to the light, so to speak, and looks for the watermark.\n\n\"If bed forty-one is empty,\" says the Ward Sister slowly, \"and tomorrow morning I look, and it's empty, then for the first time in nine days my report would be *correct*.\"\n\nShe takes the keys off her belt, and turns her chair round to face the wall.",
+    "options": [
+     {
+      "text": "[Fetch the boy.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('hd_jaro_free')",
+       "unlock('hd_ward_door')"
+      ]
+     }
+    ]
+   },
+   "either": {
+    "text": "\"I have a bell here,\" says Kolb. Her hand lies beside it. You both look at the hand.\n\n\"It has been broken since August,\" says the Ward Sister. \"There's a form for it.\"",
+    "options": [
+     {
+      "text": "[Fetch the boy.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('hd_jaro_free')",
+       "unlock('hd_ward_door')"
+      ]
+     }
+    ]
+   },
+   "slip": {
+    "text": "She reads it, and then she reads it again for the pleasure of it. \"*Discharged*,\" says Ward Sister Kolb. \"I've never had one of these. I didn't know what colour they were.\" It is pale green.\n\nShe stamps it, files it, and holds the door for you, which you suspect is not in the regulations.",
+    "options": [
+     {
+      "text": "[Fetch the boy.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "take('hd_discharge', 1)",
+       "set_flag('hd_jaro_free')",
+       "set_flag('hd_jaro_paper')",
+       "unlock('hd_ward_door')"
+      ]
+     }
+    ]
+   },
+   "late": {
+    "text": "\"The ward is closed,\" says Ward Sister Kolb. \"They went up on their own feet.\" She has seen who is standing beside you, and she gets to her own.\n\nMara looks at the open door for some time. \"All of them?\"\n\n\"Nineteen of yours, Surgeon. I can give you the names.\"\n\n\"I know the names,\" says Mara.",
+    "options": [
+     {
+      "text": "[Wait for her.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('comp_mara', 101)",
+       "loyalty('mara_voss', 10)"
+      ]
+     }
+    ]
+   },
+   "empty": {
+    "text": "\"The ward is closed. I have forty empty beds to account for and no form that fits. I find I do not mind as much as I expected.\"",
+    "options": [
+     {
+      "text": "Good day, Sister.",
+      "to": "end",
+      "any": true
      }
     ]
    }

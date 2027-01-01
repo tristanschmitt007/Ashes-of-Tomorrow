@@ -88,7 +88,7 @@ func start(initiator: Actor = null, by_player := false) -> void:
 	order = []
 	_unaware = []
 	for a in map.actors:
-		if a.dead or a.c.get("unconscious", false): continue
+		if a.dead or a.c.get("unconscious", false) or a.c.get("inside", false): continue      # (inside: in a house nobody can enter, ext/daily.gd)
 		if by_player and not _is_party(a) and not a.aware: _unaware.append(a)
 		a.stop()
 		# a runaway that has caught its breath (more than half its health) fights again
@@ -259,7 +259,7 @@ func standoff_over(a: Actor) -> bool:
 func _join_late() -> void:
 	## Hostiles that were not part of the fight join at the start of a round once they can see the party.
 	for a in map.actors:
-		if a.dead or order.has(a) or not a.hostile_now or a.c.get("unconscious", false): continue
+		if a.dead or order.has(a) or not a.hostile_now or a.c.get("unconscious", false) or a.c.get("inside", false): continue
 		for p in combatants("player"):
 			if MapView.hex_dist(a.hex, p.hex) <= Rules.sight(a.c) * map.weather_sight() and map.los(a.hex, p.hex):
 				a.aware = true
@@ -633,7 +633,7 @@ func _provoke(tgt: Actor) -> void:
 	map.refresh_hostility()
 	tgt.hostile_now = true
 	for a in map.actors:
-		if not a.dead and a.hostile_now and not order.has(a) and MapView.hex_dist(a.hex, tgt.hex) <= 22:
+		if not a.dead and a.hostile_now and not order.has(a) and not a.c.get("inside", false) and MapView.hex_dist(a.hex, tgt.hex) <= 22:
 			a.aware = true
 			a.c["ap"] = 0
 			order.append(a)
@@ -659,7 +659,7 @@ func _tracer(att: Actor, tgt: Actor, w: Dictionary) -> void:
 func _stray(att: Actor, tgt: Actor, w: Dictionary) -> void:
 	## Missed shots can hit somebody standing close to the target (friendly fire).
 	for o in map.actors:
-		if o == att or o == tgt or o.dead: continue
+		if o == att or o == tgt or o.dead or o.c.get("inside", false): continue
 		if MapView.hex_dist(o.hex, tgt.hex) <= 1 and randf() < 0.18:
 			var res := Rules.roll_damage(att.c, o.c, "torso", {"weapon": w})
 			G.say("The stray shot hits %s!" % o.c["name"], "bad")
@@ -676,7 +676,7 @@ func _blast(att: Actor, center: Vector2i, w: Dictionary) -> void:
 	if String(w.get("dtype", "")) == "fire" and map.ext.get("fire") != null:
 		map.ext["fire"].ignite(center, 1 if int(w.get("blast", 1)) >= 1 else 0)      # a fire bottle: the ground goes on burning
 	for o in map.actors:
-		if o.dead: continue
+		if o.dead or o.c.get("inside", false): continue
 		var d := MapView.hex_dist(o.hex, center)
 		var radius := int(w.get("blast", w.get("radius", 2)))        # item schema: "blast" = radius in hexes
 		if d >= 1 and d <= maxi(1, radius):

@@ -915,6 +915,15 @@ func s_maps() -> void:
 					if not m.prop_tile.has(Vector2i(x, y)): m.set_blocked(Vector2i(x, y), false)
 					laid += 1
 		if laid > 0: px._sync()
+		# rooms of a map that one only gets to by a jump ("apart": its spawns there): enough when one side of the jump reaches the thing
+		var apart: Array = m.def.get("apart", [])
+		if not apart.is_empty():
+			var rest: Array = miss
+			for sn in spawns:
+				if rest.is_empty(): break
+				p.teleport(m.free_hex_near(Vector2i(int(spawns[sn][0]), int(spawns[sn][1]))))
+				rest = rest.filter(func(ms): return not (_exit_reach(ms[1]) if ms[2] else _in_reach(ms[1])))
+			miss = rest
 		for ms in miss:
 			p.teleport(ms[0])
 			if (_exit_reach(ms[1]) if ms[2] else _in_reach(ms[1])): gated[ms[1].get("id", str(ms[1]))] = true

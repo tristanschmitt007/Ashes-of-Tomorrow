@@ -635,7 +635,7 @@ const CENSUS_AREAS := [
 	["Facility E-2 (B1 to B3)", ["e2_b1", "e2_b2", "e2_b3"], []],
 	["Kreuzweg", ["kreuzweg"], []],
 	["The roadhouse", ["roadhouse", "roadhouse_under"], []],
-	["Bastion Halden (generated town)", [], [["bastion_halden", 0]]],
+	["Bastion Halden", ["bastion_halden", "halden_under"], []],
 	["Altstadt Sankt Gereon (generated ruin, the clearance job)", [], [["altstadt_sankt_gereon", 0]]],
 	["Zeche Morgenstern (generated mine, surface and two levels)", [], [["zeche_morgenstern", 0], ["zeche_morgenstern", 1], ["zeche_morgenstern", 2]]],
 ]
@@ -1621,7 +1621,8 @@ func _find_prop(test: Callable) -> Variant:
 
 func _board() -> Variant:
 	## The notice board of the place, like the player finds it: the prop that opens the job window.
-	return _find_prop(func(d): return String(d.get("prop", "")).find("notice") >= 0 or String(d.get("name", "")).to_lower().find("notice board") >= 0 or d.has("jobs"))
+	var b = _find_prop(func(d): return str(d.get("use", "")).find("window('jobs')") >= 0)      # a town may have other boards with orders on them
+	return b if b != null else _find_prop(func(d): return String(d.get("prop", "")).find("notice") >= 0 or String(d.get("name", "")).to_lower().find("notice board") >= 0 or d.has("jobs"))
 
 func _use_p(p, expect := "") -> bool:
 	if p == null: return false
@@ -1644,14 +1645,23 @@ func _town_list() -> Dictionary:
 		want["meat_dried"] = maxi(0, 4 - food)
 	return want
 
+func _counted() -> void:
+	## The Count Gate of Bastion Halden: a private writes one down before one is let in, once.
+	if m == null or m.id != "bastion_halden" or G.flag("hd_counted"): return
+	await _walk(Vector2i(177, 66), 0, "the Count Gate")
+	if not _ok(gs.window_name == "dialogue", "town: nobody stops a stranger at the Count Gate (window '%s', at %s)" % [gs.window_name, m.player.hex]): return
+	await _path(["[Give him all three.]", "[Hold out your hand.]", "[Go in.]"])
+	await _end_talk()
+
 func _stage_town() -> void:
 	rescue = true
 	var town := "bastion_halden"
 	_ok(G.state["world"]["known"].has(town), "town: Bastion Halden is not on the map after the First Door named it")
 	if not await _travel(town): return
 	if not await _enter(): return
-	if not _ok(m.id == Sites.map_id(town) and String(m.def.get("loc", "")) == town, "town: ENTER at Bastion Halden opens '%s'" % m.id): return
+	if not _ok(m.id == town, "town: ENTER at Bastion Halden opens '%s'" % m.id): return
 	await _calm()
+	await _counted()
 	var people := 0
 	var traders: Array = []
 	for a in m.actors:
@@ -1946,8 +1956,9 @@ func _stage_boss() -> void:
 func _seal_holder(loc: String, id: String) -> bool:
 	if not await _far_travel(loc): return false
 	if not await _enter(): return false
-	if not _ok(String(m.def.get("loc", "")) == loc, "seals: ENTER at %s opens '%s'" % [loc, m.id]): return false
+	if not _ok(String(m.def.get("loc", "")) == loc or m.id == loc, "seals: ENTER at %s opens '%s'" % [loc, m.id]): return false
 	await _calm()
+	await _counted()
 	await _frames(20)
 	if not _ok(_actor(id) != null, "seals: %s is not in %s" % [id, loc]): return false
 	return await _talk(id)

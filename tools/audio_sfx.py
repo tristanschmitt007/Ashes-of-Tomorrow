@@ -322,6 +322,24 @@ def sluice(r):
     for i in range(5): put(y, creak(r, .5, 300+i*22, 90), .05+i*.42, .4); put(y, latch(r, 520, .08), .42+i*.42, .5)
     put(y, clank(r, 110, 1.4, 1.6, 16), 2.15, .9); n = secs(2.9); u = np.linspace(0, 1, n)
     put(y, tv(N(r, 2.9), lambda t, f: np.exp(-((np.log2(np.maximum(f, 20)/(420+900*np.minimum(1, t/1.2))))/1.5)**2))*np.interp(u, [0, .25, .7, 1], [0, 1, .8, 0]), 1.7, 1.); return room(y, r, 1.8, .35, 2600)
+# -------- the Sage Zoo (scripts/world/ext/zoo.gd)
+@sfx(-16)
+def zoo_bell(r):
+    """the feeding bell: cast iron, cracked, struck four times by hand"""
+    y = Z(6.2); f = 356.
+    for i, t in enumerate((.02, .95, 1.9, 2.9)): put(y, modal([f*.5, f, f*1.19, f*1.51, f*2.01, f*2.74, f*3.02, f*4.1], [.35, 1., .55, .4, .5, .3, .2, .12], [2.9, 2.3, 1.9, 1.5, 1.1, .7, .5, .3], 3., r, .0008), t, r.uniform(.8, 1.)); put(y, tick(r, 2600, .04, 700), t, .35)
+    return room(lp(y, 6800), r, 2.2, .35, 3000)
+@sfx(-15)
+def bear_roar(r):
+    """a big chest: a rising growl that opens into a roar and breaks off in a huff"""
+    d = 2.3; y = Z(3.4); put(y, creature(r, d, 62, [(0, U_), (.22, O_), (.4, A_), (.75, A_), (1, U_)], ([0, .25, .45, .8, 1], [.8, 1.05, 1.42, 1.2, .7]), .75, .4, .8)*adsr(secs(d), .3, r=.5), 0, 1.)
+    put(y, creature(r, d*.9, 41, [(0, U_), (.5, O_), (1, U_)], ([0, .5, 1], [.9, 1.2, .8]), .8, .3, .7)*adsr(secs(d*.9), .25, r=.5), .06, .7); put(y, lp(N(r, .35), 900)*np.hanning(secs(.35)), 2.45, .5); return room(sat(y, 1.5), r, 1.9, .3, 2200)
+@sfx(-20)
+def gate_slide(r):
+    """an iron gate on two wheels: it starts, rolls along the rail over the joints, and knocks against the post"""
+    y = Z(2.7); put(y, creak(r, .35, 420, 120), .02, .35); n = secs(1.9); u = np.linspace(0, 1, n); put(y, tv(N(r, 1.9), lambda t, f: np.exp(-((np.log2(np.maximum(f, 20)/(210+160*np.sin(np.pi*np.minimum(1, t/1.9)))))/1.2)**2))*np.sin(np.pi*u)**.5, .12, .8)
+    for t in (.42, .8, 1.18, 1.56): put(y, clank(r, 260, .2, 1.3, 8), t, .25)
+    put(y, clank(r, 170, .9, 1.4, 16), 2.02, .8); put(y, latch(r, 640, .1), 2.12, .5); return room(y, r, .7, .2, 2600)
 def _roll(r, d, f0, rough, lumps):
     """thunder running along the clouds: low noise in lumps that overlap, darker the longer it goes on"""
     n = secs(d); u = np.linspace(0, 1, n); x = tv(N(r, d), lambda t, f: 1/(1+(np.maximum(f, 20)/(f0*(1-.72*np.minimum(1, t/d))+45))**3))

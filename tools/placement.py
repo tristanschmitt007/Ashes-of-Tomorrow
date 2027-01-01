@@ -136,6 +136,13 @@ class M:
         fk = d.get("floor_key", {}); wk = d.get("wall_key", {})
         self.fl = [[fk.get(c, "") for c in row.ljust(self.w)] for row in d.get("floor", [])]
         self.wl = [[wk.get(c, "") for c in row.ljust(self.w)] for row in d.get("walls", [])]
+        self.low = set()
+        for bx, by, bw, bh, kind in d.get("blocks", []):            # the walls inside a house of the city kit
+            if kind != 1:                                           # a parapet: nothing hides behind it, but a cupboard may lean on it
+                self.low |= {(i, j) for j in range(by, by + bh) for i in range(bx, bx + bw)}; continue
+            for j in range(by, by + bh):
+                for i in range(bx, bx + bw):
+                    if 0 <= j < len(self.wl) and 0 <= i < len(self.wl[j]) and self.wl[j][i] == "": self.wl[j][i] = "block"
         self.outdoor = bool(d.get("outdoor", True))
         self.props = []
         self.doors = set()
@@ -265,7 +272,7 @@ def lint(d):
             if not back and not focus: add("lone_bench", p, "nothing behind it and nothing to sit at")
         # ---- furniture
         if (n in WALLFURN or n in FACING) and m.in_zone(p["x"], p["y"], m.rooms) and m.floor(p["x"], p["y"]) not in SOIL and p["back"] != 2:
-            at_wall = any(m.wall(t[0] + dx, t[1] + dy) != "" for t in ts for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+            at_wall = any(m.wall(t[0] + dx, t[1] + dy) != "" or (t[0] + dx, t[1] + dy) in m.low for t in ts for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
             if n in FACING and at_wall: add("wrong_way", p, "stands at a wall but cannot turn its back to it (picture %s)" % p["pic"])
             elif n in WALLFURN and not at_wall:
                 side = any(q["n"] in WALLFURN or q["n"].startswith("counter") for t in ts for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)) for q in m.occ.get((t[0] + dx, t[1] + dy), []) if q is not p)

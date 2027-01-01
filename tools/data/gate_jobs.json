@@ -1,0 +1,3 @@
+[{"out": "gate_nord", "show": ["nord"], "s": 2}, {"out": "gate_sued", "show": ["sued"], "s": 2}, {"out": "gate_bruecke", "show": ["bruecke"], "s": 2},
+ {"out": "gate_tor_nord", "show": ["tor_nord"], "s": 2}, {"out": "gate_tor_sued", "show": ["tor_sued"], "s": 2}, {"out": "gate_schranke1", "show": ["schranke1"], "s": 2},
+ {"out": "gate_schranke2", "show": ["schranke2"], "s": 2}, {"out": "gate_linie", "show": ["linie"], "s": 2}]

@@ -276,8 +276,10 @@ func _build_masks() -> void:
 		var p: Dictionary = map.props[pid]
 		var pd: Dictionary = p["def"]
 		var solid: bool = pd.get("solid", not pd.get("flat", false)) and not pd.has("door")
+		var thin: bool = pd.get("thin", false)                             # a ring of rocks, a cage: grass grows wherever one can walk
 		for t in p["tiles"]:
 			if t.x < 0 or t.y < 0 or t.x >= w or t.y >= h: continue
+			if thin and map.blocked[t.y * w + t.x] == 0: continue
 			_ok[t.y * w + t.x] = 0
 			if solid: _solid[t.y * w + t.x] = 1
 		if DB.props.get(String(pd.get("prop", "")), {}).has("fire"):      # nothing grows at the edge of a fire
@@ -290,6 +292,7 @@ func _build_masks() -> void:
 	for z in map.zones:
 		var zd: Dictionary = z["def"]
 		if String(zd.get("roof", "")) == "" and not (zd.get("indoor", false) is bool and zd.get("indoor", false) == true): continue
+		if zd.get("grass_in", false): continue                            # a cage: it rains in
 		var r: Rect2i = z["rect"]
 		for yy in range(maxi(0, r.position.y), mini(h, r.end.y)):
 			for xx in range(maxi(0, r.position.x), mini(w, r.end.x)):

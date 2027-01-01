@@ -28,7 +28,7 @@ stage and `ending()` was called nowhere. The end has been a place of its own sin
 | world | world map, road Eisenheim - roadhouse - Kreuzweg with random encounters, EAT / DRINK / REST buttons | yes |
 | kreuzweg | Sixty-One Seconds, Six Wagons West, Two Sermons, Kranz's reward, a night in the bunk | yes |
 | roadhouse | shops of Wilma and Lotte, Road Tax ("Take it in kind."), Room 2 key, a night in the bed | yes |
-| town | Bastion Halden (generated): doctor if needed, six counters, notice board, TAKE THE JOB | yes |
+| town | Bastion Halden (made by hand since January 2027): the Count Gate, doctor if needed, six counters, notice board, TAKE THE JOB | yes |
 | dungeon | clearance job at Altstadt Sankt Gereon, COLLECT PAY, Zeche Morgenstern down to level 2 and up again | honest except: the mine is not on the map yet |
 | boss | Mutterschacht: pilgrim's brood scent, approach dialogue, Fitter's locker, feed line, the Mother spared without a fight | the lair is honest, the 345 km road is not |
 | seals | Kohl at Aschendom, Lenz at Stack Zero, Brenner at Bastion Halden | dialogues honest, roads not |

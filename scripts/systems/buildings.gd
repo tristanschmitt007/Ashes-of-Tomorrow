@@ -30,6 +30,22 @@ static func db() -> Dictionary:
 				if not String(k).begins_with("_") and d[k] is Dictionary: _db[k] = d[k]
 	return _db
 
+const KIT_PATH := "res://data/kit.json"
+static var _kit: Dictionary = {}
+
+static func kit() -> Dictionary:
+	## The city kit (tools/kit.py): buildings whose rooms are modelled too. Hand-made maps lay them out (maplib.Map.kit()).
+	if _kit.is_empty():
+		var d = DB.read_json(KIT_PATH, {})
+		if d is Dictionary:
+			for k in d:
+				if not String(k).begins_with("_") and d[k] is Dictionary: _kit[k] = d[k]
+	return _kit
+
+static func shell(id: String) -> Dictionary:
+	## What ext/shells.gd needs to know of the building behind a roof id, from either list ({} = no shell).
+	return db().get(id, kit().get(id, {}))
+
 static func has(id: String) -> bool:
 	return db().has(id) and DB.manifests["roofs"].has(String(db()[id].get("roof", "")))
 

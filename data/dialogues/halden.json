@@ -1,0 +1,3496 @@
+{
+ "hd_gate": {
+  "name": "The Count Gate",
+  "portrait": "m_soldier",
+  "start": [
+   {
+    "to": "line"
+   }
+  ],
+  "nodes": {
+   "line": {
+    "text": "A white line is painted across the road, as straight as a ruler can make it. On the other side of it stands a private with a clicker in his hand, the kind shepherds use.\n\nHe lets you put one boot over. *Click.*\n\n\"One,\" says the private. Then, to you: \"Name. Purpose. Return date.\"",
+    "options": [
+     {
+      "text": "[Give him all three.]",
+      "to": "name",
+      "any": true
+     },
+     {
+      "text": "I don't know when I will return.",
+      "to": "date",
+      "any": true
+     },
+     {
+      "text": "[Keep your sleeve down.]",
+      "to": "sleeve",
+      "any": true,
+      "if": "visible_mut() and not (fac_rank('directorate') >= 1)"
+     },
+     {
+      "text": "You have me on the rolls.",
+      "to": "rolls",
+      "any": true,
+      "if": "fac_rank('directorate') >= 1"
+     }
+    ]
+   },
+   "name": {
+    "text": "He writes your name down. He asks how it is spelled, and you tell him, and he leaves it the way he had it.\n\n\"It's only for the count,\" he says.",
+    "options": [
+     {
+      "text": "[Hold out your hand.]",
+      "to": "stamp",
+      "any": true
+     }
+    ]
+   },
+   "date": {
+    "text": "\"Everybody has a return date.\" He turns the page towards you, politely, so that you can see the column. It is full from top to bottom. \"Some are in pencil.\"\n\nHe gives you one in pencil.",
+    "options": [
+     {
+      "text": "[Hold out your hand.]",
+      "to": "stamp",
+      "any": true
+     }
+    ]
+   },
+   "rolls": {
+    "text": "He finds you on a list. His heels come together, and for a moment he looks much happier.\n\n\"Then you're not a visitor, you're late,\" he says.",
+    "options": [
+     {
+      "text": "[Hold out your hand.]",
+      "to": "stamp",
+      "any": true
+     }
+    ]
+   },
+   "sleeve": {
+    "text": "The pencil has stopped. He is not looking at your face.\n\n\"That,\" says the private quietly. \"Did it itch, when it came? My sister's itched.\" He glances at the sergeant's back. \"There's a form for it. Nine. You don't want to be on a nine.\"",
+    "options": [
+     {
+      "text": "[Lay forty tokens on the clicker.]",
+      "to": "bought",
+      "any": true,
+      "cost": 40
+     },
+     {
+      "text": "It's a burn. Write 'burn'.",
+      "to": "burn",
+      "any": true,
+      "skill": [
+       "persuasion",
+       35
+      ],
+      "fail": "nine"
+     },
+     {
+      "text": "Write what you have to write.",
+      "to": "nine",
+      "any": true
+     }
+    ]
+   },
+   "burn": {
+    "text": "\"Burn,\" he writes, and his shoulders come down a little. \"We get a lot of burns.\"",
+    "options": [
+     {
+      "text": "[Hold out your hand.]",
+      "to": "stamp",
+      "any": true
+     }
+    ]
+   },
+   "bought": {
+    "text": "The tokens are gone before the clicker has stopped rocking. \"I've got a bad eye on that side,\" says the private.",
+    "options": [
+     {
+      "text": "[Hold out your hand.]",
+      "to": "stamp",
+      "any": true
+     }
+    ]
+   },
+   "nine": {
+    "text": "He writes it. He writes it small, and a long way down the page, which is all he can do for you.\n\n\"Stay off the hospital side,\" he says without moving his mouth.",
+    "options": [
+     {
+      "text": "[Hold out your hand.]",
+      "to": "stamp",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('hd_form9')"
+    ]
+   },
+   "stamp": {
+    "text": "The stamp is cold. It leaves four figures on the back of your hand: 4119.\n\n\"Don't wash it. You'll need it to get out.\" He has raised the barrier with his elbow and is already looking past you, down the empty road, for two.",
+    "options": [
+     {
+      "text": "[Go in.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('hd_counted')"
+    ]
+   }
+  }
+ },
+ "hd_guard": {
+  "name": "Soldier of the Wall",
+  "portrait": "m_soldier",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "quest_done('seal_census') and hour() < 12",
+      "text": "\"The books aren't being stamped,\" the soldier says, very low. \"Cook gave me soup on a book with no stamp. Where does it end?\""
+     },
+     {
+      "if": "flag('lower_ward_freed')",
+      "text": "\"They came up the hospital steps in the middle of the day. My corporal saluted them. He said he didn't know what else you do.\""
+     },
+     {
+      "if": "night()",
+      "text": "\"Ten to six. Then somebody else has it.\" He is talking about the night as though it were a parcel."
+     },
+     {
+      "text": "\"Keep right, keep moving.\" He seems to notice that you are doing both, and has nothing further prepared."
+     }
+    ],
+    "options": [
+     {
+      "text": "Where do I find what?",
+      "to": "where",
+      "any": true
+     },
+     {
+      "text": "Who are the people outside the gate?",
+      "to": "out",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Carry on.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "where": {
+    "text": "\"This street is Ration Street. Issue Hall at the far end, under the car park. Then the Square, that's the Directorate. Then the hospital. Then the water.\" He has his arm out like a signpost. \"South side, from the gate: garage, guest barracks, canteen, Census Hall. Houses behind the allotments. You can't get lost. It's been tried.\"",
+    "options": [
+     {
+      "text": "And under the street?",
+      "to": "under",
+      "any": true
+     },
+     {
+      "text": "Thank you.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "under": {
+    "text": "The arm comes down.\n\n\"Drains,\" says the soldier.",
+    "options": [
+     {
+      "text": "[Leave it at that.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "out": {
+    "text": "\"Nobody,\" he says; and because he is young, he goes red. \"I mean it's the word for it. They've not been counted. If they're not counted they can't be issued, and if they can't be issued they can't come in and be counted.\"\n\n\"I did ask,\" he says. \"I was told to ask again in spring.\"",
+    "options": [
+     {
+      "text": "[Nod.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hd_reuss": {
+  "name": "First Director Reuss",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "flag('hd_reuss_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "The woman on the steps of Foundry House is smaller than her portraits. She wears the same coat as her sentries, with the same darn at the elbow.\n\n\"You are the visitor,\" she says. \"Four one one nine. You came by the road, you have been here for some minutes, and nobody has asked you to do anything. That must be unpleasant.\"",
+    "options": [
+     {
+      "text": "I am managing.",
+      "to": "hub",
+      "any": true
+     },
+     {
+      "text": "You know everybody's number?",
+      "to": "numbers",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('hd_reuss_met')",
+     "fac_meet('directorate', true)"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "flag('lower_ward_freed')",
+      "text": "First Director Reuss is standing where she always stands. The sentries have been moved two steps further off. You cannot tell whether that was her idea."
+     },
+     {
+      "if": "quest_done('seal_census')",
+      "text": "\"Listen,\" says the First Director. It is very quiet on the Square. \"They have stopped. All my life I have gone to sleep to that noise.\""
+     },
+     {
+      "if": "hour() >= 11.5 and hour() < 13",
+      "text": "She has just spoken to the Square, or is just about to. It is hard to say from her face. \"Four minutes,\" says Reuss. \"If you can't say it in four minutes, it is not an order. It's a mood.\""
+     },
+     {
+      "text": "\"Four one one nine,\" says the First Director. \"Well?\""
+     }
+    ],
+    "options": [
+     {
+      "text": "What is the Directorate for?",
+      "to": "what",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "There are forty people outside your gate.",
+      "to": "out",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "What is the Lower Ward?",
+      "to": "ward",
+      "any": true,
+      "if": "quest('hd_lower') > 0 or quest('comp_mara') >= 20",
+      "once": true
+     },
+     {
+      "text": "I want to enlist.",
+      "to": "enlist",
+      "any": true,
+      "if": "not member('directorate')"
+     },
+     {
+      "text": "Good day, First Director.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "numbers": {
+    "text": "\"The first two thousand. After that I have to look at the boots.\" She looks at yours. \"Eisenheim,\" says Reuss.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "what": {
+    "text": "\"My grandmother ate a horse in this square. It was still in harness, and the man who owned it was sitting beside it.\" She tells it like somebody reading out a minute. \"The next winter there was a list, and nobody ate anybody's horse. That is what it is for.\"\n\n\"People tell me that they would like something more. I ask them what, and then they describe a horse.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "out": {
+    "text": "\"Forty-three.\" She doesn't look towards the gate. \"They will be entered when there is a line for them. I drew up the page myself. I drew it up for four thousand, one hundred and twenty.\"\n\n\"It is a good page,\" says the First Director after a while.",
+    "options": [
+     {
+      "text": "You could turn over.",
+      "to": "page",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "page": {
+    "text": "You have seen people slapped who looked less surprised.\n\n\"One could,\" says Reuss slowly. Then her face shuts again, like a drawer. \"It is stamped.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "ward": {
+    "text": "\"A ward for people who cannot be helped in the upper one. The certificates are in order. I have checked that they're in order.\" She adds, although you have not asked: \"I have not been down. I am told the stairs are steep.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "enlist": {
+    "text": "\"Then you will want a sergeant, not me. Any post with a stamp will take you. There is one in Eisenheim, four days late with his returns.\" She considers you. \"He'll be glad of the company.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hd_uhl": {
+  "name": "Clerk Traute Uhl",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "quest_done('seal_census')",
+      "text": "Clerk Uhl holds a rubber stamp in her hand and looks at it as if it had been handed to her in the street. \"By hand,\" she says. \"They want me to do it *by hand*.\""
+     },
+     {
+      "text": "\"Births Monday, deaths Tuesday,\" says the clerk behind the apparatus. Her pen does not stop. \"If you're neither, sit down.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Yesterday you were 4,119. Today it's 4,118.",
+      "to": "short",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "What does the apparatus do?",
+      "to": "app",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "What is under this floor?",
+      "to": "floor",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "I am neither.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "short": {
+    "text": "\"Hm,\" says Clerk Uhl. She turns back a page, runs her pencil down it, and stops. She turns forward again, rather quickly.\n\n\"Somebody was entered and then wasn't,\" she says. \"Thursday. House 5. A child. There's no line through it. It has been *scraped*.\" She blows a little grey dust off the paper. \"That's not how it's done. There is a form for how it's done.\"",
+    "options": [
+     {
+      "text": "Whose child?",
+      "to": "whose",
+      "any": true,
+      "if": "quest('hd_lower') >= 10"
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('hd_scraped')"
+    ]
+   },
+   "whose": {
+    "text": "\"Jaro Senn, nine. Came in with an aunt on a day pass; the aunt died in the cold week. The grandmother's outside.\" She has lowered her voice without noticing. \"The scraper's kept at the hospital. They use it for the bed charts.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('hd_knows_hospital')"
+    ]
+   },
+   "app": {
+    "text": "\"You put your chin there and it reads your eye. Then it says who you are, and I write it down.\" She thinks about that. \"Then I ask you who you are. Just in case.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "floor": {
+    "text": "\"The machines,\" she says, as one says *the weather*. \"They stamp the books. A book without a stamp is a bit of cardboard, and you can't eat on a bit of cardboard.\" *Thud,* says the floor. \"The stairs are at the back. You go down if you're on the list. I have been on the list since I was nineteen, and I've never wanted to.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hd_wieland": {
+  "name": "Major Jonas Wieland",
+  "portrait": "m_soldier",
+  "start": [
+   {
+    "if": "quest_done('hd_short')",
+    "to": "after"
+   },
+   {
+    "if": "quest('hd_short') == 30",
+    "to": "report"
+   },
+   {
+    "if": "quest('hd_short') >= 10",
+    "to": "wait"
+   },
+   {
+    "if": "flag('hd_wieland_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "The Director of Supply works at a desk in the middle of his own market, in his shirt sleeves, with a bowl of turnips at his elbow. He has been eating them raw.\n\n\"Don't stand in front of the scale, please,\" says Major Wieland. \"People think you're hiding something.\"",
+    "options": [
+     {
+      "text": "What should I be hiding?",
+      "to": "job",
+      "any": true
+     },
+     {
+      "text": "You are the one who feeds this town?",
+      "to": "feed",
+      "any": true
+     },
+     {
+      "text": "I was only passing.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('hd_wieland_met')"
+    ]
+   },
+   "hub": {
+    "text": "Major Wieland looks up. It costs him something; he had just got to the bottom of a column.",
+    "options": [
+     {
+      "text": "You had some trouble with a scale.",
+      "to": "job",
+      "any": true
+     },
+     {
+      "text": "You are the one who feeds this town?",
+      "to": "feed",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "What do you know about the Lower Ward?",
+      "to": "ward",
+      "any": true,
+      "if": "quest('hd_lower') >= 20 and not flag('lower_ward_freed') and (quest('comp_mara') == 0 or quest_done('comp_mara'))"
+     },
+     {
+      "text": "Nothing, Major.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "feed": {
+    "text": "\"I divide. That is all it is. So many sacks by so many mouths.\" He bites into a turnip. \"Brenner counts the mouths, I count the sacks, and the First Director tells us both that the answer is a whole number.\"",
+    "options": [
+     {
+      "text": "And is it?",
+      "to": "job",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "job": {
+    "text": "He waits until an old man with a book has gone by.\n\n\"A sack leaves the mountain at ten kilos. I have been up there and weighed them myself. It arrives on the book at ten kilos; the scale says so. And at the end of the month I'm two tons short.\" He turns the bowl so that the biggest one faces him. \"So either somebody is a magician, or somebody is hungry. I cannot ask Brenner. She'd find out, and then it would be *written down*, and there is only one punishment for bread.\"\n\n\"You are not in any of my columns. A hundred and fifty, if you find the hole. Quietly.\"",
+    "options": [
+     {
+      "text": "I will find it.",
+      "to": "yes",
+      "any": true,
+      "do": [
+       "quest_set('hd_short', 10)"
+      ]
+     },
+     {
+      "text": "What is the punishment for bread?",
+      "to": "bread",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Find somebody else.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "bread": {
+    "text": "\"They take your number away,\" says the Major. \"Then they open the gate. It is considered humane. Nobody lays a hand on you.\"",
+    "options": [
+     {
+      "text": "I will find it.",
+      "to": "yes",
+      "any": true,
+      "do": [
+       "quest_set('hd_short', 10)"
+      ]
+     },
+     {
+      "text": "Find somebody else.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "yes": {
+    "text": "\"The ledger is there. The scale is at the back, by the sacks. Clerk Grote has the scale; he has had it for eleven years and never been out by a gram.\"\n\nHe seems to hear what he has just said. He puts the turnip down.",
+    "options": [
+     {
+      "text": "[Go and look.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "\"Well?\" says Major Wieland, and then, quickly, because a woman with a basket is coming: \"The soap is on the left.\"",
+    "options": [
+     {
+      "text": "I am still looking.",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "What do you know about the Lower Ward?",
+      "to": "ward",
+      "any": true,
+      "if": "quest('hd_lower') >= 20 and not flag('lower_ward_freed') and (quest('comp_mara') == 0 or quest_done('comp_mara'))"
+     }
+    ]
+   },
+   "report": {
+    "text": "You don't need to say anything. The Major looks at you, and then over at the scale, where Anselm Grote is weighing out lentils with his tongue between his teeth.\n\n\"Ah,\" says Wieland. \"No. Ah, no.\"",
+    "options": [
+     {
+      "text": "It's Grote. There is lead under the pan.",
+      "to": "tell",
+      "any": true
+     },
+     {
+      "text": "The spring is a hundred and thirty years old. It has stretched. Nobody is stealing.",
+      "to": "lie",
+      "any": true,
+      "skill": [
+       "persuasion",
+       45
+      ],
+      "fail": "lie_no"
+     },
+     {
+      "text": "You have forty-three mouths outside that are in nobody's column. He fed them out of yours. Give them one.",
+      "to": "column",
+      "any": true,
+      "skill": [
+       "persuasion",
+       50
+      ],
+      "fail": "column_no"
+     },
+     {
+      "text": "Open a column. Call it wastage. You'll be out by nothing at all, and it will be true.",
+      "to": "column",
+      "any": true,
+      "skill": [
+       "trading",
+       45
+      ],
+      "fail": "column_no"
+     },
+     {
+      "text": "Give me a moment.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "tell": {
+    "text": "He nods for some time.\n\n\"I have a daughter in his evening class,\" says Major Wieland. \"He teaches them fractions.\" Then he puts his jacket on and does up all the buttons, and you understand that you had better go.\n\nThe hundred and fifty are in an envelope. They had been in it since before you came.",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('hd_short', 100)"
+      ]
+     }
+    ]
+   },
+   "lie_no": {
+    "text": "\"The spring was changed in August,\" says the Major. \"I signed for it.\" He looks almost sorry that you are not better at this.",
+    "options": [
+     {
+      "text": "It's Grote.",
+      "to": "tell",
+      "any": true
+     },
+     {
+      "text": "Then give his forty-three a column of their own.",
+      "to": "column",
+      "any": true,
+      "skill": [
+       "persuasion",
+       50
+      ],
+      "fail": "column_no"
+     },
+     {
+      "text": "Give me a moment.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "lie": {
+    "text": "He looks at you. He looks at the scale. He is an honest man, and you can see how hard the work is.\n\n\"Stretched,\" Major Wieland says at last. \"Well. That would be a matter for the Works Directorate.\" He writes it down; his hand shakes only on the S. \"And once it has been replaced, it will weigh correctly. Will it not. You might mention that to Clerk Grote.\"\n\nHe means it kindly. Outside the gate, forty-three people are waiting for tonight.",
+    "options": [
+     {
+      "text": "[Take the money.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('hd_short', 110)"
+      ]
+     }
+    ]
+   },
+   "column_no": {
+    "text": "\"On what authority?\" he says. He is really asking; he has a pencil in his hand. But you have no answer that would fit in a box, and the pencil goes down again.",
+    "options": [
+     {
+      "text": "It's Grote.",
+      "to": "tell",
+      "any": true
+     },
+     {
+      "text": "It's the spring. It has stretched.",
+      "to": "lie",
+      "any": true,
+      "skill": [
+       "persuasion",
+       45
+      ],
+      "fail": "lie_no"
+     },
+     {
+      "text": "Give me a moment.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "column": {
+    "text": "It goes very quiet behind the Major's face.\n\n\"Wastage,\" he says. \"External.\" He pulls the ledger towards him and rules a line, all the way down. He does it with a ruler. \"Two and a half per cent. Any store loses that to mice. We've never had mice; it has always looked suspicious.\"\n\nHe writes a 43 at the head of the new column and sits looking at it, like a man who has found a room in his own house.\n\n\"At the gate,\" says Wieland. \"Six in the evening. With *spoons*.\"",
+    "options": [
+     {
+      "text": "[Take the envelope.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('hd_short', 120)"
+      ]
+     }
+    ]
+   },
+   "ward": {
+    "text": "\"The Lower...\" He is already turning pages. \"Linen. Forty sets a week. Lamp oil, six litres. I have signed for it every month for three years.\" His finger has stopped. \"Lamp oil. The hospital has electric light.\"\n\n\"How many patients are on the list?\" you could ask; but he has got there by himself.",
+    "options": [
+     {
+      "text": "Forty-one. They are not ill, Major. Come down one flight of stairs.",
+      "to": "down",
+      "any": true,
+      "skill": [
+       "persuasion",
+       40
+      ],
+      "fail": "ward_no"
+     },
+     {
+      "text": "There's a nine-year-old among them. He isn't on any list at all.",
+      "to": "down",
+      "any": true,
+      "if": "quest('hd_lower') >= 30"
+     },
+     {
+      "text": "You should look at it some day.",
+      "to": "ward_no",
+      "any": true
+     }
+    ]
+   },
+   "ward_no": {
+    "text": "\"It isn't on my schedule,\" says Major Wieland. He shuts the ledger; but he leaves a finger in it.",
+    "options": [
+     {
+      "text": "[Leave him to it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "down": {
+    "text": "He takes the lantern from the hook himself.\n\nHe is down there for eleven minutes. You hear the steel door. When he comes up again he is the colour of his coat, and holding the hand of a young woman with webbed fingers, because she asked him to and he could not think of a regulation against it. After her come the others. They blink. There are forty of them, and a boy.\n\n\"I signed for linen,\" says the Major, to the whole hall. Nobody is weighing anything any more. \"Every month. I signed for *linen*.\"",
+    "options": [
+     {
+      "text": "[Stand aside for them.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('lower_ward_freed')",
+       "set_flag('lower_ward_exposed')",
+       "set_flag('hd_ward_wieland')",
+       "quest_set('hd_lower', 120)"
+      ]
+     }
+    ]
+   },
+   "after": {
+    "text": [
+     {
+      "if": "flag('hd_ward_wieland')",
+      "text": "\"Brenner has asked me under which heading I did it,\" says Major Wieland. \"I told her: linen, returned.\" He has not slept, and he looks ten years younger."
+     },
+     {
+      "if": "quest_done('seal_census')",
+      "text": "\"The machines have stopped. No book in this town is worth the cardboard.\" He waves the next one up to the scale. \"So I looked at their faces. It turns out I know them all. It was no slower.\""
+     },
+     {
+      "if": "quest('hd_short') == 120",
+      "text": "\"Forty-three bowls out, forty-three bowls back,\" says the Major. \"And one of them had been washed.\" He shows you the column. He shows it to everybody."
+     },
+     {
+      "if": "quest('hd_short') == 110",
+      "text": "\"It weighs correctly now,\" says Major Wieland. He is eating nothing, and looking at the gate."
+     },
+     {
+      "text": "\"Two hundred and fourteen sacks, and not a gram out,\" says Major Wieland. There is a new clerk at the scale. \"You would think I'd sleep.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "What do you know about the Lower Ward?",
+      "to": "ward",
+      "any": true,
+      "if": "quest('hd_lower') >= 20 and not flag('lower_ward_freed') and (quest('comp_mara') == 0 or quest_done('comp_mara'))"
+     },
+     {
+      "text": "Major.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hd_ledger": {
+  "name": "Supply ledger",
+  "portrait": "",
+  "start": [
+   {
+    "if": "quest('hd_short') >= 10",
+    "to": "read"
+   },
+   {
+    "to": "closed"
+   }
+  ],
+  "nodes": {
+   "closed": {
+    "text": "A ledger as thick as a doorstep. Major Wieland's hand lies on it, quite relaxed, the way one lays a hand on a dog.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "read": {
+    "text": "Sacks out of the mountain: ten kilos, ten kilos, ten kilos. Sacks across the scale: the same. You turn the pages back. In the last week of October the handwriting of the scale clerk changes. It is the same man, but he has begun to press harder.\n\nOn the first of November there is a note in the margin, very small: *pan cleaned. A. G.*",
+    "options": [
+     {
+      "text": "[Look at the pan.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('hd_read_ledger')"
+      ]
+     }
+    ],
+    "speaker": ""
+   }
+  }
+ },
+ "hd_scale": {
+  "name": "Ration scale",
+  "portrait": "",
+  "start": [
+   {
+    "if": "quest_done('hd_short')",
+    "to": "done"
+   },
+   {
+    "if": "quest('hd_short') >= 20",
+    "to": "again"
+   },
+   {
+    "if": "quest('hd_short') == 10",
+    "to": "look"
+   },
+   {
+    "to": "idle"
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "text": "A platform scale of brass and iron. The pointer stands at nought, and somebody has polished the nought.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "look": {
+    "text": "The pointer stands at nought. The brass seal hangs from the beam and has not been touched. Anselm Grote is two steps away, filling a bag, and has stopped filling it.",
+    "options": [
+     {
+      "text": "[Feel under the pan.]",
+      "to": "found",
+      "any": true,
+      "if": "flag('hd_read_ledger')"
+     },
+     {
+      "text": "[Work out what it ought to say.]",
+      "to": "found",
+      "any": true,
+      "skill": [
+       "engineering",
+       30
+      ],
+      "fail": "nothing"
+     },
+     {
+      "text": "[Put a loaf on it that you know the weight of.]",
+      "to": "found",
+      "any": true,
+      "if": "has_item('bread')"
+     },
+     {
+      "text": "[Not now.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "nothing": {
+    "text": "It is a scale. It weighs things. You press on it with a finger, and it tells you what a finger weighs.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "found": {
+    "text": "Under the pan, where only a cloth ever comes, sits a disc of lead. It has been filed to fit and is held on with candle wax. Half a kilo.\n\nSo every sack that weighs ten weighs nine and a half. Forty grams out of a day's bread. You would hardly notice. You would only be a little hungrier than you were last year, and everybody was hungrier last year as well.\n\n\"Please don't drop it,\" somebody says behind you, quite softly. \"It makes a noise.\"",
+    "options": [
+     {
+      "text": "[Turn round.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('hd_short', 20)"
+      ]
+     }
+    ],
+    "speaker": ""
+   },
+   "again": {
+    "text": "The lead is still there. He has not taken it out. He looks at you as one looks at a doctor.",
+    "options": [
+     {
+      "text": "[Speak to Anselm Grote.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "done": {
+    "text": [
+     {
+      "if": "quest('hd_short') == 120",
+      "text": "The pan is clean. Beside the scale stands a second, smaller one with a chalked 43 on it."
+     },
+     {
+      "text": "The pan is clean. A card says so, with a date and two signatures."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   }
+  }
+ },
+ "hd_grote": {
+  "name": "Clerk Anselm Grote",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "if": "quest('hd_short') == 120",
+    "to": "after_good"
+   },
+   {
+    "if": "quest_done('hd_short')",
+    "to": "after"
+   },
+   {
+    "if": "quest('hd_short') == 30",
+    "to": "again"
+   },
+   {
+    "if": "quest('hd_short') == 20",
+    "to": "caught"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "The clerk at the scale has ink on his cuffs and a way of setting down a weight so that it makes no sound. \"Book on the left, please,\" he says. \"Bag on the right. I'll be as quick as I can, but it has to be exact.\"",
+    "options": [
+     {
+      "text": "Has it ever been wrong?",
+      "to": "wrong",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "I have no book.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wrong": {
+    "text": "\"Not by a gram,\" says Anselm Grote. \"In eleven years.\" He straightens the pointer, which was straight.",
+    "options": [
+     {
+      "text": "[Leave him to it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "caught": {
+    "text": "He has gone on filling the bag. He ties it. He writes the number on the label, and then he has nothing left to do.\n\n\"On the last of October there were fifty-one of them outside,\" says Anselm Grote. \"On the first of November there were forty-nine. I can see the gate from my bed.\"\n\nHe wipes his hands on his apron. \"I teach fractions. Half a kilo from a sack, and a sack is thirty people. I worked out what each would lose. It's a slice as thick as a pencil. I thought: who would miss a pencil?\"",
+    "options": [
+     {
+      "text": "And how does it get outside?",
+      "to": "how",
+      "any": true
+     },
+     {
+      "text": "You took bread out of four thousand mouths.",
+      "to": "mouths",
+      "any": true
+     },
+     {
+      "text": "It's two tons a month. They were bound to miss it.",
+      "to": "how",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('hd_short', 30)"
+    ]
+   },
+   "mouths": {
+    "text": "\"Yes,\" he says. \"Mine too. I made sure I was on the same scale.\"",
+    "options": [
+     {
+      "text": "And how does it get outside?",
+      "to": "how",
+      "any": true
+     }
+    ]
+   },
+   "how": {
+    "text": "\"There's a drain under the south wall. I take it down at night in two milk cans. There is a man there, Vandersloot, who takes a fifth for not seeing me.\" His mouth twists. \"He is *always* exact.\"\n\nA woman has come up with her book. He looks at her, and then at you. \"You'll be going to the Major now. It's all right. Only, if you could wait until six. They've not eaten.\"",
+    "options": [
+     {
+      "text": "I have to tell him something.",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "What is it worth to you if I don't?",
+      "to": "pay",
+      "any": true,
+      "skill": [
+       "intimidation",
+       30
+      ],
+      "fail": "pay_no"
+     },
+     {
+      "text": "[Look at the people with the books. Say nothing.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "pay": {
+    "text": "He doesn't understand at first. When he does, he takes off his watch, and then his wedding ring, and lays them in the pan. The pointer swings out and stops.\n\n\"Nineteen grams,\" says Anselm Grote, because he can't help it.",
+    "options": [
+     {
+      "text": "[Take them, and tell the Major about a stretched spring.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('val_watch', 1)",
+       "give('val_ring', 1)",
+       "quest_set('hd_short', 130)"
+      ]
+     },
+     {
+      "text": "Put your ring back on.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "karma_add(1)"
+      ]
+     }
+    ]
+   },
+   "pay_no": {
+    "text": "\"I don't have anything,\" he says. \"I've just told you what I did with it.\"",
+    "options": [
+     {
+      "text": "[Leave him.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "again": {
+    "text": "\"It's not six yet,\" says Anselm Grote.",
+    "options": [
+     {
+      "text": "[Leave him.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "What is it worth to you if I don't tell him?",
+      "to": "pay",
+      "any": true,
+      "skill": [
+       "intimidation",
+       30
+      ],
+      "fail": "pay_no"
+     }
+    ]
+   },
+   "after_good": {
+    "text": "\"He showed me the column,\" says Clerk Grote. \"I had put them down as *pan cleaned*. He put them down as people.\" The ink has got as far as his elbow. \"I am still to be punished. I'm to carry the pots.\"",
+    "options": [
+     {
+      "text": "[Shake his hand.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": "He weighs, and does not look up. From here you can see the gate; he has turned the scale round so that he can't.",
+    "options": [
+     {
+      "text": "[Leave him.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hd_dreher": {
+  "name": "Works Corporal Lene Dreher",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "quest('hd_well') == 110",
+    "to": "after_flush"
+   },
+   {
+    "if": "quest_done('hd_well')",
+    "to": "after"
+   },
+   {
+    "if": "quest('hd_well') == 30",
+    "to": "back"
+   },
+   {
+    "if": "quest('hd_well') == 40",
+    "to": "flushed"
+   },
+   {
+    "if": "quest('hd_well') >= 10",
+    "to": "wait"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "A corporal in waders has her ear against the pump housing. She holds up one finger for you to be quiet. After a while she shakes her head.\n\n\"It's swallowing,\" says Lene Dreher. \"A pump doesn't swallow. A pump *pumps*.\"",
+    "options": [
+     {
+      "text": "What is down there?",
+      "to": "what",
+      "any": true
+     },
+     {
+      "text": "The water tastes of copper.",
+      "to": "copper",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "I'll leave you to it.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "copper": {
+    "text": "\"That's not copper,\" says the corporal.",
+    "options": [
+     {
+      "text": "What is down there?",
+      "to": "what",
+      "any": true
+     },
+     {
+      "text": "I'll leave you to it.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "what": {
+    "text": "\"The intake. A basin the size of a church, older than the town. Three weeks ago the level went funny. I sent Harro Petzold down to clear the screen. Then I sent Matz down for Harro.\" She has wiped the same spanner twice. \"Matz came up. He said he'd met Harro on the ladder, and Harro told him it was all right and to go home.\"\n\nThe pump swallows.\n\n\"Harro is still down there,\" says Lene Dreher. \"Matz doesn't want to talk about the ladder.\"",
+    "options": [
+     {
+      "text": "What do you pay?",
+      "to": "pay",
+      "any": true
+     },
+     {
+      "text": "I'll leave you to it.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "pay": {
+    "text": "\"A hundred and eighty. It's what we put by for a new bearing.\" She takes a key from her neck. \"That's the lid. I want to know what it is, and I want it out of my water. If you can't kill it, there is a flushing gate on the far side of the basin. Two turns to the left, and everything in there goes out by the storm drain.\"\n\nShe hesitates. \"The storm drain comes out by the camp. They fetch water there. So I haven't.\"",
+    "options": [
+     {
+      "text": "Give me the key.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('hd_well', 10)",
+       "set_flag('hd_shaft_open')"
+      ]
+     },
+     {
+      "text": "Not today.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "\"Take a light,\" says Corporal Dreher. \"And if you meet anybody on the ladder, don't let him talk to you.\"",
+    "options": [
+     {
+      "text": "I am on my way.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "back": {
+    "text": "She has heard it before you are through the gate. The pump is running the way a cat purrs.\n\n\"Harro?\" says Lene Dreher.",
+    "options": [
+     {
+      "text": "[Give her the tag.]",
+      "to": "tag",
+      "any": true,
+      "if": "has_item('hd_tag')"
+     },
+     {
+      "text": "He never came up that ladder. Something else did his voice.",
+      "to": "dead",
+      "any": true
+     }
+    ]
+   },
+   "tag": {
+    "text": "She reads both sides of it. PETZOLD H. WORKS 61. Then she opens the pump housing and hangs the tag on a screw inside, where it's warm, and shuts it again.\n\n\"He always said he could hear it from in there,\" she says. She counts out the money. She has to start again in the middle.",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "take('hd_tag', 1)",
+       "set_flag('hd_harro_home')",
+       "quest_set('hd_well', 100)"
+      ]
+     }
+    ]
+   },
+   "dead": {
+    "text": "\"Matz said it had his voice,\" says the corporal. \"But that it hadn't got his *manners*.\" She pays you, and then she puts her ear back to the housing, although there is nothing to hear.",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('hd_well', 100)"
+      ]
+     }
+    ]
+   },
+   "flushed": {
+    "text": "\"I felt it go,\" says Lene Dreher. She is looking south, at the wall. \"The whole yard shook. That was a lot of water.\"\n\n\"Did anybody go and tell them?\" she asks. \"Before?\"",
+    "options": [
+     {
+      "text": "Nobody was at the drain. I looked.",
+      "to": "fl_lie",
+      "any": true,
+      "skill": [
+       "persuasion",
+       40
+      ],
+      "fail": "fl_bad"
+     },
+     {
+      "text": "No.",
+      "to": "fl_bad",
+      "any": true
+     }
+    ]
+   },
+   "fl_lie": {
+    "text": "\"Good,\" she says. \"Good.\" She gives you the money and doesn't meet your eye. You think she knows; she has to drink the water, too.",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('hd_well', 110)"
+      ]
+     }
+    ]
+   },
+   "fl_bad": {
+    "text": "She pays you. It is the whole sum. She puts it down on the bench between you instead of into your hand.",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('hd_well', 110)"
+      ]
+     }
+    ]
+   },
+   "after": {
+    "text": "\"Hear that?\" Corporal Dreher pats the housing. \"Nor do I. Sixty years old, and she runs like a sewing machine.\"",
+    "options": [
+     {
+      "text": "[Listen for a moment.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after_flush": {
+    "text": "\"They've put up two boards outside,\" says the corporal. \"By the drain. I was wondering who made the boards.\" The pump is running perfectly.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hd_pump": {
+  "name": "Pump house motor",
+  "portrait": "",
+  "start": [
+   {
+    "if": "quest('hd_well') >= 30",
+    "to": "ok"
+   },
+   {
+    "to": "bad"
+   }
+  ],
+  "nodes": {
+   "bad": {
+    "text": "You lay a hand on the housing. It turns, it turns, it turns. Then it gives a long wet gulp, and for as long as that lasts the metal under your palm is warm.",
+    "options": [
+     {
+      "text": "[Take your hand away.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "ok": {
+    "text": "It turns. That is all it does.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   }
+  }
+ },
+ "hd_shaft": {
+  "name": "Intake shaft",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('hd_shaft_open')",
+    "to": "open"
+   },
+   {
+    "to": "shut"
+   }
+  ],
+  "nodes": {
+   "shut": {
+    "text": "An iron lid, bolted and padlocked. Somebody has added a second padlock, recently, and on the inside there is a noise like a person clearing their throat.",
+    "options": [
+     {
+      "text": "[Pick both locks.]",
+      "to": "open",
+      "any": true,
+      "skill": [
+       "lockpicking",
+       40
+      ],
+      "fail": "no"
+     },
+     {
+      "text": "[Leave it shut.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "no": {
+    "text": "The first one gives. The second one is a good lock. Under the lid, somebody waits politely for you to finish.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "open": {
+    "text": "The ladder goes down further than your light does. The rungs are wet.",
+    "options": [
+     {
+      "text": "[Climb down.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('hd_shaft_open')",
+       "goto_map('halden_under', 'shaft')"
+      ]
+     },
+     {
+      "text": "[Not now.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   }
+  }
+ },
+ "hd_walburga": {
+  "name": "Walburga Senn",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "quest('hd_lower') >= 10 and quest('hd_lower') < 100 and not guest('hd_jaro') and flag('lower_ward_freed')",
+    "to": "freed"
+   },
+   {
+    "if": "quest('hd_lower') == 110 or quest('hd_lower') == 115 or quest('hd_lower') == 120",
+    "to": "after"
+   },
+   {
+    "if": "quest('hd_lower') == 40",
+    "to": "bring"
+   },
+   {
+    "if": "quest('hd_lower') >= 10",
+    "to": "wait"
+   },
+   {
+    "if": "flag('hd_walburga_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "An old woman is darning by the fire. What she is darning is a child's stocking, and there is nobody here that it would fit.\n\n\"You're dressed for going in,\" she says. \"They'll give you a number. I've been offered one. In spring.\"",
+    "options": [
+     {
+      "text": "Whose stocking is that?",
+      "to": "who",
+      "any": true
+     },
+     {
+      "text": "How long have you been here?",
+      "to": "long",
+      "any": true
+     },
+     {
+      "text": "[Warm your hands, and go on.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('hd_walburga_met')"
+    ]
+   },
+   "hub": {
+    "text": "Walburga Senn bites off a thread. \"Still not fitting anybody,\" she says.",
+    "options": [
+     {
+      "text": "Whose stocking is it?",
+      "to": "who",
+      "any": true
+     },
+     {
+      "text": "How long have you been here?",
+      "to": "long",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "long": {
+    "text": "\"Since the plums. There were some then.\" She nods at the others. \"We were more.\"",
+    "options": [
+     {
+      "text": "Whose stocking is that?",
+      "to": "who",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "who": {
+    "text": "\"Jaro's. My daughter's boy. His aunt had a day pass and took him in to have his ears looked at, because he hears things.\" She shows you with the needle: in the ground, in the rails, in the wall. \"He puts his hand on it and tells you who's coming.\"\n\n\"They were to be back by evening. Then it was a week: a *form nine*, they said, it's nothing, it's a week. Then the aunt died. I went to the line and asked, and the lad with the clicker looked in the book for me. He's a nice lad. He said there is no Jaro.\"\n\nShe holds the stocking up against the fire to look for holes.\n\n\"I have got nothing to give you,\" says Walburga. \"I thought I'd better say that first.\"",
+    "options": [
+     {
+      "text": "Where did they take him?",
+      "to": "end2",
+      "any": true
+     },
+     {
+      "text": "I will look for him.",
+      "to": "yes",
+      "any": true,
+      "do": [
+       "quest_set('hd_lower', 10)"
+      ]
+     },
+     {
+      "text": "I can't help you.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "end2": {
+    "text": "\"The hospital. A lady doctor, very clean. She had a sugar lump for him.\"",
+    "options": [
+     {
+      "text": "I will look for him.",
+      "to": "yes",
+      "any": true,
+      "do": [
+       "quest_set('hd_lower', 10)"
+      ]
+     },
+     {
+      "text": "I can't help you.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "yes": {
+    "text": "\"Nine,\" she says. \"He's nine. And he'll hear you before you see him, so don't creep. It frightens him when people creep.\"\n\nShe gives you the stocking. Then she changes her mind and takes it back. \"No. It's not done yet,\" says Walburga Senn.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "\"The left one is done,\" she says. She doesn't ask.",
+    "options": [
+     {
+      "text": "There is a ward under the hospital. He is alive.",
+      "to": "alive",
+      "any": true,
+      "if": "quest('hd_lower') >= 30",
+      "once": true
+     },
+     {
+      "text": "I am still looking.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "alive": {
+    "text": "She goes on sewing for five stitches. Then she misses, and looks at the blood on her finger as if it belonged to somebody else.\n\n\"Under,\" says Walburga. \"He'll have liked that. He'll have heard everything.\"",
+    "options": [
+     {
+      "text": "I'll bring him.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "bring": {
+    "text": "She doesn't get up. She doesn't make a sound. The boy has stopped four steps away and laid his palm flat on the ground.\n\n\"That's Grandma,\" Jaro tells you. \"She's got a stone in her left shoe.\"\n\n\"I have,\" says Walburga Senn. \"I have had it since October. Come here. Give me your foot.\"",
+    "options": [
+     {
+      "text": "[Let them be.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('hd_lower', 110)"
+      ]
+     }
+    ]
+   },
+   "freed": {
+    "text": "\"He came up with the others,\" says Walburga Senn. \"Forty of them, and he was holding the hand of a man made of wood. He told me I had a stone in my shoe.\"\n\nShe puts out her own hand and lays it on your sleeve for a moment, flat, as the boy does.\n\n\"Hm,\" says Walburga. \"Yes. I thought it was you.\"",
+    "options": [
+     {
+      "text": "[Let them be.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('hd_lower', 115)"
+      ]
+     }
+    ]
+   },
+   "after": {
+    "text": [
+     {
+      "if": "quest('hd_lower') >= 115",
+      "text": "\"He came out by the *front* door,\" says Walburga. \"In the daytime. The lad with the clicker clicked him.\" It seems to be the part she likes best."
+     },
+     {
+      "text": "Jaro has his hand on the ground. \"Two people and a cart,\" he reports. \"One of them is tired.\" He has both stockings on."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Sit with them for a while.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hd_quandt": {
+  "name": "Dr. Ilse Quandt",
+  "portrait": "f_scientist",
+  "start": [
+   {
+    "if": "flag('lower_ward_freed')",
+    "to": "after"
+   },
+   {
+    "if": "flag('hd_quandt_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Shoes,\" says the doctor, without turning round. There is a mat.\n\nShe is washing her hands. She washes them for as long as the book says, and looks at you in the mirror while she does it. \"Health Directorate, Dr. Quandt. What hurts?\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('hd_quandt_met')"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "visible_mut()",
+      "text": "Dr. Quandt's eyes rest on you a moment too long, and on one part of you in particular. She takes a sugar lump out of her pocket, considers it, and puts it back. \"What hurts?\" she says warmly."
+     },
+     {
+      "text": "\"What hurts?\" says Dr. Quandt."
+     }
+    ],
+    "options": [
+     {
+      "text": "Look at all of it, and name your price.",
+      "to": "end",
+      "any": true,
+      "if": "injured()",
+      "do": [
+       "clinic(0.9)"
+      ]
+     },
+     {
+      "text": "I need medicines.",
+      "to": "end",
+      "any": true,
+      "if": "can_trade()",
+      "do": [
+       "barter()"
+      ]
+     },
+     {
+      "text": "A boy was brought to you. Jaro Senn, nine.",
+      "to": "boy",
+      "any": true,
+      "if": "quest('hd_lower') == 10"
+     },
+     {
+      "text": "About the boy. He isn't ill. I've seen the chart.",
+      "to": "ill",
+      "any": true,
+      "if": "quest('hd_lower') >= 20 and not has_item('hd_discharge') and quest('hd_lower') < 40",
+      "skill": [
+       "medicine",
+       40
+      ],
+      "fail": "ill_no"
+     },
+     {
+      "text": "What is the lift for?",
+      "to": "lift",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Nothing hurts.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "boy": {
+    "text": "\"There is no such patient.\" It comes at once, and in the same voice as *what hurts*. \"You may look in the book. Everybody who is here is in the book.\"\n\nBehind her, an orderly is pushing a linen cart to the lift. Out from under the sheet, just for a moment, hangs a strap with a buckle.",
+    "options": [
+     {
+      "text": "My mistake.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('hd_lower', 20)"
+      ]
+     },
+     {
+      "text": "The entry was scraped out. With your scraper.",
+      "to": "scraped",
+      "any": true,
+      "if": "flag('hd_knows_hospital') or flag('hd_scraped')"
+     }
+    ]
+   },
+   "scraped": {
+    "text": "She dries her hands, each finger for itself.\n\n\"An entry is scraped when it was a mistake,\" says Dr. Quandt. \"I make very few.\" She smiles at you, and it's a nice smile. The lift goes down. \"Is there anything else?\"",
+    "options": [
+     {
+      "text": "No.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('hd_lower', 20)",
+       "set_flag('hd_quandt_knows')"
+      ]
+     }
+    ]
+   },
+   "lift": {
+    "text": "\"Laundry,\" says the doctor. \"Hot water is downstairs.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "ill_no": {
+    "text": "\"And where did you study?\" asks Dr. Quandt with interest.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "ill": {
+    "text": "\"He hears through his hands. Pulse, teeth, weight, everything else is as it should be. So what are you treating?\"\n\nShe has opened her mouth to answer. Nothing comes. You see her go through it, quickly, one shelf after another, the way one looks for a thing one has *just* had in one's hand.\n\n\"Reuss wants a surgeon's name on every nine,\" says Dr. Quandt at last. \"There hasn't been a surgeon since Voss. I sign for everything else. I couldn't... It's only that the pen ran out.\" She writes three lines on a slip, tears it off and holds it out without looking at it. \"Bed forty-one. Discharged. I don't know who you are.\"",
+    "options": [
+     {
+      "text": "[Take the slip.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('hd_discharge', 1)"
+      ]
+     }
+    ]
+   },
+   "after": {
+    "text": "The doctor is washing her hands. She has been told that she may stay on; there is nobody else. \"Nobody *died* of me,\" she says to the mirror. \"Not one, since March.\"",
+    "options": [
+     {
+      "text": "Look at all of it, and name your price.",
+      "to": "end",
+      "any": true,
+      "if": "injured()",
+      "do": [
+       "clinic(0.8)"
+      ]
+     },
+     {
+      "text": "I need medicines.",
+      "to": "end",
+      "any": true,
+      "if": "can_trade()",
+      "do": [
+       "barter()"
+      ]
+     },
+     {
+      "text": "[Leave her there.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hd_orderly": {
+  "name": "Orderly",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "flag('lower_ward_freed')",
+      "text": "\"I pushed the cart,\" says the orderly. \"Four years. I thought: if nobody says anything, then it's linen.\""
+     },
+     {
+      "if": "night()",
+      "text": "\"Quiet,\" the orderly whispers. \"They're asleep.\" All the beds in this room are empty."
+     },
+     {
+      "text": "\"You can't sit on those,\" says the orderly. \"Those are *made*.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "What's in the cart?",
+      "to": "cart",
+      "any": true,
+      "if": "not flag('lower_ward_freed')",
+      "once": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "cart": {
+    "text": "\"Linen,\" he says. He has both hands on the bar. You hear something in there breathe out.\n\n\"Linen,\" says the orderly again, and this time it's a request.",
+    "options": [
+     {
+      "text": "[Step aside.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hd_lift": {
+  "name": "Laundry lift",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('hd_lift_open') or flag('lower_ward_freed')",
+    "to": "open"
+   },
+   {
+    "to": "shut"
+   }
+  ],
+  "nodes": {
+   "shut": {
+    "text": "LINEN ONLY. There is one button, and it's behind a little brass flap with a keyhole. The cage is as long as a stretcher, and the brass is worn bright at the height of somebody lying down.",
+    "options": [
+     {
+      "text": "[Open the flap.]",
+      "to": "open",
+      "any": true,
+      "skill": [
+       "lockpicking",
+       35
+      ],
+      "fail": "no"
+     },
+     {
+      "text": "[Bridge the contact behind the plate.]",
+      "to": "open",
+      "any": true,
+      "skill": [
+       "engineering",
+       35
+      ],
+      "fail": "no"
+     },
+     {
+      "text": "[Get into the linen cart and pull the sheet over you.]",
+      "to": "cart",
+      "any": true,
+      "if": "quest('hd_lower') >= 20 or quest('comp_mara') >= 30"
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "no": {
+    "text": "The flap stays shut. Somewhere below you a bell rings, once, as if to ask who is there.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "cart": {
+    "text": "The sheets are damp and smell of soap. You lie there for some minutes. Then there are footsteps, and somebody takes hold of the bar and leans on it; and stops.\n\nHe must feel the weight. You hear him think.\n\n\"Linen,\" says the orderly to himself, and the cage begins to go down.",
+    "options": [
+     {
+      "text": "[Hold your breath.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('hd_lift_open')",
+       "goto_map('halden_under', 'lift')"
+      ]
+     }
+    ],
+    "speaker": ""
+   },
+   "open": {
+    "text": "The button is warm. The cage waits.",
+    "options": [
+     {
+      "text": "[Go down.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('hd_lift_open')",
+       "goto_map('halden_under', 'lift')"
+      ]
+     },
+     {
+      "text": "[Not now.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   }
+  }
+ },
+ "hd_laundress": {
+  "name": "Berta Kunz",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "flag('lower_ward_freed')",
+    "to": "after"
+   },
+   {
+    "if": "flag('hd_berta_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "Steam. In the steam stands a woman with forearms like a blacksmith, and looks at you over a sheet.\n\n\"You're not linen,\" says the laundress.",
+    "options": [
+     {
+      "text": "No.",
+      "to": "hub",
+      "any": true
+     },
+     {
+      "text": "That depends who is asking.",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('hd_berta_met')"
+    ]
+   },
+   "hub": {
+    "text": "\"I wash,\" says Berta Kunz. \"I don't look. I've told them so, and I've told you so.\" She folds; she has to pull hard at one corner. \"Forty sets a week. Forty-one since Thursday. The new one's a small one.\"",
+    "options": [
+     {
+      "text": "Where do the sheets go?",
+      "to": "where",
+      "any": true
+     },
+     {
+      "text": "Did you say forty-one?",
+      "to": "small",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "How do I get out by the drains? There's a grating.",
+      "to": "key",
+      "any": true,
+      "if": "not has_item('hd_grate_key') and quest('hd_lower') >= 20"
+     },
+     {
+      "text": "You have seen nobody.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "where": {
+    "text": "\"Through there and left. There is a sister with a desk. You can't talk to her, she's only got *ears for paper*.\" A wet sheet slaps on the table. \"On the right it's the drains. I'd not go that way after dark, and it's always after dark.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "key": {
+    "text": "\"Left hook,\" says Berta Kunz to the sheet. \"Behind the door. A gentleman with a pipe dropped it, and I've been meaning to give it back.\"",
+    "options": [
+     {
+      "text": "[Take the key.]",
+      "to": "hub",
+      "any": true,
+      "do": [
+       "give('hd_grate_key', 1)"
+      ]
+     }
+    ]
+   },
+   "small": {
+    "text": "\"I've got grandchildren. I know what a small sheet weighs.\" She wrings it out. It takes a very long time until nothing more comes.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": "\"Nineteen sheets on Friday,\" says Berta Kunz. \"Nineteen! I was done by noon. I went upstairs and had a look at the *sky*.\"",
+    "options": [
+     {
+      "text": "How was it?",
+      "to": "sky",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "sky": {
+    "text": "\"Grey,\" she says happily.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hd_patient": {
+  "name": "Patient",
+  "portrait": "hollow",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": [
+     "He has skin like bark, and has peeled the number off his wrist and grown a new one over the place. \"Is it Sunday?\" he asks. \"They turn the lamp up, on a Sunday.\"",
+     "Two sisters sit on one bed. When one breathes in, the other breathes out. \"Don't,\" they say, in turns, \"make us. Laugh.\"",
+     "A young woman with a webbed left hand. She is teaching the man in the next bed to hum. \"Lower,\" she says. \"They only hear it upstairs if it's high.\"",
+     "\"Nineteen,\" says the man at the wall. \"There were forty of us, and now we're nineteen and they've filled it up with others. I'm good at sums. Nobody has asked me for one in four years.\""
+    ],
+    "options": [
+     {
+      "text": "[Nod to them.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hd_jaro": {
+  "name": "Jaro",
+  "portrait": "",
+  "start": [
+   {
+    "if": "quest('hd_lower') >= 110",
+    "to": "home"
+   },
+   {
+    "if": "guest('hd_jaro')",
+    "to": "road"
+   },
+   {
+    "if": "quest('hd_lower') == 30 and flag('hd_jaro_free')",
+    "to": "come"
+   },
+   {
+    "to": "bed"
+   }
+  ],
+  "nodes": {
+   "bed": {
+    "text": "A boy is lying on his stomach on the last bed, with one arm hanging down and his palm flat on the floor.\n\n\"You've got a nail in your boot,\" he says. \"The right one. You came down by the lift, and before that you ran.\" He thinks. \"Are you from Grandma?\"",
+    "options": [
+     {
+      "text": "Yes. She's darning.",
+      "to": "yes",
+      "any": true
+     },
+     {
+      "text": "I'm looking for Jaro Senn.",
+      "to": "yes",
+      "any": true
+     }
+    ]
+   },
+   "yes": {
+    "text": "\"I'm not here,\" Jaro says. \"The sister told me. I'm not in the book, so I'm not here. So they can't put a needle in me either.\" He has obviously spent some time thinking this through. \"But I'd rather be not here somewhere else.\"",
+    "options": [
+     {
+      "text": "I have to speak to the sister first.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('hd_lower', 30)"
+      ]
+     },
+     {
+      "text": "Then come.",
+      "to": "come",
+      "any": true,
+      "if": "flag('hd_jaro_free')",
+      "do": [
+       "quest_set('hd_lower', 30)"
+      ]
+     }
+    ]
+   },
+   "come": {
+    "text": "He is up at once. He has slept in his shoes. At the door he stops, goes back, and lays his hand on the wall for a moment beside every bed.\n\n\"So that they know who's gone,\" says Jaro.",
+    "options": [
+     {
+      "text": "Stay behind me. Through the drains.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('hd_lower', 40)",
+       "guest_join('hd_jaro', 'hd_lower')"
+      ]
+     }
+    ]
+   },
+   "road": {
+    "text": [
+     {
+      "if": "str(state.get('map', '')) == 'halden_under'",
+      "text": "Jaro walks with his fingertips along the wall. \"There's something big in the water,\" he whispers. \"It is being Harro. It isn't very good at it.\""
+     },
+     {
+      "text": "\"It's loud up here,\" says Jaro, enchanted. \"There's wind *in the ground*.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Come on.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "home": {
+    "text": "\"You ran again,\" says Jaro. \"You ought to do something about that nail.\"",
+    "options": [
+     {
+      "text": "[Look at your boot.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hd_culvert": {
+  "name": "Storm culvert",
+  "portrait": "",
+  "start": [
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "look": {
+    "text": "The wire has been twisted by somebody who has done it often. Behind the grille it is black, and the air that comes out is warmer than the air you are standing in.",
+    "options": [
+     {
+      "text": "[Take the grille off and go in.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('halden_under', 'culvert')"
+      ]
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   }
+  }
+ },
+ "hd_pim": {
+  "name": "Pim Vandersloot",
+  "portrait": "m_merchant",
+  "start": [
+   {
+    "if": "quest_done('seal_census')",
+    "to": "after"
+   },
+   {
+    "if": "flag('hd_pim_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "Among all these people on their luggage, one is lying on his. He has a good coat, a better pipe, and a view of the south wall.\n\n\"Don't tell me. You're going in by the door.\" He blows out smoke. \"People do. Vandersloot. I'm not waiting for anything; it confuses them.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('hd_pim_met')"
+    ]
+   },
+   "hub": {
+    "text": "\"I sell ways,\" says Pim Vandersloot. \"Everything else is heavy.\"",
+    "options": [
+     {
+      "text": "What is a way into the drains worth?",
+      "to": "drain",
+      "any": true,
+      "if": "not has_item('hd_grate_key')"
+     },
+     {
+      "text": "I need something out of the Count Room.",
+      "to": "count",
+      "any": true,
+      "if": "quest('seal_census') >= 10"
+     },
+     {
+      "text": "You take a fifth of a starving camp's bread.",
+      "to": "fifth",
+      "any": true,
+      "if": "quest('hd_short') >= 30",
+      "once": true
+     },
+     {
+      "text": "Nothing.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "drain": {
+    "text": "\"The pipe's free. Anyone can see the pipe. It's the grating behind the first bend; I put that in myself.\" He holds up a key. \"Thirty. And you meet nobody I know.\"",
+    "options": [
+     {
+      "text": "Thirty.",
+      "to": "got",
+      "any": true,
+      "cost": 30,
+      "do": [
+       "give('hd_grate_key', 1)"
+      ]
+     },
+     {
+      "text": "I'll pick it.",
+      "to": "pick",
+      "any": true
+     },
+     {
+      "text": "Another time.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "pick": {
+    "text": "\"You do that,\" says Pim Vandersloot cordially. \"I left you some scratches to follow.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "got": {
+    "text": "\"Straight on along the water. Left is the laundry. There's a hole in the brick on the right, further up, where the old mine comes in. And if somebody calls you by your name from the big basin, *you don't answer*. I lost a good carrier that way.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "fifth": {
+    "text": "\"I do. And since I do, it arrives.\" He isn't in the least ashamed. \"Before me there was a fellow who did it for nothing, out of the goodness of his heart. They got to know his boots in a week.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "count": {
+    "text": "He takes the pipe out of his mouth, which makes him look like somebody else.\n\n\"The *stamp*. Well, well.\" He lowers his voice. \"Every morning at five they carry the day's books up to the Hall, and the whole watch goes with them, for the salute. It takes an hour and a half; it's a very long salute. So between five and half past six there's nobody down there but the machines. The mine gallery comes out behind the boiler. It is a tight fit.\"\n\n\"They'll miss it,\" says Pim. \"I don't mean the soldiers.\"",
+    "options": [
+     {
+      "text": "What do you want for that?",
+      "to": "free",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('hd_pim_count')",
+     "quest_set('hd_count', 10)"
+    ]
+   },
+   "free": {
+    "text": "\"For that? Nothing. I've listened to that thumping for nine years.\" He puts the pipe back. \"I'd just like to sleep.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": [
+     {
+      "if": "flag('hd_seal_stolen')",
+      "text": "\"Slept like a stone,\" says Pim Vandersloot. \"It woke me up, the quiet.\" He looks at your coat, at the place where something heavy is pulling it down, and then very deliberately at the sky."
+     },
+     {
+      "text": "\"So you *asked* for it,\" says Pim Vandersloot, appalled. \"At the desk.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "What is a way into the drains worth?",
+      "to": "drain",
+      "any": true,
+      "if": "not has_item('hd_grate_key')"
+     },
+     {
+      "text": "[Go on.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hd_count_stairs": {
+  "name": "Stairs to the Count Room",
+  "portrait": "",
+  "start": [
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "look": {
+    "text": "Stone steps, worn in the middle. At the bottom something falls, heavily, and is lifted again. There is a chain across, and beside the chain a soldier.\n\n\"List,\" says the soldier.",
+    "options": [
+     {
+      "text": "I am on it.",
+      "to": "rank",
+      "any": true,
+      "if": "fac_rank('directorate') >= 3"
+     },
+     {
+      "text": "[Say nothing. You are wearing the coat.]",
+      "to": "coat",
+      "any": true,
+      "if": "fac_disguised('directorate')",
+      "skill": [
+       "persuasion",
+       30
+      ],
+      "fail": "no"
+     },
+     {
+      "text": "Colonel Brenner wants the morning figures. Now.",
+      "to": "bluff",
+      "any": true,
+      "skill": [
+       "persuasion",
+       60
+      ],
+      "fail": "no"
+     },
+     {
+      "text": "I have lost my way.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "rank": {
+    "text": "He unhooks the chain before you have finished.",
+    "options": [
+     {
+      "text": "[Go down.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('hd_count_ok')",
+       "goto_map('halden_under', 'count')"
+      ]
+     }
+    ],
+    "speaker": ""
+   },
+   "coat": {
+    "text": "He looks at the coat, and at the buttons, and at how you are standing. What decides it is that you look bored.",
+    "options": [
+     {
+      "text": "[Go down.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('hd_count_ok')",
+       "goto_map('halden_under', 'count')"
+      ]
+     }
+    ],
+    "speaker": ""
+   },
+   "bluff": {
+    "text": "\"*Now?*\" says the soldier. It is the word that does it. He has the chain off and is saluting before he has thought of a question.",
+    "options": [
+     {
+      "text": "[Go down.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('hd_count_ok')",
+       "goto_map('halden_under', 'count')"
+      ]
+     }
+    ],
+    "speaker": ""
+   },
+   "no": {
+    "text": "\"Not on the list,\" says the soldier. He hasn't got a list. He taps his forehead to show you where it is.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   }
+  }
+ },
+ "hd_vaultguard": {
+  "name": "Soldier of the Count Room",
+  "portrait": "m_soldier",
+  "start": [
+   {
+    "if": "quest_done('seal_census')",
+    "to": "after"
+   },
+   {
+    "if": "flag('hd_count_ok')",
+    "to": "ok"
+   },
+   {
+    "to": "stop"
+   }
+  ],
+  "nodes": {
+   "stop": {
+    "text": "\"How did you get *in* here?\" says the soldier. He's asking out of pure interest. Then it occurs to him that he's on duty, and the rifle comes up.",
+    "options": [
+     {
+      "text": "Inspection. You took eleven seconds.",
+      "to": "insp",
+      "any": true,
+      "skill": [
+       "persuasion",
+       50
+      ],
+      "fail": "fight"
+     },
+     {
+      "text": "[Lay sixty tokens on a stack of ration books.]",
+      "to": "paid",
+      "any": true,
+      "cost": 60
+     },
+     {
+      "text": "[Reach for your weapon.]",
+      "to": "fight",
+      "any": true
+     },
+     {
+      "text": "By the boiler. I'm leaving the same way.",
+      "to": "leave",
+      "any": true
+     }
+    ]
+   },
+   "insp": {
+    "text": "He goes white, then red. \"Eleven,\" he repeats. \"It won't happen again.\" He turns to the wall and begins to practise.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('hd_count_ok')"
+      ]
+     }
+    ]
+   },
+   "paid": {
+    "text": "\"I've got to stamp those anyway,\" says the soldier, and turns his back. The tokens are gone; you never saw his hand.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('hd_count_ok')"
+      ]
+     }
+    ]
+   },
+   "leave": {
+    "text": "\"Yes,\" he says, very relieved. \"Do that.\"",
+    "options": [
+     {
+      "text": "[Go back.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('halden_under', 'vent')"
+      ]
+     }
+    ]
+   },
+   "fight": {
+    "text": "\"Alarm,\" says the soldier; not loudly, there is nobody to hear it. Somebody does hear it.",
+    "options": [
+     {
+      "text": "[Defend yourself.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_hostile('hd_vault')",
+       "start_combat('hd_vault')"
+      ]
+     }
+    ]
+   },
+   "ok": {
+    "text": "*Thud,* goes the machine. The soldier blinks exactly in time with it. You don't think he knows.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": "The soldier is standing to attention in front of a machine that isn't doing anything. \"Nobody has told me I can go,\" he says.",
+    "options": [
+     {
+      "text": "You can go.",
+      "to": "go",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "go": {
+    "text": "He looks at the stairs. \"By *whose* authority?\" he asks, full of hope.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hd_machine": {
+  "name": "The stamping machine",
+  "portrait": "",
+  "start": [
+   {
+    "if": "quest_done('seal_census')",
+    "to": "empty"
+   },
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "look": {
+    "text": "It has been going since 2073. An arm as thick as your leg comes down, thinks about it, and goes up again, and each time there is a grey number on a grey book. The books run in on a belt from the left. They have stopped bringing new ones years ago; it stamps the same ones over and over, and the paper has gone through to the other side.\n\nWhere the number comes from, behind a pane of glass, sits a small drum of blackened steel with a brass core. It turns by itself.",
+    "options": [
+     {
+      "text": "[Stop the arm and unscrew the holder.]",
+      "to": "take",
+      "any": true,
+      "skill": [
+       "engineering",
+       35
+      ],
+      "fail": "hurt"
+     },
+     {
+      "text": "[Open the glass with the key from the Census safe.]",
+      "to": "take",
+      "any": true,
+      "if": "has_item('hd_count_key')"
+     },
+     {
+      "text": "[Reach in, between one stroke and the next.]",
+      "to": "grab",
+      "any": true,
+      "skill": [
+       "stealth",
+       45
+      ],
+      "fail": "hurt"
+     },
+     {
+      "text": "[Not yet.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "hurt": {
+    "text": "The arm is quicker than it looks. You get your fingers out. Most of the skin comes with them. On the back of your hand, over the old number, there is now a new one: 0001.",
+    "options": [
+     {
+      "text": "[Try again.]",
+      "to": "look",
+      "any": true
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "hurt(7)"
+    ],
+    "speaker": ""
+   },
+   "grab": {
+    "text": "*Thud.* You count. *Thud.* Your hand goes in, closes on something cold, turns it, and is out again before the arm has made up its mind.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "take",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "take": {
+    "text": "It comes out of its bed with a click that you feel in your teeth.\n\nThe arm goes up. It stays up.\n\nIt is so quiet that you hear the lamps. Upstairs in the Hall a chair scrapes, and then a second one; and then, one street after another, a whole town stops in the middle of what it was doing and lifts its head.\n\nThe drum is heavier than it looks. It does not warm in your hand.",
+    "options": [
+     {
+      "text": "[Put it away, and go.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('seal_census')",
+       "set_flag('hd_seal_stolen')",
+       "set_flag('hd_count_ok')",
+       "quest_set('hd_count', 100)",
+       "quest_set('seal_census', 100)",
+       "karma_add(-1)"
+      ]
+     }
+    ],
+    "speaker": ""
+   },
+   "empty": {
+    "text": "The arm is up. In the holder there is a clean round place.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   }
+  }
+ },
+ "hd_sluice": {
+  "name": "Flushing gate",
+  "portrait": "",
+  "start": [
+   {
+    "if": "quest('hd_well') == 40 or quest('hd_well') == 110",
+    "to": "done"
+   },
+   {
+    "if": "quest('hd_well') >= 30",
+    "to": "idle"
+   },
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "text": "A wheel, a gate, a slot of black water. There's nothing in the basin any more that would have to go.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "look": {
+    "text": "An iron wheel, and two arrows. Left: FLUSH. Through the slot under the gate you can see the storm drain, and a long way off at its end a grey coin of daylight, and in front of the coin somebody with a bucket.\n\n\"All right down there?\" calls a voice from the basin. It's a friendly voice. It says it exactly the same way again. \"All right down there?\"",
+    "options": [
+     {
+      "text": "[Two turns to the left.]",
+      "to": "turn",
+      "any": true
+     },
+     {
+      "text": "[Bang on the pipe until the one with the bucket runs. Then turn it.]",
+      "to": "warn",
+      "any": true,
+      "if": "has_item('crowbar') or has_item('pipe') or has_item('sew_sluice_key') or attr('STR') >= 7"
+     },
+     {
+      "text": "[Leave it shut.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "turn": {
+    "text": "It takes a while to start, and then it doesn't stop. The basin goes by under you, all of it, and in the middle of it something pale that folds itself up small, and goes through the slot saying \"All right, all right, all right.\"\n\nThen the slot is empty, and there's only the coin of daylight. Nobody is standing in front of it.",
+    "options": [
+     {
+      "text": "[Shut the gate.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('hd_well', 40)",
+       "set_flag('hd_flushed')",
+       "kill('hd_swallower')",
+       "karma_add(-4)"
+      ]
+     }
+    ],
+    "speaker": ""
+   },
+   "warn": {
+    "text": "It is a very long pipe, and it carries the sound like a bell. The figure in front of the daylight drops the bucket, looks straight at you without seeing you, and runs.\n\nThen you turn the wheel. The whole basin goes by under you, and in the middle of it something pale that folds itself up small and goes through the slot saying \"All right, all right.\"\n\nOutside, a long way off, a great many people begin to shout, and after a while the shouting turns into a number of shots, and then somebody laughs.",
+    "options": [
+     {
+      "text": "[Shut the gate.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('hd_well', 40)",
+       "set_flag('hd_flushed')",
+       "set_flag('hd_warned')",
+       "kill('hd_swallower')"
+      ]
+     }
+    ],
+    "speaker": ""
+   },
+   "done": {
+    "text": "The gate is shut. The basin is filling again, slowly, with ordinary water.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   }
+  }
+ },
+ "hd_crack": {
+  "name": "Grating behind the boiler",
+  "portrait": "",
+  "start": [
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "look": {
+    "text": [
+     {
+      "if": "hour() >= 5 and hour() < 6.5",
+      "text": "Through the slats: a hall full of iron and lamplight, a machine that goes up and down, two cups on a table. Nobody. Overhead, feet are being stamped in unison."
+     },
+     {
+      "if": "quest_done('seal_census')",
+      "text": "Through the slats: lamplight, iron, three soldiers standing to attention in front of a machine that has stopped. Nobody has told them that they may go."
+     },
+     {
+      "text": "Through the slats: a hall full of iron and lamplight, a machine that goes up and down, and three grey coats. One of them is moving his lips. You work out that he's counting."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Squeeze through.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('halden_under', 'count_vent')"
+      ]
+     },
+     {
+      "text": "[Wait here until five in the morning.]",
+      "to": "wait",
+      "any": true,
+      "if": "not (hour() >= 5 and hour() < 6.5)",
+      "do": [
+       "wait_until(5)"
+      ]
+     },
+     {
+      "text": "[Go back.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "wait": {
+    "text": "You sit in the dark with your back against warm brick, and listen to it. Thud. After an hour you no longer hear it. After three you are afraid that it might stop.\n\nThen chairs scrape, and boots go up a stair, a great many of them, in step.",
+    "options": [
+     {
+      "text": "[Look through the slats.]",
+      "to": "look",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   }
+  }
+ },
+ "hd_matthes": {
+  "name": "Quartermaster Egon Matthes",
+  "portrait": "m_merchant",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "quest_done('seal_census')",
+      "text": "\"Without a stamp I can't sell to *them*,\" says Quartermaster Matthes. \"You never had one. You're the only one in this hall I can legally do business with.\""
+     },
+     {
+      "text": "\"Prices are on the board. The board's from 2079,\" says Quartermaster Matthes. \"Don't ask me to change it. I'd have to change the board.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Show me what you have.",
+      "to": "end",
+      "any": true,
+      "if": "can_trade()",
+      "do": [
+       "barter()"
+      ]
+     },
+     {
+      "text": "What sells best?",
+      "to": "best",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Nothing, thank you.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "best": {
+    "text": "\"Curtains,\" he says at once. \"Nobody has anything to hide. They just like to draw them.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hd_bohm": {
+  "name": "Armourer Ruth Bohm",
+  "portrait": "f_merchant",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "\"Unloaded, wrapped, signed for,\" says the armourer. Her hands smell of oil, and she is holding a rifle bolt the way other women hold a cup. \"You load it outside the gate. If I hear a click in this hall, I come round the counter.\"",
+    "options": [
+     {
+      "text": "Show me what you have.",
+      "to": "end",
+      "any": true,
+      "if": "can_trade()",
+      "do": [
+       "barter()"
+      ]
+     },
+     {
+      "text": "Could you put this right for me?",
+      "to": "fix",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Good day.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "fix": {
+    "text": "\"I could,\" says Ruth Bohm. \"And then you would bring it back to me for the rest of your life. Buy the kit, and sit down with it for an evening. You'd be surprised what it tells you.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hd_kunze": {
+  "name": "Gisela Kunze",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "quest('hd_short') == 120",
+      "text": "\"I carried a pot out,\" says Gisela Kunze. \"To the gate. There was a woman there with the same scarf as mine.\" She weighs out your turnips, and puts one more on top. \"Mice,\" she says."
+     },
+     {
+      "text": "\"Turnips,\" says Gisela Kunze. \"Also turnips. Those on the left are yesterday's turnips, they've had time to think.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Show me.",
+      "to": "end",
+      "any": true,
+      "if": "can_trade()",
+      "do": [
+       "barter()"
+      ]
+     },
+     {
+      "text": "Is there anything else?",
+      "to": "else",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "No, thank you.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "else": {
+    "text": "She looks over both shoulders. \"There was an *onion*,\" says Gisela. \"On Wednesday.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hd_pietsch": {
+  "name": "Olga Pietsch",
+  "portrait": "f_old",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "quest('hd_short') == 120",
+      "text": "\"Forty-three more!\" says the cook. \"And nobody asks can I. I can. I've been watering it for years; now I know what for.\""
+     },
+     {
+      "text": "\"Book, bowl, spoon,\" says Olga Pietsch. \"You've got none of them. Well, sit down, you can have mine.\" She means the bowl. \"Three tokens, and don't read anything into the colour.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Eat.]",
+      "to": "eat",
+      "any": true,
+      "cost": 3,
+      "do": [
+       "feed(35)",
+       "quench(15)"
+      ]
+     },
+     {
+      "text": "What is in it?",
+      "to": "what",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "No, thank you.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "eat": {
+    "text": "It is hot. That is the best of it, and by the third spoon it's quite a lot.",
+    "options": [
+     {
+      "text": "[Put the bowl down.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "what": {
+    "text": "\"Turnip,\" says the cook. She reflects. \"Steam.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hd_lauterbach": {
+  "name": "Warden Lauterbach",
+  "portrait": "m_old",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "\"A bunk, a hook, a number,\" says the warden of the Guest Barracks. \"Ten tokens. Lights out at ten, and no dreaming out loud; the walls are thin.\"",
+    "options": [
+     {
+      "text": "[Ten tokens. Sleep until morning.]",
+      "to": "end",
+      "any": true,
+      "if": "hour() >= 17 or hour() < 4",
+      "cost": 10,
+      "do": [
+       "wait_until(6)",
+       "rest_at('bed')"
+      ]
+     },
+     {
+      "text": "[Ten tokens. Lie down for a few hours.]",
+      "to": "end",
+      "any": true,
+      "if": "hour() >= 4 and hour() < 17",
+      "cost": 10,
+      "do": [
+       "rest(6)"
+      ]
+     },
+     {
+      "text": "Does anybody stay here?",
+      "to": "who",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Another time.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "who": {
+    "text": "\"Salt traders. A gentleman from the Free Cities who cried. Then you.\" He has it in a book. \"Most only stay for the one night. They say it's the quiet. I don't understand it, I'm here *every* night.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hd_krall": {
+  "name": "Drill Sergeant Udo Krall",
+  "portrait": "m_soldier",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "hour() >= 7 and hour() < 18",
+      "text": "\"That is a *target*, Hansen!\" roars Sergeant Krall. \"It has never done anything to you! Hit it *anyway*!\" He turns to you, and his voice comes down two floors. \"Can I help you?\""
+     },
+     {
+      "text": "With nobody to shout at, Sergeant Krall is a quiet man with a cold. \"Yes?\" he says."
+     }
+    ],
+    "options": [
+     {
+      "text": "Teach me to shoot like your people. (80 tokens)",
+      "to": "teach",
+      "any": true,
+      "if": "not flag('hd_krall_taught')",
+      "cost": 80,
+      "do": [
+       "add_time(2)",
+       "train('rifles', 4)",
+       "set_flag('hd_krall_taught')"
+      ]
+     },
+     {
+      "text": "Are they any good?",
+      "to": "good",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Carry on, Sergeant.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "teach": {
+    "text": "Two hours. You lie in the gravel with a stick, and then with a stick that weighs as much as a rifle, and at the very end, for four minutes, with a rifle. \"Breathe out,\" says Krall. \"No. *Before* that.\"\n\nThe last three are in the moustache.",
+    "options": [
+     {
+      "text": "[Get up.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "good": {
+    "text": "He looks along the line. There are four of them. The smallest has turned up his sleeves twice.\n\n\"They will be,\" says the Sergeant. \"I shout so that they don't hear the other noise.\" He doesn't say which.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hd_conscript": {
+  "name": "Conscript",
+  "portrait": "m_soldier",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": [
+     "\"I'm not to talk to you,\" says the conscript. \"Is it true that it's *warm*, in the south?\"",
+     "\"Nineteen,\" he says, before you have asked. \"Next year.\"",
+     "\"We get butter on Sunday,\" the conscript confides. \"One of us did, once. He's told us about it.\"",
+     "\"The one with the big moustache is mine,\" says the conscript. \"I've never hit him. I think he respects that.\""
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hd_folk": {
+  "name": "Citizen of Halden",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": [
+     {
+      "if": "quest_done('seal_census') and not chance(50)",
+      "text": "\"Can you hear that?\" The citizen has stopped in the middle of the street. There is nothing to hear. \"I can't *sleep* with that.\""
+     },
+     {
+      "if": "flag('lower_ward_freed') and not chance(50)",
+      "text": "\"My brother came home,\" the citizen says. \"He's got bark. He does the dishes.\" There is a pause. \"We'd been told it was his lungs.\""
+     },
+     {
+      "if": "quest('hd_short') == 100 and not chance(50)",
+      "text": "\"Grote's gone. You didn't hear it from me. The children had nobody for fractions, so they've all been given the same mark.\""
+     },
+     {
+      "if": "chance(25)",
+      "text": "\"Nobody starves here,\" the citizen says, and waits to see whether you will argue. Nobody has argued for a long time, and it seems to be missed."
+     },
+     {
+      "if": "chance(33)",
+      "text": "\"We had a stranger last year,\" the citizen tells you. \"He sang. In the *street*.\" It is impossible to tell whether that was a complaint."
+     },
+     {
+      "if": "chance(50)",
+      "text": "\"Number?\" asks the citizen, and when you show your hand: \"Oh, a high one. That'll be lovely and new.\""
+     },
+     {
+      "text": "\"It's Thursday for complaints,\" says the citizen. \"I've got one. I've had it for six years. I like to have it by me.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hd_out": {
+  "name": "One of the uncounted",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": [
+     {
+      "if": "flag('hd_flushed') and not flag('hd_warned')",
+      "text": "\"She only went for water,\" he says. \"She'd taken the good bucket.\""
+     },
+     {
+      "if": "flag('hd_warned') and not chance(50)",
+      "text": "\"It came out of the pipe saying *all right*,\" he tells you. \"So we shot it. My wife said, you can't go by what people say.\""
+     },
+     {
+      "if": "quest('hd_short') == 120",
+      "text": "\"Six o'clock,\" he says. \"With a *spoon*. I'd forgotten which end.\""
+     },
+     {
+      "if": "quest('hd_short') == 110 or quest('hd_short') == 100",
+      "text": "\"There used to be a man with two milk cans,\" he says. \"He hasn't come.\" He looks at you as though you might know something about milk cans."
+     },
+     {
+      "if": "chance(33)",
+      "text": "\"We're not waiting,\" she explains. \"Waiting is when you know what for.\""
+     },
+     {
+      "if": "chance(50)",
+      "text": "\"My father was a number,\" he says. \"Two thousand and something. It doesn't pass on.\""
+     },
+     {
+      "text": "\"If you go in,\" she says, \"walk on the right. We've been watching. They all walk on the right.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ }
+}

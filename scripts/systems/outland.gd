@@ -68,6 +68,9 @@ static func for_hand(def: Dictionary, map_id: String) -> void:
 	var c := {"region": String(def.get("region", "")), "danger": int(conf.get("danger", 1)), "name": String(def.get("name", ""))}
 	if def.has("biome"): c["biome"] = def["biome"]
 	grow(def, c, String(map_id).hash() & 0x7fffffff, Vector2i(int(conf["w"]), int(conf["h"])), "nw", {"danger": c["danger"], "groups": int(conf.get("groups", 2)), "settled": true})
+	if def.has("border_force"):                      # rock along the two edges the core stands at: {"n": "tod", "w": "tod"}
+		def["edge_busy"] = {"n": true, "e": true, "s": true, "w": true}
+		S().Borders.for_site(def, String(map_id).hash() & 0x7fffffff, S().biome(c))
 
 static func for_saved(def: Dictionary) -> void:
 	## A small place out of an older save: it grows to the south and east, so everything the save knows stays where it is.
@@ -285,6 +288,12 @@ static func _paste(b, def: Dictionary, core: Rect2i) -> void:
 				var t := Vector2i(int(pd["x"]) + dx, int(pd["y"]) + dy)
 				b.used[t] = true
 				if sol: b.hard[t] = true
+	for q in def.get("blocks", []):                  # walls and wrecks that are part of a picture (tools/kit.py)
+		for dy in int(q[3]):
+			for dx in int(q[2]):
+				var t := Vector2i(int(q[0]) + dx, int(q[1]) + dy)
+				b.used[t] = true
+				b.hard[t] = true
 	for ad in b.actors: b.used[Vector2i(int(ad["x"]), int(ad["y"]))] = true
 	for l in def.get("lakes", []):
 		var pl: Dictionary = S().MapGen.Lakes.plan(String(l["id"]), int(l["x"]), int(l["y"]))

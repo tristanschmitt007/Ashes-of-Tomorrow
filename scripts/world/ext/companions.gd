@@ -528,6 +528,7 @@ func _scenes() -> void:
 	if map.player == null: return
 	for s in SCENES:
 		if not _map_is(String(s["loc"])) or map.actor_by_id(String(s["id"])) != null: continue
+		if String(DB.locations.get(s["loc"], {}).get("map", "")) == String(map.def.get("id", "")): continue      # a hand-made map has its own place for them
 		if not DB.actors.has(String(s["tpl"])) or not G.eval(s.get("if", "")): continue
 		var c: Dictionary = G.make_char(String(s["tpl"]))
 		c["id"] = String(s["id"])

@@ -413,16 +413,24 @@ func t_world() -> void:
 	ok(start_node("comp_elias") == "back" and choose("comp_elias", "back", "I lead two already").length() > 0, "his dialogue is the 'come back' one, and the party is full")
 	# --- a generated site: companions come along, a quest scene appears
 	G.state["quests"]["comp_mara"]["stage"] = 30
+	G.quest_set("comp_oren", 20)
+	G.enter_site("stack_zero")
+	await frames(6)
+	bind_map()
+	if String(G.state["map"]) == "s_stack_zero" and X != null:
+		gs.close_window()
+		ok(act("mara_voss") != null and dist(act("mara_voss"), p) <= 4, "Mara follows into Stack Zero (generated site)")
+		ok(act("comp_door_reader") != null, "the Door Reader of a companion's quest stands there")
+		ok(not L.is_temp_map(m.id) and L.map_exists(m.id), "a generated site is a place where somebody can wait")
+	else:
+		print("    NOTE: Stack Zero could not be entered as a generated site (map now: %s); scene not checked" % String(G.state["map"]))
+	# --- Mara's quest has its scene on a map made by hand: under the hospital of Bastion Halden
 	G.enter_site("bastion_halden")
 	await frames(6)
 	bind_map()
-	if String(G.state["map"]) == "s_bastion_halden" and X != null:
-		gs.close_window()
-		ok(act("mara_voss") != null and dist(act("mara_voss"), p) <= 4, "Mara follows into Bastion Halden (generated site)")
-		ok(act("comp_ward_sister") != null, "the Ward Sister of her quest stands there")
-		ok(not L.is_temp_map(m.id) and L.map_exists(m.id), "a generated site is a place where somebody can wait")
-	else:
-		print("    NOTE: Bastion Halden could not be entered as a generated site (map now: %s); scene not checked" % String(G.state["map"]))
+	ok(String(G.state["map"]) == "bastion_halden" and act("comp_ward_sister") == null, "nobody of the Lower Ward stands in the street of Bastion Halden")
+	await go("halden_under", "lift")
+	ok(act("mara_voss") != null and count_actors("comp_ward_sister") == 1, "Mara and the Ward Sister meet below")
 
 # ================================================================ personal quests
 func t_quests() -> void:

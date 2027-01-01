@@ -10,6 +10,7 @@ extends Node
 ##  * sorts every 24 px strip of the picture by the lowest opaque pixel of that strip ("base" in data/buildings.json),
 ##    so that somebody in front of a wall that stands back from the footprint edge is drawn in front of it.
 ## Public: count() (shells on this map), is_open(zone_id) (true while that shell is faded), shell_at(tile) -> zone id or "",
+## Buildings of the city kit (data/kit.json, tools/kit.py) work the same way; their walls are single props with "shell": <zone id>.
 ## info(zone_id) -> the shell's record (for the see-through rule in ext/ambient.gd).
 
 const Buildings = preload("res://scripts/systems/buildings.gd")
@@ -28,8 +29,8 @@ func attach(m) -> void:
 	for z in m.zones:
 		var zd: Dictionary = z["def"]
 		var id := String(zd.get("roof", ""))
-		if z["roof"] == null or not Buildings.db().has(id): continue
-		var d: Dictionary = Buildings.db()[id]
+		var d: Dictionary = Buildings.shell(id)
+		if z["roof"] == null or d.is_empty(): continue
 		var s := {"id": id, "zid": String(zd.get("id", "")), "node": z["roof"], "pos": Vector2i(int(zd["x"]), int(zd["y"])), "tiles": {}, "walls": [], "pids": [], "open": false, "a": 1.0}
 		z["roof"] = null                                  # from here on the engine no longer fades it
 		var plan: Array = d["plan"]
@@ -46,6 +47,10 @@ func attach(m) -> void:
 	for pid in m.props:
 		var p: Dictionary = m.props[pid]
 		var t := Vector2i(int(p["def"]["x"]), int(p["def"]["y"]))
+		if p["def"].has("shell"):                          # a wall, a pillar, a bed of the city kit: says itself which house it belongs to ("" = always seen)
+			for s in _sh:
+				if s["zid"] == String(p["def"]["shell"]): s["pids"].append(pid)
+			continue
 		if _tile.has(t) and String(_sh[_tile[t]]["tiles"][t]) != ":": _sh[_tile[t]]["pids"].append(pid)
 	if _sh.is_empty():
 		set_process(false)

@@ -6,6 +6,7 @@ import json, os, random, math, sys
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 PROPS = json.load(open(os.path.join(ROOT, 'assets/props/manifest.json')))
 ROOFS = json.load(open(os.path.join(ROOT, 'assets/roofs/manifest.json'))) if os.path.exists(os.path.join(ROOT, 'assets/roofs/manifest.json')) else {}
+KIT = json.load(open(os.path.join(ROOT, 'data/kit.json'))) if os.path.exists(os.path.join(ROOT, 'data/kit.json')) else {}      # tools/kit.py
 DATA = json.load(open(os.path.join(ROOT, 'data/props.json')))          # what a prop is by nature: flat things and things one walks over
 FLOORS = ["dirt", "grass_dry", "mud", "ash", "sand", "rubble", "rock", "gravel", "asphalt", "concrete", "concrete_cracked", "tiles_clinic", "tiles_dark",
           "metal_plate", "metal_grate", "wood_planks", "carpet_red", "cobble", "water", "toxic"]
@@ -91,6 +92,31 @@ class Map:
         for j in range(y, y + h):
             for i in range(x, x + w): self.keep.add((i, j))
         return z
+    def kit(self, kid, x, y, id=None, name=None, pave="concrete_cracked", enter=None, inside=True, grass=False, **zone):
+        """A building of the city kit (data/kit.json) with its model's origin on tile (x, y). Returns {part: its map prop}, so
+        that the caller can make a wreck or a shelf something to search: h["auto3"]["container"] = {...}. The map needs
+        on_enter=["shells()"]. `T(px, py)` in the result turns metres of the model into tiles of the map."""
+        K = KIT[kid]; ox, oy = x - K["org"][0], y - K["org"][1]; w, h = K["size"]; zid = id or kid; out = {"T": lambda a, b: (x + a, y + b), "at": (ox, oy), "size": (w, h), "K": K}
+        if "roof" in K: z = dict(id=zid, x=ox, y=oy, w=w, h=h, name=name or K["name"], roof=kid, indoor=False); z.update(zone); self.zones.append(z)
+        for n, (a, b, c, d) in enumerate(K.get("inner", []) if inside else []):
+            q = dict(id="%s_in%s" % (zid, n or ""), x=ox + a, y=oy + b, w=c, h=d, name=name or K["name"], indoor=True)
+            if enter and not n: q["enter"] = enter
+            self.zones.append(q)
+        for a, b, c in K["paved"]:
+            for i in range(c):
+                if self.inside(ox + a + i, oy + b) and pave: self.fl[oy + b][ox + a + i] = pave
+        for j, row in enumerate(K["plan"]):
+            for i, ch in enumerate(row):
+                t = (ox + i, oy + j)
+                if ch != "." : self.keep.add(t)
+                if ch in "#_," and self.inside(*t) and pave: self.fl[t[1]][t[0]] = pave
+        self.meta.setdefault("blocks", []).extend([ox + a, oy + b, c, d, k] for a, b, c, d, k in K["blocks"])
+        for n, a, b, ins in K["flat"]: out[n[len(kid) + 1:]] = self.prop(n, ox + a, oy + b, flat=True, solid=False, shell=zid if ins else "", id="%s_%s" % (zid, n[len(kid) + 1:]))
+        for n, a, b, ins in K["parts"]: out[n[len(kid) + 1:]] = self.prop(n, ox + a, oy + b, solid=False, shell=zid if ins else "", id="%s_%s" % (zid, n[len(kid) + 1:]), **({"thin": True} if grass else {}))
+        return out
+    def block(self, x, y, w=1, h=1, kind=1):
+        """Tiles nobody can walk on, without a picture of their own: 1 = nobody sees across either, 2 = cover."""
+        self.meta.setdefault("blocks", []).append([x, y, w, h, kind])
     def zone(self, id, x, y, w, h, **kw):
         z = dict(id=id, x=x, y=y, w=w, h=h, indoor=kw.pop("indoor", False)); z.update(kw); self.zones.append(z); return z
     # ---------------- objects
@@ -190,6 +216,10 @@ class Map:
     # ---------------- output
     def blocked(self):
         b = [[bool(self.wl[j][i]) or self.fl[j][i] in ("water", "") for i in range(self.w)] for j in range(self.h)]
+        for x, y, w, h, _k in self.meta.get("blocks", []):
+            for j in range(y, y + h):
+                for i in range(x, x + w):
+                    if self.inside(i, j): b[j][i] = True
         for p in self.props:
             if "door" in p:
                 d = p["door"]; b[p["y"]][p["x"]] = False; continue
@@ -210,6 +240,7 @@ class Map:
         sx, sy = self.spawns["default"]
         if b[sy][sx]: print("  ! default spawn blocked"); ok = False
         seen = {(sx, sy)}; q = [(sx, sy)]
+        for n in getattr(self, "apart", ()): seen.add(tuple(self.spawns[n])); q.append(tuple(self.spawns[n]))      # parts of the map that only a goto_map leads to
         while q:
             x, y = q.pop(); o = y & 1
             for nx, ny in ((x + 1, y), (x - 1, y), (x - 1 + o, y - 1), (x + o, y - 1), (x - 1 + o, y + 1), (x + o, y + 1)):
@@ -247,7 +278,7 @@ class Map:
         fk = {f: "abcdefghijklmnopqrstuvwxyz"[i] for i, f in enumerate(FLOORS)}; wk = {m: "CBSPKWR"[i] for i, m in enumerate(WALLS)}
         d = dict(id=self.id, w=self.w, h=self.h, outdoor=self.meta.get("outdoor", True), floor_key={v: k for k, v in fk.items()}, wall_key={v: k for k, v in wk.items()},
                  floor=["".join(fk.get(f, " ") if f else " " for f in row) for row in self.fl], walls=["".join(wk[m] if m else "." for m in row) for row in self.wl],
-                 zones=self.zones, props=self.props)
+                 zones=self.zones, props=self.props, blocks=self.meta.get("blocks", []))
         return d
     def tidy(self):
         """Placement rules (tools/placement.py). Scattered plants that break one are taken away: nothing random may grow against
@@ -311,3 +342,8 @@ class Map:
                     else "[\n  " + ",\n  ".join(json.dumps(e) for e in v) + "\n ]") for k, v in d.items()) + "\n}\n")
         print("map %s: %dx%d, %d props, %d actors, %d zones -> %s%s" % (self.id, self.w, self.h, len(self.props), len(self.actors), len(self.zones), os.path.relpath(path, ROOT), "" if ok else "   (VALIDATION PROBLEMS)"))
         return ok
+
+def daily(map_id, people):
+    """Writes the days of a map's people into data/daily.json (format: scripts/world/ext/daily.gd), one line for each person; the other maps stay as they are."""
+    p = os.path.join(ROOT, "data/daily.json"); d = json.load(open(p, encoding="utf-8")); d[map_id] = people; line = lambda k, v: "  %s: %s" % (json.dumps(k), json.dumps(v, ensure_ascii=False))
+    with open(p, "w", encoding="utf-8") as f: f.write("{\n" + ",\n".join(' %s: {\n%s\n }' % (json.dumps(m), ",\n".join(line(k, v) for k, v in q.items())) if isinstance(q, dict) else " %s: %s" % (json.dumps(m), json.dumps(q, ensure_ascii=False)) for m, q in d.items()) + "\n}\n")

@@ -1,0 +1,42 @@
+{
+ "hd_grate_key": {
+  "name": "Vandersloot's Key",
+  "type": "quest",
+  "icon": "key",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "Opens the grating in the storm drain of Bastion Halden. He has more of them. He sells this one about twice a month."
+ },
+ "hd_ward_key": {
+  "name": "Key with a Green Thread",
+  "type": "quest",
+  "icon": "key",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "The Lower Ward. The thread is there so that one finds it in the dark."
+ },
+ "hd_count_key": {
+  "name": "Small Steel Key",
+  "type": "quest",
+  "icon": "key",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "COUNT ROOM, GLASS. It has been used so seldom that it still has its edges."
+ },
+ "hd_discharge": {
+  "name": "Discharge Slip, Bed 41",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "Pale green. \"Discharged. Dr. I. Quandt.\" The signature gets steadily smaller towards the end."
+ },
+ "hd_tag": {
+  "name": "Brass Tag: Petzold",
+  "type": "quest",
+  "icon": "key",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "PETZOLD H. WORKS 61. It was in the basin, on a nail, at the height where somebody would hang it up who meant to come back for it."
+ }
+}

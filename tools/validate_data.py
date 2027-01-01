@@ -336,6 +336,12 @@ def calls(s):
         if last.strip() or args:
             args.append(last)
         out.append((mt.group(1), args))
+        if mt.group(1) == "only":               # only(cond, "effect", "otherwise"): the effects are strings of their own
+            for a in args[1:]:
+                more, e = calls(lit(a) or "")
+                if e:
+                    return out, "in only(): %s" % e
+                out += more
     return out, None
 
 
@@ -1444,7 +1450,7 @@ def check_daily(db, exprs):
     f = "data/daily.json"
     days, ok = parse_json(os.path.join(ROOT, f))
     man = manifest("props")
-    need = {"post": 0, "stand": 2, "stroll": 2, "seat": 2, "fire": 2, "sleep": 2, "lie": 2, "work": 2, "guard": 1}
+    need = {"post": 0, "stand": 2, "stroll": 2, "seat": 2, "fire": 2, "sleep": 2, "lie": 2, "work": 2, "guard": 1, "inside": 4}
     ids = {}
     for mid, people in D(days).items():
         m = db.maps.get(mid)
@@ -1490,7 +1496,7 @@ def check_daily(db, exprs):
                             err("daily", f, who, "%s: no campfire there" % json.dumps(e))
                         elif e[1] == "sleep" and not near and not any(k.startswith(("bed", "bunk")) for k in here):
                             err("daily", f, who, "%s: no bed and no campfire there (%s)" % (json.dumps(e), ", ".join(here) or "nothing"))
-                        elif e[1] in ("stand", "work", "guard", "stroll", "lie") and (wall[y][x] or terr[y][x] or (x, y) in pb):
+                        elif e[1] in ("stand", "work", "guard", "stroll", "lie", "inside") and (wall[y][x] or terr[y][x] or (x, y) in pb):
                             err("daily", f, who, "%s: that tile is blocked by %s" % (json.dumps(e), pb.get((x, y), "a wall or water")))
     f = "data/smalltalk.json"
     talks, ok = parse_json(os.path.join(ROOT, f))
