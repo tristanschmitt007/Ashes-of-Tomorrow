@@ -411,6 +411,13 @@ for i, (h, n) in enumerate(FB, 1):
     e = .07 * i; DAYS["wh_folk%d" % i] = [[round(6.3 + e, 2), "post"], [round(12 + e, 2), "stroll", (137, 128, 144, 120)[i % 4], (96, 88, 100, 90)[i % 4], 5], [round(14 + e, 2), "post"], [round(18.5 + e, 2), "seat", *s_("wh_inn", PUB[i % 6])] if i % 4 != 3 else [round(18.5 + e, 2), "seat", 144, 113], [round(21.3 + 2 * e, 2), "sleep", *b_(h, n)]]
 for i, k in enumerate(("wh_kid1", "wh_kid2")): DAYS[k] = [[7.5, "post"], [13, "stroll", 150, 158 - 4 * i, 5], [16, "stroll", 132 + 4 * i, 92, 6], [20.2, "inside", *front("wh_h5" if i else "wh_h7", 1), *P("wh_h5" if i else "wh_h7", 2, 2)]]
 DAYS["wh_meta"] = [[1, "sleep", *b_("wh_inn", 2)], [7, "post"]]
+# the man who goes out to the Platform Nordstern, his boat, and the bench of a woman who may come back with him
+m.prop("dm_row_b_x", 231, 127, name="The Trude", desc="Nine metres of boat, and four of them are patches. An engine off a lawnmower, a lamp on the stern that isn't lit, and a parcel in newspaper under the thwart.", id="wh_trude", float=.22)
+m.actor("ns_focko", 235, 124, id="ns_focko", face=2, wander=0); m.actor("ns_ruta_quay", 108, 86, id="ns_ruta_quay", face=2, wander=0, **{"if": "flag('ns_ruta_gone')"})
+DAYS["ns_focko"] = [[5, "post"], [22, "stroll", 239, 123, 2]]; DAYS["ns_ruta_quay"] = [[7, "seat", 108, 85], [21, "stand", 110, 87, 2], [23, "seat", 108, 85]]
+for i, (nm, x, y) in enumerate((("ALBERS", 254, 57), ("BRODERSEN", 254, 59), ("CORDES", 254, 61), ("DIRKS", 254, 63), ("EHLERS", 254, 65), ("FOLKERTS", 254, 67), ("GERDES", 256, 58), ("HINRICHS", 256, 60), ("IHNEN", 256, 62), ("JANSEN", 256, 64), ("BEHRENS, PILOT", 256, 66))):
+    m.prop("wh_oar_" + "abc"[i % 3], x, y, id="ns_oar%d" % i, name=nm, desc="A brass tag, the letters gone soft. NORDSTERN." if i < 10 else "A brass tag. He went down to them.", solid=False, **{"if": "flag('ns_eleven_done')"})
+for i, (x, y) in enumerate(((163, 172), (182, 146), (206, 138))): m.actor("wh_lurker", x, y, id="ns_coast%d" % i, **{"if": "flag('ns_dark')"})      # where the next light is
 maplib.daily("wrackhafen", DAYS)
 
 # ---------------------------------------------------------------- dunes
@@ -419,7 +426,7 @@ m.scatter(["tree_pine_green", "bush_sloe_green", "tree_birch_green"], 46, rect=(
 m.scatter(["bush_rosehip_green", "bush_sloe_green", "g_grass", "bush_bramble"], 70, rect=(222, 0, 66, 88), floors=["grass_lush", "grass_dry", "moss"]); m.scatter(["g_grass", "bush_rosehip_green"], 24, rect=(46, 60, 176, 20), floors=["grass_lush", "grass_dry"])
 
 # ---------------------------------------------------------------- ways in and out
-m.exit(133, 0, 8, 1); m.spawn("default", 136, 60); m.spawn("from_world", 137, 4); m.exit(289, 86, 1, 4); m.spawn("from_east", 285, 88)
+m.exit(133, 0, 8, 1); m.spawn("default", 136, 60); m.spawn("from_world", 137, 4); m.exit(289, 86, 1, 4); m.spawn("from_east", 285, 88); m.spawn("from_rig", 237, 123)
 
 # what can be reached, and when
 def reach(level):

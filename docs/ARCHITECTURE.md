@@ -1164,3 +1164,39 @@ view, no boulder lies on a road, a camp has a layout. Three places keep it:
 - **Snow on roofs** melts in uneven patches (`snow_patch` in `shaders/snow_cap.gdshaderinc`), not in a pattern.
 - **Sound as a voice:** an entry in `"voices"` with `"amb": "<loop>"` plays an ambient loop from a place (the weir on the crest of the dam).
 - **Tests:** `t_placement` (the rules and a room that furnishes itself), `t_buildings`, `t_sites`.
+
+## 39. Platform Nordstern, the rig that leans and burns
+
+Five hand-made maps: the flats with the rig over them (`platform_nordstern`, 216 x 156, tidal), its deck (`nordstern_top`, 116 x 100), the machine deck with the moon pool (`nordstern_machine`), the living
+quarters (`nordstern_quarters`) and the three legs one can enter (`nordstern_legs`). Generators: `tools/maps/nordstern.py`, `nordstern_top.py`, `nordstern_in.py`. Two ways on: across the flats and up a leg at
+low water, or for pay with Focko Tammen's boat from Wrackhafen, at any tide, up to the lifeboat deck.
+
+- **`scripts/world/ext/rig.gd`**, map keys `"rig"` and `"lean"`: the rig as one picture over everybody's head that fades where the player stands under it, its sides and legs under its own deck, the real
+  flats seen from above (`below`: sand and water of the other map at this minute), the flame, what hangs on a rope, the moon pool. The head of the file explains every key. The pictures
+  (`assets/rig/`) are cut into squares by `tools/rig_cut.py`; `tools/rig_build.py` puts the rig together from its parts, the crane and the helicopter.
+- **The tide** (`tide.gd`, `ext/tide.gd`): low water by day falls into other hours every day. Whoever is out on the flats when it turns is warned (`tide.warn`) and cut off. `t_pathing` enters tidal maps at low water.
+- **Script functions:** `arrive("<actor id>")` brings somebody in whose `"if"` has just come true (`spawn` would make a second person that nobody can remove); `landed("<location>")` sets where the player is on
+  the world map after being taken to another place.
+- **Watch robots** (`ns_unit`, `ns_unit2`, team `ns_units`): they let pass whoever carries one of the eleven tags (`ns_tags11`).
+- **States** (flags): `ns_dark` (the flame is out), `ns_low` (turned down), `ns_cleared` (the legs are empty), `ns_salv` and `ns_eleven_done`, `ns_ruta_gone`, `ns_burnt`. Quests `ns_flare`, `ns_eleven`, `ns_fourth`. Data:
+  `data/{actors,dialogues,quests,items,loot}/nordstern.json`; what Wrackhafen says about it is in its own files (nodes `ns_*`).
+- **Inside:** every room was furnished for one reason that one can see at a glance, and looked at as a whole. The steel walls are the materials `hull` (wet and rusty up to the high-water mark) and `hulldry`
+  (`tools/art_env_walls.py`). Maps with `"cutaway": "all"` keep the back walls of the player's own room at full height; a wall is only cut low where it covers floor one wants to see (`MapView._find_rooms`, `_in_the_way`).
+  What hangs on such a wall (pipes, weed, scratches) has the prop key `"hang": "n" | "w"` and disappears while that wall is low.
+- **Models:** `tools/art_nordstern.py`, `art_nordstern_b.py` and `art_nordstern_c.py` (own work); crane and helicopter come from the kits. **Sound:** loop `flare` (`tools/audio_amb.py`), a voice of the deck.
+- **Test:** `t_nordstern`; one part alone: `NS=reach|tide|clock|burn|out|dark|clear|eleven|fourth|boat`.
+
+## 40. Four-legged creatures posed by hand
+
+Most creatures came with one clip, a walk. Their other movements used to be that walk, frozen and tilted, so they stood on the tips of their claws in the middle of a step. `tools/pose_beast.py` poses them instead:
+a movement is a function of time that says where the body is, how back, neck, head, jaw and tail bend and where each foot stands; the legs follow from the feet, so a foot on the ground stays there, flat.
+`KIND` names the bones of a model, `MOVES` its movements (`idle listen walk run attack hit die`). Near the ground `_settle()` turns the foot until the sole lies flat and then bends every toe by itself until it touches
+(`"plant"` in `KIND`: how the heel stands and how far the toes spread). `contact()` in `tools/art_tripo_chars.py` adds a soft dark shadow where hands, feet or a lying body touch the ground. `_clean()` repairs skins whose claws also hang on a bone at the other end of the animal.
+
+    python tools/art_tripo_chars.py <glb> tp_lurker 1.105 --frame 192 --pose lurker       # the whole sheet, 38 columns (--part 0/3 .. 2/3 side by side, then --join 3)
+
+`--cols 4-11` with `--part` and `--join` draws only those columns again (the parts of the last whole run must still lie in `/tmp`). The manifest key `"stride"` says how many metres one round of the legs covers, walking and
+running: `actor.gd` lets the legs keep time with the ground, so that no foot slides, and lets the animal stroll at a pace that suits it (`stroll()`).
+
+The sheet has the blocks `run` (26-31, shown from 4 tiles a second on) and `listen` (32-37, manifest key `"listen"`): now and then, outside a fight, the animal raises its head and turns it (`actor.gd`, `_ear`).
+`tools/film.sh out.mp4 <seconds> <sprite> "<steps>" [options of shot.sh]` films figures in the game; the steps are explained in `tests/shot.gd`, `_film`.

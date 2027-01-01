@@ -1,0 +1,4179 @@
+{
+ "ns_ruta": {
+  "name": "Ruta Behm",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "flag('ns_clock')",
+    "to": "clock"
+   },
+   {
+    "if": "flag('ns_gone')",
+    "to": "gone"
+   },
+   {
+    "if": "flag('ns_cleared')",
+    "to": "cleared"
+   },
+   {
+    "if": "flag('ns_burnt')",
+    "to": "burnt"
+   },
+   {
+    "if": "quest('ns_flare') == 40",
+    "to": "know"
+   },
+   {
+    "if": "quest('ns_flare') == 30",
+    "to": "third"
+   },
+   {
+    "if": "quest('ns_flare') == 20 and flag('ns_watched')",
+    "to": "morning"
+   },
+   {
+    "if": "quest('ns_flare') == 20",
+    "to": "watch"
+   },
+   {
+    "if": "quest('ns_flare') == 10",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "It's warm on the bridge. There's a table with books under two of its legs, so that it stands level, and there are two cups on it. One of them has been standing there for a long time.\n\nThe woman at the stove doesn't turn round. \"Did you wipe your feet?\" she says. Then she puts the kettle down, very carefully, and takes hold of the rail. \"Say something,\" says Ruta Behm. \"Not *good evening*. They can do *good evening*. Say something that I haven't heard before.\"",
+    "options": [
+     {
+      "text": "I've read your letters.",
+      "to": "letters",
+      "any": true,
+      "if": "num('bp_n') > 0"
+     },
+     {
+      "text": "Your table's standing on a Bible and a cookery book.",
+      "to": "real",
+      "any": true
+     },
+     {
+      "text": "Seagulls are only pigeons that are angry.",
+      "to": "gulls",
+      "any": true,
+      "if": "attr('INT') <= 4"
+     },
+     {
+      "text": "The handrail on stair A is worn on the one side. You always go up on the high side.",
+      "to": "real",
+      "any": true,
+      "if": "attr('PER') >= 7"
+     },
+     {
+      "text": "Good evening.",
+      "to": "evening",
+      "any": true
+     }
+    ]
+   },
+   "evening": {
+    "text": "She takes the poker off its hook without any hurry.\n\nThen she looks at the floor. You've brought some water in with you, and it's running across the lino in a thin line, past the table, towards the stove.\n\n\"Downhill,\" says Ruta Behm, and breathes out. \"They come up *dry*. They wait on the stairs until they're dry, so that one doesn't hear the drips. They think of everything. But they don't think of *that*.\" The poker goes back on its hook.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "real",
+      "any": true
+     }
+    ]
+   },
+   "gulls": {
+    "text": "It's quiet for a moment.\n\n\"No,\" says Ruta Behm slowly. \"No, they wouldn't think of that.\" And she begins to laugh, and has to sit down, and wipes her eyes with the tea towel. \"*Angry*. Oh, dear. I've lived with them for nine years. Of *course* they are.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "real",
+      "any": true
+     }
+    ]
+   },
+   "letters": {
+    "text": [
+     {
+      "if": "num('bp_n') >= 7",
+      "text": "She counts it off on her fingers, and comes to the end of them.\n\n\"Seven,\" says Ruta Behm. \"Out of a hundred and forty-seven. That's not bad. The post was never any better.\" Then she understands, and she looks at her hands. \"So you've read the last one. I'd have put it differently, if I'd known that there was somebody.\""
+     },
+     {
+      "text": "\"Which?\" she says at once, and then, before you can answer: \"No. Don't say. Was it one of the sensible ones?\"\n\nShe has gone red. \"A hundred and forty-seven bottles,\" says Ruta Behm. \"And it *works*. One throws something in, and somebody comes. I'd only meant it as an experiment.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "real",
+      "any": true
+     }
+    ],
+    "do": [
+     "xp(40)"
+    ]
+   },
+   "real": {
+    "text": "She laughs. It's a short noise, and she puts her hand over it, as one does with something that one has found in someone else's drawer.\n\n\"Sit down,\" says Ruta Behm. \"No, the other one: that's the cook's.\" There's nobody sitting there. \"You came up leg one? It's the good ladder. I do the rungs every Saturday.\" She pours the tea. It comes out of the pot at a slant, and the cup stands exactly where it has to. \"So,\" she says. \"*Somebody's* come.\" And she looks at you as if the sentence tasted of something.",
+    "options": [
+     {
+      "text": "What do you do out here?",
+      "to": "what",
+      "any": true
+     },
+     {
+      "text": "You wrote that you needed a few things.",
+      "to": "need",
+      "any": true,
+      "if": "num('bp_n') > 0"
+     },
+     {
+      "text": "[Look at the cup.]",
+      "to": "cup",
+      "any": true
+     }
+    ]
+   },
+   "cup": {
+    "text": "It's got a gold rim, and it's been washed every day. There's a ring on the table where it stands. \"It's for if somebody comes,\" she says. \"That way one hasn't got to go looking for one.\"",
+    "options": [
+     {
+      "text": "What do you do out here?",
+      "to": "what",
+      "any": true
+     }
+    ]
+   },
+   "what": {
+    "text": "\"I keep the flare,\" says Ruta Behm.\n\n\"There's gas under us. It comes up by itself. It has done since '81, when the string parted, and it'll go on coming up when we've all been forgotten. So one burns it. Every nine hours somebody has to open the valve a quarter of a turn, or the pressure drops, and it goes out. Every nine hours. For nine years.\" She says it without any pity, like a recipe. \"They don't like the light. They're down in the legs. As long as she's burning, they stay there.\"",
+    "options": [
+     {
+      "text": "And what happens if she goes out?",
+      "to": "out",
+      "any": true
+     },
+     {
+      "text": "Alone?",
+      "to": "alone",
+      "any": true
+     }
+    ]
+   },
+   "out": {
+    "text": "\"Then they come up,\" she says. \"And when they've been everywhere up here, and have looked at everything, they go where the next light is. That's Wrackhafen. They've got four hundred lamps in Wrackhafen. They leave them on all night, for the look of it.\"\n\nShe pushes the sugar across. It's grey, and there's a date on the tin. \"I don't say it to frighten anybody,\" says Ruta Behm. \"It's just arithmetic.\"",
+    "options": [
+     {
+      "text": "Alone?",
+      "to": "alone",
+      "any": true
+     },
+     {
+      "text": "What do you need?",
+      "to": "need",
+      "any": true
+     }
+    ]
+   },
+   "alone": {
+    "text": "\"I've got the flare,\" she says. \"And the legs. I go round once at night, with the lamp, and say good night to them. One gets like that.\" She turns her cup by the handle until it's standing the other way round. \"I've nobody to talk to, and I've become *very* good at it.\"",
+    "options": [
+     {
+      "text": "What do you need?",
+      "to": "need",
+      "any": true
+     }
+    ]
+   },
+   "need": {
+    "text": "\"I wrote it all down.\" She hasn't got to look it up. \"A wick for the lamp: two metres. Onions. A spanner, thirty-two: that's for the valve, mine was here until the spring, and then there were people on the shore, and then it wasn't here. I've been doing it with a pipe wrench and bad language.\n\nAnd news,\" says Ruta Behm. \"Any. It may be old.\"",
+    "options": [
+     {
+      "text": "I'll see what I can do.",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('ns_flare', 10)"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "num('ns_brought') == 0",
+      "text": "\"Wick, onions, a thirty-two, and news,\" says Ruta Behm. \"It isn't urgent. It's only been nine years.\""
+     },
+     {
+      "if": "num('ns_brought') < 4",
+      "text": "She's laid out what you've brought on the table, side by side, with the same distance between them. Every now and then she moves one of the things a little, although it doesn't need it."
+     },
+     {
+      "text": "\"Is it you?\" says Ruta Behm. \"Yes. You walk more heavily on the left.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Two metres of wick.",
+      "to": "wick",
+      "any": true,
+      "if": "has_item('ns_wick') and not flag('ns_has_wick')"
+     },
+     {
+      "text": "Onions.",
+      "to": "onions",
+      "any": true,
+      "if": "has_item('ns_onions') and not flag('ns_has_onions')"
+     },
+     {
+      "text": "A thirty-two.",
+      "to": "spanner",
+      "any": true,
+      "if": "has_item('ns_spanner') and not flag('ns_has_spanner')"
+     },
+     {
+      "text": "News. Where shall I start?",
+      "to": "news",
+      "any": true,
+      "if": "not flag('ns_has_news')"
+     },
+     {
+      "text": "You can hardly stand up. The onions can wait.",
+      "to": "tired",
+      "any": true,
+      "if": "flag('ns_has_wick') and flag('ns_has_spanner') and num('ns_brought') < 4",
+      "skill": [
+       "persuasion",
+       45
+      ],
+      "fail": "nottired"
+     },
+     {
+      "text": "There's somebody sitting in your crane.",
+      "to": "crane",
+      "any": true,
+      "if": "(quest('ns_fourth') == 20 or quest('ns_fourth') == 10) and not flag('ns_wim_down')"
+     },
+     {
+      "text": "There are eleven tags on the board downstairs.",
+      "to": "tags",
+      "any": true,
+      "if": "has_item('ns_tags11') and not flag('ns_ruta_tags')"
+     },
+     {
+      "text": "There's a container hanging from that crane.",
+      "to": "box",
+      "any": true,
+      "if": "not flag('ns_dropped') and not flag('ns_has_onions')"
+     },
+     {
+      "text": "Tell me about the legs.",
+      "to": "legs",
+      "any": true
+     },
+     {
+      "text": "How did you get here?",
+      "to": "came",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wick": {
+    "text": "She holds it up to the window and pulls it through her fingers, all two metres, from one end to the other.\n\n\"That's *woven*,\" says Ruta Behm. \"You've no idea. I've been burning bootlaces. They smell, and then they remember that they're bootlaces.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('ns_wick', 1)",
+     "xp(50)",
+     "set_flag('ns_has_wick')",
+     "add_num('ns_brought', 1)",
+     "only(quest('ns_flare') == 10 and num('ns_brought') >= 4, \"quest_set('ns_flare', 20)\")"
+    ]
+   },
+   "onions": {
+    "text": [
+     {
+      "if": "flag('ns_dropped')",
+      "text": "\"Where did you get *those*?\" says Ruta Behm.\n\nYou tell her. She doesn't say anything for quite a while. She goes to the window. From there one can see the jib of the crane, and the hook, and under the hook nothing at all.\n\n\"Sixteen years,\" she says. \"They've been hanging up there for sixteen *years*. I had them outside my window. I've stood here and looked at them, and written to people for onions.\" She takes one and bites into it like an apple, and the tears run down her face, and one can't say what they're from."
+     },
+     {
+      "text": "She smells them. She shuts the door to the stairs, as if something could get out, and smells them again.\n\n\"I don't actually need them,\" says Ruta Behm. \"It's only that one puts something like that on a list so that it doesn't look so much as if...\" She's already got the pan down from the wall."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('ns_onions', 1)",
+     "xp(50)",
+     "set_flag('ns_has_onions')",
+     "add_num('ns_brought', 1)",
+     "only(quest('ns_flare') == 10 and num('ns_brought') >= 4, \"quest_set('ns_flare', 20)\")"
+    ]
+   },
+   "spanner": {
+    "text": "It lies on the table with the number upwards: 32. She puts her hand on it. It fits her hand; there's a place worn into it, and that's where the hand goes.\n\n\"That's mine,\" says Ruta Behm. \"I'm not going to ask.\" She hangs it on a nail by the door, on the outline of a spanner. \"You needn't tell them that I noticed. It's so hard to get people to steal the *right* things.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('ns_spanner', 1)",
+     "xp(60)",
+     "set_flag('ns_has_spanner')",
+     "add_num('ns_brought', 1)",
+     "only(quest('ns_flare') == 10 and num('ns_brought') >= 4, \"quest_set('ns_flare', 20)\")"
+    ]
+   },
+   "news": {
+    "text": "She sits down. She puts her hands in her lap, and moves the sugar out of the way, so that there's room.",
+    "options": [
+     {
+      "text": "Eisenheim's empty. Everybody was gone in one night, and the clocks have stopped.",
+      "to": "n_eis",
+      "any": true
+     },
+     {
+      "text": "In Kaltwasser they've let the lake down. There's a village underneath.",
+      "to": "n_kw",
+      "any": true,
+      "if": "flag('kw_truth')"
+     },
+     {
+      "text": "The tide tables in Wrackhafen are right again.",
+      "to": "n_wh",
+      "any": true,
+      "if": "quest('wh_high_water') == 100"
+     },
+     {
+      "text": "In Drijfmarkt they're still whistling at four o'clock, and every day the town's lying somewhere else.",
+      "to": "n_dm",
+      "any": true,
+      "if": "visited('drijfmarkt')"
+     },
+     {
+      "text": "The war's over.",
+      "to": "n_war",
+      "any": true
+     },
+     {
+      "text": "I had bread this morning. It was all right.",
+      "to": "n_bread",
+      "any": true
+     }
+    ]
+   },
+   "n_eis": {
+    "text": "\"All of them?\" says Ruta Behm. And after a time: \"Did they leave the lights on?\"\n\nYou have to think about it. \"Some,\" you say. She nods, as if that was the important part, and looks out to where the coast must be. \"Then somebody ought to go and turn them off,\" she says.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "n_end",
+      "any": true
+     }
+    ]
+   },
+   "n_kw": {
+    "text": "\"And it was there the whole time,\" says Ruta Behm. \"Under the water. And they *knew*.\" She has stopped turning her cup. \"How long had they known?\"\n\nA good hundred years, you say.\n\n\"Well,\" she says, very quietly. \"There you are. It's never too late. It's only always much too long.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "n_end",
+      "any": true
+     }
+    ]
+   },
+   "n_wh": {
+    "text": "\"They were *wrong*?\" She's half out of her chair. \"I've been setting my clock by...\" And then: \"Who was it? Was it Petersen? Is she still harbour master?\" She sits down again. \"I sat under that woman for eleven years,\" says Ruta Behm. \"I knew her by her shoes.\" It's the first time that she's mentioned having been anywhere else.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "n_end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_hint81')"
+    ]
+   },
+   "n_dm": {
+    "text": "\"A whole *town*?\" She has to have it explained to her, with the sugar tin and three spoons. \"And they pull it along,\" says Ruta Behm. \"All together. At four.\" She moves the sugar tin a little way across the table. It slides back of its own accord. \"That'd be something,\" she says. \"To have to do it *all together*.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "n_end",
+      "any": true
+     }
+    ]
+   },
+   "n_war": {
+    "text": "\"Which?\" says Ruta Behm.\n\nYou both think about it.",
+    "options": [
+     {
+      "text": "The big one.",
+      "to": "n_war2",
+      "any": true
+     }
+    ]
+   },
+   "n_war2": {
+    "text": "\"Oh, *that*,\" she says. \"Who won?\" And then you both have to laugh, and it takes some time before either of you can pour the tea.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "n_end",
+      "any": true
+     }
+    ]
+   },
+   "n_bread": {
+    "text": "\"What sort?\" says Ruta Behm at once.\n\nYou tell her. She wants to know about the crust. She wants to know who baked it, and whether he's got a wife, and if it was sliced, and how thick. In the end it takes a quarter of an hour. \"There,\" she says, and leans back. \"That's what I *mean*.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "n_end",
+      "any": true
+     }
+    ]
+   },
+   "n_end": {
+    "text": "\"Go on,\" says Ruta Behm. \"There must be more.\" And there is. You wouldn't have thought how much there is. When it gets dark outside she lights the lamp, and you notice that she hasn't looked at the clock once.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(50)",
+     "xp(60)",
+     "set_flag('ns_has_news')",
+     "add_num('ns_brought', 1)",
+     "only(quest('ns_flare') == 10 and num('ns_brought') >= 4, \"quest_set('ns_flare', 20)\")"
+    ]
+   },
+   "tired": {
+    "text": "\"I'm not tired,\" says Ruta Behm. \"I'm only slow at being awake.\" But she's sat down while she was saying it, and she doesn't get up again.\n\n\"When did you last sleep for longer than nine hours?\" She thinks. One can see her go back through the years like somebody looking for a light switch. \"There was a Thursday,\" she says.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "watch",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('ns_flare', 20)"
+    ]
+   },
+   "nottired": {
+    "text": "\"I'm *fine*,\" says Ruta Behm, and gets up, and proves it by drying a cup that's dry.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "crane": {
+    "text": "\"I know,\" she says. \"Since Tuesday.\" She stirs something on the stove. \"I put the soup at the bottom of the ladder in the evening. In the morning it's empty, and the bowl's been washed. So it's a person. *They* don't wash up.\"\n\nShe hands you the pan to hold. \"I haven't called up to him. I know how it is, when something calls you by your name. Tell him it's got dill in it.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_soup')"
+    ]
+   },
+   "tags": {
+    "text": "You put them on the table, and they slide slowly downhill, all eleven, until they're lying along the rim.\n\nRuta Behm doesn't touch them. \"Albers,\" she says. She's not reading it. She's got her eyes shut. \"Brodersen. Cordes, that's the cook. Dirks, Ehlers, Folkerts, Gerdes. Hinrichs had a cow. Ihnen. Jansen. And Behrens, who went back.\"",
+    "options": [
+     {
+      "text": "You knew them.",
+      "to": "knew",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_ruta_tags')",
+     "only(quest('ns_eleven') < 10, \"quest_set('ns_eleven', 10)\")"
+    ]
+   },
+   "knew": {
+    "text": "\"I knew what they *sounded* like,\" says Ruta Behm.",
+    "options": [
+     {
+      "text": "How did you get here?",
+      "to": "came",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "box": {
+    "text": "\"It's been hanging there since the night that it happened,\" says Ruta Behm. \"I don't go underneath. I don't know what's in it. I've never even known what I'd *like* to be in it, and that's how long it's been.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "legs": {
+    "text": "\"One's dry, more or less. Two has got a hole in it. Four only creaks.\" She's counting them on the table with her finger. \"Three knocks.\"\n\n\"Under them are the tubes, that's what she used to float on. At low water one can go in through leg two. I've done it once. I got as far as where it gets wide.\" She draws her cardigan together. \"It smells of pennies,\" says Ruta Behm.",
+    "options": [
+     {
+      "text": "What's knocking?",
+      "to": "knock",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "knock": {
+    "text": "\"I don't *know*.\" For the first time she's loud. Then she pours tea, and that's that.\n\n\"On Tuesdays it's mostly the cook,\" she says. \"He wants his ladle. I never liked him, he always had his mouth full on the... He's *dead*. They're all dead. I know that better than anybody.\" She holds the cup with both hands. \"And on Thursday it was my mother. She asked if I was warm enough.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_hint_mother')"
+    ]
+   },
+   "came": {
+    "text": [
+     {
+      "if": "flag('ns_radio_seen') or flag('ns_ruta81') or flag('ns_heli_seen')",
+      "text": "She doesn't answer. Then she looks at you and sees that you know it, or half of it.\n\n\"You've been at the radio,\" says Ruta Behm."
+     },
+     {
+      "text": "\"By boat,\" says Ruta Behm. \"In '88, in the spring. The rig had been standing there for seven years, and she'd burnt all that time, by herself. And then she started to go down. One could see it from the harbour. Every night a bit lower. Nobody *said* anything. They only started to close the shutters.\"\n\nShe shrugs. \"I had nothing else on.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "*Somebody is coming.* It's written in the log. Who said that?",
+      "to": "conf",
+      "any": true,
+      "if": "flag('ns_radio_seen')"
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "conf": {
+    "text": "The stove ticks.\n\n\"I was the wireless,\" says Ruta Behm. \"In Wrackhafen, in the harbour office. Nights. I was forty-five and I had a flask with me, and it was blowing so hard that the lamp was swinging *indoors*. And at twelve minutes past two the Nordstern comes on, and says that she's adrift, and that there are ten men in leg three and the water's coming in, and is there anybody.\n\nAnd I said, somebody is coming.\"",
+    "options": [
+     {
+      "text": "And was somebody coming?",
+      "to": "conf2",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_ruta81')"
+    ]
+   },
+   "conf2": {
+    "text": "\"No,\" says Ruta Behm.\n\n\"I'd rung round. Nobody was going out in that. I knew that already. But he sounded so...\" She's stroking the table flat with her hand. \"It was only so that he'd have something. One says that! One says it to *children*. And he said, oh, thank God, and I could hear him turn round and shout it. *Somebody is coming!* And they cheered. I could hear them cheering. In a leg.\"",
+    "options": [
+     {
+      "text": "You couldn't have known.",
+      "to": "conf3",
+      "any": true
+     },
+     {
+      "text": "You lied to them.",
+      "to": "conf4",
+      "any": true
+     },
+     {
+      "text": "[Say nothing. Pour her some tea.]",
+      "to": "conf5",
+      "any": true
+     }
+    ]
+   },
+   "conf3": {
+    "text": "\"I did, though,\" she says. \"I've just told you. That's the whole of it.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "conf5",
+      "any": true
+     }
+    ]
+   },
+   "conf4": {
+    "text": "\"Yes,\" says Ruta Behm, and she looks at you with something like relief. \"Yes. You're the first person who's said so. They were always all so *nice* about it.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "conf5",
+      "any": true
+     }
+    ]
+   },
+   "conf5": {
+    "text": "\"They'd left the set on when they went to the boats,\" she says. \"One could hear it, when the wind dropped. For four more days. I said it every hour. I wrote it all down. And then seven years went by, and the star went down a bit lower every night, and I thought: now I'll go and have a look.\n\nI'm *coming*,\" says Ruta Behm. \"You see? It was true. I'm only a bit late.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true,
+      "if": "quest('ns_flare') < 20"
+     },
+     {
+      "text": "[Stay a while longer.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "pass_time(20)"
+      ]
+     }
+    ],
+    "do": [
+     "only(not flag('ns_conf'), \"xp(120)\")",
+     "set_flag('ns_conf')"
+    ]
+   },
+   "watch": {
+    "text": [
+     {
+      "if": "flag('ns_asked')",
+      "text": "\"It's nine in the evening till six,\" says Ruta Behm. \"There's a chair. You'll find the place where the feet go.\""
+     },
+     {
+      "text": "She looks at the things on the table for a long time. Then she looks at you, and one can see that she's going to ask for something, and that she's out of practice.\n\n\"Could you take a watch?\" says Ruta Behm.\n\n\"One. From nine till six. You don't need to *do* anything, only be awake. When the flame gets small you give the valve a quarter of a turn. I'd...\" She puts her hand on the back of the chair. \"I think that I'd lie down.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Go and lie down.",
+      "to": "watch2",
+      "any": true
+     },
+     {
+      "text": "And if something comes up?",
+      "to": "ifup",
+      "any": true
+     },
+     {
+      "text": "How did you get here?",
+      "to": "came",
+      "any": true
+     },
+     {
+      "text": "[Not yet.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_asked')"
+    ]
+   },
+   "ifup": {
+    "text": "\"It doesn't, mostly,\" she says. \"Mostly they only *talk*. If it says something, don't answer. Above all don't be polite, that's how I got into it.\" She considers. \"And if it does come up, it doesn't see well. Stand with your back to the flare.\"",
+    "options": [
+     {
+      "text": "Go and lie down.",
+      "to": "watch2",
+      "any": true
+     },
+     {
+      "text": "[Not yet.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "watch2": {
+    "text": "She's asleep before you've got the door shut. She's lying on top of the blanket, with her boots on, and one hand hanging down on the high side, and it's holding on to the bed.",
+    "options": [
+     {
+      "text": "[Go up to the valve.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_may_watch')"
+    ]
+   },
+   "morning": {
+    "text": "It's twenty past seven. She's standing in the door with a crease across her face from the pillow, and she's looking at the light on the floor as if somebody had spilt it.\n\n\"I *dreamt* something,\" says Ruta Behm. \"I'd forgotten that there's that as well! There was a tram in it.\" Then she sees your hands, and what's on your sleeves. She stops smiling, but it takes a while to go away altogether.\n\n\"It came up,\" she says.",
+    "options": [
+     {
+      "text": "It spoke with my voice.",
+      "to": "voice",
+      "any": true
+     },
+     {
+      "text": "Three of them. They won't be coming again.",
+      "to": "voice",
+      "any": true
+     }
+    ]
+   },
+   "voice": {
+    "text": "You tell her. She makes eggs, out of a powder, and doesn't interrupt.\n\n\"That was on the radio,\" says Ruta Behm. \"*That* was on the radio! On the emergency wavelength, since the autumn, every night, over and over. I have it on loud, because of the company. ‘Don't let them open the second door.’ I've been wondering what sort of a person that was.\" She puts a plate in front of you. \"So it's only *listening*,\" she says. \"It doesn't know things. It's only got good ears. And for nine years there's been nobody here for it to listen to but...\"\n\nShe sits down on the cook's chair.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "key",
+      "any": true
+     }
+    ],
+    "do": [
+     "xp(80)"
+    ]
+   },
+   "key": {
+    "text": "After a while she gets up, and takes a key out of the tea tin.\n\n\"The chains on leg three,\" says Ruta Behm. \"They were there when I came. Two of the locks are from *then*. The third one's mine.\" She doesn't let go of it straight away. \"I'd like to know who's knocking. I've never dared to. I've dared to do everything else, and I don't think that it's for the lurkers that I put that lock on.\"",
+    "options": [
+     {
+      "text": "I'll go down and look.",
+      "to": "keygo",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('ns_key3', 1)",
+     "quest_set('ns_flare', 30)",
+     "only(quest('ns_flare') == 30 and flag('ns_wall_read') and (flag('ns_met') or flag('ns_hunt')), \"quest_set('ns_flare', 40)\")"
+    ]
+   },
+   "keygo": {
+    "text": "\"Take the lamp off the hook,\" she says. \"They don't like that. And if it says that somebody's coming...\" She starts again. \"If it says it in a young voice. That's me.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "third": {
+    "text": "\"Were you down there?\" says Ruta Behm.",
+    "options": [
+     {
+      "text": "Not yet.",
+      "to": "keygo",
+      "any": true
+     },
+     {
+      "text": "I've found a wall. Eleven names are scratched on it.",
+      "to": "names3",
+      "any": true,
+      "if": "flag('ns_wall_read')"
+     },
+     {
+      "text": "I've met the one that talks.",
+      "to": "met3",
+      "any": true,
+      "if": "flag('ns_met')"
+     },
+     {
+      "text": "How did you get here?",
+      "to": "came",
+      "any": true,
+      "if": "not flag('ns_conf')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "names3": {
+    "text": "She waits. She's folded her hands on the table, and the knuckles are white. \"And?\" she says. And then: \"No. Tell me when you've seen all of it. I don't want it in pieces.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "met3": {
+    "text": "\"The one,\" says Ruta Behm. \"There's *one*?\" She looks at the floor as if it were thin. \"Look at the rest as well. I don't want it in pieces.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "know": {
+    "text": [
+     {
+      "if": "flag('ns_told')",
+      "text": "\"I've been thinking,\" says Ruta Behm. There are four cups standing on the table. She's pushed them about, one for each leg. The third's upside down."
+     },
+     {
+      "text": "You tell her all of it. The shelf above the water. The eleven names, and the strokes behind them: four days. What's written underneath.\n\nAnd then the other thing. That there's only one of them that talks, and that it's old, and that it sits with its head against the plates in the evening, at ten past two, and waits. That it knocks because she once knocked back.\n\nRuta Behm has turned her face to the window. \"What does it say?\" she asks."
+     }
+    ],
+    "options": [
+     {
+      "text": "*Good night, three.* In your voice. It says it nearly all the time.",
+      "to": "me",
+      "any": true,
+      "if": "not flag('ns_told')"
+     },
+     {
+      "text": "What if the valve had a hand of its own?",
+      "to": "hand",
+      "any": true,
+      "if": "flag('ns_told')"
+     },
+     {
+      "text": "There's a pipe from the flare down into leg three.",
+      "to": "burn",
+      "any": true,
+      "if": "flag('ns_told') and not flag('ns_ask_burn')"
+     },
+     {
+      "text": "They aren't staying because of the light. They can't get *out* because of it.",
+      "to": "out2",
+      "any": true,
+      "if": "flag('ns_told') and flag('ns_out_known') and not flag('ns_ask_out')"
+     },
+     {
+      "text": "There's nothing left down there. I've been from one end to the other.",
+      "to": "empty",
+      "any": true,
+      "if": "flag('ns_hunt') and num('ns_dead_in') >= 5"
+     },
+     {
+      "text": "How did you get here?",
+      "to": "came",
+      "any": true,
+      "if": "not flag('ns_conf')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "me": {
+    "text": "She doesn't move. Outside the flare bends down and gets up again.\n\n\"I only ever said it so that it'd been *said*,\" says Ruta Behm. \"I thought there was nobody there.\" She blows her nose. It takes some time.\n\n\"So,\" she says then, and there's the boiler suit again, and the woman inside it. \"That doesn't change the arithmetic. Every nine hours. I'm sixty-one. One of these days I'm going to sit down on that chair, and then the valve'll shut, and they'll come up and look for the next person who says good night. What does one do?\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "know",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_told')",
+     "xp(100)"
+    ]
+   },
+   "hand": {
+    "text": "\"A hand?\" She looks at her own. \"There was a motor on it. It lasted for two winters. It's the *salt*.\" She's thinking. \"It'd have to be something that doesn't need current. Something stupid. Only wheels, a hook and a weight. Something that goes round for nine hours and gives a push.\"\n\nYou both think of it at the same time.\n\n\"Is Ommen still alive?\" says Ruta Behm. \"Tjark Ommen. In the harbour office, on the floor above me. He had a machine for the *moon*.\"",
+    "options": [
+     {
+      "text": "I'll ask him.",
+      "to": "handgo",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_ask_clock')"
+    ]
+   },
+   "handgo": {
+    "text": "\"Tell him that it's from downstairs,\" she says. \"Tell him...\" She waves it away. \"No. He'll know. I always used to knock on the ceiling when he walked about.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "burn": {
+    "text": "\"I know that there is,\" says Ruta Behm.\n\n\"One opens the vent, and the gas goes down there instead of up here. One waits an hour. And then one only needs something that burns.\" It comes out so smoothly that she must have said it to herself very often. \"It'd take the nest with it, all of it. And it'd take her. The pressure'd be gone. She'd never light again.\"\n\nShe has put her hand on the third cup. \"It'd *work*,\" she says.",
+    "options": [
+     {
+      "text": "Then let's do it.",
+      "to": "burn2",
+      "any": true
+     },
+     {
+      "text": "You don't want to.",
+      "to": "burn3",
+      "any": true
+     },
+     {
+      "text": "[Think about it.]",
+      "to": "know",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_ask_burn')"
+    ]
+   },
+   "burn2": {
+    "text": "\"The wheel's in the room with the hatch. VENT, LEG 3,\" says Ruta Behm. \"The flange wants a thirty-two.\" She takes it off its nail and lays it in front of you, and then she goes to the stove and stands there with her back to you, and dries a cup.",
+    "options": [
+     {
+      "text": "[Take the spanner.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_burn_ok')",
+     "only(not has_item('ns_spanner'), \"give('ns_spanner', 1)\")"
+    ]
+   },
+   "burn3": {
+    "text": "\"That's got nothing to do with it,\" she says. \"What's that got to do with it? They'd have the whole coast. I *know* that. There are children in Wrackhafen.\" And then, a good deal later: \"It asks me if I'm warm enough.\"",
+    "options": [
+     {
+      "text": "Then let's do it.",
+      "to": "burn2",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "know",
+      "any": true
+     }
+    ]
+   },
+   "out2": {
+    "text": "\"What?\" says Ruta Behm.\n\n\"They came in by leg two. In the storm, with the water. And by the time it had calmed down, there was a light standing over the hole that was as bright as noon, and it's been burning ever since. They can't see in it. They don't go through it. They've been sitting down there for sixteen years, and waiting for it to get dark.\"\n\nIt's very quiet.\n\n\"I kept them *in*,\" she says.",
+    "options": [
+     {
+      "text": "You kept them in. And you're the one who can let them out.",
+      "to": "out3",
+      "any": true,
+      "skill": [
+       "persuasion",
+       40
+      ],
+      "fail": "out_no"
+     },
+     {
+      "text": "It says: *put the light out, please.* It isn't a threat. It's asking you.",
+      "to": "out3",
+      "any": true,
+      "if": "flag('ns_heard_please')"
+     },
+     {
+      "text": "[Let her think.]",
+      "to": "know",
+      "any": true
+     }
+    ]
+   },
+   "out_no": {
+    "text": "\"And the coast?\" says Ruta Behm. \"And if you're wrong? You go home then. I'll be sitting here and looking at Wrackhafen.\" She shakes her head. \"I've told people once already that it'd be all right.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "know",
+      "any": true
+     }
+    ]
+   },
+   "out3": {
+    "text": "She's silent for so long that the kettle boils dry.\n\n\"It'd have to be at night,\" says Ruta Behm finally. \"At night, and at the top of the tide, so that the water's over the hole. And everything dark up here, every single lamp. And then one shuts the valve.\" She takes the spanner off the nail, and weighs it in her hand, and gives it to you.\n\n\"I'll go down to the hatch,\" she says. \"Somebody has to tell them.\"",
+    "options": [
+     {
+      "text": "[Take the spanner.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_ask_out')",
+     "only(not has_item('ns_spanner'), \"give('ns_spanner', 1)\")"
+    ]
+   },
+   "empty": {
+    "text": "\"All of them?\" says Ruta Behm.\n\nYou nod.\n\n\"The one that...\" \"Yes,\" you say.\n\nShe sits down. She's silent for a good while, and her lips are moving, and you realise that she's counting: the coast, Wrackhafen, the children, sixty-one. It comes out right. One can see that it comes out right, and that it doesn't help.\n\n\"Then I can let her burn as she likes,\" she says. \"That's good. That's what one wanted.\" And then she takes the thirty-two from its nail, and wraps it in a tea towel, and puts it in your hands. \"I won't be needing that,\" says Ruta Behm. \"Thank you. You've *come*. That's the main thing.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('ns_thirtytwo', 1)",
+     "karma_add(4)",
+     "rep_add('free_cities', 8)",
+     "set_flag('ns_cleared')",
+     "only(quest('ns_flare') == 0, \"quest_set('ns_flare', 10)\")",
+     "quest_set('ns_flare', 140)"
+    ]
+   },
+   "cleared": {
+    "text": [
+     {
+      "if": "night()",
+      "text": "She's just been round with the lamp. \"One, two, four,\" says Ruta Behm. She hangs it on its hook. \"It's quicker now.\""
+     },
+     {
+      "text": "\"I was in Wrackhafen on Sunday,\" says Ruta Behm. \"I sat in the Oriole and had a soup. Everybody was talking. All at once, and all of them in their own voices.\" She shakes her head slowly. \"It was very nice. I was glad when I got home.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "clock": {
+    "text": [
+     {
+      "if": "not flag('ns_gift')",
+      "text": "She's in her dressing gown. It's the middle of the day.\n\n\"Listen,\" says Ruta Behm, and holds up a finger. Out on the deck, a long way off, something goes *tock*. \"That's nine hours,\" she says. \"That was *him*. He's been out there in all weathers, and he hasn't said one single word about it.\"\n\nShe takes something heavy off a nail. \"That's yours. It's been in my hand for nine years, and I find that I'd like to have it free.\""
+     },
+     {
+      "if": "night()",
+      "text": "\"I still go round,\" says Ruta Behm. \"With the lamp. But now I stop for a bit when I get to three. I tell it what there was to eat.\" She's buttoning up her cardigan. \"On Thursday it told *me*.\""
+     },
+     {
+      "text": "\"I've been *bored*,\" says Ruta Behm, and she says it as other people say that they've been to Italy. \"On Tuesday, from two till four. I didn't know what to do with my hands. It was wonderful.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Take the spanner.]",
+      "to": "gift",
+      "any": true,
+      "if": "not flag('ns_gift')"
+     },
+     {
+      "text": "What'll you do now?",
+      "to": "clock2",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "gift": {
+    "text": "It's longer than your forearm, and there's a 32 on it, and under it, very small, scratched in with a needle: *nine hours*. \"If anybody else knocks where you are,\" says Ruta Behm, \"then you'll have something to answer with.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_gift')",
+     "give('ns_thirtytwo', 1)"
+    ]
+   },
+   "clock2": {
+    "text": "\"Go ashore,\" she says. \"On Sundays. Tammen fetches me, he says that he's coming this way anyhow. He isn't. Nobody is.\" She smiles into her cup. \"I've got to go up to the churchyard. I've ordered something there, and I've never picked it up.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "gone": {
+    "text": [
+     {
+      "if": "not flag('ns_gift')",
+      "text": "She's lit it again. You could see it from a long way off: a star in the wrong place. But the lamp at the hatch isn't burning, and the chains are lying in a heap by the door.\n\n\"It's only a light now,\" says Ruta Behm. \"For the boats. If I forget it, it goes out, and then somebody in Wrackhafen says, oh, she's asleep. That's all. Do you understand? That's *all* that happens.\"\n\nShe's got two things for you: one that's heavy, and one that's sealed with wax. \"A hundred and forty-eight,\" she says. \"I'd hidden it from myself.\""
+     },
+     {
+      "if": "night()",
+      "text": "She's standing at the rail, where it's dark. \"There,\" says Ruta Behm.\n\nYou don't hear anything. And then you do, a long way out, where there isn't anything but water: three knocks, as if on a hull.\n\nShe knocks back, with her ring, on the rail. \"It wasn't a mistake,\" she says."
+     },
+     {
+      "text": "\"They were at the sea bank this morning, says Tammen. Thirty of them, all in a line. And they all had their faces turned the other way.\" Ruta Behm shakes the crumbs out of the tablecloth, for the gulls. \"*Angry*,\" she says to them."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Take both.]",
+      "to": "gift2",
+      "any": true,
+      "if": "not flag('ns_gift')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "gift2": {
+    "text": "\"The one's for the road,\" says Ruta Behm, \"and the other's for when you've arrived.\" She thinks about it. \"It doesn't matter which is which.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_gift')",
+     "give('ns_thirtytwo', 1)",
+     "give('ns_last_bottle', 1)"
+    ]
+   },
+   "burnt": {
+    "text": "She's packing. It doesn't take long. There's a suitcase on the bed, and in it lie a cardigan, a cookery book, and a cup with a gold rim.\n\n\"It held for a good while,\" says Ruta Behm. \"The steel. One could hear it. It was asking for...\" She shuts the lid. \"It doesn't matter. It was the right thing. I'll say that to you whenever you like.\"\n\nIt's dark behind the windows. She doesn't look round. \"Tammen's coming at high water,\" she says. \"I'm going to sit on a bench. I've got that all planned.\"",
+    "options": [
+     {
+      "text": "[Help her with the lock.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('ns_ruta_gone')",
+       "remove_actor('ns_ruta')"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('ns_ruta_gone')"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "ns_ruta_valve": {
+  "name": "Ruta Behm",
+  "portrait": "f_old",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": [
+     {
+      "if": "quest('ns_flare') == 0",
+      "text": "She's standing at the valve with both hands on the wheel, and she doesn't turn round. \"*Not now*,\" she says. \"If you're one of them, go back down. And if you're not, there's a kettle on the bridge.\" A quarter of a turn. The flame gets up, and roars, and one can feel one's eyebrows. \"Did you wipe your feet?\" says the woman."
+     },
+     {
+      "text": "A quarter of a turn, and the flame gets up. She listens to it with her head on one side. \"There,\" says Ruta Behm to the flare. \"*There's* my girl.\" And to you: \"Go on over, it's warm there. I'll come when she's settled.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Leave her to it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "ns_ruta_quay": {
+  "name": "Ruta Behm",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "flag('ns_dark')",
+    "to": "dark"
+   },
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": [
+     {
+      "if": "flag('ns_eleven_done')",
+      "text": "\"I've been up there,\" says Ruta Behm. \"There are names on them now. I read them out. It was a good wind for it.\" She moves over, so that there's room. \"Sit for a minute. It doesn't *slope*.\""
+     },
+     {
+      "text": "\"I sit here,\" says Ruta Behm. \"People come past. They say good morning.\" She's watching the harbour, or rather the place above it. \"At nine in the evening I get up. I'm at the door before I notice. And then I stand there in my coat.\"\n\nShe's got her hand on the suitcase. \"Somebody asked me yesterday if I was warm enough,\" she says. \"It was only the girl from the Oriole.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Sit with her for a while.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "pass_time(30)"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "dark": {
+    "text": "She looks at you. It's quite a friendly look, and there's nobody behind it.\n\n\"They've got all their lamps on,\" says Ruta Behm. \"I've been from door to door. They were all very nice. They said somebody would see to it.\"\n\nShe draws her feet up on to the bench. It's getting dark.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "ns_krol": {
+  "name": "Hedda Krol",
+  "portrait": "f_soldier",
+  "start": [
+   {
+    "if": "flag('ns_dark') and not flag('ns_paid')",
+    "to": "pay"
+   },
+   {
+    "if": "flag('ns_dark')",
+    "to": "dark"
+   },
+   {
+    "if": "flag('ns_wim_home') and quest('ns_fourth') < 100 and quest('ns_fourth') > 0",
+    "to": "home"
+   },
+   {
+    "if": "flag('ns_krol_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "The woman by the fire has got a pair of binoculars in front of her face, and is looking at the rig. She doesn't look at you.\n\n\"Six thousand tons,\" she says. \"Standing. *Standing*! Do you know how often one gets them standing?\" Then she lowers the glasses. There are two red rings round her eyes. \"Krol. I take things apart. If you want anything from up there, get into the queue.\"",
+    "options": [
+     {
+      "text": "There are four tents' worth of boots here, and three people.",
+      "to": "four",
+      "any": true,
+      "if": "attr('PER') >= 6 or has_item('flashlight')"
+     },
+     {
+      "text": "What's stopping you?",
+      "to": "stop",
+      "any": true
+     },
+     {
+      "text": "[Look round.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_krol_met')"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('ns_fourth') == 10 or quest('ns_fourth') == 20",
+      "text": "\"Well?\" says Hedda Krol, without taking down the glasses. \"Is he still up there?\""
+     },
+     {
+      "if": "quest('ns_fourth') >= 100",
+      "text": "\"Four,\" says Hedda Krol. She's counting the boots by the fire. She does it every evening now, as if they might be lying."
+     },
+     {
+      "text": "\"The tide comes in from behind,\" says Hedda Krol. \"Nobody believes that. They all look at the sea.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Who's missing?",
+      "to": "four",
+      "any": true,
+      "if": "quest('ns_fourth') == 0 and not flag('ns_wim_home')"
+     },
+     {
+      "text": "What's stopping you from cutting her up?",
+      "to": "stop",
+      "any": true,
+      "if": "not (flag('ns_clock') or flag('ns_burnt') or flag('ns_gone') or flag('ns_dark') or flag('ns_cleared'))"
+     },
+     {
+      "text": "He's in the crane. In the cab, right at the top.",
+      "to": "incrane",
+      "any": true,
+      "if": "quest('ns_fourth') == 20 and not flag('ns_krol_knows')"
+     },
+     {
+      "text": "That's a fine spanner you've got in your belt. Thirty-two?",
+      "to": "spanner",
+      "any": true,
+      "if": "not flag('ns_got32') and not has_item('ns_spanner')"
+     },
+     {
+      "text": "I've got eleven brass tags.",
+      "to": "brass",
+      "any": true,
+      "if": "has_item('ns_tags11') and quest('ns_eleven') < 100"
+     },
+     {
+      "text": "About the flame. What would it be worth to you?",
+      "to": "deal",
+      "any": true,
+      "if": "flag('ns_krol_offer') and not (flag('ns_clock') or flag('ns_burnt') or flag('ns_gone') or flag('ns_dark') or flag('ns_cleared'))"
+     },
+     {
+      "text": "The flame's out.",
+      "to": "burnt",
+      "any": true,
+      "if": "flag('ns_burnt')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "stop": {
+    "text": "\"That.\" She points with her chin. Over the rig the flame is standing on its long arm, and bends down, and gets up.\n\n\"I hold a torch to her somewhere, *anywhere*, and there's gas in the pipe, and then I'm part of the weather. As long as it's burning it's coming up. Somebody'd have to turn the valve off. And up there sits an old woman with a poker.\" Hedda Krol spits. \"I talked to her. Through a door. She asked me to say something that she hadn't heard before.\"",
+    "options": [
+     {
+      "text": "What did you say?",
+      "to": "said",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_krol_offer')"
+    ]
+   },
+   "said": {
+    "text": "\"I said that she was sitting on two hundred thousand tokens.\" She shrugs. \"She said, *no, they've tried that one*.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "four": {
+    "text": "She puts the glasses away. It takes her longer than it needs to.\n\n\"Wim,\" says Hedda Krol. \"Wim Tjaden. We went in on Monday, at low water, the four of us, by the hole in the one leg. There's pipe in there, copper, as thick as your arm. And then somebody called him. By his name, and quite friendly. It was his wife.\" She feeds the fire. \"His wife's in Hradek. She's been married to a dentist for six years.\n\nWe ran. At the top of the ladder I counted, and we were three.\"",
+    "options": [
+     {
+      "text": "Did you look for him?",
+      "to": "look",
+      "any": true
+     },
+     {
+      "text": "I'll look for him.",
+      "to": "seek",
+      "any": true
+     }
+    ]
+   },
+   "look": {
+    "text": "\"*I*?\" says Hedda Krol. And after some time, a good deal lower: \"I stood down there at the hole with my boots on till it was up to my belt. And it said to me, *Hedda, it's all right, go home*. In Wim's voice.\" She picks up the glasses. \"So he's either dead, or I've got it in writing.\"",
+    "options": [
+     {
+      "text": "I'll look for him.",
+      "to": "seek",
+      "any": true
+     }
+    ]
+   },
+   "seek": {
+    "text": "\"A hundred and sixty,\" she says. \"If he's alive. If he isn't I want the rope back, it was new.\" She says it into the fire, and Pim, who's sitting next to her, gets up and goes to look at the boat.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(quest('ns_fourth') == 0, \"quest_set('ns_fourth', 10)\")",
+     "only(flag('ns_wim_seen'), \"quest_set('ns_fourth', 20)\")",
+     "only(flag('ns_wim_down'), \"quest_set('ns_fourth', 30)\")"
+    ]
+   },
+   "incrane": {
+    "text": "She's got the glasses up before you've finished. She looks for a long time. The yellow crane, the ladder, the cab. In the window there's something pale.\n\n\"That *idiot*,\" says Hedda Krol. Her voice isn't quite steady. \"He gets dizzy on a *chair*.\" She holds out the glasses to Pim, and Pim looks through them, and begins to wave with both arms.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_krol_knows')",
+     "xp(30)"
+    ]
+   },
+   "home": {
+    "text": "They're sitting by the fire, the four of them, and nobody's saying anything. Wim Tjaden has got three blankets round him and a pair of boots on, size forty-six, and he's holding on to the log that he's sitting on.\n\nHedda Krol gets up. She counts the money into your hand, and then she counts it again, and it still comes to a hundred and sixty. \"I'd have paid more,\" she says. \"I'm only telling you now.\"",
+    "options": [
+     {
+      "text": "You've still got something that belongs to the old woman.",
+      "to": "home32",
+      "any": true,
+      "if": "not flag('ns_got32')"
+     },
+     {
+      "text": "Keep him off ladders.",
+      "to": "home2",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('coin', 160)",
+     "quest_set('ns_fourth', 100)",
+     "rep_add('free_cities', 5)",
+     "karma_add(5)"
+    ]
+   },
+   "home32": {
+    "text": "She pulls it out of her belt and looks at it as if it had got there by itself. \"Good steel,\" says Hedda Krol. \"It was hanging there so *tidily*. On its own shadow.\" She gives it to you. \"One always takes the wrong thing first.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('ns_spanner', 1)",
+     "set_flag('ns_got32')"
+    ]
+   },
+   "home2": {
+    "text": "\"I'm thinking of something flat,\" says Hedda Krol. \"A railway.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "spanner": {
+    "text": "She puts her hand on it. \"That's the first thing that we carried off,\" she says. \"One always starts with something small. So that she notices that it's begun.\"",
+    "options": [
+     {
+      "text": "It belongs to somebody. She's been doing it with a pipe wrench.",
+      "to": "sp_ok",
+      "any": true,
+      "skill": [
+       "persuasion",
+       40
+      ],
+      "fail": "sp_no"
+     },
+     {
+      "text": "[Give her sixty tokens for it.]",
+      "to": "sp_buy",
+      "any": true,
+      "cost": 60
+     },
+     {
+      "text": "[Wait until she's looking through the glasses.]",
+      "to": "sp_steal",
+      "any": true,
+      "skill": [
+       "stealth",
+       45
+      ],
+      "fail": "sp_caught"
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "sp_ok": {
+    "text": "\"With a *pipe wrench*,\" says Hedda Krol, and shuts her eyes for a moment, as others do when they hear of an accident. \"On a hex. Every nine hours.\" She takes it out of her belt. \"There are limits,\" she says. \"Here. And tell her that we'd have brought it back.\" She considers. \"No. Don't tell her that.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('ns_spanner', 1)",
+     "set_flag('ns_got32')",
+     "xp(40)"
+    ]
+   },
+   "sp_no": {
+    "text": "\"Everything up there belongs to somebody,\" says Hedda Krol. \"That's what makes it *scrap*.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "sp_buy": {
+    "text": "\"Sold,\" she says. \"See? It's quite easy. I don't know why that old woman makes such a fuss.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('ns_spanner', 1)",
+     "set_flag('ns_got32')"
+    ]
+   },
+   "sp_steal": {
+    "text": "She's counting portholes. You've already got it up your sleeve when Joost, on his sledge, looks up at you, and then at her belt, and then, very slowly, back at the fire. \"Weather's changing,\" says Joost.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('ns_spanner', 1)",
+     "set_flag('ns_got32')",
+     "xp(50)"
+    ]
+   },
+   "sp_caught": {
+    "text": "She doesn't put down the glasses. She's only put her other hand round your wrist. \"I've been married to a man who did that *professionally*,\" says Hedda Krol.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "brass": {
+    "text": "She weighs one in her hand. She reads it, and turns it over, and reads the back, where there isn't anything.\n\n\"Forty,\" she says. \"For the lot. It's good brass.\" Pim has stopped poking the fire.",
+    "options": [
+     {
+      "text": "[Take the forty.]",
+      "to": "brass2",
+      "any": true
+     },
+     {
+      "text": "No.",
+      "to": "brassno",
+      "any": true
+     }
+    ]
+   },
+   "brass2": {
+    "text": "They go into a tin with screws in it. They don't sound any different from the screws.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('ns_tags11', 1)",
+     "give('coin', 40)",
+     "karma_add(-10)",
+     "only(quest('ns_eleven') < 10, \"quest_set('ns_eleven', 10)\")",
+     "quest_set('ns_eleven', 110)"
+    ]
+   },
+   "brassno": {
+    "text": "\"No,\" says Hedda Krol, and lays it back with the others, with the name facing up. \"I wouldn't either.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "deal": {
+    "text": "\"Five hundred,\" says Hedda Krol at once. \"You go up there, and turn the thing off, and throw the wheel into the sea. That's all. I'll do the rest. In a year there won't be anything here but four holes, and I'll have bought a house.\"\n\n\"And the ones in the legs?\" says Pim. Nobody has asked Pim.\n\n\"They'll *move*,\" says Hedda Krol.",
+    "options": [
+     {
+      "text": "Move where?",
+      "to": "deal2",
+      "any": true
+     },
+     {
+      "text": "I'll think about it.",
+      "to": "hub",
+      "any": true
+     },
+     {
+      "text": "No.",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_krol_deal')"
+    ]
+   },
+   "deal2": {
+    "text": "She looks along the coast. It's getting dark, and far back in the east, where Wrackhafen is, the first lamps are coming on, one by one.\n\n\"That's not my trade,\" says Hedda Krol.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "pay": {
+    "text": "There's no fire any more. They've packed. Hedda Krol is standing where it was with a bag in her hand.\n\nThe rig's black. One can only see it by the stars that aren't there. Somewhere up there something is being dragged across steel, and then something else is, and it's a great many.\n\n\"Five hundred,\" says Hedda Krol. She's whispering. \"Count it at home. It was... I thought there'd be *ten* of them.\"",
+    "options": [
+     {
+      "text": "[Take the money.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('coin', 500)",
+     "set_flag('ns_paid')",
+     "set_flag('ns_dark_day', day())"
+    ]
+   },
+   "dark": {
+    "text": "\"Don't talk,\" whispers Hedda Krol. \"It's listening to hear what we *sound* like.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "burnt": {
+    "text": "\"I saw it,\" says Hedda Krol. \"We all saw it. She jumped. *Six thousand tons*, and she jumped, and then there was smoke coming out of that leg, and it wasn't black.\" She wipes her nose with the back of her glove.\n\n\"So there she stands,\" she says. \"Cold. Without one single bubble in her. I could start tomorrow.\" She doesn't get up. \"Funny,\" says Hedda Krol. \"I don't know where to start.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "ns_joost": {
+  "name": "Joost",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "if": "flag('ns_dark')",
+    "to": "dark"
+   },
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": "He makes room for you on the sledge. It's the sort of room that a wardrobe makes.\n\n\"You go out at low water,\" says Joost. \"Not *when* it's low. Before. When it's still going away. You keep to the ribs, where it's hard. And there are two places where it's soft, and when you've got past the second of them you'll see a box on poles.\" He shows you with his hand how high. \"If it's round your knees, you go up the box. If you're up the box, you *stay* up the box. Six hours isn't long.\"",
+    "options": [
+     {
+      "text": "You've been up the box.",
+      "to": "box",
+      "any": true
+     },
+     {
+      "text": "And by boat?",
+      "to": "boat",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "box": {
+    "text": "\"Twice,\" says Joost. \"The second time I'd taken a book.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "boat": {
+    "text": "\"There's a man in Wrackhafen,\" says Joost. \"At the boat stage. He goes out to the rig for thirty, and puts you down at the ladder, dry. You've got to ask him. He doesn't *offer* it.\" He thinks. \"We didn't ask,\" says Joost. \"We had a sledge.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_focko_told')"
+    ]
+   },
+   "dark": {
+    "text": "Joost is sitting on his sledge with his back to you. He's put his boots on the wrong feet, and he's crying, without making any noise, because of the noise.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "ns_pim": {
+  "name": "Pim",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "if": "flag('ns_dark')",
+    "to": "dark"
+   },
+   {
+    "if": "flag('ns_wim_home')",
+    "to": "home"
+   },
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": "\"Don't tell me what you're called,\" says Pim at once. \"Not here. It carries.\"\n\nA stick goes into the fire, and another one. \"That was us, you know,\" says Pim. \"We shouted for each other the whole time in there. *Wim, hold the lamp. Wim, mind your head. Are you coming, Wim, or d'you want a letter from your wife?* And then somebody said it back.\"",
+    "options": [
+     {
+      "text": "It only repeats what it's heard.",
+      "to": "rep",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "rep": {
+    "text": "Pim's stick stops.\n\n\"Then it was *me*,\" says Pim. \"That about his wife. That was mine.\" It takes a moment. \"So it isn't her at all? And it doesn't want anything? Somebody ought to tell *him* that. He's sitting somewhere and he's thinking that she...\" Pim looks at the rig properly, for the first time. \"He believes everything, Wim does.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_pim_said')",
+     "xp(30)"
+    ]
+   },
+   "home": {
+    "text": "\"He snores,\" says Pim. \"Listen to that. You could hear that as far as Denmark.\" Pim has never heard anything so beautiful; one can see it from here.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "dark": {
+    "text": "Pim has got the whistle between their teeth, and isn't blowing it.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "ns_wim": {
+  "name": "Wim Tjaden",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "if": "flag('ns_wim_home')",
+    "to": "home"
+   },
+   {
+    "to": "deck"
+   }
+  ],
+  "nodes": {
+   "deck": {
+    "text": "He's sitting on the deck, right in the middle, as far away from every edge as one can get. He has got hold of a ringbolt.\n\n\"I'm all right here,\" says Wim Tjaden. \"It's only that it still *sways*. Does it sway?\" It doesn't. \"I've got to get across there,\" he says, and looks at the sand, far down, and then quickly at the ringbolt again.",
+    "options": [
+     {
+      "text": "It's low water. Go now. Down leg one, and keep to the ribs.",
+      "to": "go",
+      "any": true,
+      "if": "sea() < .45"
+     },
+     {
+      "text": "Wait for low water, then go down leg one.",
+      "to": "wait",
+      "any": true,
+      "if": "sea() >= .45"
+     },
+     {
+      "text": "[Ring for the boat, and pay for him.]",
+      "to": "boat",
+      "any": true,
+      "if": "flag('ns_focko_met')",
+      "cost": 15
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "go": {
+    "text": "He gets up. He does it in several parts. \"If anybody calls me...\" says Wim Tjaden.\n\n\"Then you whistle,\" you say.\n\nHe thinks it over, and tries one. It's a very thin one. Then he goes, barefoot, with one hand on the wall, and you can hear him whistling all the way down the good ladder, and afterwards, small and stubborn, across the sand.",
+    "options": [
+     {
+      "text": "[Watch him go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_wim_home')",
+     "remove_actor('ns_wim_deck')",
+     "only(quest('ns_fourth') == 0, \"quest_set('ns_fourth', 10)\")",
+     "xp(80)"
+    ]
+   },
+   "wait": {
+    "text": "\"Right,\" says Wim Tjaden. \"Low water.\" He takes a firmer grip on the ringbolt. \"I've got time. I've noticed that I've got a *lot* of time.\"",
+    "options": [
+     {
+      "text": "[Wait with him until the sand's dry.]",
+      "to": "go",
+      "any": true,
+      "do": [
+       "tide('low')"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "boat": {
+    "text": "It takes an hour. Then there's a small engine down there, and somebody swearing at it in a friendly way. Wim Tjaden lets himself be handed down the ladder like a piano, and sits in the bottom of the boat, in the wet, and puts both arms round the thwart. \"*Flat*,\" he says, blissfully.",
+    "options": [
+     {
+      "text": "[Wave.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_wim_home')",
+     "remove_actor('ns_wim_deck')",
+     "only(quest('ns_fourth') == 0, \"quest_set('ns_fourth', 10)\")",
+     "pass_time(60)",
+     "xp(80)"
+    ]
+   },
+   "home": {
+    "text": "\"Dill,\" says Wim Tjaden. \"It was *dill*.\" He's got his boots on. He's tied the laces to each other, so that nobody can take one of them away.\n\n\"Three days,\" he says. \"She never called up to me once. She only put it down, and knocked on the ladder with the spoon. So that I'd know that it was someone who doesn't know what I'm called.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "ns_focko": {
+  "name": "Focko Tammen",
+  "portrait": "m_old",
+  "start": [
+   {
+    "if": "flag('ns_focko_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "The boat's called *Trude*, and she's patched like a pair of trousers. The man in her is mending a net, and he's been watching you come since the end of the stage, without looking up.\n\n\"Mullet's gone,\" says Focko Tammen. \"Crab's gone. If you've come for the view, that's free.\"",
+    "options": [
+     {
+      "text": "I want to go out to the rig.",
+      "to": "rig",
+      "any": true
+     },
+     {
+      "text": "What's that light out there?",
+      "to": "light",
+      "any": true,
+      "if": "not flag('ns_burnt') and not flag('ns_dark')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_focko_met')"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "flag('ns_dark')",
+      "text": "He's got the boat on land. He's got her a long way up on land, and a lamp on either side of her.\n\n\"No,\" says Focko Tammen, before you've opened your mouth. And then, because he's a polite man: \"Not at night.\""
+     },
+     {
+      "if": "flag('ns_burnt')",
+      "text": "\"I nearly ran her on to the sand on Friday,\" says Focko Tammen. \"I've been steering by it for nine years. I turned round to look for it, and there was only *sky*.\""
+     },
+     {
+      "if": "flood() and sea() > .6",
+      "text": "\"There's water,\" says Focko Tammen, and looks at it as one looks at a dog that does what it's told for once."
+     },
+     {
+      "text": "\"There's no water,\" says Focko Tammen. \"Not *yet*.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Take me out to the rig. [30 tokens]",
+      "to": "go",
+      "any": true,
+      "if": "not flag('ns_dark') and money() >= 30 and sea() >= .6",
+      "do": [
+       "take('coin', 30)"
+      ]
+     },
+     {
+      "text": "Take me out to the rig. [30 tokens, and wait for the water]",
+      "to": "gowait",
+      "any": true,
+      "if": "not flag('ns_dark') and money() >= 30 and sea() < .6",
+      "do": [
+       "take('coin', 30)"
+      ]
+     },
+     {
+      "text": "Take me out to the rig. By day. [60 tokens]",
+      "to": "go",
+      "any": true,
+      "if": "flag('ns_dark') and not night() and money() >= 60",
+      "do": [
+       "take('coin', 60)",
+       "tide('high')"
+      ]
+     },
+     {
+      "text": "What do you know about the rig?",
+      "to": "know",
+      "any": true,
+      "if": "not flag('ns_burnt') and not flag('ns_dark')"
+     },
+     {
+      "text": "You've got a light on your stern that isn't on.",
+      "to": "soup",
+      "any": true,
+      "if": "flag('ns_told') and not flag('ns_dark')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "light": {
+    "text": "The needle goes in, and out again.\n\n\"What light?\" says Focko Tammen. And then, when he's tied it off: \"That's the Nordstern. One doesn't talk about her. It isn't *superstition*. It's only that then somebody'd have to ask who's keeping it burning.\"",
+    "options": [
+     {
+      "text": "And who is keeping it burning?",
+      "to": "know",
+      "any": true
+     },
+     {
+      "text": "I want to go out there.",
+      "to": "rig",
+      "any": true
+     }
+    ]
+   },
+   "rig": {
+    "text": "Now he does look up. He takes his time with it: the boots, the bag, the face.\n\n\"Thirty,\" says Focko Tammen. \"Out. And thirty back, when you ring: there's a bell, by the ladder. I'll put you on leg one, that one's dry, whatever the tide's doing.\" He moves a bucket to one side, so that there's a place. \"I don't come up. I don't need to know,\" he says. \"I only leave something on the grating now and then. Mullet. In paper.\"",
+    "options": [
+     {
+      "text": "[Get in. 30 tokens.]",
+      "to": "go",
+      "any": true,
+      "if": "money() >= 30 and sea() >= .6 and not flag('ns_dark')",
+      "do": [
+       "take('coin', 30)"
+      ]
+     },
+     {
+      "text": "[Get in, and wait for the water. 30 tokens.]",
+      "to": "gowait",
+      "any": true,
+      "if": "money() >= 30 and sea() < .6 and not flag('ns_dark')",
+      "do": [
+       "take('coin', 30)"
+      ]
+     },
+     {
+      "text": "Who do you leave it for?",
+      "to": "know",
+      "any": true
+     },
+     {
+      "text": "[Not now.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "discover('platform_nordstern')"
+    ]
+   },
+   "know": {
+    "text": "\"Behm's girl,\" says Focko Tammen. \"Ruta. She was the night wireless in '81. I was out on a tow in that storm, on this side of the bank, and I had her in my ear the whole night. She read us the depths. She read them as if it was a *bedtime* story.\" He shakes the net out. \"And then there was somebody else on, and she told him that someone was coming. And I thought: who? There's only me.\"\n\nHe's silent for two knots.\n\n\"I had eleven fathoms of rope and half a tank,\" says Focko Tammen. \"I've worked it out every year. It comes out the same.\"",
+    "options": [
+     {
+      "text": "You leave her mullet.",
+      "to": "mullet",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_ruta81')"
+    ]
+   },
+   "mullet": {
+    "text": "\"In paper,\" says Focko Tammen.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "soup": {
+    "text": "\"That's so that she doesn't see me,\" he says. \"I lie off there for a bit, some nights. By the boom, where it's warm. I like to hear her say good night to things.\" He's pulled the net over his knees like a blanket. \"You needn't tell her that somebody was there. She'd only put a cup out.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "xp(30)"
+    ]
+   },
+   "gowait": {
+    "text": "You wait. He mends. When you've been sitting there for so long that you've stopped hearing the gulls, the boat gives a small jerk, and stands up. \"There,\" says Focko Tammen.",
+    "options": [
+     {
+      "text": "[Cast off.]",
+      "to": "go",
+      "any": true
+     }
+    ],
+    "do": [
+     "tide('high')"
+    ]
+   },
+   "go": {
+    "text": [
+     {
+      "if": "night() and not flag('ns_burnt') and not flag('ns_dark')",
+      "text": "He doesn't use a compass. He puts the star over the stem and keeps it there. It gets bigger, and then it gets a sound, and then there's a tower under it, and four black legs, and the water between them is as bright as a street.\n\n\"Mind the third rung,\" says Focko Tammen. \"She's only just painted it.\""
+     },
+     {
+      "text": "It's two hours. The coast gets thin. At first there's a thing on the horizon like a table that somebody's kicked; and then it stops being like a table, and goes on getting bigger, and you have to put your head back.\n\n\"Mind the third rung,\" says Focko Tammen. \"She's only just painted it.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Climb up.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "pass_time(120)",
+       "set_flag('ns_low', false)",
+       "landed('platform_nordstern')",
+       "goto_map('nordstern_machine', 'leg1')"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "ns_boat": {
+  "name": "The boat bell",
+  "portrait": "",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": [
+     {
+      "if": "sea() >= .6",
+      "text": "Fourteen metres down there's water round the leg. It's going past at the pace of a man who's late.\n\nThe bell has a rope with a fancy knot, and the knot has been whitened. TAMMEN, it says on a piece of card. 1 X: COME. 2 X: COME QUICKLY. 3 X: NOT ME."
+     },
+     {
+      "text": "Down there's sand, with ribs in it. At the moment one could simply climb down and walk.\n\nThe bell has a rope with a fancy knot, and the knot has been whitened. TAMMEN, it says on a piece of card. 1 X: COME. 2 X: COME QUICKLY. 3 X: NOT ME."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Ring once. 30 tokens to Wrackhafen.]",
+      "to": "come",
+      "any": true,
+      "if": "money() >= 30 and not flag('ns_dark')"
+     },
+     {
+      "text": "[Ring once.]",
+      "to": "poor",
+      "any": true,
+      "if": "money() < 30 and not flag('ns_dark')"
+     },
+     {
+      "text": "[Ring twice.]",
+      "to": "twice",
+      "any": true,
+      "if": "not flag('ns_dark')"
+     },
+     {
+      "text": "[Ring.]",
+      "to": "nobody",
+      "any": true,
+      "if": "flag('ns_dark')"
+     },
+     {
+      "text": "[Wait here for low water.]",
+      "to": "low",
+      "any": true,
+      "if": "sea() >= .45"
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "come": {
+    "text": "You ring once. It's a small bell and it goes a long way. After some time there's a speck on the water, and it takes its time, and swears at its engine.\n\n\"Was it nice?\" says Focko Tammen.",
+    "options": [
+     {
+      "text": "[Get in.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "take('coin', 30)",
+       "pass_time(150)",
+       "set_flag('ns_focko_met')",
+       "landed('wrackhafen')",
+       "goto_map('wrackhafen', 'from_rig')"
+      ]
+     },
+     {
+      "text": "[Changed my mind.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "poor": {
+    "text": "He comes. He looks into your purse, and then at you, and then up at the flare.\n\n\"Put it on the slate,\" says Focko Tammen. \"I'm going that way anyhow.\" He isn't.",
+    "options": [
+     {
+      "text": "[Get in.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "pass_time(150)",
+       "set_flag('ns_focko_met')",
+       "landed('wrackhafen')",
+       "goto_map('wrackhafen', 'from_rig')"
+      ]
+     },
+     {
+      "text": "[Changed my mind.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "twice": {
+    "text": "He's there in half the time, with his shirt buttoned up wrong and a boathook in his hand. He looks at you, and then past you, up the ladder, for a while.\n\n\"Right,\" says Focko Tammen, and breathes. \"Once means *come*. Thirty. I'll throw in the fright.\"",
+    "options": [
+     {
+      "text": "[Get in. 30 tokens.]",
+      "to": "end",
+      "any": true,
+      "if": "money() >= 30",
+      "do": [
+       "take('coin', 30)",
+       "pass_time(90)",
+       "set_flag('ns_focko_met')",
+       "landed('wrackhafen')",
+       "goto_map('wrackhafen', 'from_rig')"
+      ]
+     },
+     {
+      "text": "[Apologise.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "nobody": {
+    "text": "You ring. It goes out across the water, over and over.\n\nNobody comes. But inside, a long way down in the steel, somebody rings back. *Ting*, says a voice. *Ting. Ting.*",
+    "options": [
+     {
+      "text": "[Let go of the rope.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "low": {
+    "text": "You sit down on the grating with your legs through the rail. It takes as long as it takes. The sea goes away from the leg, and then it goes away from the sand, and doesn't once look round.",
+    "options": [
+     {
+      "text": "[Get up.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "tide('low')"
+    ]
+   }
+  }
+ },
+ "ns_tideboard": {
+  "name": "The board",
+  "portrait": "",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": "PLATFORM NORDSTERN\nWALKING HOURS\n\nFrom two hours before low water until one hour after. NOT LATER. Keep to the ribs. Two fords, they stay wet, one can wade them. At half way there's a REFUGE: use it, it's what it's for.\n\nAt the rig take LEG ONE (the good ladder). Leg two has a hole. Leg four creaks. Do not stop at leg three, whoever it is.\n\nUnder that hangs a slate with today's times, in chalk, in a hand that slopes. It's been filled in for the next four days. She must come across at night to do it.",
+    "options": [
+     {
+      "text": "[Read the slate.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "tide('table')"
+      ]
+     },
+     {
+      "text": "[Wait here for low water.]",
+      "to": "wait",
+      "any": true,
+      "if": "sea() >= .45"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "You sit with your back to the post. The water goes. First it gets shiny, then it gets patchy, and then it's sand, and always has been.",
+    "options": [
+     {
+      "text": "[Get up.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "tide('low')"
+    ]
+   }
+  }
+ },
+ "ns_leg3": {
+  "name": "Leg three",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('ns_burnt')",
+    "to": "burnt"
+   },
+   {
+    "if": "flag('ns_gone')",
+    "to": "gone"
+   },
+   {
+    "if": "flag('ns_hunt') or flag('ns_cleared')",
+    "to": "still"
+   },
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": "It's the only leg that one hears before one sees it. It hums. There's black water standing round its foot, even now, when everything else is dry.\n\nOn the plates, at the height of your shoulder, somebody has wiped a place clean, as big as a hand.",
+    "options": [
+     {
+      "text": "[Put your ear against it.]",
+      "to": "ear",
+      "any": true
+     },
+     {
+      "text": "[Knock.]",
+      "to": "knock",
+      "any": true
+     },
+     {
+      "text": "[Go away from it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ear": {
+    "text": "It's cold, and at first there's only the sea. Then there's something that's breathing more slowly than you are, and very close, and you realise that it's got its ear on the other side.",
+    "options": [
+     {
+      "text": "[Knock.]",
+      "to": "knock",
+      "any": true
+     },
+     {
+      "text": "[Go away from it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "knock": {
+    "text": "You knock three times.\n\nIt's quiet for exactly as long as somebody takes who's putting down his newspaper.\n\n\"Did you wipe your feet?\" asks an old woman's voice, out of the steel. It's friendly. It's a bit worried.",
+    "options": [
+     {
+      "text": "[Go away from it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_knocked')"
+    ]
+   },
+   "burnt": {
+    "text": "The paint has come off it in sheets, up to twice your height, and the steel underneath is blue and straw-yellow, and rather beautiful. It's still warm. It doesn't hum.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "gone": {
+    "text": "There's clean sand round it. From the hole in leg two to the water's edge there's a track, as broad as a road, and it goes straight out, and nowhere does it turn round.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "still": {
+    "text": "You knock. It sounds like an empty tank. It *is* an empty tank.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "ns_tags": {
+  "name": "The board",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('ns_tags_taken')",
+    "to": "bare"
+   },
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": "ON BOARD. Forty-seven brass hooks. Whoever goes to the boats takes his tag along with him, so that it can be counted afterwards.\n\nThirty-six hooks are bare. On eleven there's still a tag. ALBERS. BRODERSEN. CORDES. DIRKS. EHLERS. FOLKERTS. GERDES. HINRICHS. IHNEN. JANSEN. And right at the bottom, on the hook for the helicopter crew, one that's been hung there crooked, in a hurry: BEHRENS, O.\n\nSomebody has been polishing them. All eleven, for years: the letters have gone soft.",
+    "options": [
+     {
+      "text": "[Take the eleven tags.]",
+      "to": "take",
+      "any": true
+     },
+     {
+      "text": "[Leave them hanging.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "take": {
+    "text": "They hardly weigh anything. Without them it looks tidy.\n\nEverybody's ashore, says the board now.\n\nOut in the passage something heavy, that has been walking up and down the whole time, stops. Then it walks on.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_tags_taken')",
+     "give('ns_tags11', 1)",
+     "set_hostile('ns_units', false)",
+     "only(quest('ns_eleven') == 0, \"quest_set('ns_eleven', 10)\")",
+     "only(quest('ns_eleven') == 10 and num('ns_eleven_n') >= 3, \"quest_set('ns_eleven', 20)\")"
+    ]
+   },
+   "bare": {
+    "text": "Forty-seven hooks, and nothing on them. Everybody's ashore.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "ns_log": {
+  "name": "The log",
+  "portrait": "",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": "PLATFORM NORDSTERN, LOG, 14 NOVEMBER 2181. It's a neat hand, and it gets less neat.\n\n01:40. WIND 12, GUSTING OFF THE SCALE. ANCHOR TWO HAS GONE.\n01:52. ANCHOR FOUR. WE ARE MOVING.\n02:04. LEG TWO HOLED BY THE WRECK OF SOMETHING. WATER IN THE CROSS TUBE. BALLAST CREW (ALBERS AND NINE) INTO LEG THREE TO SHUT THE VALVES.\n02:10. LEG THREE TAKING WATER. HATCH CHAINED BY ORDER OF THE CAPTAIN, TO SAVE THE DECK. THEY WERE TOLD. THEY SAID THEY UNDERSTOOD.",
+    "options": [
+     {
+      "text": "[Turn the page.]",
+      "to": "b",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(not flag('ns_log_read'), \"add_num('ns_eleven_n', 1)\")",
+     "set_flag('ns_log_read')",
+     "only(quest('ns_eleven') == 10 and num('ns_eleven_n') >= 3, \"quest_set('ns_eleven', 20)\")"
+    ]
+   },
+   "b": {
+    "text": "02:12. WRACKHAFEN ANSWERS. SOMEBODY IS COMING.\n02:13. TOLD THE LEG. THEY CHEERED.\n02:55. AGROUND. SHE STANDS.\n03:20. HELICOPTER. LANDED HARD, WON'T FLY AGAIN. TOLD THE PILOT THERE WERE ONLY DEAD LEFT HERE, AND THAT HE WAS TO GO IN THE BOATS WITH US. HE ASKED, HOW MANY DEAD. I SAID TEN. HE ASKED WHO WAS KNOCKING, THEN.\n03:40. BOATS ONE, THREE AND FOUR AWAY, THIRTY-SIX MEN. THE PILOT IS NOT WITH US.\n\nUnder it, in quite another hand, and in pencil: *I've read this four hundred times. It never says anything else. R.B.*",
+    "options": [
+     {
+      "text": "[Shut the book.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_radio_seen')"
+    ]
+   }
+  }
+ },
+ "ns_ballast": {
+  "name": "Ballast desk",
+  "portrait": "",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": [
+     {
+      "if": "flag('ns_pumped')",
+      "text": "Four legs in a row, and the needle of the cross tube has come down off its stop. It trembles a little, like something that isn't used to it. The pump's running.\n\nAt number three the needle stands a third of the way down: that's the shelf, where it's always been dry."
+     },
+     {
+      "text": "Four legs in a row, each with a glass tube and a needle. One: a hand's breadth. Two: in and out with the tide, there's a hole in it. Four: a hand's breadth.\n\nAt number three the needle stands a third of the way down. So it isn't full. It's *never* been full. There's a shelf in it, above the water, as big as a living room, and the air can't get out. One could last there for quite a while."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Look for the pump.]",
+      "to": "pump",
+      "any": true,
+      "if": "not flag('ns_pumped')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "pump": {
+    "text": "EMERGENCY BALLAST PUMP: CROSS TUBE, EAST END. LOCAL START ONLY. Somebody thought it was clever to put the thing that pumps out the water right at the bottom, where the water is.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "ns_pump": {
+  "name": "The ballast pump",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('ns_pumped')",
+    "to": "on"
+   },
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": "A diesel as big as a cow. On it there's a plate for frightened people: 1. TURN ON FUEL. 2. LIFT LEVER. 3. CRANK UNTIL IT GOES OR YOU DO.",
+    "options": [
+     {
+      "text": "[Crank it.]",
+      "to": "go",
+      "any": true,
+      "skill": [
+       "engineering",
+       30
+      ],
+      "fail": "weak"
+     },
+     {
+      "text": "[Crank it, with everything you've got.]",
+      "to": "go",
+      "any": true,
+      "if": "attr('STR') >= 7"
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "weak": {
+    "text": "It coughs. It spits something black at you. Then it's gone back to sleep, and you've got a thumb that you can feel all the way to your shoulder.",
+    "options": [
+     {
+      "text": "[Again. It's got to be good for something.]",
+      "to": "go",
+      "any": true,
+      "do": [
+       "hurt(6)"
+      ]
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "go": {
+    "text": "On the ninth turn it catches. The noise goes through the tubes from one end to the other like a cart full of chains, and somewhere something slips into the water that had been lying there asleep.\n\nThen it settles down. *Tock, tock, tock.* The water begins to go, slowly, as if it had only been waiting for somebody to ask.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_pumped')",
+     "sfx('pipe_groan')",
+     "xp(60)"
+    ]
+   },
+   "on": {
+    "text": "*Tock, tock, tock.* It's been standing here since '81, and it's in a better mood than anybody else on board.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "ns_wall": {
+  "name": "The wall",
+  "portrait": "",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": "They had a nail. It's lying in the tin.\n\nALBERS IIII\nBRODERSEN IIII\nCORDES IIII\nDIRKS II\nEHLERS IIII\nFOLKERTS IIII\nGERDES III\nHINRICHS IIII\nIHNEN IIII\nJANSEN III\n\nAnd under that, scratched by somebody with a steadier hand, who came in later and from above, before the last lock was on: BEHRENS, PILOT. III.\n\nThe strokes are days.",
+    "options": [
+     {
+      "text": "[Read what's written underneath.]",
+      "to": "b",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(not flag('ns_wall_eleven'), \"add_num('ns_eleven_n', 1)\")",
+     "set_flag('ns_wall_eleven')",
+     "only(quest('ns_eleven') == 10 and num('ns_eleven_n') >= 3, \"quest_set('ns_eleven', 20)\")"
+    ]
+   },
+   "b": {
+    "text": [
+     {
+      "if": "flag('ns_radio_seen') or flag('ns_ruta81')",
+      "text": "*We can hear them on the wireless, it comes down the pipe. She says that somebody is coming. She says it very nicely. Brodersen says she's lying. We've voted on it. 9 to 2 that she isn't.*\n\n*Cordes has cooked. There wasn't anything. He's told us what there would have been.*\n\n*Something's in the water, it's as long as a man, and it's small still. It doesn't do anything. It listens. We've started to say good night to it.*"
+     },
+     {
+      "text": "*There's a voice that comes down the pipe, off the wireless. A girl. She says that somebody is coming. She says it very nicely. Brodersen says she's lying. We've voted on it. 9 to 2 that she isn't.*\n\n*Cordes has cooked. There wasn't anything. He's told us what there would have been.*\n\n*Something's in the water, it's as long as a man, and it's small still. It doesn't do anything. It listens. We've started to say good night to it.*"
+     }
+    ],
+    "options": [
+     {
+      "text": "[Look at the last line.]",
+      "to": "c",
+      "any": true
+     }
+    ]
+   },
+   "c": {
+    "text": "It's low down, and it's crooked, as if written by somebody who was lying on his side.\n\n*If you've come: thank you. It wasn't your fault that it took so long. Behrens says put the light out please when you go, it's so bright through the hole that they can't sleep.*\n\nThat's the lot. The tin has got the nail in it, a wedding ring, and eleven cigarette ends, smoked down to nothing.",
+    "options": [
+     {
+      "text": "[Stand there for a while.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_heard_please')",
+     "only(not flag('ns_wall_read'), \"xp(150)\")",
+     "set_flag('ns_wall_read')",
+     "only(quest('ns_flare') == 30 and flag('ns_wall_read') and (flag('ns_met') or flag('ns_hunt')), \"quest_set('ns_flare', 40)\")"
+    ]
+   }
+  }
+ },
+ "ns_listener": {
+  "name": "The Listener",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('ns_ask_out')",
+    "to": "ready"
+   },
+   {
+    "if": "flag('ns_met')",
+    "to": "again"
+   },
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": "It's as big as two men. It's sitting on the shelf with its knees drawn up, and it has one side of its face against the plates, and where its eyes ought to be it's got skin. It has heard you since you put your foot on the ladder.\n\nIt doesn't get up.\n\n\"Good night, three,\" it says. It's an old woman's voice, rather hoarse. You know it, or you'll get to know it. It's got the small cough at the end.",
+    "options": [
+     {
+      "text": "Who are you?",
+      "to": "who",
+      "any": true
+     },
+     {
+      "text": "[Keep quite still.]",
+      "to": "still",
+      "any": true
+     },
+     {
+      "text": "[Draw your weapon.]",
+      "to": "fight",
+      "any": true
+     }
+    ]
+   },
+   "who": {
+    "text": "\"*Who are you?*\" it says. In your voice. It's very exact; there's even the bit in it where you were frightened.\n\nThen it waits. It's put its head on one side.",
+    "options": [
+     {
+      "text": "[Say your name.]",
+      "to": "name",
+      "any": true
+     },
+     {
+      "text": "[Keep quite still.]",
+      "to": "still",
+      "any": true
+     },
+     {
+      "text": "[Draw your weapon.]",
+      "to": "fight",
+      "any": true
+     }
+    ]
+   },
+   "name": {
+    "text": "You say it. It doesn't repeat it. It turns it over somewhere inside, like somebody who's been given a present and doesn't want to tear the paper.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "still",
+      "any": true
+     }
+    ]
+   },
+   "still": {
+    "text": "It talks. It isn't talking to you. It goes through what it's got, as other people look through a drawer.\n\n\"*Who's taken the big ladle?*\" That's a man, with his mouth full. \"*Nine to two! Nine to two, Brodersen!*\" Somebody laughs; it's several people. \"*Are you warm enough, Ruta?*\" An old woman who's doing an even older one. \"*Hold the lamp, Wim.*\"\n\nAnd then there's a crackle, quite real, like a loudspeaker's, and a girl says: \"*Somebody is coming. Nordstern, can you hear me? Somebody is coming. Somebody is coming.*\"",
+    "options": [
+     {
+      "text": "[Listen.]",
+      "to": "radio",
+      "any": true
+     }
+    ]
+   },
+   "radio": {
+    "text": "It's quiet for a while. The water goes up and down.\n\n\"*If you can hear this,*\" says the Listener, in your voice, and you've never said it, \"*I'm still below the town. Don't let them open the second door.*\"\n\nAll the hairs on your arms stand up. It has turned its face towards you. It seems to be waiting to hear how it goes on.",
+    "options": [
+     {
+      "text": "I don't know how it goes on.",
+      "to": "know",
+      "any": true
+     },
+     {
+      "text": "Where did you hear that?",
+      "to": "know",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_heard_self')"
+    ]
+   },
+   "know": {
+    "text": "\"*I don't know,*\" it says, and it says it in such a friendly way that it takes you a moment to notice that it's you again.\n\nThen it puts a hand on the plates. It's got too many joints. It knocks: three times. It listens upwards, to where the hatch is, and the lamp, and the woman with the keys. It does this, you understand, every night, and at ten past two because that was when she once knocked back.",
+    "options": [
+     {
+      "text": "What do you want?",
+      "to": "want",
+      "any": true
+     },
+     {
+      "text": "[Look at the things on the shelf.]",
+      "to": "things",
+      "any": true
+     },
+     {
+      "text": "[Go back slowly.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(not flag('ns_met'), \"xp(160)\")",
+     "set_flag('ns_met')",
+     "only(quest('ns_flare') == 30 and flag('ns_wall_read') and (flag('ns_met') or flag('ns_hunt')), \"quest_set('ns_flare', 40)\")"
+    ]
+   },
+   "again": {
+    "text": "\"Good night, three,\" says the Listener. It moves over a little on its shelf. It's what one does.",
+    "options": [
+     {
+      "text": "What do you want?",
+      "to": "want",
+      "any": true
+     },
+     {
+      "text": "[Look at the things on the shelf.]",
+      "to": "things",
+      "any": true
+     },
+     {
+      "text": "Somebody is coming.",
+      "to": "coming",
+      "any": true
+     },
+     {
+      "text": "[Draw your weapon.]",
+      "to": "fight",
+      "any": true
+     },
+     {
+      "text": "[Go back slowly.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "things": {
+    "text": "A ladle with a bent handle. A torch without a glass. A boot with a name in it. Half a bottle, green, with a scrap of paper in it that's gone to porridge. Everything's been laid out in a row, and everything's got the same distance to the next thing.\n\nYou've seen that before. That's how she lays a table.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "again",
+      "any": true
+     }
+    ]
+   },
+   "want": {
+    "text": "It doesn't answer. It isn't a thing that answers. But it goes and looks for something, one can see it looking, a long way back. And when it's found it, it's a man's voice, and he's tired, and he's very polite.\n\n\"*Put the light out, please,*\" says the Listener. \"*Put the light out, when you go. It's so bright through the hole that they can't sleep.*\"\n\nIt's holding its hand in front of its face, where the eyes would be. Behind it, at the far end, by the eggs, the others have all turned their faces to the wall. Through the crack at the hole in leg two there comes a thread of light, as thin as wire. It's the flare. None of them has touched it.",
+    "options": [
+     {
+      "text": "You can't get out. You're *waiting for it to get dark*.",
+      "to": "out",
+      "any": true
+     },
+     {
+      "text": "[Go back slowly.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_heard_please')"
+    ]
+   },
+   "out": {
+    "text": "\"*Waiting,*\" says the Listener. It's a word that it likes. \"*Waiting for it to get dark.*\" It says it once in your voice, and once in the girl's. And then, quite softly, it says it in a voice that you haven't heard yet, and that doesn't belong to anybody.",
+    "options": [
+     {
+      "text": "[Go back slowly.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_out_known')",
+     "only(not flag('ns_out_xp'), \"xp(120)\")",
+     "set_flag('ns_out_xp')"
+    ]
+   },
+   "coming": {
+    "text": "It gets up. It gets up so quickly that it bangs its head on the plates. It stands there with its arms hanging down and its face turned to the hatch, and it's shaking a little, like a dog when somebody's taken its lead off the hook.\n\nNothing comes.\n\nAfter a while it sits down again.",
+    "options": [
+     {
+      "text": "[Go back slowly.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "karma_add(-2)"
+    ]
+   },
+   "ready": {
+    "text": "It's sitting quite upright. It's heard the whole conversation: one hears everything here, through the steel.\n\n\"*At night,*\" says the Listener, in Ruta Behm's voice. \"*At the top of the tide. Somebody has to tell them.*\"",
+    "options": [
+     {
+      "text": "[Go up, to the valve.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Draw your weapon.]",
+      "to": "fight",
+      "any": true
+     }
+    ]
+   },
+   "fight": {
+    "text": "It hears the leather, and the spring, and the click. It knows them all: it's had sixteen years, and eleven people, and it's heard some of them do it.\n\n\"*Oh, don't,*\" says the Listener. It's the cook's voice. He's got nothing in his mouth.",
+    "options": [
+     {
+      "text": "[Put it away again.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Attack.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('ns_attacked')",
+       "set_hostile('ns_old')",
+       "karma_add(-3)"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "ns_under3": {
+  "name": "Under the hatch",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('ns_third_open')",
+    "to": "open"
+   },
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": "The ladder ends at the lid. It's been chained from the other side. Round the rim the steel's been scratched bright, and it isn't only claws: low down, on the left, there are marks that somebody made with a wrench. They've rusted over.",
+    "options": [
+     {
+      "text": "[Climb back down.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "open": {
+    "text": "There's a line of light round the lid, and it smells of soap.",
+    "options": [
+     {
+      "text": "[Climb up.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('nordstern_machine', 'leg3')"
+      ]
+     },
+     {
+      "text": "[Stay down.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "ns_third": {
+  "name": "The hatch of leg three",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('ns_burnt')",
+    "to": "burnt"
+   },
+   {
+    "if": "flag('ns_third_open')",
+    "to": "open"
+   },
+   {
+    "if": "has_item('ns_key3')",
+    "to": "key"
+   },
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": "Two beams, three chains, three padlocks. Two of them have rusted into lumps. The third is new, or at any rate newer. Next to the hatch there's a hook with a lamp on it, and the lamp's burning, and on the wall, at the height of an ear, the paint's worn away.\n\nShe stands here. Every evening.",
+    "options": [
+     {
+      "text": "[Put your own ear there.]",
+      "to": "ear",
+      "any": true,
+      "if": "(not flag('ns_hunt') and (not flag('ns_burnt') and not flag('ns_gone') and not flag('ns_cleared')))"
+     },
+     {
+      "text": "[Knock.]",
+      "to": "knock",
+      "any": true,
+      "if": "(not flag('ns_hunt') and (not flag('ns_burnt') and not flag('ns_gone') and not flag('ns_cleared')))"
+     },
+     {
+      "text": "[Leave it shut.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ear": {
+    "text": "Water. Then there isn't any water. Then somebody says, right up against the steel, and very softly, so as not to wake anyone: \"*Are you still there?*\"",
+    "options": [
+     {
+      "text": "[Leave it shut.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "knock": {
+    "text": "You knock. It knocks back at once, as if it had been sitting there with its hand raised.",
+    "options": [
+     {
+      "text": "[Leave it shut.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_knocked')"
+    ]
+   },
+   "key": {
+    "text": "The new one opens like a drawer. The other two need a boot. Then the chains come off, and there's so *much* of it, it goes on running over the rim for some time, and when it's finally quiet it's too quiet.\n\nThe lid weighs as much as a horse, but somebody's greased the hinges. She must have done that every year. It's possible that she didn't know why.",
+    "options": [
+     {
+      "text": "[Climb down.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('ns_third_open')",
+       "unlock('nl_up3')",
+       "goto_map('nordstern_legs', 'leg3')"
+      ]
+     },
+     {
+      "text": "[Leave it open, and go.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('ns_third_open')"
+      ]
+     }
+    ],
+    "do": [
+     "sfx('door_metal')"
+    ]
+   },
+   "open": {
+    "text": [
+     {
+      "if": "flag('ns_gone')",
+      "text": "The lid's leaning against the wall. A draught comes up, and it smells of the sea, and not of pennies any more."
+     },
+     {
+      "text": "The lid's leaning against the wall. From below comes the cold, and a smell of pennies, and every now and then a word."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Climb down.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('nordstern_legs', 'leg3')"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "burnt": {
+    "text": "The lid's gone up through the ceiling. It's stuck there, edge on. In the hole there's only dark, and it smells of a blacksmith's.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "ns_vent": {
+  "name": "VENT, LEG 3",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('ns_burnt')",
+    "to": "burnt"
+   },
+   {
+    "if": "flag('ns_gone') or flag('ns_cleared')",
+    "to": "idle"
+   },
+   {
+    "if": "flag('ns_dark')",
+    "to": "idle"
+   },
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": "A red wheel. VENT, LEG 3. Before it there's a tee, and on the tee there's a blind flange with four nuts, thirty-twos. Behind the flange it hisses, so quietly that one could take it for one's own ears: that's the line to the flare.\n\nOn the wall somebody has written in chalk, and wiped it out, and written it again, and wiped it out: *1 hour, then a match.*",
+    "options": [
+     {
+      "text": "[Undo the flange. Let the gas down into leg three.]",
+      "to": "gas",
+      "any": true,
+      "if": "flag('ns_burn_ok') and has_item('ns_spanner')"
+     },
+     {
+      "text": "[Undo the flange. Nobody has asked you to.]",
+      "to": "gas",
+      "any": true,
+      "if": "not flag('ns_burn_ok') and has_item('ns_spanner')"
+     },
+     {
+      "text": "[It wants a thirty-two.]",
+      "to": "a2",
+      "any": true,
+      "if": "not has_item('ns_spanner')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "a2": {
+    "text": "You try it with your fingers, as everybody does. It doesn't work, as with everybody.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "gas": {
+    "text": "Four nuts. The flange drops, and swings, and the hiss turns into a roar, and then, when you've opened the red wheel, into a long, deep breath. Up on deck the flare must have got small now.\n\nYou wait. It takes an hour. After half of it somebody knocks.\n\nThree times. And then, a bit sleepily, as if it were hard to keep one's eyes open: \"*Ruta? It's so warm.*\"",
+    "options": [
+     {
+      "text": "[Light the match.]",
+      "to": "fire",
+      "any": true
+     },
+     {
+      "text": "[Shut the wheel.]",
+      "to": "stop",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(60)"
+    ]
+   },
+   "stop": {
+    "text": "You shut it. You put the flange back on, all four nuts, and your hands are trembling so much that one of them has to be done twice. Above you the flare gets up again.\n\n\"*Good night, three,*\" says somebody under the floor, and yawns.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "fire": {
+    "text": "There's no bang. It's more that the floor takes a step. The lid of leg three goes up, chains and all, and then there's a light in the hole that's got no colour, and a sound that goes on, and it's all of them. It's the cook and the nine and the girl from the wireless. It's you. It's calling everybody that it's ever heard of.\n\nThen it's only one voice, and then it's only fire.\n\nIt burns until there's nothing more coming up from below. In the evening a wind gets up, and for the first time in sixteen years it has nothing to bend.",
+    "options": [
+     {
+      "text": "[Go and find her.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('ns_spanner', 1)",
+     "set_flag('ns_burn_when', day())",
+     "sfx('explosion')",
+     "shake(16)",
+     "hurt(12)",
+     "karma_add(-4)",
+     "rep_add('free_cities', 10)",
+     "only(has_item('ns_tags11') == false and quest('ns_eleven') == 0, \"set_flag('ns_eleven_lost')\")",
+     "set_flag('ns_burnt')",
+     "only(quest('ns_flare') == 0, \"quest_set('ns_flare', 10)\")",
+     "quest_set('ns_flare', 110)"
+    ]
+   },
+   "burnt": {
+    "text": "The wheel's melted into the shape of a hat.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "idle": {
+    "text": "A red wheel, a tee, and a blind flange with four nuts. The chalk on the wall's been washed off, this time with soap.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "ns_radio": {
+  "name": "The radio",
+  "portrait": "",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": "The transmitter's dead, the salt's been at it. But the receiver's warm. Somebody has run a wire from it, along the ceiling, out of the door and up the stairs to the bridge, and another one into a funnel on a pipe: INTERCOM, LEGS. So that they can hear it as well, down there. That was in '81. Nobody's ever taken it out.\n\nThe pad's still hanging from its string.",
+    "options": [
+     {
+      "text": "[Read the pad.]",
+      "to": "b",
+      "any": true
+     },
+     {
+      "text": "[Put the headphones on.]",
+      "to": "c",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "b": {
+    "text": "02:11. NORDSTERN TO ALL. ADRIFT. TEN MEN IN LEG THREE. IS THERE ANYBODY.\n02:12. WRACKHAFEN HERE. (GIRL.) SOMEBODY IS COMING.\n02:12. WHO.\n02:12. SOMEBODY IS COMING.\n\nIt goes on for four pages. She says it thirty-one times. In between she reads out the weather, and once a recipe.",
+    "options": [
+     {
+      "text": "[Put it back.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_radio_seen')",
+     "xp(40)"
+    ]
+   },
+   "c": {
+    "text": "The left one has a shine. You have to lean on the high side, so that they stay on.\n\nA crackle. Then a voice, and it's yours: \"*If you can hear this, I'm still below the town. Don't let them open the second door.*\" A pause. Somewhere a printer's running. \"*If you can hear this...*\"\n\nSo it comes as far as this. And it goes into the wire, and along the ceiling, and into the funnel, and down.",
+    "options": [
+     {
+      "text": "[Take them off.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_radio_self')"
+    ]
+   }
+  }
+ },
+ "ns_chapel": {
+  "name": "The table",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('ns_eleven_done')",
+    "to": "done"
+   },
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": "It was a store for lifejackets. There are eleven cups on the cloth, upside down, and under each of them there's a scrap of paper, folded once.",
+    "options": [
+     {
+      "text": "[Look under one of them.]",
+      "to": "b",
+      "any": true
+     },
+     {
+      "text": "[Leave them.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "b": {
+    "text": "*Somebody is coming*, it says, and a date, in '88. Under the next one it says the same. She's written it eleven times, and by the last one she's got the slope of the floor in her hand.",
+    "options": [
+     {
+      "text": "[Put them back just as they were.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_chapel_seen')"
+    ]
+   },
+   "done": {
+    "text": "The cups are standing the right way up. In the first one there's a little water, and in the water there's some thrift, pink, off the churchyard.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "ns_heli": {
+  "name": "The helicopter",
+  "portrait": "",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": "It was one of the last two on the whole coast that could still fly. The door's open and the belts have been undone, all but one. In the pocket of the pilot's seat there's a clipboard.\n\n14 NOV. NORDSTERN, 10 PAX. Somebody has crossed out the 10 and written 0, *dead, per captain*. And then the pencil went through the paper.\n\n*THEY'RE KNOCKING. IT'S MORSE. IT'S ALBERS, HE'S ASKING WHAT'S FOR BREAKFAST. I'm going down. If they want me they can unlock it. O. Behrens.*",
+    "options": [
+     {
+      "text": "[Hang it back.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(not flag('ns_heli_seen'), \"add_num('ns_eleven_n', 1)\")",
+     "set_flag('ns_heli_seen')",
+     "only(quest('ns_eleven') == 10 and num('ns_eleven_n') >= 3, \"quest_set('ns_eleven', 20)\")",
+     "xp(40)"
+    ]
+   }
+  }
+ },
+ "ns_crane": {
+  "name": "The crane",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('ns_dropped')",
+    "to": "bare"
+   },
+   {
+    "if": "flag('ns_wim_down') or flag('ns_wim_home')",
+    "to": "brake"
+   },
+   {
+    "if": "flag('ns_wim_seen')",
+    "to": "wim"
+   },
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": [
+     {
+      "if": "flag('ns_soup')",
+      "text": "Seventeen metres of ladder, and at the bottom of it stands a soup bowl, washed, with the spoon in it.\n\n\"*Go away!*\" somebody calls from right at the top. \"I'm not here!\""
+     },
+     {
+      "text": "Seventeen metres of ladder. At the foot of it there's a soup bowl, with a spoon in it. It's been washed.\n\nYou've only got one foot on the first rung when somebody calls out, right at the top: \"*Go away!* I'm not here!\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Are you Wim Tjaden?",
+      "to": "who",
+      "any": true,
+      "if": "quest('ns_fourth') > 0 or flag('ns_krol_met')"
+     },
+     {
+      "text": "Are you all right up there?",
+      "to": "who2",
+      "any": true
+     },
+     {
+      "text": "[Leave him.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_wim_seen')",
+     "only(quest('ns_fourth') == 10, \"quest_set('ns_fourth', 20)\")"
+    ]
+   },
+   "who": {
+    "text": "There's a scream, short and high, and something falls over in the cab.\n\n\"That's how it *starts*!\" calls the voice. \"It knows what I'm called! It's always somebody who knows what I'm called!\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "wim",
+      "any": true
+     }
+    ]
+   },
+   "who2": {
+    "text": "For a while there's nothing but wind. \"I can see the curve of the *earth*,\" says the voice then, and it's close to tears. \"I didn't want to *know* that.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "wim",
+      "any": true
+     }
+    ]
+   },
+   "wim": {
+    "text": "There's a face in the window of the cab, pale, and two hands, and the hands are holding on to the wiper.\n\n\"It was my wife,\" calls Wim Tjaden. \"She said, *are you coming, Wim*. And I *would* have. That's what... I'd already let go of the rope! So I ran up, and when there was no more up I stopped.\"",
+    "options": [
+     {
+      "text": "The soup's from an old woman. She's sixty-one, and she counts the bowls.",
+      "to": "soup",
+      "any": true,
+      "if": "flag('ns_soup')"
+     },
+     {
+      "text": "That was Pim. Pim was joking about your wife, and something down there said it back.",
+      "to": "pim",
+      "any": true,
+      "if": "flag('ns_pim_said') or flag('ns_met')"
+     },
+     {
+      "text": "Look at the ladder and not at the sea. One rung at a time. I'll count.",
+      "to": "talk",
+      "any": true,
+      "skill": [
+       "persuasion",
+       50
+      ],
+      "fail": "talkno"
+     },
+     {
+      "text": "Come down, or I'll let off the brake.",
+      "to": "threat",
+      "any": true
+     },
+     {
+      "text": "[Leave him for now.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "soup": {
+    "text": "It's quiet up there for a while.\n\n\"With dill,\" says Wim Tjaden.\n\n\"With dill.\"\n\n\"They wouldn't do that,\" he says slowly. \"They wouldn't think of *dill*.\" And then there's a foot on the top rung, bare and white, and it's feeling for the next one.",
+    "options": [
+     {
+      "text": "[Count the rungs for him.]",
+      "to": "down",
+      "any": true
+     }
+    ]
+   },
+   "pim": {
+    "text": "\"*Pim?*\" says Wim Tjaden. One can hear him thinking; it takes its time, and it goes through all of Monday. \"*A letter from your wife,*\" he says. \"That was *Pim*. That was before... That little...\" He's so furious that he's already three rungs down before he notices.",
+    "options": [
+     {
+      "text": "[Count the rungs for him.]",
+      "to": "down",
+      "any": true
+     }
+    ]
+   },
+   "talk": {
+    "text": "\"I can't count!\" calls Wim Tjaden. \"Not when I'm *like* this!\"\n\n\"That's why I'm doing it,\" you call. \"One.\"\n\nThere's a long pause. Then there's a foot.",
+    "options": [
+     {
+      "text": "[Two.]",
+      "to": "down",
+      "any": true
+     }
+    ]
+   },
+   "talkno": {
+    "text": "He gets as far as putting a leg out. Then he sees a gull. It's flying *below* him. The leg goes back in, and the door shuts.",
+    "options": [
+     {
+      "text": "[Leave him for now.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "wim",
+      "any": true
+     }
+    ]
+   },
+   "threat": {
+    "text": "You put your hand on the lever. Somewhere high up something groans, and the whole jib drops by the width of a finger.\n\nHe's down in under a minute. He doesn't touch more than every fifth rung. Then he lies on the deck, flat on his face, with his arms spread, and hits it with his fist, and it's not clear if he means the deck or you.",
+    "options": [
+     {
+      "text": "[Help him up.]",
+      "to": "down2",
+      "any": true
+     }
+    ],
+    "do": [
+     "karma_add(-4)"
+    ]
+   },
+   "down": {
+    "text": "Fifty-one rungs. You've counted them out loud, each one, and at some point he's started to count along. When he's got the deck under him he stays standing there, with both hands on the last rung, and doesn't know how one lets go.\n\n\"It *stops*,\" says Wim Tjaden, and looks at his feet.",
+    "options": [
+     {
+      "text": "[Loosen his fingers, one at a time.]",
+      "to": "down2",
+      "any": true
+     }
+    ],
+    "do": [
+     "xp(90)"
+    ]
+   },
+   "down2": {
+    "text": "\"They're on the shore,\" you say. \"The three of them. She's got her glasses on you the whole time.\"\n\nHe looks over to the land. He can't see anything from here. He lifts a hand anyway, very carefully, and puts it back on the ringbolt straight away.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_wim_down')",
+     "arrive('ns_wim_deck')",
+     "only(quest('ns_fourth') == 20 or quest('ns_fourth') == 10, \"quest_set('ns_fourth', 30)\")"
+    ]
+   },
+   "brake": {
+    "text": "The cab's empty now. The door's banging. Up there it smells of dill.\n\nAt the foot of the tower there's the brake: a lever as long as you are, a band, a drum, and a wire that goes up, and out, and then down, to where the container's been hanging for sixteen years. HARRIER 07, somebody has painted on it, and a small bird.",
+    "options": [
+     {
+      "text": "[Let off the brake.]",
+      "to": "drop",
+      "any": true,
+      "skill": [
+       "engineering",
+       35
+      ],
+      "fail": "stuck"
+     },
+     {
+      "text": "[Let off the brake. With your shoulder.]",
+      "to": "drop",
+      "any": true,
+      "if": "attr('STR') >= 6"
+     },
+     {
+      "text": "[Look if there's anybody underneath.]",
+      "to": "under",
+      "any": true
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "under": {
+    "text": "You look over the edge. Sand or sea, whichever it is just now, and nobody. At the shore, small, there's the smoke of a fire.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "brake",
+      "any": true
+     }
+    ]
+   },
+   "stuck": {
+    "text": "The lever doesn't think so.",
+    "options": [
+     {
+      "text": "[Try it with a bit of pipe over the end.]",
+      "to": "drop",
+      "any": true,
+      "do": [
+       "hurt(4)",
+       "pass_time(20)"
+      ]
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "drop": {
+    "text": "The band lets go with a shriek. The drum begins to turn, and then it's turning so fast that one can't see it turn, and the wire sings. It's twenty metres. It's quite a long time, for a container.\n\nThen there's a thud that you feel in your teeth, and then, when everything's stopped swinging, for the first time since '81 the jib lifts its head a little, like somebody who's been allowed to put down the shopping.",
+    "options": [
+     {
+      "text": "[Look over the edge.]",
+      "to": "look",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_dropped')",
+     "sfx('explosion')",
+     "shake(12)",
+     "xp(70)"
+    ]
+   },
+   "look": {
+    "text": "It's landed standing up. The doors have sprung open. Something's rolled out, round, and brown, and then there's another one, and then there are hundreds.\n\nYou need a moment. They're onions.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "bare": {
+    "text": "The hook's gone with the wire. The jib's standing a hand's breadth higher than it did. It suits it.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "ns_valve": {
+  "name": "The valve",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('ns_burnt')",
+    "to": "cold"
+   },
+   {
+    "if": "flag('ns_dark')",
+    "to": "wheel"
+   },
+   {
+    "if": "flag('ns_clock')",
+    "to": "clock"
+   },
+   {
+    "if": "flag('ns_gone') or flag('ns_cleared')",
+    "to": "after"
+   },
+   {
+    "if": "num('ns_watch') == 3 and num('ns_climb') < 3",
+    "to": "notyet"
+   },
+   {
+    "if": "num('ns_watch') == 3",
+    "to": "w5"
+   },
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": [
+     {
+      "if": "night()",
+      "text": "One doesn't need a lamp here. The flare's standing over the end of the boom, as tall as a house, and everything's got two shadows, and both of them are moving.\n\nTwo red wheels, a pipe as thick as a thigh, and a chair. In the steel in front of the chair there are two worn places, side by side. That's where the feet go."
+     },
+     {
+      "text": "It roars. By day one can't see it so well, only that behind it the sky's trembling. Two red wheels, a pipe as thick as a thigh, and a chair with a blanket on it. In the steel in front of the chair there are two worn places, side by side. That's where the feet go."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Sit down, and take the watch.]",
+      "to": "w1",
+      "any": true,
+      "if": "quest('ns_flare') == 20 and flag('ns_may_watch')",
+      "do": [
+       "pass_time(((21 - hour() + 24) % 24) * 60)",
+       "set_flag('ns_watch', 1)"
+      ]
+     },
+     {
+      "text": "[Fit the hand.]",
+      "to": "hand",
+      "any": true,
+      "if": "has_item('ns_hand')"
+     },
+     {
+      "text": "[Shut the valve. For one night.]",
+      "to": "out",
+      "any": true,
+      "if": "flag('ns_ask_out') and sea() > 1.1 and (hour() >= 18 or hour() < 7)"
+     },
+     {
+      "text": "[Wait for night, and the top of the tide.]",
+      "to": "outwait",
+      "any": true,
+      "if": "flag('ns_ask_out') and not (sea() > 1.1 and (hour() >= 18 or hour() < 7))"
+     },
+     {
+      "text": "[Shut it for good, and throw away the wheel.]",
+      "to": "salv",
+      "any": true,
+      "if": "flag('ns_krol_deal')"
+     },
+     {
+      "text": "[Warm your hands.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "w1": {
+    "text": "Nine o'clock. You've got her blanket round your shoulders, and your feet fit.\n\nAt first one only looks at it. It bends down and gets up. After an hour you notice that you've started to breathe with it. After two you tell it that it's doing well.",
+    "options": [
+     {
+      "text": "[Stay awake.]",
+      "to": "w2",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(150)"
+    ]
+   },
+   "w2": {
+    "text": "At half past eleven the flame gets small. It goes blue at the bottom, and it begins to tear off. In the dark under the rig something moves that had been keeping still, and it's in more than one place.",
+    "options": [
+     {
+      "text": "[A quarter of a turn. Gently.]",
+      "to": "w2a",
+      "any": true,
+      "skill": [
+       "engineering",
+       30
+      ],
+      "fail": "w2b"
+     },
+     {
+      "text": "[A quarter of a turn. Put your back into it.]",
+      "to": "w2a",
+      "any": true,
+      "if": "attr('STR') >= 6"
+     },
+     {
+      "text": "[Wait and see what happens.]",
+      "to": "w2b",
+      "any": true
+     }
+    ]
+   },
+   "w2a": {
+    "text": "It sticks, and then it gives. The pipe hums, and the flame gets up, yellow and broad, and below you it goes quiet again. You're ridiculously proud. There isn't anybody whom you could tell.",
+    "options": [
+     {
+      "text": "[Sit down again.]",
+      "to": "w3",
+      "any": true
+     }
+    ],
+    "do": [
+     "xp(40)"
+    ]
+   },
+   "w2b": {
+    "text": "It's nearly out when you get the wheel round, and then it comes back all at once. It licks along the rail and across your sleeve. You beat it out. It smells of hair.",
+    "options": [
+     {
+      "text": "[Sit down again.]",
+      "to": "w3",
+      "any": true
+     }
+    ],
+    "do": [
+     "hurt(9)"
+    ]
+   },
+   "w3": {
+    "text": "Ten past two.\n\nIt's in the pipe. Three knocks, quite light, as if with one knuckle. Then somebody clears his throat.\n\n\"*If you can hear this,*\" says your own voice, out of the steel, \"*I'm still below the town. Don't let them open the second door.*\"",
+    "options": [
+     {
+      "text": "[Keep quite still.]",
+      "to": "w4",
+      "any": true
+     },
+     {
+      "text": "Who's there?",
+      "to": "w3a",
+      "any": true
+     },
+     {
+      "text": "[Knock back.]",
+      "to": "w3b",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(160)",
+     "set_flag('ns_heard_self')"
+    ]
+   },
+   "w3a": {
+    "text": "\"*Who's there?*\" says the pipe. It's you, and you sound frightened. And then there's someone behind it, an old woman, who's comforting: \"*Nobody. It's only the wind. Go to bed, Ruta.*\"",
+    "options": [
+     {
+      "text": "[Keep quite still.]",
+      "to": "w4",
+      "any": true
+     }
+    ]
+   },
+   "w3b": {
+    "text": "You knock three times.\n\nIt's as if the whole rig held its breath. \"*Oh!*\" says somebody, far below. It's the nicest sound that you've heard for weeks. And then there's a scraping, and it's coming up, and there's a lot of it.",
+    "options": [
+     {
+      "text": "[Get up.]",
+      "to": "w4",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_knocked')"
+    ]
+   },
+   "w4": {
+    "text": "The wind drops. That's all it is. The flame, which has been leaning out to sea the whole night, stands up straight, and for a moment the shadow of the derrick lies right across the deck, black and broad, from one rail to the other.\n\nAnd in the shadow there are hands on the edge.",
+    "options": [
+     {
+      "text": "[Get up. Back to the light.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('ns_watch', 3)",
+       "spawn('ns_climber', 66, 27)",
+       "spawn('ns_climber', 69, 34)",
+       "spawn('ns_climber', 76, 38)",
+       "start_combat('beasts')"
+      ]
+     }
+    ],
+    "do": [
+     "sfx('creature_growl')"
+    ]
+   },
+   "notyet": {
+    "text": "Not now. There's something on the deck.",
+    "options": [
+     {
+      "text": "[Turn round.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "w5": {
+    "text": "The wind's back. It pushes the shadow off the deck like somebody wiping a table.\n\nYou give the valve its quarter of a turn. You sit down. Your feet find the places by themselves. At five the east gets grey, and at six there's a line, and then, a long way off, one after the other, the lamps of Wrackhafen go out. They don't need them any more. They don't know.",
+    "options": [
+     {
+      "text": "[Fold the blanket.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_watch', 4)",
+     "set_flag('ns_watched')",
+     "pass_time(((6 - hour() + 24) % 24) * 60 + 60)",
+     "xp(200)"
+    ]
+   },
+   "hand": {
+    "text": "It fits. Ommen's measured it from memory, and his memory was of a wheel that he'd once seen on a postcard. Four bolts, a weight on a chain that runs over the rail, and a brass hook that lays itself round the spoke, quite gently, like a man taking a lady's arm.\n\nYou let go.\n\n*Tock*, it says.\n\nRuta Behm has come across the deck in her cardigan. She doesn't say anything. The two of you stand there for nine hours. She's fetched the other chair. And when they're over, there's a click, and the hook draws back, and gives the wheel a quarter of a turn, and the flame gets up.\n\nShe's put out her hand all the same. She looks at it. Then she puts it in her pocket.",
+    "options": [
+     {
+      "text": "[Leave them alone together.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('ns_hand', 1)",
+     "pass_time(540)",
+     "xp(300)",
+     "karma_add(8)",
+     "rep_add('free_cities', 12)",
+     "set_flag('ns_clock')",
+     "only(quest('ns_flare') == 0, \"quest_set('ns_flare', 10)\")",
+     "quest_set('ns_flare', 100)"
+    ]
+   },
+   "outwait": {
+    "text": "You wait. She's gone round and has put them all out, every lamp, on every deck. The last one's the one on the hook by the hatch. There's only the flare now.\n\nThe water comes. It comes over the sand, and over the scour, and over the hole, and it goes on coming.",
+    "options": [
+     {
+      "text": "[It's time.]",
+      "to": "out",
+      "any": true
+     }
+    ],
+    "do": [
+     "tide('high')",
+     "only(not (hour() >= 18 or hour() < 7), \"pass_time(745)\")"
+    ]
+   },
+   "out": {
+    "text": "You shut it. Quarter by quarter. The flame gets small, and blue, and lets go of the boom, and hangs there for a moment all by itself. Then it's not there any more.\n\nYou'd forgotten how dark it can be. You'd forgotten that there are so *many* stars. It's so quiet that your ears ring.\n\nDown in the steel somebody is pulling chains over a rim. Then you hear her voice. She isn't speaking loudly. \"You can go now,\" says Ruta Behm.",
+    "options": [
+     {
+      "text": "[Listen.]",
+      "to": "out2",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(20)",
+     "weather('clear')"
+    ]
+   },
+   "out2": {
+    "text": "It's quiet. And then there's an old woman's voice, lower down, and it says: \"*You can go now.*\" And again, further off: \"*You can go now. You can go now.*\" It's going from one to the next. It's telling each of them.\n\nYou see them from the rail. They come out from under the rig in a long row, pale, just below the surface, and they don't make any waves. There are small ones with them. They don't turn towards the coast. None of them so much as lifts its head. They're going where it's dark.\n\nThe last one's large. It stops, a bit beyond the crane, and turns on its back, and lies there for a while, and listens.",
+    "options": [
+     {
+      "text": "[Wait.]",
+      "to": "out3",
+      "any": true
+     }
+    ]
+   },
+   "out3": {
+    "text": "\"Good night, three,\" says Ruta Behm. She's come up beside you. She's holding on to the rail.\n\n\"*Good night, Ruta,*\" it says out there. You've never heard it say that. Nobody can ever have said it to it.\n\nThen there's only water. And then, a good way out, there are three knocks.\n\nShe takes off her ring, and knocks back on the rail. It takes her a long time to put it on again. \"So,\" she says, hoarsely. \"Now. Where did you put the matches?\"",
+    "options": [
+     {
+      "text": "[Give her the matches.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('ns_spanner', 1)",
+     "xp(350)",
+     "karma_add(12)",
+     "rep_add('free_cities', 6)",
+     "only(has_item('ns_key3'), \"take('ns_key3', 1)\")",
+     "set_flag('ns_gone')",
+     "only(quest('ns_flare') == 0, \"quest_set('ns_flare', 10)\")",
+     "quest_set('ns_flare', 120)"
+    ]
+   },
+   "salv": {
+    "text": "She's asleep, or she's going round with the lamp. There's nobody here. There's the wheel, and the sea, and five hundred tokens.\n\nIf you shut it now it won't light again. The gas will look for another way. And what's sitting down there in the legs has been waiting for sixteen years for somebody to do just this.",
+    "options": [
+     {
+      "text": "[Do it.]",
+      "to": "salv2",
+      "any": true
+     },
+     {
+      "text": "[Take your hand off it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "salv2": {
+    "text": "It's quite easy. It's only ever been held open.\n\nThe flame goes blue, and then it goes. The wheel's off its spindle in no time. It sails out over the rail, turning, and one doesn't hear it hit the water. What one hears is a cup that falls over, a long way back, on the bridge.\n\nThen there are feet on the stairs. She's got no coat on. She stands at the end of the deck and looks at the place where it was. She doesn't shout. \"Oh,\" says Ruta Behm. \"I'd only just washed up.\"\n\nAnd below you, in all four legs, it begins to knock.",
+    "options": [
+     {
+      "text": "[Run.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "sfx('alarm')",
+     "shake(8)",
+     "karma_add(-20)",
+     "deed('cruelty', 6)",
+     "rep_add('free_cities', -20)",
+     "set_flag('ns_ruta_gone')",
+     "only(quest('ns_fourth') > 0 and quest('ns_fourth') < 100 and not flag('ns_wim_home'), \"quest_set('ns_fourth', 120)\")",
+     "spawn('ns_climber', 66, 27)",
+     "spawn('ns_climber', 69, 34)",
+     "spawn('ns_climber', 60, 30)",
+     "spawn('ns_climber', 76, 38)",
+     "start_combat('beasts')",
+     "set_flag('ns_dark')",
+     "only(quest('ns_flare') == 0, \"quest_set('ns_flare', 10)\")",
+     "quest_set('ns_flare', 130)"
+    ]
+   },
+   "wheel": {
+    "text": "A spindle, and no wheel. The pipe has stopped humming.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "cold": {
+    "text": "The pipe's cold. There's rime on it, in the shape of a hand.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "clock": {
+    "text": "*Tock.* A brass arm, a hook, a weight on a chain. OMMEN & CO., WRACKHAFEN, FOR DOWNSTAIRS, it says on the base. Somebody has knitted it a cover against the salt.",
+    "options": [
+     {
+      "text": "[Warm your hands.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": "It's burning. Somebody's tied a bit of wool round the wheel, red, so that one knows which one it is. The chair's got a cushion now.",
+    "options": [
+     {
+      "text": "[Warm your hands.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ }
+}

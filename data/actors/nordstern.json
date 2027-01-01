@@ -1,0 +1,802 @@
+{
+ "ns_ruta": {
+  "name": "Ruta Behm",
+  "sprite": "tp_villager_f_z",
+  "tint": "#9aa0a4",
+  "portrait": "f_old",
+  "level": 7,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "engineering": 75,
+   "melee": 45,
+   "persuasion": 40
+  },
+  "eq": {
+   "weapon": "wrench"
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "ns_ruta",
+  "desc": "Sixty-one, in a boiler suit that's been patched at the knees, and then at the patches. She has a burn on the back of one hand in the shape of a valve wheel. She stands a little crooked. On this floor that's straight.",
+  "barks": [
+   "Nine hours. It sounds like a lot, until one counts them from the other end.",
+   {
+    "if": "not (flag('ns_clock') or flag('ns_burnt') or flag('ns_gone') or flag('ns_dark') or flag('ns_cleared'))",
+    "text": "Good night, one. Good night, two."
+   },
+   {
+    "if": "not (flag('ns_clock') or flag('ns_burnt') or flag('ns_gone') or flag('ns_dark') or flag('ns_cleared'))",
+    "text": "Did you hear that? No. I didn't either, then."
+   },
+   "There's always a cup standing ready. It's only that it's always been mine.",
+   {
+    "if": "flag('ns_clock')",
+    "text": "I slept till *ten*. There's nothing at all at ten! It's simply light!"
+   },
+   {
+    "if": "flag('ns_gone')",
+    "text": "It's so quiet down there. I go round all the same. One's been brought up."
+   },
+   {
+    "if": "flag('ns_cleared')",
+    "text": "Good night, one. Good night, two. Good night..."
+   }
+  ]
+ },
+ "ns_ruta_valve": {
+  "name": "Ruta Behm",
+  "sprite": "tp_villager_f_z",
+  "tint": "#9aa0a4",
+  "portrait": "f_old",
+  "level": 7,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "engineering": 75,
+   "melee": 45,
+   "persuasion": 40
+  },
+  "eq": {
+   "weapon": "wrench"
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "ns_ruta_valve",
+  "desc": "Sixty-one, in a boiler suit that's been patched at the knees, and then at the patches. She has a burn on the back of one hand in the shape of a valve wheel. She stands a little crooked. On this floor that's straight.",
+  "barks": [
+   "Nine hours. It sounds like a lot, until one counts them from the other end.",
+   {
+    "if": "not (flag('ns_clock') or flag('ns_burnt') or flag('ns_gone') or flag('ns_dark') or flag('ns_cleared'))",
+    "text": "Good night, one. Good night, two."
+   },
+   {
+    "if": "not (flag('ns_clock') or flag('ns_burnt') or flag('ns_gone') or flag('ns_dark') or flag('ns_cleared'))",
+    "text": "Did you hear that? No. I didn't either, then."
+   },
+   "There's always a cup standing ready. It's only that it's always been mine.",
+   {
+    "if": "flag('ns_clock')",
+    "text": "I slept till *ten*. There's nothing at all at ten! It's simply light!"
+   },
+   {
+    "if": "flag('ns_gone')",
+    "text": "It's so quiet down there. I go round all the same. One's been brought up."
+   },
+   {
+    "if": "flag('ns_cleared')",
+    "text": "Good night, one. Good night, two. Good night..."
+   }
+  ]
+ },
+ "ns_ruta_quay": {
+  "name": "Ruta Behm",
+  "sprite": "tp_villager_f_z",
+  "tint": "#9aa0a4",
+  "portrait": "f_old",
+  "level": 7,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "engineering": 75,
+   "melee": 45,
+   "persuasion": 40
+  },
+  "eq": {
+   "weapon": "wrench"
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "ns_ruta_quay",
+  "desc": "Sixty-one, on a bench by the harbour office, with a suitcase beside her that she hasn't opened. She sits quite straight. On this ground that looks crooked.",
+  "barks": [
+   "It doesn't *slope*. I fell out of bed the first night.",
+   {
+    "if": "flag('ns_burnt')",
+    "text": "They all look at the sky now. At where it was."
+   },
+   {
+    "if": "flag('ns_dark')",
+    "text": "Keep a lamp in the window. Keep two."
+   }
+  ]
+ },
+ "ns_krol": {
+  "name": "Hedda Krol",
+  "sprite": "tp_villager_f_y",
+  "tint": "#a08c78",
+  "portrait": "f_soldier",
+  "level": 7,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 65,
+   "rifles": 50,
+   "engineering": 60
+  },
+  "eq": {
+   "weapon": "wrench"
+  },
+  "inv": [
+   [
+    "coin",
+    [
+     40,
+     80
+    ]
+   ]
+  ],
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "ns_krol",
+  "desc": "Fifty, with a cutting torch over her shoulder like other people's umbrellas. She has taken apart four ships, a bridge and a marriage, and everything was sorted afterwards.",
+  "barks": [
+   "Everything comes apart. It's only a question of where one starts.",
+   "Six thousand tons. And *standing*. One doesn't get them standing.",
+   {
+    "if": "quest('ns_fourth') < 30 or quest('ns_fourth') == 0",
+    "text": "There were four of us. It's on the lid of the box."
+   },
+   {
+    "if": "not flag('ns_dark') and not flag('ns_burnt')",
+    "text": "I can't put a torch to her while that thing's lit. There's gas in every pipe."
+   },
+   {
+    "if": "flag('ns_burnt')",
+    "text": "Somebody's put it *out*. Just like that. I'd have paid for that!"
+   }
+  ],
+  "xp": 160
+ },
+ "ns_joost": {
+  "name": "Joost",
+  "sprite": "tp_villager_m",
+  "tint": "#8c8878",
+  "portrait": "m_villager",
+  "level": 6,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 60,
+   "unarmed": 60
+  },
+  "eq": {
+   "weapon": "wrench"
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "ns_joost",
+  "desc": "A man like a wardrobe. He pulls the sledge. He's also had to be pulled on it, and it's that which he talks about.",
+  "barks": [
+   "It took my boot. Then it took the other boot. Then it got *interested*.",
+   "On the way out it's sand. On the way back it's soup.",
+   {
+    "if": "quest('ns_fourth') >= 100",
+    "text": "He's snoring again. I've never been so glad of anything that I hated."
+   }
+  ]
+ },
+ "ns_pim": {
+  "name": "Pim",
+  "sprite": "tp_villager_m_y",
+  "tint": "#98a0a0",
+  "portrait": "m_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 25
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "ns_pim",
+  "desc": "Sixteen or so, in somebody else's oilskin. Pim keeps the fire, and sits with their back to the rig.",
+  "barks": [
+   "Don't say names. Not out there. Not *loud*.",
+   "It said mine. It said it nicely.",
+   {
+    "if": "quest('ns_fourth') >= 100",
+    "text": "We've agreed on whistling."
+   }
+  ]
+ },
+ "ns_wim": {
+  "name": "Wim Tjaden",
+  "sprite": "tp_villager_m_z",
+  "tint": "#a09888",
+  "portrait": "m_villager",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 45,
+   "rifles": 40
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "ns_wim",
+  "desc": "Forty, rope burns on both hands, and no shoes: he left those below, so as to climb better. He's got the eyes of someone who's been looking down for three days.",
+  "barks": [
+   "Is it still going down? The ground?",
+   "She makes it with *dill*. The soup. I don't even like dill. I cried.",
+   {
+    "if": "flag('ns_wim_home')",
+    "text": "I'm never going higher than a chair again."
+   }
+  ]
+ },
+ "ns_focko": {
+  "name": "Focko Tammen",
+  "sprite": "tp_villager_m_y",
+  "tint": "#7c8890",
+  "portrait": "m_old",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "survival": 70,
+   "melee": 40
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "ns_focko",
+  "desc": "Seventy, a fisher, with a boat of the same age. He's the only one in Wrackhafen who goes out to the rig, and he's the only one who never says so until he's asked.",
+  "barks": [
+   "Mullet, mostly. They follow the light.",
+   "There's water or there's no water. All the rest's conversation.",
+   {
+    "if": "not flag('ns_burnt') and not flag('ns_dark')",
+    "text": "I steer by her. We all do. Nobody mentions it."
+   },
+   {
+    "if": "(flag('ns_burnt') or flag('ns_dark')) and night()",
+    "text": "Somebody's taken a star out. Now I've got to *count*."
+   },
+   {
+    "if": "flag('ns_dark')",
+    "text": "Three nets this week. They weren't torn. They'd been *undone*."
+   }
+  ]
+ },
+ "ns_lurker": {
+  "name": "Rig Lurker",
+  "sprite": "tp_lurker",
+  "level": 5,
+  "hp_max": 52,
+  "ap_max": 9,
+  "ac_base": 9,
+  "attrs": {
+   "STR": 7,
+   "PER": 8,
+   "END": 6,
+   "AGI": 9,
+   "INT": 3,
+   "CHA": 1
+  },
+  "skills": {
+   "unarmed": 76,
+   "stealth": 80
+  },
+  "natural": {
+   "name": "Hooked Claws",
+   "dmg": [
+    8,
+    15
+   ],
+   "ap": 4,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "creature_growl",
+   "status": "poisoned",
+   "status_chance": 30
+  },
+  "mods": {
+   "bright_penalty": 14
+  },
+  "flags": [
+   "night_vision"
+  ],
+  "team": "beasts",
+  "ai": "beast",
+  "morale": 65,
+  "xp": 170,
+  "tags": [
+   "animal",
+   "beast",
+   "mutant"
+  ],
+  "sfx": {
+   "hurt": "creature_growl",
+   "die": "creature_die"
+  },
+  "loot": "wl_lurker",
+  "tint": "#5f6e66",
+  "scale": 1.25,
+  "desc": "Long and pale, with rust on its back where it's rubbed along the plates. It was born in a steel tube, and it has never seen the sea from above. It turns its face away from your lamp as one does from a rude remark.",
+  "under": true,
+  "on_death": [
+   "add_num('ns_dead', 1)"
+  ]
+ },
+ "ns_lurker_in": {
+  "name": "Rig Lurker",
+  "sprite": "tp_lurker",
+  "level": 5,
+  "hp_max": 52,
+  "ap_max": 9,
+  "ac_base": 9,
+  "attrs": {
+   "STR": 7,
+   "PER": 8,
+   "END": 6,
+   "AGI": 9,
+   "INT": 3,
+   "CHA": 1
+  },
+  "skills": {
+   "unarmed": 76,
+   "stealth": 80
+  },
+  "natural": {
+   "name": "Hooked Claws",
+   "dmg": [
+    8,
+    15
+   ],
+   "ap": 4,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "creature_growl",
+   "status": "poisoned",
+   "status_chance": 30
+  },
+  "mods": {
+   "bright_penalty": 14
+  },
+  "flags": [
+   "night_vision"
+  ],
+  "team": "beasts",
+  "ai": "beast",
+  "morale": 65,
+  "xp": 170,
+  "tags": [
+   "animal",
+   "beast",
+   "mutant"
+  ],
+  "sfx": {
+   "hurt": "creature_growl",
+   "die": "creature_die"
+  },
+  "loot": "wl_lurker",
+  "tint": "#5f6e66",
+  "scale": 1.25,
+  "desc": "Long and pale, with rust on its back where it's rubbed along the plates. It was born in a steel tube, and it has never seen the sea from above. It turns its face away from your lamp as one does from a rude remark.",
+  "under": true,
+  "on_death": [
+   "add_num('ns_dead', 1)",
+   "add_num('ns_dead_in', 1)"
+  ]
+ },
+ "ns_climber": {
+  "name": "Lurker",
+  "sprite": "tp_lurker",
+  "level": 5,
+  "hp_max": 52,
+  "ap_max": 9,
+  "ac_base": 9,
+  "attrs": {
+   "STR": 7,
+   "PER": 8,
+   "END": 6,
+   "AGI": 9,
+   "INT": 3,
+   "CHA": 1
+  },
+  "skills": {
+   "unarmed": 76,
+   "stealth": 80
+  },
+  "natural": {
+   "name": "Hooked Claws",
+   "dmg": [
+    8,
+    15
+   ],
+   "ap": 4,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "creature_growl",
+   "status": "poisoned",
+   "status_chance": 30
+  },
+  "mods": {
+   "bright_penalty": 14
+  },
+  "flags": [
+   "night_vision"
+  ],
+  "team": "beasts",
+  "ai": "beast",
+  "morale": 65,
+  "xp": 170,
+  "tags": [
+   "animal",
+   "beast",
+   "mutant"
+  ],
+  "sfx": {
+   "hurt": "creature_growl",
+   "die": "creature_die"
+  },
+  "loot": "wl_lurker",
+  "tint": "#5f6e66",
+  "scale": 1.25,
+  "desc": "It has come up seventy metres of wet steel, hand over hand, towards a place that hurts its face. It wanted to see what it is that says good night.",
+  "on_death": [
+   "add_num('ns_dead', 1)",
+   "add_num('ns_climb', 1)"
+  ]
+ },
+ "ns_listener": {
+  "name": "The Listener",
+  "sprite": "tp_lurker",
+  "level": 8,
+  "hp_max": 128,
+  "ap_max": 10,
+  "ac_base": 11,
+  "attrs": {
+   "STR": 8,
+   "PER": 10,
+   "END": 8,
+   "AGI": 7,
+   "INT": 5,
+   "CHA": 4
+  },
+  "skills": {
+   "unarmed": 76,
+   "stealth": 80
+  },
+  "natural": {
+   "name": "Hooked Claws",
+   "dmg": [
+    12,
+    21
+   ],
+   "ap": 4,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "creature_growl",
+   "status": "poisoned",
+   "status_chance": 35
+  },
+  "mods": {
+   "bright_penalty": 14
+  },
+  "flags": [
+   "night_vision"
+  ],
+  "team": "ns_old",
+  "ai": "guard",
+  "morale": 90,
+  "xp": 460,
+  "tags": [
+   "animal",
+   "beast",
+   "mutant"
+  ],
+  "sfx": {
+   "hurt": "creature_growl",
+   "die": "creature_die"
+  },
+  "loot": "wl_lurker",
+  "tint": "#c9d2ca",
+  "scale": 1.45,
+  "desc": "It's old. It sits on the steel shelf with its knees up by its ears, the way one sits in a doorway in the evening, and it has its head against the plates, and it's listening. All round it somebody has laid things in a row: a spoon, a torch, a boot.",
+  "on_death": [
+   "add_num('ns_dead', 1)",
+   "set_flag('ns_hunt')",
+   "add_num('ns_dead_in', 1)",
+   "only(quest('ns_flare') == 30 and flag('ns_wall_read') and (flag('ns_met') or flag('ns_hunt')), \"quest_set('ns_flare', 40)\")"
+  ],
+  "dialogue": "ns_listener",
+  "barks": [
+   "Good night, three.",
+   {
+    "if": "chance(50)",
+    "text": "Are you warm enough, Ruta?"
+   },
+   "Who's taken the big ladle?",
+   "*Somebody is coming. Somebody is coming.*"
+  ]
+ },
+ "ns_unit": {
+  "name": "Watch Unit",
+  "sprite": "tp_secbot",
+  "portrait": "secbot",
+  "level": 5,
+  "hp_max": 44,
+  "ap_max": 7,
+  "ac_base": 7,
+  "tint": "#b08868",
+  "attrs": {
+   "STR": 8,
+   "PER": 7,
+   "END": 8,
+   "CHA": 1,
+   "INT": 4,
+   "AGI": 5,
+   "WIL": 10
+  },
+  "skills": {
+   "rifles": 58,
+   "unarmed": 50
+  },
+  "natural": {
+   "name": "Rivet gun",
+   "dmg": [
+    6,
+    11
+   ],
+   "ap": 5,
+   "skill": "rifles",
+   "range": 11,
+   "sfx": "shot_rifle"
+  },
+  "mods": {
+   "dt_normal": 2,
+   "dr_normal": 20,
+   "dr_poison": 85,
+   "taken_pct_electric": 30
+  },
+  "flags": [
+   "mechanical",
+   "fearless",
+   "night_vision",
+   "immune_poisoned",
+   "immune_bleeding"
+  ],
+  "team": "ns_units",
+  "xp": 170,
+  "tags": [
+   "robot"
+  ],
+  "sfx": {
+   "hurt": "hit_metal",
+   "die": "spark"
+  },
+  "loot": "e2_secbot",
+  "desc": "A watchman on two legs, with NORDSTERN across its chest, and rust in every joint that isn't used for walking. Its feet have worn a track into the plates. It was told to ask everybody for their tag, and nobody has ever told it to stop.",
+  "barks": [
+   "GOOD EVENING. YOUR TAG, PLEASE.",
+   "THE SLOPE IS TEMPORARY.",
+   "MUSTER IS AT FOUR.",
+   {
+    "if": "not flag('ns_eleven_done')",
+    "text": "ELEVEN PERSONS ARE STILL ON BOARD."
+   },
+   {
+    "if": "flag('ns_eleven_done')",
+    "text": "ALL PERSONS ARE ASHORE. THANK YOU."
+   }
+  ],
+  "on_death": [
+   "add_num('ns_scrap', 1)"
+  ]
+ },
+ "ns_unit_deck": {
+  "name": "Deck Unit",
+  "sprite": "tp_secbot",
+  "portrait": "secbot",
+  "level": 5,
+  "hp_max": 44,
+  "ap_max": 7,
+  "ac_base": 7,
+  "tint": "#b08868",
+  "attrs": {
+   "STR": 8,
+   "PER": 7,
+   "END": 8,
+   "CHA": 1,
+   "INT": 4,
+   "AGI": 5,
+   "WIL": 10
+  },
+  "skills": {
+   "rifles": 58,
+   "unarmed": 50
+  },
+  "natural": {
+   "name": "Rivet gun",
+   "dmg": [
+    6,
+    11
+   ],
+   "ap": 5,
+   "skill": "rifles",
+   "range": 11,
+   "sfx": "shot_rifle"
+  },
+  "mods": {
+   "dt_normal": 2,
+   "dr_normal": 20,
+   "dr_poison": 85,
+   "taken_pct_electric": 30
+  },
+  "flags": [
+   "mechanical",
+   "fearless",
+   "night_vision",
+   "immune_poisoned",
+   "immune_bleeding"
+  ],
+  "team": "ns_units",
+  "xp": 170,
+  "tags": [
+   "robot"
+  ],
+  "sfx": {
+   "hurt": "hit_metal",
+   "die": "spark"
+  },
+  "loot": "e2_secbot",
+  "desc": "The same again, but out here the salt has had it, and it drags one foot. Somebody has hung a watering can on its arm and taught it to stop at the peas. The rest of the time it does what it was built for.",
+  "barks": [
+   "GOOD EVENING. YOUR TAG, PLEASE.",
+   "THE SLOPE IS TEMPORARY.",
+   "MUSTER IS AT FOUR.",
+   {
+    "if": "not flag('ns_eleven_done')",
+    "text": "ELEVEN PERSONS ARE STILL ON BOARD."
+   },
+   {
+    "if": "flag('ns_eleven_done')",
+    "text": "ALL PERSONS ARE ASHORE. THANK YOU."
+   }
+  ],
+  "on_death": [
+   "add_num('ns_scrap', 1)"
+  ]
+ }
+}

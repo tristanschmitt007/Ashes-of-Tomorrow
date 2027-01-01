@@ -41,6 +41,35 @@ func _lineup(m: MapView, spec: String) -> void:
 		a.set_process(false)
 		i += 1
 
+func _film(m: MapView, f: PackedStringArray) -> void:
+	## Writes one numbered picture a frame next to --out. The steps are: when, which of the actors with that sprite (p = the player), what.
+	m.paused = false
+	var who: Array = m.actors.filter(func(a): return String(a.c.get("sprite", "")) == f[2])
+	who.sort_custom(func(a, b): return Vector2(a.hex - m.player.hex).length() < Vector2(b.hex - m.player.hex).length())      # the nearest is number 0
+	var steps: Array = []
+	for e in _arg("steps").split(";", false): steps.append(e.strip_edges().split(" ", false))
+	var fps := int(f[1])
+	if _arg("cam") != "":
+		m.set_process(false)
+		m.cam.position = m.w2s(float(_arg("cam").split(",")[0]), float(_arg("cam").split(",")[1]))
+		m.cam.reset_smoothing()
+	for i in int(float(f[0]) * fps):
+		while not steps.is_empty() and i >= int(float(steps[0][0]) * fps):
+			var q: PackedStringArray = steps.pop_front()
+			var a: Actor = m.player if q[1] == "p" else who[int(q[1])]
+			match q[2]:
+				"listen": a._ear = 0.001
+				"play": a.play(q[3])
+				"face": a.facing = int(q[3])
+				"at": a.face_hex(m.player.hex if q[3] == "p" else who[int(q[3])].hex)
+				"die": a.die()
+				"walk":
+					if q.size() > 4: a.speed = float(q[4])
+					a.walk(m.find_path(a.hex, Vector2i(int(q[3].split(",")[0]), int(q[3].split(",")[1])), a))
+		await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_jpg("%s_%04d.jpg" % [_arg("out"), i], 0.92)
+	print("FILM ", int(float(f[0]) * fps), " pictures")
+
 func _wait(sec: float) -> void:
 	await get_tree().create_timer(sec).timeout
 
@@ -145,6 +174,10 @@ func _ready() -> void:
 	if _arg("zoom") != "": m.cam.zoom = Vector2.ONE * float(_arg("zoom"))
 	if _arg("keep", "0") == "0": gs.close_window()
 	if _arg("do") != "": G.run(_arg("do").split(";"))
+	if _arg("turn") != "":                           # --turn=<sprite>:<face>;...  everybody with that figure looks that way
+		for tw in _arg("turn").split(";"):
+			for a in m.actors:
+				if String(a.c.get("sprite", "")) == tw.split(":")[0]: a.facing = int(tw.split(":")[1])
 	if _arg("hand") != "":                           # --hand=<item id>[,<item id>...]: the player equips these (weapon, helmet, armour)
 		for id in _arg("hand").split(","):
 			var it := G.make_item(id, 1)
@@ -325,6 +358,10 @@ func _ready() -> void:
 		gs.hud.visible = false
 		var qm = m.ext.get("questmarks")
 		if qm != null and qm.get("_layer") != null: qm._layer.visible = false
+	if _arg("film") != "":             # --film=<seconds>:<frames a second>:<sprite>  --steps="0.5 0 listen;2 0 walk 84,12 2.4;5 1 play melee;6 0 face 3;7 0 die": a film (tools/film.sh)
+		await _film(m, _arg("film").split(":"))
+		get_tree().quit()
+		return
 	# No GPU on the build machine: draw nothing while waiting, then a few real frames for the picture.
 	# The wait is a real-time timer, so no --fixed-fps is needed; remove this switch if the game ever gets GPU particles.
 	RenderingServer.render_loop_enabled = false

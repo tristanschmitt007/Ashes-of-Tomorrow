@@ -632,6 +632,7 @@ func _add_prop(pd: Dictionary) -> void:
 	props[pd["id"]] = p
 	if p["node"] != null: stream.cell(x, y)["props"].append(pd["id"])
 	if pd.has("door"): _doors.append(p)
+	if pd.has("hang"): _hung.append(p)
 
 static func _sat_on(kind: String) -> bool:
 	return kind.begins_with("bench") or kind.begins_with("bed") and kind != "bedroll" or kind.begins_with("bunk") or kind == "wh_bollard"
@@ -1035,6 +1036,59 @@ func in_zone_indoor() -> bool:
 	return _zone_in != null and _zone_in["def"].get("indoor", true)
 
 # ---------------------------------------------------------------- cutaway / roofs
+var _room := PackedInt32Array()            # maps that are all indoors: the room each floor tile belongs to (doors part them), -1 = none
+var _behind := {}                          # wall tile -> the rooms it covers when it stands at full height
+var _mine := -1                            # the room the player is in
+var _hung: Array = []                      # props that hang on a wall ("hang": "n" | "w"): gone while the wall behind them is cut down
+
+func _find_rooms() -> void:
+	_room.resize(w * h); _room.fill(-1)
+	var door_at := {}
+	for p in _doors: door_at[Vector2i(int(p["def"]["x"]), int(p["def"]["y"]))] = true
+	var n := 0
+	for i in w * h:
+		if _room[i] != -1 or floor_type[i] == "": continue
+		var t0 := Vector2i(i % w, i / w)
+		if walls.has(t0) or door_at.has(t0): continue
+		var todo: Array[Vector2i] = [t0]
+		_room[i] = n
+		while not todo.is_empty():
+			var t: Vector2i = todo.pop_back()
+			for o: Vector2i in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+				var q := t + o
+				if not inside(q) or _room[ti(q)] != -1 or floor_type[ti(q)] == "" or walls.has(q) or door_at.has(q): continue
+				_room[ti(q)] = n
+				todo.append(q)
+		n += 1
+
+func _in_the_way(t: Vector2i) -> bool:
+	## Does this wall, at full height, cover floor one wants to see? The back wall of the player's own room never does, nor does one with nothing behind it.
+	var b = _behind.get(t)
+	if b == null:
+		b = []
+		for k in 4:
+			for o: Vector2i in [Vector2i(-k, -k - 1), Vector2i(-k - 1, -k), Vector2i(-k - 1, -k - 1)]:
+				var q := t + o
+				if inside(q) and _room[ti(q)] >= 0 and not b.has(_room[ti(q)]): b.append(_room[ti(q)])
+		_behind[t] = b
+	if b.is_empty(): return false
+	if _mine < 0 or b.has(_mine): return true
+	for o: Vector2i in [Vector2i(0, 1), Vector2i(1, 0), Vector2i(1, 1), Vector2i(0, 2), Vector2i(2, 0)]:
+		if inside(t + o) and _room[ti(t + o)] == _mine: return false
+	return true
+
+func _hangs() -> void:
+	for p in _hung:
+		if p["node"] == null or not is_instance_valid(p["node"]): continue
+		var n := 0
+		var low := 0
+		var along_x: bool = String(p["def"]["hang"]) == "n"
+		for i in (p["size"] as Vector2i).x if along_x else (p["size"] as Vector2i).y:
+			var wd = walls.get(Vector2i(int(p["def"]["x"]) + i, int(p["def"]["y"]) - 1) if along_x else Vector2i(int(p["def"]["x"]) - 1, int(p["def"]["y"]) + i))
+			n += 1
+			if wd == null or wd["low_on"]: low += 1
+		p["node"].modulate.a = 0.0 if low * 2 > n else 1.0
+
 func _update_cutaway() -> void:
 	if player == null: return
 	var pt := player.hex
@@ -1053,6 +1107,10 @@ func _update_cutaway() -> void:
 	var all_cut: bool = def.get("cutaway", "zone") == "all"
 	var ps := pt.x + pt.y
 	var man: Dictionary = DB.manifests["walls"]
+	if all_cut:
+		if _room.is_empty(): _find_rooms()
+		if inside(pt) and _room[ti(pt)] >= 0: _mine = _room[ti(pt)]
+	var changed := false
 	var near := {}                            # walls that may have to change: those down now, and those of the room or around the player
 	for t in _low_walls: near[t] = true
 	var zr := Rect2i()
@@ -1067,17 +1125,19 @@ func _update_cutaway() -> void:
 		if wd == null: continue
 		var low := false
 		if all_cut:
-			low = (t.x + t.y) > ps and absi(t.x - pt.x) <= 11 and absi(t.y - pt.y) <= 11
+			low = (t.x + t.y) > ps and absi(t.x - pt.x) <= 11 and absi(t.y - pt.y) <= 11 and _in_the_way(t)
 		elif zin != null and (zin["rect"] as Rect2i).has_point(t):
 			low = (t.x + t.y) > ps
 		if low != wd["low_on"]:
 			wd["low_on"] = low
+			changed = true
 			if low: _low_walls[t] = true
 			else: _low_walls.erase(t)
 			var nm: String = wd["low"] if low else wd["full"]
 			_set_spr(wd["s"], "walls", nm)
 			if not _wall_caps.is_empty():
 				for o in [Vector2i.ZERO, Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)]: _cap_low(t + o)
+	if changed and not _hung.is_empty(): _hangs()
 	for p in _doors:
 		if p["node"] and is_instance_valid(p["node"]):
 			var t := Vector2i(int(p["def"]["x"]), int(p["def"]["y"]))
@@ -1190,7 +1250,7 @@ func _explore_ai() -> void:
 			if r > 0:
 				var tgt: Vector2i = a.home + Vector2i(randi_range(-r, r), randi_range(-r, r))
 				if inside(tgt) and not is_blocked(tgt) and not occ.has(tgt):
-					a.speed = 2.2
+					a.speed = a.stroll()
 					var p := find_path(a.hex, tgt, a)
 					if p.size() <= r * 3: a.walk(p)
 
@@ -1604,6 +1664,15 @@ func _on_request(what: String, arg) -> void:
 			c["id"] = "dyn_%s_%d_%d" % [arg["tpl"], int(G.state["time"]), _dyn]
 			if String(arg.get("team", "")) != "": c["team"] = arg["team"]
 			_add_actor(c, free_hex_near(Vector2i(int(arg["x"]), int(arg["y"]))), {"id": c["id"], "dyn": true}, randi() % 8)
+		"arrive":                # somebody of this map whose "if" has just come true
+			for ad in def.get("actors", []):
+				if String(ad.get("id", "")) != String(arg) or actor_by_id(arg) != null or G.flag("gone_" + String(arg)): continue
+				if ad.has("if") and not G.eval(ad["if"]): continue
+				var cn: Dictionary = G.make_char(ad["tpl"])
+				cn["id"] = String(arg)
+				for k in ["team", "name", "dialogue", "ai", "barter"]:
+					if ad.has(k): cn[k] = ad[k]
+				_add_actor(cn, free_hex_near(Vector2i(int(ad["x"]), int(ad["y"]))), ad.duplicate(true), int(ad.get("face", 2)))
 		"kill":
 			var a = actor_by_id(arg)
 			if a and not a.dead: combat.kill(a, null)

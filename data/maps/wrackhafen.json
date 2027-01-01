@@ -1528,6 +1528,18 @@
   {"x": 107, "y": 132, "solid": false, "light": {"color": "#ffc27c", "r": 7, "e": 0.75, "flicker": 0.03, "z": 2.6, "always": false}, "id": "p1380"},
   {"x": 166, "y": 129, "solid": false, "light": {"color": "#ffc27c", "r": 7, "e": 0.75, "flicker": 0.03, "z": 2.6, "always": false}, "id": "p1381"},
   {"x": 166, "y": 135, "solid": false, "light": {"color": "#ffc27c", "r": 7, "e": 0.75, "flicker": 0.03, "z": 2.6, "always": false}, "id": "p1382"},
+  {"prop": "dm_row_b_x", "x": 231, "y": 127, "name": "The Trude", "desc": "Nine metres of boat, and four of them are patches. An engine off a lawnmower, a lamp on the stern that isn't lit, and a parcel in newspaper under the thwart.", "id": "wh_trude", "float": 0.22},
+  {"prop": "wh_oar_a", "x": 254, "y": 57, "id": "ns_oar0", "name": "ALBERS", "desc": "A brass tag, the letters gone soft. NORDSTERN.", "solid": false, "if": "flag('ns_eleven_done')"},
+  {"prop": "wh_oar_b", "x": 254, "y": 59, "id": "ns_oar1", "name": "BRODERSEN", "desc": "A brass tag, the letters gone soft. NORDSTERN.", "solid": false, "if": "flag('ns_eleven_done')"},
+  {"prop": "wh_oar_c", "x": 254, "y": 61, "id": "ns_oar2", "name": "CORDES", "desc": "A brass tag, the letters gone soft. NORDSTERN.", "solid": false, "if": "flag('ns_eleven_done')"},
+  {"prop": "wh_oar_a", "x": 254, "y": 63, "id": "ns_oar3", "name": "DIRKS", "desc": "A brass tag, the letters gone soft. NORDSTERN.", "solid": false, "if": "flag('ns_eleven_done')"},
+  {"prop": "wh_oar_b", "x": 254, "y": 65, "id": "ns_oar4", "name": "EHLERS", "desc": "A brass tag, the letters gone soft. NORDSTERN.", "solid": false, "if": "flag('ns_eleven_done')"},
+  {"prop": "wh_oar_c", "x": 254, "y": 67, "id": "ns_oar5", "name": "FOLKERTS", "desc": "A brass tag, the letters gone soft. NORDSTERN.", "solid": false, "if": "flag('ns_eleven_done')"},
+  {"prop": "wh_oar_a", "x": 256, "y": 58, "id": "ns_oar6", "name": "GERDES", "desc": "A brass tag, the letters gone soft. NORDSTERN.", "solid": false, "if": "flag('ns_eleven_done')"},
+  {"prop": "wh_oar_b", "x": 256, "y": 60, "id": "ns_oar7", "name": "HINRICHS", "desc": "A brass tag, the letters gone soft. NORDSTERN.", "solid": false, "if": "flag('ns_eleven_done')"},
+  {"prop": "wh_oar_c", "x": 256, "y": 62, "id": "ns_oar8", "name": "IHNEN", "desc": "A brass tag, the letters gone soft. NORDSTERN.", "solid": false, "if": "flag('ns_eleven_done')"},
+  {"prop": "wh_oar_a", "x": 256, "y": 64, "id": "ns_oar9", "name": "JANSEN", "desc": "A brass tag, the letters gone soft. NORDSTERN.", "solid": false, "if": "flag('ns_eleven_done')"},
+  {"prop": "wh_oar_b", "x": 256, "y": 66, "id": "ns_oar10", "name": "BEHRENS, PILOT", "desc": "A brass tag. He went down to them.", "solid": false, "if": "flag('ns_eleven_done')"},
   {"prop": "tree_pine_green", "x": 260, "y": 7, "id": "p1101"},
   {"prop": "tree_dead_forked", "x": 263, "y": 41, "id": "p1102"},
   {"prop": "tree_birch_green", "x": 284, "y": 29, "id": "p1103"},
@@ -1793,13 +1805,18 @@
   {"tpl": "wh_grietje", "x": 147, "y": 158, "id": "wh_grietje", "face": 2, "ebb": {"at": [136, 215], "home": [147, 158], "door": [120, 103]}},
   {"tpl": "wh_lurker", "x": 104, "y": 252, "id": "wh_lurker1", "face": 2},
   {"tpl": "wh_lurker", "x": 98, "y": 253, "id": "wh_lurker2", "face": 2},
-  {"tpl": "wh_lurker", "x": 108, "y": 247, "id": "wh_lurker3", "face": 2}
+  {"tpl": "wh_lurker", "x": 108, "y": 247, "id": "wh_lurker3", "face": 2},
+  {"tpl": "ns_focko", "x": 235, "y": 124, "id": "ns_focko", "face": 2, "wander": 0},
+  {"tpl": "ns_ruta_quay", "x": 108, "y": 86, "id": "ns_ruta_quay", "face": 2, "wander": 0, "if": "flag('ns_ruta_gone')"},
+  {"tpl": "wh_lurker", "x": 163, "y": 172, "id": "ns_coast0", "if": "flag('ns_dark')"},
+  {"tpl": "wh_lurker", "x": 182, "y": 146, "id": "ns_coast1", "if": "flag('ns_dark')"},
+  {"tpl": "wh_lurker", "x": 206, "y": 138, "id": "ns_coast2", "if": "flag('ns_dark')"}
  ],
  "exits": [
   {"x": 133, "y": 0, "w": 8, "h": 1, "to": "world"},
   {"x": 289, "y": 86, "w": 1, "h": 4, "to": "world"}
  ],
- "spawns": {"from_atlas": [110, 55], "from_oriole": [90, 203], "default": [136, 60], "from_world": [137, 4], "from_east": [285, 88]},
+ "spawns": {"from_atlas": [110, 55], "from_oriole": [90, 203], "default": [136, 60], "from_world": [137, 4], "from_east": [285, 88], "from_rig": [237, 123]},
  "triggers": [
   
  ]

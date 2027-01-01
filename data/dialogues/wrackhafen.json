@@ -607,6 +607,36 @@
       "if": "quest('wh_high_water') == 30"
      },
      {
+      "text": "Out on the Nordstern there's a valve that wants turning every nine hours.",
+      "to": "ns_hand1",
+      "any": true,
+      "if": "flag('ns_ask_clock') and not flag('ns_hand_ask') and quest('ns_flare') < 100"
+     },
+     {
+      "text": "About the four wheels.",
+      "to": "ns_wheels",
+      "any": true,
+      "if": "flag('ns_hand_ask') and num('ns_hand_day') == 0 and quest('ns_flare') < 100"
+     },
+     {
+      "text": "How is the hand coming on?",
+      "to": "ns_wait",
+      "any": true,
+      "if": "num('ns_hand_day') > 0 and day() <= num('ns_hand_day') and not flag('ns_hand_given')"
+     },
+     {
+      "text": "There's something under a tea towel on your chart table.",
+      "to": "ns_ready",
+      "any": true,
+      "if": "num('ns_hand_day') > 0 and day() > num('ns_hand_day') and not flag('ns_hand_given')"
+     },
+     {
+      "text": "It's hanging on the valve. It says tock.",
+      "to": "ns_tock",
+      "any": true,
+      "if": "flag('ns_clock') and not flag('ns_tjark_told')"
+     },
+     {
       "text": "[Go.]",
       "to": "end",
       "any": true
@@ -742,6 +772,128 @@
     ],
     "do": [
      "set_flag('wh_tjark_end')"
+    ]
+   },
+   "ns_hand1": {
+    "text": "He listens with his head on one side, as one listens to a wheel.\n\n\"Every nine hours,\" he says. \"A quarter of a turn. And no current.\" The feather has begun to go round in the air all by itself. \"*Nine*. That isn't the sun, and it isn't the moon either. There's nobody up there who goes round in nine hours.\" It seems to offend him. \"Who thinks of such a thing?\"",
+    "options": [
+     {
+      "text": "It's from downstairs.",
+      "to": "ns_hand2",
+      "any": true
+     },
+     {
+      "text": "Somebody who'd like to sleep through for once.",
+      "to": "ns_hand1b",
+      "any": true
+     }
+    ]
+   },
+   "ns_hand1b": {
+    "text": "\"That's most of us,\" says Tjark Ommen. \"Has he got a name?\"",
+    "options": [
+     {
+      "text": "Ruta Behm. From downstairs.",
+      "to": "ns_hand2",
+      "any": true
+     }
+    ]
+   },
+   "ns_hand2": {
+    "text": "The feather stops.\n\n\"She used to knock,\" he says. \"On the ceiling, with a broom. Her ceiling, that's my floor. When I walked about at night. Three times, quite lightly.\"\n\nHe goes across the room, from the window to the stove, on his heels, and then back; and then he stands still and listens. Nobody knocks. There's only Petersen down there now, and she doesn't hear such things.\n\n\"Nine years,\" says Tjark Ommen, \"and I still go about in my socks.\" He pulls out a drawer. \"It takes seven wheels. I've got three that aren't the moon's. Bring me four, I don't mind what out of.\"",
+    "options": [
+     {
+      "text": "[Lay four gears on the chart.]",
+      "to": "ns_wheels2",
+      "any": true,
+      "if": "has_item('gears', 4)"
+     },
+     {
+      "text": "I'll find some.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_hand_ask')"
+    ]
+   },
+   "ns_wheels": {
+    "text": "\"Four,\" says Tjark Ommen. \"Any sort. A till, a mangle, a coffee mill. They only have to have *teeth*.\"",
+    "options": [
+     {
+      "text": "[Lay four gears on the chart.]",
+      "to": "ns_wheels2",
+      "any": true,
+      "if": "has_item('gears', 4)"
+     },
+     {
+      "text": "I'm still looking.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ns_wheels2": {
+    "text": "He sets them in a row along the coast, from Wrackhafen to the edge of the sheet, and breathes on each of them.\n\n\"That's out of a till,\" he says. \"It'll be glad of the change.\" He's looking for his glasses, and they're on his forehead. \"Tomorrow. Not before it's light. And don't talk to me now, or she'll get a *ten*.\"",
+    "options": [
+     {
+      "text": "[Leave him to it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('gears', 4)",
+     "set_flag('ns_hand_day', day())"
+    ]
+   },
+   "ns_wait": {
+    "text": "\"Five,\" says Tjark Ommen with a screw between his lips. He means wheels. \"Tomorrow. I told you, tomorrow.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "ns_ready": {
+    "text": "He takes the towel off as one does with a parrot.\n\nSeven wheels, an arm, a hook, and a weight on a chain. \"It's the stupidest thing that I've ever built,\" says Tjark Ommen with great tenderness. \"It doesn't know what day it is. It doesn't know whether it's summer. It goes round for nine hours, and then it gives a push. It can't be wrong, because nobody's told it anything.\"",
+    "options": [
+     {
+      "text": "[Pick it up.] It's heavy.",
+      "to": "ns_ready2",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_hand_given')",
+     "give('ns_hand', 1)"
+    ]
+   },
+   "ns_ready2": {
+    "text": "\"It's got to be. It'll be at it for longer than we are.\" He ties the towel round it himself, with a bow.\n\nYou're already on the stairs when he calls after you. \"Tell her that I'm walking about again,\" says Tjark Ommen. \"In *shoes*. She needn't answer.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ns_tock": {
+    "text": "\"*Tock*,\" says Tjark Ommen. He tries it out once more, a little lower. He goes to the window; but one can't see it from there by day.\n\n\"And what does she do now with her hands?\" he asks.\n\nYou don't know. He nods, as if that were the part that he hadn't been able to build.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_tjark_told')",
+     "xp(40)"
     ]
    }
   }
@@ -3522,6 +3674,24 @@
       "if": "flag('wh_boots') and not flag('wh_boots_done')"
      },
      {
+      "text": "I've got eleven brass tags, off the Nordstern.",
+      "to": "ns_tags",
+      "any": true,
+      "if": "has_item('ns_tags11') and quest('ns_eleven') >= 20 and quest('ns_eleven') < 100"
+     },
+     {
+      "text": "I've got eleven brass tags, off the Nordstern.",
+      "to": "ns_half",
+      "any": true,
+      "if": "has_item('ns_tags11') and quest('ns_eleven') < 20"
+     },
+     {
+      "text": "[Look across at the eleven.]",
+      "to": "ns_after",
+      "any": true,
+      "if": "flag('ns_eleven_done')"
+     },
+     {
       "text": "[Go.]",
       "to": "end",
       "any": true
@@ -3560,6 +3730,105 @@
     "do": [
      "set_flag('wh_boots_done')",
      "xp(60)"
+    ]
+   },
+   "ns_half": {
+    "text": "He wipes his hands first. Then he reads them, all eleven, one after another, and his lips move.\n\n\"And what happened to them?\" asks Pastor Ulfert.\n\nYou don't know all of it. He closes your fingers round them again. \"Then find that out first. A name's only the half of it,\" he says. \"They come up here on Sundays to tell them about the week. But somebody has to have told *me* something before I can put up an oar.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(quest('ns_eleven') == 0, \"quest_set('ns_eleven', 10)\")"
+    ]
+   },
+   "ns_tags": {
+    "text": "He wipes his hands first. Then he holds out both of them, and you put the tags in, and it makes a small noise, like change.\n\nHe reads them. Albers, Brodersen, Cordes. His lips move. At the last one he stops. \"Behrens,\" says Pastor Ulfert. \"He'd flown out the wives.\" He looks up. \"They said that it was quick.\"",
+    "options": [
+     {
+      "text": "They were sent down to shut the valves, and the hatch was chained over them.",
+      "to": "ns_told",
+      "any": true
+     },
+     {
+      "text": "It was quick.",
+      "to": "ns_lie",
+      "any": true
+     }
+    ]
+   },
+   "ns_told": {
+    "text": "You tell him. About the strokes on the steel, and that they were for days; and that the pilot had heard them knocking, and had gone down to them, because somebody was asking about breakfast.\n\nThe pastor listens with the spade in front of him like a man at a counter. \"Four days,\" he says then. \"I told their mothers that it was quick. I had it from the captain.\" He thinks. \"I'll say it on Sunday. Right at the end, after the notices. Those who want to know can stay sitting down.\"",
+    "options": [
+     {
+      "text": "[Wait.]",
+      "to": "ns_shed",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ns_eleven_truth')",
+     "karma_add(2)"
+    ]
+   },
+   "ns_lie": {
+    "text": "\"Yes,\" says Pastor Ulfert. \"That's what the captain said too.\" He looks at you for a while longer. He's been doing this for forty years, and he has a good ear for that sentence. \"Thank you,\" he says. \"I'd have said it as well.\"",
+    "options": [
+     {
+      "text": "[Wait.]",
+      "to": "ns_shed",
+      "any": true
+     }
+    ]
+   },
+   "ns_shed": {
+    "text": "Under the lifeboat, behind the folding chairs, lie eleven oars. They've been planed and tarred, and there isn't anything on them.\n\n\"Nine years,\" says the pastor. \"Ruta Behm came up, from the wireless, with her suitcase already packed. She paid for eleven. I asked her for the names. She said that she hadn't got any names, she'd only ever had the *number*. She'd talked to them, that night. She'd told them that somebody was coming.\" He takes the first tag and holds it against the wood with his thumb, and steps back to see whether it's straight. \"I've been dusting them,\" says Pastor Ulfert.",
+    "options": [
+     {
+      "text": "[Hold the nails.]",
+      "to": "ns_done",
+      "any": true
+     }
+    ]
+   },
+   "ns_done": {
+    "text": "It takes until the light goes yellow.\n\nHe doesn't dig any graves. \"There's nobody to put in,\" he says, \"and one oughtn't to make it look as if there were.\" But he sets them up in two rows, close together, as people stand who've known one another for a long time; and then he reads out the names, and after each one he waits for a moment, as one does at a door.\n\nNobody comes. The pastor seems to take it for a good sign.",
+    "options": [
+     {
+      "text": "[Put the hammer back.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('ns_tags11', 1)",
+     "pass_time(180)",
+     "karma_add(8)",
+     "rep_add('free_cities', 6)",
+     "set_flag('ns_eleven_done')",
+     "only(quest('ns_eleven') == 0, \"quest_set('ns_eleven', 10)\")",
+     "quest_set('ns_eleven', 100)"
+    ]
+   },
+   "ns_after": {
+    "text": [
+     {
+      "if": "flag('ns_eleven_truth')",
+      "text": "\"Nobody went home,\" says Pastor Ulfert. \"On the Sunday. I'd said that about the four days, and they all stayed sitting down. And afterwards Petersen comes up to me and says that the last call was at *twelve* minutes past two, not ten. She'd written it down.\" He shakes his head. \"This town can stand anything, as long as the time's right.\""
+     },
+     {
+      "text": "\"There's been a flask standing by Ihnen since yesterday,\" says Pastor Ulfert. \"I don't know whose it is. I haven't looked. It was still warm.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
     ]
    }
   }

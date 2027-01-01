@@ -235,12 +235,21 @@ func discover(loc: String) -> void:
 	if not state["world"]["known"].has(loc):
 		state["world"]["known"][loc] = true
 		say("Marked on your map: %s" % DB.locations.get(loc, {}).get("name", loc), "quest")
+func landed(loc: String) -> void:       # somebody has brought one there, and not across the world map: that is where one sets out from when one leaves
+	var l: Dictionary = DB.locations.get(loc, {})
+	if not l.has("x"): return
+	discover(loc)
+	var w: Dictionary = state["world"]
+	w["x"] = float(l["x"]); w["y"] = float(l["y"])
+	if not (w.get("visited") is Dictionary): w["visited"] = {}
+	w["visited"][loc] = true
 func ending(id: String) -> void:
 	comp_lib().on_ending(id)         # A24: companions who turn on the player at this ending (flags for the epilogues)
 	request.emit("ending", id)
 func window(name: String) -> void: request.emit("window", name)
 func show_text(title: String, text: String) -> void: request.emit("text", {"title": title, "text": fmt(text)})
 func spawn(tpl: String, x: int, y: int, team := "") -> void: request.emit("spawn", {"tpl": tpl, "x": x, "y": y, "team": team})
+func arrive(actor_id: String) -> void: request.emit("arrive", actor_id)      # somebody of the map one is on, whose "if" has just come true: they are there at once, not only on the next visit
 func kill(actor_id: String) -> void: request.emit("kill", actor_id)
 func remove_actor(actor_id: String) -> void: request.emit("remove_actor", actor_id)
 func set_prop(prop_id: String, key: String, value) -> void: request.emit("set_prop", {"id": prop_id, "key": key, "value": value})
