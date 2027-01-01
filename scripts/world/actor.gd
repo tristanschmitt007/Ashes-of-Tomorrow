@@ -988,6 +988,8 @@ func die() -> void:
 	path = []
 	_lock = false
 	z_index = 0
+	var df: Dictionary = DB.manifests["chars"].get(String(c.get("sprite", "")), {}).get("die_face", {})      # seen from some sides a beast on its flank looks as if it stood: it falls the other way
+	if df.has(str(facing)): facing = int(df[str(facing)])
 	play("death")
 	if _bar: _bar.queue_redraw()
 

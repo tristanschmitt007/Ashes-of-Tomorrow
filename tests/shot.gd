@@ -165,6 +165,33 @@ func _ready() -> void:
 		m.ext["sewer"].set_process(false)
 		m.ext["sewer"].show_at(Vector2(float(wk[0]), float(wk[1])), Vector2(float(wk[2]), float(wk[3])))
 	if _arg("lineup") != "": _lineup(m, _arg("lineup"))
+	if _arg("birds") != "" and m.ext.has("critters"):      # --birds=1 (as in the game) or --birds=crow:x:y:n:ground|seat|ring[:seconds];...  [--birdsecs=3] how long they have been about; [--birdup=x:y] what scares them, 1 second before the picture
+		var cr = m.ext["critters"]
+		cr.ambient = true
+		if _arg("birds") == "1": cr.populate()
+		else:
+			for e in _arg("birds").split(";"):
+				var q := e.split(":")
+				var at := Vector2i(int(q[1]), int(q[2]))      # with a + or - in front: counted from the player
+				if q[1][0] in "+-": at.x += m.player.hex.x
+				if q[2][0] in "+-": at.y += m.player.hex.y
+				var fl: Dictionary = cr.spawn_flock(q[0], at, int(q[3]), q[4])
+				cr._wake(fl)
+		for f in cr.flocks: print("BIRDS ", f["kind"], " ", f["at"], " ", f["n"], " ", f["how"])
+		m._center_cam(true)
+		m.cam.reset_smoothing()
+		for i in 3: await get_tree().process_frame
+		m.stream.refresh(true)
+		var was: bool = m.paused
+		m.paused = false
+		for i in int(float(_arg("birdsecs", "3")) * 20.0): cr._process(0.05)
+		if _arg("birdup") != "":
+			cr.scare(Vector2i(int(_arg("birdup").split(":")[0]), int(_arg("birdup").split(":")[1])), 30)
+			for i in int(float(_arg("upsecs", "1.0")) * 20.0): cr._process(0.05)
+		print("BIRDS cam ", m.cam.get_screen_center_position(), " view ", m.stream.view_rect())
+		for f in cr.flocks: if f["awake"]: print("BIRDS ", f["kind"], " ", f["at"], " ", (f["birds"] as Array).map(func(b): return "%s %.1f,%.1f,%.1f" % [b.mode, b.p.x, b.p.y, b.z]))
+		m.paused = was
+		cr.set_process(false)      # the birds hold still until the picture is taken
 	var fm = m.ext.get("freemove")
 	if fm != null and _arg("aim") != "":            # --aim=x,y: the right button is held with the cursor on that hex
 		var ah := _arg("aim").split(",")

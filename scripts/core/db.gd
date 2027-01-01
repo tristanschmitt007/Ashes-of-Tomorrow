@@ -291,6 +291,7 @@ func _tex_bytes(t: Texture2D) -> int:
 func _tex_hi(path: String) -> bool:
 	var parts := path.get_basename().split("/")
 	if parts.size() != 2: return false
+	if parts[0] == "critters": return true
 	if parts[0] == "flora": return path.get_file() == String(manifests["flora"].get("atlas", {}).get("file", ""))
 	if parts[0] == "lakes": parts[1] = parts[1].trim_suffix("_w").trim_suffix("_t")
 	var e = manifests.get(parts[0], {}).get(parts[1])

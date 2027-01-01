@@ -340,6 +340,64 @@ def gate_slide(r):
     y = Z(2.7); put(y, creak(r, .35, 420, 120), .02, .35); n = secs(1.9); u = np.linspace(0, 1, n); put(y, tv(N(r, 1.9), lambda t, f: np.exp(-((np.log2(np.maximum(f, 20)/(210+160*np.sin(np.pi*np.minimum(1, t/1.9)))))/1.2)**2))*np.sin(np.pi*u)**.5, .12, .8)
     for t in (.42, .8, 1.18, 1.56): put(y, clank(r, 260, .2, 1.3, 8), t, .25)
     put(y, clank(r, 170, .9, 1.4, 16), 2.02, .8); put(y, latch(r, 640, .1), 2.12, .5); return room(y, r, .7, .2, 2600)
+# -------- small animals (scripts/world/ext/critters.gd)
+CR_ = ((1250, 260), (1900, 380), (3100, 600)); CO_ = ((900, 240), (1500, 340), (2800, 600))
+def _caw(r, f, d, g=1.):
+    """one caw: a hoarse throat that opens and shuts, more rasp than tone"""
+    n = secs(d); u = np.linspace(0, 1, n); fr = f*np.interp(u, [0, .18, .6, 1], [.82, 1.08, 1., .74]); x = glottal(r, fr, n, .11, .55, .62)*(1+.55*np.sin(TAU*np.cumsum(fr*.25)/SR))
+    return sat(nrm(morph(x, [(0, CO_), (.25, CR_), (.7, CR_), (1, CO_)])), 2.1)*adsr(n, .018, r=d*.3)*g
+@sfx(-20)
+def crow_caw1(r):
+    y = Z(1.5)
+    for t, g in ((.02, .9), (.5, 1.), (.98, .75)): put(y, _caw(r, r.uniform(470, 500), r.uniform(.27, .33)), t, g)
+    return room(y, r, 1.3, .22, 3000)
+@sfx(-21)
+def crow_caw2(r):
+    y = Z(.8); put(y, _caw(r, 430, .46), .02, 1.); return room(y, r, 1.5, .26, 2800)
+@sfx(-22)
+def crow_alarm(r):
+    """several at once, fast and short: something has come too near"""
+    y = Z(1.9)
+    for t in np.sort(r.uniform(0, 1.35, 9)): put(y, _caw(r, r.choice([455, 510, 560])*r.uniform(.97, 1.03), r.uniform(.16, .24)), t, r.uniform(.45, 1.))
+    return room(y, r, 1.3, .24, 3000)
+@sfx(-25)
+def crow_croak(r):
+    """low and to itself, out of a closed beak"""
+    y = Z(.9); put(y, creature(r, .5, 105, [(0, CO_), (.5, CR_), (1, CO_)], ([0, .5, 1], [1, 1.1, .8]), .9, .3, .8, False)*adsr(secs(.5), .04, r=.2), .02, 1.); return room(y, r, .8, .2, 2400)
+def _flaps(r, d, rate, n_birds, lo=180, hi=1500):
+    y = Z(d+.3)
+    for b in range(n_birds):
+        t = r.uniform(0, .45); k = rate*r.uniform(.9, 1.12); g = r.uniform(.5, 1)
+        while t < d:
+            w = .6/k; put(y, bp(N(r, w), lo, hi*r.uniform(.8, 1.2), 1)*np.hanning(secs(w))**1.4, t, g*np.interp(t/d, [0, .12, .5, 1], [.7, 1., .5, .06])); put(y, tick(r, r.uniform(1700, 2600), .02, 700), t+w*.5, .05*g); t += 1/k
+    return y
+@sfx(-22)
+def wings_flock(r): return room(lp(_flaps(r, 1.9, 8.5, 5), 1900), r, .7, .15, 2000)
+@sfx(-25)
+def wings_one(r): return room(lp(_flaps(r, .9, 8., 1), 1900), r, .5, .12, 2000)
+@sfx(-23)
+def wings_pigeon(r):
+    """pigeons clap their wings over their backs when they leave the ground"""
+    y = _flaps(r, 1.5, 10.5, 5, 260, 2400)
+    for t in np.sort(r.uniform(0, .7, 12)): put(y, hp(N(r, .018), 900)*decay(secs(.018), .01), t, r.uniform(.4, .9))
+    return room(lp(y, 3000), r, .7, .15, 2600)
+@sfx(-27)
+def pigeon_coo(r):
+    """oo-ROO-coo, blown up in the throat"""
+    y = Z(2.3)
+    for t, d, f, g in ((.02, .32, 395, .6), (.42, .62, 440, 1.), (1.16, .4, 380, .8), (1.66, .36, 372, .6)):
+        n = secs(d); u = np.linspace(0, 1, n); fr = f*(1+.07*np.sin(np.pi*u)+.012*smooth_rand(r, n, 20)); put(y, (osc(fr, [1, .22, .06], n)*(1+.35*np.sin(TAU*np.cumsum(np.full(n, 23.))/SR))+.12*bp(N(r, d), 300, 900, 1)[:n])*adsr(n, .05, r=d*.35), t, g)
+    return room(lp(y, 1500), r, .6, .15, 1600)
+def _mew(r, f, d, top=1.5):
+    n = secs(d); u = np.linspace(0, 1, n); fr = f*np.interp(u, [0, .25, .6, 1], [1., top, top*.86, .8]); x = glottal(r, fr, n, .035, .22, .9)
+    return sat(nrm(morph(x, [(0, ((1400, 400), (2600, 600), (4200, 900))), (.4, ((2100, 500), (3300, 700), (4800, 900))), (1, ((1300, 400), (2500, 600), (4000, 900)))])), 1.5)*adsr(n, .02, r=d*.4)
+@sfx(-22)
+def gull_cry1(r):
+    y = Z(2.9); put(y, _mew(r, 700, .62, 1.7), .02, .9)
+    for i in range(5): put(y, _mew(r, 830-i*16, .27, 1.45), .78+i*.37, 1.-.11*i)
+    return room(y, r, 1.6, .25, 3600)
+@sfx(-23)
+def gull_cry2(r): y = Z(1.1); put(y, _mew(r, 640, .75, 1.75), .02, 1.); return room(y, r, 1.6, .28, 3600)
 def _roll(r, d, f0, rough, lumps):
     """thunder running along the clouds: low noise in lumps that overlap, darker the longer it goes on"""
     n = secs(d); u = np.linspace(0, 1, n); x = tv(N(r, d), lambda t, f: 1/(1+(np.maximum(f, 20)/(f0*(1-.72*np.minimum(1, t/d))+45))**3))

@@ -938,3 +938,29 @@ laundry, Lower Ward, mine gallery, Count Room). `data/locations/world.json` name
   house sleeps between the wrecks in the Issue Hall.
 - **Test:** `t_halden` (about 760 checks). One part alone: `HALDEN=kit|short|well|lower|mara|count|day`.
 - **To see it:** `tools/shot.sh out.png --map=bastion_halden --at=184,68 --hour=12 --day=4`.
+
+## 29. Small animals
+
+`scripts/world/ext/critters.gd` (`G.mapview.ext["critters"]`) keeps the birds of an outdoor map. Nothing of it is saved and nobody fights it.
+
+- **Pictures:** `assets/critters/<kind>.webp` with `manifest.json`, made by `tools/art_birds.py` from one Tripo crow
+  (`/mnt/project-files/assets/tripo/52_kraehe.blend`, outside the repository). Eight directions, twenty columns: stand, walk, peck, fly, glide,
+  land. The hooded crow, the pigeon and the gull are the same model in another size and colour. Wings are single feathers, there is no skeleton.
+- **Who lives where:** `BIOMES`, `EAST` and `conf()`. Carrion crows in the west, hooded crows east of the Elbe, gulls on the coast and in the
+  flooded west, pigeons where at least six people live and in the dead cities. None on glass, none in the Silent District.
+  A map can say `"birds": false` or `"birds": {"gull": 1.0, "density": 1.5}`.
+- **Flocks** are laid out over the whole map on entry (seed: map and day). A flock has nodes only while it is near the picture.
+  `how` is `ground`, `seat` or `ring`. Seats come from `data/perches.json` (`tools/perches.py` reads them off the outlines of trees, lamps,
+  poles, fences and wrecks; run it again when such a picture changes). A bird on a tree fades with the tree.
+- **Going up:** `ALARM` (run, walk, sneak) times the shyness of the kind; a person who stands still may come much closer. Pigeons only step
+  aside. `scare(hex, radius)` is called by the start of a fight, by every hit and by traps and explosions. A flock the player frightens is
+  heard like a loud step (`LOUD` hexes), so walking into crows can give a sneaker away.
+- **Carrion:** some time after something has died and nobody is near it, two to four crows come down beside it.
+- **Night:** at 20:00 the ground empties, those in the trees stay. They call only by day.
+- Automated runs have no chance birds (`ambient`, switched off in `scripts/main.gd`). Test: `t_critters`. Pictures:
+  `tools/shot.sh out.png ... --birds=1`, or `--birds="crow:+3:-1:6:ground;..."` (offsets from the player), `--birdup=x:y`.
+
+**Dying creatures.** The five dying columns of the Tripo creatures were drawn with the body sinking below its frame, so bears, boars and
+lurkers were cut in half. `tools/art_tripo_chars.py ... --death` draws only these columns again, with the lowest point on the ground, and lets
+the frame grow if the body does not fit. `"die_face"` in `assets/chars/manifest.json` says which way a beast falls when it looked another way:
+from some sides an animal on its flank looks as if it stood.

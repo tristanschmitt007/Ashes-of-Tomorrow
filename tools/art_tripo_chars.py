@@ -6,6 +6,8 @@ Sheet: 8 rows (facing k*45 deg) x 26 columns: idle 0-3, walk 4-11, melee 12-15, 
 --beast: a four-legged animal with real clips (idle, walk, run, hit, die and attack or graze). Its sheet has more
 columns, named in the manifest: "run": [26, 6] and, if the model can graze, "graze": [32, 6]. --shoulder scales the
 animal by the height of its back instead of its full height (antlers and a raised head would make it too small).
+--death: only the five dying columns anew, in a sheet that exists: the body lies on the ground and nothing of it is cut
+off. They may sit elsewhere in their frames than the others; the manifest says how far ("die": [dx, dy]).
 """
 import bpy, sys, math, json, os
 import numpy as np
@@ -129,11 +131,11 @@ if BEAST:
     P = np.concatenate(pts); lo3, hi3 = P.min(axis=0), P.max(axis=0)
     ax = 0 if (hi3[0] - lo3[0]) >= (hi3[1] - lo3[1]) else 1
     mid = (lo3[ax] + hi3[ax]) / 2; ln = hi3[ax] - lo3[ax]
-    back = P[np.abs(P[:, ax] - mid) < ln * 0.14][:, 2].max() - lo3[2]
-    k = (SHOULDER / back) if SHOULDER > 0 else 1.0
+    bkh = P[np.abs(P[:, ax] - mid) < ln * 0.14][:, 2].max() - lo3[2]
+    k = (SHOULDER / bkh) if SHOULDER > 0 else 1.0
     S *= k
     BC = Vector(((lo3[0] + hi3[0]) / 2 * k, (lo3[1] + hi3[1]) / 2 * k, lo3[2] * k))
-    print('beast: long axis %s, length %.2f m, back %.2f m, full height %.2f m, columns %d, HD %d' % ('xy'[ax], ln * k, back * k, (hi3[2] - lo3[2]) * k, NCOL, HD))
+    print('beast: long axis %s, length %.2f m, back %.2f m, full height %.2f m, columns %d, HD %d' % ('xy'[ax], ln * k, bkh * k, (hi3[2] - lo3[2]) * k, NCOL, HD))
 def pose(clip, f, yaw_k, extra=None):
     if BEAST:
         set_clip(clip); sc.frame_set(int(f), subframe=f - int(f))
@@ -631,7 +633,8 @@ def _world_verts():
         n0 += len(me.vertices); ev.to_mesh_clear()
     return np.concatenate(pts), np.concatenate(tris)
 
-if HANDS or EXTRA or WEAR:
+DEATH = bool(opt('--death', False))
+if HANDS or EXTRA or WEAR or DEATH:
     # The sheet in the game was rendered at some height and yaw that nobody wrote down: both are read back from it.
     RV = np.array(right); UV = np.array(up); BV = np.array(back)
     def project(P): return np.stack([P @ RV * PX, -(P @ UV) * PX], axis=1)           # logical px from the anchor
@@ -666,6 +669,57 @@ if HANDS or EXTRA or WEAR:
         _, YAW, S = best
         print('fit %s: height %.3f m, yaw %d, silhouette overlap %.2f' % (out_id, S * h0, YAW, best[0]), flush=True)
         if best[0] < 0.55: print('WARNING: the model does not match the sheet (overlap %.2f)' % best[0], flush=True)
+
+if DEATH:
+    from PIL import ImageChops
+    mp = os.path.join(OUT, 'manifest.json'); ent = json.load(open(mp))[out_id]
+    assert ent['frame'] == FRAME, 'the sheet has frames of %d, give --frame' % ent['frame']
+    C5 = range(21, 26); mid_ = {'on': False}
+    def lay(c, k):
+        """The pose of a dying column, the lowest point on the ground. Returns the vertices."""
+        pivot.location = (0, 0, 0); pose(plan[c][0], plan[c][1], k, plan[c][2]); bpy.context.view_layer.update()
+        P = _world_verts()[0]; d = Vector((0, 0, -float(np.percentile(P[:, 2], 0.05))))
+        if mid_['on']:                                                     # a long body: it comes to lie over the place where it stood
+            q = (P.min(axis=0) + P.max(axis=0)) / 2 * ((c - 20) / 5); d.x = -q[0]; d.y = -q[1]
+        pivot.location = d; bpy.context.view_layer.update()
+        return P + np.array(d)
+    def box():
+        Q = [project(lay(c, k)) + np.array(ANCH) for c in C5 for k in (range(8))]
+        return np.min([q.min(axis=0) for q in Q], axis=0), np.max([q.max(axis=0) for q in Q], axis=0)
+    lo2, hi2 = box(); room = FRAME - 6
+    if (hi2 - lo2).max() > room: mid_['on'] = True; lo2, hi2 = box()
+    old = Image.open(sheet_path).convert('RGBA'); ncol = round(old.width / (FRAME * kk)); F0 = FRAME
+    if (hi2 - lo2).max() > room:                                            # still too large: all frames of the sheet grow
+        FRAME = int(math.ceil(((hi2 - lo2).max() + 6) / 4) * 4); A2 = (FRAME // 2, int(round(FRAME * 112 / 144)))
+        new = Image.new('RGBA', (FRAME * kk * ncol, FRAME * kk * 8), (0, 0, 0, 0)); o = ((A2[0] - ANCH[0]) * kk, (A2[1] - ANCH[1]) * kk)
+        for c in range(ncol):
+            for k in range(8): new.paste(old.crop((c * F0 * kk, k * F0 * kk, (c + 1) * F0 * kk, (k + 1) * F0 * kk)), (c * FRAME * kk + o[0], k * FRAME * kk + o[1]))
+        lo2 = lo2 - np.array(ANCH) + np.array(A2); hi2 = hi2 - np.array(ANCH) + np.array(A2); ANCH = A2; old = new
+    lo2 = [float(v) for v in lo2]; hi2 = [float(v) for v in hi2]; ANCH = (int(ANCH[0]), int(ANCH[1]))
+    sh2 = [int(round(3 - lo2[i])) if lo2[i] < 3 else int(round(FRAME - 3 - hi2[i])) if hi2[i] > FRAME - 3 else 0 for i in (0, 1)]
+    print('death %s: frame %d -> %d, shift %s, centred %s, scale %d' % (out_id, F0, FRAME, sh2, mid_['on'], kk), flush=True)
+    sc.render.resolution_x = sc.render.resolution_y = FRAME * SS; cam_d.ortho_scale = FRAME / PX
+    ax_, ay_ = ANCH[0] + sh2[0], ANCH[1] + sh2[1]
+    cam.location = up * float((ay_ - FRAME / 2) / PX) + right * float((FRAME / 2 - ax_) / PX) + back * 20
+    tmp = '/tmp/tripo_d_%s.png' % out_id; F2 = FRAME * kk
+    for c in C5:
+        for k in range(8):
+            lay(c, k); sc.render.filepath = tmp; bpy.ops.render.render(write_still=True); im = Image.open(tmp).convert('RGBA')
+            old.paste(im if SS == kk else im.resize((F2, F2), Image.LANCZOS), (c * F2, k * F2))
+        print('col', c, flush=True)
+    if TEST:
+        bg = Image.new('RGBA', (F2 * 6, F2 * 8), (70, 64, 58, 255)); bg.alpha_composite(old.crop((0, 0, F2, F2 * 8))); bg.alpha_composite(old.crop((21 * F2, 0, 26 * F2, 8 * F2)), (F2, 0))
+        bg.convert('RGB').save('/tmp/tripo_death_%s.jpg' % out_id, quality=88); sys.exit(0)
+    if sheet_path.endswith('.webp'): old.save(sheet_path + '.new', 'WEBP', quality=92, method=4, alpha_quality=100)
+    else: old.save(sheet_path + '.new', 'PNG')
+    os.replace(sheet_path + '.new', sheet_path)
+    import fcntl
+    with open(mp + '.lock', 'w') as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX); man = json.load(open(mp)); man[out_id]['frame'] = FRAME; man[out_id]['anchor'] = list(ANCH)
+        man[out_id].pop('die', None)
+        if any(sh2): man[out_id]['die'] = sh2
+        json.dump(man, open(mp + '.new', 'w'), indent=1); os.replace(mp + '.new', mp)
+    print('done death', out_id); sys.exit(0)
 
 if HANDS:
     from mathutils.bvhtree import BVHTree

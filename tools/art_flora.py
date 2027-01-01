@@ -583,6 +583,7 @@ def g_reeds(sp, i):
             jj = int(f * 14)
             ub = p[0] + (pts[jj][0] - pts[0][0]) / MX
             ph2 = rng.uniform(0, 6.28)
+            sp._leafmark = sp._n                                  # only this leaf is lifted, not the stems and the tuft before it
             lb, lz = blade(sp, (ub, p[1]), L * rng.uniform(0.28, 0.5), ph2, rng.uniform(0.25, 0.5), rng.uniform(1.3, 2.4), rng.uniform(2.6, 4.2), cols[1:] + [cols[-1]], df, r, wtip=0.4, prof=0.9, n=9, depth=p[1] + 0.0005, dark_root=0.0)
             off = np.array([0.0, -float(z[jj]) * MZ])
             # lift the leaf to where it leaves the stem
