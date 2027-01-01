@@ -960,6 +960,24 @@ laundry, Lower Ward, mine gallery, Count Room). `data/locations/world.json` name
 - Automated runs have no chance birds (`ambient`, switched off in `scripts/main.gd`). Test: `t_critters`. Pictures:
   `tools/shot.sh out.png ... --birds=1`, or `--birds="crow:+3:-1:6:ground;..."` (offsets from the player), `--birdup=x:y`.
 
+`scripts/world/ext/small.gd` (`G.mapview.ext["small"]`) keeps what runs about on the ground: hare, fox, cat, farm dog, hen, rat.
+
+- **Pictures:** `tools/art_critters.py <folder with the models> [kinds]` makes one sheet for each from a standing Tripo model without a skeleton: eight
+  directions, 24 columns (stand, walk, run, low, sit, lie). Legs are chains of joints with soft weights; where the joints are is in `KIND`. Look at a
+  new pose with `--test` first (`/tmp/crit_test_<kind>.jpg`, half a minute).
+- **Who lives where:** `plan()`. Hares and foxes by biome, away from people. Where at least six people live there are hens on open earth, cats and a dog or
+  two, near somebody's door. Dead cities have shy cats. A map can say `"small": false` or
+  `"small": {"hare": 3, "dog": 1, "hen": 2, "at": {"hen": [[x, y]]}}` (hens counted in flocks).
+- **Rats** (`tools/art_rat.py` builds one from a few shapes) come out after dark round the houses of towns and ruins, and are about at any hour below
+  ground where it drips (`_rats_below()`). One that has run to a wall is often gone.
+- **What they do:** `_choose()` picks the next thing (graze, sit, lie, wander). Wild ones first stop and look, then bolt (`ALARM`, as with the birds);
+  a hare runs in a zigzag. Hens step aside and go indoors at 20:00, a fox is about from 18:00 to 8:00 and leaves for good once it has run. The dog comes to
+  look at a stranger, trots along for a while and barks at what is hostile within 15 tiles, whether you have seen it or not.
+- A click on a dog, a cat or a hen strokes it (`click()`, `stroke()`): a line of text and a sound, no more.
+- `scripts/world/ext/tiny.gd` (`ext["tiny"]`) draws without pictures: moths round lamps at night, bats at night and below ground, the backs of fish in clear
+  ponds, lakes and harbours with a ring now and then. Picture option `--tiny=1` or `--tiny=bat`. A map can say `"tiny": false`.
+- Not in automated runs (`ambient`). Test: `t_small`. Pictures: `--small=1` or `--small="hare:+3:-1:low:2;dog:-2:0:sit:1"` (kind, place, what it does, facing).
+
 **Dying creatures.** The five dying columns of the Tripo creatures were drawn with the body sinking below its frame, so bears, boars and
 lurkers were cut in half. `tools/art_tripo_chars.py ... --death` draws only these columns again, with the lowest point on the ground, and lets
 the frame grow if the body does not fit. `"die_face"` in `assets/chars/manifest.json` says which way a beast falls when it looked another way:

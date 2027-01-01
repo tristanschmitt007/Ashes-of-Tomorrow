@@ -206,7 +206,7 @@ func _a39_prefetch(saved: Dictionary) -> void:
 
 ## Map extensions: every script res://scripts/world/ext/<name>.gd (extends Node) is added as a child named <name>
 ## after the map is built and gets attach(map) called. Order as listed. A missing file is skipped.
-const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer", "sky", "daily", "blood", "longroad", "critters"]      # caravans first: no grass grows through a trader's cart
+const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer", "sky", "daily", "blood", "longroad", "critters", "small", "tiny"]      # caravans first: no grass grows through a trader's cart
 var ext := {}
 func _load_ext() -> void:
 	for n in EXT:
@@ -1255,6 +1255,7 @@ func hover_info() -> Dictionary:
 		return info
 	if hover_prop != null:
 		return {"name": hover_prop["def"].get("name", String(hover_prop["def"].get("prop", "door")).replace("_", " ").capitalize()), "kind": "prop"}
+	if ext.has("small") and ext["small"].hover != null: return ext["small"].hover_info()
 	if ext.has("pathing"): return ext["pathing"].hover_info()      # A14: move cost in a fight, floor noise while sneaking
 	return {}
 
@@ -1284,6 +1285,7 @@ func _click() -> void:
 		elif inside(hover_hex) and not is_blocked(hover_hex):
 			combat.player_move(hover_hex)
 		return
+	if hover_actor == null and hover_prop == null and ext.has("small") and ext["small"].click(): return      # a dog, a cat, a hen: stroke it
 	if ext.has("pathing") and ext["pathing"].click(): return      # A14: walk to a person or a thing and use it (retries), ground clicks, gait
 	if hover_actor != null:
 		var a := hover_actor

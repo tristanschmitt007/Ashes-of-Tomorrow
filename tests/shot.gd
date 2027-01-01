@@ -192,6 +192,48 @@ func _ready() -> void:
 		for f in cr.flocks: if f["awake"]: print("BIRDS ", f["kind"], " ", f["at"], " ", (f["birds"] as Array).map(func(b): return "%s %.1f,%.1f,%.1f" % [b.mode, b.p.x, b.p.y, b.z]))
 		m.paused = was
 		cr.set_process(false)      # the birds hold still until the picture is taken
+	if _arg("small") != "" and m.ext.has("small"):      # --small=1 (as in the game) or --small="hare:+3:-1:low:2[:phase];..." kind:x:y:what it does:facing; [--smallsecs=3]
+		var sm = m.ext["small"]
+		m._center_cam(true)
+		m.cam.reset_smoothing()
+		for i in 3: await get_tree().process_frame
+		m.stream.refresh(true)
+		if _arg("small") == "1": sm.populate()
+		else:
+			for e in _arg("small").split(";"):
+				var q := e.split(":")
+				var at := Vector2(float(q[1]), float(q[2]))      # with a + or - in front: counted from the player
+				if q[1][0] in "+-": at.x += m.player.hex.x
+				if q[2][0] in "+-": at.y += m.player.hex.y
+				var an = sm.spawn(q[0], Vector2i(at), true)
+				an.p = at + Vector2(0.5, 0.5)
+				an.mode = q[3]
+				an.face = int(q[4])
+				an.ph = float(q[5]) if q.size() > 5 else 0.0
+				an.pose = int(an.ph * 4.0) if q.size() > 5 else 0
+				sm._make(an)
+		var was2: bool = m.paused
+		m.paused = false
+		if _arg("small") == "1" or _arg("smallsecs") != "": for i in int(float(_arg("smallsecs", "3")) * 20.0): sm._process(0.05)
+		m.paused = was2
+		for an in sm.animals: print("SMALL ", an.kind, " ", an.p.snappedf(0.1), " ", an.mode, " ", "seen" if an.node != null else "far")
+		sm.set_process(false)
+	if _arg("tiny") != "" and m.ext.has("tiny"):        # --tiny=1: moths, bats and fish as in the game; --tiny=bat: and a bat in the picture
+		var tn = m.ext["tiny"]
+		tn.start()
+		m._center_cam(true)
+		m.cam.reset_smoothing()
+		for i in 3: await get_tree().process_frame
+		tn.tick()
+		if _arg("tiny") == "bat": for i in 3: tn.send_bat()
+		tn.set_process(false)
+		var was3: bool = m.paused
+		m.paused = false
+		for i in int(float(_arg("tinysecs", "2")) * 30.0): tn._process(1.0 / 30.0)
+		m.paused = was3
+		tn._air.visible = true
+		tn._air.queue_redraw()
+		print("TINY lamps ", tn.moths.size(), " bats ", tn.bats.size(), " shoals ", tn.shoals.size(), " at ", tn.shoals.slice(0, 6).map(func(q): return q["c"]))
 	var fm = m.ext.get("freemove")
 	if fm != null and _arg("aim") != "":            # --aim=x,y: the right button is held with the cursor on that hex
 		var ah := _arg("aim").split(",")

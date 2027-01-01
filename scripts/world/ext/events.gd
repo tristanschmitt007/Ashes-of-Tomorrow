@@ -314,6 +314,7 @@ func _fall(ids: Array) -> void:
 func _noise(tile: Vector2i, reach: int) -> void:
 	## Everything hostile within earshot knows where the party is and comes to look.
 	if map.ext.has("critters"): map.ext["critters"].scare(tile, reach)
+	if map.ext.has("small"): map.ext["small"].scare(tile, reach)
 	for a in map.actors:
 		if a.dead or not a.hostile_now or a.c.get("asleep", false): continue
 		if MapView.hex_dist(a.hex, tile) <= reach:

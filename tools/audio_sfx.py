@@ -398,6 +398,57 @@ def gull_cry1(r):
     return room(y, r, 1.6, .25, 3600)
 @sfx(-23)
 def gull_cry2(r): y = Z(1.1); put(y, _mew(r, 640, .75, 1.75), .02, 1.); return room(y, r, 1.6, .28, 3600)
+def _bok(r, f, d, up=1.25, rough=.05):
+    """one cluck: short, out of the throat, the beak opens at the end"""
+    n = secs(d); u = np.linspace(0, 1, n); x = glottal(r, f*np.interp(u, [0, .5, 1], [.9, up, .8]), n, rough, .3, .8)
+    return sat(nrm(morph(x, [(0, ((620, 200), (1300, 300), (2700, 500))), (.5, ((1000, 260), (1900, 350), (3100, 600))), (1, ((560, 200), (1200, 300), (2500, 500)))])), 1.7)*adsr(n, .008, r=d*.5)
+@sfx(-27)
+def hen_cluck1(r):
+    y = Z(2.3); t = .02
+    for g in (.7, .6, .9, .7, 1.): put(y, _bok(r, r.uniform(300, 350), r.uniform(.07, .1)), t, g); t += r.uniform(.24, .5)
+    return room(y, r, .4, .12, 3200)
+@sfx(-27)
+def hen_cluck2(r):
+    """a long drawn question, then two short ones"""
+    y = Z(1.9); put(y, _bok(r, 290, .5, 1.5, .03), .02, .8); put(y, _bok(r, 340, .09), .85, .9); put(y, _bok(r, 325, .08), 1.2, .7); return room(y, r, .4, .12, 3200)
+@sfx(-23)
+def hen_alarm(r):
+    """somebody has walked through the flock: cackling, and wings beaten against the ground"""
+    y = Z(2.); t = .01
+    while t < 1.5: l = r.random() < .3; put(y, _bok(r, r.uniform(430, 560), .28 if l else r.uniform(.07, .11), 1.5 if l else 1.3, .09), t, r.uniform(.6, 1.)); t += .34 if l else r.uniform(.1, .17)
+    return room(put(y, _flaps(r, .9, 11., 2, 250, 2400), 0, .5), r, .5, .14, 3000)
+@sfx(-24)
+def cat_meow(r):
+    d = .85; n = secs(d); u = np.linspace(0, 1, n); x = glottal(r, 520*np.interp(u, [0, .2, .55, 1], [.85, 1.25, 1.2, .8]), n, .015, .08, .95)
+    return room(nrm(morph(x, [(0, ((380, 120), (1100, 250), (2600, 400))), (.22, ((600, 150), (2500, 300), (3500, 500))), (.6, ((1050, 200), (1900, 300), (3100, 500))), (1, ((480, 150), (1000, 250), (2500, 400)))]))*adsr(n, .06, r=.3), r, .5, .14, 3400)
+@sfx(-30)
+def cat_purr(r):
+    """breath in, breath out, the rattle a little lower on the way in"""
+    d = 2.6; n = secs(d); t = tt(n); f = np.where((t % 1.3) < .65, 25., 28.)*(1+.05*smooth_rand(r, n, 4)); pu = np.clip(np.sin(TAU*np.cumsum(f)/SR), 0, 1)**4
+    return fade(nrm(bp(r.standard_normal(n)*pu, 90, 700, 1)+.1*lp(bp(r.standard_normal(n)*pu, 700, 1800, 1), 1500))*(.55+.45*np.sin(TAU*t/1.3-.6)**2), .2, .4)
+@sfx(-20)
+def dog_woof(r):
+    """one bark, not meant badly"""
+    y = Z(.45); put(y, bark(r, .72)[:secs(.33)]*adsr(secs(.33), .002, r=.06), .01, 1.); return room(y, r, .5, .16, 3000)
+@sfx(-24)
+def fox_bark(r):
+    """hoarse, three times, from far off in the night"""
+    y = Z(2.2)
+    for i, t in enumerate((.02, .55, 1.06)): d = .26; n = secs(d); u = np.linspace(0, 1, n); x = glottal(r, 640*np.interp(u, [0, .3, 1], [.8, 1.2, .75]), n, .16, .9, .7); put(y, sat(nrm(morph(x, [(0, ((700, 200), (1500, 300), (2900, 500))), (.4, ((1100, 250), (2000, 350), (3300, 600))), (1, ((600, 200), (1400, 300), (2700, 500)))])), 2.2)*adsr(n, .01, r=.15), t, 1.-.12*i)
+    return room(y, r, 1.6, .3, 2600)
+@sfx(-30)
+def rat_squeak(r):
+    y = Z(.7)
+    for t in (.01, .11, .34, .42): d = r.uniform(.04, .08); put(y, osc(r.uniform(2900, 3600)*(1+.18*np.sin(np.pi*np.linspace(0, 1, secs(d)))), [1, .35, .12], secs(d))*np.hanning(secs(d)), t, r.uniform(.5, 1))
+    return room(y, r, .5, .25, 5000)
+@sfx(-33)
+def bat_squeak(r):
+    y = Z(.8)
+    for t in np.cumsum(r.uniform(.05, .1, 7)): put(y, sweep(8200, 5200, .016, .005)*np.hanning(secs(.016)), t, r.uniform(.4, 1))
+    return room(y, r, .7, .3, 7000)
+@sfx(-26)
+def fish_plop(r):
+    y = Z(.5); put(y, sweep(260, 620, .07, .03)*decay(secs(.07), .05), .01, 1.); put(y, sweep(420, 880, .04, .02)*decay(secs(.04), .03), .1, .4); put(y, bp(N(r, .16), 500, 2600, 1)*decay(secs(.16), .07), .01, .35); return room(y, r, .6, .2, 3000)
 def _roll(r, d, f0, rough, lumps):
     """thunder running along the clouds: low noise in lumps that overlap, darker the longer it goes on"""
     n = secs(d); u = np.linspace(0, 1, n); x = tv(N(r, d), lambda t, f: 1/(1+(np.maximum(f, 20)/(f0*(1-.72*np.minimum(1, t/d))+45))**3))

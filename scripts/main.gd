@@ -20,6 +20,8 @@ func _ready() -> void:
 			Hints.muted = true
 			if ResourceLoader.exists("res://scripts/world/ext/wildlife.gd"): load("res://scripts/world/ext/wildlife.gd").ambient = false      # A40: no chance wolves in other tests
 			if ResourceLoader.exists("res://scripts/world/ext/critters.gd"): load("res://scripts/world/ext/critters.gd").ambient = false
+			if ResourceLoader.exists("res://scripts/world/ext/small.gd"): load("res://scripts/world/ext/small.gd").ambient = false
+			if ResourceLoader.exists("res://scripts/world/ext/tiny.gd"): load("res://scripts/world/ext/tiny.gd").ambient = false
 			var ts = load("res://tests/%s.gd" % a.substr(7))
 			if ts == null or not ts.can_instantiate():
 				printerr("TEST SCRIPT FAILED TO LOAD: %s" % a.substr(7)); get_tree().quit(1); return
