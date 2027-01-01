@@ -73,7 +73,8 @@ func enemies_of(a: Actor) -> Array:
 	var out: Array = []
 	for o in order:
 		if _gone(o) or o.dead or o == a or o.c.get("surrendered", false) or o.c.get("unconscious", false): continue
-		if _is_party(a):
+		if a.c.get("apex", false) or o.c.get("apex", false): out.append(o)      # the Harrow hunts everybody (ext/hunter.gd)
+		elif _is_party(a):
 			if o.hostile_now: out.append(o)
 		elif a.hostile_now:
 			if _is_party(o) or (not o.hostile_now and o.c.get("ai", "") == "guard"): out.append(o)
@@ -1081,7 +1082,9 @@ func _pick_target(a: Actor, foes: Array, w: Dictionary) -> Actor:
 		s += (1.0 - float(f.c["hp"]) / float(Rules.max_hp(f.c))) * 20.0       # finish the wounded
 		s -= float(Rules.ac(f.c)) * 0.3                                          # exploit weak defence
 		if f.c["statuses"].has("knockdown") or f.c["statuses"].has("stunned"): s += 10.0
-		if f == map.player: s += 4.0
+		if a.c.get("apex", false): s -= float(d) * 5.0                            # it eats what is nearest
+		elif f.c.get("apex", false): s += 14.0                                  # and nobody has a worse enemy
+		elif f == map.player: s += 4.0
 		if s > bs: bs = s; best = f
 	return best
 

@@ -1145,3 +1145,18 @@ and the inside (`kaltwasser_wall`: control room, two galleries, gate chambers, t
 - **Models:** `tools/art_talsperre.py` and `art_talsperre_b.py` (own work, no Tripo), rendered by `tools/art_kit.py`, brought in by `tools/kit.py` and `tools/kit_glow.py`. `rocky()` is broken rock that repeats every
   12 m. The wall pieces are 12 m wide and fade out in the haze.
 - **Sound:** loops `weir` and `turbines` (`tools/audio_amb.py`). **Test:** `t_kaltwasser`; one part alone: `KW=reach|water|truth|mend|iron|flood|pledge|bell|grete`.
+
+## 38. The Harrow
+
+`scripts/world/ext/hunter.gd` is the map extension `hunter` (`G.mapview.ext["hunter"]`): one huge mutant that hunts deer, wolves, raiders,
+travellers and the party alike. Its header is the reference.
+
+- **Who:** every actor whose template says `"apex": true` (`data/actors/hunter.json`: `harrow_young`, level 7, and `harrow`, level 12).
+  In a fight an apex is everybody's enemy and everybody is its enemy (`Combat.enemies_of`).
+- **What it spares:** bosses, companions, robots, traders and everyone with a dialogue, a name or a quest of their own (`prey_ok()`).
+- **Where:** outdoor maps by biome (`HAUNT`), twice as often at night, from player level 3, never where people live or a boss waits.
+  A map switches it off with `"hunter": false` or sets the chance with `"hunter": 0..1`. Place one by hand like any other actor.
+  Encounters on the world map: `data/encounters/hunter.json`.
+- **Automated runs** have no chance Harrow (`ambient`, switched off in `scripts/main.gd`). Test: `t_hunter`.
+- **Pictures:** `tp_harrow` from a Tripo model with a skeleton and clips of our own
+  (`/mnt/project-files/assets/tripo/jaeger_monster`), rendered by `tools/art_tripo_chars.py --beast --shoulder 3.7 --frame 512`.

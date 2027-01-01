@@ -1,0 +1,12 @@
+{
+ "harrow_young": {"name": "Young Harrow", "sprite": "tp_harrow", "portrait": "harrow", "scale": 0.7, "level": 7, "hp_max": 120, "ap_max": 9, "ac_base": 7, "attrs": {"STR": 9, "PER": 9, "END": 9, "AGI": 7, "INT": 3, "CHA": 1},
+   "skills": {"unarmed": 85, "stealth": 50}, "natural": {"name": "Sickle Claws", "dmg": [13, 23], "ap": 4, "skill": "unarmed", "range": 1, "sfx": "creature_growl", "status": "bleeding", "status_chance": 40, "crit": 5, "pen": 10},
+   "mods": {"dr_normal": 25, "dt_normal": 3}, "flags": ["night_vision", "fearless"], "team": "beasts", "ai": "beast", "brain": "harrow", "apex": true, "morale": 100, "xp": 380, "tags": ["animal", "beast", "mutant"],
+   "sfx": {"hurt": "creature_growl", "die": "harrow_roar"}, "loot": "hu_young",
+   "desc": "Already bigger than a horse. The antlers are a deer's and the claws are nobody's. It has not learned yet what it cannot eat, and so far there has been nothing."},
+ "harrow": {"name": "Harrow", "sprite": "tp_harrow", "portrait": "harrow", "level": 12, "hp_max": 240, "ap_max": 10, "ac_base": 8, "attrs": {"STR": 10, "PER": 9, "END": 10, "AGI": 7, "INT": 3, "CHA": 1},
+   "skills": {"unarmed": 105, "stealth": 50}, "natural": {"name": "Sickle Claws", "dmg": [20, 36], "ap": 4, "skill": "unarmed", "range": 2, "sfx": "creature_growl", "status": "bleeding", "status_chance": 50, "crit": 8, "pen": 20},
+   "mods": {"dr_normal": 35, "dt_normal": 5, "dr_cold": 40}, "flags": ["night_vision", "fearless"], "team": "beasts", "ai": "beast", "brain": "harrow", "apex": true, "morale": 100, "xp": 950, "tags": ["animal", "beast", "mutant"],
+   "sfx": {"hurt": "creature_growl", "die": "harrow_roar"}, "loot": "hu_grown",
+   "desc": "Taller at the shoulder than a lorry, a stag's crown over a face like a bare skull, and claws it cannot fold away. It hunts deer, wolves, raiders and bears, and it makes no distinction. Neither side of any war has ever claimed it."}
+}

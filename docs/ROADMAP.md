@@ -128,6 +128,7 @@ Three limits stand over everything below:
 | Recorded footsteps | Partial | nine surfaces; steps in water have no recording yet |
 | Timed autosave | Done | every five minutes of walking about, besides the one on entering a place; test `t_save` |
 | Wolves and deer | Done | `scripts/world/ext/wildlife.gd`, test `t_wildlife` (93 checks); their calls are synthesised, not recorded |
+| The Harrow, a mutant that hunts everything | Done | `scripts/world/ext/hunter.gd`, `data/*/hunter.json`, test `t_hunter`: two sizes, chance visits on outdoor maps and five encounters |
 | Birds | Done | `scripts/world/ext/critters.gd`, `tools/art_birds.py`, `data/perches.json`, test `t_critters` (161 checks): crows, hooded crows, pigeons and gulls stand, hop, peck, sit in trees and on lamps, wheel overhead, go up when somebody comes near or a shot falls, come down beside the dead. Their calls and wings are synthesised and nobody has listened to them yet |
 | Hare, fox, hen, cat, farm dog, rats, moths, bats, fish | Done | `scripts/world/ext/small.gd`, `ext/tiny.gd`, `tools/art_critters.py`, `tools/art_rat.py`, test `t_small` (170 checks). Only for the eye and the ear: hares cannot be hunted, hens lay no eggs. The sounds are generated and have not been listened to |
 | Dying creatures lie whole on the ground | Done | `tools/art_tripo_chars.py --death`, nineteen sheets; bears, boars and lurkers were cut in half before |

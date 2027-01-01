@@ -1566,5 +1566,20 @@
   "s": 3,
   "first": 64,
   "n": 14
+ },
+ "tp_harrow": {
+  "frame": 508,
+  "anchor": [
+   254,
+   395
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "run": [
+   26,
+   6
+  ]
  }
 }

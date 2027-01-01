@@ -295,6 +295,15 @@ def wolf_yelp(r): d = .3; return room(creature(r, d, 610, [(0, E_), (.4, A_), (1
 def deer_bleat(r):
     d = .5; n = secs(d); u = np.linspace(0, 1, n); f = 430*np.interp(u, [0, .2, 1], [.95, 1.1, .82])*(1+.03*np.sin(TAU*24*u*d))
     x = glottal(r, f, n, .05, .22, 1.); y = nrm(morph(x, [(0, E_), (.5, A_), (1, E_)], 1.25)); return room(sat(y, 1.5)*adsr(n, .02, r=.28), r, .35, .15)
+# -------- the Harrow (scripts/world/ext/hunter.gd)
+@sfx(-14)
+def harrow_roar(r):
+    """a chest the size of a barrel: a low growl that opens into a torn roar, with a stag's bellow an octave and a half above it"""
+    d = 2.6; n = secs(d); u = np.linspace(0, 1, n); y = Z(3.0)
+    put(y, creature(r, d, 46, [(0, U_), (.3, O_), (.55, A_), (1, O_)], ([0, .25, .5, 1], [.8, 1., 1.35, .7]), 1., .5, .55)*np.interp(u, [0, .2, .4, .75, 1], [0, .4, 1, .8, 0]), 0, 1.)
+    f = 128*np.interp(u, [0, .3, .5, 1], [.8, 1., 1.25, .72])*(1+.05*np.sin(TAU*31*u*d)); x = glottal(r, f, n, .07, .3, 1.)
+    put(y, nrm(morph(x, [(0, O_), (.5, A_), (1, O_)], .8))*np.interp(u, [0, .25, .45, .8, 1], [0, .1, .8, .6, 0]), .05, .6)
+    return room(sat(y, 2.2), r, 2.2, .4, 2600)
 # -------- the drains (scripts/world/ext/sewer.gd)
 def _plop(r, f, wet):
     y = Z(.9); put(y, drip(r, f, r.uniform(.05, .09)), .0, 1.); put(y, drip(r, f*1.55, .03), .055, .35); put(y, bp(N(r, .03), 1800, 5200, 1), 0, .12); return room(y, r, 1.7, wet, 3600)
