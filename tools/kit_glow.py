@@ -1,0 +1,35 @@
+"""Windows with a lamp behind them: takes the renders "<name>_glow" of tools/art_kit.py (job key "glow": only the light the panes give) and
+puts them into the game as a second picture of a ship (assets/props/<name>_glow.webp) or a house (assets/roofs/<roof>_glow.webp). The
+manifest entry of the thing gets "glow": [numbers of the 24 px strips with light in them]. scripts/world/ext/lit.gd shows them at night.
+usage: python -I tools/kit_glow.py <raw dir> [--only a,b]"""
+import sys, os, json, glob
+import numpy as np
+from PIL import Image, ImageFilter
+Image.MAX_IMAGE_PIXELS = None
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); RAW = sys.argv[1]
+only = sys.argv[sys.argv.index('--only') + 1].split(',') if '--only' in sys.argv else None
+FILES = {'props': os.path.join(ROOT, 'assets/props/manifest.json'), 'roofs': os.path.join(ROOT, 'assets/roofs/manifest.json')}
+MAN = {k: json.load(open(f, encoding='utf-8')) for k, f in FILES.items()}
+for f in sorted(glob.glob(os.path.join(RAW, '*_glow.png'))):
+    n = os.path.basename(f)[:-9]
+    if only and n not in only: continue
+    if n in MAN['props']: cat, name = 'props', n
+    else:
+        c = [k for k in MAN['roofs'] if k.rsplit('_', 1)[0] == n.replace('_shell', '')]
+        if len(c) != 1: print('  ! nothing in the game is called', n); continue
+        cat, name = 'roofs', c[0]
+    day = Image.open(os.path.join(ROOT, 'assets', cat, name + '.webp')).convert('RGBA'); me = MAN[cat][name]; s = float(me.get('s', 1)); g = Image.open(f).convert('RGBA')
+    A = np.asarray(day.getchannel('A')) > 128; B = np.asarray(g.getchannel('A')) > 128
+    def off(dx, dy):                                     # how badly the two outlines fit with this shift
+        H, W = min(A.shape[0], B.shape[0] + dy) - max(0, dy), min(A.shape[1], B.shape[1] + dx) - max(0, dx)
+        return float(np.mean(A[max(0, dy):max(0, dy) + H:3, max(0, dx):max(0, dx) + W:3] != B[max(0, -dy):max(0, -dy) + H:3, max(0, -dx):max(0, -dx) + W:3]))
+    bad, dx, dy = min((off(x, y), x, y) for x in range(-4, 5) for y in range(-4, 5)); assert bad < .01, (n, bad, day.size, g.size)
+    L = np.zeros((day.height, day.width, 3), np.float32); q = np.asarray(g, np.float32) / 255; q = q[..., :3] * q[..., 3:]
+    y0, x0 = max(0, dy), max(0, dx); h, w = min(day.height - y0, q.shape[0] - max(0, -dy)), min(day.width - x0, q.shape[1] - max(0, -dx)); L[y0:y0 + h, x0:x0 + w] = q[max(0, -dy):max(0, -dy) + h, max(0, -dx):max(0, -dx) + w]
+    hot = np.clip((L.max(2) - .62) / .36, 0, 1)[..., None]; L *= 1 - hot * (1 - np.array([.96, .70, .38]))      # a pane is a yellow lamp behind dirty glass, not a hole in the night
+    m = Image.fromarray((hot[..., 0] * 255).astype('uint8'))
+    for r, k in ((4, .20), (15, .16)): L += np.asarray(m.filter(ImageFilter.GaussianBlur(r * s)), np.float32)[..., None] / 255 * k * np.array([1, .62, .28])
+    L[L < .012] = 0; im = Image.fromarray((np.clip(L, 0, 1) * 255).astype('uint8')); st = int(24 * s); v = L.max(2).max(0)
+    me['glow'] = [i for i in range((day.width + st - 1) // st) if v[i * st:(i + 1) * st].max() > .05]; p = os.path.join(ROOT, 'assets', cat, name + '_glow.webp'); im.save(p, quality=88, method=5)
+    print('%-26s shift %d,%d  %d of %d strips  %d KB' % (name, dx, dy, len(me['glow']), (day.width + st - 1) // st, os.path.getsize(p) // 1024))
+json.dump(dict(sorted(MAN['props'].items())), open(FILES['props'], 'w'), indent=0); json.dump(MAN['roofs'], open(FILES['roofs'], 'w'), indent=1)

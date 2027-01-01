@@ -44,6 +44,7 @@ const DEFAULT_BIOME := {
 
 var map: MapView
 var active := false                # false on indoor maps: nothing was built
+var _tide: Array = []              # the rows of a shore the sea covers
 var _rock: Array = []              # Rect2i beyond the edge where a border wall stands (scripts/systems/borders.gd): no tree grows out of the rock
 var biome_id := ""
 var biome: Dictionary = {}
@@ -268,6 +269,14 @@ func _build_masks() -> void:
 		if String(map.floor_type[i]) == "": _ok[i] = 0
 	for t in map.lake_tile:
 		if t.x >= 0 and t.y >= 0 and t.x < w and t.y < h: _ok[t.y * w + t.x] = 0
+	var tr: Array = (map.def.get("tide", {}) as Dictionary).get("rows", [])      # where the sea comes twice a day nothing takes root (scripts/world/ext/tide.gd)
+	for y in mini(h, tr.size()):
+		var r := String(tr[y])
+		for x in mini(w, r.length()):
+			if r.unicode_at(x) != 126: _ok[y * w + x] = 0
+	for b in (map.def.get("tide", {}) as Dictionary).get("decks", []):           # and nothing through the planks of a street
+		for y in range(maxi(0, int(b[1])), mini(h, int(b[1]) + int(b[3]))):
+			for x in range(maxi(0, int(b[0])), mini(w, int(b[0]) + int(b[2]))): _ok[y * w + x] = 0
 	for t in map.walls:
 		_ok[t.y * w + t.x] = 0
 		_solid[t.y * w + t.x] = 1
@@ -349,6 +358,7 @@ func floor_at(x: int, y: int) -> String:
 	return _ext_ft[(y + PAD) * _ew + x + PAD]
 
 func _build_ext_floor() -> void:
+	_tide = (map.def.get("tide", {}) as Dictionary).get("rows", [])
 	var w := map.w
 	var h := map.h
 	_ew = w + 2 * PAD
@@ -381,6 +391,9 @@ func _build_ext_floor() -> void:
 			var d := maxi(dx, dy)
 			if d > BORDER:
 				_ext_ft[ey * _ew + ex] = ""
+				continue
+			if _at_sea(x, y):
+				_ext_ft[ey * _ew + ex] = "sand_wet"
 				continue
 			var edge := String(map.floor_type[clampi(y, 0, h - 1) * w + clampi(x, 0, w - 1)])
 			var ft := ""
@@ -537,6 +550,11 @@ func _tile_seed(x: int, y: int, salt: int) -> int:
 func _fog_at(d: float) -> float:
 	return smoothstep(FOG0, FOG1, d)
 
+func _at_sea(x: int, y: int) -> bool:
+	## Beyond an edge of the map that the tide covers (scripts/world/ext/tide.gd): sand under water, and nothing takes root.
+	if _tide.is_empty() or _tide.size() < map.h: return false
+	return String(_tide[clampi(y, 0, map.h - 1)]).unicode_at(clampi(x, 0, map.w - 1)) != 126
+
 func _gen_tile(x: int, y: int, out: Array) -> void:
 	## Appends the plants of one tile: [screen y, screen x, sprite, scale, flip, r, g, b, ysort (0/1), alpha, set name, lift].
 	var w := map.w
@@ -551,7 +569,7 @@ func _gen_tile(x: int, y: int, out: Array) -> void:
 		near = _near[i]
 		wear = _wear[i]
 	else:
-		if x < -PLANT_REACH or y < -PLANT_REACH or x >= w + PLANT_REACH or y >= map.h + PLANT_REACH: return
+		if x < -PLANT_REACH or y < -PLANT_REACH or x >= w + PLANT_REACH or y >= map.h + PLANT_REACH or _at_sea(x, y): return
 		ft = _ext_ft[(y + PAD) * _ew + x + PAD]
 		if _roads.has(ft): wear = 0.8
 	var ents: Array = _by_floor.get(ft, _empty)
@@ -642,7 +660,7 @@ func _gen_objects(x: int, y: int, out: Array) -> void:
 	var dx := maxi(-x, x - (map.w - 1)) if (x < 0 or x >= map.w) else 0
 	var dy := maxi(-y, y - (map.h - 1)) if (y < 0 or y >= map.h) else 0
 	var d := maxi(dx, dy)
-	if d < 2 or d > PLANT_REACH: return
+	if d < 2 or d > PLANT_REACH or _at_sea(x, y): return
 	for rr in _rock:
 		if (rr as Rect2i).has_point(Vector2i(x, y)): return
 	var ft := floor_at(x, y)

@@ -1490,7 +1490,7 @@ def check_daily(db, exprs):
                             continue
                         here = at.get((x, y), [])
                         near = any(max(abs(x - a), abs(y - b)) <= 3 for a, b in fires)
-                        if e[1] == "seat" and not any(k.startswith(("bench", "chair")) for k in here):
+                        if e[1] == "seat" and not any(k.startswith(("bench", "chair", "wh_bollard")) for k in here):
                             err("daily", f, who, "%s: no bench or chair stands there (%s)" % (json.dumps(e), ", ".join(here) or "nothing"))
                         elif e[1] == "fire" and not near:
                             err("daily", f, who, "%s: no campfire there" % json.dumps(e))

@@ -59,5 +59,11 @@
   "h": 304,
   "danger": 3,
   "groups": 4
+ },
+ "wrackhafen": {
+  "w": 290,
+  "h": 280,
+  "danger": 2,
+  "groups": 0
  }
 }

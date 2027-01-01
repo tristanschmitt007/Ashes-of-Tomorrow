@@ -1,0 +1,3801 @@
+{
+ "wh_silke": {
+  "name": "Silke Rehm",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "(quest('wh_high_water') == 100 or quest('wh_high_water') == 110) and not flag('wh_silke_end')",
+    "to": "end_open"
+   },
+   {
+    "if": "quest('wh_high_water') == 120 and not flag('wh_silke_end')",
+    "to": "end_shut"
+   },
+   {
+    "if": "flag('wh_silke_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "The woman is scrubbing a doorstep that is already clean. There is a pair of waders hanging by the door, a large pair, and she has scrubbed those too.\n\n\"If it's about the boat,\" she says without looking up, \"there isn't one. He walked. They all walk.\"",
+    "options": [
+     {
+      "text": "Who walked?",
+      "to": "hauke",
+      "any": true
+     },
+     {
+      "text": "I'm only passing.",
+      "to": "pass",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_silke_met')"
+    ]
+   },
+   "pass": {
+    "text": "\"That's all right,\" says Silke Rehm. \"So was the sea.\"",
+    "options": [
+     {
+      "text": "Who walked?",
+      "to": "hauke",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hauke": {
+    "text": "\"Hauke. My husband. Three weeks on Thursday.\" She wrings the cloth out. She does it thoroughly. \"He went for cockles on the Long Back, as he's done since he was nine. The bell went, and the others came in, and he was going to fill the second basket. And then it was water.\"\n\n\"People say: the sea takes what it wants. It's nice of them.\" She sits back on her heels. \"But it isn't *true*. The sea's on time. It's the only thing in this town that is.\"",
+    "options": [
+     {
+      "text": "Then why did he stay?",
+      "to": "table",
+      "any": true
+     },
+     {
+      "text": "I'm sorry.",
+      "to": "sorry",
+      "any": true
+     }
+    ]
+   },
+   "sorry": {
+    "text": "\"Yes,\" she says. \"Everybody's sorry. I've got a drawer full.\" She dips the cloth in the pail again, and doesn't take it out.",
+    "options": [
+     {
+      "text": "Then why did he stay out there?",
+      "to": "table",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "table": {
+    "text": "\"That's what I'd like to know.\" For the first time she looks at you properly. \"He read the table every morning. By the jetty there, on the board: the walking hours. He read it like other men read the weather. He read it that day. I've read it since. I've read it till I can sing it.\"\n\n\"It says: on the Long Back until ten past four. At half past four he was still *bending down*. Twenty years he never once...\" She stops. \"Somebody who can't read drowns by the table. Not Hauke.\"",
+    "options": [
+     {
+      "text": "I'll find out.",
+      "to": "yes",
+      "any": true,
+      "if": "quest('wh_high_water') == 0",
+      "do": [
+       "quest_set('wh_high_water', 10)"
+      ]
+     },
+     {
+      "text": "Perhaps he forgot the time.",
+      "to": "forgot",
+      "any": true
+     },
+     {
+      "text": "Ask the harbour office.",
+      "to": "office",
+      "any": true
+     }
+    ]
+   },
+   "forgot": {
+    "text": "\"He boiled eggs by *counting*,\" says Silke Rehm.",
+    "options": [
+     {
+      "text": "I'll find out what happened.",
+      "to": "yes",
+      "any": true,
+      "if": "quest('wh_high_water') == 0",
+      "do": [
+       "quest_set('wh_high_water', 10)"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "office": {
+    "text": "\"I did. Petersen got up when I came in. She never gets up for anybody. She said the table was correct. She said it twice.\" Silke folds the cloth in four. \"I had only asked her for the time.\"",
+    "options": [
+     {
+      "text": "I'll find out what happened.",
+      "to": "yes",
+      "any": true,
+      "if": "quest('wh_high_water') == 0",
+      "do": [
+       "quest_set('wh_high_water', 10)"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "yes": {
+    "text": "She thinks about it. She has the face of somebody who has been offered a lift and is looking at the car.\n\n\"On the Long Back there's a gauge. A post with marks on it, straight out from the jetty, as far as the sand goes. He always put his basket down there. He was always *scratching* about on that post with his knife.\" She gets up; it turns out she is tall. \"They found the basket. They never found the knife.\"\n\n\"Go when it's falling. And when the bell goes, you come back, do you hear? You don't fill *anything*.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "(quest('wh_high_water') == 100 or quest('wh_high_water') == 110)",
+      "text": "The waders have gone from the nail. \"I gave them to Momme,\" says Silke Rehm. \"His leaked. It was silly to have them hang there, and his leaked.\""
+     },
+     {
+      "if": "quest('wh_high_water') == 120",
+      "text": "The step is being scrubbed. She doesn't ask you anything any more."
+     },
+     {
+      "if": "quest('wh_high_water') >= 10",
+      "text": "\"Well?\" says Silke Rehm. She has taken her hands out of the water for it."
+     },
+     {
+      "text": "She is scrubbing. \"Mind the step,\" says Silke Rehm."
+     }
+    ],
+    "options": [
+     {
+      "text": "About your husband.",
+      "to": "hauke",
+      "any": true,
+      "if": "quest('wh_high_water') == 0"
+     },
+     {
+      "text": "He kept a tally on the gauge. The sea was always later than the table.",
+      "to": "tally",
+      "any": true,
+      "if": "quest('wh_high_water') >= 20 and quest('wh_high_water') < 100",
+      "once": true
+     },
+     {
+      "text": "The table was wrong for a year. Then somebody put it right, and told nobody.",
+      "to": "truth",
+      "any": true,
+      "if": "quest('wh_high_water') == 30"
+     },
+     {
+      "text": "How is the boy?",
+      "to": "fiete",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "fiete": {
+    "text": "\"He counts shells. He's up to four thousand.\" She looks across to where he is. \"The pastor says: let him count. I asked him, until when? And the pastor said, until he gets to a number that he likes.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "tally": {
+    "text": "\"*Later*.\" She says the word over again, without a voice. \"So they had time over. Every day. Half an hour.\" And then, slowly, in the way in which one goes down a stair in the dark: \"He told me that. He said it at supper. *There's always half an hour in it, Silke.* He was pleased. I thought that he meant...\"\n\nShe doesn't say what she thought that he meant.\n\n\"Ask the old man,\" she says. \"Ommen. He makes them. He can't look at me either.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "truth": {
+    "text": "It is quiet for so long that you can hear the brush drip.\n\n\"So it was right,\" says Silke Rehm. \"On that day. It said ten past four, and it *was* ten past four.\" She nods. She goes on nodding for a while. \"And everybody knew that it never was.\"\n\n\"Was it you who was going to tell them,\" she says, \"or is it me? Because there are four people out there at this moment. And they've all got half an hour.\"",
+    "options": [
+     {
+      "text": "I'll write it on the board by the jetty.",
+      "to": "board",
+      "any": true
+     },
+     {
+      "text": "Petersen should say it herself.",
+      "to": "self",
+      "any": true
+     },
+     {
+      "text": "I haven't decided.",
+      "to": "undecided",
+      "any": true
+     }
+    ]
+   },
+   "board": {
+    "text": "\"There's chalk in the box under it,\" says Silke Rehm. \"He used to bring me the stumps, for the boy.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "self": {
+    "text": "\"Yes,\" says Silke. \"She should.\" She takes the brush up again and looks at it as if it were somebody else's. \"If you can get her to do that, I'll go and stand at the front.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_silke_front')"
+    ]
+   },
+   "undecided": {
+    "text": "\"No,\" says Silke Rehm. \"I see.\" And she gets down on her knees again in front of the step.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "end_open": {
+    "text": "She is standing by the door, and the door is open, and for once she isn't holding anything.\n\n\"They came by. All of them, the whole street. Klaas said: I'd have stayed as well. He said it right out. And then Antje said it. They'd *all* have stayed.\" She wipes her face with the inside of her arm, because the outside is wet. \"I'd thought he was the only fool, you see. I'd been so angry with him.\"\n\nShe puts something into your hand and closes your fingers over it. It is a knife; it's the twin of the other. \"They were a pair,\" she says. \"Keep them together. I don't want to have to look at one.\"",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_silke_end')",
+     "give('wh_knife2')",
+     "karma_add(1)"
+    ]
+   },
+   "end_shut": {
+    "text": "\"You were with her,\" says Silke Rehm. \"Yesterday the table said ten past four. Today it says twenty to. Tjark has been down at the board with his little box.\" The brush goes to and fro. \"I'm not clever. But I can read.\"\n\n\"So it was wrong,\" she says. \"And now it's wrong again. And you know why, and you're not going to tell me.\" She moves the pail a hand's breadth, so that it stands between you. \"Then you'd better go. The step's wet.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_silke_end')",
+     "karma_add(-2)"
+    ]
+   }
+  }
+ },
+ "wh_gauge": {
+  "name": "The gauge on the Long Back",
+  "portrait": "",
+  "start": [
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "look": {
+    "text": [
+     {
+      "if": "sea() > 0.5",
+      "text": "The post stands in the water, and the water is talking to it. The lowest marks have gone already."
+     },
+     {
+      "if": "flood()",
+      "text": "The post stands on bare sand. Round its foot a saucer of water has begun to shine which wasn't there when you came."
+     },
+     {
+      "text": "A post as thick as a thigh, three metres high, with a painted scale: white, black, white. All round it the sand lies open to the sky, and the town is a row of small dark teeth on the edge of it."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Look at the scratches.]",
+      "to": "marks",
+      "any": true,
+      "if": "quest('wh_high_water') == 10"
+     },
+     {
+      "text": "[Look at the scratches.]",
+      "to": "again",
+      "any": true,
+      "if": "quest('wh_high_water') != 10"
+     },
+     {
+      "text": "When does the water come back?",
+      "to": "when",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "when": {
+    "text": [
+     {
+      "if": "flood()",
+      "text": "It is coming now. You don't have to work it out. You can hear it, if you hold your breath: a small, wide, busy sound, like a great many people taking off their shoes."
+     },
+     {
+      "text": "The low water mark is dry, and the ripples run away from you. There is still time. The cocklers look up at the town now and then, and they don't look at the sea at all. It's the bell that they are waiting for."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "look",
+      "any": true
+     }
+    ]
+   },
+   "again": {
+    "text": [
+     {
+      "if": "quest('wh_high_water') == 0",
+      "text": "Somebody has been at the landward side with a knife. Small strokes in pairs, very neat, one a little above the other. There are a great many of them. They mean nothing to you."
+     },
+     {
+      "text": "Two strokes, and two strokes, and two strokes, with a finger's breadth between. And at the end the one place where they lie on top of each other."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "look",
+      "any": true
+     }
+    ]
+   },
+   "marks": {
+    "text": "They are on the landward side, at the height of a man who is kneeling. Strokes in pairs, each pair with a date. The lower one is marked T, and the upper one S.\n\n*Table. Sea.*\n\nHe has been doing it for a year. Each time the water reached the post he cut where it ought to have stood by the table, and where it did stand. And each time the sea was late. Never by much: a hand, half an hour. There are two hundred and six pairs, and in all of them it's the same hand.\n\nYou look for the last.",
+    "options": [
+     {
+      "text": "[Look for the last.]",
+      "to": "last",
+      "any": true
+     }
+    ]
+   },
+   "last": {
+    "text": "It's right at the bottom. Three weeks ago, on a Thursday.\n\nThere is only one stroke. Or there are two, one exactly on top of the other. He has cut it twice as deep as the rest, as one does when one goes over something that can't be right. Beside it, started and not finished, is a letter; it might be a question mark.\n\nThe knife is still sticking in it.",
+    "options": [
+     {
+      "text": "[Take the knife.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('wh_knife')",
+     "quest_set('wh_high_water', 20)"
+    ]
+   }
+  }
+ },
+ "wh_tideboard": {
+  "name": "The walking hours",
+  "portrait": "",
+  "start": [
+   {
+    "to": "read"
+   }
+  ],
+  "nodes": {
+   "read": {
+    "text": [
+     {
+      "if": "(quest('wh_high_water') == 100 or quest('wh_high_water') == 110)",
+      "text": "WALKING HOURS, in chalk, in an old man's careful hand. Below them, in larger letters, and underlined:\n\nTHE TABLE IS RIGHT. THERE IS NO HALF HOUR IN IT. T. OMMEN.\n\nUnderneath children have drawn a clock, a fish, and a fish with a clock."
+     },
+     {
+      "if": "quest('wh_high_water') == 120",
+      "text": "WALKING HOURS, in chalk. At the bottom is a fresh line: REVISED BY ORDER OF THE HARBOUR OFFICE. Somebody has wiped at it with a sleeve, and given up."
+     },
+     {
+      "text": "A board under a little roof, and on it, in chalk, in an old man's careful hand: WALKING HOURS. There is a line for each of the banks, and a time behind it. PETERSEN, HARBOUR OFFICE. TABLES ARE NOT FOR SALE.\n\nThe chalk of the last line is smudged, at the height of a shoulder. A lot of people have been leaning here."
+     }
+    ],
+    "options": [
+     {
+      "text": "When is low water today?",
+      "to": "low",
+      "any": true
+     },
+     {
+      "text": "[Write under it what happened to the table.]",
+      "to": "write",
+      "any": true,
+      "if": "quest('wh_high_water') == 30"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "low": {
+    "text": [
+     {
+      "if": "flood()",
+      "text": "The line for today says it in plain figures: the tide is making. Anybody who is still out there should be able to see this board from where they stand."
+     },
+     {
+      "text": "The line for today says it in plain figures: the ebb is running. Out on the sand there are people, small as commas."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "read",
+      "any": true
+     }
+    ]
+   },
+   "write": {
+    "text": "The chalk is in the box. It's a short piece, and it will have to do.\n\nFOR A YEAR THIS TABLE WAS HALF AN HOUR SHORT. BY ORDER. SINCE THE LAST NEW MOON IT IS RIGHT AGAIN. NOBODY TOLD YOU. HAUKE REHM DID NOT KNOW.\n\nYou have hardly got to the last word when there is somebody reading over your shoulder. Then there are four. A woman with a basket begins to say it aloud for those at the back, and her voice gives out at *by order*.",
+    "options": [
+     {
+      "text": "[Put the chalk back.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_chalked')",
+     "give('wh_tide_tables')",
+     "quest_set('wh_high_water', 100)",
+     "tide('bell')"
+    ]
+   }
+  }
+ },
+ "wh_tjark": {
+  "name": "Tjark Ommen",
+  "portrait": "m_old",
+  "start": [
+   {
+    "if": "(quest('wh_high_water') == 100 or quest('wh_high_water') == 110) and not flag('wh_tjark_end')",
+    "to": "after"
+   },
+   {
+    "if": "flag('wh_tjark_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "It stands in the middle of the chart room, and it takes up most of it: brass wheels, eleven of them, each on its own arm; and one long wire that runs over all of them to a pen. An old man is oiling it with a feather.\n\n\"This one's the moon,\" he says without turning round. \"This one is the sun, she's further off. Here's the moon when she's near, and that one is the moon when she's sulking. You set them all at a date, and turn the handle; and it draws you the sea.\" He turns it. The pen climbs. \"1904. It has never been wrong. It *can't* be wrong, it's only wheels.\"",
+    "options": [
+     {
+      "text": "And people?",
+      "to": "people",
+      "any": true
+     },
+     {
+      "text": "You make the tide tables.",
+      "to": "make",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_tjark_met')"
+    ]
+   },
+   "people": {
+    "text": "The feather stops.\n\n\"No,\" says Tjark Ommen. \"People can.\"",
+    "options": [
+     {
+      "text": "You make the tide tables?",
+      "to": "make",
+      "any": true
+     },
+     {
+      "text": "[Leave him to it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "make": {
+    "text": "\"Fifty-one years. Every evening one sheet, and down to the board with it before it gets dark.\" He's speaking to the wheels. \"My father did it, and then it was me. There's nobody who'll do it after. Petersen says that one could print it. One *could* print it.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "(quest('wh_high_water') == 100 or quest('wh_high_water') == 110)",
+      "text": "\"I'm teaching the boy,\" says Tjark Ommen. \"Fiete. He can't reach the sun yet. I've put a box there for him.\""
+     },
+     {
+      "if": "quest('wh_high_water') == 120",
+      "text": "\"It's in,\" he says. \"It's all in. You needn't come and look.\" There is a smear of oil on his cheek. He has been wiping his eyes with the wrong hand."
+     },
+     {
+      "if": "hour() >= 20 or hour() < 6",
+      "text": "The lamp is burning over the machine. \"I don't sleep much,\" says Tjark Ommen. \"At my age one's only practising.\""
+     },
+     {
+      "text": "\"The moon's low on oil,\" says Tjark Ommen."
+     }
+    ],
+    "options": [
+     {
+      "text": "How does one read such a table?",
+      "to": "how",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "What is the sea going to do next?",
+      "to": "next",
+      "any": true
+     },
+     {
+      "text": "I've been at the gauge. He left his knife there.",
+      "to": "knife",
+      "any": true,
+      "if": "quest('wh_high_water') == 20 and has_item('wh_knife')"
+     },
+     {
+      "text": "One of the wheels has been moved. There's fresh chalk on a tooth.",
+      "to": "tooth",
+      "any": true,
+      "if": "quest('wh_high_water') >= 10 and quest('wh_high_water') < 30 and flag('wh_tooth')"
+     },
+     {
+      "text": "Who will tell the town?",
+      "to": "who",
+      "any": true,
+      "if": "quest('wh_high_water') == 30"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "how": {
+    "text": "\"High, low, high, low. Each day it's fifty minutes later than the day before, because the moon's always a bit late; she always was.\" He counts it out on his fingers for you. \"After the new moon and the full moon it goes higher and further out. Then you can walk right to the Mole. In between it's lazy. And when it *turns*, you turn.\" He holds up one of the fingers. \"You don't look at it first. You turn.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "next": {
+    "text": [
+     {
+      "if": "flood()",
+      "text": "He doesn't look at a clock. He puts his hand on the big wheel as one puts it on a cow.\n\n\"Coming in,\" he says. \"If somebody's out there, they want to be walking now.\""
+     },
+     {
+      "if": "sea() < 0.45",
+      "text": "He puts his hand on the big wheel as one puts it on a cow.\n\n\"Going out. She's as good as gone. That's your time, if you've got business out there.\""
+     },
+     {
+      "text": "He puts his hand on the big wheel as one puts it on a cow.\n\n\"Falling,\" he says. \"But she's in no hurry. Give her two hours.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "knife": {
+    "text": "You lay it on the chart table. It's a small knife with a horn handle; H.R. is burnt into it.\n\nTjark Ommen looks at it, and then he puts down the feather, and then the oil can, and then he sits on a stool that isn't quite where he thought.\n\n\"He was counting,\" he says. \"Of course he was counting. A man like that.\"",
+    "options": [
+     {
+      "text": "Two hundred and six times the sea was late. And then once it wasn't.",
+      "to": "confess",
+      "any": true
+     }
+    ]
+   },
+   "tooth": {
+    "text": "He takes off his glasses. He cleans them on the rag with which he has been cleaning the moon, and puts them on again, and now he sees you through a film of oil.\n\n\"You've good eyes,\" says Tjark Ommen. \"Or else you've bad manners. It comes to the same.\"",
+    "options": [
+     {
+      "text": "Tell me about the tooth.",
+      "to": "confess",
+      "any": true
+     }
+    ]
+   },
+   "confess": {
+    "text": "\"One tooth,\" he says. \"On the big wheel. I set it forward a year ago, one single tooth; that's half an hour. She'd asked me to. Petersen. So that they'd be off the sand in good time in the evening. She had her reasons. I thought: who's it going to hurt, half an hour less of wet feet?\"\n\nThe pen has stopped in the middle of a hill.\n\n\"And they found out. Not that it was wrong; only that there was time in it. They told each other. *There's always half an hour.* And then three weeks ago she came up here and said: it isn't needed any more, Tjark. Put it back. And I was so *glad*.\" He holds his hands out in front of him, as if somebody were to take them away. \"I put it right. On the Wednesday.\"",
+    "options": [
+     {
+      "text": "And on the Thursday he trusted it to be wrong.",
+      "to": "thursday",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('wh_high_water', 30)"
+    ]
+   },
+   "thursday": {
+    "text": "\"We stopped lying,\" says Tjark Ommen. \"That's what drowned him. Nobody had ever told them that it was wrong. So how was anybody to tell them that it was *right*?\"",
+    "options": [
+     {
+      "text": "What did she need the half hour for?",
+      "to": "why",
+      "any": true
+     },
+     {
+      "text": "They are still out there counting on it.",
+      "to": "still",
+      "any": true
+     }
+    ]
+   },
+   "why": {
+    "text": "\"You ask her that. I only turn the handle.\" Then he says, lower: \"Look at the Mole. Look how high she lies. There was something in her once, and she's been getting lighter for a year.\"",
+    "options": [
+     {
+      "text": "They are still out there counting on that half hour.",
+      "to": "still",
+      "any": true
+     }
+    ]
+   },
+   "still": {
+    "text": "\"I know!\" It is the first loud thing he has said. \"I hang the sheet up every evening, and I stand there. I stand next to it. They say, evening, Tjark! And I say, evening.\"\n\n\"If you write it up, I'll sign it. If she does, I'll sign that. But I can't be the one who...\" He picks up the feather. \"I can't be the one who *starts*.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "who": {
+    "text": "\"Not me,\" he says at once. \"I'd sign. There's chalk down there in the box. Or go to her; she's only across the gangway. I hear her walking up and down at night.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": [
+     {
+      "if": "quest('wh_high_water') == 100",
+      "text": "\"I've signed it,\" says Tjark Ommen. \"I went down there and they all stood round it. And I thought: now. And then old Lührs takes her hat off. She says, 'Ommen, how's one to read the bit with the moon?'\" He shakes his head. \"They wanted to know how it *works*. Fifty-one years. Nobody had ever asked.\""
+     },
+     {
+      "text": "\"She read it out,\" says Tjark Ommen. \"From the bulwark, with her hat in her hand. And then she said: and it was Ommen who didn't want to. That's not even true. I never said a word. She said it all the same.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_tjark_end')"
+    ]
+   }
+  }
+ },
+ "wh_machine": {
+  "name": "The tide machine",
+  "portrait": "",
+  "start": [
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "look": {
+    "text": "Eleven brass wheels on eleven arms. R. FUESS, STEGLITZ, 1904. A wire goes up and down over all of them and ends in a pen, and what the pen draws is the sea.\n\nEach of the wheels has a small brass plate. MOON. SUN. MOON, NEAR. MOON, DECLINING. On the paper is tomorrow already.",
+    "options": [
+     {
+      "text": "[Turn the handle.]",
+      "to": "turn",
+      "any": true
+     },
+     {
+      "text": "[Look closely at the big wheel.]",
+      "to": "wheel",
+      "any": true,
+      "if": "quest('wh_high_water') >= 10 and quest('wh_high_water') < 30 and not flag('wh_tooth')",
+      "skill": [
+       "engineering",
+       35
+      ],
+      "fail": "nothing"
+     },
+     {
+      "text": "[Look closely at the big wheel.]",
+      "to": "sci",
+      "any": true,
+      "if": "quest('wh_high_water') >= 10 and quest('wh_high_water') < 30 and not flag('wh_tooth')",
+      "skill": [
+       "science",
+       35
+      ],
+      "fail": "nothing"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "turn": {
+    "text": "It goes round like butter. The pen climbs, leans over, and goes down; and climbs. Two hills for each day. After a fortnight of turning they're higher, and then they are lower again. You could do this for a long time. One can see how somebody would.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "look",
+      "any": true
+     }
+    ]
+   },
+   "nothing": {
+    "text": "It is brass. It's very clean. It gleams at you in eleven places, and keeps its counsel.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "look",
+      "any": true
+     }
+    ]
+   },
+   "wheel": {
+    "text": "The plate says MOON. There are a hundred and twenty teeth, all of them black in the gaps with half a century of oil; and two that aren't. Between those two the brass is bright. The wheel has been lifted out and set down again one tooth further, and then, not long ago, it was lifted out and set back.\n\nOn one of them is a dab of chalk, as one marks a thing which one means to put right.\n\nOne tooth is half an hour. You work it out twice.",
+    "options": [
+     {
+      "text": "[Step back.]",
+      "to": "look",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_tooth')"
+    ]
+   },
+   "sci": {
+    "text": "You take the sheet off the roll and go back along the curve. It's beautiful. And then, three weeks ago on a Wednesday, there's a step in it, so small that it might be the paper: the whole sea has moved sideways by half an hour, between one evening and the next.\n\nA sea doesn't do that. A wheel does.",
+    "options": [
+     {
+      "text": "[Roll it up again.]",
+      "to": "look",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_tooth')"
+    ]
+   }
+  }
+ },
+ "wh_swantje": {
+  "name": "Swantje Petersen",
+  "portrait": "f_merchant",
+  "start": [
+   {
+    "if": "quest('wh_high_water') == 110 and not flag('wh_sw_end')",
+    "to": "after"
+   },
+   {
+    "if": "flag('wh_sw_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "Behind the desk sits a woman in a captain's jacket which has been let out, and then taken in. She has three telephones in front of her. None of them has a wire.\n\n\"Petersen, harbour office,\" she says. \"Everything in this town is for sale. That chair's twelve tokens. What is it that you want?\"",
+    "options": [
+     {
+      "text": "The tide tables.",
+      "to": "tables",
+      "any": true
+     },
+     {
+      "text": "Who runs Wrackhafen?",
+      "to": "runs",
+      "any": true
+     },
+     {
+      "text": "What does the town live on?",
+      "to": "live",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_sw_met')"
+    ]
+   },
+   "tables": {
+    "text": "\"Except those,\" says Swantje Petersen pleasantly. \"Somebody who's got the tables can come and go when he likes. To the south there's a cove full of people with lanterns who'd give a great deal to come when they like.\" She squares a sheet of paper with the edge of the desk. \"The walking hours are on the board by the jetty. They're free. They are for people who live here, and have to get their feet wet.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "runs": {
+    "text": "\"I do, until somebody wants to. So far everybody's been up here once, and looked at the books, and gone away again.\" She points with her pen at the floor. \"Listen.\"\n\nYou listen. Far down, under the plates, under the market, something is lapping.\n\n\"At spring tide it's a hand deep in the hold. Last year it was a finger. People say, it's a damp old ship. I don't contradict them.\"",
+    "options": [
+     {
+      "text": "And what can one do about that?",
+      "to": "door",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "door": {
+    "text": "\"Thirty tons of steel can. A gate, across the gap between the halves, and the same again on the sea side. Poseidon would weld it. Poseidon wants paying.\" She says it lightly, like somebody who gives you the price of a chair. \"One more hand, and there's no market. Two more, and there's no town. I give it three winters. I don't say so in the street.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "live": {
+    "text": "\"On other people's bad luck,\" says Petersen. \"Found it is yours. That's the whole of the law here. Floats it is ours; that's the small print.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('wh_high_water') == 110",
+      "text": "The captain's jacket hangs over the back of the chair. She's sitting beside it. \"Petersen,\" she says. \"Just Petersen.\""
+     },
+     {
+      "if": "quest('wh_high_water') == 100",
+      "text": "\"You might have come up here first,\" says Swantje Petersen. The desk has been cleared. \"There's nothing on the chair, you can sit down. It isn't mine any more.\""
+     },
+     {
+      "if": "quest('wh_high_water') == 120",
+      "text": "\"We had an agreement, and you've been paid,\" says Petersen. She doesn't look well. \"What else is there?\""
+     },
+     {
+      "if": "quest('wh_high_water') == 30",
+      "text": "She sees your face, and puts the cap on her pen.\n\n\"Shut the door,\" says Swantje Petersen."
+     },
+     {
+      "text": "\"Petersen,\" she says. \"Buy, sell or complain?\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Hauke Rehm drowned by a table that was right.",
+      "to": "confront",
+      "any": true,
+      "if": "quest('wh_high_water') == 30"
+     },
+     {
+      "text": "What is the matter with the Mole?",
+      "to": "mole",
+      "any": true,
+      "if": "quest('wh_high_water') >= 20 and quest('wh_high_water') < 30",
+      "once": true
+     },
+     {
+      "text": "I'd like a drum of the diesel.",
+      "to": "diesel",
+      "any": true,
+      "if": "((quest('wh_high_water') == 100 or quest('wh_high_water') == 110) or quest('wh_high_water') == 120) and quest('wh_salvage') == 20 and not has_item('wh_diesel') and not flag('wh_has_diesel')"
+     },
+     {
+      "text": "Who owns the Marlin?",
+      "to": "marlin",
+      "any": true,
+      "if": "quest('wh_salvage') >= 10 and quest('wh_salvage') < 100",
+      "once": true
+     },
+     {
+      "text": "What does the town live on?",
+      "to": "live",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Who runs Wrackhafen?",
+      "to": "runs",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "marlin": {
+    "text": "\"Two families and a rope each.\" Petersen shuts her eyes for a moment. \"I have a file on it that's older than I am. By the book it's quite simple. Found it is yours, and they've both found her. Floats it is ours. If she ever *floated*, with somebody aboard who can steer, she'd belong to whoever that was. I've read it out to them. They said, she's never going to float.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "mole": {
+    "text": "\"She's a wreck,\" says Petersen. \"She's been one for some time.\" It comes very quickly; and a moment later, when it is no longer of any use, she smiles.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "diesel": {
+    "text": "\"Everybody knows about it now anyway.\" She writes two lines on a slip, and tears it off. \"Third hatch in the hold, with a tap. Tell him it's for the harbour. It *is* for the harbour, isn't it?\"",
+    "options": [
+     {
+      "text": "[Take the slip and the drum.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('wh_diesel')",
+     "set_flag('wh_has_diesel')"
+    ]
+   },
+   "confront": {
+    "text": "She doesn't ask who has told you. She looks at the three telephones, one after another.\n\n\"Forty thousand litres,\" says Swantje Petersen. \"In the bunkers of the Mole; I found it by accident. If one single person had known that, the Cove would have known it by the evening. So I needed the last half hour of each ebb, with nobody on the sand. I had four men and a hand pump. A year.\" She says it all quite evenly. \"I thought about it for a week. I thought: they'll come in half an hour early. Who's ever been hurt by coming in *early*?\"\n\n\"It's the gate. It's all gone for the gate. It is ordered.\"",
+    "options": [
+     {
+      "text": "Somebody was hurt.",
+      "to": "hurt",
+      "any": true
+     }
+    ]
+   },
+   "hurt": {
+    "text": "\"Yes,\" says Petersen.\n\n\"When the tanks were dry, I had the wheel put right the same day. The *same day*. I was proud of that.\" She has taken hold of the edge of the desk. \"It never crossed my mind that they'd noticed. I thought they believed me.\"\n\nSomewhere below the water slaps against a plate, and she waits until it has finished.\n\n\"And now what?\" she asks.",
+    "options": [
+     {
+      "text": "You go down there and read it out yourself.",
+      "to": "self",
+      "any": true,
+      "skill": [
+       "persuasion",
+       45
+      ],
+      "fail": "wont"
+     },
+     {
+      "text": "You go down there. Silke Rehm is going to stand at the front.",
+      "to": "self",
+      "any": true,
+      "if": "flag('wh_silke_front')",
+      "skill": [
+       "persuasion",
+       25
+      ],
+      "fail": "wont"
+     },
+     {
+      "text": "The town needs its gate. What is it worth to you?",
+      "to": "price",
+      "any": true
+     },
+     {
+      "text": "Then I'll write it on the board.",
+      "to": "board",
+      "any": true
+     }
+    ]
+   },
+   "wont": {
+    "text": "\"And by tonight there's a new harbour master, who can count up to ten; and nobody orders a gate.\" She shakes her head. \"No. I'll carry it. I'm good at carrying.\"",
+    "options": [
+     {
+      "text": "It isn't you who is out there on the sand.",
+      "to": "self",
+      "any": true,
+      "skill": [
+       "persuasion",
+       60
+      ],
+      "fail": "wont2"
+     },
+     {
+      "text": "The town needs its gate. What is it worth to you?",
+      "to": "price",
+      "any": true
+     },
+     {
+      "text": "Then I'll write it on the board.",
+      "to": "board",
+      "any": true
+     }
+    ]
+   },
+   "wont2": {
+    "text": "\"No,\" she says. \"It isn't.\" But she stays sitting.",
+    "options": [
+     {
+      "text": "What is it worth to you?",
+      "to": "price",
+      "any": true
+     },
+     {
+      "text": "Then I'll write it on the board.",
+      "to": "board",
+      "any": true
+     }
+    ]
+   },
+   "board": {
+    "text": "\"Then write it properly,\" says Swantje Petersen. \"Write *by order*. Leave Ommen out.\" She has turned towards the window. \"The chalk's in the box.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "self": {
+    "text": "It takes a long time. You hear the market underneath, and a child, and a hammer.\n\nThen she gets up. She takes her hat from the hook; she puts it on, and takes it off again, and keeps it in her hand.\n\n\"My father used to say that a harbour is a place where people can *rely* on something,\" says Petersen. \"I had that over the desk. I took it down about a year ago. I said it was because of the damp.\"\n\nShe is already on the stairs. A minute later the bell begins to ring, at the wrong time; and all over the town people stop, and turn their heads, and come.",
+    "options": [
+     {
+      "text": "[Follow her.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "tide('bell')",
+     "quest_set('wh_high_water', 110)"
+    ]
+   },
+   "price": {
+    "text": "It's the first time that she has looked at you with any interest.\n\n\"Three hundred,\" says Petersen. \"And the tables. The real ones, for the year.\" A pause. \"And Ommen puts his tooth back in, tonight, and this time it *stays*. Then it's wrong again, and they're safe again. Half an hour too early, until I'm dead. That's what you want, isn't it? That nobody else drowns?\"\n\nIt is a very tidy solution. She has clearly had three weeks to think about it.",
+    "options": [
+     {
+      "text": "Agreed.",
+      "to": "taken",
+      "any": true,
+      "do": [
+       "give('coin', 300)",
+       "give('wh_tide_tables')",
+       "quest_set('wh_high_water', 120)"
+      ]
+     },
+     {
+      "text": "No.",
+      "to": "no",
+      "any": true
+     }
+    ]
+   },
+   "taken": {
+    "text": "She counts it out on to the blotter in stacks of ten, and squares each of them with her thumb.\n\n\"Everything's for sale here,\" she says. \"I keep on telling people.\"",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "no": {
+    "text": "\"No,\" says Petersen. It almost sounds like relief.",
+    "options": [
+     {
+      "text": "You go down there and read it out yourself.",
+      "to": "self",
+      "any": true,
+      "skill": [
+       "persuasion",
+       35
+      ],
+      "fail": "wont2"
+     },
+     {
+      "text": "Then I'll write it on the board.",
+      "to": "board",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": "She has a list in front of her. It has four columns.\n\n\"They've let me stay until the gate's in. Under *supervision*. Old Hinnerk and old Lührs; they're up here every evening. They sit there on the two chairs. They've never in their lives been in one room.\" She rubs her eyes. \"They check my sums. They check *each other's* sums.\"\n\nShe takes a small grey book out of the drawer, and pushes it across to you. HIGH AND LOW WATER. \"Not for sale,\" says Petersen. \"So you can't pay for it.\"",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_sw_end')",
+     "give('wh_tide_tables')"
+    ]
+   }
+  }
+ },
+ "wh_antje": {
+  "name": "Antje",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "(quest('wh_high_water') == 100 or quest('wh_high_water') == 110)",
+      "text": "\"By the table,\" says Antje. \"To the *minute*. I've told my sister that I'll drown her myself if she isn't.\""
+     },
+     {
+      "text": "\"Table says ten to. So that's twenty past.\" Antje doesn't stop raking for you. \"There's always half an hour in it. Everybody knows that! You can set your clock by it.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Did you know Hauke Rehm?",
+      "to": "hauke",
+      "any": true,
+      "if": "not (quest('wh_high_water') == 100 or quest('wh_high_water') == 110)",
+      "once": true
+     },
+     {
+      "text": "Where can one walk out here?",
+      "to": "where",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hauke": {
+    "text": "\"When the bell goes, I've still time to fill this one, and then that one.\" She has done it in her head already. \"Hauke? That was bad luck. He must have slipped.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "where": {
+    "text": "\"Follow the brooms. The birch poles, with the twigs on. Where there's a broom, it carries; where there are two, there's a gully and you can get through. Where there's none...\" A shrug. \"Then there's none.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "wh_klaas": {
+  "name": "Klaas",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "(quest('wh_high_water') == 100 or quest('wh_high_water') == 110)",
+      "text": "\"I'd have stayed as well,\" says Klaas. \"That's what I keep on thinking. I was two hundred metres away. I'd have *stayed*.\""
+     },
+     {
+      "text": "Klaas straightens his back, and it takes him as long as it takes other people to get up. \"It's an honest living. You bend down, and there it is. And you've always got a bit over at the end. Half an hour. It's like a tip.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Did you know Hauke Rehm?",
+      "to": "hauke",
+      "any": true,
+      "if": "not (quest('wh_high_water') == 100 or quest('wh_high_water') == 110)",
+      "once": true
+     },
+     {
+      "text": "Where can one walk out here?",
+      "to": "where",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hauke": {
+    "text": "\"We all shouted. He waved. He thought we meant, good night.\" Klaas bends down again.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "where": {
+    "text": "\"Follow the brooms. The birch poles, with the twigs on. Where there's a broom, it carries; where there are two, there's a gully and you can get through. Where there's none...\" A shrug. \"Then there's none.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "wh_momme": {
+  "name": "Momme",
+  "portrait": "m_old",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "(quest('wh_high_water') == 100 or quest('wh_high_water') == 110)",
+      "text": "He's wearing a good pair of waders. They are a little long in the leg. \"Dry,\" says Momme, and looks down at them, and for a moment he can't go on."
+     },
+     {
+      "text": "\"You read the sand with your feet,\" says Momme. \"And the table with one eye. They always put the time in early, for the children. Quite right, too.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Did you know Hauke Rehm?",
+      "to": "hauke",
+      "any": true,
+      "if": "not (quest('wh_high_water') == 100 or quest('wh_high_water') == 110)",
+      "once": true
+     },
+     {
+      "text": "Where can one walk out here?",
+      "to": "where",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hauke": {
+    "text": "\"I've been out here sixty years. I've seen it come in like a dog and I've seen it come in like a train.\" He spits. \"Never seen it come early. Not till that Thursday.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "where": {
+    "text": "\"Follow the brooms. The birch poles, with the twigs on. Where there's a broom, it carries; where there are two, there's a gully and you can get through. Where there's none...\" A shrug. \"Then there's none.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "wh_grietje": {
+  "name": "Grietje",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "(quest('wh_high_water') == 100 or quest('wh_high_water') == 110)",
+      "text": "\"I said that to you,\" says Grietje. She has gone red. \"That time. I said, or they'll put it right. I've not slept since.\""
+     },
+     {
+      "text": "\"Are you from the office?\" asks Grietje. \"No? Then I'll tell you: it's good for half an hour more than they say. But don't tell them that we know. Or they'll put it *right*.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Did you know Hauke Rehm?",
+      "to": "hauke",
+      "any": true,
+      "if": "not (quest('wh_high_water') == 100 or quest('wh_high_water') == 110)",
+      "once": true
+     },
+     {
+      "text": "Where can one walk out here?",
+      "to": "where",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hauke": {
+    "text": "\"Mind the gullies. They fill from the back. You're standing there looking at the sea, and it's already behind you with its hat on.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "where": {
+    "text": "\"Follow the brooms. The birch poles, with the twigs on. Where there's a broom, it carries; where there are two, there's a gully and you can get through. Where there's none...\" A shrug. \"Then there's none.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "wh_gerrit": {
+  "name": "Gerrit Hinnerk",
+  "portrait": "m_old",
+  "start": [
+   {
+    "if": "quest('wh_salvage') == 100 and not flag('wh_ger_end')",
+    "to": "sailed"
+   },
+   {
+    "if": "quest('wh_salvage') == 110 and not flag('wh_ger_end')",
+    "to": "won"
+   },
+   {
+    "if": "quest('wh_salvage') == 120 and not flag('wh_ger_end')",
+    "to": "lost"
+   },
+   {
+    "if": "flag('wh_ger_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "An old man sits on a bollard, and holds a rope. He isn't doing anything with it. The rope goes over the shingle and up to the bow of a trawler, and there it's made fast with a knot as big as a head.\n\n\"Mine,\" says the old man.\n\nA stone's throw further along, on another bollard, sits an old woman. She has got hold of a rope as well.",
+    "options": [
+     {
+      "text": "What's yours?",
+      "to": "marlin",
+      "any": true
+     },
+     {
+      "text": "And who is that?",
+      "to": "who",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_ger_met')"
+    ]
+   },
+   "marlin": {
+    "text": "\"The Marlin. My grandfather tied this to her in '54. On the Tuesday! And then on the Wednesday a Lührs comes along and ties *another* one on, as if nobody could see it.\" He tugs, to show you. The trawler doesn't take any notice. \"Found it is yours. We found her. There's forty tons of plate in that, and a winch.\"",
+    "options": [
+     {
+      "text": "Then why don't you take her apart?",
+      "to": "apart",
+      "any": true
+     },
+     {
+      "text": "And who is that?",
+      "to": "who",
+      "any": true
+     }
+    ]
+   },
+   "who": {
+    "text": "\"Nobody,\" says Gerrit Hinnerk. And then, rather louder: \"A *Lührs*.\"\n\n\"Hinnerk!\" comes back across the shingle. It sounds like a greeting which has been left out in the rain for forty years.",
+    "options": [
+     {
+      "text": "What's it about?",
+      "to": "marlin",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "apart": {
+    "text": "\"Because the moment I let go of this, she'll say I've given it up. And the moment she lets go of hers, I'll say so.\" He settles himself. The bollard has become quite smooth. \"We sit here in the day. At night we've each got a dog. Well, we had. They got on with each other.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('wh_salvage') == 100",
+      "text": "He's got the rope with him. It's rolled up, and it lies on his knee like a cat. \"Good rope, this,\" says Gerrit Hinnerk."
+     },
+     {
+      "if": "quest('wh_salvage') >= 110",
+      "text": "\"Well,\" says Gerrit Hinnerk. He looks at the place where the other bollard is. \"Quiet.\""
+     },
+     {
+      "if": "(hour() >= 21 or hour() < 5)",
+      "text": "He has a blanket round him. \"She'll drop off first,\" says Gerrit Hinnerk. \"She always does.\" His eyes are shut."
+     },
+     {
+      "text": "\"Mine,\" says Gerrit Hinnerk."
+     }
+    ],
+    "options": [
+     {
+      "text": "Is there something that one could do about it?",
+      "to": "cut",
+      "any": true,
+      "if": "quest('wh_salvage') == 0"
+     },
+     {
+      "text": "There's been somebody aboard her. There's a lamp, and it's still warm.",
+      "to": "aboard",
+      "any": true,
+      "if": "quest('wh_salvage') == 20",
+      "once": true
+     },
+     {
+      "text": "Your neighbour's rope is cut.",
+      "to": "pay",
+      "any": true,
+      "if": "flag('wh_cut_l') and quest('wh_salvage') < 100"
+     },
+     {
+      "text": "What's that about the Lührs and you?",
+      "to": "feud",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "feud": {
+    "text": "\"She threw a wedding,\" says Gerrit. \"Threw it! As one throws a plate. It was all ready, there was a cow. I'd put a tie on.\" He's silent for a good while. \"It was about the Marlin. I said, once we're married it's one rope. And she said, *whose*?\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "cut": {
+    "text": "He looks round. He beckons, and you bend down, and he smells of tar and liquorice.\n\n\"A rope,\" says Gerrit Hinnerk, \"is only a rope. Things rub through. I'd have a hundred and twenty tokens for anybody who was there when that one over there *rubbed through*.\" He straightens up. \"At night. When she's having her forty winks.\"",
+    "options": [
+     {
+      "text": "I'll look at it.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('wh_salvage', 10)"
+      ]
+     },
+     {
+      "text": "I don't cut ropes.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "aboard": {
+    "text": "\"In the *Marlin*?\" He has half got up; then he remembers the rope, and sits down. \"That'll be one of *hers*. They want to sit her out from inside! Cut it. Cut it tonight. I'll make it a hundred and fifty.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_ger_more')"
+    ]
+   },
+   "pay": {
+    "text": "He gets up. He walks over, all the way, quite stiffly, and looks at the end of the rope, which is lying in the shingle. He picks it up. Then he puts it down again carefully, about where it was.\n\n\"Then she's mine,\" says Gerrit Hinnerk.\n\nHe counts out the money. It takes him a long time. He keeps on looking across to see whether somebody isn't going to shout something.",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('coin', 120)",
+     "only(flag('wh_ger_more'), \"give('coin', 30)\")",
+     "quest_set('wh_salvage', 110)"
+    ]
+   },
+   "won": {
+    "text": "They have begun on the plates. Two of the Hinnerks are up there with torches, and the sparks fall down into the sand.\n\n\"She hasn't come today,\" says Gerrit Hinnerk. \"Lührs. She always used to be here at seven.\" He's sitting on his bollard. There isn't any rope. He doesn't know what to do with his hands.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_ger_end')"
+    ]
+   },
+   "lost": {
+    "text": "\"You've got a knife,\" says Gerrit Hinnerk. \"I see that you've got a knife.\" In his hand he's still holding three metres of rope, and at the end of it there is nothing. \"It was my grandfather's knot.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_ger_end')",
+     "karma_add(-1)"
+    ]
+   },
+   "sailed": {
+    "text": "\"Did you see it?\" says Gerrit Hinnerk. \"She *went*! She picked up her backside, and off she went! Forty years I've sat here and told everybody that she wouldn't float; and it's my Wiebke standing there, at the wheel...\" He's crying, and doesn't seem to mind. \"She waved. She'd cut my rope. Nice clean cut. I taught her that.\"\n\nThe old woman is sitting on his bollard, next to him. There's just about room.\n\n\"Floats it is ours,\" says Alma Lührs. \"That's the small print, you old fool.\"",
+    "options": [
+     {
+      "text": "[Leave them to it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_ger_end')",
+     "set_flag('wh_alma_end')"
+    ]
+   }
+  }
+ },
+ "wh_alma": {
+  "name": "Alma Lührs",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "quest('wh_salvage') == 120 and not flag('wh_alma_end')",
+    "to": "won"
+   },
+   {
+    "if": "quest('wh_salvage') == 110 and not flag('wh_alma_end')",
+    "to": "lost"
+   },
+   {
+    "if": "flag('wh_alma_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "She has knitted about two metres of something grey, and it's all in one colour and all of one width, and seems not to be meant to become anything. A rope is wound round her left wrist. It goes up to the trawler.\n\n\"If he's sent you,\" says Alma Lührs, \"you can tell him that his knot's slipping.\"",
+    "options": [
+     {
+      "text": "Who?",
+      "to": "who",
+      "any": true
+     },
+     {
+      "text": "What is this about?",
+      "to": "what",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_alma_met')"
+    ]
+   },
+   "who": {
+    "text": "\"He knows who.\" She raises her voice. \"HE KNOWS WHO!\"\n\n\"Lührs!\" comes the answer. She nods, satisfied, as if she'd checked a fence.",
+    "options": [
+     {
+      "text": "What is this about?",
+      "to": "what",
+      "any": true
+     }
+    ]
+   },
+   "what": {
+    "text": "\"My grandmother swam out to her on the *Monday*. In October! She hadn't got a rope with her, so she went back for one. And when she gets there on the Wednesday, there's a Hinnerk sitting on it with a face.\" Alma turns her knitting. \"We found her first. We only *tied* her second.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('wh_salvage') == 100",
+      "text": "She's teaching Gerrit Hinnerk to knit. Nobody has asked him whether he wants to. \"Under,\" says Alma Lührs. \"*Under*. Lord.\""
+     },
+     {
+      "if": "quest('wh_salvage') >= 110",
+      "text": "\"It's finished,\" says Alma Lührs. She means the knitting."
+     },
+     {
+      "if": "(hour() >= 21 or hour() < 5)",
+      "text": "Her chin has sunk on her chest. The needles go on, all the same."
+     },
+     {
+      "text": "\"Forty-one rows,\" says Alma Lührs. \"Don't make me lose count.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Is there something that one could do about it?",
+      "to": "cut",
+      "any": true,
+      "if": "quest('wh_salvage') == 0"
+     },
+     {
+      "text": "There's been somebody aboard her. There's a lamp, and it's still warm.",
+      "to": "aboard",
+      "any": true,
+      "if": "quest('wh_salvage') == 20",
+      "once": true
+     },
+     {
+      "text": "Your neighbour's rope is cut.",
+      "to": "pay",
+      "any": true,
+      "if": "flag('wh_cut_h') and quest('wh_salvage') < 100"
+     },
+     {
+      "text": "You nearly married him.",
+      "to": "wedding",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wedding": {
+    "text": "The needles stop.\n\n\"There was a *cow*,\" says Alma Lührs. They go on again. \"I'd have taken his name. I'd have taken his mother! But he stands there in that tie, and he says to me: then it's one rope. And he was *looking at the boat* while he said it.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "cut": {
+    "text": "She doesn't look round. She doesn't even speak more quietly.\n\n\"A hundred and twenty,\" says Alma Lührs. \"If his rope goes. I won't ask how. You'd have to do it at night, when he's pretending to be awake.\"",
+    "options": [
+     {
+      "text": "I'll look at it.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('wh_salvage', 10)"
+      ]
+     },
+     {
+      "text": "I don't cut ropes.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "aboard": {
+    "text": "\"That'll be a Hinnerk,\" she says at once. And then the needles slow down, and she counts something which isn't a row. \"My Jorin is out a great deal in the evenings,\" says Alma Lührs. \"He told me that it was the *choir*.\"",
+    "options": [
+     {
+      "text": "Have you got a choir here?",
+      "to": "choir",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "choir": {
+    "text": "\"No,\" says Alma Lührs.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "pay": {
+    "text": "She rolls up the knitting, and puts it in the bag. She undoes the rope from her wrist. There is a white band there which hasn't seen the sun since she was a girl.\n\n\"So that's that,\" says Alma Lührs, and gives you the money; and looks across. \"He isn't saying anything,\" she says. \"Why isn't he saying anything?\"",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('coin', 120)",
+     "quest_set('wh_salvage', 120)"
+    ]
+   },
+   "won": {
+    "text": "\"He came to the house,\" says Alma Lührs. \"Hinnerk. He stood there. I said, *what*? And he said, nothing. He only wanted to see where I was.\" She's looking at the boat. Her people have begun to cut up the winch. \"She's only iron, isn't she? I'd never seen her without thinking of something.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_alma_end')"
+    ]
+   },
+   "lost": {
+    "text": "You find her in front of her house, in the sun, with her hands in her lap.\n\n\"I sleep very well,\" says Alma Lührs. \"Since. I get up at seven, and then I don't know where to go.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_alma_end')",
+     "karma_add(-1)"
+    ]
+   }
+  }
+ },
+ "wh_rope_h": {
+  "name": "The Hinnerk rope",
+  "portrait": "",
+  "start": [
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "look": {
+    "text": [
+     {
+      "if": "flag('wh_cut_h')",
+      "text": "Two metres of rope and a clean cut."
+     },
+     {
+      "if": "quest('wh_salvage') == 100",
+      "text": "Two metres of rope and a clean cut. Somebody has tied a bow in the end of it."
+     },
+     {
+      "text": "A rope as thick as your wrist, tarred so often that it won't bend any more. A tin tag: HINNERK, '54, on the Tuesday."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Cut it.]",
+      "to": "watched",
+      "any": true,
+      "if": "quest('wh_salvage') >= 10 and quest('wh_salvage') < 100 and not (hour() >= 21 or hour() < 5) and not flag('wh_cut_h')"
+     },
+     {
+      "text": "[Cut it.]",
+      "to": "cut",
+      "any": true,
+      "if": "quest('wh_salvage') >= 10 and quest('wh_salvage') < 100 and (hour() >= 21 or hour() < 5) and not flag('wh_cut_h') and not flag('wh_cut_l')"
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "watched": {
+    "text": "You've hardly got the knife out when two old people say \"*Ahem*\" at the same moment. It's the first thing in forty years that they've done together.\n\nNot by daylight.",
+    "options": [
+     {
+      "text": "[Put the knife away.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "cut": {
+    "text": "It isn't rope inside, it is more like wood. Then it gives, strand by strand; and the last one goes with a noise like a cough.\n\nOn the other bollard somebody snores. The trawler lies there as she's always lain.",
+    "options": [
+     {
+      "text": "[Put the knife away.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_cut_h')"
+    ]
+   }
+  }
+ },
+ "wh_rope_l": {
+  "name": "The Lührs rope",
+  "portrait": "",
+  "start": [
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "look": {
+    "text": [
+     {
+      "if": "flag('wh_cut_l')",
+      "text": "Two metres of rope and a clean cut."
+     },
+     {
+      "if": "quest('wh_salvage') == 100",
+      "text": "Two metres of rope and a clean cut. Somebody has tied a bow in the end of it."
+     },
+     {
+      "text": "A rope as thick as your wrist, tarred so often that it won't bend any more. A tin tag: LÜHRS, '54, on the Wednesday."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Cut it.]",
+      "to": "watched",
+      "any": true,
+      "if": "quest('wh_salvage') >= 10 and quest('wh_salvage') < 100 and not (hour() >= 21 or hour() < 5) and not flag('wh_cut_l')"
+     },
+     {
+      "text": "[Cut it.]",
+      "to": "cut",
+      "any": true,
+      "if": "quest('wh_salvage') >= 10 and quest('wh_salvage') < 100 and (hour() >= 21 or hour() < 5) and not flag('wh_cut_h') and not flag('wh_cut_l')"
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "watched": {
+    "text": "You've hardly got the knife out when two old people say \"*Ahem*\" at the same moment. It's the first thing in forty years that they've done together.\n\nNot by daylight.",
+    "options": [
+     {
+      "text": "[Put the knife away.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "cut": {
+    "text": "It isn't rope inside, it is more like wood. Then it gives, strand by strand; and the last one goes with a noise like a cough.\n\nOn the other bollard somebody snores. The trawler lies there as she's always lain.",
+    "options": [
+     {
+      "text": "[Put the knife away.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_cut_l')"
+    ]
+   }
+  }
+ },
+ "wh_marlin_hatch": {
+  "name": "The Marlin",
+  "portrait": "",
+  "start": [
+   {
+    "if": "quest('wh_salvage') >= 110",
+    "to": "dead"
+   },
+   {
+    "if": "quest('wh_salvage') == 20",
+    "to": "again"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "The ladder has been greased. The hatch has been oiled. You'd expect rust, and mussels, and a smell; and there's a smell, but it's coffee.\n\nDown in the fish hold there's a storm lamp on a hook, and the glass is warm. Two mugs, two stools. The nets have been mended, all of them, by somebody left-handed and by somebody who isn't. And further aft, under a clean cloth, as one covers up a cage for the night, stands the engine. It shines like a wedding.\n\nA list is pinned to the bulkhead. Most of it has been crossed out. Three things haven't: *diesel, one drum*; *two batteries*; and *tell them*. Under that last one somebody has written, in a different hand: *or don't.*",
+    "options": [
+     {
+      "text": "[Climb out again.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(quest('wh_salvage') < 20, \"quest_set('wh_salvage', 20)\")",
+     "set_flag('wh_marlin_seen')"
+    ]
+   },
+   "again": {
+    "text": [
+     {
+      "if": "flag('wh_fuel_in') and sea() > 1.25 and not flag('wh_cut_h') and not flag('wh_cut_l')",
+      "text": "The stools have begun to slide about. She's moving. Not much; only as somebody does who is just waking up. Wiebke Hinnerk stands at the wheel, as white as a sheet, and Jorin Lührs has his hand on the starter.\n\n\"*Now*,\" says Wiebke. \"It's nearly up. If it's ever to be, it's now. Will you do the ropes? I can't look.\""
+     },
+     {
+      "if": "flag('wh_fuel_in')",
+      "text": "\"There's diesel in her,\" says a note on the bulkhead. \"Now we only need water. Come at the top of the tide!\" It's underlined three times, once by each of them and once by both."
+     },
+     {
+      "text": "The lamp is warm again. On the list it still says: *diesel, one drum. Two batteries.*"
+     }
+    ],
+    "options": [
+     {
+      "text": "[Put the drum and two batteries beside the engine.]",
+      "to": "fuel",
+      "any": true,
+      "if": "not flag('wh_fuel_in') and has_item('wh_diesel') and has_item('battery', 2)"
+     },
+     {
+      "text": "[Cut both ropes.]",
+      "to": "sail",
+      "any": true,
+      "if": "flag('wh_fuel_in') and sea() > 1.25 and not flag('wh_cut_h') and not flag('wh_cut_l')"
+     },
+     {
+      "text": "[Wait for high water.]",
+      "to": "wait",
+      "any": true,
+      "if": "flag('wh_fuel_in') and sea() <= 1.25"
+     },
+     {
+      "text": "[Climb out again.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "fuel": {
+    "text": "You set them down under the cloth. Somebody has already drawn two chalk squares on the plates, and written *battery* in one of them and *battery* in the other.\n\nWhen you come back up there's nobody about. But on the ladder, on the third rung, where you're bound to put your hand on it, is a mug of coffee.",
+    "options": [
+     {
+      "text": "[Drink it.]",
+      "to": "again",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('wh_diesel')",
+     "take('battery', 2)",
+     "set_flag('wh_fuel_in')",
+     "xp(40)"
+    ]
+   },
+   "wait": {
+    "text": "You sit on a stool, and listen. At first there's nothing; and then something is scratching at the planks. It scratches for a long time. Then the lamp on its hook begins to swing.",
+    "options": [
+     {
+      "text": "[Get up.]",
+      "to": "again",
+      "any": true
+     }
+    ],
+    "do": [
+     "tide('high')"
+    ]
+   },
+   "sail": {
+    "text": "First the one, and then the other. They go with a noise like two coughs. On the shingle two old people are on their feet.\n\nThe engine says something rude, and then it says it again, and then it *goes on* saying it. Under you forty tons are thinking about it. They think for forty years, all in the one moment; and the sand lets go.\n\nYou jump. There's just time. When you've got your feet on dry land, the Marlin is already turning, with all her lamps lit and her nets out, and a girl at the wheel who's yelling; it isn't a word.\n\nIn the sand there's a groove as long as a ship. The sea runs in and starts to fill it up.",
+    "options": [
+     {
+      "text": "[Watch them go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_sailed')",
+     "tide('sail')",
+     "quest_set('wh_salvage', 100)"
+    ]
+   },
+   "dead": {
+    "text": "The stools are gone, and the list. Somebody has taken the cloth from the engine and folded it.",
+    "options": [
+     {
+      "text": "[Climb out again.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "wh_wiebke": {
+  "name": "Wiebke Hinnerk",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "quest('wh_salvage') >= 110",
+    "to": "lost"
+   },
+   {
+    "if": "quest('wh_salvage') == 20",
+    "to": "known"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "She's mending a net, left-handed, and so fast that one can't see how it's done. \"Gerrit Hinnerk's granddaughter,\" says the girl. \"Yes, *that* one. No, I don't know whose boat it is. Do you want to buy a net?\"",
+    "options": [
+     {
+      "text": "Is there a choir in this town?",
+      "to": "choir",
+      "any": true,
+      "if": "flag('wh_marlin_seen')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "choir": {
+    "text": "The needle stops. Then it goes on. \"Two voices,\" says Wiebke Hinnerk.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "known": {
+    "text": [
+     {
+      "if": "flag('wh_fuel_in')",
+      "text": "\"At the top of the tide,\" says Wiebke without moving her lips. \"Lord. I'm going to be *sick*. And I've not even been to sea yet!\""
+     },
+     {
+      "text": "\"You've been down there,\" says Wiebke Hinnerk. She has gone on knotting, but it isn't the net any more. \"You've moved the left-hand stool. He's got to have it there, because of his knee.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Whose idea was it?",
+      "to": "idea",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Where do I find diesel?",
+      "to": "diesel",
+      "any": true,
+      "if": "not flag('wh_fuel_in')"
+     },
+     {
+      "text": "Two old people have been sitting there for forty years.",
+      "to": "old",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "idea": {
+    "text": "\"I was nine and he was ten, and I'd gone to cut their rope. And there's Jorin, who'd come to cut *ours*.\" She grins. She has lost a tooth somewhere. \"So we sat down. And then we looked at the engine. We've been looking at it for eleven years.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "known",
+      "any": true
+     }
+    ]
+   },
+   "diesel": {
+    "text": "\"One drum. That's enough to the Long Ferry, and there they don't ask.\" She leans forward. \"There *is* some. Jorin says the Mole smells of it. He's got a nose. But there are always men there, in the evening, when it's low. From the *office*.\"\n\n\"Batteries you can buy,\" she adds. \"If you've got the money. We've got eleven tokens.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "known",
+      "any": true
+     }
+    ]
+   },
+   "old": {
+    "text": "\"They'd have nothing to sit for,\" says Wiebke. \"That's what Jorin says. That it's cruel.\" She pulls the knot tight with her teeth. \"I think they'd sit down on the one bollard. But I'm an optimist. Somebody in the boat has got to be.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "known",
+      "any": true
+     }
+    ]
+   },
+   "lost": {
+    "text": "She's mending a net.\n\n\"We'd got the injectors clean,\" says Wiebke Hinnerk. \"With a *toothbrush*.\" She doesn't look up. \"It's all right. You weren't to know.\" But you did, and she knows that too.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "wh_jorin": {
+  "name": "Jorin Lührs",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "if": "quest('wh_salvage') >= 110",
+    "to": "lost"
+   },
+   {
+    "if": "quest('wh_salvage') == 20",
+    "to": "known"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "A long young man, black up to the elbows. It isn't soot; it's oil. In a smokehouse that is rather remarkable.\n\n\"Eel, flounder, flounder,\" says Jorin Lührs. \"Eel's finished.\"",
+    "options": [
+     {
+      "text": "That's engine oil.",
+      "to": "oil",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "oil": {
+    "text": "He looks at his hands as if somebody had put them there. \"It's an oily eel,\" says Jorin.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "known": {
+    "text": [
+     {
+      "if": "flag('wh_fuel_in')",
+      "text": "\"She'll start,\" says Jorin. \"I'd put my hand in the fire for it.\" As he's standing next to one, he takes a step to the side."
+     },
+     {
+      "text": "\"Three cylinders are all right,\" says Jorin Lührs in a low voice. \"The fourth has got feelings. But I think that she'd come, for Wiebke.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "What do you still need?",
+      "to": "need",
+      "any": true,
+      "if": "not flag('wh_fuel_in')"
+     },
+     {
+      "text": "And afterwards?",
+      "to": "after",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "need": {
+    "text": "\"A drum of diesel, and two batteries. And water under her, a good metre and a quarter; so at the very top of the tide.\" He counts it off on fingers that leave marks on each other. \"Diesel there is out at the Mole. At the stern, on the sea side, is a hatch with a tap. They don't empty it quite. I can smell it from *here*.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "known",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": "\"Fish,\" he says, surprised. \"She's a fishing boat.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "known",
+      "any": true
+     }
+    ]
+   },
+   "lost": {
+    "text": "\"Flounder,\" says Jorin Lührs. His hands are clean.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "wh_moletap": {
+  "name": "Hatch in the Mole's side",
+  "portrait": "",
+  "start": [
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "look": {
+    "text": [
+     {
+      "if": "flag('wh_has_diesel')",
+      "text": "A hatch, a tap, and a rainbow on the sand below it. It has stopped dripping."
+     },
+     {
+      "text": "On the sea side, low down, where nobody in the town could see it: a hatch, a new brass tap, and a hose that has been rolled up by a tidy person. In the sand are the prints of four pairs of boots, and a great many round ones, which are the prints of drums.\n\nIt is dripping. On the puddle there's a rainbow."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Smell it.]",
+      "to": "smell",
+      "any": true,
+      "if": "not flag('wh_mole_smelt')"
+     },
+     {
+      "text": "[Fill a drum.]",
+      "to": "fill",
+      "any": true,
+      "if": "not flag('wh_has_diesel') and quest('wh_salvage') == 20"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "smell": {
+    "text": "Diesel. And there has been a very great deal of it, for a dredger this size to lie so high.\n\nIn a town where everything's for sale, nobody has offered you any.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "look",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_mole_smelt')",
+     "only(quest('wh_high_water') >= 10 and quest('wh_high_water') < 100, \"xp(25)\")"
+    ]
+   },
+   "fill": {
+    "text": "There's an empty drum lying in the scour, and there's still that much in the bottom of the tank. It gurgles. It takes its time. You look round at the sea, which is being very quiet.",
+    "options": [
+     {
+      "text": "[Shoulder it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('wh_diesel')",
+     "set_flag('wh_has_diesel')"
+    ]
+   }
+  }
+ },
+ "wh_dorothee": {
+  "name": "Dorothee Haan",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "quest('wh_ferry') >= 100 and not flag('wh_dor_end')",
+    "to": "end_a"
+   },
+   {
+    "if": "flag('wh_dor_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "She wears a uniform. It has been mended with thread of very nearly the right blue. There's a punch hanging at her belt, and the brass of it is as bright as water.\n\n\"Good evening, and welcome aboard the Oriole. We sail at nine.\" It's said to somebody standing a little behind you. \"Your ticket, please.\"",
+    "options": [
+     {
+      "text": "I haven't got a ticket.",
+      "to": "none",
+      "any": true
+     },
+     {
+      "text": "This ship has been lying on dry land for forty years.",
+      "to": "dry",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_dor_met')"
+    ]
+   },
+   "none": {
+    "text": "\"Then you're a visitor. Visitors are to leave the ship at ten minutes to nine.\" She makes a note of it. \"There'll be an announcement.\"",
+    "options": [
+     {
+      "text": "When did she last sail?",
+      "to": "dry",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "dry": {
+    "text": "\"We are delayed,\" says Dorothee Haan.",
+    "options": [
+     {
+      "text": "By forty years?",
+      "to": "delay",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "delay": {
+    "text": "\"By one passenger.\" She opens the book for you; it's a passenger list, ruled by hand, and the ink has gone brown. \"Two hundred and fourteen tickets sold. Two hundred and thirteen punched. I can't sail with somebody missing.\" She shuts it again. \"It's in the regulations.\"",
+    "options": [
+     {
+      "text": "Who is missing?",
+      "to": "who",
+      "any": true
+     },
+     {
+      "text": "And the two hundred and thirteen?",
+      "to": "others",
+      "any": true,
+      "once": true
+     }
+    ]
+   },
+   "others": {
+    "text": "\"They went ashore in the morning. One could walk, you see. Everybody who was aboard that night is alive.\" She says it without any pride, like a figure in a column. \"The water took the pier. It took the waiting room, and the kiosk. We were two hundred metres out, and sat down on the sand, and didn't so much as spill the coffee.\"",
+    "options": [
+     {
+      "text": "Who is missing?",
+      "to": "who",
+      "any": true
+     }
+    ]
+   },
+   "who": {
+    "text": "\"Number two hundred and fourteen,\" says the purser. \"Child's ticket. Half fare.\"\n\nShe looks at the clock. It's the kind of clock which has been looked at a good deal.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('wh_ferry') >= 100",
+      "text": "\"Good evening, and welcome aboard,\" says Dorothee Haan. She says it to *you*. \"There's soup.\""
+     },
+     {
+      "if": "hour() == 21",
+      "text": "She stands on the bridge with one hand on the cord of the horn. She doesn't pull it. She looks at the gangway; she looks at it for a full minute. Then she takes her hand away.\n\n\"We are delayed,\" says Dorothee Haan."
+     },
+     {
+      "text": "\"Visitors are to leave the ship at ten minutes to nine,\" says Dorothee Haan."
+     }
+    ],
+    "options": [
+     {
+      "text": "Who's the gentleman in the saloon?",
+      "to": "feldt",
+      "any": true,
+      "if": "quest('wh_ferry') < 20",
+      "once": true
+     },
+     {
+      "text": "Perhaps somebody could look for that ticket.",
+      "to": "look",
+      "any": true,
+      "if": "quest('wh_ferry') == 0 and flag('wh_dor_who')"
+     },
+     {
+      "text": "Who is number two hundred and fourteen?",
+      "to": "lene",
+      "any": true,
+      "if": "quest('wh_ferry') < 20 and not flag('wh_dor_who')"
+     },
+     {
+      "text": "[Give her ticket 214.] I had it from Mr Feldt.",
+      "to": "truth",
+      "any": true,
+      "if": "quest('wh_ferry') == 20 and has_item('wh_ticket')"
+     },
+     {
+      "text": "[Give her ticket 214.] It was in the sand, where the pier used to be.",
+      "to": "sand",
+      "any": true,
+      "if": "quest('wh_ferry') == 20 and has_item('wh_ticket')"
+     },
+     {
+      "text": "Could I sleep here?",
+      "to": "sleep",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "lene": {
+    "text": "It's a while before she says anything.\n\n\"At nine o'clock one shuts the gate,\" says Dorothee Haan. \"That's what a timetable is *for*. There were people on the pier without tickets, there always are. They call out all sorts of things. One can't listen to it all, or one would never get away.\" She polishes the punch with her cuff. \"There was a child calling. One can't always tell whose.\"\n\n\"My daughter was to travel with us,\" she says. \"She had a ticket. I'd bought it myself. She'd only have had to *show* it.\"",
+    "options": [
+     {
+      "text": "Somebody must know what became of it.",
+      "to": "look",
+      "any": true,
+      "if": "quest('wh_ferry') == 0"
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_dor_who')"
+    ]
+   },
+   "feldt": {
+    "text": "\"Table twelve. He has been aboard since the first evening.\" For the first time the purser is not looking at you as she speaks, but at the floor. \"I make my round at nine. I do all the tables. I haven't yet got as far as twelve.\"",
+    "options": [
+     {
+      "text": "In forty years?",
+      "to": "forty",
+      "any": true
+     }
+    ]
+   },
+   "forty": {
+    "text": "\"There's always something,\" says Dorothee Haan.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "look": {
+    "text": "\"It's an *article*,\" she says. \"It is card, green, with a hole at the top. Articles turn up.\" The punch has begun to shake a little, and she takes hold of it with her other hand. \"If it should turn up, I would be obliged. So that I may enter it. That's all it is. So that I can enter it.\"",
+    "options": [
+     {
+      "text": "I'll keep my eyes open.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('wh_ferry', 10)"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "truth": {
+    "text": "She takes it. She holds it by the edges. She reads it all through: the date, the price, the conditions of carriage.\n\n\"He'd no ticket,\" says Dorothee Haan. \"I saw that at the gate. A young man, soaked to the skin, with a child's ticket in his hand. And I looked at it; and it was nine; and I *punched* it. I could have said something. I'd have had to ask him where he'd got it from.\" She turns it over. \"There are two holes in it, you see? I've known it all the time.\"\n\nShe puts it into her book. She writes something in the last column, and blots it.\n\n\"Two hundred and fourteen,\" says the purser. And then she goes over to table twelve, and draws out the chair, and sits down.",
+    "options": [
+     {
+      "text": "[Leave them.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('wh_ticket')",
+     "quest_set('wh_ferry', 100)"
+    ]
+   },
+   "sand": {
+    "text": "She takes it. She holds it by the edges. It's green, and crisp, and quite dry. It has a fold down the middle, as from a breast pocket, and the punch has been through it already.\n\nShe looks at it, and then at you. She sees everything. It is her trade.\n\n\"In the sand,\" says Dorothee Haan. \"Yes. I thought that it would be something like that.\" She puts it into her book, very gently. \"That was kind of you,\" she says; and it's clear that she isn't talking about the finding.\n\nAt table twelve somebody has put down his cup. The purser doesn't look round.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('wh_ticket')",
+     "quest_set('wh_ferry', 110)"
+    ]
+   },
+   "sleep": {
+    "text": [
+     {
+      "if": "quest('wh_ferry') >= 100",
+      "text": "\"Cabin three. It's been made up,\" says Dorothee Haan. \"It's been made up for forty years, but I did it again this morning.\""
+     },
+     {
+      "text": "\"Visitors are to leave the ship at ten minutes to nine,\" says Dorothee Haan. And then, since you don't go: \"Deck passengers pay eight. There's a cabin. You won't be wakened when we sail.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Cabin three.]",
+      "to": "bed",
+      "any": true,
+      "if": "quest('wh_ferry') >= 100"
+     },
+     {
+      "text": "[Pay eight tokens.]",
+      "to": "bed",
+      "any": true,
+      "if": "quest('wh_ferry') < 100",
+      "cost": 8
+     },
+     {
+      "text": "Not now.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "bed": {
+    "text": "The sheets are stiff with starch, and there's a card on the pillow with a small blue ship on it. Somebody hopes that you will have a pleasant crossing.",
+    "options": [
+     {
+      "text": "[Lie down.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "rest_at('bed')"
+      ]
+     }
+    ]
+   },
+   "end_a": {
+    "text": [
+     {
+      "if": "quest('wh_ferry') == 120",
+      "text": "\"He came by himself,\" says Dorothee Haan. \"At nine. I was at table eleven. And he stood up, and held it out to me, and said: *I believe you've still got to do me.*\"\n\nThere are crumbs on the uniform. She hasn't noticed it yet."
+     },
+     {
+      "if": "quest('wh_ferry') == 110",
+      "text": "\"Mr Feldt has gone ashore,\" says the purser. \"This morning. He left his cup on the counter, washed. He'd put eight tokens beside it for each night. I've worked it out. It's a hundred and sixteen thousand, eight hundred. He had nineteen.\"\n\nShe straightens the cloth on table twelve. \"I'd have liked to tell him that it was in order.\""
+     },
+     {
+      "text": "\"He remembers what she had on,\" says Dorothee Haan. \"A yellow coat. I'd never been able to think whether it was the yellow one or the red. I'd have *drowned* people for it, and he's sitting there all the time and knows it.\"\n\nThere are two cups on table twelve. They are both empty, and it's been a long time since anybody got up."
+     }
+    ],
+    "options": [
+     {
+      "text": "And do you sail now?",
+      "to": "sail",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_dor_end')"
+    ]
+   },
+   "sail": {
+    "text": "\"Everybody is aboard,\" says Dorothee Haan; and she puts on her cap and looks at the clock.\n\n\"At nine,\" she says. \"Of course.\"\n\nAnd in the evening, when it is nine, for the first time in forty years, all over Wrackhafen, they hear the horn of the Oriole.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_horn')",
+     "give('wh_whistle')"
+    ]
+   }
+  }
+ },
+ "wh_feldt": {
+  "name": "Arno Feldt",
+  "portrait": "m_old",
+  "start": [
+   {
+    "if": "quest('wh_ferry') == 100 or quest('wh_ferry') == 120",
+    "to": "good"
+   },
+   {
+    "if": "flag('wh_fel_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "The gentleman at table twelve rises when you come, as far as the table lets him. He has a coat on, buttoned, and a small suitcase stands between his feet.\n\n\"Is this seat free? Yes. They're all free.\" He sits down again. \"I'm travelling as well,\" says the gentleman. \"We sail at nine.\"",
+    "options": [
+     {
+      "text": "How long have you been travelling?",
+      "to": "long",
+      "any": true
+     },
+     {
+      "text": "Where are you going?",
+      "to": "where",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_fel_met')"
+    ]
+   },
+   "long": {
+    "text": "\"Oh,\" he says. \"For some time now.\" He puts his cup straight on its saucer. It's empty; it has been empty for a good while. \"One gets used to it. In the evening I wash up. I repair the chairs. I don't want to be a *burden*.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "where": {
+    "text": "He has to think about it. \"Do you know,\" says Arno Feldt, \"I don't believe I ever asked.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('wh_ferry') == 110",
+      "text": "The chair is empty. \"...\""
+     },
+     {
+      "if": "hour() == 20 or hour() == 21",
+      "text": "He is looking at the clock. He is holding on to the edge of the table with both hands. \"She'll be round in a minute,\" says Arno Feldt. \"She always does the left-hand side first.\""
+     },
+     {
+      "text": "\"It's the waiting that makes one tired,\" says Arno Feldt. \"Not the travelling.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "The purser never gets as far as your table.",
+      "to": "never",
+      "any": true,
+      "if": "quest('wh_ferry') >= 10 and quest('wh_ferry') < 20"
+     },
+     {
+      "text": "She's missing one ticket. Number 214.",
+      "to": "ask",
+      "any": true,
+      "if": "quest('wh_ferry') >= 10 and quest('wh_ferry') < 20"
+     },
+     {
+      "text": "Give it to her yourself.",
+      "to": "self",
+      "any": true,
+      "if": "quest('wh_ferry') == 20 and has_item('wh_ticket')",
+      "skill": [
+       "persuasion",
+       40
+      ],
+      "fail": "cant"
+     },
+     {
+      "text": "You repair the chairs?",
+      "to": "chairs",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "chairs": {
+    "text": "\"Forty-eight. I've done each of them twice. The ones nobody sits on are the worst,\" says Arno Feldt. \"They dry out.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "never": {
+    "text": "\"No,\" says the gentleman. He's gone the colour of the tablecloth. \"Something always turns up. She stops there, by eleven, and looks for something in her bag. I've thought to myself, she's being tactful. And then I've thought: about *what*?\"",
+    "options": [
+     {
+      "text": "You haven't got a ticket.",
+      "to": "ask",
+      "any": true
+     }
+    ]
+   },
+   "ask": {
+    "text": "\"But I *have* got one!\" says Arno Feldt. It bursts out of him. \"I have got a ticket. That's what's so...\"\n\nHe undoes his coat. It takes a long time, there are a lot of buttons, and under it there is another jacket, and it's the inside pocket of that. He puts it on the table between you. It's a small green card.\n\nCHILD. HALF FARE. 214.",
+    "options": [
+     {
+      "text": "Where did you get that?",
+      "to": "where2",
+      "any": true
+     }
+    ]
+   },
+   "where2": {
+    "text": "\"I was twenty-two. I'd no money, I had nothing. Everybody was pushing, and it was blowing so hard already that one couldn't stand up. And there's a little girl next to me in a yellow coat. She says to me: you can have mine. *My mum works there. I don't need one, she'll let me in.*\" He looks at the card. \"She was so proud of it. That she could give somebody something.\"\n\n\"And I took it. I went up there, and it was nine o'clock, and the gate shut behind me. I heard it. And I turned round.\"\n\nHe doesn't say anything else for a while.\n\n\"The child called,\" says Arno Feldt. \"She called out, *Mum, it's me*. And there was such a lot of wind.\"",
+    "options": [
+     {
+      "text": "You have to tell her.",
+      "to": "tell",
+      "any": true
+     }
+    ]
+   },
+   "tell": {
+    "text": "\"Every evening,\" he says. \"Every evening at nine I've got it in my hand. And then she stops at table eleven.\"\n\nHe pushes the card over to you with one finger.\n\n\"You do it. I'd be obliged to you. Say what you like. Only...\" He's doing up his coat again, and has got the buttons wrong. \"Only tell me beforehand what it's going to be. So that I can pack.\"",
+    "options": [
+     {
+      "text": "[Take the ticket.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('wh_ticket')",
+     "quest_set('wh_ferry', 20)"
+    ]
+   },
+   "cant": {
+    "text": "\"I can't,\" says Arno Feldt. \"I've practised it. I've practised it for fourteen thousand evenings.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "self": {
+    "text": "He looks at the card in your hand. He looks at the clock; and it's as if he were working something out, and not for the first time; only that this time it comes out.\n\n\"She'd only have to get as far as twelve,\" says Arno Feldt slowly. \"Or I could go to *eleven*.\"\n\nHe takes it. He gets up; and it turns out that he's quite a tall man. And then he goes across the saloon and sits down at table eleven, with his suitcase, and his hat, and his ticket in front of him on the cloth, and waits for it to be nine.",
+    "options": [
+     {
+      "text": "[Leave him to it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('wh_ticket')",
+     "quest_set('wh_ferry', 120)"
+    ]
+   },
+   "good": {
+    "text": [
+     {
+      "if": "hour() == 20 or hour() == 21",
+      "text": "\"In a minute she'll be round,\" says Arno Feldt. He's put out two cups."
+     },
+     {
+      "text": "\"Do you know where she's going, the Oriole?\" says Arno Feldt. \"I've asked now. To *Helgoland*. I've never been. They say it's very pretty.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "wh_onno": {
+  "name": "Onno Brahms",
+  "portrait": "m_raider",
+  "start": [
+   {
+    "if": "quest('wh_lurkers') == 20",
+    "to": "pay"
+   },
+   {
+    "if": "flag('wh_onno_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "The jetty master is counting planks. He's doing it with his foot, one after the other, and now and then he stamps twice.\n\n\"Two hundred and eleven,\" says the jetty master. \"Hatch covers, cabin doors, one dance floor. I know which one's which with my eyes shut. Watch out for the piano lid, it slips when it's wet.\"",
+    "options": [
+     {
+      "text": "You look after the jetty?",
+      "to": "jetty",
+      "any": true
+     },
+     {
+      "text": "Is there any work?",
+      "to": "work",
+      "any": true,
+      "if": "quest('wh_lurkers') == 0"
+     }
+    ],
+    "do": [
+     "set_flag('wh_onno_met')"
+    ]
+   },
+   "jetty": {
+    "text": "\"Onno Brahms. I look after everything that one can fall off.\" He points with his chin out over the flats. \"High water, it's a harbour. Low water, it's a very long table. We haven't had a ship in since March. But one's ready.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('wh_lurkers') == 100",
+      "text": "\"I've slept with the window open,\" says Onno Brahms. \"Like a *prince*.\""
+     },
+     {
+      "text": "\"Mind the piano lid,\" says Onno Brahms."
+     }
+    ],
+    "options": [
+     {
+      "text": "Is there any work?",
+      "to": "work",
+      "any": true,
+      "if": "quest('wh_lurkers') == 0"
+     },
+     {
+      "text": "Who lights the lamp out on Red Sand?",
+      "to": "light",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "What is there out on the flats?",
+      "to": "flats",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "flats": {
+    "text": "\"Cockles. Wrecks. Time, if you've got any.\" He counts them off. \"The tug over there on the left is the one with the beasts. The other tug is the Fat Aunt, she's all right. Straight out is the Long Back with the gauge. The Mole lies to the right of it. And behind that there's only sea; and she doesn't belong to us.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "light": {
+    "text": "\"Nobody,\" says Onno Brahms at once.\n\n\"It's burning every night.\"\n\n\"Yes,\" says the jetty master. \"Isn't it. Pastor Ulfert has very *red* boots, for a man who digs in yellow sand. I've noticed that. I haven't said it.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_boots')"
+    ]
+   },
+   "work": {
+    "text": "He stops stamping.\n\n\"There's a tug out there, to the left, with a white wheelhouse. We used to have our oil in her. In the winter something moved in. Three of them, long and pale. They've got no *eyes*.\" His foot goes back to the last plank, and makes sure of it. \"When it's high, they're under the water. They don't mind. When it's low, they lie in the scour on the sea side and listen who's walking about.\"\n\n\"They had a dog off Antje. She was holding the lead.\" He swallows. \"A hundred and forty, from the jetty fund. But go when it's low; otherwise you'll be looking for them, and they're already holding your foot.\"",
+    "options": [
+     {
+      "text": "I'll do it.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('wh_lurkers', 10)"
+      ]
+     },
+     {
+      "text": "Not for a hundred and forty.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "pay": {
+    "text": "\"All three?\" Onno Brahms has sat down on the piano lid. \"I saw it from up here. With the glass. I couldn't look, and then I had another look.\"\n\nHe pays you in small coin, out of a tin that says PLANKS. \"And this is from Antje,\" he says. It's a parcel of dried meat, with a bow on it. \"It was for the dog.\"",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('coin', 140)",
+     "give('meat_dried', 3)",
+     "quest_set('wh_lurkers', 100)"
+    ]
+   }
+  }
+ },
+ "wh_meta": {
+  "name": "Meta Janssen",
+  "portrait": "f_merchant",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "quest('wh_salvage') == 100",
+      "text": "\"On the house,\" says Meta Janssen. \"Today it's all on the house! I had four tables on the Hinnerks and five on the Lührs, and now they're all sitting *mixed*.\""
+     },
+     {
+      "if": "night()",
+      "text": "The bar is the keel of a lifeboat, and behind it stands Meta Janssen and dries a glass that has been dry for some time. \"Still up, or up already?\" she asks."
+     },
+     {
+      "text": "The bar is the keel of a lifeboat. If you look up, you can see that you're sitting in a ship which somebody has turned over on top of you.\n\n\"Meta,\" says the landlady. \"Don't worry. She's been round that way for thirty years and nobody has fallen out yet.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "What is there to eat?",
+      "to": "trade",
+      "any": true
+     },
+     {
+      "text": "I need a bed.",
+      "to": "bed",
+      "any": true
+     },
+     {
+      "text": "What are people talking about?",
+      "to": "talk",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "trade": {
+    "text": "\"Flounder. Or you could have the flounder.\"",
+    "options": [
+     {
+      "text": "[See what she has.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('wh_meta')"
+      ]
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "bed": {
+    "text": "\"Six tokens. In the forepeak, it's quiet there. At high water it creaks; that's only the walls remembering something.\"",
+    "options": [
+     {
+      "text": "[Pay six tokens.]",
+      "to": "lie",
+      "any": true,
+      "cost": 6
+     },
+     {
+      "text": "Not now.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "lie": {
+    "text": "The bunk is built into the curve of the bow. You lie in it as in a hand.",
+    "options": [
+     {
+      "text": "[Lie down.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "rest_at('bed')"
+      ]
+     }
+    ]
+   },
+   "talk": {
+    "text": [
+     {
+      "if": "quest('wh_high_water') == 100 or quest('wh_high_water') == 110",
+      "text": "\"The gate,\" says Meta. \"Everybody's talking about the gate. It's coming from Poseidon, on rollers! They're all giving something. Klaas has given his *boat*. He's only got the one oar, but still.\""
+     },
+     {
+      "if": "quest('wh_high_water') == 0",
+      "text": "\"Hauke Rehm,\" says Meta Janssen. \"Who read the table every morning, and drowned on a Thursday. His Silke's at number two with the green door, she's scrubbing. I send the boy over with soup. The pot always comes back washed.\""
+     },
+     {
+      "if": "quest('wh_ferry') == 0",
+      "text": "\"Have you been to the Oriole yet? She lies there with all her lamps on. At nine the old lady stands up there and isn't sailing.\" Meta polishes. \"We all go by there in the evening. One walks a bit more quietly.\""
+     },
+     {
+      "if": "quest('wh_salvage') == 0",
+      "text": "\"There are two sitting down there on the beach, with a rope each. Everybody thinks that they hate each other.\" She shakes her head. \"Forty years. You don't *hate* anybody for forty years. Nobody's got the time.\""
+     },
+     {
+      "text": "\"The weather,\" says Meta Janssen. \"And then the weather again. And then somebody says something about the Hinnerks.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "wh_pieter": {
+  "name": "Cornelis Vos",
+  "portrait": "m_merchant",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "In the chandler's shop everything hangs from the ceiling, for the ceiling used to be a floor. A small man walks about below it with a boathook, and fetches things down.\n\n\"Rope, lamp, tar, tin,\" says Cornelis Vos. \"Whatever you point at, I'll hit.\"",
+    "options": [
+     {
+      "text": "[Point at something.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('wh_pieter')"
+      ]
+     },
+     {
+      "text": "Where does it all come from?",
+      "to": "from",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Who runs the harbour?",
+      "to": "harbour",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "from": {
+    "text": "\"From the Atlas. Six thousand boxes she had aboard, and four hundred are still shut. We draw lots. Each family has one box a year, and you don't get to know beforehand what's in it.\" He unhooks a kettle. \"Last year I had eleven thousand left shoes. The right ones must be in another one. My wife says, *patience*.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "harbour": {
+    "text": "\"Petersen. In the Atlas, through the door with the sign. She'll tell you what a chair costs.\" He lowers the boathook. \"It's a fair price, by the way. I've *sold* her that chair.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "wh_beeke": {
+  "name": "Dr. Beeke Thorn",
+  "portrait": "f_scientist",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "SURGERY, it says on the container; and under it, older, and only painted over once: REFRIGERATED GOODS.\n\n\"Ship's doctor,\" says the woman. \"Without a ship. Sit down, take off whatever it is, and don't tell me how it happened. It was either a rope or it was a friend.\"",
+    "options": [
+     {
+      "text": "Have a look at me.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "clinic()"
+      ]
+     },
+     {
+      "text": "[Buy medicine.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('wh_beeke')"
+      ]
+     },
+     {
+      "text": "Did you see Hauke Rehm?",
+      "to": "hauke",
+      "any": true,
+      "if": "quest('wh_high_water') >= 10 and quest('wh_high_water') < 30",
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hauke": {
+    "text": "\"I see them all. They bring them in to me, as if there were something to be done.\" She washes her hands, though they're clean. \"He hadn't got lost, and he wasn't drunk, and his heart was like an ox's. He'd both his hands full of cockles. Nobody who's running *carries cockles*.\"\n\n\"He thought that he had time,\" says Dr. Thorn. \"I've put down: drowned. There isn't a line for that other thing.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "wh_hein": {
+  "name": "Uncle Hein",
+  "portrait": "m_old",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "He comes out of the smoke like a genie who hasn't been told that there are only supposed to be three wishes. \"Hot!\" says Uncle Hein. \"Hot, hot, hot! Flounder! And there's a bit of something else, but that's for people who ask no questions.\"",
+    "options": [
+     {
+      "text": "[Buy.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('wh_hein')"
+      ]
+     },
+     {
+      "text": "What is the something else?",
+      "to": "what",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Is Jorin a good hand?",
+      "to": "jorin",
+      "any": true,
+      "if": "quest('wh_salvage') >= 10",
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "what": {
+    "text": "\"You see?\" says Uncle Hein sadly. \"Now I can't sell you any.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "jorin": {
+    "text": "\"He's a *wonderful* boy,\" says Uncle Hein. \"He's repaired the fan. He's repaired the door. He has repaired my clock, and it wasn't broken. I only wish that he knew something about fish.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "wh_ruud": {
+  "name": "Ruud Maas",
+  "portrait": "m_raider",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "The foreman of the breakers is as broad as a door, and has a plate of ship's steel for a breakfast table. \"We take her apart from the front,\" says Ruud Maas, \"and by the time we're at the back, somebody's living in the front. That's a *town*. I don't know how other people do it.\"",
+    "options": [
+     {
+      "text": "[Look at what he has.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('wh_ruud')"
+      ]
+     },
+     {
+      "text": "Why don't you start on the Saint Elmo?",
+      "to": "elmo",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "And the Atlas?",
+      "to": "atlas",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "elmo": {
+    "text": "\"We have.\" He points with his fork at the line where the plates stop. It's exactly as high as a ladder. \"The first week. And on the Friday old Wessel's standing up there and is cutting away, and then he switches off the torch, and comes down. Says, they've got *music* on. I said, who has? He said, that's what I didn't want to find out.\"\n\n\"Since then we've been doing trawlers,\" says Ruud Maas.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "atlas": {
+    "text": "\"You don't eat the table,\" says Ruud Maas.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "wh_ulfert": {
+  "name": "Pastor Ulfert",
+  "portrait": "m_cultist",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "He's digging a grave, and it is quite a small one. Next to it is a board with a name, and a pair of boots, and no coffin.\n\n\"One buries what there is,\" says Pastor Ulfert. \"The sea's got its own ideas about the rest. This one's a hat. Over there is a hat, and a hat; that's a violin. And there lies the Hope of Brake, with all hands, and what we found of her was a *spoon*.\"",
+    "options": [
+     {
+      "text": "You do it for all of them?",
+      "to": "all",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Is Hauke Rehm here?",
+      "to": "hauke",
+      "any": true,
+      "if": "quest('wh_high_water') >= 10",
+      "once": true
+     },
+     {
+      "text": "You have very red boots.",
+      "to": "boots",
+      "any": true,
+      "if": "flag('wh_boots') and not flag('wh_boots_done')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "all": {
+    "text": "\"They want somewhere to be told things,\" says the pastor. \"The dead don't. They don't care. But somebody comes up here on a Sunday with a flask and tells a hat about the week. Who am I to say it's only a hat?\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hauke": {
+    "text": "\"The third from the left. That one's really *in* there,\" says Ulfert. \"We made a mistake at the service. I'd said, the sea gives and the sea takes; and there she gets up, his wife, in the front row, and says out loud: it was five and twenty past four.\" He leans on the spade. \"I've taken it out. It was never a good line.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "boots": {
+    "text": "He looks down. The sand here is yellow. On the boots it's red, right up to the laces.\n\n\"Three hours out, when it's low,\" says Pastor Ulfert after a while. \"Six hours up there with the book, and three hours back. At my age one doesn't sleep in any case.\" He lowers his voice. \"They all say that there's nobody doing it. I've thought about that. I believe it's their way of saying *thank you*. If there was somebody, they'd have to take turns.\"\n\nHe picks up the spade. \"You haven't seen any boots,\" says the pastor.",
+    "options": [
+     {
+      "text": "What boots?",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_boots_done')",
+     "xp(60)"
+    ]
+   }
+  }
+ },
+ "wh_fiete": {
+  "name": "Fiete Rehm",
+  "portrait": "",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "(quest('wh_high_water') == 100 or quest('wh_high_water') == 110)",
+      "text": "\"I'm learning the moon,\" says Fiete Rehm. \"It's the big one. You've got to do it with *oil*.\" He looks at the row of shells. \"These are finished. It was five thousand, one hundred and six. That was a good number.\""
+     },
+     {
+      "text": "A boy of seven or so, and a row of shells. It begins at the jetty, and comes all along the wall of the house, and goes round the corner.\n\n\"Four thousand and eleven,\" says the boy. \"You mustn't step on it.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "What are you counting for?",
+      "to": "why",
+      "any": true,
+      "if": "not (quest('wh_high_water') == 100 or quest('wh_high_water') == 110)",
+      "once": true
+     },
+     {
+      "text": "[Give him a shell.]",
+      "to": "shell",
+      "any": true,
+      "if": "not (quest('wh_high_water') == 100 or quest('wh_high_water') == 110)",
+      "once": true
+     },
+     {
+      "text": "[Go, without stepping on it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "why": {
+    "text": "\"Because they're *there*,\" says Fiete. He puts one down. \"Papa said, he'll bring me one from right at the end. From the Long Back, they're bigger. I'm counting until that one comes.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "shell": {
+    "text": "You find one between the stones. It's small and a bit broken. He inspects it on both sides.\n\n\"That one counts,\" says Fiete Rehm. \"Four thousand and twelve.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "karma_add(1)"
+    ]
+   }
+  }
+ },
+ "wh_watch": {
+  "name": "Harbour Watch",
+  "portrait": "m_soldier",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "night()",
+      "text": "\"Mind the edge,\" says the watchman. \"It's nearer in the dark.\""
+     },
+     {
+      "if": "quest('wh_high_water') == 30",
+      "text": "\"Did four of you carry drums?\" you might ask; and the watchman is already looking at the sky. \"Nice evening,\" he says."
+     },
+     {
+      "text": "\"Found it is yours,\" says the watchman. \"But somebody's got to have *lost* it. They always forget that part.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Where's the harbour office?",
+      "to": "where",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "where": {
+    "text": "\"In the Atlas. Stern half, the door with the steps and the sign. Board by the jetty for the walking hours. Zum Anker on the square, if it's that you wanted to know.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "wh_folk": {
+  "name": "Resident",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "quest('wh_salvage') == 100 and chance(40)",
+      "text": "\"Did you *see* her go? I'd a bet on that boat since I was six! That she wouldn't.\""
+     },
+     {
+      "if": "(quest('wh_high_water') == 100 or quest('wh_high_water') == 110) and chance(50)",
+      "text": "\"By the table,\" people say to each other now, when they part. They used to say, mind how you go."
+     },
+     {
+      "if": "flood() and chance(40)",
+      "text": "\"Listen. It's coming.\" She tilts her head. \"You always hear it in the cups first.\""
+     },
+     {
+      "if": "chance(33)",
+      "text": "\"We were a lifeboat once,\" says the woman, and pats the wall of her house. \"Forty persons. There are five of us. It's *roomy*.\""
+     },
+     {
+      "if": "chance(50)",
+      "text": "\"Don't buy the chair,\" the man advises you. \"Everybody buys the chair.\""
+     },
+     {
+      "text": "\"In the Atlas they're drawing lots again on Sunday. Last year we'd nine hundred umbrellas.\" It has started to drizzle, and you notice that everybody in the street has got one."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Nod.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "wh_trader": {
+  "name": "Ilse Korff",
+  "portrait": "f_merchant",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "The market of Wrackhafen stands in the hold of a freighter. Lamps hang on the crane hook, and where it says NO SMOKING in letters a metre high, somebody is smoking sausages.\n\n\"Opened on Sunday!\" calls Ilse Korff. \"Box three hundred and ninety-eight! Nobody's had a hand in it for a hundred and twenty years! Well, *I* have.\"",
+    "options": [
+     {
+      "text": "[Look at it.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('wh_trader')"
+      ]
+     },
+     {
+      "text": "What was in it?",
+      "to": "what",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "what": {
+    "text": "\"Pistols,\" says Ilse, \"and toasters. Same factory. I'm telling you that, because you can't always see it at once.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "wh_geske": {
+  "name": "Geske Tamm",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "\"Plaice, plaice, cod,\" says the fishwife; she points at each with the knife. \"That one isn't for sale. That one and I have an understanding.\" The fish in question looks at you out of three eyes.",
+    "options": [
+     {
+      "text": "[Buy fish.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('wh_geske')"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ }
+}

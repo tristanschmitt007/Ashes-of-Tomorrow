@@ -1,0 +1,1625 @@
+{
+ "wh_silke": {
+  "name": "Silke Rehm",
+  "sprite": "tp_villager_f",
+  "tint": "#a7b0b8",
+  "portrait": "f_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wh_silke",
+  "desc": "Tall, thirty-five, sleeves rolled up. The hands are red from the cold water, and she's always got them in it.",
+  "barks": [
+   "Mind the step.",
+   "Ten past four, it says.",
+   "You can ask. Everybody asks."
+  ],
+  "faction": "free_cities"
+ },
+ "wh_fiete": {
+  "name": "Fiete Rehm",
+  "sprite": "tp_villager_m",
+  "tint": "#b6bcae",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wh_fiete",
+  "desc": "Seven years old, with a bucket. The sleeves of his father's jersey have been turned up four times.",
+  "barks": [
+   "Four thousand and nine.",
+   "You're standing on two hundred.",
+   "That one's broken. But it counts."
+  ],
+  "faction": "free_cities",
+  "scale": 0.66
+ },
+ "wh_gerrit": {
+  "name": "Gerrit Hinnerk",
+  "sprite": "tp_villager_m",
+  "tint": "#8f9aa4",
+  "portrait": "m_old",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wh_gerrit",
+  "desc": "Eighty. A cap, a pipe that hasn't been lit for years, and a rope.",
+  "barks": [
+   "Mine.",
+   "Is she asleep?",
+   "On the Tuesday. The *Tuesday*!"
+  ],
+  "faction": "free_cities"
+ },
+ "wh_alma": {
+  "name": "Alma Lührs",
+  "sprite": "tp_villager_f",
+  "tint": "#9c8f98",
+  "portrait": "f_old",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wh_alma",
+  "desc": "Seventy-eight. She knits without looking, and looks without seeming to.",
+  "barks": [
+   "Under, over.",
+   "HE KNOWS WHO!",
+   "His knot's slipping."
+  ],
+  "faction": "free_cities"
+ },
+ "wh_wiebke": {
+  "name": "Wiebke Hinnerk",
+  "sprite": "tp_villager_f",
+  "tint": "#b8a890",
+  "portrait": "f_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wh_wiebke",
+  "desc": "Twenty, left-handed, a gap in her teeth and a net needle behind her ear. She smells of tar, and a little of engine oil.",
+  "barks": [
+   "Do you want to buy a net?",
+   "It's the *choir*.",
+   "High water's when?"
+  ],
+  "faction": "free_cities"
+ },
+ "wh_jorin": {
+  "name": "Jorin Lührs",
+  "sprite": "tp_villager_m",
+  "tint": "#a59c88",
+  "portrait": "m_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wh_jorin",
+  "desc": "Twenty-one and long, and black to the elbows. He says it's the smoke.",
+  "barks": [
+   "Flounder?",
+   "Three out of four. That's good. That's *good*.",
+   "It's an oily eel."
+  ],
+  "faction": "free_cities"
+ },
+ "wh_onno": {
+  "name": "Onno Brahms",
+  "sprite": "tp_raider",
+  "tint": "#9fb0b4",
+  "portrait": "m_raider",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 50,
+   "melee": 50
+  },
+  "eq": {
+   "weapon": "rifle_hunting"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    6
+   ]
+  ],
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wh_onno",
+  "desc": "Jetty master. He walks as if every plank might be the one.",
+  "barks": [
+   "Mind the piano lid.",
+   "Two hundred and eleven.",
+   "High water's no harm. It's the turning."
+  ],
+  "faction": "free_cities"
+ },
+ "wh_meta": {
+  "name": "Meta Janssen",
+  "sprite": "tp_villager_f",
+  "tint": "#c49a88",
+  "portrait": "f_merchant",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wh_meta",
+  "desc": "Landlady of Zum Anker. Forearms like a bosun's and a voice that goes round corners.",
+  "barks": [
+   "Flounder, or flounder?",
+   "She's been upside down for thirty years.",
+   "Wipe your feet. It's a *ceiling*."
+  ],
+  "faction": "free_cities",
+  "barter": {
+   "stock": "wh_stock_food",
+   "money": [
+    80,
+    140
+   ],
+   "markup": 1.2,
+   "buys": [
+    "food"
+   ],
+   "restock_days": 3
+  }
+ },
+ "wh_pieter": {
+  "name": "Cornelis Vos",
+  "sprite": "tp_merchant",
+  "tint": "#a8b49c",
+  "portrait": "m_merchant",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wh_pieter",
+  "desc": "Chandler. Small, quick, and always looking up.",
+  "barks": [
+   "Whatever you point at, I'll hit.",
+   "Mind your head!",
+   "Left shoes. Half price."
+  ],
+  "faction": "free_cities",
+  "barter": {
+   "stock": "wh_stock",
+   "money": [
+    150,
+    260
+   ],
+   "markup": 1.3,
+   "buys": "all",
+   "restock_days": 3
+  }
+ },
+ "wh_beeke": {
+  "name": "Dr. Beeke Thorn",
+  "sprite": "tp_scientist",
+  "tint": "#c8d4d8",
+  "portrait": "f_scientist",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wh_beeke",
+  "desc": "Fifty, grey plait, a stethoscope and sea boots.",
+  "barks": [
+   "Rope, or friend?",
+   "Sit. Not there, that one's for the fish hooks.",
+   "Next!"
+  ],
+  "faction": "free_cities",
+  "barter": {
+   "stock": "wh_stock_med",
+   "money": [
+    120,
+    200
+   ],
+   "markup": 1.25,
+   "buys": [
+    "meds"
+   ],
+   "restock_days": 3
+  }
+ },
+ "wh_hein": {
+  "name": "Uncle Hein",
+  "sprite": "tp_villager_m",
+  "tint": "#8c8378",
+  "portrait": "m_old",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wh_hein",
+  "desc": "Brown as his fish, and nearly as dry. He appears, and then the smoke closes behind him.",
+  "barks": [
+   "Hot, hot, hot!",
+   "Alder. Only alder. *Never* deal.",
+   "No questions."
+  ],
+  "faction": "free_cities",
+  "barter": {
+   "stock": "wh_stock_fish",
+   "money": [
+    50,
+    90
+   ],
+   "markup": 1.15,
+   "buys": [
+    "food"
+   ],
+   "restock_days": 3
+  }
+ },
+ "wh_geske": {
+  "name": "Geske Tamm",
+  "sprite": "tp_villager_f",
+  "tint": "#9cb0b0",
+  "portrait": "f_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wh_geske",
+  "desc": "Fishwife. An apron of oilcloth, a knife, and an understanding with a fish.",
+  "barks": [
+   "Plaice!",
+   "Three eyes, same price.",
+   "It's looking at you, not at me."
+  ],
+  "faction": "free_cities",
+  "barter": {
+   "stock": "wh_stock_fish",
+   "money": [
+    50,
+    90
+   ],
+   "markup": 1.15,
+   "buys": [
+    "food"
+   ],
+   "restock_days": 3
+  }
+ },
+ "wh_ruud": {
+  "name": "Ruud Maas",
+  "sprite": "tp_raider",
+  "tint": "#b49a80",
+  "portrait": "m_raider",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 60,
+   "unarmed": 60
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wh_ruud",
+  "desc": "Foreman of the breakers. Goggles, leather apron, eyebrows gone.",
+  "barks": [
+   "From the front!",
+   "Stand clear below!",
+   "You don't eat the table."
+  ],
+  "faction": "free_cities",
+  "barter": {
+   "stock": "wh_stock_parts",
+   "money": [
+    140,
+    240
+   ],
+   "markup": 1.3,
+   "buys": "all",
+   "restock_days": 3
+  }
+ },
+ "wh_ulfert": {
+  "name": "Pastor Ulfert",
+  "sprite": "tp_cultist",
+  "tint": "#8a8a92",
+  "portrait": "m_cultist",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wh_ulfert",
+  "desc": "A pastor with a spade. The boots are red up to the laces.",
+  "barks": [
+   "A hat is enough.",
+   "With all hands. And one spoon.",
+   "Three hours out, three hours back. Nobody does that."
+  ],
+  "faction": "free_cities"
+ },
+ "wh_swantje": {
+  "name": "Swantje Petersen",
+  "sprite": "tp_ada",
+  "tint": "#9ab0bc",
+  "portrait": "f_merchant",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "pistols": 50,
+   "persuasion": 80
+  },
+  "inv": [
+   [
+    "coin",
+    [
+     20,
+     40
+    ]
+   ]
+  ],
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wh_swantje",
+  "desc": "Harbour mistress. A captain's jacket, let out and taken in again. She has a look that puts a price on things.",
+  "barks": [
+   "Petersen, harbour office.",
+   "Everything's for sale.",
+   "Listen. Do you hear it lapping?"
+  ],
+  "faction": "free_cities"
+ },
+ "wh_tjark": {
+  "name": "Tjark Ommen",
+  "sprite": "tp_scientist",
+  "tint": "#b8b0a0",
+  "portrait": "m_old",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wh_tjark",
+  "desc": "Eighty-two, and thin as his pen. Oil on his cuffs, and the moon in his pocket, for cleaning.",
+  "barks": [
+   "The moon's low on oil.",
+   "One tooth.",
+   "It can't be wrong. It's only wheels."
+  ],
+  "faction": "free_cities"
+ },
+ "wh_trader": {
+  "name": "Ilse Korff",
+  "sprite": "tp_merchant",
+  "tint": "#c4a070",
+  "portrait": "f_merchant",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wh_trader",
+  "desc": "She has opened three hundred and ninety-eight boxes, and been surprised each time.",
+  "barks": [
+   "Opened on Sunday!",
+   "Pistols, toasters!",
+   "Nobody's had a hand in it. Well, I have."
+  ],
+  "faction": "free_cities",
+  "barter": {
+   "stock": "wh_stock_box",
+   "money": [
+    160,
+    280
+   ],
+   "markup": 1.35,
+   "buys": "all",
+   "restock_days": 3
+  }
+ },
+ "wh_dorothee": {
+  "name": "Dorothee Haan",
+  "sprite": "tp_villager_f",
+  "tint": "#8c9cc0",
+  "portrait": "f_old",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wh_dorothee",
+  "desc": "Purser of the Oriole. Seventy. The uniform has been mended in very nearly the right blue.",
+  "barks": [
+   "We sail at nine.",
+   "We are delayed.",
+   "Visitors are to leave the ship."
+  ],
+  "faction": "free_cities"
+ },
+ "wh_feldt": {
+  "name": "Arno Feldt",
+  "sprite": "tp_villager_m",
+  "tint": "#a8a094",
+  "portrait": "m_old",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wh_feldt",
+  "desc": "Sixty-two. An overcoat, buttoned, and a small suitcase between his feet.",
+  "barks": [
+   "She does the left-hand side first.",
+   "It's the waiting that makes one tired.",
+   "I don't want to be a burden."
+  ],
+  "faction": "free_cities"
+ },
+ "wh_antje": {
+  "name": "Antje",
+  "sprite": "tp_villager_f",
+  "tint": "#a8b0a0",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wh_antje",
+  "desc": "Waders, a rake, and a basket that is half full. One eye on the sand.",
+  "barks": [
+   "Half an hour in hand!",
+   {
+    "if": "flood()",
+    "text": "Did you hear the bell? I'll just fill this one."
+   },
+   {
+    "if": "(quest('wh_high_water') == 100 or quest('wh_high_water') == 110)",
+    "text": "By the table. To the minute."
+   }
+  ],
+  "faction": "free_cities"
+ },
+ "wh_klaas": {
+  "name": "Klaas",
+  "sprite": "tp_villager_m",
+  "tint": "#98a09a",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wh_klaas",
+  "desc": "Waders, a rake, and a basket that is half full. One eye on the sand.",
+  "barks": [
+   "Half an hour in hand!",
+   {
+    "if": "flood()",
+    "text": "Did you hear the bell? I'll just fill this one."
+   },
+   {
+    "if": "(quest('wh_high_water') == 100 or quest('wh_high_water') == 110)",
+    "text": "By the table. To the minute."
+   }
+  ],
+  "faction": "free_cities"
+ },
+ "wh_momme": {
+  "name": "Momme",
+  "sprite": "tp_villager_m",
+  "tint": "#b0a890",
+  "portrait": "m_old",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wh_momme",
+  "desc": "Waders, a rake, and a basket that is half full. One eye on the sand.",
+  "barks": [
+   "I read it with my feet.",
+   {
+    "if": "flood()",
+    "text": "Did you hear the bell? I'll just fill this one."
+   },
+   {
+    "if": "(quest('wh_high_water') == 100 or quest('wh_high_water') == 110)",
+    "text": "By the table. To the minute."
+   }
+  ],
+  "faction": "free_cities"
+ },
+ "wh_grietje": {
+  "name": "Grietje",
+  "sprite": "tp_villager_f",
+  "tint": "#b8a8a0",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wh_grietje",
+  "desc": "Waders, a rake, and a basket that is half full. One eye on the sand.",
+  "barks": [
+   "Half an hour in hand!",
+   {
+    "if": "flood()",
+    "text": "Did you hear the bell? I'll just fill this one."
+   },
+   {
+    "if": "(quest('wh_high_water') == 100 or quest('wh_high_water') == 110)",
+    "text": "By the table. To the minute."
+   }
+  ],
+  "faction": "free_cities"
+ },
+ "wh_folk1": {
+  "name": "Resident",
+  "sprite": "tp_villager_f",
+  "tint": "#b0a298",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wh_folk",
+  "desc": "A jersey with a pattern in it. Each family has its own, and by that, the pastor says, one can tell afterwards who it was.",
+  "barks": [
+   "Nine hundred umbrellas!",
+   "Don't buy the chair.",
+   {
+    "if": "flood()",
+    "text": "It's coming. You hear it in the cups first."
+   },
+   "We were a lifeboat once."
+  ],
+  "faction": "free_cities"
+ },
+ "wh_folk2": {
+  "name": "Resident",
+  "sprite": "tp_villager_m",
+  "tint": "#9ca49c",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wh_folk",
+  "desc": "An oilskin, patched with a piece of another oilskin. Under his arm is an umbrella that is a good deal newer than he is.",
+  "barks": [
+   "Nine hundred umbrellas!",
+   "Don't buy the chair.",
+   {
+    "if": "flood()",
+    "text": "It's coming. You hear it in the cups first."
+   },
+   "We were a lifeboat once."
+  ],
+  "faction": "free_cities"
+ },
+ "wh_folk3": {
+  "name": "Resident",
+  "sprite": "tp_villager_f",
+  "tint": "#a8a8b0",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wh_folk",
+  "desc": "A jersey with a pattern in it. Each family has its own, and by that, the pastor says, one can tell afterwards who it was.",
+  "barks": [
+   "Nine hundred umbrellas!",
+   "Don't buy the chair.",
+   {
+    "if": "flood()",
+    "text": "It's coming. You hear it in the cups first."
+   },
+   "We were a lifeboat once."
+  ],
+  "faction": "free_cities"
+ },
+ "wh_folk4": {
+  "name": "Resident",
+  "sprite": "tp_villager_m",
+  "tint": "#b4a48c",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wh_folk",
+  "desc": "An oilskin, patched with a piece of another oilskin. Under his arm is an umbrella that is a good deal newer than he is.",
+  "barks": [
+   "Nine hundred umbrellas!",
+   "Don't buy the chair.",
+   {
+    "if": "flood()",
+    "text": "It's coming. You hear it in the cups first."
+   },
+   "We were a lifeboat once."
+  ],
+  "faction": "free_cities"
+ },
+ "wh_folk5": {
+  "name": "Resident",
+  "sprite": "tp_villager_f",
+  "tint": "#a0aca4",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wh_folk",
+  "desc": "A jersey with a pattern in it. Each family has its own, and by that, the pastor says, one can tell afterwards who it was.",
+  "barks": [
+   "Nine hundred umbrellas!",
+   "Don't buy the chair.",
+   {
+    "if": "flood()",
+    "text": "It's coming. You hear it in the cups first."
+   },
+   "We were a lifeboat once."
+  ],
+  "faction": "free_cities"
+ },
+ "wh_folk6": {
+  "name": "Resident",
+  "sprite": "tp_villager_m",
+  "tint": "#a89c94",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wh_folk",
+  "desc": "An oilskin, patched with a piece of another oilskin. Under his arm is an umbrella that is a good deal newer than he is.",
+  "barks": [
+   "Nine hundred umbrellas!",
+   "Don't buy the chair.",
+   {
+    "if": "flood()",
+    "text": "It's coming. You hear it in the cups first."
+   },
+   "We were a lifeboat once."
+  ],
+  "faction": "free_cities"
+ },
+ "wh_folk7": {
+  "name": "Resident",
+  "sprite": "tp_villager_m",
+  "tint": "#98a4ac",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wh_folk",
+  "desc": "An oilskin, patched with a piece of another oilskin. Under his arm is an umbrella that is a good deal newer than he is.",
+  "barks": [
+   "Nine hundred umbrellas!",
+   "Don't buy the chair.",
+   {
+    "if": "flood()",
+    "text": "It's coming. You hear it in the cups first."
+   },
+   "We were a lifeboat once."
+  ],
+  "faction": "free_cities"
+ },
+ "wh_folk8": {
+  "name": "Resident",
+  "sprite": "tp_villager_f",
+  "tint": "#bcae9c",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wh_folk",
+  "desc": "A jersey with a pattern in it. Each family has its own, and by that, the pastor says, one can tell afterwards who it was.",
+  "barks": [
+   "Nine hundred umbrellas!",
+   "Don't buy the chair.",
+   {
+    "if": "flood()",
+    "text": "It's coming. You hear it in the cups first."
+   },
+   "We were a lifeboat once."
+  ],
+  "faction": "free_cities"
+ },
+ "wh_kid1": {
+  "name": "Lütje",
+  "sprite": "tp_villager_m",
+  "tint": "#b4c0b0",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wh_folk",
+  "desc": "Eight or nine, no shoes, and sand in every pocket.",
+  "barks": [
+   "Race you to the withy!",
+   "Last one in is a *flounder*!",
+   "I saw the light go on. I *did*."
+  ],
+  "faction": "free_cities",
+  "scale": 0.72
+ },
+ "wh_kid2": {
+  "name": "Imke",
+  "sprite": "tp_villager_f",
+  "tint": "#c0b0a0",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wh_folk",
+  "desc": "Eight or nine, no shoes, and sand in every pocket.",
+  "barks": [
+   "Race you to the withy!",
+   "Last one in is a *flounder*!",
+   "I saw the light go on. I *did*."
+  ],
+  "faction": "free_cities",
+  "scale": 0.7
+ },
+ "wh_watch1": {
+  "name": "Harbour Watch",
+  "sprite": "tp_soldier",
+  "tint": "#8ea0a8",
+  "portrait": "m_soldier",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 60,
+   "melee": 45
+  },
+  "eq": {
+   "weapon": "rifle_hunting",
+   "armor": "leather_reinforced"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    8
+   ]
+  ],
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wh_watch",
+  "desc": "An oilskin, a rifle, a lantern. He looks at your hands first, and then at your feet, whether they're wet.",
+  "barks": [
+   "Found it is yours.",
+   "Mind the edge.",
+   {
+    "if": "night()",
+    "text": "It's nearer in the dark."
+   }
+  ],
+  "faction": "free_cities"
+ },
+ "wh_watch2": {
+  "name": "Harbour Watch",
+  "sprite": "tp_soldier",
+  "tint": "#98a49c",
+  "portrait": "m_soldier",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 60,
+   "melee": 45
+  },
+  "eq": {
+   "weapon": "rifle_hunting",
+   "armor": "leather_reinforced"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    8
+   ]
+  ],
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wh_watch",
+  "desc": "An oilskin, a rifle, a lantern. He looks at your hands first, and then at your feet, whether they're wet.",
+  "barks": [
+   "Found it is yours.",
+   "Mind the edge.",
+   {
+    "if": "night()",
+    "text": "It's nearer in the dark."
+   }
+  ],
+  "faction": "free_cities"
+ },
+ "wh_watch3": {
+  "name": "Harbour Watch",
+  "sprite": "tp_soldier",
+  "tint": "#a09c98",
+  "portrait": "m_soldier",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 60,
+   "melee": 45
+  },
+  "eq": {
+   "weapon": "rifle_hunting",
+   "armor": "leather_reinforced"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    8
+   ]
+  ],
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wh_watch",
+  "desc": "An oilskin, a rifle, a lantern. He looks at your hands first, and then at your feet, whether they're wet.",
+  "barks": [
+   "Found it is yours.",
+   "Mind the edge.",
+   {
+    "if": "night()",
+    "text": "It's nearer in the dark."
+   }
+  ],
+  "faction": "free_cities"
+ },
+ "wh_lurker": {
+  "name": "Tide Lurker",
+  "sprite": "tp_lurker",
+  "level": 4,
+  "hp_max": 44,
+  "ap_max": 9,
+  "ac_base": 9,
+  "attrs": {
+   "STR": 7,
+   "PER": 8,
+   "END": 6,
+   "AGI": 9,
+   "INT": 3,
+   "CHA": 1
+  },
+  "skills": {
+   "unarmed": 75,
+   "stealth": 80
+  },
+  "natural": {
+   "name": "Hooked Claws",
+   "dmg": [
+    8,
+    15
+   ],
+   "ap": 4,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "creature_growl",
+   "status": "poisoned",
+   "status_chance": 30
+  },
+  "mods": {
+   "bright_penalty": 10
+  },
+  "flags": [
+   "night_vision"
+  ],
+  "team": "beasts",
+  "ai": "beast",
+  "morale": 65,
+  "xp": 170,
+  "tags": [
+   "animal",
+   "beast",
+   "mutant"
+  ],
+  "sfx": {
+   "hurt": "creature_growl",
+   "die": "creature_die"
+  },
+  "loot": "wl_lurker",
+  "desc": "Long, pale, and without eyes. Mussels have settled on its back. It lies in the scour under the tug, and it lets the sea go out over it and come in, and it listens.",
+  "tint": "#65715c",
+  "scale": 1.25,
+  "under": true,
+  "on_death": [
+   "add_num('wh_lurkers_dead', 1)",
+   "only(num('wh_lurkers_dead') >= 3 and quest('wh_lurkers') == 10, \"quest_set('wh_lurkers', 20)\")"
+  ]
+ }
+}

@@ -1011,3 +1011,28 @@ plan `tools/data/zoo_plan.json`, kit jobs `tools/data/zoo_jobs.py`. The ponds ar
 **Cut pieces of a kit** (`tools/art_kit.py`): `"cap": 1` closes what a clip cuts open; it needs `"alone": 1`, or the closed face lies inside the
 uncut original and comes out black. Two pieces in one place (a post at the corner of two fences) are reduced to one. A part that lies across others
 gets a depth of its own with `zb={part: px}` in `tools/kit.py`.
+
+
+## 32. Wrackhafen and the tide
+
+A harbour town of the Drowned Coast, built from beached ships between two giants: `tools/maps/wrackhafen.py` (290 x 280 tiles, nothing grows around it, the sea is its
+front edge), inside the ships `tools/maps/wrackhafen_in.py` (`wrackhafen_atlas`, `wrackhafen_oriole`), own pieces `tools/art_wrackhafen.py`, rope, planks, lamps and hulls.
+
+- **The clock of the sea** is `scripts/systems/tide.gd`: one tide takes 745 minutes, so low water comes about 50 minutes later every day. Conditions, also in
+  talks and on maps without water: `sea()` (height in metres), `ebb()` (one can go out), `flood()` (it is coming in), `tide_at('high')`. Effects: `tide('wait')`,
+  `tide('high')`, `tide('bell')`, `tide('sail')` (the Marlin floats), `tide('table')`.
+- **On the map** it is `scripts/world/ext/tide.gd`, for every map with the key `tide`: `rows` (one letter a tile, the height of the bed; `~` is always dry) and
+  `decks` (planks and jetties: the water goes under them). What is deeper than 0.42 m is blocked and opens again as the water falls. Hulls stand in the
+  water up to where it reaches (`shaders/tide_hull.gdshader`), the water itself is one sheet (`shaders/tide.gdshader`).
+- A prop with `"float": metres` rides on the water and lies on the mud without it; one with `"dry": true` is never drawn wet.
+- People with `"ebb": {"at", "home", "door"}` go out to the flats at low water and come back in time; at night they are behind the door. Beasts whose
+  template says `"under": true` cannot be seen, and see nobody, while it is deep where they lie.
+- Whoever is caught by the water is carried ashore and pays for it in hit points. Ladders on four wrecks (`tide('wait')`) let one sit it out. The bell rings when the water turns.
+- **People, talk, quests:** `data/{actors,dialogues,quests,items,loot}/wrackhafen.json`. `wh_high_water` High Water, `wh_salvage` Salvage Rights, `wh_ferry` The Ferry
+  Leaves at Nine, `wh_lurkers` Something Under the Tug. Flags begin with `wh_`.
+- No plants grow beyond an edge of the map that is sea (`flora.gd`, `_at_sea()`), and none through planks. Props without `prop` but with `"size"` and `"solid"` are
+  invisible walls, for hulls whose picture is only one piece.
+- **Lit windows** (`scripts/world/ext/lit.gd`): a prop or a zone with a roof and the key `"lit": {"from", "to", "morning", "if", "e"}` shows a second picture with only the
+  light of its panes at night. It is rendered by `tools/art_kit.py` (job key `glow`, by name of the material) and put in with `tools/kit_glow.py`; the manifest entry then has
+  `"glow"`, the strips with light in them. Everything from a `.blend` file whose panes have a material of their own can have it.
+- **Test:** `t_wrackhafen`; one part alone: `WH=kit|tide|water|marlin|ferry|lurkers|day`. Where one can walk at which height of the sea: `tools/maps/wrackhafen.py --flood`.

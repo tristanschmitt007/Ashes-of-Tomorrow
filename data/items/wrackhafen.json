@@ -1,0 +1,71 @@
+{
+ "wh_knife": {
+  "name": "Hauke's Knife",
+  "type": "quest",
+  "icon": "t_knife",
+  "weight": 0.2,
+  "value": 0,
+  "desc": "A small knife with a horn handle, H.R. burnt into it. It stuck in the gauge on the Long Back, in the last of two hundred and six strokes."
+ },
+ "wh_knife2": {
+  "name": "Cockler's Knife",
+  "type": "weapon",
+  "icon": "t_knife",
+  "weight": 0.3,
+  "value": 95,
+  "desc": "A short blade, a horn handle, S.R. burnt into it. One of a pair. It opens anything that would rather stay shut.",
+  "weapon": {
+   "skill": "melee",
+   "dmg": [
+    5,
+    10
+   ],
+   "ap": 2,
+   "range": 1,
+   "crit": 12,
+   "pen": 5,
+   "sfx": "swing",
+   "sprite": "w_blade"
+  }
+ },
+ "wh_tide_tables": {
+  "name": "Tide Tables",
+  "type": "misc",
+  "icon": "book",
+  "weight": 0.2,
+  "value": 180,
+  "rarity": "uncommon",
+  "desc": "A small grey book: HIGH AND LOW WATER FOR THE HARBOUR OF WRACKHAFEN. Use it to see when the sea goes and when it comes back, for today and the next three days. It is right.",
+  "use": {
+   "do": [
+    "tide('table')"
+   ],
+   "keep": true,
+   "sfx": "pickup"
+  }
+ },
+ "wh_diesel": {
+  "name": "Drum of Diesel",
+  "type": "quest",
+  "icon": "fuel_can",
+  "weight": 6,
+  "value": 0,
+  "desc": "A small drum, two thirds full, warm from the sun on the one side. It swills when you walk."
+ },
+ "wh_ticket": {
+  "name": "Ticket 214",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "ORIOLE. SINGLE. CHILD, HALF FARE. 21:00. A green card with a hole at the top, and a fold down the middle where it has lain in a breast pocket for forty years."
+ },
+ "wh_whistle": {
+  "name": "Purser's Whistle",
+  "type": "misc",
+  "icon": "misc",
+  "weight": 0.1,
+  "value": 70,
+  "desc": "Brass, worn smooth. Dorothee Haan says that there's another one aboard, and that one never knows."
+ }
+}

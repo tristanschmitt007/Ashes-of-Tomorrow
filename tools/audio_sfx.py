@@ -340,6 +340,24 @@ def gate_slide(r):
     y = Z(2.7); put(y, creak(r, .35, 420, 120), .02, .35); n = secs(1.9); u = np.linspace(0, 1, n); put(y, tv(N(r, 1.9), lambda t, f: np.exp(-((np.log2(np.maximum(f, 20)/(210+160*np.sin(np.pi*np.minimum(1, t/1.9)))))/1.2)**2))*np.sin(np.pi*u)**.5, .12, .8)
     for t in (.42, .8, 1.18, 1.56): put(y, clank(r, 260, .2, 1.3, 8), t, .25)
     put(y, clank(r, 170, .9, 1.4, 16), 2.02, .8); put(y, latch(r, 640, .1), 2.12, .5); return room(y, r, .7, .2, 2600)
+# -------- Wrackhafen (scripts/world/ext/tide.gd)
+@sfx(-17)
+def tide_bell(r):
+    """a ship's bell on a post by the jetty, far off over wet sand: single strokes, slow, with a little wind in them"""
+    y = Z(9.5); f = 523.
+    for i, t in enumerate((.02, 2.3, 4.6)): put(y, modal([f*.5, f, f*1.2, f*1.5, f*2., f*2.66, f*3.01, f*4.2], [.5, 1., .5, .28, .42, .16, .14, .06], [4.2, 3.4, 2.6, 2., 1.5, .9, .6, .35], 4.6, r, .0006), t, r.uniform(.86, 1.)); put(y, tick(r, 2100, .03, 600), t, .18)
+    n = secs(9.5); put(y, lp(N(r, 9.5), 420)*(.5+.5*np.sin(TAU*.11*tt(n)+1))*.05, 0, 1.); return room(lp(y, 4200), r, 3.2, .45, 2200)
+@sfx(-15)
+def water_big(r):
+    """a wave that takes one's feet away: a rush, a blow, and then everything from under water"""
+    d = 4.2; n = secs(d); u = np.linspace(0, 1, n); y = tv(N(r, d), lambda t, f: np.exp(-((np.log2(np.maximum(f, 20)/(300+1700*np.exp(-((t-.75)/.42)**2))))/1.6)**2))*np.interp(u, [0, .12, .2, .32, .7, 1], [.05, .5, 1., .5, .22, 0]); put(y, sweep(120, 38, .7, .12)*decay(secs(.7), .5), .72, 1.3)
+    for t in r.uniform(1.1, 3.4, 60): put(y, sweep(r.uniform(260, 420), r.uniform(520, 900), .07, .03)*np.hanning(secs(.07)), t, r.uniform(.03, .16))
+    lo = lp(y, 520); k = np.interp(u, [0, .24, .34, .85, 1], [0, 0, 1, 1, .4]); return room(y*(1-k)+lo*1.5*k, r, 1.6, .3, 2400)
+@sfx(-15)
+def ship_horn(r):
+    """the steam horn of a small ferry: two notes that do not quite agree, one long blast, and the echo from the other hulls"""
+    d = 4.4; n = secs(d); t = tt(n); wob = 1+.0035*np.sin(TAU*4.6*t)+.02*(np.exp(-t/.12)-.6*np.clip(t-3.7, 0, 1)); y = Z(8.4); x = sum(np.sin(TAU*np.cumsum(f*wob*k)/SR+k)*a/k**.72 for f, a in ((146.8, 1.), (185.6, .8), (73.4, .55)) for k in range(1, 15))
+    x = sat(nrm(x)*1.2, 1.6)*adsr(n, .16, r=.5)+bp(N(r, d), 500, 2600)*.05*adsr(n, .05, r=.4); put(y, lp(x, 2600), .02, 1.); put(y, lp(x, 900), .95, .16); put(y, lp(x, 600), 2.1, .09); return room(y, r, 3.4, .4, 1900)
 # -------- small animals (scripts/world/ext/critters.gd)
 CR_ = ((1250, 260), (1900, 380), (3100, 600)); CO_ = ((900, 240), (1500, 340), (2800, 600))
 def _caw(r, f, d, g=1.):

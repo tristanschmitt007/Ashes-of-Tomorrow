@@ -206,7 +206,7 @@ func _a39_prefetch(saved: Dictionary) -> void:
 
 ## Map extensions: every script res://scripts/world/ext/<name>.gd (extends Node) is added as a child named <name>
 ## after the map is built and gets attach(map) called. Order as listed. A missing file is skipped.
-const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer", "sky", "daily", "blood", "longroad", "critters", "small", "tiny"]      # caravans first: no grass grows through a trader's cart
+const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer", "sky", "daily", "blood", "longroad", "tide", "critters", "small", "tiny", "lit"]      # caravans first: no grass grows through a trader's cart
 var ext := {}
 func _load_ext() -> void:
 	for n in EXT:
@@ -308,7 +308,7 @@ func _floor_patches() -> Array:
 
 func is_water(t: Vector2i) -> bool:
 	## Water a person cannot walk on: the floor of that name, and the middle of ponds and lakes.
-	return inside(t) and (floor_type[ti(t)] == "water" or lake_tile.get(t, "") == "~")
+	return inside(t) and (floor_type[ti(t)] == "water" or lake_tile.get(t, "") == "~" or (def.has("tide") and ext.has("tide") and ext["tide"].wet(t)))
 
 func _build_floor() -> void:
 	## The ground as meshes, one per floor type and pass (scripts/world/ground.gd). Built after the extensions are
@@ -523,6 +523,7 @@ func _add_prop(pd: Dictionary) -> void:
 	var me: Dictionary = man.get(name, {})
 	var size := Vector2i(1, 1)
 	if me.has("size"): size = Vector2i(int(me["size"][0]), int(me["size"][1]))
+	elif pd.has("size"): size = Vector2i(int(pd["size"][0]), int(pd["size"][1]))      # something without a picture of its own: part of a hull that can sail away
 	var p := {"def": pd, "id": pd["id"], "node": null, "tiles": [], "size": size, "height": float(me.get("height", 1.0)), "tex": null, "rect": Rect2()}
 	var x := int(pd["x"]); var y := int(pd["y"])
 	var flat: bool = pd.get("flat", false)
@@ -566,7 +567,7 @@ func _add_prop(pd: Dictionary) -> void:
 	if pd.has("door"): _doors.append(p)
 
 static func _sat_on(kind: String) -> bool:
-	return kind.begins_with("bench") or kind.begins_with("bed") and kind != "bedroll" or kind.begins_with("bunk")
+	return kind.begins_with("bench") or kind.begins_with("bed") and kind != "bedroll" or kind.begins_with("bunk") or kind == "wh_bollard"
 
 func _make_sprite(tex: Texture2D, tl: Vector2, x: int, y: int, sw: int, sh: int, flat := false, zb := 0.0, k := 1.0, far := false, me := {}) -> CanvasItem:
 	## Sprite whose image top-left is at `tl`. Big footprints are cut into vertical strips with their own
@@ -1087,7 +1088,7 @@ func _explore_ai() -> void:
 				a.speed = 5.2
 				a.walk(find_path(a.hex, player.hex, a, 2))
 			continue
-		if a.hostile_now and not a.c.get("asleep", false):
+		if a.hostile_now and not a.c.get("asleep", false) and not a.c.get("inside", false):
 			if String(a.c.get("ai_state", "")) == "flee" and float(a.c.get("hp", 0)) <= Rules.max_hp(a.c) * 0.5:
 				# a wounded runaway does not come back to pick a fight (a fight that would end at once, again and again,
 				# and stop the player at every step): it keeps away. Attacking it starts a fight as always.
@@ -1133,6 +1134,10 @@ func _on_player_footfall() -> void:
 	var ft: String = floor_type[ti(player.hex)] if inside(player.hex) else "dirt"
 	var px = ext.get("pathing")
 	var gait := 0 if player.sneaking else (1 if (px != null and px.walking()) else 2)
+	var td = ext.get("tide")
+	if td != null and td.on_boards(player.hex):
+		Audio.step("wood", gait)
+		return
 	Audio.step(px.step_sound(ft) if px != null else STEP.get(ft, "dirt"), gait)      # A14: step sound from data/floors.json
 
 func _check_triggers() -> void:

@@ -162,5 +162,5 @@ Three limits stand over everything below:
 2. Frame rate on a graphics card; then decide about texture compression.
 3. Vehicles: one obtainable motorcycle with fuel, before any other vehicle.
 4. Authored headquarters for the six factions. Done: Bastion Halden (Iron Directorate). Other places made by hand: the
-   Meridian Quarter (dead metropolis) and the Sage Zoo. Next: Wrackhafen, Grünwehr, Drijfmarkt.
+   Meridian Quarter (dead metropolis), the Sage Zoo and Wrackhafen (harbour of wrecks, with a tide). Next: Grünwehr, Drijfmarkt.
 5. Patrols that walk their waypoints; water that can be swum with Gill Lungs.

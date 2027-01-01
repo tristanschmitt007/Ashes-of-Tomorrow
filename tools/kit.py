@@ -7,6 +7,7 @@ tools/buildings.py: # solid, _ inside, "," porch or driveway where the shell ope
 inner (rectangles that are indoors), flat [[prop, x, y, inside]], parts [[prop, x, y, inside]], blocks [[x, y, w, h, kind]]
 (1 = nobody sees or shoots across, 2 = cover to shoot over), paved [[x, y, w]] (tiles whose paving is in the picture).
 Maps use it through maplib.Map.kit(); the source of the ground plans is this file and tools/data/kit_plans.json."""
+import zlib
 import json, os, re, sys, math
 import numpy as np
 from PIL import Image
@@ -82,6 +83,39 @@ for kid, w, nm in (('palm_hall', 15, 'Palm House'), ('reptiles', 18, 'Reptile Ho
 SINGLE = {n: None for n in ['zf_x20', 'zf_x6', 'zf_z20', 'zf_post', 'zf_gate', 'z_planter', 'z_wall_x', 'z_wall_z', 'z_bank_x', 'z_bank_z', 'z_muelleimer'] + ['z_sign_' + e for e in ('bears', 'lions', 'bison', 'savanna', 'reptiles', 'palm_hall', 'sky_cage', 'lagoon')]}
 SINGLE['z_laterne'] = (0, 0)
 
+# ---- the ships of Wrackhafen (Dry Dock and Low Tide, tools/ship_blend.py): hull and, flat on the sand, what has come off it. "foot" in
+# tools/data/kit_plans.json = where the hull meets the sand, for the sea that climbs up it (scripts/world/ext/tide.gd)
+for kid, plan, nm in (('atlas_a', 'atlas_a', 'The Atlas'), ('atlas_b', 'atlas_b', 'The Atlas'), ('elmo_a', 'elmo_a', 'The Saint Elmo'), ('elmo_b', 'elmo_b', 'The Saint Elmo'), ('oriole', 'oriole', 'The Oriole'),
+                      ('mole', 'mole', 'The Mole'), ('brutus_g0', 'brutus_0', 'Tug'), ('brutus_g1', 'brutus_1', 'Tug'), ('marlin_o0', 'marlin_0', 'The Marlin'), ('marlin_g1', 'marlin_1', 'Trawler'), ('marlin_k0', 'marlin_0', 'Trawler'),
+                      ('marlin_k1', 'marlin_1', 'Trawler'), ('kite_o0', 'kite_0', 'The Kite'), ('kite_o1', 'kite_1', 'The Kite'), ('kite_g0', 'kite_0', 'Sloop'), ('kite_k1', 'kite_1', 'Sloop'), ('wren_0', 'wren_0', 'Launch'), ('wren_1', 'wren_1', 'Launch')):
+    if 'wf_' + plan in PLANS: K['wf_' + kid] = dict(name=nm, raw='wf_' + kid, loose=runs('wf_' + plan), flat=[('deb', 0)], parts=['hull'], base=['hull'], foot=dict(hull=PLANS['wf_' + plan]['foot']), outside=ALL)
+# ---- Wrackhafen's own houses and harbour gear (tools/art_wrackhafen.py)
+for h, door, nm in (('bone', (1, 3), 'Boat house'), ('tar', (-2, 3), 'Boat house'), ('green', (0, 3), 'Boat house'), ('anker', (-1, 4), 'Zum Anker'), ('box', (1, 2), 'Box house'), ('box2', (1, 2), 'Box house')):
+    for sd in 'se':
+        if 'wh_' + h in PLANS: K['wh_%s_%s' % (h, sd)] = dict(name=nm, raw='wh_%s_%s' % (h, sd), plan='wh_' + h, turn=sd == 'e', flat=[('offen', 0)], parts=['front'], base=['front'], outside=lambda n: False, seed=(0, 0), door=door, fix={}, side=sd)
+SINGLE.update({'wh_' + n: None for n in ('hatch', 'bell', 'rack', 'nets', 'pots', 'buoy_r', 'buoy_g', 'sledge', 'stall_fish', 'stall_junk', 'sign', 'gangway', 'ladder', 'groyne', 'ribs', 'mussels', 'wrack', 'rope')})
+SINGLE.update({'wh_' + n: None for n in ('plates', 'plates_b', 'hook', 'line_x', 'line_y', 'fence_x', 'fence_y', 'skiff_a_x', 'skiff_a_y', 'skiff_b_x', 'skiff_b_y', 'shells_x', 'shells_y')})
+SINGLE.update(wh_machine=dict(size=(3, 1), mid=(0, 0), down=0), wh_helm=dict(size=(3, 1), mid=(0, -.1), down=0), wh_screw=dict(size=(3, 3), mid=(0, 0), down=0), wh_hook=dict(size=(2, 1), mid=(0, 0), down=0))
+SINGLE.update({'wh_walk%d%s_%s' % (w, c, d): dict(size=(8, w) if d == 'x' else (w, 8), mid=(4, w / 2) if d == 'x' else (w / 2, 4), down=0) for w in (4, 5, 6) for c in 'ab' for d in 'xy'})
+SINGLE.update({'wh_' + n: (0, 0) for n in ('gauge', 'bollard', 'withy', 'lamp', 'oar_a', 'oar_b', 'oar_c')})
+# a jetty: size in tiles, its middle in the model, where its near edges are, how far down (m) its piles stand in the mud
+for n, sz, mid in (('x_deck', (8, 4), (4, 2)), ('x_side', (8, 1), (4, 3.5)), ('x_end', (1, 4), (7.5, 2)), ('y_deck', (4, 8), (2, 4)), ('y_side', (1, 8), (3.5, 4)), ('y_end', (4, 1), (2, 7.5))): SINGLE['wh_jetty_' + n] = dict(size=sz, mid=mid, down=0 if 'deck' in n else 1.95)
+def foot_line(F, ax, ay, w):
+    """px from the top of a picture, for every 24 px of its width, where the thing stands on the ground"""
+    out = []
+    for i in range(math.ceil(w / 24)):
+        d = i * 24 + 12 - ax; q = [(a, b) for a, b in zip(F, F[1:]) if a[0] <= d <= b[0]]
+        y = q[0][0][1] + (q[0][1][1] - q[0][0][1]) * (d - q[0][0][0]) / max(1, q[0][1][0] - q[0][0][0]) if q else F[0][1] + (F[0][0] - d) / -2 if d < F[0][0] else F[-1][1] - (d - F[-1][0]) / 2
+        out.append(round(ay + y, 1))
+    return out
+def drifted(im, at, s, size, seed):
+    """a street of planks on sand: the sand has crept over it from both sides and lies on it in places, so that the ground itself is seen there"""
+    A = np.asarray(im).astype(np.float32); y, x = np.mgrid[0:A.shape[0], 0:A.shape[1]].astype(np.float32); u, v = (x - at[0]) / s / 48, (y - at[1]) / s / 24; tx, ty = (u + v) / 2, (v - u) / 2
+    def noise(k, n):
+        r = np.random.RandomState((seed + n) % 2 ** 31).rand(64, 64).astype(np.float32); a, b = tx / k + 20, ty / k + 20; i, j = np.floor(a).astype(int), np.floor(b).astype(int); f, g = a - i, b - j; f, g = f * f * (3 - 2 * f), g * g * (3 - 2 * g); q = lambda i, j: r[i % 64, j % 64]
+        return (q(i, j) * (1 - f) + q(i + 1, j) * f) * (1 - g) + (q(i, j + 1) * (1 - f) + q(i + 1, j + 1) * f) * g
+    wide = min(size); across = ty if size[0] > size[1] else tx; side = np.clip(1 - np.minimum(across, wide - across) / 1.1, 0, 1); n = noise(1.5, 1) * .55 + noise(.5, 2) * .28 + noise(.13, 3) * .17
+    A[..., 3] *= np.clip((n - .30 - .20 * side ** 1.5) / .07, 0, 1); return Image.fromarray(A.astype(np.uint8), 'RGBA')
 def raw(n):
     f = os.path.join(RAW, n + '.png')
     if not os.path.exists(f): return None, None
@@ -173,6 +207,7 @@ for kid, D in K.items():
         tx, tz, ex, ez = math.floor(b[0] + .1), math.floor(b[1] + .1), math.ceil(b[2] - .1), math.ceil(b[3] - .1); ex, ez = max(ex, tx + 1), max(ez, tz + 1)
         cx, cy = at((tx + ex) / 2, (tz + ez) / 2); save(im, 'props', nm)
         PM[nm] = dict(anchor=[round(j['anchor'][0] / s + cx, 1), round(j['anchor'][1] / s + cy, 1)], size=[ex - tx, ez - tz], height=round(h, 2), s=s)
+        if n in D.get('foot', {}): PM[nm]['foot'] = foot_line(D['foot'][n], j['anchor'][0] / s, j['anchor'][1] / s, im.width / s)
         if n == 'hinten': PM[nm]['base'] = foot_of
         elif n in D.get('base', []): PM[nm]['base'] = base_of(im, s, 24)
         else: PM[nm]['edge'] = [round(b[2] - tx, 2), round(b[3] - tz, 2)]
@@ -215,9 +250,17 @@ for n, mid in SINGLE.items():
     im, j = raw(n)
     if im is None: continue
     b, s = j['box'], j['s']; w, d = b[2] - b[0], b[3] - b[1]
-    if mid is not None: w = d = .6
-    sz = [max(1, round(w)), max(1, round(d))]; cx, cz = mid or ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2); ux, uy = (cx - cz) * 48, (cx + cz) * 24
+    sz = None
+    if isinstance(mid, dict): sz, mid, down = list(mid['size']), mid['mid'], mid['down']; w, d = sz
+    elif mid is not None: w = d = .6
+    sz = sz or [max(1, round(w)), max(1, round(d))]; cx, cz = mid or ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2); ux, uy = (cx - cz) * 48, (cx + cz) * 24
+    if 'walk' in n: im = drifted(im, j['anchor'], s, sz, zlib.crc32(n.encode()))
     save(im, 'props', n); PM[n] = dict(anchor=[round(j['anchor'][0] / s + ux, 1), round(j['anchor'][1] / s + uy, 1)], size=sz, height=round(j['h'], 2), s=s, edge=[round(sz[0] / 2 + w / 2, 2), round(sz[1] / 2 + d / 2, 2)])
+    if 'jetty' in n and down:                            # its piles go down to the mud: that far below its edge the sea begins to climb
+        ax, ay = PM[n]['anchor']; k = .5 if n[9:] in ('x_side', 'y_end') else -.5; PM[n]['foot'] = [round(ay + (i * 24 + 12 - ax) * k + 24 + down * 58.8, 1) for i in range(math.ceil(im.width / s / 24))]
+for new, old in ((PM, 'props'), (RM, 'roofs')):                  # the lit windows (tools/kit_glow.py) stay with their house
+    for k, v in json.load(open(os.path.join(ROOT, 'assets', old, 'manifest.json'))).items():
+        if 'glow' in v and k in new: new[k].setdefault('glow', v['glow'])
 json.dump(dict(sorted(PM.items())), open(os.path.join(ROOT, 'assets/props/manifest.json'), 'w'), indent=0)
 json.dump(RM, open(os.path.join(ROOT, 'assets/roofs/manifest.json'), 'w'), indent=1)
 with open(KP, 'w') as f:

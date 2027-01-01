@@ -1,0 +1,240 @@
+{
+ "wh_high_water": {
+  "name": "High Water",
+  "cat": "side",
+  "giver": "Silke Rehm",
+  "loc": "wrackhafen",
+  "pay": "the truth",
+  "desc": "Hauke Rehm had read the tide table every morning for twenty years. He drowned on a Thursday at twenty past four, with both hands full of cockles.",
+  "stages": {
+   "10": {
+    "log": "Hauke Rehm, a cockler in Wrackhafen, drowned on the Long Back, although he knew the walking hours by heart. His widow Silke wants to know why. He always used to put down his basket by the gauge, a painted post far out on the sand, straight out from the jetty. One can only get there when the tide is low: the walking hours are on the board by the jetty, and when the bell rings the water has turned.",
+    "obj": "At low water, look at the gauge on the Long Back",
+    "mark": [
+     {
+      "prop": "wh_gauge1"
+     }
+    ]
+   },
+   "20": {
+    "log": "Hauke had cut two strokes into the gauge each day: when the water should have come by the table, and when it came. For a year the sea was half an hour late. On his last day it was on time. The tables are made by Tjark Ommen, in the chart room of the Atlas, on a machine with eleven brass wheels.",
+    "obj": "Ask Tjark Ommen about the table, in the Atlas",
+    "xp": 70,
+    "mark": [
+     {
+      "actor": "wh_tjark"
+     },
+     {
+      "prop": "wh_machine"
+     }
+    ]
+   },
+   "30": {
+    "log": "For a year the table was wrong, by one tooth, half an hour on the safe side. Swantje Petersen had ordered it, so that nobody would be out on the sand while her men pumped the diesel from the Mole. The cocklers noticed that there was time in it, and counted on it. Three weeks ago the wheel was put right, and nobody was told. They are still counting on it. I can write it on the board by the jetty. I can go to the harbour mistress. Silke Rehm should hear it, too.",
+    "obj": "Decide how Wrackhafen learns that the table is right: the board by the jetty, or Swantje Petersen",
+    "xp": 90,
+    "mark": [
+     {
+      "prop": "wh_tideboard"
+     },
+     {
+      "actor": "wh_swantje"
+     },
+     {
+      "actor": "wh_silke"
+     }
+    ]
+   },
+   "100": {
+    "log": "I wrote it on the board. By the evening the whole town had read it, and the cocklers go by the table now, to the minute. Tjark Ommen has signed it. Petersen has lost her chair, and the gate for the harbour is being paid for by everybody.",
+    "xp": 380,
+    "done": true,
+    "do": [
+     "rep_add('free_cities', 4)",
+     "karma_add(3)",
+     "deed('honour')"
+    ]
+   },
+   "110": {
+    "log": "Swantje Petersen rang the bell at the wrong time, and read it out herself with her hat in her hand. They have let her stay until the gate is in. Old Hinnerk and old Lührs check her sums.",
+    "xp": 460,
+    "done": true,
+    "do": [
+     "rep_add('free_cities', 6)",
+     "karma_add(4)"
+    ]
+   },
+   "120": {
+    "log": "The tooth is back in its old place, and the table is wrong again, half an hour on the safe side. Nobody else is going to drown by it, as long as nobody counts. I have got three hundred tokens, and the tide tables. Silke Rehm can read.",
+    "xp": 200,
+    "done": true,
+    "do": [
+     "karma_add(-4)"
+    ]
+   }
+  }
+ },
+ "wh_salvage": {
+  "name": "Salvage Rights",
+  "cat": "side",
+  "giver": "Gerrit Hinnerk or Alma Lührs",
+  "loc": "wrackhafen",
+  "pay": "120 tokens, or a mug of coffee",
+  "desc": "On the beach of Wrackhafen lies the Marlin, a trawler, with two ropes to her. At the end of each of them somebody has been sitting for forty years.",
+  "stages": {
+   "10": {
+    "log": "The Marlin belongs to the Hinnerks, or else to the Lührs. Each of them would pay a hundred and twenty tokens if the other's rope were to rub through one night. By day both of them are watching. A ladder leans on her side.",
+    "obj": "Look at the Marlin, or cut one of the two ropes at night",
+    "mark": [
+     {
+      "prop": "wh_marlin_hatch"
+     },
+     {
+      "prop": "wh_rope_h"
+     },
+     {
+      "prop": "wh_rope_l"
+     }
+    ]
+   },
+   "20": {
+    "log": "Somebody has been repairing the Marlin from inside, for years: Wiebke Hinnerk, who mends nets in the loft, and Jorin Lührs from the smokehouse. They need a drum of diesel and two batteries, and then a tide that is high enough to lift her. Diesel there is at the Mole, on the sea side, at low water. Or I cut one of the ropes, and take the money.",
+    "obj": "Bring a drum of diesel and two batteries to the Marlin, or cut one of the ropes",
+    "xp": 60,
+    "mark": [
+     {
+      "prop": "wh_marlin_hatch"
+     },
+     {
+      "actor": "wh_wiebke"
+     },
+     {
+      "actor": "wh_jorin"
+     },
+     {
+      "prop": "wh_moletap"
+     }
+    ]
+   },
+   "100": {
+    "log": "She floats! On the top of the tide the Marlin went off the sand with all her lamps lit, a Hinnerk at the wheel and a Lührs at the engine. Gerrit and Alma are sitting on one bollard.",
+    "xp": 440,
+    "done": true,
+    "do": [
+     "karma_add(4)",
+     "deed('mercy')",
+     "rep_add('free_cities', 4)"
+    ]
+   },
+   "110": {
+    "log": "The Lührs rope has rubbed through. The Hinnerks are cutting up the Marlin for plate. Gerrit Hinnerk sits on his bollard without a rope.",
+    "xp": 140,
+    "done": true,
+    "do": [
+     "karma_add(-2)"
+    ]
+   },
+   "120": {
+    "log": "The Hinnerk rope has rubbed through. The Lührs are cutting up the Marlin for plate. Alma has stopped knitting.",
+    "xp": 140,
+    "done": true,
+    "do": [
+     "karma_add(-2)"
+    ]
+   }
+  }
+ },
+ "wh_ferry": {
+  "name": "The Ferry Leaves at Nine",
+  "cat": "side",
+  "giver": "Dorothee Haan",
+  "loc": "wrackhafen",
+  "pay": "cabin three",
+  "desc": "The Oriole ran aground forty years ago in a storm, two hundred metres from the pier. Every evening she is about to sail. One ticket is missing.",
+  "stages": {
+   "10": {
+    "log": "Dorothee Haan, purser of the Oriole, sold two hundred and fourteen tickets on the night of the storm, and punched two hundred and thirteen. Number 214 was a child's ticket, and belonged to her daughter. In the saloon, at table twelve, sits a passenger whom she has not asked for his ticket in forty years.",
+    "obj": "Find out what became of ticket 214",
+    "mark": [
+     {
+      "actor": "wh_feldt"
+     }
+    ]
+   },
+   "20": {
+    "log": "Arno Feldt has had it in his pocket for forty years. The girl in the yellow coat gave it to him, because she thought that her mother would let her in without one. He asks me to take it back. I can tell Dorothee Haan where it was. I can tell her that it lay in the sand. Or perhaps he can do it himself after all.",
+    "obj": "Bring ticket 214 back to Dorothee Haan, or persuade Arno Feldt to do it himself",
+    "xp": 70,
+    "mark": [
+     {
+      "actor": "wh_dorothee"
+     },
+     {
+      "actor": "wh_feldt"
+     }
+    ]
+   },
+   "100": {
+    "log": "I gave her the ticket, and told her whose pocket it came from. She had known for forty years. Then she sat down at table twelve. At nine in the evening one can hear the horn of the Oriole now.",
+    "xp": 320,
+    "done": true,
+    "do": [
+     "karma_add(2)"
+    ]
+   },
+   "110": {
+    "log": "I said that it had lain in the sand. She did not believe me, and thanked me. Arno Feldt has gone ashore with his suitcase. At nine in the evening one can hear the horn of the Oriole now.",
+    "xp": 220,
+    "done": true,
+    "do": [
+     "karma_add(1)"
+    ]
+   },
+   "120": {
+    "log": "Arno Feldt went and sat at table eleven, with his hat and his suitcase and his ticket, and waited till it was nine. Now everybody is aboard. At nine in the evening one can hear the horn of the Oriole.",
+    "xp": 400,
+    "done": true,
+    "do": [
+     "karma_add(4)",
+     "deed('mercy')"
+    ]
+   }
+  }
+ },
+ "wh_lurkers": {
+  "name": "Something Under the Tug",
+  "cat": "side",
+  "giver": "Onno Brahms",
+  "loc": "wrackhafen",
+  "pay": "140 tokens",
+  "desc": "Three beasts have moved in under a wrecked tug off Wrackhafen. At high water they lie at the bottom, and do not mind.",
+  "stages": {
+   "10": {
+    "log": "Under the big tug to the left of the jetty, the one with the white wheelhouse, live three lurkers. When it is high water they lie under it, and one cannot get at them. When it is low they lie in the scour on the sea side and listen for steps. Onno Brahms, the jetty master, pays a hundred and forty tokens.",
+    "obj": "At low water, kill the three lurkers by the tug with the white wheelhouse",
+    "mark": [
+     {
+      "prop": "wh_brutus1_hull"
+     }
+    ]
+   },
+   "20": {
+    "log": "The three of them are dead. Onno Brahms has watched it through his glass.",
+    "obj": "Collect the money from Onno Brahms at the jetty",
+    "mark": [
+     {
+      "actor": "wh_onno"
+     }
+    ]
+   },
+   "100": {
+    "log": "The scour under the tug is empty, and the jetty master sleeps with his window open.",
+    "xp": 260,
+    "done": true,
+    "do": [
+     "rep_add('free_cities', 2)"
+    ]
+   }
+  }
+ }
+}

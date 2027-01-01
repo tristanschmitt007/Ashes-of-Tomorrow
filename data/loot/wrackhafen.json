@@ -1,0 +1,296 @@
+{
+ "wh_stock": {
+  "rolls": [
+   9,
+   12
+  ],
+  "items": [
+   [
+    "@pool_tools",
+    5
+   ],
+   [
+    "@pool_materials",
+    5
+   ],
+   [
+    "@pool_components",
+    2
+   ],
+   [
+    "@pool_ammo",
+    3
+   ],
+   [
+    "@pool_weapons_civ",
+    1.5
+   ],
+   [
+    "@pool_armor",
+    1.5
+   ],
+   [
+    "@pool_junk",
+    2
+   ],
+   [
+    "bedroll",
+    1
+   ],
+   [
+    "flashlight",
+    1
+   ]
+  ],
+  "always": [
+   [
+    "battery",
+    3
+   ],
+   [
+    "rope",
+    2
+   ],
+   [
+    "lockpick",
+    2
+   ]
+  ]
+ },
+ "wh_stock_box": {
+  "rolls": [
+   8,
+   11
+  ],
+  "items": [
+   [
+    "@pool_weapons_civ",
+    3
+   ],
+   [
+    "@pool_ammo",
+    4
+   ],
+   [
+    "@pool_junk",
+    3
+   ],
+   [
+    "@pool_valuables",
+    1.5
+   ],
+   [
+    "@pool_armor",
+    2
+   ],
+   [
+    "@pool_books",
+    2
+   ],
+   [
+    "@pool_components",
+    2
+   ],
+   [
+    "@pool_drink",
+    2
+   ]
+  ],
+  "always": [
+   [
+    "ammo_9mm",
+    12
+   ]
+  ]
+ },
+ "wh_stock_med": {
+  "rolls": [
+   5,
+   8
+  ],
+  "items": [
+   [
+    "@pool_meds",
+    7
+   ],
+   [
+    "@pool_herbs",
+    2
+   ],
+   [
+    "@pool_chems",
+    1.5
+   ]
+  ],
+  "always": [
+   [
+    "bandage",
+    3
+   ],
+   [
+    "painkiller",
+    1
+   ]
+  ]
+ },
+ "wh_stock_parts": {
+  "rolls": [
+   8,
+   11
+  ],
+  "items": [
+   [
+    "@pool_components",
+    5
+   ],
+   [
+    "@pool_materials",
+    6
+   ],
+   [
+    "@pool_tools",
+    3
+   ],
+   [
+    "@pool_ammo",
+    1.5
+   ],
+   [
+    "@pool_armor",
+    1
+   ]
+  ],
+  "always": [
+   [
+    "scrap_metal",
+    6
+   ],
+   [
+    "battery",
+    1
+   ],
+   [
+    "duct_tape",
+    1
+   ]
+  ]
+ },
+ "wh_stock_food": {
+  "rolls": [
+   5,
+   8
+  ],
+  "items": [
+   [
+    "@pool_food",
+    6
+   ],
+   [
+    "@pool_drink",
+    4
+   ]
+  ],
+  "always": [
+   [
+    "water_clean",
+    3
+   ],
+   [
+    "canned_fish",
+    2
+   ]
+  ]
+ },
+ "wh_stock_fish": {
+  "rolls": [
+   3,
+   5
+  ],
+  "items": [
+   [
+    "canned_fish",
+    3
+   ],
+   [
+    "meat_dried",
+    2
+   ],
+   [
+    "@pool_food",
+    1
+   ]
+  ],
+  "always": [
+   [
+    "canned_fish",
+    3
+   ]
+  ]
+ },
+ "wh_crate": {
+  "rolls": [
+   2,
+   3
+  ],
+  "items": [
+   [
+    "@pool_materials",
+    4
+   ],
+   [
+    "@pool_components",
+    2
+   ],
+   [
+    "@pool_junk",
+    3
+   ],
+   [
+    "@pool_ammo",
+    1.5
+   ],
+   [
+    "@pool_coins_small",
+    1
+   ]
+  ],
+  "always": []
+ },
+ "wh_wreck": {
+  "rolls": [
+   3,
+   4
+  ],
+  "items": [
+   [
+    "@pool_components",
+    3
+   ],
+   [
+    "@pool_tools",
+    2
+   ],
+   [
+    "@pool_ammo",
+    3
+   ],
+   [
+    "@pool_valuables",
+    1.5
+   ],
+   [
+    "@pool_meds",
+    1.5
+   ],
+   [
+    "@pool_coins",
+    1.5
+   ],
+   [
+    "@pool_weapons_civ",
+    1
+   ]
+  ],
+  "always": []
+ }
+}

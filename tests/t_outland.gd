@@ -53,7 +53,9 @@ func _look(def: Dictionary, nm: String, ms: int, want_places := 12, known: Array
 	print("  %-24s %dx%d  %4d ms  props %d actors %d places %d lakes %d exits %d core %s" % [nm, w, h, ms, (def["props"] as Array).size(), (def["actors"] as Array).size(), (def.get("places", []) as Array).size(), (def.get("lakes", []) as Array).size(), (def["exits"] as Array).size(), def.get("core", [])])
 	ok(bool(def.get("grown", false)), nm + ": has no land around it")
 	ok(w >= 190 and h >= 190, nm + ": is small")
-	ok((def.get("places", []) as Array).size() >= want_places, nm + ": too little to find")
+	var found: int = (def.get("places", []) as Array).size()
+	if def.get("core", []) == [0, 0, w, h]: found = (def["props"] as Array).filter(func(p): return p.has("container")).size()      # made by hand to the last tile: nothing has grown, so what can be searched counts
+	ok(found >= want_places, nm + ": too little to find (%d)" % found)
 	ok(not (def["exits"] as Array).is_empty(), nm + ": no way out")
 	var ids := {}
 	var twice := 0

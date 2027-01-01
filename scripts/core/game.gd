@@ -1378,6 +1378,31 @@ func zoo(what := "", arg := "") -> void:
 		n.attach(mapview)
 	if what == "gate": mapview.ext["zoo"].gate(arg)
 
+# The tide (scripts/systems/tide.gd; maps with the key "tide": scripts/world/ext/tide.gd). Queries: sea() = how high it stands in metres,
+# ebb() = one can go out to the flats, flood() = it is coming in, tide_at('high') = when it is next high (or 'low') as a clock time.
+# Effects: tide('wait') = sit it out on a wreck, tide('high') = let time pass until it is nearly up, tide('bell') = the bell,
+# tide('sail') = the Marlin floats (quest wh_salvage), tide('table') = the printed table.
+const Tides := preload("res://scripts/systems/tide.gd")
+func sea() -> float: return Tides.level(float(state["time"]))
+func ebb() -> bool: return sea() < 0.45
+func flood() -> bool: return Tides.rising(float(state["time"]))
+func tide_at(which := "high") -> String: return Tides.clock(float(Tides.next_high(float(state["time"])) if which == "high" else Tides.next_low(float(state["time"]))))
+func tide(what := "") -> void:
+	if what == "table":
+		var out := "High and low water, this day and the three after it.\n\n"
+		for e in Tides.table(day(), 4): out += "Day %d.  High %s.  Low %s.  Highest %.1f m.\n" % [e["day"], " and ".join(e["high"]), " and ".join(e["low"]), e["top"]]
+		show_text("Tide Tables", out)
+		return
+	if what == "high":
+		var n := Tides.until(float(state["time"]), 1.32, false)
+		if sea() < 1.3 and n > 0: pass_time(n, false)
+		if mapview != null and mapview.ext.has("tide"): mapview.ext["tide"].tick()
+		return
+	if mapview == null or not mapview.ext.has("tide"): return
+	if what == "sail": mapview.ext["tide"].sail("wh_marlin0_")
+	elif what == "wait": mapview.ext["tide"].wait()
+	elif what == "bell": mapview.ext["tide"].bell()
+
 # --- A38 (gameplay QA). Query: jobs_done(): how many notice board jobs the player has finished, for people who judge
 # a stranger by the boards (Colonel Brenner, data/dialogues/a38_main.json).
 func jobs_done() -> int:

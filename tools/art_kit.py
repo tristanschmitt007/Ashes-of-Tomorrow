@@ -5,6 +5,7 @@ usage: python -I tools/art_kit.py <file.blend[,more.blend]> <out dir> <jobs.json
 jobs: [{"out": name, "show": ["boden", ..] (layer names, [] = everything), "s": 2, "rest": "shadow" | "gone", "paint": "blau",
         "clips": [[x0, z0, x1, z1, h0, h1], ..] (metres from the origin: only what lies in one of these boxes), "low": metres (nothing above this height is needed),
         "alone": 1 (with clips: what is cut off throws no shadow), "cap": 1 (with clips: cuts are closed),
+        "glow": {"glass": [r, g, b, strength, share]} (only the light these materials give, all else dark: a second picture for the night, tools/kit_glow.py),
         "half": [c, 1 | -1] (with clips: only what lies on this side of x + z = c), "fit": [a, b, length, "x" | "z", line] (with clips), "samples": n}]
 "rest" is what happens to the layers not shown: "shadow" = unseen, but they keep casting their shadow, so that the single
 sprites of a ground floor fit together; "gone" = as if they were not there (the roof of an open house).
@@ -39,11 +40,27 @@ w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True; g = w.node_tree.
 import numpy as np
 from PIL import Image
 Image.MAX_IMAGE_PIXELS = None
+SUNS = [(o.data, o.data.energy) for o in bpy.data.objects if o.type == 'LIGHT']
+def glow(G):
+    """windows with a lamp behind them: every pane by itself, a share of them, some brighter than others. None = daylight again."""
+    for l, e in SUNS: l.energy = 0 if G else e
+    g.inputs[1].default_value = 0 if G else .55
+    for m in bpy.data.materials:
+        if not m.use_nodes: continue
+        N, L = m.node_tree.nodes, m.node_tree.links; out = next((n for n in N if n.type == 'OUTPUT_MATERIAL'), None); k = m.name.split('.')[0]
+        if out is None or not out.inputs[0].links: continue
+        if 'day' not in m: m['day'] = out.inputs[0].links[0].from_node.name
+        if not G or k not in G: L.new(N[m['day']].outputs[0], out.inputs[0]); continue
+        r_, g_, b_, st, share = G[k]; ge = N.new('ShaderNodeNewGeometry'); ra = N.new('ShaderNodeMapRange'); em = N.new('ShaderNodeEmission')
+        ra.inputs[1].default_value = 1 - share; ra.inputs[2].default_value = 1; ra.inputs[3].default_value = .45 * st; ra.inputs[4].default_value = st; ra.clamp = False
+        cut = N.new('ShaderNodeMath'); cut.operation = 'GREATER_THAN'; cut.inputs[1].default_value = 1 - share; mu = N.new('ShaderNodeMath'); mu.operation = 'MULTIPLY'
+        L.new(ge.outputs['Random Per Island'], ra.inputs[0]); L.new(ge.outputs['Random Per Island'], cut.inputs[0]); L.new(ra.outputs[0], mu.inputs[0]); L.new(cut.outputs[0], mu.inputs[1])
+        em.inputs[0].default_value = (r_, g_, b_, 1); L.new(mu.outputs[0], em.inputs[1]); L.new(em.outputs[0], out.inputs[0])
 CO = {}
 for o in OBJ:
     n = len(o.data.vertices); v = np.empty(n * 3, np.float32); o.data.vertices.foreach_get('co', v); CO[o.name] = v.reshape(-1, 3)
 for J in JOBS:
-    t0 = time.time(); c.samples = int(J.get('samples', arg('--samples', 24))); S = float(J.get('s', 2)); show = J.get('show') or []; low = J.get('low'); cut = []
+    glow(J.get('glow')); t0 = time.time(); c.samples = int(J.get('samples', arg('--samples', 24))); S = float(J.get('s', 2)); show = J.get('show') or []; low = J.get('low'); cut = []
     for o in OBJ:
         on = not lay(o).startswith('decke') and (not show or lay(o) in show)
         o.visible_camera = on; o.hide_render = not on and J.get('rest', 'shadow') == 'gone'

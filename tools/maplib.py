@@ -223,8 +223,8 @@ class Map:
         for p in self.props:
             if "door" in p:
                 d = p["door"]; b[p["y"]][p["x"]] = False; continue
-            if p.get("solid", not p.get("flat", False)) and "prop" in p:
-                sw, sh = self.size(p["prop"], p.get("r", 0))
+            if p.get("solid", not p.get("flat", False)) and ("prop" in p or "size" in p):
+                sw, sh = self.size(p["prop"], p.get("r", 0)) if "prop" in p else p["size"]
                 for j in range(sh):
                     for i in range(sw):
                         if self.inside(p["x"] + i, p["y"] + j): b[p["y"] + j][p["x"] + i] = True

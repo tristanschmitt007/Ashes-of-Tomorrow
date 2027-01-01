@@ -7,6 +7,7 @@
   "peat": {"shallow": "#4a3d25", "deep": "#14150f", "sky": "#87908c", "murk": 0.62, "mirror": 0.22, "scum": 0.10, "scum_col": "#4c4a26"},
   "swamp": {"shallow": "#4b4a26", "deep": "#191d10", "sky": "#7f8a78", "murk": 0.74, "mirror": 0.20, "scum": 0.62, "scum_col": "#5d6a2a", "speed": 0.6},
   "sea": {"shallow": "#5f6a57", "deep": "#1b2a2c", "sky": "#98a4a6", "murk": 0.52, "mirror": 0.34, "speed": 1.5},
+  "tide": {"shallow": "#6b6a56", "deep": "#22302f", "sky": "#98a4a6", "murk": 0.46, "mirror": 0.30, "speed": 1.4},
   "pond": {"shallow": "#4c5330", "deep": "#16211a", "sky": "#8b9892", "murk": 0.60, "mirror": 0.28, "scum": 0.26, "scum_col": "#57702c", "speed": 0.8},
   "clear": {"shallow": "#5d7f80", "deep": "#14343f", "sky": "#a8bcc4", "murk": 0.40, "mirror": 0.34},
   "toxic": {"shallow": "#48521f", "deep": "#171e0d", "sky": "#7c8a5e", "murk": 0.84, "mirror": 0.16, "scum": 0.42, "scum_col": "#5a6227", "glow": 0.10, "speed": 0.7},

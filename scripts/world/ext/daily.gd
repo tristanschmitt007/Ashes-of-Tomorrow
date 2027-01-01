@@ -245,7 +245,7 @@ func bench_seats(pr: Dictionary, to := Vector2.INF) -> Array:
 	if pd.has("r") and int(pd["r"]) % 2 == 1 and not kind.ends_with("_r"): kind += "_r"
 	var sz: Vector2i = pr["size"]
 	var mid := Vector2(float(pd["x"]) + sz.x * 0.5, float(pd["y"]) + sz.y * 0.5)
-	if kind.begins_with("chair"): return [{"at": mid, "face": 0 if kind.ends_with("_r") else 2, "low": false, "by": null}]
+	if kind.begins_with("chair") or kind == "wh_bollard": return [{"at": mid, "face": 0 if kind.ends_with("_r") else 2, "low": false, "by": null}]
 	var along := Vector2(1, 0) if sz.x >= sz.y else Vector2(0, 1)
 	var front := Vector2(0, 1) if sz.x >= sz.y else Vector2(1, 0)
 	if to != Vector2.INF and front.dot(to - mid) < 0.0: front = -front
