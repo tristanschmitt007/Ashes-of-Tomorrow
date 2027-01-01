@@ -1201,6 +1201,16 @@ running: `actor.gd` lets the legs keep time with the ground, so that no foot sli
 The sheet has the blocks `run` (26-31, shown from 4 tiles a second on) and `listen` (32-37, manifest key `"listen"`): now and then, outside a fight, the animal raises its head and turns it (`actor.gd`, `_ear`).
 `tools/film.sh out.mp4 <seconds> <sprite> "<steps>" [options of shot.sh]` films figures in the game; the steps are explained in `tests/shot.gd`, `_film`.
 
+Hound, rat, boar, bear, Brass, the slag beetle and the Foreman are posed the same way, each with its own gait. What a new kind needs:
+
+- `quad(crouch, step, duty, lift, stride, ...)` makes the movements of a four-legged animal from a few numbers: how low it stands, how far front and hind feet reach, which part of a round a foot is on the ground,
+  how high it is lifted. `stride` goes into the manifest as well. `knee=dict(...)` bends a knee that came out straight; `drag` lets a long tail lie on the floor.
+- A model that stands on the tips of its claws gets `plant` (`heel`, `toe` for front and hind feet, in degrees). Find them with the model alone on a plain floor, from the side, before drawing a sheet.
+- A model whose skeleton is no use gets a new one: `build=dict(face, below, parts, hang, girth, slabs, rigid)` lists bones by their two ends, and `Rig._build()` gives every vertex to the nearest of them (`parts`: only bones of that limb
+  may have it, `hang`: what the bone hangs from, `girth`: how thick a limb is, `slabs`: a whole slice of the body for one bone, `rigid`: metal, each vertex one bone). The beetle's six legs and the Foreman's crane arm are made this way.
+- A frame is at most 215 px wide at double resolution (WebP ends at 16383 px); the Foreman needs 384 and is therefore drawn at single resolution.
+- **Look at it in the game in all eight directions, standing and walking, on a plain light floor, enlarged,** before anything is shown to anybody: a sheet hides a foot that slides.
+
 ## 41. Backpacks
 
 A backpack is an item with `"pack": {"mods": {...}}` (`data/items/backpacks.json`), worn in the slot `eq.back`. `G.slot_for`
@@ -1264,3 +1274,9 @@ to 45% from half as much again. Not in a fight, where steps cost the same action
 - **Saves from before a place was rebuilt** (`MapView._out_of_pocket`, only for the spawn `_saved`): when the saved tile lies in a solid block now, or in a
   gap of at most `POCKET` tiles without a door, an exit or a spawn, the player wakes on the nearest free tile of the map proper. `t_halden` (part `saves`)
   tries every tile in and round the Issue Hall; a place that is rebuilt needs the same check.
+
+## 44. Edges that show: wall tops, stall roofs, blankets
+
+- The cap of a wall two tiles long runs from tile centre to tile centre (`tools/art_env_walls.py`, `CAPM`), with a soft edge at both ends. It used to end at the edge of the tile, and every second joint showed a step.
+- A thin thing that hangs (a blanket on a line) is sorted by its thin side: `tools/kit.py` gives every piece with `blanket` in its name a footprint of .1 m, or a bed behind it is cut in two.
+- Goods on a stall end below the canvas; nothing is painted through the roof (`tools/art_halden_market.py`).

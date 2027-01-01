@@ -474,19 +474,28 @@
   "s": 3
  },
  "tp_hound": {
-  "frame": 144,
+  "frame": 152,
   "anchor": [
-   72,
-   112
+   76,
+   118
   ],
   "layer": "body",
   "bare_head": false,
   "flash": false,
   "tripo": true,
   "s": 2,
-  "die_face": {
-   "3": 2
-  }
+  "run": [
+   26,
+   6
+  ],
+  "stride": [
+   0.77,
+   1.37
+  ],
+  "listen": [
+   32,
+   6
+  ]
  },
  "tp_raider": {
   "frame": 144,
@@ -657,31 +666,52 @@
   "s": 2
  },
  "tp_rat": {
-  "frame": 176,
+  "frame": 112,
   "anchor": [
-   88,
-   137
+   56,
+   87
   ],
   "layer": "body",
   "bare_head": false,
   "flash": false,
   "tripo": true,
   "s": 2,
-  "die_face": {
-   "3": 2
-  }
+  "run": [
+   26,
+   6
+  ],
+  "stride": [
+   0.49,
+   0.91
+  ],
+  "listen": [
+   32,
+   6
+  ]
  },
  "tp_beetle": {
-  "frame": 176,
+  "frame": 96,
   "anchor": [
-   88,
-   137
+   48,
+   75
   ],
   "layer": "body",
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2
+  "s": 2,
+  "run": [
+   26,
+   6
+  ],
+  "stride": [
+   0.37,
+   0.53
+  ],
+  "listen": [
+   32,
+   6
+  ]
  },
  "tp_hollow_king": {
   "frame": 200,
@@ -732,19 +762,28 @@
   "s": 2
  },
  "tp_tusker": {
-  "frame": 192,
+  "frame": 144,
   "anchor": [
-   96,
-   149
+   72,
+   112
   ],
   "layer": "body",
   "bare_head": false,
   "flash": false,
   "tripo": true,
   "s": 2,
-  "die_face": {
-   "3": 2
-  }
+  "run": [
+   26,
+   6
+  ],
+  "stride": [
+   0.59,
+   1.47
+  ],
+  "listen": [
+   32,
+   6
+  ]
  },
  "tp_shambler": {
   "frame": 176,
@@ -807,19 +846,28 @@
   "s": 2
  },
  "tp_bear": {
-  "frame": 256,
+  "frame": 192,
   "anchor": [
-   128,
-   199
+   96,
+   149
   ],
   "layer": "body",
   "bare_head": false,
   "flash": false,
   "tripo": true,
   "s": 2,
-  "die_face": {
-   "3": 2
-  }
+  "run": [
+   26,
+   6
+  ],
+  "stride": [
+   0.88,
+   2.03
+  ],
+  "listen": [
+   32,
+   6
+  ]
  },
  "tp_alien": {
   "frame": 160,
@@ -834,19 +882,28 @@
   "s": 3
  },
  "tp_brass": {
-  "frame": 160,
+  "frame": 128,
   "anchor": [
-   80,
-   124
+   64,
+   100
   ],
   "layer": "body",
   "bare_head": false,
   "flash": false,
   "tripo": true,
   "s": 2,
-  "die_face": {
-   "3": 2
-  }
+  "run": [
+   26,
+   6
+  ],
+  "stride": [
+   0.74,
+   1.35
+  ],
+  "listen": [
+   32,
+   6
+  ]
  },
  "tp_pip": {
   "frame": 144,
@@ -889,15 +946,27 @@
   "s": 2
  },
  "tp_foreman": {
-  "frame": 480,
+  "frame": 384,
   "anchor": [
-   240,
-   373
+   192,
+   299
   ],
   "layer": "body",
   "bare_head": false,
   "flash": false,
-  "tripo": true
+  "tripo": true,
+  "run": [
+   26,
+   6
+  ],
+  "stride": [
+   0.88,
+   1.33
+  ],
+  "listen": [
+   32,
+   6
+  ]
  },
  "tp_wolf": {
   "frame": 176,

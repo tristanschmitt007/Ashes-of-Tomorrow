@@ -319,14 +319,19 @@ def build(name, mat, mask, low, vs):
     a, anc = render(b2, .25); a, anc = crop(a, anc); S.clear()
     Image.fromarray(a).save(f'{OUT}/{name}.png'); return anc
 
+CAPM = .05
 CAP = dict(hull=(.9, .9, .9), hulldry=(.9, .9, .9), brick=(1.05, 1.05, 1.04), bunker=(.59, .60, .59), concrete=(1.05, 1.05, 1.05), plaster=(.61, .595, .58), scrap=(.76, .78, .76), wood=(.92, .92, .82))      # as light as the strip round it: measured
 def cap(name, mat, low, vs):
-    """the top of a wall that is two tiles thick: what lies between four wall tiles, drawn with the front one of them (map_view.gd, _build_walls)"""
-    S = Scene(vs); h = (HL if low else HF)-(0 if low or mat not in ('wood', 'scrap') else .12 if mat == 'wood' else .22); t = (.085 if mat in ('wood', 'scrap') else .13)-.02; mats(mat if mat not in ('wood', 'scrap') else 'concrete', 7000)
+    """the top of a wall that is two tiles thick: from the middle of four wall tiles to the middle, drawn with the front one of them (map_view.gd,
+    _build_walls). It also covers the strips the four of them lay towards each other, so two kinds of wall back to back have one top; the edge is soft"""
+    S = Scene(vs); h = (HL if low else HF)-(0 if low or mat not in ('wood', 'scrap') else .12 if mat == 'wood' else .22); t = -CAPM; mats(mat if mat not in ('wood', 'scrap') else 'concrete', 7000)
     m = M['cut'] if low else wood('#4a3827', .3) if mat == 'wood' else rust(.2) if mat == 'scrap' else M['t_'+mat]
     S.mesh([(-1+t, t, h+.001), (-t, t, h+.001), (-t, 1-t, h+.001), (-1+t, 1-t, h+.001)], [(0, 1, 2, 3)], m)
     bd, _ = S.bounds(4); a, anc = render((min(bd[0], -50), bd[1], max(bd[2], 50), max(bd[3], 26)), .25); a, anc = crop(a, anc); S.clear()
     a = a.copy(); a[..., :3] = np.clip(a[..., :3]*np.array((1.16, 1.14, 1.11) if low else CAP[mat]), 0, 255).astype(a.dtype)
+    c = a[..., 3] > 128; yy, xx = np.mgrid[:a.shape[0], :a.shape[1]].astype(float); k = (xx[c].max()-xx[c].min()+1)/(96*(1+2*CAPM))
+    lx, ly = (xx-(xx[c].min()+xx[c].max())/2)/k/48, (yy-(yy[c].min()+yy[c].max())/2)/k/24; x, y = (lx+ly)/2, (ly-lx)/2      # from the middle of the piece, in tiles
+    f = np.clip((.5+CAPM-np.maximum(abs(x), abs(y)))/(2*CAPM), 0, 1); a[..., 3] = (a[..., 3]*f).astype(a.dtype)
     Image.fromarray(a).save(f'{OUT}/{name}.png'); return anc
 
 MATS = 'concrete brick scrap plaster bunker wood rock hull hulldry'.split()

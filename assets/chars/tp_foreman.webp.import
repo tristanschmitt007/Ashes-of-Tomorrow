@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://wrw4mfmgc30o"
-path.bptc="res://.godot/imported/tp_foreman.png-116f95be332c78364370f8a25b64df33.bptc.ctex"
+uid="uid://sus70dhf0e6g"
+path.bptc="res://.godot/imported/tp_foreman.webp-cce1cdcec0920bad564557d03d3ec1be.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/chars/tp_foreman.png"
-dest_files=["res://.godot/imported/tp_foreman.png-116f95be332c78364370f8a25b64df33.bptc.ctex"]
+source_file="res://assets/chars/tp_foreman.webp"
+dest_files=["res://.godot/imported/tp_foreman.webp-cce1cdcec0920bad564557d03d3ec1be.bptc.ctex"]
 
 [params]
 

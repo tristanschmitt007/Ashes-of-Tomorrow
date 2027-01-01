@@ -35,7 +35,7 @@ SS = int(opt('--ss', 3 if FINE else 2)); DS = 2      # DS: scale of the depth sh
 HD = 1 if (opt('--sd', False) or FRAME * SS * 26 > 16000) else SS      # sheet resolution: 2 = high resolution (manifest "s"), saved as WebP
 PX = 67.882
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
-OUT = os.path.join(ROOT, 'assets', 'chars')
+OUT = str(opt('--out', os.path.join(ROOT, 'assets', 'chars')))
 ANCH = (FRAME // 2, int(round(FRAME * 112 / 144)))
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -357,8 +357,9 @@ if (HANDS or EXTRA or WEAR) and not (BEAST or QUAD or STATIC) and has('fire') an
     #   sheet <id>_z   idle3 4 and walk3 8 (a spear, sledgehammer or axe carried across the body), hit2 2 (hit, a gun in both hands)
     #   sheet <id>_w   with --aimwalk (the figures the player walks): walk_aim2 8 and walk_aim1 8, walking with the gun
     #                  held up, with both hands and with one; walk_tube 8, walking with a tube on the shoulder
+    #   sheet <id>_s   with --stall: lean 5, sort 5, wipe 6, wave 4, give 3 (behind a counter), talk 6, cross 2, look 6 (a customer)
     # What the hand holds and which way it points is said by the pose itself, in HINT; --hands writes that into the tracks.
-    YCOLS = WCOLS = ZCOLS = 0; HINT = {}; YANIMS = {}
+    YCOLS = WCOLS = ZCOLS = SCOLS = 0; HINT = {}; YANIMS = {}
     _ilo2 = set_clip('idle')[0]; _wa, _wb = analyse_walk(); _flo, _fhi = set_clip('fire')
     pbn = arm.pose.bones
     if all(n_ in pbn for n_ in ('L_Upperarm', 'L_Forearm', 'L_Hand', 'R_Upperarm', 'R_Forearm', 'R_Hand', 'L_Thigh', 'R_Thigh', 'Waist', 'Spine01', 'Head')):
@@ -585,6 +586,82 @@ if (HANDS or EXTRA or WEAR) and not (BEAST or QUAD or STATIC) and has('fire') an
                 khand('L', c_ + kvec(0.46, 0.12, -0.52 + 0.22 * p), -KL * 0.7 + KF * 0.5 + KU * 0.4, KF * 0.3 + KU * 0.3 + KL * 0.4, -KU + KL * 0.6, 'loose')
                 HINT['melee'] = (a_, KF, got); HINT['gun1'] = (KL, KU, got)
             return fn
+        # ---- behind a stall and in front of it (sheet <id>_s). kat: a point f metres ahead of the hips, l to the left, h above the ground;
+        # it does not sway with the body, so a hand on a counter stays where it is.
+        CURL['flat'] = ((6, 12, 16), (7, 14, 20), ((0.72, 0.62, 0.10), (0.84, 0.50, 0.10)))           # lying on something
+        CURL['open'] = ((10, 22, 32), (14, 30, 42), ((0.66, 0.66, 0.26), (0.80, 0.52, 0.22)))         # talking, waving
+        _hipc = (_B['L_Thigh'].head_local + _B['R_Thigh'].head_local) / 2
+        def kat(f, l, h):
+            p_ = _hipc + (KF * f + KL * l) * mu(); p_.z = (arm.matrix_world.inverted() @ Vector((0, 0, 0))).z + h * mu(); return p_
+        TOP = 0.96                                                                               # the palm on a counter
+        def klook(down=0.0, left=0.0):
+            if left: kturn('Head', left, KU)
+            if down: kturn('Head', down, (KL * math.cos(math.radians(left)) - KF * math.sin(math.radians(left))).normalized())
+        def kflat(side, f, l, h=TOP, out=18):
+            """That hand flat on the counter, the fingers ahead and a little outwards."""
+            o_ = KL if side == 'L' else -KL; t_ = math.radians(out)
+            khand(side, kat(f, l, h), KF * math.cos(t_) + o_ * math.sin(t_), -o_, -KF * 0.7 + o_ * 0.6 - KU * 0.1, 'flat', (0.70, 0.0, 0.12))
+        def kpick(side, f, l, h, down=35):
+            """That hand over something small it is about to take or has just put down."""
+            o_ = KL if side == 'L' else -KL; t_ = math.radians(down)
+            return khand(side, kat(f, l, h), KF * math.cos(t_) - KU * math.sin(t_) - o_ * 0.25, -o_ * 0.8 + KU * 0.35, -KU * 0.5 - KF * 0.4 + o_ * 0.7, 'fore', (0.9, 0.0, 0.3))
+        def p_lean(yaw, t_):
+            """Both hands on the counter, the weight on them, looking along the row."""
+            def fn():
+                kbody('idle', _ilo2 + t_); ktorso(lean=15, twist=yaw * 0.25); klook(-20, yaw); kflat('R', 0.50, -0.34); kflat('L', 0.50, 0.34)
+            return fn
+        def p_sort(p):
+            """Goods go from the right to the left, one hand after the other."""
+            def fn():
+                kbody('idle', _ilo2); ktorso(lean=17, twist=-10 + 20 * p); klook(20, -12 + 24 * p); b_ = math.sin(math.pi * p)
+                got = kpick('R', 0.52, -0.36 + 0.32 * p, TOP + 0.05 + 0.13 * b_); kpick('L', 0.50, 0.10 + 0.28 * p, TOP + 0.05 + 0.07 * (1 - b_))
+                HINT['gun1'] = (KF, KU, got)
+            return fn
+        def p_wipe(k_):
+            """The right hand goes round and round with a rag, the left one holds on."""
+            def fn():
+                t_ = k_ * math.pi / 3; kbody('idle', _ilo2); ktorso(lean=19, twist=6 * math.sin(t_)); klook(17, -8 + 7 * math.sin(t_))
+                kflat('L', 0.44, 0.36, TOP, 30); kflat('R', 0.50 + 0.11 * math.cos(t_), -0.14 + 0.17 * math.sin(t_), TOP + 0.02, -6)
+                HINT['gun1'] = (KF, KU, kcen('R'))
+            return fn
+        def p_wave(up_, sway):
+            def fn():
+                kbody('idle', _ilo2); ktorso(twist=5); klook(-5, 0); s_ = ksh('R')
+                khand('R', s_ + kvec(0.34 + 0.08 * (1 - up_), -0.34 + 0.20 * sway, -0.30 + 0.98 * up_), KU * (0.35 + 0.65 * up_) + KL * 0.30 * sway + KF * (1 - up_), KL - KU * 0.3 * sway, -KU * 0.8 - KL * 0.7, 'open', (0.8, 0.0, 0.1))
+                kfingers('L', 'loose')
+            return fn
+        def p_give(p):
+            """Hands something across the counter (1: the arm stretched out)."""
+            def fn():
+                kbody('idle', _ilo2); ktorso(lean=6 + 11 * p, twist=8 + 12 * p); klook(4, -4); kfingers('L', 'loose')
+                a_ = (KU + KF * 0.15).normalized(); got = khand('R', kat(0.38 + 0.44 * p, -0.16 + 0.10 * p, TOP + 0.10 + 0.13 * p), KF * 0.9 + KL * 0.35, a_, -KU - KL * 0.5, 'grip')
+                HINT['melee'] = (a_, KF, got); HINT['gun1'] = (KL, KU, got)
+            return fn
+        def p_talk(r, l, nod=0.0, yaw=0.0):
+            """Talks with the hands: r, l: how far each is raised and opened (0 hanging, 1 open beside the chest)."""
+            def fn():
+                kbody('idle', _ilo2); ktorso(twist=6 * (r - l)); klook(nod, yaw)
+                for sd_, k_, o_ in (('R', r, -KL), ('L', l, KL)):
+                    if k_ <= 0: kfingers(sd_, 'loose'); continue
+                    s_ = ksh(sd_); khand(sd_, s_ + KF * (0.10 + 0.52 * k_) * AL + o_ * (0.06 + 0.26 * k_) * AL - KU * (0.92 - 0.44 * k_) * AL, KF * 0.8 + o_ * 0.45 + KU * (0.55 * k_ - 0.35), o_ * (0.8 * k_) + KU * (1 - 0.8 * k_) + KF * 0.1, -KU - KF * 0.3 + o_ * 0.25, 'open', (0.8, 0.0, 0.2))
+            return fn
+        def p_cross(t_):
+            """Arms crossed."""
+            def fn():
+                kbody('idle', _ilo2 + t_); ktorso(lean=-2); klook(2, 6 if t_ else 0); c_ = (ksh('L') + ksh('R')) / 2
+                khand('R', c_ + kvec(0.36, 0.34, -0.50), KL * 0.9 + KU * 0.25 - KF * 0.15, KU - KL * 0.2, -KU - KL * 0.9 + KF * 0.15, 'loose', (0.6, 0.0, 0.2))
+                khand('L', c_ + kvec(0.47, -0.30, -0.44), -KL * 0.9 + KU * 0.20 - KF * 0.25, KU + KL * 0.2, -KU + KL * 0.9 + KF * 0.15, 'loose', (0.6, 0.0, 0.2))
+            return fn
+        def p_look(yaw, r=0.0, lift=0.0):
+            """A customer: bends over the goods, takes something (r 1) and looks at it (lift 1)."""
+            def fn():
+                kbody('idle', _ilo2); ktorso(lean=13 - 8 * lift, twist=yaw * 0.3 + 8 * r); klook(24 - 4 * lift, yaw)
+                khand('L', kat(-0.06, 0.26, 0.86 - 0.02 * r), -KU * 0.9 + KF * 0.35, KF * 0.9 + KU * 0.3, -KF * 0.8 + KL * 0.5, 'loose')
+                if r or lift:
+                    got = khand('R', kat(0.58 - 0.24 * lift, -0.12 + 0.06 * lift, TOP + 0.08 + 0.24 * lift), KF * 0.8 + KL * 0.45 * lift - KU * 0.4 * (1 - lift), KU * (0.3 + 0.7 * lift) + KL * 0.6 * (1 - lift), -KU - KL * 0.6, 'grip')
+                    HINT['melee'] = (KU, KF, got); HINT['gun1'] = (KL, KU, got)
+                else: kfingers('R', 'loose')
+            return fn
         def p_flinch2(clip, f):
             """Hit while a long gun is in both hands."""
             def fn():
@@ -635,6 +712,17 @@ if (HANDS or EXTRA or WEAR) and not (BEAST or QUAD or STATIC) and has('fire') an
             kadd('walk_aim1', [p_one('walk', _wa + (_wb - _wa) * i / 8, 0.0, 0.0) for i in range(8)])
             kadd('walk_tube', [p_shoulder('walk', _wa + (_wb - _wa) * i / 8, 0.0, -10.0) for i in range(8)])
             WCOLS = len(plan) - _n0
+        if opt('--stall', False):
+            _n0 = len(plan)
+            kadd('lean', [p_lean(y_, t_) for y_, t_ in ((-26, 0), (-13, 7), (0, 14), (13, 21), (26, 28))])
+            kadd('sort', [p_sort(p_ / 4) for p_ in range(5)])
+            kadd('wipe', [p_wipe(k_) for k_ in range(6)])
+            kadd('wave', [p_wave(*a_) for a_ in ((0.45, 0), (1, -1), (1, 0), (1, 1))])
+            kadd('give', [p_give(p_) for p_ in (0.0, 0.5, 1.0)])
+            kadd('talk', [p_talk(*a_) for a_ in ((0.45, 0.0, 2, 0), (1.0, 0.0, -3, 5), (0.5, 0.5, 4, 0), (1.0, 1.0, -5, 0), (0.0, 0.5, 3, -6), (0.15, 1.0, 0, -10))])
+            kadd('cross', [p_cross(t_) for t_ in (0, 14)])
+            kadd('look', [p_look(*a_) for a_ in ((-22,), (0,), (22,), (0, 0.6, 0.0), (0, 1.0, 0.0), (0, 1.0, 1.0))])
+            SCOLS = len(plan) - _n0
     _pose0 = pose
     def pose(clip, f, yaw_k, extra=None):
         HINT.clear()
@@ -796,8 +884,8 @@ if HANDS:
         DSH[(ci, k_)] = out
     def depth_save():
         F2 = FRAME * DS; a_ = 0
-        for suf, n_ in (('', NCOL), ('_x', XCOLS), ('_y', YCOLS), ('_z', ZCOLS), ('_w', WCOLS)):
-            if n_:
+        for suf, n_ in (('', NCOL), ('_x', XCOLS), ('_y', YCOLS), ('_z', ZCOLS), ('_w', WCOLS), ('_s', SCOLS)):
+            if n_ and a_ >= KEEP_T:
                 sh_ = np.zeros((F2 * 8, F2 * n_), np.uint8)
                 for c_ in range(n_):
                     for k_ in range(8): sh_[k_ * F2:(k_ + 1) * F2, c_ * F2:(c_ + 1) * F2] = DSH[(a_ + c_, k_)]
@@ -805,7 +893,16 @@ if HANDS:
             a_ += n_
     cols = len(plan)
     rows = {k_: [[None] * cols for _ in range(8)] for k_ in TR}
+    # --stall on a figure that has its other sheets already: only the new columns are measured, the rest is taken from hands.json
+    KEEP_T = 0; hp0_ = os.path.join(OUT, 'hands.json'); old_t = json.load(open(hp0_)).get(out_id) if SCOLS and os.path.exists(hp0_) else None
+    if old_t and int(old_t['cols']) >= cols - SCOLS and not opt('--all-tracks', False):
+        KEEP_T = cols - SCOLS; oc_ = int(old_t['cols'])
+        for name in rows:
+            w_ = len(old_t[name]) // (8 * oc_)
+            for k_ in range(8):
+                for ci in range(KEEP_T): rows[name][k_][ci] = old_t[name][(k_ * oc_ + ci) * w_:(k_ * oc_ + ci + 1) * w_]
     for ci, (clip, f, extra) in enumerate(plan):
+        if ci < KEEP_T: continue
         pose(clip, f, 0, extra); bpy.context.view_layer.update()
         MW = arm.matrix_world.copy()
         def wp(name): return MW @ arm.pose.bones[name].head
@@ -1115,9 +1212,9 @@ if WEAR:
 
 if EXTRA:
     if not XCOLS: raise SystemExit('%s has no idle and fire clip to build the extra poses from' % glb)
-    # --sheet all (default) or some of m (the main sheet, its hands closed), x, y, z, w: see the list of poses above; --cols 12,13: only these columns of it
-    want = str(opt('--sheet', 'all')); want = {'all': 'mxyzw', 'none': ''}.get(want, want)      # none: only the tracks and depth sheets
-    first = {'m': (0, NCOL), 'x': (NCOL, XCOLS), 'y': (NCOL + XCOLS, YCOLS), 'z': (NCOL + XCOLS + YCOLS, ZCOLS), 'w': (NCOL + XCOLS + YCOLS + ZCOLS, WCOLS)}
+    # --sheet all (default) or some of m (the main sheet, its hands closed), x, y, z, w, s: see the list of poses above; --cols 12,13: only these columns of it
+    want = str(opt('--sheet', 'all')); want = {'all': 'mxyzws', 'none': ''}.get(want, want)      # none: only the tracks and depth sheets
+    first = {'m': (0, NCOL), 'x': (NCOL, XCOLS), 'y': (NCOL + XCOLS, YCOLS), 'z': (NCOL + XCOLS + YCOLS, ZCOLS), 'w': (NCOL + XCOLS + YCOLS + ZCOLS, WCOLS), 's': (NCOL + XCOLS + YCOLS + ZCOLS + WCOLS, SCOLS)}
     tmp = '/tmp/tripo_%s_%s.png' % (out_id, want); F2 = FRAME * SS
     for SHEET in want:
         XFIRST, XN = first[SHEET]
@@ -1151,7 +1248,7 @@ if EXTRA:
 tmp = '/tmp/tripo_%s.png' % out_id
 if POSE:
     # where hands, feet and a body that lies there meet the ground: a dark soft edge, drawn by a second picture of the ground alone
-    bpy.ops.mesh.primitive_plane_add(size=12, location=(0, 0, 0)); GROUND = bpy.context.object; GROUND.hide_render = True
+    bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 0, 0)); GROUND = bpy.context.object; GROUND.hide_render = True
     gm = bpy.data.materials.new('contact'); gm.use_nodes = True; gn = gm.node_tree.nodes; gn.clear()
     ao = gn.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = .17; ao.samples = 12; em = gn.new('ShaderNodeEmission'); go = gn.new('ShaderNodeOutputMaterial')
     gm.node_tree.links.new(ao.outputs['AO'], em.inputs['Color']); gm.node_tree.links.new(em.outputs['Emission'], go.inputs['Surface']); GROUND.data.materials.append(gm)
@@ -1203,7 +1300,7 @@ else:
     for ext in ('.png', '.png.import', '.webp'):
         try: os.remove(os.path.join(OUT, out_id + ext))
         except OSError: pass
-    if HD > 1: sheet.save(os.path.join(OUT, out_id + '.webp'), 'WEBP', quality=92, method=4, alpha_quality=100)
+    if HD > 1 or PB: sheet.save(os.path.join(OUT, out_id + '.webp'), 'WEBP', quality=92, method=4, alpha_quality=100)
     else: sheet.save(os.path.join(OUT, out_id + '.png'))
     mp = os.path.join(OUT, 'manifest.json')
     with open(mp + '.lock', 'w') as lk:

@@ -354,6 +354,7 @@ for n, mid in SINGLE.items():
     sz = None
     if isinstance(mid, dict): sz, mid, down = list(mid['size']), mid['mid'], mid['down']; w, d = sz
     elif mid is not None: w = d = .6
+    if 'blanket' in n: w, d = (w, .1) if w > d else (.1, d)          # cloth on a line: sorted by where it hangs, or it lies over the bed beside it
     sz = sz or [max(1, round(w)), max(1, round(d))]; cx, cz = mid or ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2); ux, uy = (cx - cz) * 48, (cx + cz) * 24
     if n.startswith('wh_walk'): im = drifted(im, j['anchor'], s, sz, zlib.crc32(n.encode()))
     if n.startswith('gw_edge_'):                          # the edge of a deck: what hangs below it is drawn under all planks (scripts/world/ext/height.gd), the railing among the people
