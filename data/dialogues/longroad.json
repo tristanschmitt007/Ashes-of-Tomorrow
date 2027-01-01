@@ -33,10 +33,10 @@
   ],
   "nodes": {
    "first": {
-    "text": "An old woman sits on the shaft of a handcart by the west gate, in a hat that has been brushed for the occasion. The cart holds one bag, one folding stool and a sewing box tied shut with tape.\n\n\"You've the look of somebody who goes places and comes back,\" she says. \"I only need the first half. I want to go to Glasdorf. I'm told there is nothing there. I'm told that every time, as if I had asked what there was.\"",
+    "text": "An old woman stands guard over a handcart by the west gate, in a headscarf that has been ironed for the occasion. The cart holds one bag, one folding stool and a sewing box tied shut with tape.\n\n\"You've the look of somebody who goes places and comes back,\" she says. \"I only need the first half. I want to go to Glasdorf. I'm told there is nothing there. I'm told that every time, as if I had asked what there was.\"",
     "options": [
      {
-      "text": "Glasdorf is two hundred kilometres off. Why there?",
+      "text": "Glasdorf is more than a hundred kilometres off. Why there?",
       "to": "why",
       "any": true
      },
@@ -157,7 +157,7 @@
       "text": "\"It rings,\" says Hedwig. She has stopped walking. Under the wind the whole heath is making one thin note, like a finger on the rim of a glass. \"I made windows for forty years and I have never heard it do that. I believe I'd have been afraid of it, if I had known.\""
      },
      {
-      "text": "\"Don't mind me. I am looking at things.\" She walks with her hat straight and her mouth shut, and she has not once asked how far it is. \"It is a great deal bigger than I was told.\""
+      "text": "\"Don't mind me. I am looking at things.\" She walks with her scarf straight and her mouth shut, and she has not once asked how far it is. \"It is a great deal bigger than I was told.\""
      }
     ],
     "options": [

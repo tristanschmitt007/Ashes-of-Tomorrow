@@ -325,9 +325,12 @@ func _is_plant(nm: String) -> bool:
 		if nm.begins_with(pre): return true
 	return false
 
+const SAME_ROCK := {"rock_large": "rk_alp_a", "rock_small": "rk_alp_e"}      # the brown boulders are these two in another stone, and these two have a picture with snow
+
 func cap_prop(node, nm: String, k: float) -> void:
 	## Snow for a prop. Seen from above, the top of a thing is the upper part of its picture: as deep as the thing is.
 	if not cold or nm in WARM: return
+	nm = String(SAME_ROCK.get(nm, nm))
 	if not _snowy.has(nm): _snowy[nm] = DB.manifests.get("props", {}).has(nm) and ResourceLoader.exists("res://assets/props/%s_snow.png" % nm)
 	var white := DB.tex("props/%s_snow.png" % nm) if _snowy[nm] else null      # a second picture with snow on it: tools/art_world2d.py snow, art_boulders.py --snow
 	if white != null or _is_plant(nm):

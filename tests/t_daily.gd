@@ -247,9 +247,10 @@ func _test_movement() -> void:
 		seen[a._rpose] = true
 	ok(a._rpose == "cross" and seen.has("down") and (a.position + a._rest.position).distance_to(MapView.w2s(13.7, 12.5)) < 1.0, "and sits on the ground")
 	seen = {}
-	for i in 400:
+	for i in 4000:                            # by chance: the next picture comes after some seconds, and may be the same one
 		a._process(0.1)
 		seen[a._rk] = true
+		if seen.size() == RS.count("rest_" + String(a.c["sprite"]), "cross"): break
 	ok(seen.size() == RS.count("rest_" + String(a.c["sprite"]), "cross"), "it moves a little now and then (%s)" % [seen.keys()])
 	a.get_up(true)
 	ok(a.rest == "" and a._rising and not a._body.visible, "on the way up")
@@ -378,6 +379,7 @@ func _test_party() -> void:
 func _test_eisenheim() -> void:
 	print("Eisenheim")
 	await _enter("eisenheim", {}, 12.5, "from_world")
+	d.settle_all()                            # it may have rained in the moment of arrival, and then they came out of the wet
 	var own: Array = m.actors.filter(func(a): return is_instance_valid(a) and not d.plan_of(a).is_empty())
 	ok(own.size() >= 20, "%d people with a day of their own" % own.size())
 	var cv = m.ext["caravans"]

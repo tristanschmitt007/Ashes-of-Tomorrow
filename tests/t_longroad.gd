@@ -89,7 +89,7 @@ func take_well() -> void:
 	await new_game("kreuzweg", {}, {"persuasion": 60}, 200)
 	reach("lr_hedwig")
 	talk("lr_hedwig")
-	path(["Glasdorf is two hundred", "What do you pay?", "Get your bag", "[Take the stool.]"])
+	path(["Glasdorf is more than a hundred", "What do you pay?", "Get your bag", "[Take the stool.]"])
 	ok(stage("lr_well") == 10 and G.guest("lr_hedwig") and coins() == 260, "Hedwig comes along, sixty tokens (%d)" % coins())
 	ok(m.actors.filter(func(a): return a.id == "lr_hedwig").size() == 1, "she is there once")
 	G.add_companion("mara_voss")
