@@ -1057,3 +1057,22 @@ A town of the Roots in the Black Forest, on three maps: the forest floor `tools/
 - **People, talk, quests:** `data/{actors,dialogues,quests,items,loot}/gruenwehr.json`. `gw_load` What the Forest Asks, `gw_jar` Sixty-One Jars, `gw_three` Three Went In,
   `gw_burner` Nine Days Awake. Flags begin with `gw_`.
 - **Test:** `t_gruenwehr`; one part alone: `GW=kit|hedge|load|jar|three|burner|day`. `t_pathing` opens all gaps of a hedge at once.
+
+## 34. Drijfmarkt, the town that moves
+
+A town of houseboats in the Sunken Lowlands, one map: `tools/maps/drijfmarkt.py` (256 x 236). Four kinds of boat from `tools/boat_blend.py` (it cuts a boat below its water
+line, sorts its parts into layers and writes `tools/data/boats.json`: which tile is what), the rest from `tools/art_drijfmarkt.py`, all put in with `tools/kit.py`.
+
+- **The calendar:** `scripts/systems/drift.gd`. A place in `data/locations` with `"moorings": [[x, y], ..]` and `"stay": days` lies at one of them after the other and casts
+  off at four in the morning. Worked out from the clock alone; saves hold nothing of it. It writes the coordinates into `DB.locations`, so the map on the wall, the traders
+  and the quests follow by themselves. Conditions, also on other maps: `drift_at()` (0 mill, 1 ribs, 2 steeple), `drift_next()`, `drift_days()`, `drift_count()`.
+- **Afloat:** `scripts/world/ext/afloat.gd`, for every map with the key `afloat`: pontoons, their barrels, and everything seen again in the water (`shaders/mirror.gdshader`
+  turns a picture over along its foot line; `mirror_glow` does the lamps). A prop says `"mirror": true` (it stands on the deck) or `0` (it lies in the water). Where a picture meets the
+  water is measured by `tools/kit.py`: `water` in the manifest, one value exactly at every 24th px. `"when": "<condition>"` shows a picture only while it holds and is asked
+  again when the town moves; that is how the shore changes while one stands there. `afloat.lady` is the catfish under the boards.
+- **Still water:** `"still"` in the key `tide` (`scripts/world/ext/tide.gd`): the sea of Wrackhafen without the ebb.
+- **Zones with `"if"`** are left out when the map is built (a boat that has gone).
+- **Cots:** a prop with `"cot": [x, y, height, feet]` is a bed somewhere else than on its own tile, and above the floor (`scripts/world/ext/daily.gd`, `actor.settle`).
+- **People, talk, quests:** `data/{actors,dialogues,quests,items,loot}/drijfmarkt.json`. `dm_lantern` Two Hundred and One, `dm_weight` Fair Weight,
+  `dm_old_lady` Nine Years of Bait, `dm_letter` One Day Late. Flags begin with `dm_`.
+- **Test:** `t_drijfmarkt`; one part alone: `DM=kit|drift|lantern|weight|lady|letter|day`.

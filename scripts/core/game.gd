@@ -586,6 +586,7 @@ func pass_time(minutes: int, resting := false) -> void:
 	state["time"] = int(state["time"]) + minutes
 	# A10: natural healing, hunger / thirst / fatigue in stages, radiation sickness, disease, dependency, wasting.
 	# The rules are in scripts/systems/survival.gd and respect settings["survival"] (0 off, 1 light, 2 full).
+	if Drift.apply(float(state["time"])).has(String(state.get("map", ""))): say("Four o'clock. A whistle, and two hundred people swearing. When it's quiet again, the town lies somewhere else: %s." % ["at the mill", "at the ribs", "at the steeple"][drift_at()], "quest")
 	sv_tick(minutes, resting)
 	# timed conditions wear off outside of fights as well: one minute counts as one combat round
 	if mapview == null or mapview.get("in_combat") != true:
@@ -1377,6 +1378,14 @@ func zoo(what := "", arg := "") -> void:
 		mapview.ext["zoo"] = n
 		n.attach(mapview)
 	if what == "gate": mapview.ext["zoo"].gate(arg)
+
+# Drijfmarkt, the town that moves (scripts/systems/drift.gd). Queries: drift_at() = at which of its moorings it lies (0 the mill, 1 the ribs, 2 the
+# steeple), drift_next() = where it goes from there, drift_days() = full days until it casts off, drift_count() = how often it has moved.
+const Drift := preload("res://scripts/systems/drift.gd")
+func drift_at() -> int: return Drift.at("drijfmarkt", float(state["time"]))
+func drift_next() -> int: return (drift_at() + 1) % 3
+func drift_days() -> int: return int(Drift.left("drijfmarkt", float(state["time"])) / 1440.0)
+func drift_count() -> int: return Drift.count("drijfmarkt", float(state["time"]))
 
 # The hedge round Gruenwehr (scripts/systems/wehr.gd; map key "wehr": scripts/world/ext/wehr.gd). Queries: wehr_way() = which of its three ways is
 # open (0..2, a new one every morning at five), wehr_left() = hours until it moves, wehr_cut() = somebody has cut a hole into it today.

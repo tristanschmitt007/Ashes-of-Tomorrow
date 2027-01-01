@@ -281,7 +281,7 @@ const ON_SEAT := ["seat", "lean", "talk"]                            # ... and o
 func can_rest() -> bool:
 	return RS.has("rest_" + String(c.get("sprite", "")), "cross")
 
-func settle(kind: String, face: int, at := Vector2.INF, lift := 0.0, quick := false) -> bool:
+func settle(kind: String, face: int, at := Vector2.INF, lift := 0.0, quick := false, ahead := 3.0) -> bool:
 	## Sits (ON_GROUND, ON_SEAT) or lies down ("lie") at `at` (metres; INF: where it is), `lift` metres above the ground (a
 	## bed, the upper bunk), facing `face` (-1: as before). The hex it stands on does not change. quick: is there at once,
 	## without going down to it. False: this figure has no such pictures and goes on standing.
@@ -312,8 +312,7 @@ func settle(kind: String, face: int, at := Vector2.INF, lift := 0.0, quick := fa
 	rest = kind
 	_rest_at = [posmod(face, 8), at, lift]
 	facing = posmod(face, 8)
-	# drawn after the bench or bed it is on (map_view.gd sorts those by their far edge): the figure sorts a little in front of its place
-	var ahead := 3.0
+	# drawn after the bench or bed it is on (map_view.gd sorts those by their far edge): the figure sorts a little in front of its place, `ahead` px
 	var up := lift * 58.8
 	if ON_SEAT.has(kind): up += 0.45 * 58.8 * maxf(0.0, 1.0 - scale.y)      # a child's feet do not reach the ground
 	position = MapView.w2s(at.x, at.y) + Vector2(0, ahead)

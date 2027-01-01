@@ -1,0 +1,133 @@
+{
+ "dm_lantern67": {
+  "name": "The Sixty-Seventh Lantern",
+  "type": "misc",
+  "icon": "misc",
+  "weight": 1.2,
+  "value": 140,
+  "rarity": "rare",
+  "desc": "Tin and old glass, and a handle worn thin. It hung at the very top. It stands for three boats, and one of them was the Goede Hoop."
+ },
+ "dm_one_blow": {
+  "name": "One Blow",
+  "type": "weapon",
+  "base": "axe_fire",
+  "tier": 2,
+  "special": "finisher",
+  "icon": "t_axe_fire",
+  "weight": 2.8,
+  "value": 780,
+  "rarity": "unique",
+  "fixed": true,
+  "desc": "The axe of the Drijfmarkt ropemen. It was for fire, and it was only ever used once for something else. The blade is like a mirror. Nobody has liked looking into it.",
+  "weapon": {
+   "skill": "melee",
+   "dmg": [
+    12,
+    24
+   ],
+   "ap": 4,
+   "range": 1,
+   "crit": 12,
+   "status": "bleeding",
+   "status_chance": 24,
+   "str": 5,
+   "sfx": "swing",
+   "sprite": "w_blade",
+   "acc": 5
+  }
+ },
+ "dm_litre": {
+  "name": "Medical Flask",
+  "type": "misc",
+  "icon": "water_clean",
+  "weight": 1.0,
+  "value": 22,
+  "desc": "Glass from before the war, with a line etched in its neck. If it is full to the line it is a kilo, whatever anybody else says."
+ },
+ "dm_hook": {
+  "name": "Bartel's Best Hook",
+  "type": "misc",
+  "icon": "scrap_metal",
+  "weight": 0.3,
+  "value": 85,
+  "rarity": "uncommon",
+  "desc": "As long as your hand, forged, and the eye bent over by somebody who took trouble. It has been in the best fish."
+ },
+ "dm_cap": {
+  "name": "Postman's Spare Cap",
+  "type": "misc",
+  "icon": "misc",
+  "weight": 0.2,
+  "value": 30,
+  "desc": "FREE CITIES POST, ROUTE NINE. On the inside, in pencil: flat, no dogs. And under it, in different writing: WATER!!"
+ },
+ "dm_eel": {
+  "name": "Smoked Eel",
+  "type": "food",
+  "icon": "meat_dried",
+  "weight": 0.4,
+  "value": 15,
+  "desc": "Gold outside, white inside, three hours over alder. You will smell of it until Thursday.",
+  "use": {
+   "do": [
+    "heal(16)"
+   ],
+   "sfx": "eat"
+  }
+ },
+ "dm_catfish": {
+  "name": "Catfish Steak",
+  "type": "food",
+  "icon": "meat",
+  "weight": 0.8,
+  "value": 14,
+  "desc": "As big as a plate, and grey. It tastes of mud and of a great many years.",
+  "use": {
+   "do": [
+    "heal(20)"
+   ],
+   "sfx": "eat"
+  }
+ },
+ "dm_let1": {
+  "name": "Letter to the Harbour Office",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "TO THE HARBOUR OFFICE, DRIJFMARKT, WHEREVER THAT IS AT PRESENT. With a stamp, a seal, and a second seal on top of the first."
+ },
+ "dm_let2": {
+  "name": "Letter to Truus",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "TO TRUUS WITH THE PLIERS. There is something that looks like a very small hand on the back, in ink."
+ },
+ "dm_let3": {
+  "name": "Letter to God",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "TO GOD, CARE OF THE PARSON, THE CHURCH THAT FLOATS. The stamp has been drawn on with a crayon. The post has accepted it."
+ },
+ "dm_let4": {
+  "name": "Letter to Ruud IJzer",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "MISTER RUUD IJZER WHO USED TO BE CALLED SOMETHING ELSE. The writing is large and goes downhill."
+ },
+ "dm_let5": {
+  "name": "Letter to the Brandsmas",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "FAM. BRANDSMA, NO. 117, DRIJFMARKT. The sevens have bars, so that there will not be any mistake. The stamp is eight years old."
+ }
+}

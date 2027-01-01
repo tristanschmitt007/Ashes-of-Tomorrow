@@ -1469,6 +1469,8 @@ def check_daily(db, exprs):
                     at.setdefault((int(p["x"]) + dx, int(p["y"]) + dy), []).append(str(p.get("prop", "")))
             if p.get("prop") == "campfire" or p.get("station") == "campfire":
                 fires.append((int(p["x"]), int(p["y"])))
+            if "cot" in p:                       # a bunk that is part of a bigger picture
+                at.setdefault((int(p["x"]), int(p["y"])), []).append("bunk")
         ids[mid] = {a.get("id") for a in A(m.get("actors")) if isinstance(a, dict)}
         for aid, own in D(people).items():
             who = "%s.%s" % (mid, aid)

@@ -96,7 +96,7 @@ class Map:
         """A building of the city kit (data/kit.json) with its model's origin on tile (x, y). Returns {part: its map prop}, so
         that the caller can make a wreck or a shelf something to search: h["auto3"]["container"] = {...}. The map needs
         on_enter=["shells()"]. `T(px, py)` in the result turns metres of the model into tiles of the map."""
-        K = KIT[kid]; ox, oy = x - K["org"][0], y - K["org"][1]; w, h = K["size"]; zid = id or kid; out = {"T": lambda a, b: (x + a, y + b), "at": (ox, oy), "size": (w, h), "K": K}
+        K = KIT[kid]; kn = len(K.get("of", kid)) + 1; ox, oy = x - K["org"][0], y - K["org"][1]; w, h = K["size"]; zid = id or kid; out = {"T": lambda a, b: (x + a, y + b), "at": (ox, oy), "size": (w, h), "K": K}
         if "roof" in K: z = dict(id=zid, x=ox, y=oy, w=w, h=h, name=name or K["name"], roof=kid, indoor=False); z.update(zone); self.zones.append(z)
         for n, (a, b, c, d) in enumerate(K.get("inner", []) if inside else []):
             q = dict(id="%s_in%s" % (zid, n or ""), x=ox + a, y=oy + b, w=c, h=d, name=name or K["name"], indoor=True)
@@ -111,8 +111,8 @@ class Map:
                 if ch != "." : self.keep.add(t)
                 if ch in "#_," and self.inside(*t) and pave: self.fl[t[1]][t[0]] = pave
         self.meta.setdefault("blocks", []).extend([ox + a, oy + b, c, d, k] for a, b, c, d, k in K["blocks"])
-        for n, a, b, ins in K["flat"]: out[n[len(kid) + 1:]] = self.prop(n, ox + a, oy + b, flat=True, solid=False, shell=zid if ins else "", id="%s_%s" % (zid, n[len(kid) + 1:]))
-        for n, a, b, ins in K["parts"]: out[n[len(kid) + 1:]] = self.prop(n, ox + a, oy + b, solid=False, shell=zid if ins else "", id="%s_%s" % (zid, n[len(kid) + 1:]), **({"thin": True} if grass else {}), **({"zb": K["zb"][n]} if n in K.get("zb", {}) else {}))
+        for n, a, b, ins in K["flat"]: out[n[kn:]] = self.prop(n, ox + a, oy + b, flat=True, solid=False, shell=zid if ins else "", id="%s_%s" % (zid, n[kn:]))
+        for n, a, b, ins in K["parts"]: out[n[kn:]] = self.prop(n, ox + a, oy + b, solid=False, shell=zid if ins else "", id="%s_%s" % (zid, n[kn:]), **({"thin": True} if grass else {}), **({"zb": K["zb"][n]} if n in K.get("zb", {}) else {}))
         return out
     def block(self, x, y, w=1, h=1, kind=1):
         """Tiles nobody can walk on, without a picture of their own: 1 = nobody sees across either, 2 = cover."""

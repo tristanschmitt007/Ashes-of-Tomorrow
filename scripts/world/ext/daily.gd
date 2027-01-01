@@ -90,7 +90,7 @@ func _find_fires() -> void:
 		var pd: Dictionary = pr["def"]
 		var kind := String(pd.get("prop", ""))
 		if kind.begins_with("bench"): benches.append(pr)
-		elif kind.begins_with("bed") or kind.begins_with("bunk"): beds.append(pr)
+		elif _is_bed(pd): beds.append(pr)
 		var ground: bool = kind == "campfire" or String(pd.get("station", "")) == "campfire"
 		if not ground and kind != "fire_barrel": continue
 		var sz: Vector2i = pr.get("size", Vector2i.ONE)
@@ -286,12 +286,25 @@ func _prop_at(x: int, y: int) -> Dictionary:
 		if (sz.x > 1 or sz.y > 1) and Rect2i(Vector2i(int(pr["def"]["x"]), int(pr["def"]["y"])), sz).has_point(Vector2i(x, y)) and not pr["def"].get("flat", false): return pr
 	return {}
 
+func _in_bed(x: int, y: int) -> bool:
+	var pd: Dictionary = _prop_at(x, y).get("def", {})
+	return pd.has("cot") or String(pd.get("prop", "")).begins_with("b")
+
+static func _is_bed(pd: Dictionary) -> bool:
+	## "cot": [x, y, metres above the floor, feet towards] on a prop = a bed that is part of a bigger picture, as the bunk in the cabin of a houseboat.
+	var kind := String(pd.get("prop", ""))
+	return pd.has("cot") or kind.begins_with("bed") or kind.begins_with("bunk")
+
 func _bed_spot(pr: Dictionary, a) -> Dictionary:
 	## The way somebody lies in a bed: the head on the pillow.
 	var sz: Vector2i = pr["size"]
 	var pd: Dictionary = pr["def"]
 	var mid := Vector2(float(pd["x"]) + sz.x * 0.5, float(pd["y"]) + sz.y * 0.5)
 	var spot := {"at": mid, "face": 0 if sz.x >= sz.y else 6, "low": false, "lift": BUNK_LIFT if String(pd.get("prop", "")).begins_with("bunk") else BED_LIFT, "by": a}
+	if pd.has("cot"):
+		var q: Array = pd["cot"]
+		mid = Vector2(q[0], q[1])
+		spot.merge({"at": mid, "lift": float(q[2]), "face": int(q[3]), "ahead": 40.0}, true)      # (the back of a cabin sorts by the edge of its free floor, and the bunk is behind that)
 	var hx := _stand_hex(mid, a)
 	if hx.x < 0:
 		for d in [Vector2(0, 1), Vector2(1, 0), Vector2(0, -1), Vector2(-1, 0)]:
@@ -414,7 +427,7 @@ func target(a) -> Dictionary:
 		"fire", "sleep":
 			var pr2 := _prop_at(x, y)
 			var kind := String(pr2.get("def", {}).get("prop", ""))
-			if what == "sleep" and (kind.begins_with("bed") or kind.begins_with("bunk")) and a.can_rest():
+			if what == "sleep" and _is_bed(pr2.get("def", {})) and a.can_rest():
 				var b := _bed_spot(pr2, a)
 				if not b.is_empty():
 					out.merge(b, true)
@@ -466,7 +479,7 @@ func _watch(f: Dictionary):
 	for a in _st:
 		if not is_instance_valid(a) or a.dead: continue
 		var e := entry(a)
-		if String(e[1]) == "sleep" and e.size() > 3 and fire_near(Vector2i(int(e[2]), int(e[3])), 3) == f and not String(_prop_at(int(e[2]), int(e[3])).get("def", {}).get("prop", "")).begins_with("b"): who.append(a)
+		if String(e[1]) == "sleep" and e.size() > 3 and fire_near(Vector2i(int(e[2]), int(e[3])), 3) == f and not _in_bed(int(e[2]), int(e[3])): who.append(a)
 	if who.size() < 2: return null
 	who.sort_custom(func(p, q): return String(p.id) < String(q.id))
 	var h := hour()
@@ -539,7 +552,7 @@ func _arrive(a, t: Dictionary, quick := false) -> void:
 			a.c["inside"] = true
 			s["door"] = t["hex"]
 		"sleep":
-			if a.settle("lie", int(t["face"]), t["at"], float(t.get("lift", 0.0)), quick):
+			if a.settle("lie", int(t["face"]), t["at"], float(t.get("lift", 0.0)), quick, float(t.get("ahead", 3.0))):
 				a.c["asleep"] = true
 				s["m"] = 0.0
 				if t.get("low", false): _part_grass(a, t["at"], int(t["face"]))

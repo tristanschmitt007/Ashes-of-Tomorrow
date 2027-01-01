@@ -193,7 +193,7 @@ func _a39_prefetch(saved: Dictionary) -> void:
 	for l in def.get("lakes", []):
 		for suffix in ["", "_w", "_t"]: want["lakes/%s%s.png" % [l["id"], suffix]] = true
 	for zd in def.get("zones", []):
-		if zd.has("roof"): want["roofs/%s_%dx%d.png" % [zd["roof"], int(zd["w"]), int(zd["h"])]] = true
+		if zd.has("roof") and not (zd.has("if") and not G.eval(zd["if"])): want["roofs/%s_%dx%d.png" % [zd["roof"], int(zd["w"]), int(zd["h"])]] = true
 	var sa: Dictionary = saved.get("actors", {})
 	for aid in sa:
 		if sa[aid] is Dictionary and sa[aid].get("c") is Dictionary and not sa[aid].get("removed", false): want["chars/%s.png" % String(sa[aid]["c"].get("sprite", "m_villager"))] = true
@@ -206,7 +206,7 @@ func _a39_prefetch(saved: Dictionary) -> void:
 
 ## Map extensions: every script res://scripts/world/ext/<name>.gd (extends Node) is added as a child named <name>
 ## after the map is built and gets attach(map) called. Order as listed. A missing file is skipped.
-const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer", "sky", "daily", "blood", "longroad", "tide", "critters", "small", "tiny", "lit", "height", "wehr"]      # caravans first: no grass grows through a trader's cart
+const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer", "sky", "daily", "blood", "longroad", "tide", "critters", "small", "tiny", "lit", "height", "wehr", "afloat"]      # caravans first: no grass grows through a trader's cart
 var ext := {}
 func _load_ext() -> void:
 	for n in EXT:
@@ -630,6 +630,7 @@ func _door_state(p: Dictionary) -> void:
 func _build_zones() -> void:
 	var man: Dictionary = DB.manifests["roofs"]
 	for zd in def.get("zones", []):
+		if zd.has("if") and not G.eval(zd["if"]): continue      # (a house that is gone, a boat that has left)
 		var z := {"def": zd, "rect": Rect2i(int(zd["x"]), int(zd["y"]), int(zd["w"]), int(zd["h"])), "roof": null}
 		var rn := "%s_%dx%d" % [zd.get("roof", ""), int(zd["w"]), int(zd["h"])]
 		if zd.has("roof") and man.has(rn):

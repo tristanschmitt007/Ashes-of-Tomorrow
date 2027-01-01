@@ -10,7 +10,7 @@ Maps use it through maplib.Map.kit(); the source of the ground plans is this fil
 import zlib
 import json, os, re, sys, math
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageDraw, ImageFilter
 Image.MAX_IMAGE_PIXELS = None
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'); RAW = sys.argv[1]; STEP = 12
 ONLY = sys.argv[sys.argv.index('--only') + 1].split(',') if '--only' in sys.argv else None
@@ -104,6 +104,12 @@ for n, sz, mid in (('x_deck', (8, 4), (4, 2)), ('x_side', (8, 1), (4, 3.5)), ('x
 for h, door, nm in (('cab_a', (-1, 3), 'Cabin'), ('cab_b', (0, 3), 'Cabin'), ('cab_c', (1, 3), 'Cabin'), ('farm', (-2, 4), 'Swallowed farm')):
     for sd in 'se':
         if 'gw_' + h in PLANS: K['gw_%s_%s' % (h, sd)] = dict(name=nm, raw='gw_%s_%s' % (h, sd), plan='gw_' + h, turn=sd == 'e', flat=[('offen', 0)], parts=['front'], base=['front'], outside=lambda n: False, seed=(0, 0), door=door, fix={}, side=sd)
+# ---- the houseboats of Drijfmarkt (tools/boat_blend.py, tools/data/boats.json): a hull and its deck, which are always there, and a cabin that opens like a house.
+# One boat in several paints is one set of pictures with several roofs: dm_jun_s, dm_jun_s_ocker, ...
+BOATS = json.load(open(os.path.join(ROOT, 'tools/data/boats.json')))
+for h, (nm, pts) in {'jun_s': ('Houseboat', ('original', 'ocker', 'oliv')), 'jun_e': ('Houseboat', ('grau', 'oliv', 'ocker')), 'fin_s': ('Houseboat', ('ocker', 'grau')), 'fin_e': ('Houseboat', ('original', 'oliv')), 'way_s': ('Houseboat', ('original', 'grau')), 'way_e': ('Houseboat', ('oliv', 'ocker'))}.items():
+    B = BOATS['dm_' + h]; K['dm_' + h] = dict(name=nm, raw='dm_' + h, shell='dm_%s_%s_shell' % (h, pts[0]), paints=pts[1:], boat=grid(B['plan'], B['x0'], B['z0']), grid={t: c if c in '#_,' else '.' for t, c in grid(B['plan'], B['x0'], B['z0']).items()},
+                                              flat=[('side', 0), ('deck', 0)], parts=['hinten', 'front', 'rail', 'gear'], base=['front', 'rail', 'gear'], outside=lambda n: n in ('rail', 'gear'), door=B['door'], turn=False, side=h[-1])
 # "fade": (from, to) metres above the ground (below it, when negative) between which the picture thins out into nothing
 SINGLE.update(gw_fir_a=dict(size=(5, 5), mid=(0, 0), down=0, fade=(8.5, 13)), gw_fir_b=dict(size=(5, 5), mid=(0, 0), down=0, fade=(8.5, 13)), gw_fir_c=dict(size=(6, 6), mid=(0, 0), down=0, fade=(8.5, 13)), gw_fir_hollow=dict(size=(7, 7), mid=(0, 0), down=0, fade=(9, 13.5)))
 for c in 'abc': SINGLE['gw_up_%s_low' % c] = dict(size=(5, 5), mid=(0, 0), down=0, fade=(-1.5, -11)); SINGLE['gw_up_%s_top' % c] = dict(size=(5, 5), mid=(0, 0), down=0, fade=(5.5, 9))
@@ -116,6 +122,14 @@ for d in 'xy':
     SINGLE['gw_post_' + d] = dict(size=q(1, 2), mid=q(.5, 1), down=0); SINGLE['gw_table_' + d] = dict(size=q(8, 2), mid=(0, 0), down=0); SINGLE['gw_jars_' + d] = dict(size=q(3, 1), mid=(0, 0), down=0)
 SINGLE.update(gw_briar_c=dict(size=(2, 2), mid=(1, 1), down=0), gw_briar_d=dict(size=(3, 3), mid=(1.5, 1.5), down=0), gw_kiln=dict(size=(5, 5), mid=(0, 0), down=0), gw_winch=dict(size=(3, 2), mid=(.2, 0), down=0, fade=(5, 8.5)), gw_lift=dict(size=(1, 1), mid=(0, 0), down=0, fade=(5, 8.5)),
               gw_walk=dict(size=(12, 1), mid=(0, 0), down=0), gw_oath=dict(size=(2, 1), mid=(0, 0), down=0), gw_gel=dict(size=(2, 1), mid=(.2, -.2), down=0), gw_sign=dict(size=(2, 1), mid=(0, 0), down=0), gw_hive=(0, 0), gw_lamp=(0, 0), gw_caps_a=(0, 0), gw_caps_b=(0, 0))
+# ---- Drijfmarkt's own pieces (tools/art_drijfmarkt.py)
+for d in 'xy':
+    q = lambda w, h: (w, h) if d == 'x' else (h, w)
+    for c in 'abc': SINGLE['dm_pont_%s_%s' % (c, d)] = dict(size=(4, 4), mid=(2, 2), down=0); SINGLE['dm_side_%s_%s' % (c, d)] = dict(size=q(4, 1), mid=q(2, 3.5), down=0); SINGLE['dm_rope_%s_%s' % (c, d)] = dict(size=q(4, 1), mid=q(2, .5), down=0); SINGLE['dm_row_%s_%s' % (c, d)] = dict(size=q(5, 2), mid=(0, 0), down=0)
+    for c in 'ab': SINGLE['dm_garden_%s_%s' % (c, d)] = dict(size=q(6, 3), mid=(0, 0), down=0)
+    SINGLE['dm_plank_' + d] = dict(size=q(1, 2), mid=(0, 0), down=0); SINGLE['dm_moor_' + d] = dict(size=q(2, 1), mid=(0, 0), down=0); SINGLE['dm_bulbs_' + d] = dict(size=q(8, 1), mid=q(4, .5), down=0); SINGLE['dm_fykes_' + d] = dict(size=q(4, 1), mid=q(2, .5), down=0); SINGLE['dm_ribs_' + d] = dict(size=q(22, 13), mid=(0, 0), down=0)
+SINGLE.update(dm_waag=dict(size=(9, 9), mid=(0, .9), down=0), dm_mast=dict(size=(3, 3), mid=(0, 0), down=0), dm_arch=dict(size=(6, 1), mid=(0, 0), down=0), dm_arch_new=dict(size=(6, 1), mid=(0, 0), down=0), dm_rod=(0, 0), dm_cut=dict(size=(2, 1), mid=(0, 0), down=0), dm_steeple=dict(size=(7, 7), mid=(0, 0), down=0), dm_mill=dict(size=(8, 8), mid=(0, 0), down=0), dm_smoker=dict(size=(4, 2), mid=(.7, 0), down=0), dm_rain=dict(size=(3, 2), mid=(0, 0), down=0),
+              dm_lamp=(0, 0), dm_pile=(0, 0), dm_pile_lit=(0, 0), dm_reed_a=dict(size=(3, 3), mid=(0, 0), down=0), dm_reed_b=dict(size=(2, 2), mid=(0, 0), down=0), dm_reed_c=(0, 0), dm_lily_a=dict(size=(4, 4), mid=(0, 0), down=0), dm_lily_b=dict(size=(3, 3), mid=(0, 0), down=0), **{'dm_stall_' + c: dict(size=(3, 2), mid=(0, 0), down=0) for c in ('veg', 'cloth', 'eel')}, **{'dm_board_%d' % i: dict(size=(3, 1), mid=(0, 0), down=0) for i in range(3)})
 def thinned(im, j, a, b):
     """a picture that thins out between the heights a and b (metres): the trunk of a fir that goes on above what one sees, or down into the haze"""
     A = np.asarray(im).copy(); h = (j['anchor'][1] - np.arange(A.shape[0])) / (58.8 * j['s']); k = np.clip((b - h) / (b - a), 0, 1); k = k * k * (3 - 2 * k); A[..., 3] = (A[..., 3] * k[:, None]).astype(np.uint8); im = Image.fromarray(A, 'RGBA'); t = im.getchannel('A').point(lambda v: 255 if v > 3 else 0).getbbox()
@@ -145,6 +159,12 @@ def base_of(im, s, n=STEP):
     a = np.asarray(im.getchannel('A')) > 90; out = []
     for x in range(0, math.ceil(im.width / s), n):
         c = a[:, int(x * s):int((x + n) * s)].any(1); y = np.nonzero(c)[0]; out.append(round(float(y[-1]) / s, 1) if len(y) else 0.0)
+    return out
+def water_line(im, s, thin=7):
+    """for every 24th px (logical) of width, exactly there, how far down the thing meets the water; ropes and oars that hang down do not count"""
+    a = np.asarray(im.getchannel('A').filter(ImageFilter.MinFilter(thin)).filter(ImageFilter.MaxFilter(thin))) > 90; xs = np.nonzero(a.any(0))[0]; out = []
+    for i in range(math.ceil(im.width / s / 24) + 1):
+        x = xs[np.argmin(abs(xs - i * 24 * s))] if len(xs) else 0; near = len(xs) and abs(x - i * 24 * s) <= 24 * s; out.append(round(float(np.nonzero(a[:, x])[0][-1]) / s, 1) if near else 0.0)
     return out
 def save(im, cat, name):
     p = os.path.join(ROOT, 'assets', cat, name + '.webp'); im.save(p, quality=91, alpha_quality=100, method=5); saved.append(p)
@@ -190,14 +210,22 @@ for kid, D in K.items():
         (fi, fj), (oi, oj) = got['front'], got['offen']; dx, dy = round(oj['anchor'][0] - fj['anchor'][0]), round(oj['anchor'][1] - fj['anchor'][1])
         skin = oi.crop((dx, dy, dx + fi.width, dy + fi.height)); al = np.minimum(np.asarray(skin.getchannel('A')), np.asarray(fi.getchannel('A'))); skin.putalpha(Image.fromarray(al)); got['front'] = (skin, fj)
     W, H = x1 - x0, z1 - z0; at = lambda x, z: ((x - z) * 48.0, (x + z) * 24.0)
-    if 'door' in D and 'offen' in got:                   # an open house: the floor lies flat, the walls behind it stand (bushes at the back of the house belong behind them)
-        im, j = got['offen']; s = j['s']; ax, ay = j['anchor']; room = [(at(x, z)[0], at(x, z)[1]) for (x, z), c in g.items() if c == '_']
+    def back_line(j, width, s):
+        """for every pixel column the row where the room ends at the back"""
+        ax, ay = j['anchor']; room = [(at(x, z)[0], at(x, z)[1]) for (x, z), c in g.items() if c == '_']
         line = {u: min(y + abs(u - x) / 2 for x, y in room if abs(u - x) <= 48) for u in range(int(min(x for x, y in room)) - 47, int(max(x for x, y in room)) + 48) if any(abs(u - x) <= 48 for x, y in room)}
         a, b = min(line), max(line); foot = lambda u: line[u] if u in line else line[a] + (a - u) / 2 if u < a else line[b] + (u - b) / 2
-        px = np.array([foot(round((i - ax) / s)) for i in range(im.width)]) * s + ay; al = np.asarray(im.getchannel('A')); row = np.arange(im.height)[:, None]
+        return np.array([foot(round((i - ax) / s)) for i in range(width)]) * s + ay
+    if 'door' in D and 'offen' in got:                   # an open house: the floor lies flat, the walls behind it stand (bushes at the back of the house belong behind them)
+        im, j = got['offen']; s = j['s']; ax, ay = j['anchor']; px = back_line(j, im.width, s); al = np.asarray(im.getchannel('A')); row = np.arange(im.height)[:, None]
         fl, bk = im.copy(), im.copy(); fl.putalpha(Image.fromarray(np.where(row >= px[None, :] - 5 * s, al, 0).astype(np.uint8))); bk.putalpha(Image.fromarray(np.where(row <= px[None, :] + 1, al, 0).astype(np.uint8)))
         got['offen'] = (fl, j); bb = bk.getchannel('A').getbbox(); bk = bk.crop((0, bb[1], im.width, bb[3])); got['hinten'] = (bk, dict(j, anchor=[ax, ay - bb[1]])); parts = ['hinten'] + list(parts)
         foot_of = [round((min(float(px[int(x * s)]), float(px[min(im.width, int((x + 24) * s)) - 1])) - bb[1]) / s, 1) for x in range(0, math.ceil(im.width / s), 24)]
+    if 'boat' in D and 'hinten' in got: im, j = got['hinten']; s = j['s']; px = back_line(j, im.width, s); foot_of = [round(min(float(px[int(x * s)]), float(px[min(im.width, int((x + 24) * s)) - 1])) / s, 1) for x in range(0, math.ceil(im.width / s), 24)]
+    if 'boat' in D and 'hinten' in got:                  # the counter (or the locker, in a boat that lies the other way) once more by itself: who stands behind it is behind it
+        im, j = got['hinten']; s = j['s']; u0, v0, u1, v1, hh = dict(jun_s=(1.42, -.71, 2.58, 1.71, 1.05), fin_s=(1.96, -.65, 3.06, 1.65, 1.0), way_s=(2.64, -1.17, 3.76, 1.17, 1.02), jun_e=(1.41, 3.94, 2.21, 4.52, 1.44), fin_e=(1.47, 4.4, 2.22, 4.95, 1.36), way_e=(1.45, 5.11, 2.22, 5.66, 1.39))[kid[3:8]]; q = lambda x, z, h: (j['anchor'][0] + at(x, z)[0] * s, j['anchor'][1] + (at(x, z)[1] - h * 58.8) * s)
+        mk = Image.new('L', im.size, 0); ImageDraw.Draw(mk).polygon([q(u0, v1, -.02), q(u1, v1, -.02), q(u1, v0, -.02), q(u1, v0, hh), q(u0, v0, hh), q(u0, v1, hh)], fill=255)
+        t = im.copy(); t.putalpha(Image.fromarray(np.minimum(np.asarray(im.getchannel('A')), np.asarray(mk)))); bb = t.getchannel('A').getbbox(); got['tisch'] = (t.crop(bb), dict(j, anchor=[j['anchor'][0] - bb[0], j['anchor'][1] - bb[1]], box=[u0, v0, u1, v1], h=hh)); parts = list(parts) + ['tisch']
     E = dict(name=D['name'], size=[W, H], org=[-x0, -z0], roof='%s_%dx%d' % (kid, W, H))
     if 'side' in D: E['side'] = D['side']
     if shell:
@@ -262,7 +290,15 @@ for kid, D in K.items():
             a = x
             while x < x1 and (x, z) in hi: x += 1
             pv.append([a - x0, z - z0, x - a])
-    E['paved'] = pv; OUT[kid] = E; print('%-12s %dx%d  %d parts  %d blocks' % (kid, W, H, len(plist), len(bl)))
+    E['paved'] = pv; OUT[kid] = E
+    if 'boat' in D:                                      # what stands on deck is in the way; `deck` = where there are boards under one's feet ([x, y, width])
+        E['blocks'] += [[x - x0, z - z0, 1, 1, 2] for (x, z), c in sorted(D['boat'].items()) if c == 'g']; E['deck'] = []
+        for z in range(z0, z1):
+            for a in re.finditer('[^.]+', ''.join(D['boat'].get((x, z), '.') for x in range(x0, x1))): E['deck'].append([a.start(), z - z0, a.end() - a.start()])
+        for pt in D['paints']:
+            sh, j2 = raw('%s_%s_shell' % (D['raw'], pt)); k2 = '%s_%s' % (kid, pt); F = dict(E, of=kid, roof='%s_%dx%d' % (k2, W, H)); q = j2['s']; ox, oy = at(x0, z0); save(sh, 'roofs', F['roof']); F['base'] = base_of(sh, q); OUT[k2] = F
+            RM[F['roof']] = dict(anchor=[round(j2['anchor'][0] / q + ox, 1), round(j2['anchor'][1] / q + oy, 1)], size=[W, H], s=q)
+    if 1: print('%-12s %dx%d  %d parts  %d blocks' % (kid, W, H, len(plist), len(bl)))
     if '--ascii' in sys.argv: print('\n'.join(E['plan']))
 
 for n, mid in SINGLE.items():
@@ -281,6 +317,8 @@ for n, mid in SINGLE.items():
         low = Image.fromarray(L, 'RGBA'); save(low, 'props', n + '_low'); PM[n + '_low'] = dict(anchor=[round(j['anchor'][0] / s + ux, 1), round(j['anchor'][1] / s + uy, 1)], size=sz, height=0, s=s); im = Image.fromarray(A, 'RGBA')
         if n.startswith('gw_edge_o'): continue
     save(im, 'props', n); PM[n] = dict(anchor=[round(j['anchor'][0] / s + ux, 1), round(j['anchor'][1] / s + uy, 1)], size=sz, height=round(j['h'], 2), s=s, edge=[round(sz[0] / 2 + w / 2, 2), round(sz[1] / 2 + d / 2, 2)])
+    if re.match('dm_(pile|reed|ribs)', n): PM[n]['line'] = base_of(im, s, 24)      # it stands or swims in the water: where its picture meets the surface, for what the water mirrors (ext/afloat.gd)
+    if re.match('dm_(row|garden|mill|steeple)', n): ln = water_line(im, s); k = range(len(ln)); PM[n]['water'] = [round(max(ln[i], max(ln[i - 1] if i else 0, ln[i + 1] if i + 1 < len(ln) else 0) - 14), 1) if 'row' in n else ln[i] if ln[i] > max(ln) - (110 if n == 'dm_mill' else 160) else 0.0 for i in k]
     if 'jetty' in n and down:                            # its piles go down to the mud: that far below its edge the sea begins to climb
         ax, ay = PM[n]['anchor']; k = .5 if n[9:] in ('x_side', 'y_end') else -.5; PM[n]['foot'] = [round(ay + (i * 24 + 12 - ax) * k + 24 + down * 58.8, 1) for i in range(math.ceil(im.width / s / 24))]
 for new, old in ((PM, 'props'), (RM, 'roofs')):                  # the lit windows (tools/kit_glow.py) stay with their house

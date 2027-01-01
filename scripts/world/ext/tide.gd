@@ -7,6 +7,8 @@ extends Node
 ##  * Tiles deeper than Tide.WADE are blocked, for everybody; they open again as the water falls.
 ##  * Things in the flats stand in the water up to where it reaches (shaders/tide_hull.gdshader). Big ones know their foot line from
 ##    the manifest ("foot", tools/kit.py). A prop with "float": metres of draught rides on the water and lies on the mud when there is none.
+##  * "still": metres = a lake or a flooded polder that neither rises nor falls (Drijfmarkt): no clock, no bell, and its sheet lies deeper, so that
+##    what floats on it can be drawn in layers over it (ext/afloat.gd).
 ##  * People with "ebb": {"at": [x, y], "home": [x, y], "door"?: [x, y]} go out to the flats at low water and come back in time. At
 ##    night they go in at their door instead.
 ##  * Beasts with "under": true lie where they are, under water and out of sight while it is deep there.
@@ -39,6 +41,7 @@ var _cut := false
 var busy := false
 var _hour := -1
 var _last := -1.0
+var _still := false
 
 func attach(m) -> void:
 	map = m
@@ -46,7 +49,8 @@ func attach(m) -> void:
 	if td.is_empty():
 		set_process(false)
 		return
-	top = Tide.MEAN + Tide.WIDE + Tide.MORE
+	_still = td.has("still")
+	top = float(td["still"]) + 0.10 if _still else Tide.MEAN + Tide.WIDE + Tide.MORE
 	_read(td.get("rows", []))
 	_deck.resize(map.w * map.h)
 	for r in td.get("decks", []):
@@ -61,12 +65,14 @@ func attach(m) -> void:
 	_order.resize(low.size())
 	for i in low.size(): _order[i] = low[i][1]
 	_sheet()
-	for pid in map.props: _wet(map.props[pid])
+	if not _still:                           # (what floats on a still water is painted down to the water line and no further)
+		for pid in map.props: _wet(map.props[pid])
 	for a in map.actors:
 		if (a.def.has("ebb") or _under(a)) and not a.dead: _people.append({"a": a, "out": null, "new": true})
 	_was_rising = Tide.rising(now())
-	set_level(Tide.level(now()))
+	set_level(float(td["still"]) if _still else Tide.level(now()))
 	if map.player != null and deep(map.player.hex): _ashore(true)
+	if _still: set_process(false)
 	_last = now()
 	_t = TICK                                # people go where the hour wants them with the first frame
 
@@ -113,7 +119,7 @@ func _sheet() -> void:
 	var p := Polygon2D.new()
 	p.polygon = PackedVector2Array([map.w2s(-RING, -RING), map.w2s(w + RING, -RING), map.w2s(w + RING, h + RING), map.w2s(-RING, h + RING)])
 	p.material = _mat
-	p.z_index = -11                      # over the ground and the lakes, under what lies flat on it (decks of jetties; what lies in the flats is drowned by _wet)
+	p.z_index = -13 if _still else -11   # over the ground and the lakes, under what lies flat on it (decks of jetties; what lies in the flats is drowned by _wet)
 	map.add_child(p)
 
 func _wet(p: Dictionary) -> void:
@@ -193,7 +199,7 @@ func _process(dt: float) -> void:
 
 func tick() -> void:
 	## Twice a second, and at once after hours that were slept or waited away.
-	if busy: return
+	if busy or _still: return
 	set_level(Tide.level(now() + (map._clock if not map.in_combat else 0.0)))
 	var up := Tide.rising(now())
 	if up != _was_rising:
@@ -268,7 +274,7 @@ func _ashore(quiet := false) -> void:
 		Audio.sfx("water_big", 0.0, -4.0)
 		G.pass_time(50)
 	busy = false
-	set_level(Tide.level(now()))
+	if not _still: set_level(Tide.level(now()))
 
 # ---------------------------------------------------------------- the cocklers
 func _walk_people() -> void:

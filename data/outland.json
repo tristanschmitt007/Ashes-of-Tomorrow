@@ -71,5 +71,6 @@
   "h": 304,
   "danger": 2,
   "groups": 3
- }
+ },
+ "drijfmarkt": {"w": 256, "h": 236, "danger": 2, "groups": 0}
 }

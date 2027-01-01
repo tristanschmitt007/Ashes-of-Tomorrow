@@ -156,11 +156,24 @@ Three limits stand over everything below:
 - `start_windows.bat` needs CRLF line ends on Windows; the repository's `.gitattributes` forces LF for all text files.
   The file is written without labels so that it should also run with LF, but that was not tried on a Windows machine.
 
+## Agreed on 1 January, in this order
+
+1. Sewers and cellars under other towns than Eisenheim (Bastion Halden first).
+2. Beaches with wrecks where the land on the world map meets the sea.
+3. By hand: Talsperre Kaltwasser (the dam), then Platform Nordstern (the leaning rig, on foot at low tide or by boat from Wrackhafen).
+4. A home of one's own.
+5. A livelier world: patrols that walk, factions that fight over places, and places that look different after what the player decided.
+6. Big events: a horde attacks a town, a radiation storm drives everybody into the bunkers.
+7. More ways to the three seals.
+8. Weapon modding, portable radio, a dog of one's own, arena and gambling, fishing.
+9. More to find on the way: caches, graves, radio calls, tracks.
+
 ## What comes next, in this order
 
 1. A person plays the first two hours and the list in `docs/QA_REPORT.md` is worked off.
 2. Frame rate on a graphics card; then decide about texture compression.
 3. Vehicles: one obtainable motorcycle with fuel, before any other vehicle.
 4. Authored headquarters for the six factions. Done: Bastion Halden (Iron Directorate). Other places made by hand: the
-   Meridian Quarter (dead metropolis), the Sage Zoo, Wrackhafen (harbour of wrecks, with a tide) and Grünwehr (a town in giant firs behind a hedge that moves). Next: Drijfmarkt.
+   Meridian Quarter (dead metropolis), the Sage Zoo, Wrackhafen (harbour of wrecks, with a tide) Grünwehr (a town in giant firs behind a hedge that moves)
+   and Drijfmarkt (houseboats that lie somewhere else every six days).
 5. Patrols that walk their waypoints; water that can be swum with Gill Lungs.

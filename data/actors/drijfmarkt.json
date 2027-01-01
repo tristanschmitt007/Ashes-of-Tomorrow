@@ -1,0 +1,1358 @@
+{
+ "dm_jikke": {
+  "name": "Jikke Bolt",
+  "sprite": "tp_villager_f",
+  "tint": "#b8a070",
+  "portrait": "f_old",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 60,
+   "melee": 25
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "dm_jikke",
+  "desc": "Seventy and the size of a chair. She has a pole twice her own length with a hook on it and a flame on the hook, and she says numbers to herself without moving her lips.",
+  "barks": [
+   "Forty-one, forty-two...",
+   "Don't talk to me on the sevens.",
+   {
+    "if": "night()",
+    "text": "Sixty-seven. They're all there."
+   },
+   "One for every three. That's easy to remember."
+  ],
+  "faction": "heron_folk"
+ },
+ "dm_wietske": {
+  "name": "Wietske Brandsma",
+  "sprite": "tp_ada",
+  "tint": "#a8a8a0",
+  "portrait": "f_villager",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 70,
+   "survival": 75,
+   "stealth": 60
+  },
+  "eq": {
+   "weapon": "axe_fire"
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "dm_wietske",
+  "desc": "Twenty-eight, with short hair she cuts herself, and she doesn't look at the blade while she's doing it. There's a splice in her hands. She's always making splices. They're very good ones.",
+  "barks": [
+   "Mind the gap.",
+   "It's only rope.",
+   "You're new. Good."
+  ],
+  "faction": "heron_folk"
+ },
+ "dm_alida": {
+  "name": "Alida Roos",
+  "sprite": "tp_villager_f",
+  "tint": "#8fa0b0",
+  "portrait": "f_merchant",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 75,
+   "rifles": 45
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "dm_alida",
+  "desc": "Harbourmistress, sixty-one, in a dead admiral's jacket. She has a whistle round her neck, two hundred pegs on a board, and a voice that carries over water.",
+  "barks": [
+   "Two hundred boats, two hundred pegs.",
+   "We leave at four. We do not wait.",
+   "Has he paid his mooring? He has not."
+  ],
+  "faction": "heron_folk"
+ },
+ "dm_cornelis": {
+  "name": "Cornelis de Wit",
+  "sprite": "tp_villager_m",
+  "tint": "#a8987c",
+  "portrait": "m_old",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 60,
+   "persuasion": 50
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "dm_cornelis",
+  "desc": "The weighmaster. A large, slow, clean man. There's brick dust under his fingernails, and a chamois leather hangs out of every pocket he's got.",
+  "barks": [
+   "Hands off the pan, please.",
+   "It weighs what it weighs.",
+   "You can see your face in the two-kilo."
+  ],
+  "faction": "heron_folk"
+ },
+ "dm_geertje": {
+  "name": "Geertje Mol",
+  "sprite": "tp_villager_f",
+  "tint": "#b8908c",
+  "portrait": "f_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "dm_geertje",
+  "desc": "Fishwife. Forearms like a smith, an apron like a battlefield, and the only woman in the Lowlands who complains when she's been paid too much.",
+  "barks": [
+   "Eel! It was alive this morning and so was I!",
+   "Don't press it. It'll press back.",
+   "Ten kilos is ten kilos. Or it *was*."
+  ],
+  "faction": "heron_folk",
+  "barter": {
+   "stock": "dm_stock_fish",
+   "money": [
+    70,
+    130
+   ],
+   "markup": 1.15,
+   "buys": [
+    "food"
+   ],
+   "restock_days": 3
+  }
+ },
+ "dm_prins": {
+  "name": "Jeroen Prins",
+  "sprite": "tp_merchant",
+  "tint": "#a89068",
+  "portrait": "m_merchant",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "dm_prins",
+  "desc": "Trader, in a waistcoat with eleven pockets. He takes money with the left hand and gives it back with the right, and in between it gets less.",
+  "barks": [
+   "For you, a price. For him, another one.",
+   "It floats! Everything I sell floats.",
+   "Sanne? What's seven times eighteen?"
+  ],
+  "faction": "heron_folk",
+  "barter": {
+   "stock": "dm_stock",
+   "money": [
+    180,
+    300
+   ],
+   "markup": 1.35,
+   "buys": "all",
+   "restock_days": 3
+  }
+ },
+ "dm_sanne": {
+  "name": "Sanne Prins",
+  "sprite": "tp_villager_f",
+  "tint": "#c0a878",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "dm_sanne",
+  "desc": "Ten years old. She keeps the books of Prins & Daughter, in ink, and she has never once carried a one wrong.",
+  "barks": [
+   "A hundred and twenty-six.",
+   "He always asks me. I think he knows it, really.",
+   "You've got eleven tokens less than you think."
+  ],
+  "faction": "heron_folk",
+  "scale": 0.74
+ },
+ "dm_bartel": {
+  "name": "Bartel Kuiper",
+  "sprite": "tp_villager_m",
+  "tint": "#8f9a98",
+  "portrait": "m_old",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "survival": 80,
+   "melee": 55
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "dm_bartel",
+  "desc": "Fisherman. Eight fingers, one pipe, and a look that goes down through the boards. He tells you how big she is, and his arms aren't long enough.",
+  "barks": [
+   "Hush. She's awake.",
+   "Nine years. She's got my best hook.",
+   "Don't whistle over water. It's rude."
+  ],
+  "faction": "heron_folk"
+ },
+ "dm_teun": {
+  "name": "Old Teun",
+  "sprite": "tp_villager_m",
+  "tint": "#9a9080",
+  "portrait": "m_old",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "dm_teun",
+  "desc": "Ninety or so. He sits with a lead on a line, and lets it down through a hole in the deck, and licks the mud off it, and thinks.",
+  "barks": [
+   "Clay. And a bit of church.",
+   "She's gone north. Or I have.",
+   "Ask me where. Go on. Everybody does."
+  ],
+  "faction": "heron_folk"
+ },
+ "dm_truus": {
+  "name": "Truus van Dam",
+  "sprite": "tp_scientist",
+  "tint": "#a8b4b0",
+  "portrait": "f_scientist",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "dm_truus",
+  "desc": "She pulls teeth, sets bones and delivers children, and has the same pair of pliers for most of it. She boils them, mind.",
+  "barks": [
+   "Open. Wider. Is that *hazelnut*?",
+   "Damp. It's always the damp.",
+   "Lie down, or fall down. I can work with either."
+  ],
+  "faction": "heron_folk",
+  "barter": {
+   "stock": "dm_stock_med",
+   "money": [
+    120,
+    200
+   ],
+   "markup": 1.2,
+   "buys": [
+    "meds"
+   ],
+   "restock_days": 3
+  }
+ },
+ "dm_klaas": {
+  "name": "Klaas Rook",
+  "sprite": "tp_villager_m",
+  "tint": "#8a7460",
+  "portrait": "m_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "dm_klaas",
+  "desc": "The eel smoker. He's the colour of his eels and smells like the best day of somebody's childhood.",
+  "barks": [
+   "Alder. Never oak. Oak is for coffins.",
+   "Three hours. You can't hurry a dead eel.",
+   "Mind the door, you're letting the flavour out."
+  ],
+  "faction": "heron_folk",
+  "barter": {
+   "stock": "dm_stock_smoke",
+   "money": [
+    50,
+    100
+   ],
+   "markup": 1.15,
+   "buys": [
+    "food"
+   ],
+   "restock_days": 3
+  }
+ },
+ "dm_marijke": {
+  "name": "Marijke Visser",
+  "sprite": "tp_merchant",
+  "tint": "#b88c80",
+  "portrait": "f_merchant",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "dm_marijke",
+  "desc": "She keeps the Wayfarer. She can carry nine mugs in one hand, and with the other one she can carry you, if it comes to that.",
+  "barks": [
+   "Sit where you like. It tilts a bit on that side.",
+   "Soup's on. It's always on.",
+   "If you're going to be sick, lee side."
+  ],
+  "faction": "heron_folk",
+  "barter": {
+   "stock": "dm_stock_inn",
+   "money": [
+    80,
+    140
+   ],
+   "markup": 1.25,
+   "buys": [
+    "food"
+   ],
+   "restock_days": 3
+  }
+ },
+ "dm_ruud": {
+  "name": "Ruud IJzer",
+  "sprite": "tp_raider",
+  "tint": "#98887c",
+  "portrait": "m_raider",
+  "level": 6,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 75,
+   "pistols": 60
+  },
+  "eq": {
+   "weapon": "machete"
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "dm_ruud",
+  "desc": "Irons, says the board: harpoons, boathooks, and whatever fires. He was somebody else's problem once, on another river, and he doesn't discuss which.",
+  "barks": [
+   "Everything in here has a sharp end.",
+   "Don't point it at the floor. There's water under the floor.",
+   "Yes, it's loaded. What's the use of one that isn't?"
+  ],
+  "faction": "heron_folk",
+  "barter": {
+   "stock": "dm_stock_arms",
+   "money": [
+    160,
+    280
+   ],
+   "markup": 1.35,
+   "buys": [
+    "weapons",
+    "ammo"
+   ],
+   "restock_days": 3
+  }
+ },
+ "dm_hendrik": {
+  "name": "Dominee Hendrik",
+  "sprite": "tp_cultist",
+  "tint": "#8c8c94",
+  "portrait": "m_cultist",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 55
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "dm_hendrik",
+  "desc": "The parson of the Ark of Some. He's a thin man, and he's lost weight since. He rings the bell with his foot, and looks at his foot while he does it.",
+  "barks": [
+   "Some. It says *some*. I didn't name her.",
+   "Peace be with this boat. And the next one.",
+   "The bell's for fog. Mostly it's for fog."
+  ],
+  "faction": "heron_folk"
+ },
+ "dm_lieve": {
+  "name": "Lieve",
+  "sprite": "tp_villager_f",
+  "tint": "#c08878",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "dm_lieve",
+  "desc": "She plays an accordion with four keys missing, and has written all her songs around them.",
+  "barks": [
+   "This one's sad. They're all sad, it's the accordion.",
+   "Any requests? Not that one.",
+   "La la la... *and* that's the key that's gone."
+  ],
+  "faction": "heron_folk"
+ },
+ "dm_pim": {
+  "name": "Pim",
+  "sprite": "tp_villager_m",
+  "tint": "#a8b0a0",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "dm_kids",
+  "desc": "Eight or nine, barefoot, with a cork on a string round the neck. The cork's the law. Everybody under ten wears one.",
+  "barks": [
+   "I can hold my breath for a hundred.",
+   "I saw her *eye*.",
+   "Jump! It's only a bit of a gap."
+  ],
+  "faction": "heron_folk",
+  "scale": 0.66
+ },
+ "dm_floor": {
+  "name": "Floor",
+  "sprite": "tp_villager_f",
+  "tint": "#b0a890",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "dm_kids",
+  "desc": "Eight or nine, barefoot, with a cork on a string round the neck. The cork's the law. Everybody under ten wears one.",
+  "barks": [
+   "There's a boat with no number.",
+   "Don't tell Mum I was on the rail.",
+   "One for every three. I can count that."
+  ],
+  "faction": "heron_folk",
+  "scale": 0.7
+ },
+ "dm_lambert": {
+  "name": "Lambert Vos",
+  "sprite": "tp_villager_m",
+  "tint": "#a88c60",
+  "portrait": "m_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "dm_lambert",
+  "desc": "A postman. He has the cap, the bag, and the blisters. He's sitting where the road stops, looking at the first plank the way other people look at a dog.",
+  "barks": [
+   "Yesterday it was *there*. I've got the address!",
+   "Neither rain nor snow. Nobody said anything about boats.",
+   "Do you swim? No? Nor do I."
+  ],
+  "faction": "free_cities"
+ },
+ "dm_ada": {
+  "name": "Ada de Boer",
+  "sprite": "tp_villager_f",
+  "tint": "#a09890",
+  "portrait": "f_old",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "dm_ada",
+  "desc": "She lives at No. 115, and has moved her bed to the other side of the cabin. She sweeps her deck, and stops sweeping a metre short of the end.",
+  "barks": [
+   "Nothing. It's only a gap.",
+   "You get used to a draught.",
+   "I don't look that way, as a rule."
+  ],
+  "faction": "heron_folk"
+ },
+ "dm_evert": {
+  "name": "Evert Dekker",
+  "sprite": "tp_villager_m",
+  "tint": "#98a090",
+  "portrait": "m_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "dm_evert",
+  "desc": "He lives at No. 116. He's hung a tarpaulin along one side of his boat. It keeps off the wind, he says, and he says it before anybody's asked.",
+  "barks": [
+   "It's for the wind.",
+   "Nice evening. On this side.",
+   "I sleep very well, thank you."
+  ],
+  "faction": "heron_folk"
+ },
+ "dm_watch1": {
+  "name": "Ropeman",
+  "sprite": "tp_soldier",
+  "tint": "#7c8c94",
+  "portrait": "m_soldier",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 70,
+   "survival": 60
+  },
+  "eq": {
+   "weapon": "axe_fire"
+  },
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "dm_watch",
+  "desc": "One of the night watch on the knots. He has a lantern, and an axe with a blade like a mirror. The axe isn't for people. That's what it's for, though, if you see what he means.",
+  "barks": [
+   "All tight.",
+   "Left over right. You'd be surprised.",
+   {
+    "if": "night()",
+    "text": "If I shout, jump to the big boat. Whichever's bigger."
+   },
+   {
+    "if": "drift_days() < 1",
+    "text": "We cast off at four. Get what you've got on shore."
+   }
+  ],
+  "faction": "heron_folk"
+ },
+ "dm_watch2": {
+  "name": "Ropeman",
+  "sprite": "tp_soldier",
+  "tint": "#84949a",
+  "portrait": "m_soldier",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 70,
+   "survival": 60
+  },
+  "eq": {
+   "weapon": "axe_fire"
+  },
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "dm_watch",
+  "desc": "One of the night watch on the knots. He has a lantern, and an axe with a blade like a mirror. The axe isn't for people. That's what it's for, though, if you see what he means.",
+  "barks": [
+   "All tight.",
+   "Left over right. You'd be surprised.",
+   {
+    "if": "night()",
+    "text": "If I shout, jump to the big boat. Whichever's bigger."
+   },
+   {
+    "if": "drift_days() < 1",
+    "text": "We cast off at four. Get what you've got on shore."
+   }
+  ],
+  "faction": "heron_folk"
+ },
+ "dm_watch3": {
+  "name": "Ropeman",
+  "sprite": "tp_soldier",
+  "tint": "#6f8088",
+  "portrait": "m_soldier",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 70,
+   "survival": 60
+  },
+  "eq": {
+   "weapon": "axe_fire"
+  },
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "dm_watch",
+  "desc": "One of the night watch on the knots. He has a lantern, and an axe with a blade like a mirror. The axe isn't for people. That's what it's for, though, if you see what he means.",
+  "barks": [
+   "All tight.",
+   "Left over right. You'd be surprised.",
+   {
+    "if": "night()",
+    "text": "If I shout, jump to the big boat. Whichever's bigger."
+   },
+   {
+    "if": "drift_days() < 1",
+    "text": "We cast off at four. Get what you've got on shore."
+   }
+  ],
+  "faction": "heron_folk"
+ },
+ "dm_folk1": {
+  "name": "Boat dweller",
+  "sprite": "tp_villager_f",
+  "tint": "#a8a898",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "dm_folk",
+  "desc": "A woman with her sleeves rolled up and a clothes peg in her mouth. She walks across a gap of a metre without looking down.",
+  "barks": [
+   "Morning. Mind the gap.",
+   "My brother lives on land. We don't talk about it.",
+   {
+    "if": "(quest('dm_lantern') == 100 or quest('dm_lantern') == 105)",
+    "text": "Two hundred and one. You've got to say it slowly, the first few times."
+   },
+   {
+    "if": "night()",
+    "text": "Lanterns are up. All's well, then."
+   },
+   "It isn't moving. *You're* moving."
+  ],
+  "faction": "heron_folk"
+ },
+ "dm_folk2": {
+  "name": "Boat dweller",
+  "sprite": "tp_villager_m",
+  "tint": "#98a0a0",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "dm_folk",
+  "desc": "A man in three jerseys, with a fourth one tied round his middle for later. He stands with his knees a little bent, even on things that don't move.",
+  "barks": [
+   "Morning. Mind the gap.",
+   "My brother lives on land. We don't talk about it.",
+   {
+    "if": "(quest('dm_lantern') == 100 or quest('dm_lantern') == 105)",
+    "text": "Two hundred and one. You've got to say it slowly, the first few times."
+   },
+   {
+    "if": "night()",
+    "text": "Lanterns are up. All's well, then."
+   },
+   "It isn't moving. *You're* moving."
+  ],
+  "faction": "heron_folk"
+ },
+ "dm_folk3": {
+  "name": "Boat dweller",
+  "sprite": "tp_villager_f",
+  "tint": "#b0a088",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "dm_folk",
+  "desc": "A woman with her sleeves rolled up and a clothes peg in her mouth. She walks across a gap of a metre without looking down.",
+  "barks": [
+   "Morning. Mind the gap.",
+   "My brother lives on land. We don't talk about it.",
+   {
+    "if": "(quest('dm_lantern') == 100 or quest('dm_lantern') == 105)",
+    "text": "Two hundred and one. You've got to say it slowly, the first few times."
+   },
+   {
+    "if": "night()",
+    "text": "Lanterns are up. All's well, then."
+   },
+   "It isn't moving. *You're* moving."
+  ],
+  "faction": "heron_folk"
+ },
+ "dm_folk4": {
+  "name": "Boat dweller",
+  "sprite": "tp_villager_m",
+  "tint": "#a89c8c",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "dm_folk",
+  "desc": "A man in three jerseys, with a fourth one tied round his middle for later. He stands with his knees a little bent, even on things that don't move.",
+  "barks": [
+   "Morning. Mind the gap.",
+   "My brother lives on land. We don't talk about it.",
+   {
+    "if": "(quest('dm_lantern') == 100 or quest('dm_lantern') == 105)",
+    "text": "Two hundred and one. You've got to say it slowly, the first few times."
+   },
+   {
+    "if": "night()",
+    "text": "Lanterns are up. All's well, then."
+   },
+   "It isn't moving. *You're* moving."
+  ],
+  "faction": "heron_folk"
+ },
+ "dm_folk5": {
+  "name": "Boat dweller",
+  "sprite": "tp_villager_f",
+  "tint": "#98a8a8",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "dm_folk",
+  "desc": "A woman with her sleeves rolled up and a clothes peg in her mouth. She walks across a gap of a metre without looking down.",
+  "barks": [
+   "Morning. Mind the gap.",
+   "My brother lives on land. We don't talk about it.",
+   {
+    "if": "(quest('dm_lantern') == 100 or quest('dm_lantern') == 105)",
+    "text": "Two hundred and one. You've got to say it slowly, the first few times."
+   },
+   {
+    "if": "night()",
+    "text": "Lanterns are up. All's well, then."
+   },
+   "It isn't moving. *You're* moving."
+  ],
+  "faction": "heron_folk"
+ },
+ "dm_folk6": {
+  "name": "Boat dweller",
+  "sprite": "tp_villager_m",
+  "tint": "#a8a078",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "dm_folk",
+  "desc": "A man in three jerseys, with a fourth one tied round his middle for later. He stands with his knees a little bent, even on things that don't move.",
+  "barks": [
+   "Morning. Mind the gap.",
+   "My brother lives on land. We don't talk about it.",
+   {
+    "if": "(quest('dm_lantern') == 100 or quest('dm_lantern') == 105)",
+    "text": "Two hundred and one. You've got to say it slowly, the first few times."
+   },
+   {
+    "if": "night()",
+    "text": "Lanterns are up. All's well, then."
+   },
+   "It isn't moving. *You're* moving."
+  ],
+  "faction": "heron_folk"
+ },
+ "dm_folk7": {
+  "name": "Boat dweller",
+  "sprite": "tp_villager_f",
+  "tint": "#b8a8a0",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "dm_folk",
+  "desc": "A woman with her sleeves rolled up and a clothes peg in her mouth. She walks across a gap of a metre without looking down.",
+  "barks": [
+   "Morning. Mind the gap.",
+   "My brother lives on land. We don't talk about it.",
+   {
+    "if": "(quest('dm_lantern') == 100 or quest('dm_lantern') == 105)",
+    "text": "Two hundred and one. You've got to say it slowly, the first few times."
+   },
+   {
+    "if": "night()",
+    "text": "Lanterns are up. All's well, then."
+   },
+   "It isn't moving. *You're* moving."
+  ],
+  "faction": "heron_folk"
+ },
+ "dm_folk8": {
+  "name": "Boat dweller",
+  "sprite": "tp_villager_m",
+  "tint": "#8f9c8c",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "dm_folk",
+  "desc": "A man in three jerseys, with a fourth one tied round his middle for later. He stands with his knees a little bent, even on things that don't move.",
+  "barks": [
+   "Morning. Mind the gap.",
+   "My brother lives on land. We don't talk about it.",
+   {
+    "if": "(quest('dm_lantern') == 100 or quest('dm_lantern') == 105)",
+    "text": "Two hundred and one. You've got to say it slowly, the first few times."
+   },
+   {
+    "if": "night()",
+    "text": "Lanterns are up. All's well, then."
+   },
+   "It isn't moving. *You're* moving."
+  ],
+  "faction": "heron_folk"
+ }
+}

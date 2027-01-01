@@ -266,6 +266,9 @@
    "rumours": [
     {"id": "sl_dijkfort", "loc": "dijkfort_zeven", "text": "Dijkfort Zeven stands on the last sound dyke, the only town out here that has never flooded. Patient people, well armed. Bad at forgiving."},
     {"id": "sl_drijf", "loc": "drijfmarkt", "text": "Drijfmarkt is two hundred houseboats that tie up wherever the fishing is good. Ask the way and three people will point in three directions. All three were right this morning."},
+    {"id": "sl_lantern", "loc": "drijfmarkt", "text": "They hang a lamp for every boat in Drijfmarkt, two hundred of them, and there has been one missing on the mast since spring. Nobody says whose. Everybody looks at the same gap."},
+    {"id": "sl_weight", "loc": "drijfmarkt", "text": "Ask a farmer what a kilo is in Drijfmarkt. They have one scale for the whole market, and lately a kilo of eel has been getting lighter."},
+    {"id": "sl_lady", "loc": "drijfmarkt", "text": "Something lives under Drijfmarkt. It goes where the town goes. They call it the Old Lady, and they take their hats off when the pontoons lift."},
     {"id": "sl_molen", "loc": "molenwacht", "text": "Five windmills keep Molenwacht dry, and five families are sworn to them. If a mill stops, the bell rings and everybody pumps. Guests included."},
     {"id": "sl_leech", "loc": "mud_leech_gang", "text": "The Mud Leeches move by punt and strike at slack water. They take the cargo, the boat, and the planks of the jetty. Thorough people."},
     {"id": "sl_ribs", "loc": "glass_ribs", "text": "A kilometre of greenhouse frames stands in the water like something beached. The Glass Ribs. Inside, the tomatoes have gone on for a hundred years without anyone. They have got ideas."},

@@ -207,7 +207,7 @@ func _test_own() -> void:
 func _test_inside() -> void:
 	print("in a house nobody else can enter")
 	var own := [[8, "inside", 20, 11, 20, 7], [17, "stand", 8, 16, 0]]
-	var def := _field("t_daily_in", [], [{"tpl": "traveller_m", "id": "t1", "x": 15, "y": 14, "daily": own}, {"tpl": "raider_thug", "id": "r1", "x": 21, "y": 13}])
+	var def := _field("t_daily_in", [], [{"tpl": "traveller_m", "id": "t1", "x": 15, "y": 14, "daily": own}, {"tpl": "raider_scav", "id": "r1", "x": 21, "y": 13}])
 	def["blocks"] = [[18, 5, 5, 5, 1]]
 	await _enter("t_daily_in", def, 7.0)
 	var a := _who("t1")

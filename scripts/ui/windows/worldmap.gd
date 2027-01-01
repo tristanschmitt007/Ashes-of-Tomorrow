@@ -87,6 +87,7 @@ func open(gs, arg) -> void:
 		if not _world.has(kv[0]): _world[kv[0]] = kv[1]
 	_tex = DB.tex("ui/worldmap.webp")
 	_img = Travel.zone_image()
+	G.Drift.apply(float(G.state["time"]))        # a town that swims may have left since this was open
 	for id in DB.locations:                      # places everybody knows
 		if DB.locations[id] is Dictionary and DB.locations[id].get("known", false): _world["known"][id] = true
 	var cur := String(G.state.get("map", ""))
@@ -523,6 +524,9 @@ func _arrive() -> void:
 	if at != "":
 		_sel = at
 		_say("You reach %s after %d km (%s)." % [DB.locations[at].get("name", at), int(round(_trip_km)), Travel.fmt_hours(_trip_min)], "good")
+	elif _target_loc != "" and DB.locations.get(_target_loc, {}).has("moorings"):      # it has cast off while you were on your way
+		_sel = _target_loc
+		_say("You reach the place after %d km (%s). A ring of flattened reed, mooring posts with the bark rubbed off them, and water. %s has moved on." % [int(round(_trip_km)), Travel.fmt_hours(_trip_min), DB.locations[_target_loc].get("name", "")], "dim")
 	else:
 		_say("You stop after %d km (%s)." % [int(round(_trip_km)), Travel.fmt_hours(_trip_min)], "dim")
 	_refresh()

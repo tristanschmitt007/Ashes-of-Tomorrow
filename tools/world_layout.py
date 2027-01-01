@@ -94,6 +94,11 @@ def check(verbose=True):
         for b in ids[i + 1:]:
             d = math.dist(pts[a], pts[b])
             if d < MIN_DIST: errs.append("%s and %s are only %.1f px apart" % (a, b, d))
+    for k, (v, f) in allp.items():                                # a town that moves: every mooring is a place like any other
+        for x, y in v.get("moorings", []):
+            if region_of(x, y, reg) != v["region"] or not is_land(x, y, strict=False): errs.append("%s: its mooring %d,%d is water or in another region" % (k, x, y))
+            for a in ids:
+                if a != k and math.dist(pts[a], (x, y)) < MIN_DIST: errs.append("%s: its mooring %d,%d is too near %s" % (k, x, y, a))
     for rk, rp in RESERVED.items():
         for a in ids:
             if a == rk or (a in RESERVED and a in pts): continue

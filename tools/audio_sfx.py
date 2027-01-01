@@ -246,7 +246,7 @@ def robot_beep(r):
 def robot_servo(r):
     d = .75; n = secs(d); u = np.linspace(0, 1, n); f = 170+330*np.interp(u, [0, .2, .75, 1], [0, 1, 1.15, .1]); y = osc(f, np.array([1, .3, .7, .2, .5, .1, .3, .1, .2]), n)*.5+osc(f*3.02, [1, .4, .2], n)*.3; y = lp(y, 3800)*adsr(n, .03, r=.08)*(1+.15*np.sin(TAU*np.cumsum(f/6)/SR)); y += bp(r.standard_normal(n), 1500, 5000)*.05*adsr(n, .03, r=.1)
     y = np.pad(y, (0, secs(.15))); put(y, latch(r, 420, .12), d-.03, .6); return room(put(y, latch(r, 700, .06), 0, .4), r, .2, .1)
-@sfx(-15)
+@sfx(-18)
 def dog_bark(r): return room(bark(r), r, .5, .2)
 @sfx(-16)
 def alarm(r): n = secs(2.4); t = tt(n); f = 430+230*np.abs(signal.sawtooth(TAU*t/1.2+.001, .72)*.5+.5); y = osc(f, np.arange(1, 14)**-.9, n); return room(bp(sat(y, 2), 300, 3200)*adsr(n, .05, r=.12), r, 1.6, .4, 2500)
@@ -408,7 +408,7 @@ def wings_pigeon(r):
     y = _flaps(r, 1.5, 10.5, 5, 260, 2400)
     for t in np.sort(r.uniform(0, .7, 12)): put(y, hp(N(r, .018), 900)*decay(secs(.018), .01), t, r.uniform(.4, .9))
     return room(lp(y, 3000), r, .7, .15, 2600)
-@sfx(-27)
+@sfx(-19)
 def pigeon_coo(r):
     """oo-ROO-coo, blown up in the throat"""
     y = Z(2.3)
@@ -463,12 +463,12 @@ def fox_bark(r):
     y = Z(2.2)
     for i, t in enumerate((.02, .55, 1.06)): d = .26; n = secs(d); u = np.linspace(0, 1, n); x = glottal(r, 640*np.interp(u, [0, .3, 1], [.8, 1.2, .75]), n, .16, .9, .7); put(y, sat(nrm(morph(x, [(0, ((700, 200), (1500, 300), (2900, 500))), (.4, ((1100, 250), (2000, 350), (3300, 600))), (1, ((600, 200), (1400, 300), (2700, 500)))])), 2.2)*adsr(n, .01, r=.15), t, 1.-.12*i)
     return room(y, r, 1.6, .3, 2600)
-@sfx(-30)
+@sfx(-21)
 def rat_squeak(r):
     y = Z(.7)
     for t in (.01, .11, .34, .42): d = r.uniform(.04, .08); put(y, osc(r.uniform(2900, 3600)*(1+.18*np.sin(np.pi*np.linspace(0, 1, secs(d)))), [1, .35, .12], secs(d))*np.hanning(secs(d)), t, r.uniform(.5, 1))
     return room(y, r, .5, .25, 5000)
-@sfx(-33)
+@sfx(-24)
 def bat_squeak(r):
     y = Z(.8)
     for t in np.cumsum(r.uniform(.05, .1, 7)): put(y, sweep(8200, 5200, .016, .005)*np.hanning(secs(.016)), t, r.uniform(.4, 1))

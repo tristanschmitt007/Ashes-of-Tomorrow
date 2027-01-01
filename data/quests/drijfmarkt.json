@@ -1,0 +1,414 @@
+{
+ "dm_lantern": {
+  "name": "Two Hundred and One",
+  "cat": "side",
+  "giver": "Jikke Bolt",
+  "loc": "drijfmarkt",
+  "pay": "a lantern, or an axe",
+  "desc": "Two hundred boats, says the arch of Drijfmarkt. The old woman who lights the lanterns counts the windows at night, and there are two hundred and one.",
+  "stages": {
+   "10": {
+    "log": "Jikke Bolt lights sixty-seven lanterns on the mast in Drijfmarkt, one for every three boats. That makes two hundred and one. On the arch it says two hundred, in fresh paint, and so it does in the harbour book. But since last winter two hundred and one windows have been lit at night. She has asked, and people look at their shoes. I am to talk to the harbourmistress at No. 1, and look at the numbers on the posts in Last Street.",
+    "obj": "Look at the numbers on the mooring posts in Last Street",
+    "mark": [
+     {
+      "prop": "dm_cut",
+      "on": "drijfmarkt"
+     },
+     {
+      "actor": "dm_alida",
+      "on": "drijfmarkt"
+     }
+    ]
+   },
+   "20": {
+    "log": "Between No. 116 and No. 118 there is a gap. On the post it says 117. The hawser goes over the edge for the length of an arm, and ends. It was cut, in one blow. MIND THE GAP is painted on everything here. I want to hear from at least three people what was moored there.",
+    "obj": "Ask three people what was moored at No. 117",
+    "xp": 60,
+    "count": [
+     {
+      "flag": "dm_asked",
+      "n": 3,
+      "text": "People who have answered"
+     }
+    ],
+    "mark": [
+     {
+      "actor": "dm_ada",
+      "on": "drijfmarkt"
+     },
+     {
+      "actor": "dm_evert",
+      "on": "drijfmarkt"
+     },
+     {
+      "actor": "dm_hendrik",
+      "on": "drijfmarkt"
+     },
+     {
+      "actor": "dm_truus",
+      "on": "drijfmarkt"
+     },
+     {
+      "actor": "dm_cornelis",
+      "on": "drijfmarkt"
+     },
+     {
+      "actor": "dm_geertje",
+      "on": "drijfmarkt"
+     },
+     {
+      "actor": "dm_alida",
+      "on": "drijfmarkt"
+     },
+     {
+      "actor": "dm_teun",
+      "on": "drijfmarkt"
+     },
+     {
+      "actor": "dm_jikke",
+      "on": "drijfmarkt"
+     }
+    ]
+   },
+   "30": {
+    "log": "The Goede Hoop, five souls. Nine winters ago they had the grey cough on board. The town voted, one stone from every boat, in the pans of the weigh house. Then somebody cut the rope with an axe. They drifted off at night, and called out the names of the neighbours until it was too far. Next to the gap lies No. 118, which has only been there since November. Somebody has painted her grey, in a hurry.",
+    "obj": "Look at No. 118 from close by, and talk to Wietske",
+    "xp": 80,
+    "mark": [
+     {
+      "prop": "dm_paint",
+      "on": "drijfmarkt"
+     },
+     {
+      "actor": "dm_wietske",
+      "on": "drijfmarkt"
+     }
+    ]
+   },
+   "40": {
+    "log": "No. 118 *is* the Goede Hoop. The eldest daughter was nineteen and not ill. She lived, and came back after nine years, and has been waiting for eleven months for somebody to say it. Wietske Brandsma has an axe, and looks at the big knot by the Ring that holds the whole town together. Jikke could ring the bell at the scales. She could go over by herself, with a cake. The harbourmistress would pay to hear about that axe. Or I do it myself. And Cornelis, the weighmaster, has not said everything that he knows about that vote.",
+    "obj": "Decide what happens about the two hundred and first boat",
+    "xp": 90,
+    "mark": [
+     {
+      "actor": "dm_wietske",
+      "on": "drijfmarkt"
+     },
+     {
+      "actor": "dm_jikke",
+      "on": "drijfmarkt"
+     },
+     {
+      "actor": "dm_cornelis",
+      "on": "drijfmarkt"
+     },
+     {
+      "actor": "dm_alida",
+      "on": "drijfmarkt"
+     },
+     {
+      "prop": "dm_king",
+      "on": "drijfmarkt"
+     }
+    ]
+   },
+   "50": {
+    "log": "Wietske Brandsma will say it, in front of everybody, at the scales. Quickly, before she has thought about it.",
+    "obj": "Tell Jikke to ring the bell",
+    "xp": 60,
+    "mark": [
+     {
+      "actor": "dm_jikke",
+      "on": "drijfmarkt"
+     }
+    ]
+   },
+   "100": {
+    "log": "Wietske stood by the scales and told them. Then Cornelis de Wit emptied a sack of stones on the boards and counted them in front of everybody: ninety-seven for cutting, a hundred and three for staying. They had voted to keep the Brandsmas. The ones who were afraid had brought bigger stones, and he had weighed them instead of counting. They don't forgive each other. But on the post of No. 117 there is a lamp, and it says two hundred and one on the arch.",
+    "xp": 620,
+    "done": true,
+    "do": [
+     "rep_add('heron_folk', 15)",
+     "karma_add(6)",
+     "deed('honour')"
+    ]
+   },
+   "105": {
+    "log": "Wietske stood by the scales and told them. They all shouted at once, until Jikke Bolt climbed on the big pan. Then they said it, one after the other. They don't forgive each other. But on the post of No. 117 there is a lamp, and it says two hundred and one on the arch.",
+    "xp": 500,
+    "done": true,
+    "do": [
+     "rep_add('heron_folk', 10)",
+     "karma_add(4)",
+     "deed('honour')"
+    ]
+   },
+   "110": {
+    "log": "Jikke went over by herself with a very small cake. In the morning there was water where No. 118 had been. There are two hundred boats in Drijfmarkt again. It all comes out. I have got a lantern that is worth three of them.",
+    "xp": 320,
+    "done": true,
+    "do": [
+     "rep_add('heron_folk', 4)",
+     "karma_add(1)",
+     "deed('mercy')"
+    ]
+   },
+   "120": {
+    "log": "I told the harbourmistress about the axe. At three in the morning three men went along Last Street with lanterns, and it took one blow. Nobody called out any names this time. I have got eighty tokens.",
+    "xp": 140,
+    "done": true,
+    "do": [
+     "rep_add('heron_folk', 3)",
+     "karma_add(-10)"
+    ]
+   },
+   "130": {
+    "log": "One blow. The whole town drifted apart, each in his own boat, and they called out to each other all night. Old Dekker called for *Brandsma*. Three boats did not come back. Wietske has given me the axe. She didn't want to have it in the house.",
+    "xp": 220,
+    "done": true,
+    "do": [
+     "rep_add('heron_folk', -12)",
+     "karma_add(-9)"
+    ]
+   }
+  }
+ },
+ "dm_weight": {
+  "name": "Fair Weight",
+  "cat": "side",
+  "giver": "Geertje Mol",
+  "loc": "drijfmarkt",
+  "pay": "nothing, or 90 tokens",
+  "desc": "Geertje Mol sells eels in Drijfmarkt and complains that she is being paid too much. Either she is going mad, or the kilo is.",
+  "stages": {
+   "10": {
+    "log": "Everything that is sold in Drijfmarkt goes over the scales of Cornelis de Wit. Geertje Mol has an arm for weights, and says that his kilo is no longer a kilo. At the inn there are twenty-five rolls where there used to be twenty-six. To check it I need something whose weight nobody in the town has set. Truus van Dam at No. 4 has medical glass from before the war.",
+    "obj": "Get a kilo that cannot lie, and put it on the pan against the brass one",
+    "mark": [
+     {
+      "actor": "dm_truus",
+      "on": "drijfmarkt"
+     },
+     {
+      "prop": "dm_brass",
+      "on": "drijfmarkt"
+     }
+    ]
+   },
+   "20": {
+    "log": "Forty grams. The brass kilo of Drijfmarkt is forty grams light, and every other weight in the town has been set by it.",
+    "obj": "Talk to Cornelis de Wit at the weigh house",
+    "xp": 60,
+    "mark": [
+     {
+      "actor": "dm_cornelis",
+      "on": "drijfmarkt"
+     }
+    ]
+   },
+   "30": {
+    "log": "Nobody has filed it. Cornelis de Wit has polished it away, every night for nine winters, with brick dust and a leather. He had no idea. He could tell them. I could put the forty grams back in secret, if he leaves it with me overnight. And Jeroen Prins, the trader, would pay for knowing it.",
+    "obj": "Decide who gets to hear about the forty grams",
+    "xp": 60,
+    "mark": [
+     {
+      "actor": "dm_cornelis",
+      "on": "drijfmarkt"
+     },
+     {
+      "actor": "dm_prins",
+      "on": "drijfmarkt"
+     }
+    ]
+   },
+   "100": {
+    "log": "Cornelis told them, at noon, in three sentences. They laughed, and cast new weights out of a ship's bell. People bring him things to weigh that do not need weighing. It is hard for him.",
+    "xp": 300,
+    "done": true,
+    "do": [
+     "rep_add('heron_folk', 5)",
+     "karma_add(3)",
+     "deed('honour')"
+    ]
+   },
+   "110": {
+    "log": "I drilled it from below and poured in lead. Forty grams. A kilo is a kilo again in Drijfmarkt, and nobody will ever know. He says thank you, and doesn't say what for.",
+    "xp": 260,
+    "done": true,
+    "do": [
+     "rep_add('heron_folk', 3)",
+     "karma_add(1)",
+     "deed('lie')"
+    ]
+   },
+   "120": {
+    "log": "Jeroen Prins buys by the kilo in Wrackhafen and sells by the kilo in Drijfmarkt. For one year, he thinks. I have got ninety tokens. His daughter has started a new page.",
+    "xp": 120,
+    "done": true,
+    "do": [
+     "karma_add(-5)",
+     "deed('greed')"
+    ]
+   }
+  }
+ },
+ "dm_old_lady": {
+  "name": "Nine Years of Bait",
+  "cat": "side",
+  "giver": "Bartel Kuiper",
+  "loc": "drijfmarkt",
+  "pay": "what he has in his pocket",
+  "desc": "Under Drijfmarkt lives a catfish as long as a boat. Bartel Kuiper has been after her for nine years. It has cost him nine hooks and two fingers.",
+  "stages": {
+   "10": {
+    "log": "Bartel Kuiper has hung a whole goose on a line, at the far corner of the fish quay. From nine in the evening till three the Old Lady has a look at it. Don't smoke, don't whistle, don't strike at the small ones. If the frogs go quiet, that's her.",
+    "obj": "Sit at Bartel's line at night, at the end of Fish Street",
+    "mark": [
+     {
+      "prop": "dm_rod",
+      "on": "drijfmarkt"
+     }
+    ]
+   },
+   "20": {
+    "log": "She came up and laid her head on the boards. She is very old. She belongs to the aquarium of Amsterdam, number one; it says so on a plate. I have got Bartel's nine hooks in my hand, and she has gone. He slept through it.",
+    "obj": "Tell Bartel what happened in the night. Or something else",
+    "xp": 90,
+    "mark": [
+     {
+      "actor": "dm_bartel",
+      "on": "drijfmarkt"
+     }
+    ]
+   },
+   "100": {
+    "log": "I told Bartel the truth. She could have bitten through that line at any time. She came for the company. So did he. She gets a loaf of bread now.",
+    "xp": 320,
+    "done": true,
+    "do": [
+     "rep_add('heron_folk', 4)",
+     "karma_add(3)",
+     "deed('mercy')"
+    ]
+   },
+   "110": {
+    "log": "I told Bartel that the line had broken and that I never saw her. He did not believe a word of it, and was delighted. Next time he wants two geese, and a chain.",
+    "xp": 280,
+    "done": true,
+    "do": [
+     "rep_add('heron_folk', 3)",
+     "karma_add(1)",
+     "deed('lie')"
+    ]
+   },
+   "120": {
+    "log": "It took twenty-two people and a winch. Everybody in Drijfmarkt had enough to eat. Bartel doesn't know what to do now. Old Teun, who always says where the town is going, licks his lead and tastes only mud.",
+    "xp": 300,
+    "done": true,
+    "do": [
+     "rep_add('heron_folk', 6)",
+     "karma_add(-3)"
+    ]
+   }
+  }
+ },
+ "dm_letter": {
+  "name": "One Day Late",
+  "cat": "side",
+  "giver": "Lambert Vos",
+  "loc": "drijfmarkt",
+  "pay": "90 tokens and a cap",
+  "desc": "The postman of Route Nine has walked after the town of Drijfmarkt for a hundred and forty days, and was a day late every time. Now he has caught it, and he is afraid of the plank.",
+  "stages": {
+   "10": {
+    "log": "Lambert Vos has five letters for Drijfmarkt and cannot swim. I have sworn not to read them, not to bend them and not to get them wet. They are for the harbour office, for Truus at No. 4, for the parson on the Ark of Some, for Ruud IJzer at No. 12, and for a family called Brandsma.",
+    "obj": "Deliver the letters",
+    "count": [
+     {
+      "flag": "dm_l1",
+      "n": 1,
+      "text": "The harbour office, No. 1"
+     },
+     {
+      "flag": "dm_l2",
+      "n": 1,
+      "text": "Truus van Dam, No. 4"
+     },
+     {
+      "flag": "dm_l3",
+      "n": 1,
+      "text": "God, care of the parson, No. 51"
+     },
+     {
+      "flag": "dm_l4",
+      "n": 1,
+      "text": "Ruud IJzer, No. 12"
+     }
+    ],
+    "mark": [
+     {
+      "actor": "dm_alida",
+      "on": "drijfmarkt"
+     },
+     {
+      "actor": "dm_truus",
+      "on": "drijfmarkt"
+     },
+     {
+      "actor": "dm_hendrik",
+      "on": "drijfmarkt"
+     },
+     {
+      "actor": "dm_ruud",
+      "on": "drijfmarkt"
+     }
+    ]
+   },
+   "20": {
+    "log": "Four letters are delivered. The fifth is for FAM. BRANDSMA, NO. 117, and nobody wants to have heard of them. I can go on asking. Or I give it back to Lambert, and he has a stamp for that.",
+    "obj": "Find the Brandsma family, or give the letter back to Lambert Vos",
+    "xp": 40,
+    "mark": [
+     {
+      "actor": "dm_lambert",
+      "on": "drijfmarkt"
+     },
+     {
+      "prop": "dm_cut",
+      "on": "drijfmarkt"
+     }
+    ]
+   },
+   "30": {
+    "log": "The letter for the Brandsmas has arrived. It took eight years.",
+    "obj": "Tell Lambert Vos, at the end of the road",
+    "xp": 60,
+    "mark": [
+     {
+      "actor": "dm_lambert",
+      "on": "drijfmarkt"
+     }
+    ]
+   },
+   "100": {
+    "log": "All five. Lambert Vos has broken his pencil. He is waiting for an answer, and practises on the plank.",
+    "xp": 300,
+    "done": true,
+    "do": [
+     "rep_add('free_cities', 4)",
+     "karma_add(2)",
+     "deed('charity')"
+    ]
+   },
+   "110": {
+    "log": "Four letters have arrived. The fifth has gone back into the bag. ADDRESSEE UNKNOWN. He couldn't bring himself to press the stamp on it.",
+    "xp": 160,
+    "done": true,
+    "do": [
+     "rep_add('free_cities', 2)"
+    ]
+   }
+  }
+ }
+}

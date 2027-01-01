@@ -1,0 +1,4427 @@
+{
+ "dm_jikke": {
+  "name": "Jikke Bolt",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "(quest('dm_lantern') == 100 or quest('dm_lantern') == 105)",
+    "to": "after"
+   },
+   {
+    "if": "quest('dm_lantern') == 110",
+    "to": "after110"
+   },
+   {
+    "if": "quest('dm_lantern') == 120",
+    "to": "after120"
+   },
+   {
+    "if": "quest('dm_lantern') == 130",
+    "to": "after130"
+   },
+   {
+    "if": "flag('dm_jikke_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "She doesn't look at you. She holds up one finger, which means *wait*, and looks at the mast, and her lips don't move.\n\nIt takes a while. You find that you've begun to count too.\n\n\"Sixty-seven,\" says Jikke Bolt. \"Good. Now you.\"",
+    "options": [
+     {
+      "text": "You light all of these? Every night?",
+      "to": "light",
+      "any": true
+     },
+     {
+      "text": "Sixty-seven what?",
+      "to": "what",
+      "any": true
+     },
+     {
+      "text": "[Leave her to it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('dm_jikke_met')"
+    ]
+   },
+   "light": {
+    "text": "\"Every evening, from the bottom to the top. Every morning, from the top to the bottom.\" She pats the pole. \"Forty-four years. My mother before me. When there's fog, and you're out with the nets, you look for the Count. And if you can see the Count, you can get home.\"",
+    "options": [
+     {
+      "text": "And why sixty-seven?",
+      "to": "what",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "what": {
+    "text": "\"One lantern for every three boats. So that anybody can see from out there how big we are, and whether we're all here.\" She waits, kindly, the way one waits for a child to do a sum.\n\n\"Three times sixty-seven,\" says Jikke.",
+    "options": [
+     {
+      "text": "Two hundred and one.",
+      "to": "sum",
+      "any": true
+     },
+     {
+      "text": "It says two hundred on the arch.",
+      "to": "arch",
+      "any": true
+     }
+    ]
+   },
+   "sum": {
+    "text": "\"*Thank* you,\" says Jikke Bolt, and for the first time she looks at you. \"Two hundred and one. And what does it say on the arch?\"",
+    "options": [
+     {
+      "text": "Two hundred.",
+      "to": "arch",
+      "any": true
+     }
+    ]
+   },
+   "arch": {
+    "text": "\"Two hundred. In fresh paint.\" She lowers her voice, though nobody's near. \"Every spring Alida comes, with the book, and says: Jikke, there's one lantern too many on your mast. And I say: you can't have two-thirds of a lantern, Alida. And then she goes away for a year.\"\n\nShe's stopped smiling. \"That was a joke, you understand. Between her and me. Because there *were* only two hundred. And then, last winter, I counted the windows.\"",
+    "options": [
+     {
+      "text": "The windows?",
+      "to": "windows",
+      "any": true
+     }
+    ]
+   },
+   "windows": {
+    "text": "\"At dusk, from up on my roof, when they've all got their lights on. I do it for company.\" She turns the pole in her hands. \"Two hundred and one. I thought, that's my eyes. I counted again. I've counted every night since. Two hundred and one windows where somebody's awake, and two hundred boats in the book.\n\nSomebody's here that isn't here. And nobody says anything. I've *asked*. They look at their shoes.\"",
+    "options": [
+     {
+      "text": "I'll find you the one too many.",
+      "to": "yes",
+      "any": true,
+      "if": "quest('dm_lantern') == 0",
+      "do": [
+       "quest_set('dm_lantern', 10)"
+      ]
+     },
+     {
+      "text": "Perhaps somebody can't count.",
+      "to": "cant",
+      "any": true
+     }
+    ]
+   },
+   "cant": {
+    "text": "\"On *this* mast,\" says Jikke Bolt, \"have hung sixty-seven lanterns for nine winters, where there ought to be sixty-six and two-thirds. I can count. I think I'm the only one here who wants to.\"",
+    "options": [
+     {
+      "text": "I'll find you the one too many.",
+      "to": "yes",
+      "any": true,
+      "if": "quest('dm_lantern') == 0",
+      "do": [
+       "quest_set('dm_lantern', 10)"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "yes": {
+    "text": "\"Alida's got the book. She's at No. 1. And then go along Last Street, would you, and look at the numbers on the posts.\" She takes hold of her pole as if she needed it for standing. \"I don't go there. It's the knees,\" says Jikke. She has just told you that she climbs a mast twice a day.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('dm_lantern') >= 40",
+      "text": "She has sat down. The pole lies across her knees. \"Say it slowly,\" says Jikke Bolt. \"I'd like to hear it slowly.\""
+     },
+     {
+      "if": "quest('dm_lantern') >= 20",
+      "text": "\"One hundred and seventeen,\" says Jikke. She says it exactly as she says all her other numbers, and then she needs to start again from the beginning."
+     },
+     {
+      "if": "quest('dm_lantern') == 10",
+      "text": "\"Two hundred and one last night as well,\" says Jikke. \"The same windows. Have you been to look at the posts?\""
+     },
+     {
+      "text": "\"Forty-one, forty-two... You again. Two hundred and one, last night. I had a clear sky.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "I'll find you the one too many.",
+      "to": "yes",
+      "any": true,
+      "if": "quest('dm_lantern') == 0",
+      "do": [
+       "quest_set('dm_lantern', 10)"
+      ]
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20 and not flag('dm_ask_jikke')",
+      "do": [
+       "set_flag('dm_ask_jikke')",
+       "add_num('dm_asked', 1)",
+       "only(num('dm_asked') >= 3 and quest('dm_lantern') == 20, \"quest_set('dm_lantern', 30)\")"
+      ]
+     },
+     {
+      "text": "You knew there was a gap.",
+      "to": "knew",
+      "any": true,
+      "if": "quest('dm_lantern') >= 20 and quest('dm_lantern') < 40 and flag('dm_ask_jikke')",
+      "once": true
+     },
+     {
+      "text": "It's the Goede Hoop. She's come back.",
+      "to": "told",
+      "any": true,
+      "if": "quest('dm_lantern') == 40 and not flag('dm_jikke_told') and flag('dm_wiet_met')",
+      "do": [
+       "set_flag('dm_jikke_told')"
+      ]
+     },
+     {
+      "text": "About the Goede Hoop...",
+      "to": "choose",
+      "any": true,
+      "if": "quest('dm_lantern') == 40 and flag('dm_jikke_told')"
+     },
+     {
+      "text": "Ring the bell.",
+      "to": "bell",
+      "any": true,
+      "if": "quest('dm_lantern') == 50"
+     },
+     {
+      "text": "What are the three boards at the dyke for?",
+      "to": "boards",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "boards": {
+    "text": "\"The mill, the ribs, the steeple. Six days here, six days there, six days at the other, and always at four in the morning. Fish get used to you, and then they get *bored* of you.\" She shrugs. \"Old Teun says when. Or the fish tell Teun. I only count.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "mine": {
+    "text": "\"At 117?\" says Jikke Bolt. And then the woman who has counted aloud every evening for forty-four years says: \"I don't remember.\"",
+    "options": [
+     {
+      "text": "[Look at her.]",
+      "to": "mine2",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "mine2": {
+    "text": "\"The sixty-seventh one,\" she says at last, up into the mast. \"Right at the top. It was theirs. Nobody gets a lantern of their own, it's one for every three. But the boy helped me carry it. He was six. He said: that one's ours.\"\n\nShe wipes her nose on the back of her glove. \"Go and ask the others. I want to see whether anybody says it *before* I do.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "knew": {
+    "text": "\"Everybody knows that there's a gap,\" says Jikke. \"There's a *board* about it. MIND THE GAP. What do you think that's for? We've painted it on everything.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "told": {
+    "text": "She doesn't say anything. She gets up, and looks for the lowest lantern, and holds her hands round it. It isn't cold.\n\n\"The little one?\" she asks.\n\nYou tell her that it's the sister.\n\n\"Wietske,\" says Jikke Bolt. \"She was nineteen. She sang. I've been to buy rope off her. *Three times.* She looked at me, and I said: lovely weather.\" She shuts her eyes. \"Two hundred and one. I've got a mast that says it, and I said *lovely weather*.\"",
+    "options": [
+     {
+      "text": "What should happen now?",
+      "to": "choose",
+      "any": true
+     }
+    ]
+   },
+   "choose": {
+    "text": "\"I can ring the bell at the Waag. Then they'll all come, they've got to, it's for fire and for voting. And then somebody has to say it, out loud, with everybody there. It ought to be her. Will she?\" She swallows. \"Or you don't tell a soul, and I go over by myself this evening, with a cake. I'm seventy. I'd like the cake, to be honest. I'm a coward. But I can count.\"",
+    "options": [
+     {
+      "text": "I'll ask her whether she'll stand up.",
+      "to": "ask",
+      "any": true,
+      "if": "not flag('dm_wiet_told')"
+     },
+     {
+      "text": "Take the cake, Jikke.",
+      "to": "cake",
+      "any": true,
+      "do": [
+       "quest_set('dm_lantern', 110)"
+      ]
+     },
+     {
+      "text": "Let me think about it.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ask": {
+    "text": "\"Do that. Gently. And ask Cornelis what was in the pans, if you can stand it. I've always thought there was something about the pans.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "cake": {
+    "text": "It's a very small cake. It's mostly carrot. She carries it along the whole of Last Street in both hands, like a full glass, past the tarpaulin and past the woman who sweeps, and she knocks at No. 118.\n\nYou don't hear what they say. It takes until the lamps are burning low. Twice somebody laughs.\n\nIn the morning there's a parcel on Jikke's deck, with a splice in it, a ring without beginning or end. And where No. 118 lay there is water.\n\n\"She says it's enough that *one* person came,\" says Jikke Bolt. Then she says nothing for some time. \"It isn't, though. Is it?\"",
+    "options": [
+     {
+      "text": "No.",
+      "to": "cake2",
+      "any": true
+     },
+     {
+      "text": "It was for her.",
+      "to": "cake2",
+      "any": true
+     }
+    ]
+   },
+   "cake2": {
+    "text": "\"Here.\" It's the sixty-seventh lantern. She's been up to fetch it. \"I'll make a new one and hang it up in its place. But that one's theirs, and you said the number. Take it along. Wherever you put it, that's three boats.\"",
+    "options": [
+     {
+      "text": "[Take the lantern.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "pass_time(600)",
+       "goto_map('drijfmarkt', 'mast')"
+      ]
+     }
+    ],
+    "do": [
+     "give('dm_lantern67')",
+     "set_flag('dm_wiet_gone')"
+    ]
+   },
+   "bell": {
+    "text": "She doesn't ring it. She has the rope in her hand, and looks at it.\n\n\"Nine winters,\" says Jikke. \"The last time I heard that bell, I put a stone in a pan.\" Then she pulls.\n\nThey come. Nobody runs; on boards you don't. They come out of the cabins with spoons in their hands and soap on their faces, over the planks, from all three streets, until the pontoons are so full that the water stands in the joints. Two hundred boats. They see who is standing by the scales, and it gets quiet from the front to the back.",
+    "options": [
+     {
+      "text": "[Step aside for Wietske.]",
+      "to": "stand",
+      "any": true
+     }
+    ]
+   },
+   "stand": {
+    "text": "\"My name is Wietske Brandsma,\" she says. \"Number one hundred and seventeen. There were five of us. We had the grey cough, and you had a vote.\"\n\nShe doesn't shout. She tells it like a bill. The night, the axe, the wind. How her father called out the names of the neighbours, in the right order, until it was too far. How long each of them took. How she held the boy. It's so quiet that you can hear the lanterns.\n\n\"I've been back for a year,\" says Wietske. \"I've said good morning to you all. I wanted to see who'd be the first to say it.\"\n\nNobody looks at his shoes. That's something.",
+    "options": [
+     {
+      "text": "[Look at Cornelis.]",
+      "to": "stones",
+      "any": true,
+      "if": "flag('dm_stones')"
+     },
+     {
+      "text": "[Wait.]",
+      "to": "nostones",
+      "any": true,
+      "if": "not flag('dm_stones')"
+     }
+    ]
+   },
+   "stones": {
+    "text": "He comes to the front like somebody wading. He has a sack on his shoulder, and he empties it on the boards, and it's stones.\n\n\"You weighed them,\" says Cornelis de Wit. \"One from every boat, left for *stay*, right for *cut*. And the right-hand pan went down. And I said: it's decided. I counted them afterwards. I don't know why. I had the time.\" He kneels. He puts them in two rows, and it takes as long as it takes. \"Ninety-seven,\" he says. \"And one hundred and three. We had voted to keep you. The ones who were afraid had brought bigger stones.\"\n\nSomewhere at the back a man sits down on the boards.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "vote",
+      "any": true,
+      "do": [
+       "quest_set('dm_lantern', 100)"
+      ]
+     }
+    ]
+   },
+   "nostones": {
+    "text": "Then everybody speaks at once. That it was the cough. That there were children. That it was the *scales*, not them. Somebody shouts that she's brought it back with her, and somebody else hits him, and a boathook goes into the water. Alida blows her whistle until she's got no breath.\n\nAnd in the middle of it Jikke Bolt, seventy, the size of a chair, climbs up on the big pan. \"TWO HUNDRED AND ONE!\" shouts Jikke. \"Say it! You can *all* count! Say it!\"\n\nIt's Geertje Mol who says it first. Then a man with a child on his arm. It never gets loud. But it gets to the end of the street, and comes back.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "vote2",
+      "any": true,
+      "do": [
+       "quest_set('dm_lantern', 105)"
+      ]
+     }
+    ]
+   },
+   "vote": {
+    "text": "They don't forgive each other. It isn't the evening for that. But the axe that hung in the weigh house for nine winters doesn't hang there any more; Cornelis has held it out to you, by the blade, without a word. And somebody has gone off with a pot of paint. And there's a lamp now on the post of No. 117.\n\n\"Is that one of mine?\" asks Wietske.\n\n\"One for every three,\" says Jikke Bolt, and blows her nose. \"I've never had a remainder before. I'm going to have to get used to it.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "pass_time(60)",
+       "goto_map('drijfmarkt', 'waag')"
+      ]
+     }
+    ],
+    "do": [
+     "give('dm_one_blow')",
+     "set_flag('dm_arch_new')"
+    ]
+   },
+   "vote2": {
+    "text": "They don't forgive each other. She doesn't ask them to. But in the night somebody has been at the arch with a pot of paint, and it's not very straight. And there's a lamp now on the post of No. 117. Nobody will say who it was. This once, that's all right.\n\n\"One for every three,\" says Jikke Bolt, and blows her nose. \"I've never had a remainder before. Here. That's the sixty-seventh. I've got to make new ones anyway. I'll want a lot.\"",
+    "options": [
+     {
+      "text": "[Take the lantern.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "pass_time(60)",
+       "goto_map('drijfmarkt', 'waag')"
+      ]
+     }
+    ],
+    "do": [
+     "give('dm_lantern67')",
+     "set_flag('dm_arch_new')"
+    ]
+   },
+   "after": {
+    "text": "\"Sixty-seven,\" says Jikke. \"And a little one.\" She points with the pole, out along Fish Street, to where a single light hangs over the water. \"The girl lights that herself. She comes home with me afterwards, and we don't say a great deal. She snores. It's *lovely*.\"",
+    "options": [
+     {
+      "text": "Good night, Jikke.",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "What are the three boards at the dyke for?",
+      "to": "boards2",
+      "any": true,
+      "once": true
+     }
+    ]
+   },
+   "boards2": {
+    "text": "\"Six days here, six days there, six days at the other, always at four in the morning. Two hundred and one of us.\" She tries it once more, for the pleasure of it. \"Two hundred and *one*.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after110": {
+    "text": "\"Two hundred,\" says Jikke Bolt. \"The windows. I counted last night. It's right now. It all comes out.\" She looks at the top of the mast, where there's a new lantern, brighter than the others. \"I liked it better when it was wrong.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after120": {
+    "text": "Jikke Bolt is counting. She holds up a finger, which means *wait*. You wait for quite a long time.\n\n\"Thirty-one,\" says Jikke. She's been at thirty-one since you came. She doesn't put the finger down.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after130": {
+    "text": "\"It was pitch dark,\" says Jikke Bolt, \"and I lit them anyhow. There wasn't a street. There was only the mast, and my boat, and me on the roof with the pole. And I shouted the numbers. All night. And they came. One after the other, out of the dark, to where the number was.\"\n\nShe looks at you, for rather long. \"One hundred and ninety-eight. I don't ask who it was with the axe. I never ask, do I.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "dm_alida": {
+  "name": "Alida Roos",
+  "portrait": "f_merchant",
+  "start": [
+   {
+    "if": "(quest('dm_lantern') == 100 or quest('dm_lantern') == 105)",
+    "to": "after"
+   },
+   {
+    "if": "quest('dm_lantern') == 120",
+    "to": "after120"
+   },
+   {
+    "if": "quest('dm_lantern') == 130",
+    "to": "after130"
+   },
+   {
+    "if": "flag('dm_alida_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "There's a board on the wall with two hundred pegs, and on every peg hangs a brass number. She's polishing the seventy-one. She breathes on it, looks at you through the breath, and wipes.\n\n\"Which boat?\" says Alida Roos.\n\nYou say that you haven't got a boat.\n\n\"Then you're cargo,\" says the harbourmistress. \"Cargo's free. Cargo keeps right, pays for what it breaks, and is on shore by four when we cast off. Or it comes along.\"",
+    "options": [
+     {
+      "text": "When do you cast off?",
+      "to": "when",
+      "any": true
+     },
+     {
+      "text": "May I see the harbour book?",
+      "to": "book",
+      "any": true,
+      "if": "quest('dm_lantern') == 10"
+     },
+     {
+      "text": "I've a letter for you.",
+      "to": "letter",
+      "any": true,
+      "if": "has_item('dm_let1')"
+     },
+     {
+      "text": "What is this place?",
+      "to": "what",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('dm_alida_met')"
+    ]
+   },
+   "what": {
+    "text": "\"Drijfmarkt. A market. What doesn't float isn't ours, and what floats, we've got one of.\" She hangs up the seventy-one. \"We've no wall. We've no gate. If somebody wants to rob us, he comes along the dyke with a dozen men, very pleased with himself, and there's a duck. That's our wall. That we're not there.\"",
+    "options": [
+     {
+      "text": "When do you cast off?",
+      "to": "when",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "when": {
+    "text": [
+     {
+      "if": "drift_days() <= 0",
+      "text": "\"*Tonight*. Four o'clock. If you've left your boots on the dyke, go and get them.\""
+     },
+     {
+      "if": "drift_days() == 1",
+      "text": "\"Tomorrow night. At four.\" She doesn't need to look at anything for that. \"The day after, you'd be standing by the road with a duck.\""
+     },
+     {
+      "text": "\"Four in the morning, every sixth day. A few days yet. There are three boards by the gangway, and the peg says where we are. Teun says where we're going.\" She snorts. \"He licks it off a lead. But he's never been wrong, and I've had captains who were.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "letter": {
+    "text": "She reads the sender, and reads it again, and holds it against the lamp.\n\n\"The Free Cities would like to know,\" says Alida Roos, \"where exactly we are, so that they can send us the man who works out our taxes.\" She folds it into a boat. It's a good boat. She's done this before. Then she opens the window.",
+    "options": [
+     {
+      "text": "[Watch it sail.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('dm_let1')",
+     "set_flag('dm_l1')",
+     "add_num('dm_letters', 1)",
+     "xp(25)",
+     "only(num('dm_letters') >= 4 and quest('dm_letter') == 10, \"quest_set('dm_letter', 20)\")",
+     "only(quest('dm_letter') == 20 and flag('dm_l5'), \"quest_set('dm_letter', 30)\")"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('dm_lantern') >= 20 and quest('dm_lantern') < 50",
+      "text": "She's polishing a number again. It's the one hundred and sixteen. The peg beside it is empty, and her cloth never goes near it."
+     },
+     {
+      "text": "\"Cargo,\" says the harbourmistress, by way of good morning."
+     }
+    ],
+    "options": [
+     {
+      "text": "May I see the harbour book?",
+      "to": "book",
+      "any": true,
+      "if": "quest('dm_lantern') == 10"
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20 and not flag('dm_ask_alida')",
+      "do": [
+       "set_flag('dm_ask_alida')",
+       "add_num('dm_asked', 1)",
+       "only(num('dm_asked') >= 3 and quest('dm_lantern') == 20, \"quest_set('dm_lantern', 30)\")"
+      ]
+     },
+     {
+      "text": "I know who it is that's one too many.",
+      "to": "know",
+      "any": true,
+      "if": "quest('dm_lantern') == 40"
+     },
+     {
+      "text": "I've a letter for you.",
+      "to": "letter",
+      "any": true,
+      "if": "has_item('dm_let1')"
+     },
+     {
+      "text": "When do you cast off?",
+      "to": "when",
+      "any": true
+     },
+     {
+      "text": "What is this place?",
+      "to": "what",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "book": {
+    "text": "She turns it round for you. It's as thick as a loaf. Every boat has a page: length, draught, souls, what it owes.\n\nThe last number's two hundred and two. There are two hundred pages. You turn back, and forward.\n\n\"Two are missing,\" you say.\n\n\"One moved,\" says Alida Roos. \"The Dekkers were 118. They didn't like the draught. They're at the far end now.\" She shuts the book, not slowly and not fast. \"I don't count what isn't moored.\"\n\nShe hasn't said what the other one was.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('dm_book')"
+    ]
+   },
+   "mine": {
+    "text": "\"A gap's a *safety measure*,\" says the harbourmistress. \"Fire. If it burns at 116, it stops there.\" It comes out so smoothly that she must have said it a hundred times. \"Every town on the water's got a gap.\"\n\nThe hand with the cloth has stopped.",
+    "options": [
+     {
+      "text": "And before it was a gap?",
+      "to": "mine2",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "mine2": {
+    "text": "\"Before that it was nine winters ago,\" says Alida Roos, \"and I had eleven cases of the grey cough in Amers Bridge, and four hundred children here. Good day.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "know": {
+    "text": "She puts the number down.\n\n\"No. 118,\" says Alida Roos. \"The Lange Adem. She came in last November without a light. I saw the paint. I've been thirty years in harbours, I can see what's under paint.\" She doesn't look at the empty peg. \"I thought: if I don't write her down, she isn't there. And if she isn't there, she needn't go away again.\" For a moment she looks almost pleading. \"What does she want?\"",
+    "options": [
+     {
+      "text": "She wants it said out loud.",
+      "to": "say",
+      "any": true
+     },
+     {
+      "text": "She's got an axe, and she looks at your knots at night.",
+      "to": "betray",
+      "any": true
+     },
+     {
+      "text": "Ask her yourself. She's got a door.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "say": {
+    "text": "\"Yes,\" says the harbourmistress. \"I thought it would be that.\" She breathes on a number, and forgets to wipe it. \"I called the vote. It was done properly. That's the worst of it: it was all done *properly*. If Jikke rings that bell, I'll come. I won't say that I'll come gladly.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "betray": {
+    "text": "It gets very still. Outside a child runs along the boards.\n\n\"Which knots?\" asks Alida Roos.\n\nYou can still say that you were mistaken. Anybody can be mistaken, at night, about an axe.",
+    "options": [
+     {
+      "text": "I was mistaken.",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "The big one, by the Ring. The one that holds the rest.",
+      "to": "betray2",
+      "any": true,
+      "do": [
+       "quest_set('dm_lantern', 120)",
+       "set_flag('dm_wiet_gone')"
+      ]
+     }
+    ]
+   },
+   "betray2": {
+    "text": "She takes the whistle, and then she doesn't blow it.\n\nIt's done at three in the morning, by three men with lanterns, and it takes one blow. There's no vote this time. \"I couldn't do that to them again,\" says the harbourmistress. You hear the rope go into the water. Nobody calls out any names. Someone over there is standing at the rail with her arms crossed, and looks at every window until she's past it.\n\nAlida Roos pays you eighty tokens from the fire chest. She counts them twice. In the morning there's wet paint on the arch, where it says TWO HUNDRED. It needed a second coat.",
+    "options": [
+     {
+      "text": "[Take the money.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "pass_time(480)",
+       "goto_map('drijfmarkt', 'office')"
+      ]
+     }
+    ],
+    "do": [
+     "give('coin', 80)"
+    ]
+   },
+   "after": {
+    "text": "There are two hundred and one pegs on the board. The new one's crooked. It's been knocked in with a shoe.\n\n\"I've offered them my whistle,\" says Alida Roos. \"They put stones in a pan about it. *Counted* ones. Ninety-six said I should go, and a hundred and four said that I needn't think I'd get off so lightly.\" She breathes on the one hundred and seventeen, and wipes it. \"So. Which boat?\"",
+    "options": [
+     {
+      "text": "When do you cast off?",
+      "to": "when2",
+      "any": true
+     },
+     {
+      "text": "I've a letter for you.",
+      "to": "letter",
+      "any": true,
+      "if": "has_item('dm_let1')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "when2": {
+    "text": [
+     {
+      "if": "drift_days() <= 0",
+      "text": "\"Tonight, at four. We wait for everybody. That's new.\""
+     },
+     {
+      "text": "\"Every sixth day, at four. And we wait until Jikke's counted. That's new.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after120": {
+    "text": "\"Two hundred,\" says the harbourmistress, before you've even asked. \"Two hundred boats, two hundred pegs.\"\n\nThe peg for 117 is gone. She's pulled it out. It's left a hole.",
+    "options": [
+     {
+      "text": "When do you cast off?",
+      "to": "when",
+      "any": true
+     },
+     {
+      "text": "I've a letter for you.",
+      "to": "letter",
+      "any": true,
+      "if": "has_item('dm_let1')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after130": {
+    "text": "\"A hundred and ninety-eight,\" says Alida Roos. Her voice is gone; she blew that whistle for seven hours. \"Three we haven't found. They'll turn up. In the reeds, or on the other side.\" She hangs up a number, and it falls down, and she hangs it up again. \"So that's what it's like. We didn't know that. You say *drifting*, and you think you know what it means.\"",
+    "options": [
+     {
+      "text": "When do you cast off?",
+      "to": "when",
+      "any": true
+     },
+     {
+      "text": "I've a letter for you.",
+      "to": "letter",
+      "any": true,
+      "if": "has_item('dm_let1')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "dm_wietske": {
+  "name": "Wietske Brandsma",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "(quest('dm_lantern') == 100 or quest('dm_lantern') == 105)",
+    "to": "after"
+   },
+   {
+    "if": "quest('dm_lantern') == 130",
+    "to": "after130"
+   },
+   {
+    "if": "quest('dm_lantern') >= 40 and not flag('dm_wiet_met')",
+    "to": "found"
+   },
+   {
+    "if": "quest('dm_lantern') >= 40",
+    "to": "hub4"
+   },
+   {
+    "if": "flag('dm_wiet_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "She's laying two rope ends into each other, strand over strand. She doesn't stop when your shadow falls on it. It gets done, and she pulls, and then you can't see any more where the one rope stopped.\n\n\"Splice,\" she says. \"Stronger than it was before. Forty tokens if you want one. Mind the gap.\" She nods towards the left, where there's nothing. \"People do say that here. I find it very considerate.\"",
+    "options": [
+     {
+      "text": "You live right beside it.",
+      "to": "beside",
+      "any": true
+     },
+     {
+      "text": "Have you been here long?",
+      "to": "long",
+      "any": true
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('dm_wiet_met')"
+    ]
+   },
+   "found": {
+    "text": "She's laying two rope ends into each other, strand over strand. She doesn't look up.\n\n\"You had your hand on my wall just now,\" she says. \"For quite a while. I could feel it. People don't touch her as a rule. They walk round her, as if she was hot.\"\n\nThen she does look up. She's twenty-eight, and has eyes like somebody who's been sitting by a bed.\n\n\"Say it,\" says the woman.",
+    "options": [
+     {
+      "text": "The Goede Hoop. A family with the grey cough. They cut her loose.",
+      "to": "said",
+      "any": true
+     },
+     {
+      "text": "It's good paint.",
+      "to": "paint",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('dm_wiet_met')"
+    ]
+   },
+   "paint": {
+    "text": "\"It's *terrible* paint,\" says the woman. \"You can read everything.\"",
+    "options": [
+     {
+      "text": "The Goede Hoop. They cut her loose.",
+      "to": "said",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "beside": {
+    "text": "\"It was free. Nobody else wanted it.\" She's already got the next rope in her hands. \"It's the draught, I'm told.\"",
+    "options": [
+     {
+      "text": "Have you been here long?",
+      "to": "long",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "long": {
+    "text": "\"Since November.\" Over, under, over. \"They're nice people. They bring you soup. They tell you which plank is rotten. I asked the man at 116 who used to live there, and he told me about the wind for a quarter of an hour.\" She bites off a yarn. \"He's got very good manners. He brought his own chair.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "mine": {
+    "text": "For the first time her hands stop.\n\n\"You're the first one who's asked me *that*,\" she says. \"In eleven months. They usually ask whether the draught bothers me.\" She looks at you as if you were a rope, and she wanted to know what you'd hold. \"Ask *them*. I'd like to know what they say. Really. Come and tell me.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('dm_lantern') == 30",
+      "text": "\"Well?\" says Wietske. \"Did somebody say it?\""
+     },
+     {
+      "text": "\"Forty tokens a splice,\" says Wietske. \"Or just stand there. That costs nothing.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20"
+     },
+     {
+      "text": "The Goede Hoop. A family with the grey cough. They cut her loose.",
+      "to": "said",
+      "any": true,
+      "if": "quest('dm_lantern') == 30"
+     },
+     {
+      "text": "A splice, please.",
+      "to": "buy",
+      "any": true,
+      "cost": 40
+     },
+     {
+      "text": "There's a letter for the Brandsma family.",
+      "to": "letter",
+      "any": true,
+      "if": "has_item('dm_let5') and quest('dm_lantern') >= 30"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "buy": {
+    "text": "She gives you the rope. It has a ring at one end that has neither a beginning nor an end. You could hang a boat on that.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('rope')",
+     "set_flag('dm_spliced')"
+    ]
+   },
+   "said": {
+    "text": "\"Who said that?\"\n\nYou tell her.\n\n\"Out loud?\" She puts the rope down. She lays it very straight. \"Five. My father, my mother, Aunt Jet, Ids, who was six, and me. I wasn't ill. Nobody asked about that. They'd have let me off, I suppose, but then somebody'd have had to ask.\"\n\nShe lays her hand flat on the wall of her boat, where the grey paint's thickest. \"She's a good boat,\" says Wietske Brandsma. \"She was made out of a door factory. She never sank. I've only ever painted her.\"",
+    "options": [
+     {
+      "text": "How did you live?",
+      "to": "lived",
+      "any": true
+     },
+     {
+      "text": "What are you going to do?",
+      "to": "plan",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(quest('dm_lantern') == 30, \"quest_set('dm_lantern', 40)\")"
+    ]
+   },
+   "lived": {
+    "text": "\"Six days,\" says Wietske. \"Then it was only me. We ran into the reeds behind Amers Bridge, and there were heron people there, and they don't ask things. I learnt ropes. I learnt to walk in mud.\" She shrugs. \"After nine years I could do everything, and I still laid the table for five. So I thought: go and look at them. Just look.\"",
+    "options": [
+     {
+      "text": "What are you going to do?",
+      "to": "plan",
+      "any": true
+     }
+    ]
+   },
+   "plan": {
+    "text": "\"Do you see the big knot, by the Ring, where the gangway comes in? All three streets hang on that one. They check it every night. Left over right.\" She's talking quite softly. \"One blow. At night, when there's wind. Nobody would drown, or not many. They'd only drift apart. Each in his own boat. And they'd call out the names of the neighbours, until it's too far.\n\nFor one night. So that they know. I've had the axe ready since November.\" Over, under, over. \"And every night I think: tomorrow somebody'll say it. And then it won't be necessary.\"",
+    "options": [
+     {
+      "text": "I've said it.",
+      "to": "hub4",
+      "any": true
+     },
+     {
+      "text": "Would it help?",
+      "to": "help",
+      "any": true
+     }
+    ]
+   },
+   "help": {
+    "text": "She thinks about that as if nobody had ever asked her anything so practical.\n\n\"No,\" says Wietske. \"I don't think it's *for* helping.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub4",
+      "any": true
+     }
+    ]
+   },
+   "hub4": {
+    "text": [
+     {
+      "if": "flag('dm_wiet_told')",
+      "text": "\"Tell Jikke to ring, then,\" says Wietske. Her hands are quite still. \"Quickly. Before I've thought about it.\""
+     },
+     {
+      "if": "flag('dm_wiet_axe')",
+      "text": "\"The big knot,\" says Wietske. \"After ten, before four. I'll be there when you are.\""
+     },
+     {
+      "text": "\"So,\" says Wietske Brandsma. \"Now there's two of us who know what I'm called.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Say it to all of them. At the Waag, with the bell.",
+      "to": "waag",
+      "any": true,
+      "if": "flag('dm_stones') and not flag('dm_wiet_told')"
+     },
+     {
+      "text": "Say it to all of them. At the Waag, with the bell.",
+      "to": "waag2",
+      "any": true,
+      "if": "not flag('dm_stones') and not flag('dm_wiet_told')",
+      "skill": [
+       "persuasion",
+       55
+      ],
+      "fail": "wno"
+     },
+     {
+      "text": "Jikke would like to come over by herself. With a cake.",
+      "to": "cake",
+      "any": true,
+      "if": "flag('dm_jikke_told') and not flag('dm_wiet_told')"
+     },
+     {
+      "text": "I'll cut it for you.",
+      "to": "axe",
+      "any": true,
+      "if": "not flag('dm_wiet_axe') and not flag('dm_wiet_told')"
+     },
+     {
+      "text": "There's a letter for the Brandsma family.",
+      "to": "letter",
+      "any": true,
+      "if": "has_item('dm_let5')"
+     },
+     {
+      "text": "How did you live?",
+      "to": "lived",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "waag": {
+    "text": "\"So that they can tell me it was a *vote*?\"\n\nYou tell her about the sack under Cornelis's bunk. Ninety-seven, and a hundred and three.\n\nShe doesn't move. It takes a long while, and a boat goes by, and its wash lifts you both and sets you down again.\n\n\"A hundred and three,\" says Wietske. \"My father always said so. Right up to the end. *They wouldn't do that*, he said. *It'll have been a mistake in the weighing.*\" She laughs, and it breaks off. \"Tell Jikke she can ring.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('dm_wiet_told')",
+     "only(quest('dm_lantern') == 40, \"quest_set('dm_lantern', 50)\")"
+    ]
+   },
+   "waag2": {
+    "text": "\"And if they say: we had children?\"\n\n\"Then they'll have said it,\" you say. \"Out loud. In front of you.\"\n\nOver, under. She looks at what she's made, and there's a fault in it. She looks at it for some time.\n\n\"I've never done that before,\" says Wietske Brandsma. She doesn't say what. \"Tell Jikke she can ring.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('dm_wiet_told')",
+     "only(quest('dm_lantern') == 40, \"quest_set('dm_lantern', 50)\")"
+    ]
+   },
+   "wno": {
+    "text": "\"No,\" says Wietske. \"They'd say it was a vote. It *was* a vote. I saw the pans go down. I was standing next to my own father.\" She pulls the yarn tight. \"If you can find me a single thing about that night that isn't just as I think it was, I'll stand up. Otherwise not.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "cake": {
+    "text": "\"Jikke Bolt,\" says Wietske. \"The boy helped her carry a lantern. He talked about it for a week.\" She looks along the street, towards the mast. It's a long street. \"Let her come,\" she says. \"But I shan't stay. I don't think I can stay, if it's only one.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "axe": {
+    "text": "She looks at you for so long that you begin to feel the boat move.\n\n\"You'd do it,\" says Wietske. \"You don't even live here.\" It doesn't sound like praise. \"After ten, and before four. The big knot, where the gangway meets the Ring. You needn't bring anything. I've had it ready.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('dm_wiet_axe')"
+    ]
+   },
+   "letter": {
+    "text": "She reads the address. FAM. BRANDSMA, NO. 117, DRIJFMARKT. She turns it over, and looks at the stamp. It's eight years old.\n\n\"That's my uncle's writing,\" says Wietske. \"In Wrackhafen. *Dear all, we hear nothing from you, is it the post?*\" She reads on, and it isn't long. \"*Jet will have a birthday by the time this comes. Sing to her from us.*\"\n\nShe folds it up along the old folds. \"One has to answer that,\" she says after a time. \"I'll have to think what. Is the man who brings these still here?\"",
+    "options": [
+     {
+      "text": "He's sitting on the dyke. He's afraid of the planks.",
+      "to": "letter2",
+      "any": true
+     }
+    ]
+   },
+   "letter2": {
+    "text": "\"He's *right*,\" says Wietske Brandsma, and for a second you can see what she looked like at nineteen.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('dm_let5')",
+     "set_flag('dm_l5')",
+     "xp(60)",
+     "only(quest('dm_letter') == 20, \"quest_set('dm_letter', 30)\")"
+    ]
+   },
+   "after": {
+    "text": [
+     {
+      "if": "quest('dm_lantern') == 100",
+      "text": "The tarpaulin at No. 116 is down. Evert Dekker is sitting on his own deck with his back to the wind, and she's sitting on hers, and between them is a gap of four metres, and neither of them says a word. He's holding the other end of a rope for her.\n\n\"He's hopeless at it,\" says Wietske. \"He's been here every day.\""
+     },
+     {
+      "text": "The grey paint's half off. She's scraping it with a knife. GOEDE HO, it says, in yellow.\n\n\"They come by,\" says Wietske. \"Each of them says it. Some of them have practised.\" She blows the grey dust from the blade. \"I hate it. I hate every minute of it. I don't want them to stop.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Will you stay?",
+      "to": "stay",
+      "any": true
+     },
+     {
+      "text": "There's a letter for the Brandsma family.",
+      "to": "letter",
+      "any": true,
+      "if": "has_item('dm_let5')"
+     },
+     {
+      "text": "A splice, please.",
+      "to": "buy",
+      "any": true,
+      "cost": 40
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "stay": {
+    "text": "\"I laid the table for two yesterday,\" says Wietske. \"Jikke came. She counted the spoons.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after130": {
+    "text": "She's sitting on deck with the axe across her knees. She's as grey as her boat.\n\n\"They called out the names,\" says Wietske. \"Did you hear it? All of them. And when they'd got to the end of the row, old Dekker called out *ours*.\" She has to begin again. \"*Brandsma*, he called. Into the dark. *Brandsma, are you there?*\n\nHe'd known it the whole time.\"",
+    "options": [
+     {
+      "text": "Did it help?",
+      "to": "helped",
+      "any": true
+     },
+     {
+      "text": "There's a letter for the Brandsma family.",
+      "to": "letter",
+      "any": true,
+      "if": "has_item('dm_let5')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "helped": {
+    "text": "\"Three are missing,\" says Wietske. \"There was a baby on one.\" She holds the axe out to you, and lets go of it before you've got it. \"Ask me something else.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(not flag('dm_got_axe'), \"give('dm_one_blow')\")",
+     "set_flag('dm_got_axe')"
+    ]
+   }
+  }
+ },
+ "dm_ada": {
+  "name": "Ada de Boer",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "(quest('dm_lantern') == 100 or quest('dm_lantern') == 105)",
+    "to": "after"
+   },
+   {
+    "if": "quest('dm_lantern') == 130",
+    "to": "after130"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "She's sweeping. She sweeps towards the end of her deck, and a metre before the end she turns round, as though there were a wall.\n\n\"No. 115,\" says Ada de Boer. \"Was there something?\"",
+    "options": [
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20 and not flag('dm_ask_ada')",
+      "do": [
+       "set_flag('dm_ask_ada')",
+       "add_num('dm_asked', 1)",
+       "only(num('dm_asked') >= 3 and quest('dm_lantern') == 20, \"quest_set('dm_lantern', 30)\")"
+      ]
+     },
+     {
+      "text": "You've missed a bit.",
+      "to": "missed",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "missed": {
+    "text": "\"I don't look that way, as a rule,\" says Ada.",
+    "options": [
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20 and not flag('dm_ask_ada')",
+      "do": [
+       "set_flag('dm_ask_ada')",
+       "add_num('dm_asked', 1)",
+       "only(num('dm_asked') >= 3 and quest('dm_lantern') == 20, \"quest_set('dm_lantern', 30)\")"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "mine": {
+    "text": "\"*Nothing*,\" says Ada de Boer. She says it to the broom. \"There's never been anything there. It's always been like that.\"\n\nThen she says, in quite a different voice, as if somebody had asked her something else: \"She used to lend me her iron. I've still got it. I don't know what to *do* with it.\"",
+    "options": [
+     {
+      "text": "Whose iron?",
+      "to": "iron",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "iron": {
+    "text": "But she has begun to sweep again. She sweeps the same metre, over and over, and the boards there are quite white.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": "She has swept right up to the edge.\n\n\"I've given the iron back,\" says Ada. \"She said: keep it, I haven't got anything to iron. And then we both laughed. And then we didn't.\" She leans on the broom. \"Do you know, it's not even draughty?\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after130": {
+    "text": "\"I called for an hour,\" says Ada. \"First Evert. And then I called *her*. Trijntje. I called for Trijntje Brandsma, whom I saw off myself. I didn't know who else to call.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "dm_evert": {
+  "name": "Evert Dekker",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "if": "(quest('dm_lantern') == 100 or quest('dm_lantern') == 105)",
+    "to": "after"
+   },
+   {
+    "if": "quest('dm_lantern') == 130",
+    "to": "after130"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "He has hung a tarpaulin along one whole side of his boat.\n\n\"It's for the wind,\" says Evert Dekker, before you've opened your mouth.",
+    "options": [
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20 and not flag('dm_ask_evert')",
+      "do": [
+       "set_flag('dm_ask_evert')",
+       "add_num('dm_asked', 1)",
+       "only(num('dm_asked') >= 3 and quest('dm_lantern') == 20, \"quest_set('dm_lantern', 30)\")"
+      ]
+     },
+     {
+      "text": "There isn't any wind.",
+      "to": "wind",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wind": {
+    "text": "\"There will be,\" says Evert Dekker.",
+    "options": [
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20 and not flag('dm_ask_evert')",
+      "do": [
+       "set_flag('dm_ask_evert')",
+       "add_num('dm_asked', 1)",
+       "only(num('dm_asked') >= 3 and quest('dm_lantern') == 20, \"quest_set('dm_lantern', 30)\")"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "mine": {
+    "text": "He tells you about the wind. It comes from the north-west mostly. He explains what it does to a hull, and about tarpaulins, and eyelets, and what eyelets used to be like. It's really very interesting. He doesn't breathe in once.\n\nThen he does.\n\n\"He was called *Ids*,\" says Evert Dekker. \"He used to come over the rail, to us, for the pancakes. You couldn't keep him out.\" He straightens the edge of the tarpaulin. \"It moves, in the wind. So that you think somebody's behind it.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": "He's sitting in the sun with his eyes screwed up. He isn't used to having any on that side.\n\n\"I'm not good at ropes,\" says Evert Dekker. \"She says I'm the worst she's ever seen. She says: again.\" He holds up something that used to be a rope. \"I'd do it until I'm eighty.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after130": {
+    "text": "The tarpaulin's gone. It went in the night.\n\n\"It's strange,\" says Evert Dekker. \"I called out *Brandsma*. And somebody answered.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "dm_hendrik": {
+  "name": "Dominee Hendrik",
+  "portrait": "m_cultist",
+  "start": [
+   {
+    "if": "(quest('dm_lantern') == 100 or quest('dm_lantern') == 105)",
+    "to": "after"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "The Ark of Some smells of tar and wet hymn books. The bell hangs over the door. The rope's been let down so far that he can ring it with his foot.\n\n\"Some,\" says Dominee Hendrik. \"That's what it says on her. People always ask. *Some* were saved. It's only what it says in the Book.\"",
+    "options": [
+     {
+      "text": "I've a letter for you.",
+      "to": "letter",
+      "any": true,
+      "if": "has_item('dm_let3')"
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20 and not flag('dm_ask_hendrik')",
+      "do": [
+       "set_flag('dm_ask_hendrik')",
+       "add_num('dm_asked', 1)",
+       "only(num('dm_asked') >= 3 and quest('dm_lantern') == 20, \"quest_set('dm_lantern', 30)\")"
+      ]
+     },
+     {
+      "text": "Why with your foot?",
+      "to": "foot",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "foot": {
+    "text": "\"I used to do it by hand,\" says the parson. \"I rang it for the vote. You need both hands to pull properly.\" He puts them in his sleeves. \"Since then I do it with my foot. I can't explain it to you. It seemed to me that it ought to be harder.\"",
+    "options": [
+     {
+      "text": "What vote?",
+      "to": "vote",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "vote": {
+    "text": "\"A town on the water votes with stones,\" says Dominee Hendrik. \"One from every boat, in the one pan or the other. It's quick. It's secret. Afterwards nobody's done it, only the scales.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "mine": {
+    "text": "He could say that he doesn't know. You can see him pick it up, and look at it, and put it back.\n\n\"The Goede Hoop,\" says the parson. \"Good Hope. Five souls. Grey cough.\" It costs him a breath for each. \"I read the prayer for those at sea. It's a good prayer. They could hear it. They said *amen*. That's what I... They joined *in*.\"\n\nThe foot has found the rope, and lets it go again.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "letter": {
+    "text": "The address is: GOD, CARE OF THE PARSON, THE CHURCH THAT FLOATS.\n\n\"From the Meerkerk children,\" says Dominee Hendrik. \"They send one every quarter.\" He opens it, and reads, and a bit of colour comes into his face. \"They'd like to know whether fish get wet.\" He puts it with the others, in the font. There are quite a lot. \"I answer them all. It's the only part of it I'm still any good at.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('dm_let3')",
+     "set_flag('dm_l3')",
+     "add_num('dm_letters', 1)",
+     "xp(25)",
+     "only(num('dm_letters') >= 4 and quest('dm_letter') == 10, \"quest_set('dm_letter', 20)\")",
+     "only(quest('dm_letter') == 20 and flag('dm_l5'), \"quest_set('dm_letter', 30)\")"
+    ]
+   },
+   "after": {
+    "text": "He has both hands on the rope.\n\n\"I've asked her whether I might put another board on the Ark,\" says Dominee Hendrik. \"Instead of SOME. She said, no, leave it. She said: it's *true*, isn't it. Look round. *Some*.\"",
+    "options": [
+     {
+      "text": "I've a letter for you.",
+      "to": "letter2",
+      "any": true,
+      "if": "has_item('dm_let3')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "letter2": {
+    "text": "The address is: GOD, CARE OF THE PARSON, THE CHURCH THAT FLOATS. They'd like to know whether fish get wet.\n\nDominee Hendrik laughs so much that he has to sit down on the font.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('dm_let3')",
+     "set_flag('dm_l3')",
+     "add_num('dm_letters', 1)",
+     "xp(25)",
+     "only(num('dm_letters') >= 4 and quest('dm_letter') == 10, \"quest_set('dm_letter', 20)\")",
+     "only(quest('dm_letter') == 20 and flag('dm_l5'), \"quest_set('dm_letter', 30)\")"
+    ]
+   }
+  }
+ },
+ "dm_truus": {
+  "name": "Truus van Dam",
+  "portrait": "f_scientist",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "flag('dm_truus_met')",
+      "text": "\"You again. Are you bleeding, or are you lonely? I do both, but not at the same price.\""
+     },
+     {
+      "text": "She's got her knee on a man's chest and a pair of pliers in his mouth. There's a crack, and a *plink* in a tin bowl, and the man says something that used to be a word.\n\n\"Next,\" says Truus van Dam."
+     }
+    ],
+    "options": [
+     {
+      "text": "I'm hurt.",
+      "to": "heal",
+      "any": true,
+      "cost": 15
+     },
+     {
+      "text": "What have you got?",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('dm_truus')"
+      ]
+     },
+     {
+      "text": "I've a letter for you.",
+      "to": "letter",
+      "any": true,
+      "if": "has_item('dm_let2')"
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20 and not flag('dm_ask_truus')",
+      "do": [
+       "set_flag('dm_ask_truus')",
+       "add_num('dm_asked', 1)",
+       "only(num('dm_asked') >= 3 and quest('dm_lantern') == 20, \"quest_set('dm_lantern', 30)\")"
+      ]
+     },
+     {
+      "text": "I need something that weighs exactly a kilo.",
+      "to": "litre",
+      "any": true,
+      "if": "quest('dm_weight') == 10 and not has_item('dm_litre')"
+     },
+     {
+      "text": "The grey cough. How bad was it?",
+      "to": "cough",
+      "any": true,
+      "if": "quest('dm_lantern') >= 30",
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('dm_truus_met')"
+    ]
+   },
+   "heal": {
+    "text": "She does it quickly and not gently, and talks about carp. Afterwards it doesn't hurt. You think that might be the carp.",
+    "options": [
+     {
+      "text": "Thank you.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "heal(60)"
+    ]
+   },
+   "letter": {
+    "text": "\"From the Swart woman, in the polder. Twins,\" says Truus van Dam. She reads with the pliers under her arm. \"Both alive. She's called one of them after me.\" She reads it once more. \"The *boy*,\" she says.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('dm_let2')",
+     "set_flag('dm_l2')",
+     "add_num('dm_letters', 1)",
+     "xp(25)",
+     "only(num('dm_letters') >= 4 and quest('dm_letter') == 10, \"quest_set('dm_letter', 20)\")",
+     "only(quest('dm_letter') == 20 and flag('dm_l5'), \"quest_set('dm_letter', 30)\")"
+    ]
+   },
+   "mine": {
+    "text": "\"Don't ask me that while I'm boiling pliers,\" says Truus. She goes on boiling pliers. It doesn't take as long as she makes it take.\n\n\"I'd been on board,\" she says. \"Nobody asks me that. I'd been over there, on the Wednesday. I said: it's the grey cough. I said that because it *was*. I'm the one who told them.\" The water boils. \"I also said that half of them get better. I said it twice. It's odd what people hear.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "cough": {
+    "text": "\"Ten days. Half of them die, and the rest have a cough at Christmas.\" She wipes her hands. \"It doesn't go over water. You have to sit at the same table. We could have put soup on the end of a boathook.\" It's not a thing she's thought of just now. \"That's all it'd have taken. A long boathook.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "litre": {
+    "text": "\"A litre of water,\" says Truus at once. \"At four degrees. That's what a kilo *is*. They thought that up before they thought up anything else.\" She reaches behind her. There's a flask there with a line etched in its neck. \"Medical glass. From before. If it's full to the line, it's a kilo, and if Cornelis says something else, then Cornelis is wrong, and not the water.\n\nFifteen. And I want it back. No, I don't, you'll only drop it.\"",
+    "options": [
+     {
+      "text": "[Take the flask.]",
+      "to": "end",
+      "any": true,
+      "cost": 15,
+      "do": [
+       "give('dm_litre')"
+      ]
+     },
+     {
+      "text": "You're a scientist, Truus.",
+      "to": "sci",
+      "any": true,
+      "skill": [
+       "science",
+       40
+      ],
+      "fail": "scif"
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "sci": {
+    "text": "You talk about the density of water for a while, and about why ice floats. When you leave, you have the flask in your hand, and she's forgotten about the fifteen. She never gets to talk about ice.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('dm_litre')"
+    ]
+   },
+   "scif": {
+    "text": "\"I'm a *dentist*,\" says Truus. \"Fifteen.\"",
+    "options": [
+     {
+      "text": "[Take the flask.]",
+      "to": "end",
+      "any": true,
+      "cost": 15,
+      "do": [
+       "give('dm_litre')"
+      ]
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "dm_cornelis": {
+  "name": "Cornelis de Wit",
+  "portrait": "m_old",
+  "start": [
+   {
+    "if": "(quest('dm_lantern') == 100 or quest('dm_lantern') == 105)",
+    "to": "after"
+   },
+   {
+    "if": "flag('dm_corn_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "He's polishing the two-kilo. He does it in small circles, and he looks as if he were washing a child.\n\n\"De Waag,\" says Cornelis de Wit, without looking up. \"Everything that's sold here goes over these pans. What they say is so.\" He puts the weight back in its hollow. The brass shines so much that you'd like to put on a hat. \"Nobody's fought about a price in this town for thirty years. You've no idea how quiet that is.\"",
+    "options": [
+     {
+      "text": "You polish them every day?",
+      "to": "polish",
+      "any": true
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20 and not flag('dm_ask_cornelis')",
+      "do": [
+       "set_flag('dm_ask_cornelis')",
+       "add_num('dm_asked', 1)",
+       "only(num('dm_asked') >= 3 and quest('dm_lantern') == 20, \"quest_set('dm_lantern', 30)\")"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('dm_corn_met')"
+    ]
+   },
+   "polish": {
+    "text": "\"Every night,\" says Cornelis. \"I don't sleep a great deal.\" He's already taken the next one. \"Brick dust, a drop of oil, and a chamois. My father did it once a year, before Easter.\"",
+    "options": [
+     {
+      "text": "And how long have you been doing it every night?",
+      "to": "nine",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "nine": {
+    "text": "\"Nine winters,\" says the weighmaster.\n\nHe polishes for a while. \"One's got to do *something* with one's hands.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('dm_weight') == 110",
+      "text": "\"They feel heavier lately,\" says Cornelis de Wit. \"The weights. I expect I'm getting old.\" He looks at you, and then he looks at you a little longer. \"Thank you,\" he says. He doesn't say what for."
+     },
+     {
+      "if": "quest('dm_weight') == 100",
+      "text": "The brass has gone dull. There are even finger marks on it. Cornelis de Wit sits beside it with his hands in his lap, and you can see that he's practising."
+     },
+     {
+      "text": "\"Hands off the pan, please,\" says Cornelis. He says it very kindly."
+     }
+    ],
+    "options": [
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20 and not flag('dm_ask_cornelis')",
+      "do": [
+       "set_flag('dm_ask_cornelis')",
+       "add_num('dm_asked', 1)",
+       "only(num('dm_asked') >= 3 and quest('dm_lantern') == 20, \"quest_set('dm_lantern', 30)\")"
+      ]
+     },
+     {
+      "text": "Your kilo's forty grams light.",
+      "to": "light",
+      "any": true,
+      "if": "quest('dm_weight') == 20"
+     },
+     {
+      "text": "About the kilo...",
+      "to": "what_now",
+      "any": true,
+      "if": "quest('dm_weight') == 30"
+     },
+     {
+      "text": "The night of the vote. What was in the pans?",
+      "to": "pans",
+      "any": true,
+      "if": "quest('dm_lantern') >= 30 and not flag('dm_stones')",
+      "skill": [
+       "persuasion",
+       45
+      ],
+      "fail": "nopans"
+     },
+     {
+      "text": "It isn't the weights that you're polishing.",
+      "to": "pans",
+      "any": true,
+      "if": "quest('dm_weight') >= 30 and quest('dm_lantern') >= 30 and not flag('dm_stones')"
+     },
+     {
+      "text": "You polish them every day?",
+      "to": "polish",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "mine": {
+    "text": "\"I don't weigh gaps,\" says Cornelis de Wit.\n\nIt's meant to be a joke. He hears it himself, and stops. The chamois goes round and round on a spot that couldn't shine any more if it wanted to. \"They had a good cooker,\" he says. \"With two flames. We all used to go over there for...\" Round, and round. \"It was me who held the axe,\" says the weighmaster. \"Did they tell you that? One blow. I'd promised them that it would be one.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "light": {
+    "text": "He doesn't argue. He takes the flask, holds it up to the light, and looks at the line for a long time. Then he puts it on the one pan and the kilo on the other, and the pan with the brass goes *up*, slowly, like an eyebrow.\n\n\"But nobody's filed it,\" says Cornelis. \"I'd see that. There'd be a mark. I have them in my hands every night, I...\"\n\nHe looks at the chamois. It's quite golden.",
+    "options": [
+     {
+      "text": "Nine winters. Every night.",
+      "to": "gold",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('dm_weight', 30)"
+    ]
+   },
+   "gold": {
+    "text": "\"I've rubbed it *away*,\" says the weighmaster. He turns the leather over, and it glitters on that side as well. \"Forty grams of it. I've cheated everybody who ever bought flour here. Since... I only wanted it to be *clean*.\"\n\nHe's as white as a sheet. Outside somebody's laughing about the price of an eel.",
+    "options": [
+     {
+      "text": "It isn't the weights that you're polishing.",
+      "to": "pans",
+      "any": true,
+      "if": "quest('dm_lantern') >= 30 and not flag('dm_stones')"
+     },
+     {
+      "text": "What do we do now?",
+      "to": "what_now",
+      "any": true
+     }
+    ]
+   },
+   "what_now": {
+    "text": "\"I'll tell them,\" says Cornelis. \"I'd have to tell them. And then they'll ask what else has been wrong, all that time.\" He looks at the big beam as though it could fall on him. \"Or... You don't look like somebody who talks a lot.\"",
+    "options": [
+     {
+      "text": "Tell them. They'll stand it.",
+      "to": "tell",
+      "any": true,
+      "do": [
+       "quest_set('dm_weight', 100)"
+      ]
+     },
+     {
+      "text": "Leave the kilo with me overnight. I'll put the forty grams back.",
+      "to": "lead",
+      "any": true,
+      "skill": [
+       "engineering",
+       35
+      ],
+      "fail": "leadf"
+     },
+     {
+      "text": "I've got to think about it.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "tell": {
+    "text": "He does it at noon, when it's fullest. He stands by the scales with the kilo in the one hand and the leather in the other, and he says it in three sentences, and then he stands there and waits for the sky to come down.\n\n\"*Forty grams?*\" shouts Geertje Mol. \"For nine years I've been thinking it was my *arms!*\"\n\nSomebody laughs. Then a good many do. They cast new ones, from a ship's bell; it takes four days. People bring him things to weigh that don't need weighing at all. A cat. A very surprised child.\n\n\"They're so *kind*,\" says Cornelis de Wit, grey in the face. \"They wouldn't be, if they knew.\"",
+    "options": [
+     {
+      "text": "If they knew what?",
+      "to": "pans",
+      "any": true,
+      "if": "quest('dm_lantern') >= 30 and not flag('dm_stones')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "lead": {
+    "text": "You drill it from below, and pour the lead in, and close it with a brass plug out of a tap. Forty grams. You check it against the flask, twice. Then you polish it over, once, so that it doesn't show; and after that you know why he does it. It's really very soothing.\n\nIn the morning he weighs it, and weighs it again. He's silent for a while. \"Nobody'll ever know,\" says Cornelis de Wit. He doesn't sound as glad about that as you would have thought.",
+    "options": [
+     {
+      "text": "If you want to talk about it...",
+      "to": "pans",
+      "any": true,
+      "if": "quest('dm_lantern') >= 30 and not flag('dm_stones')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('dm_weight', 110)"
+    ]
+   },
+   "leadf": {
+    "text": "You think about how you'd do that. You've got as far as the drill when he puts his hand over the weight. \"I think not,\" says Cornelis. He's looking at your fingers.",
+    "options": [
+     {
+      "text": "Then tell them. They'll stand it.",
+      "to": "tell",
+      "any": true,
+      "do": [
+       "quest_set('dm_weight', 100)"
+      ]
+     },
+     {
+      "text": "I've got to think about it.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "nopans": {
+    "text": "\"Stones,\" says Cornelis. \"One per boat. It went down on the right.\" Round, and round. \"It weighs what it weighs.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "pans": {
+    "text": "For a long time there's only the leather. Then there isn't even that.\n\n\"One stone from every boat,\" says Cornelis de Wit. \"They bring whatever stone they've got. Nobody's ever thought about that. The left pan was for *stay*, and the right one for *cut*. It was very close. It went down on the right, a finger's breadth. And I said: it's decided. And I went and fetched the axe.\n\nI cleared the pans afterwards. I couldn't sleep. I counted them.\"",
+    "options": [
+     {
+      "text": "And?",
+      "to": "pans2",
+      "any": true
+     }
+    ]
+   },
+   "pans2": {
+    "text": "\"Ninety-seven on the right,\" says the weighmaster. \"A hundred and three on the left.\"\n\nHe lets you work it out by yourself.\n\n\"They'd voted to keep them. But those who were afraid had brought bigger stones. And I *weighed* them. Because that's what I do.\" He opens his hands. There's nothing in them. \"I've got them in a sack under my bunk. Every one. I've never told a soul. If I tell them it was the scales, then it wasn't them. But it *was* them. And it was the scales. And it was me.\"",
+    "options": [
+     {
+      "text": "Would you say that in front of everybody?",
+      "to": "pans3",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('dm_stones')"
+    ]
+   },
+   "pans3": {
+    "text": "\"If somebody rings that bell,\" says Cornelis de Wit. \"I can't pull it. But if it rings, I'll come. And I'll bring the sack.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": "He's got his hands in his lap. They look as if they'd been put there by somebody else.\n\n\"I've slept,\" says Cornelis de Wit. \"Last night. I didn't know at first what it was.\"",
+    "options": [
+     {
+      "text": "Your kilo's forty grams light.",
+      "to": "light",
+      "any": true,
+      "if": "quest('dm_weight') == 20"
+     },
+     {
+      "text": "About the kilo...",
+      "to": "what_now",
+      "any": true,
+      "if": "quest('dm_weight') == 30"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "dm_brass": {
+  "name": "The weights",
+  "portrait": "",
+  "start": [
+   {
+    "if": "quest('dm_weight') == 10 and has_item('dm_litre')",
+    "to": "weigh"
+   },
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "look": {
+    "text": "Ten brass weights in a block of oak, each in its own hollow, from the twenty-kilo down to a thing like a button. They shine as if somebody kissed them every night. The one-kilo sits a little loose in its hollow.",
+    "options": [
+     {
+      "text": "[Leave them alone.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "weigh": {
+    "text": "You put the flask on one pan. Water to the line, a litre, a kilo; there's nothing one could argue about in that. You put the brass kilo on the other.\n\nFor a moment nothing happens at all. Then the water goes down, and the brass goes up, slowly, like an eyebrow.\n\nYou add buttons until they're level. Forty grams.",
+    "options": [
+     {
+      "text": "[Put everything back.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('dm_weight', 20)"
+    ]
+   }
+  }
+ },
+ "dm_geertje": {
+  "name": "Geertje Mol",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "flag('dm_geer_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Ten kilos,\" says Geertje Mol, and slams an eel as long as your leg down on the board. \"Ten kilos, it says over there. I've been pulling eels out of the water for thirty-one years. I've got a scale in each *arm*. That's not ten kilos. That's nine and a half and a bit of bad conscience.\"\n\nShe wipes her hands on an apron that makes it worse. \"They're paying me *too much*! And when I say so, they laugh!\"",
+    "options": [
+     {
+      "text": "You're complaining because you get too much?",
+      "to": "toomuch",
+      "any": true
+     },
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('dm_geertje')"
+      ]
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20 and not flag('dm_ask_geertje')",
+      "do": [
+       "set_flag('dm_ask_geertje')",
+       "add_num('dm_asked', 1)",
+       "only(num('dm_asked') >= 3 and quest('dm_lantern') == 20, \"quest_set('dm_lantern', 30)\")"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('dm_geer_met')"
+    ]
+   },
+   "toomuch": {
+    "text": "\"*Certainly* I'm complaining! What I get too much, somebody else gets too little. I sell by the kilo, all right. But Marijke at the inn buys her *flour* by the kilo, and she says her bread's shrinking.\" She leans over the eel. \"It's the brass. I've known Cornelis since he was so high, he doesn't cheat. He'd sooner bite his hand off. So either I'm going mad or the kilo is. And I can't go and *say* that to him, he looks so awful as it is.\"",
+    "options": [
+     {
+      "text": "I'll check the kilo for you.",
+      "to": "yes",
+      "any": true,
+      "if": "quest('dm_weight') == 0",
+      "do": [
+       "quest_set('dm_weight', 10)"
+      ]
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "yes": {
+    "text": "\"But against what?\" says Geertje. \"Every weight in this town's been set by that one.\" She scratches her nose with the knife. \"Truus always says she's got glass from before. She says water can't lie. I don't know, I've *met* water.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('dm_weight') == 100",
+      "text": "\"Nine and a half!\" bellows Geertje Mol happily. \"It's nine and a half, just as I said! I get less for it, and I've never felt so well!\""
+     },
+     {
+      "if": "quest('dm_weight') == 20",
+      "text": "\"*Well?*\""
+     },
+     {
+      "text": "\"Eel,\" says Geertje Mol. \"Or eel. I've got eel as well.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Forty grams light. You were right.",
+      "to": "right",
+      "any": true,
+      "if": "quest('dm_weight') == 20",
+      "once": true
+     },
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('dm_geertje')"
+      ]
+     },
+     {
+      "text": "You're complaining because you get too much?",
+      "to": "toomuch",
+      "any": true,
+      "if": "quest('dm_weight') == 0"
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20 and not flag('dm_ask_geertje')",
+      "do": [
+       "set_flag('dm_ask_geertje')",
+       "add_num('dm_asked', 1)",
+       "only(num('dm_asked') >= 3 and quest('dm_lantern') == 20, \"quest_set('dm_lantern', 30)\")"
+      ]
+     },
+     {
+      "text": "The Old Lady's dead. What about the eels?",
+      "to": "eels",
+      "any": true,
+      "if": "flag('dm_lady_dead')",
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "right": {
+    "text": "\"HA!\" says Geertje Mol, so loudly that a gull changes its mind. Then she gets quite quiet. \"Poor Cornelis,\" she says. \"Go and tell him, would you? You've got a nice calm face. But somewhere where he can sit down.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "mine": {
+    "text": "The knife goes on, *tock, tock, tock*. She doesn't look where it's going. She's looking at you.\n\n\"One-fifteen, one-sixteen, one-eighteen,\" says Geertje Mol. \"That's how we count here. The children skip to it.\" *Tock.* \"I put my stone on the left. I want you to know that. *On the left*, I put it. I've told everybody. It's funny, everybody you ask put theirs on the left.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "eels": {
+    "text": "\"Fewer,\" says Geertje. \"It's only been a few days. But fewer, and they're thin. She used to plough the mud for them. Well. We had a month's worth of catfish off her. I've put it in a barrel. I can't say that I like the smell.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "dm_prins": {
+  "name": "Jeroen Prins",
+  "portrait": "m_merchant",
+  "start": [
+   {
+    "if": "flag('dm_prins_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Ah!\" says Jeroen Prins. He says it as if he'd ordered you. \"Prins and Daughter. I'm Prins. She's the daughter, and the one who can count. Sit down! Not there, that's sold.\"",
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('dm_prins')"
+      ]
+     },
+     {
+      "text": "I know something about the weights in the Waag.",
+      "to": "sell",
+      "any": true,
+      "if": "quest('dm_weight') == 20 or quest('dm_weight') == 30"
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('dm_prins_met')"
+    ]
+   },
+   "hub": {
+    "text": "\"My *favourite* customer,\" says Jeroen Prins. The daughter writes something down.",
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('dm_prins')"
+      ]
+     },
+     {
+      "text": "I know something about the weights in the Waag.",
+      "to": "sell",
+      "any": true,
+      "if": "quest('dm_weight') == 20 or quest('dm_weight') == 30"
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "mine": {
+    "text": "\"We only came seven years ago,\" says Prins. \"I asked that too, once. At the inn. It was full, and everybody was singing.\" He straightens a pocket. \"I've never heard a place go quiet so *politely*.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "sell": {
+    "text": "You don't say what it is. You say forty grams.\n\nHe doesn't smile; he's too good for that. \"Light?\" says Prins. \"Or heavy? No, don't tell me. Yes, do tell me. That's worth ninety tokens.\" He's already done it in his head: buy by the kilo in Wrackhafen, sell by the kilo here. The daughter has put down her pen.\n\n\"*Papa*,\" says Sanne.",
+    "options": [
+     {
+      "text": "Light. Ninety tokens.",
+      "to": "sold",
+      "any": true,
+      "do": [
+       "quest_set('dm_weight', 120)"
+      ]
+     },
+     {
+      "text": "Forget I said anything.",
+      "to": "nosell",
+      "any": true
+     }
+    ]
+   },
+   "sold": {
+    "text": "He counts it into your hand. He counts it very correctly.\n\n\"One year,\" says Jeroen Prins. \"After that somebody'll notice. But a year's a *long* time, when you buy flour.\" The girl has turned a page in her book. She writes a heading on it, and underlines it, twice, with the ruler. You can read it from here. It says: WHAT WE OWE.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('coin', 90)"
+    ]
+   },
+   "nosell": {
+    "text": "\"I've forgotten it already,\" says Prins. \"What was it?\"\n\n\"Forty grams,\" says Sanne, who hasn't. She gives you a look that one could nearly call approval.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "dm_sanne": {
+  "name": "Sanne Prins",
+  "portrait": "",
+  "start": [
+   {
+    "if": "quest('dm_weight') == 120",
+    "to": "cross"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "\"Seven times eighteen,\" says the girl, without looking up from her book, \"is a hundred and twenty-six. He'll ask it in a minute. He always does when there's somebody here. It's so that they'll think I'm *sweet*.\"",
+    "options": [
+     {
+      "text": "And aren't you?",
+      "to": "sweet",
+      "any": true
+     },
+     {
+      "text": "Three times sixty-seven?",
+      "to": "sum",
+      "any": true,
+      "if": "quest('dm_lantern') >= 10"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "sweet": {
+    "text": "\"I'm *expensive*,\" says Sanne.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "sum": {
+    "text": "\"Two hundred and one,\" says Sanne. She blots a line. \"Yes. I noticed that as well, when we first came. I was three. I told Papa. He said: *ssh*.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "cross": {
+    "text": "She doesn't look up. She's ruling lines. There are a good many of them already.\n\n\"It's for when I'm grown up,\" says Sanne. \"Then I'm going to go round with it, and pay it back. I've put you down as well.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "dm_bartel": {
+  "name": "Bartel Kuiper",
+  "portrait": "m_old",
+  "start": [
+   {
+    "if": "quest('dm_old_lady') == 100 or quest('dm_old_lady') == 110 or quest('dm_old_lady') == 120",
+    "to": "after"
+   },
+   {
+    "if": "quest('dm_old_lady') == 20",
+    "to": "well"
+   },
+   {
+    "if": "flag('dm_bart_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Hush,\" says Bartel Kuiper. He's lying on his stomach with his ear to the boards.\n\nYou hush. There's water. There's wood. And then, quite a long way down, something turns over, the way a person turns over in bed; and a little later the whole street rises by the width of a finger, and sinks.\n\n\"*That's* her,\" says Bartel.",
+    "options": [
+     {
+      "text": "What is?",
+      "to": "what",
+      "any": true
+     },
+     {
+      "text": "The wind?",
+      "to": "wind",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('dm_bart_met')"
+    ]
+   },
+   "wind": {
+    "text": "\"The *wind*,\" says Bartel Kuiper to the boards, as if they could both have a good laugh about that later.",
+    "options": [
+     {
+      "text": "Then what is it?",
+      "to": "what",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "what": {
+    "text": "\"The Old Lady. Catfish. She lives under us. When we move, she moves. Nine years I've been after her.\" He sits up, and there's a bit of pipe, and he holds up his hands to show you how big she is. He sees that it isn't enough. He looks round for something, and points at the boat next door.\n\n\"She's got my best hook. She's got my *second*-best hook. She's got a finger of mine, and then, because I was angry, she's got another finger.\"",
+    "options": [
+     {
+      "text": "Why do you still do it?",
+      "to": "why",
+      "any": true
+     },
+     {
+      "text": "How do you catch something like that?",
+      "to": "how",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "why": {
+    "text": "\"My wife asked that as well,\" says Bartel. He thinks for so long that the pipe goes out. \"Nine years ago we had a bad winter here. I wanted something to do at night, where you look down. And not across.\"\n\nHe doesn't say across to what.",
+    "options": [
+     {
+      "text": "How do you catch something like that?",
+      "to": "how",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "how": {
+    "text": "\"With two. One to hold, and one to have sense. I've always only had the one.\" He looks at your arms. \"There's a line down at the fish quay, at the far corner. Goose on it, a whole one. From nine in the evening till three she has a look at it. I can't do it any more by myself. Eight fingers.\n\nYou'd only have to sit there. And then, at some point, you wouldn't only have to sit there.\"",
+    "options": [
+     {
+      "text": "I'll sit with you.",
+      "to": "yes",
+      "any": true,
+      "if": "quest('dm_old_lady') == 0",
+      "do": [
+       "quest_set('dm_old_lady', 10)"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "yes": {
+    "text": "\"Don't smoke, don't whistle, don't strike at the small ones. If it goes quiet, if the *frogs* go quiet, that's her.\" He's ten years younger all at once. \"And if she looks at you: don't look away. It's bad manners.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('dm_old_lady') == 10",
+      "text": "\"From nine till three,\" says Bartel. \"Far corner of the fish quay. I've warmed the stool.\""
+     },
+     {
+      "text": "\"Hush,\" says Bartel Kuiper, and then, \"no, go on. That was only a boat.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "What lives down there?",
+      "to": "what",
+      "any": true,
+      "if": "quest('dm_old_lady') == 0"
+     },
+     {
+      "text": "I'll sit with you.",
+      "to": "yes",
+      "any": true,
+      "if": "quest('dm_old_lady') == 0",
+      "do": [
+       "quest_set('dm_old_lady', 10)"
+      ]
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "mine": {
+    "text": "He puts his ear back to the boards.\n\n\"She won't tell you either,\" says Bartel Kuiper.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "well": {
+    "text": "He was asleep. He'd have sworn that he was only blinking. Now he's standing in front of you in one boot, and there's light over the reeds, and the line's hanging down into the water, quite straight and quite light.\n\n\"Was she there?\" says Bartel. \"*Was she there?*\"",
+    "options": [
+     {
+      "text": "She was. She's got nine of your hooks in her lip. Had.",
+      "to": "truth",
+      "any": true,
+      "do": [
+       "quest_set('dm_old_lady', 100)"
+      ]
+     },
+     {
+      "text": "The line broke. I never saw her.",
+      "to": "lie",
+      "any": true,
+      "do": [
+       "quest_set('dm_old_lady', 110)"
+      ]
+     }
+    ]
+   },
+   "truth": {
+    "text": "You open your hand. Nine hooks. He knows every one of them. He touches the third, with the eye he bent over himself.\n\nYou tell him about the brass plate. You tell him that she came up, and laid her head on the boards, and waited.\n\n\"She could always have bitten through that,\" says Bartel Kuiper after a while. \"All these years. That line? *Any* time she liked.\" He sits down on the stool, in one boot, and looks at the water. He looks like somebody who's had a letter. \"She came for the company,\" he says. \"Well, I'll be damned. So did I.\"",
+    "options": [
+     {
+      "text": "[Give him the hooks.]",
+      "to": "truth2",
+      "any": true
+     },
+     {
+      "text": "[Keep one of them.]",
+      "to": "truth3",
+      "any": true
+     }
+    ]
+   },
+   "truth2": {
+    "text": "He keeps eight and gives you one back, in a twist of oilcloth, and with it everything he's got in his pocket. \"I shan't need the goose money any more. She can have a loaf. She'll be just as happy with a loaf.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('dm_hook')",
+     "give('coin', 70)"
+    ]
+   },
+   "truth3": {
+    "text": "\"Take the big one,\" says Bartel. \"It's the best hook in the Lowlands. It's been in the best fish.\" He turns out his pocket as well. \"That was for geese. She can have a loaf. She'll be just as happy with a loaf.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('dm_hook')",
+     "give('coin', 70)"
+    ]
+   },
+   "lie": {
+    "text": "You hold up the end of it. You've cut it on the slant, and frayed it a little with your thumb. It isn't bad.\n\nHe takes it, and looks at it for quite a time. He's been tying knots for sixty years. Then he looks at you.\n\n\"Broke,\" says Bartel Kuiper. \"Well, yes. They do.\" And he grins all over his face. \"Then she's still *there!* I'll need stronger line. I'll need two geese. Here, that's for the night. Come again in spring!\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('coin', 55)"
+    ]
+   },
+   "after": {
+    "text": [
+     {
+      "if": "quest('dm_old_lady') == 100",
+      "text": "He's sitting at the quay with his feet in the water and half a loaf beside him. Now and then he breaks a bit off. Now and then, without any wind, the street goes up by a finger's width.\n\n\"We don't talk,\" says Bartel. \"She's not one for talking.\""
+     },
+     {
+      "if": "quest('dm_old_lady') == 110",
+      "text": "\"Three geese,\" says Bartel Kuiper. \"And a chain. I've been *thinking*.\" He's never looked better."
+     },
+     {
+      "text": "He's got his ear to the boards. There's water. There's wood.\n\nYou wait with him. It takes you quite a time to understand that he's not listening *to* anything."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "dm_night": {
+  "name": "Bartel's line",
+  "portrait": "",
+  "start": [
+   {
+    "if": "quest('dm_old_lady') == 10 and (hour() >= 21 or hour() < 3)",
+    "to": "start"
+   },
+   {
+    "if": "quest('dm_old_lady') == 10",
+    "to": "day"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "A line as thick as a finger goes down between two boards, into something that isn't light. There's a bell tied to it. It's a cowbell.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "day": {
+    "text": "The line hangs straight down. She doesn't come by day. From nine in the evening till three, Bartel says.",
+    "options": [
+     {
+      "text": "[Wait till it's dark.]",
+      "to": "dusk",
+      "any": true,
+      "if": "hour() >= 3 and hour() < 21"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "dusk": {
+    "text": "You sit on the stool, and the quay empties. Somebody washes a board. In the middle of the town the lanterns go up, one by one, and you hear an old woman's voice, a long way off, saying numbers.",
+    "options": [
+     {
+      "text": "[Begin the watch.]",
+      "to": "start",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(maxi(0, (21 - hour()) * 60))"
+    ]
+   },
+   "start": {
+    "text": "Bartel is sitting beside you, with an axe and a bucket. He isn't going to shut an eye, he says. Ten minutes later he's snoring, very softly, in order not to frighten the fish.\n\nThe frogs are loud. About eleven the bell rings once. *Tonk.* The line twitches, this way and that way, in a hurry.",
+    "options": [
+     {
+      "text": "[Strike!]",
+      "to": "eel",
+      "any": true
+     },
+     {
+      "text": "[Leave it. That's a small one.]",
+      "to": "n2",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(120)"
+    ]
+   },
+   "eel": {
+    "text": "It's an eel. It's quite a respectable eel, and it's outraged. By the time you've got it into the bucket, everybody down there knows that somebody's sitting up here.\n\nYou wait. It gets colder. It takes another hour until the frogs have forgotten you.",
+    "options": [
+     {
+      "text": "[Wait.]",
+      "to": "n2",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('dm_eel')",
+     "pass_time(60)"
+    ]
+   },
+   "n2": {
+    "text": "Then the frogs stop.\n\nThey don't get quieter. They *stop*, all of them, as if somebody had shut a door. The line isn't moving. But the boards under you go up, by the width of a finger, and a hand, and lean a little, so that the bucket begins to slide. On the whole of Fish Street the lanterns are swinging. Nothing's splashing.\n\nSomething is lying under the quay with its back against it, and scratching itself.",
+    "options": [
+     {
+      "text": "[Sit quite still.]",
+      "to": "n3",
+      "any": true
+     },
+     {
+      "text": "[Hold the bucket, so that it doesn't tip over.]",
+      "to": "n3",
+      "any": true
+     },
+     {
+      "text": "[Wake Bartel.]",
+      "to": "wake",
+      "any": true
+     }
+    ]
+   },
+   "wake": {
+    "text": "You nudge him. He opens one eye. \"Only blinking,\" says Bartel Kuiper, loudly and clearly, and goes back to sleep.\n\nIt's gone. There's a hole in the water where it was, and the water's taking its time about filling it. And then the line goes tight.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "n3b",
+      "any": true
+     }
+    ]
+   },
+   "n3": {
+    "text": "It goes away. You feel it in your seat, like a cart going out of a yard.\n\nAnd then the bell falls into the water, and the line with it.",
+    "options": [
+     {
+      "text": "[Grab the line, and hold.]",
+      "to": "n4",
+      "any": true,
+      "skill": [
+       "survival",
+       35
+      ],
+      "fail": "slip"
+     },
+     {
+      "text": "[Plant your feet, and haul.]",
+      "to": "n4",
+      "any": true,
+      "skill": [
+       "melee",
+       40
+      ],
+      "fail": "slip"
+     },
+     {
+      "text": "[Let it run, and go along with it.]",
+      "to": "n4b",
+      "any": true
+     }
+    ]
+   },
+   "n3b": {
+    "text": "It hums like a wire.",
+    "options": [
+     {
+      "text": "[Plant your feet, and haul.]",
+      "to": "n4",
+      "any": true,
+      "skill": [
+       "melee",
+       40
+      ],
+      "fail": "slip"
+     },
+     {
+      "text": "[Let it run, and go along with it.]",
+      "to": "n4b",
+      "any": true
+     }
+    ]
+   },
+   "slip": {
+    "text": "It goes through your hands, and some of your hands goes along with it. Then there's a jerk, and it's lying on the boards, wet, and quite light. The hook's been licked clean. There isn't even any string left round the goose.\n\nBy the time your fingers have stopped bleeding it's getting light. \"Tomorrow,\" says Bartel, who was only blinking.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "hurt(6)",
+     "pass_time(240)"
+    ]
+   },
+   "n4": {
+    "text": "You hold. That is to say, you and the quay hold; you've got your feet against a post. It's not a fight. It's more like having a *house* on a lead, and the house would like to go over there, and has got all night.\n\nAnd then it turns round, and comes back.",
+    "options": [
+     {
+      "text": "[Wait.]",
+      "to": "up",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(60)"
+    ]
+   },
+   "n4b": {
+    "text": "You walk. Down the quay, along the edge, twice round the smoker. She pulls a bit; you pull a bit. After half an hour you've got the curious feeling that it's *you* who's being taken for a walk.\n\nAnd then she turns round, and comes back.",
+    "options": [
+     {
+      "text": "[Wait.]",
+      "to": "up",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(60)"
+    ]
+   },
+   "up": {
+    "text": "She lays her head on the boards.\n\nIt's as wide as a door. It's grey, and freckled, and there's a little garden growing on it. The barbels feel about, over your boots, over the axe, over the sleeping man's hand, very tenderly. The eye's the size of a saucer, and has a lantern in it. No, that's yours.\n\nIn her lower lip there are nine hooks in a row, like a row of medals. And through the back fin, on a brass ring, runs a plate. You have to wipe it. ARTIS AQUARIUM AMSTERDAM, it says. NO. 1. PLEASE DO NOT TAP ON THE GLASS.\n\nShe's waiting. The axe is there. It would be one blow.",
+    "options": [
+     {
+      "text": "[Take the hooks out. One after the other.]",
+      "to": "hooks",
+      "any": true
+     },
+     {
+      "text": "[Cut the line, close to the lip.]",
+      "to": "cut",
+      "any": true
+     },
+     {
+      "text": "[The axe.]",
+      "to": "axe",
+      "any": true
+     }
+    ]
+   },
+   "hooks": {
+    "text": "It takes until it's nearly light. You talk to her while you're doing it; you couldn't say what about. At the sixth she shivers, along her whole length, and you feel it in the street. She holds still again.\n\nWhen the last one's out, she stays there a moment longer. Then there's nobody there, only a great deal of water, closing.",
+    "options": [
+     {
+      "text": "[Wake Bartel.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(120)",
+     "set_flag('dm_hooks')",
+     "quest_set('dm_old_lady', 20)"
+    ]
+   },
+   "cut": {
+    "text": "The line falls off her like a hair. She doesn't go at once. She feels you over once more, boots, knees, face. It's like being read by somebody blind.\n\nThen there's nobody there, only a great deal of water, closing. You find that you've got the hooks in your hand, all nine. They must have been looser than they looked.",
+    "options": [
+     {
+      "text": "[Wake Bartel.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(60)",
+     "set_flag('dm_hooks')",
+     "quest_set('dm_old_lady', 20)"
+    ]
+   },
+   "axe": {
+    "text": "It is one blow.\n\nShe doesn't thrash about. That's what you remember afterwards. The lanterns swing all the way up the street, and then they hang still; and they hang stiller than they've ever hung.\n\nIt takes twenty-two people and a winch. They dance. Klaas smokes for three nights. Everybody in this town has as much as he can eat, for the first time since anyone can remember, and they carry you round the Ring on a door.\n\nBartel Kuiper has got her tail fin; it's taller than he is. He's holding it very carefully. \"Nine years,\" he says. And some time later, when they're singing: \"What do I do *now?*\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(360)",
+     "set_flag('dm_lady_dead')",
+     "give('dm_catfish', 5)",
+     "give('coin', 120)",
+     "quest_set('dm_old_lady', 120)"
+    ]
+   }
+  }
+ },
+ "dm_teun": {
+  "name": "Old Teun",
+  "portrait": "m_old",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "flag('dm_lady_dead')",
+      "text": "He licks the lead. He lets it down again, and takes it up again, and licks it.\n\n\"Mud,\" says Old Teun. \"Only mud.\" He looks at you with his pale eyes. \"I've never had to *think* before. I only used to ask her.\""
+     },
+     {
+      "text": "He's sitting over a hole in his own floor. The lead goes down, and comes up with something grey on it, and he puts that in his mouth and moves it round, like other people with wine.\n\n\"Clay,\" says Old Teun. \"With a bit of church.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Where does the town go next?",
+      "to": "next",
+      "any": true
+     },
+     {
+      "text": "How do you know where to go?",
+      "to": "how",
+      "any": true
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20 and not flag('dm_ask_teun')",
+      "do": [
+       "set_flag('dm_ask_teun')",
+       "add_num('dm_asked', 1)",
+       "only(num('dm_asked') >= 3 and quest('dm_lantern') == 20, \"quest_set('dm_lantern', 30)\")"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "next": {
+    "text": [
+     {
+      "if": "drift_next() == 0",
+      "text": "\"The mill,\" says Teun. \"Down in the south-west, in Kinder Polder. It's got a good bottom. You can hear it creaking before you see it.\""
+     },
+     {
+      "if": "drift_next() == 1",
+      "text": "\"The ribs,\" says Teun. \"The big glasshouse in the Westland. Only there's no glass any more. Tomatoes as big as your head, and don't ask what they were planted in.\""
+     },
+     {
+      "text": "\"The steeple,\" says Teun. \"Up north, at Giethoorn, where the church has gone to sleep. The clock says twenty past four. It's always been right twice a day, that's more than you can say for most.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "And when?",
+      "to": "when",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "when": {
+    "text": [
+     {
+      "if": "drift_days() <= 0",
+      "text": "\"Tonight,\" says Teun. \"At four. Can't you feel it? They're all standing on one leg already.\""
+     },
+     {
+      "if": "drift_days() == 1",
+      "text": "\"The night after this one. At four.\""
+     },
+     {
+      "text": "He counts on his fingers. \"A few more sleeps. Every sixth night, at four. If you're still asleep on board at that point, don't be frightened. It'll only be somewhere else.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "how": {
+    "text": [
+     {
+      "if": "flag('dm_lady_dead')",
+      "text": "\"I followed *her*,\" says Teun. \"She roots about down there, and where she's rooted, the eels come, and where the eels are, there's a market. They all thought that it was me. I let them think it.\" He winds up the line. \"Well. We'll just go round in a circle, now. Nobody'll notice, for a year or two.\""
+     },
+     {
+      "text": "\"I follow the Old Lady,\" says Teun. He says it quite openly; probably nobody's ever asked. \"She roots about down there. And where she's rooted, the eels come. She lies under the boat, here, see?\" He knocks on the floor. Somebody knocks back. \"She likes it if you knock.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "mine": {
+    "text": "\"Sand,\" says Teun. \"At the steeple it's sand. At the mill it's clay. At the ribs there are panes, you have to be careful.\" He holds the lead in his hand and doesn't let it down. \"When we lay at the ribs that winter, the mud tasted of soap. She'd been washing. Her whole washing was still in it. I said, we'll have to go somewhere else. We can't lie here.\" His lips are trembling. \"We come by every eighteen days,\" says Old Teun. \"It's nearly gone.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "dm_lambert": {
+  "name": "Lambert Vos",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "if": "quest('dm_letter') >= 100",
+    "to": "after"
+   },
+   {
+    "if": "quest('dm_letter') > 0",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A man in a postman's cap is sitting where the road stops, with a bag on his knees, and is looking at the first plank.\n\n\"It was at the mill,\" he says. \"I *walked* to the mill. There was a duck. I asked the duck. Then I walked to Giethoorn, and there was a board there, with a peg, and wet rope. *Wet*. I'd missed them by a day.\" He laughs, a bit too long. \"One day! Every time! And today I come round the corner, and there it is. The whole town. And do you know what there is in between?\"",
+    "options": [
+     {
+      "text": "Water.",
+      "to": "water",
+      "any": true
+     },
+     {
+      "text": "A plank?",
+      "to": "water",
+      "any": true
+     }
+    ]
+   },
+   "water": {
+    "text": "\"*Water*,\" says Lambert Vos. \"Nobody told me that. Free Cities Post, Route Nine, it said, *flat, no dogs.*\" He holds the bag tighter. \"I can't swim. It *moves*. I've tried it twice, and then I was lying on my stomach. Five letters! I've had them for a hundred and forty days. I've carried them past this town four times.\"",
+    "options": [
+     {
+      "text": "Give them to me. I'll take them round.",
+      "to": "take",
+      "any": true,
+      "do": [
+       "quest_set('dm_letter', 10)",
+       "give('dm_let1')",
+       "give('dm_let2')",
+       "give('dm_let3')",
+       "give('dm_let4')",
+       "give('dm_let5')"
+      ]
+     },
+     {
+      "text": "You should learn to swim.",
+      "to": "swim",
+      "any": true
+     }
+    ]
+   },
+   "swim": {
+    "text": "\"I should learn to *bake*,\" says Lambert Vos.",
+    "options": [
+     {
+      "text": "Give me the letters. I'll take them round.",
+      "to": "take",
+      "any": true,
+      "do": [
+       "quest_set('dm_letter', 10)",
+       "give('dm_let1')",
+       "give('dm_let2')",
+       "give('dm_let3')",
+       "give('dm_let4')",
+       "give('dm_let5')"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "take": {
+    "text": "He doesn't simply hand them over. You have to raise your right hand, and say that you won't read them, won't bend them, and won't get them wet. He gets stuck at the last one.\n\n\"The harbour office. Somebody called Truus. The parson, that's the one with *God* on it. A Mr IJzer, who *used to be called something else*, it really does say that. And a family called Brandsma.\" He counts them into your hand as if they were his teeth. \"I'll wait here. I won't move. It's the only thing here that doesn't.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('dm_letter') == 30",
+      "text": "He's got up before you've even said anything. \"All of them?\" says Lambert Vos."
+     },
+     {
+      "if": "quest('dm_letter') == 20",
+      "text": "\"Four!\" He makes four ticks. The pencil stops at the fifth line. \"And Brandsma?\""
+     },
+     {
+      "text": "\"How many?\" says Lambert Vos. He's drawn a table, with a column for each letter, and one for *remarks*."
+     }
+    ],
+    "options": [
+     {
+      "text": "All of them. The Brandsmas have got theirs as well.",
+      "to": "done",
+      "any": true,
+      "if": "quest('dm_letter') == 30"
+     },
+     {
+      "text": "Nobody there wants the one for the Brandsmas.",
+      "to": "brandsma",
+      "any": true,
+      "if": "quest('dm_letter') == 20 and quest('dm_lantern') < 30"
+     },
+     {
+      "text": "The Brandsmas were cut loose. Nine winters ago.",
+      "to": "truth",
+      "any": true,
+      "if": "quest('dm_letter') == 20 and quest('dm_lantern') >= 30"
+     },
+     {
+      "text": "The boards behind you say when it leaves.",
+      "to": "boards",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "brandsma": {
+    "text": "\"But it's *addressed*,\" says Lambert. \"Number one hundred and seventeen. Look, somebody's put the seven with a bar, so that there won't be any mistake. It can't be that *nobody* knows them. Somebody always knows somebody.\"",
+    "options": [
+     {
+      "text": "I'll go on asking.",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "Take it back. Address unknown.",
+      "to": "back",
+      "any": true,
+      "do": [
+       "only(has_item('dm_let5'), \"take('dm_let5')\")",
+       "quest_set('dm_letter', 110)"
+      ]
+     }
+    ]
+   },
+   "truth": {
+    "text": "He listens to it with his cap in his hand.\n\n\"But then it was on time,\" says Lambert Vos slowly. He looks at the postmark. \"It's from *afterwards*. They'd already... and somebody was still writing to them.\" He turns it over, as if there might be something on the back. \"There isn't a stamp for that.\"",
+    "options": [
+     {
+      "text": "One of them's alive. I'll take it to her.",
+      "to": "end",
+      "any": true,
+      "if": "not flag('dm_wiet_gone')"
+     },
+     {
+      "text": "Take it back. Write that they've gone.",
+      "to": "back",
+      "any": true,
+      "do": [
+       "only(has_item('dm_let5'), \"take('dm_let5')\")",
+       "quest_set('dm_letter', 110)"
+      ]
+     }
+    ]
+   },
+   "back": {
+    "text": "He has a stamp for it after all. ADDRESSEE UNKNOWN. He breathes on it, and holds it over the envelope, and then he doesn't press.\n\n\"I'll take it with me like that,\" says Lambert Vos. \"Perhaps I'll meet one of them. You'd be surprised whom you meet, on foot.\" He pays you for four.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('coin', 48)"
+    ]
+   },
+   "done": {
+    "text": "\"All *five!*\" He makes the last tick. He makes it so hard that the pencil breaks. \"Eight years it was on its way! Eight years, and it got there! Do you know what they say about the post? They say it's *slow*.\" His eyes are wet. He puts the cap on straight.\n\n\"Is there an answer?\"\n\n\"She's thinking about it,\" you say.\n\n\"Then I'll wait,\" says Lambert Vos, and sits down again. He looks at the plank, and the plank looks at him. \"Perhaps I'll practise a bit.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('dm_letter', 100)",
+     "give('coin', 90)",
+     "give('dm_cap')"
+    ]
+   },
+   "boards": {
+    "text": "He turns round. There's a black board there, with three names and a red peg. WE LEAVE AT FOUR, it says. WE DO NOT WAIT.\n\n\"I thought that was *advertising*,\" says Lambert Vos.\n\nYou explain it to him. Six days, three places, always in the same order, at four in the morning. He writes it down on the inside of his cap. \"Where a letter goes is between the letter and me,\" he says. \"If the tax people ask me, I've only seen a duck.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "xp(40)",
+     "set_flag('dm_post_knows')"
+    ]
+   },
+   "after": {
+    "text": [
+     {
+      "if": "quest('dm_letter') == 100",
+      "text": "He's standing on the plank. He's standing right at the front of it, with both arms out, and the plank is forty centimetres above dry land.\n\n\"Don't talk to me!\" cries Lambert Vos. \"I'm on *board!*\""
+     },
+     {
+      "text": "\"I'll be off in a minute,\" says Lambert Vos. He's been saying that for some time. \"I only want to see it leave. I've never seen that. I've always only seen the duck.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "The boards behind you say when it leaves.",
+      "to": "boards",
+      "any": true,
+      "if": "not flag('dm_post_knows')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "dm_ruud": {
+  "name": "Ruud IJzer",
+  "portrait": "m_raider",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "There are harpoons on the wall, sorted by what they're for, and at the far end a few things that aren't for fish. Ruud IJzer stands with his back to the stove, so that he can see the door.\n\n\"The pointed end goes away from you,\" he says. \"Everything else I'll explain when you've paid.\"",
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('dm_ruud')"
+      ]
+     },
+     {
+      "text": "I've a letter for you. For whoever you used to be.",
+      "to": "letter",
+      "any": true,
+      "if": "has_item('dm_let4')"
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "letter": {
+    "text": "He doesn't take it. He looks at it as it lies there, the way you'd look at something on a beach.\n\n\"How did they find me?\" says Ruud. Then he turns it round with one finger, and sees the writing, and it's large, and goes downhill. He sits down.\n\nHe reads it standing up again, by the stove, with his back to you. It isn't long. It takes him a good while.\n\n\"She can write,\" says Ruud IJzer. \"She's *seven*.\" He folds it so small that it would go into a cartridge. \"You didn't see that I can't see properly. It's the smoke.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('dm_let4')",
+     "set_flag('dm_l4')",
+     "add_num('dm_letters', 1)",
+     "xp(25)",
+     "only(num('dm_letters') >= 4 and quest('dm_letter') == 10, \"quest_set('dm_letter', 20)\")",
+     "only(quest('dm_letter') == 20 and flag('dm_l5'), \"quest_set('dm_letter', 30)\")"
+    ]
+   },
+   "mine": {
+    "text": "\"I don't ask people what used to be,\" says Ruud. \"They don't ask me. That's the whole beauty of it here.\" He tests an edge with his thumb. \"But I'll tell you one thing. I've lived with real swine. And they never said *good morning* so much.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "dm_klaas": {
+  "name": "Klaas Rook",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "flag('dm_lady_dead')",
+      "text": "\"Three nights,\" says Klaas Rook. \"Alder, all of it. I've got no wood left, and everybody's got a full stomach. And do you know what it tastes of? *Old.* It tastes as if it'd known somebody.\""
+     },
+     {
+      "text": "Smoke comes out of the barrel, and out of his jersey. \"Three hours,\" says Klaas Rook. \"Then they're gold. If you take them out earlier, they're only *fish*.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('dm_klaas')"
+      ]
+     },
+     {
+      "text": "What's the secret?",
+      "to": "secret",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "secret": {
+    "text": "\"You mustn't look,\" says Klaas. \"Everybody looks. They lift the lid and look, and then they wonder. You've got to sit beside it with your hands on your knees, and *trust* it.\" He sits beside it with his hands on his knees. \"That's why there are so few of us.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "mine": {
+    "text": "\"They used to bring me their eels,\" says Klaas Rook. \"I had eleven of theirs in the barrel, that night. They were just right, next morning.\" He looks at his hands. \"Nobody came to fetch them.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "dm_marijke": {
+  "name": "Marijke Visser",
+  "portrait": "f_merchant",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "flag('dm_marij_met')",
+      "text": "\"Sit down. It tilts a bit on that side, then you needn't hold the mug.\""
+     },
+     {
+      "text": "The Wayfarer was a ferry once, and it still has benches for sixty people who all want to look forward. Marijke Visser comes down the aisle with nine mugs in one hand.\n\n\"New! Sit down! Soup, bunk, or news?\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Soup.",
+      "to": "soup",
+      "any": true,
+      "cost": 7
+     },
+     {
+      "text": "A bunk for the night.",
+      "to": "bunk",
+      "any": true,
+      "cost": 14
+     },
+     {
+      "text": "News.",
+      "to": "news",
+      "any": true
+     },
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('dm_marijke')"
+      ]
+     },
+     {
+      "text": "Is that the bread?",
+      "to": "bread",
+      "any": true,
+      "if": "quest('dm_weight') < 100",
+      "once": true
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('dm_marij_met')"
+    ]
+   },
+   "soup": {
+    "text": "It's grey, and there's something in it that looks back. It's hot, and it's good, and in the second half you stop asking yourself questions. \"It's always the same soup,\" says Marijke proudly. \"I've never let it go out. There's some in there from my mother's day.\"",
+    "options": [
+     {
+      "text": "[Eat up.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "feed(70)",
+     "quench(25)"
+    ]
+   },
+   "bunk": {
+    "text": "\"Upstairs, in the wheelhouse. You lie on the charts. If it's four o'clock and everything starts to move, turn over.\"\n\nThe boat rocks you as if it had been waiting for somebody to rock. Through the round window you can see the Count, all sixty-seven, and you begin to count them, and you get as far as twenty.",
+    "options": [
+     {
+      "text": "[Get up.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "rest(8)",
+     "heal(18)"
+    ]
+   },
+   "news": {
+    "text": "She sets down a mug without your having asked for one. \"{rumour}\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "quench(15)",
+     "rumour()"
+    ]
+   },
+   "bread": {
+    "text": "She holds up a roll between two fingers. It's a shy sort of roll.\n\n\"Twenty-six out of ten kilos of flour. Always. My mother too. And now it's twenty-five, and I've *counted*.\" She drops it back into the basket. \"Talk to Geertje, at No. 34. She says it's the brass. I say it's the mill. But I don't like to say it aloud, Cornelis comes here for his soup.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "mine": {
+    "text": "It's really loud in here. And then it isn't.\n\n\"More soup?\" says Marijke Visser. She says it to you, and looks at the others, and it gets loud again, a bit at a time, like a stove that somebody's blown into.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "dm_lieve": {
+  "name": "Lieve",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "She has an accordion on her knees with four keys missing. It looks as though it were grinning.\n\n\"Three tokens a song,\" says Lieve. \"Five, and I stop.\"",
+    "options": [
+     {
+      "text": "A song, please.",
+      "to": "song1",
+      "any": true,
+      "cost": 3
+     },
+     {
+      "text": "Something cheerful.",
+      "to": "song2",
+      "any": true,
+      "cost": 3
+     },
+     {
+      "text": "The one about the Goede Hoop.",
+      "to": "song3",
+      "any": true,
+      "if": "quest('dm_lantern') >= 30"
+     },
+     {
+      "text": "Stop, please.",
+      "to": "stop",
+      "any": true,
+      "cost": 5
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "song1": {
+    "text": "It's about a man who loves a woman on the next boat, and every night they're tied up so that he's further away. It has eleven verses. In the last one the rope breaks, and they drift together, and then it turns out that he snores.\n\nThere's a gap in the chorus where the high F used to be. Everybody in the town sings the gap as well.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "song2": {
+    "text": "It's the same one. She plays it faster.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "song3": {
+    "text": [
+     {
+      "if": "(quest('dm_lantern') == 100 or quest('dm_lantern') == 105)",
+      "text": "\"I didn't dare to,\" says Lieve. \"I've had it ready for nine years.\" She has to look for the beginning.\n\nIt's quite short. There are only names in it. Five of them, and then a hundred and ninety-nine more, in the order in which they're moored; and in the place where there always used to be a gap in the chorus, there's now a name. It fits exactly.\n\nAt the next table nobody's drinking."
+     },
+     {
+      "text": "The accordion breathes out. It makes a noise like somebody who's been caught at something.\n\n\"There isn't one,\" says Lieve. \"Who told you there was one?\" And then, when you're already at the door: \"It hasn't got any words. Only the tune. I play it when nobody's here.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "stop": {
+    "text": "She stops. She puts the coins in her shoe. \"Most people pay for that,\" says Lieve. \"I live very well on it.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "dm_kids": {
+  "name": "Boat children",
+  "portrait": "",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "They've got corks on strings round their necks, and wet feet, and they look you up and down.\n\n\"Can you jump?\" asks the boy.",
+    "options": [
+     {
+      "text": "Where to?",
+      "to": "jump",
+      "any": true
+     },
+     {
+      "text": "What's the cork for?",
+      "to": "cork",
+      "any": true
+     },
+     {
+      "text": "Is there a boat here without a number?",
+      "to": "boat",
+      "any": true,
+      "if": "quest('dm_lantern') >= 10 and quest('dm_lantern') < 40"
+     },
+     {
+      "text": "Have you seen the Old Lady?",
+      "to": "lady",
+      "any": true,
+      "if": "not flag('dm_lady_dead')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "cork": {
+    "text": "\"So that we float,\" says the girl. \"Until somebody comes.\" It clearly hasn't worried her up to now how long that might be. \"When you're ten, you have to give it back. Then you have to float by yourself.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "jump": {
+    "text": "The gap's a metre and a bit. They do it backwards. They do it with their eyes shut. Then they look at you, all of them, with the cruelty of experts.",
+    "options": [
+     {
+      "text": "[Jump.]",
+      "to": "jumped",
+      "any": true,
+      "skill": [
+       "survival",
+       20
+      ],
+      "fail": "wet"
+     },
+     {
+      "text": "I'm too heavy for that.",
+      "to": "heavy",
+      "any": true
+     }
+    ]
+   },
+   "jumped": {
+    "text": "You land with both feet on the far side. It's very quiet.\n\n\"All *right*,\" says the boy. \"For somebody from land.\" The girl spits over the edge, and that seems to mean something.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(not flag('dm_jumped'), 'xp(20)')",
+     "set_flag('dm_jumped')"
+    ]
+   },
+   "wet": {
+    "text": "You land with *one* foot on the far side.\n\nThey fish you out with a boathook. They've got practice at it. Nobody laughs. They wait with that until you're round the corner.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('dm_fell_in')"
+    ]
+   },
+   "heavy": {
+    "text": "\"Everybody from land says that,\" says the girl. \"It's because you eat standing up.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "boat": {
+    "text": "They look at each other.\n\n\"There's one where the number's *wrong*,\" says the girl. \"Next to the gap. It says 118, but the Dekkers were 118, and they're 202 now. And at night, if you hold a light right against it, from the side, there's writing under it. Yellow.\"\n\n\"We're not allowed to go there,\" says the boy.\n\n\"We're not allowed to *say* it,\" says the girl. \"Going there is all right.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('dm_kids_told')"
+    ]
+   },
+   "lady": {
+    "text": "\"I've seen her *eye*,\" says the boy. \"It's as big as this.\" He shows you. \"She looked at me, and then she looked at my cork. And then she pushed our raft back. To the steps.\" He thinks. \"I said thank you. You have to.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "dm_watch": {
+  "name": "Ropeman",
+  "portrait": "m_soldier",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "quest('dm_lantern') == 130",
+      "text": "\"I was there,\" says the ropeman. \"I was twenty steps away. I'd just looked at it. Left over right.\" He's holding the axe with both hands. \"It's been tarred over. You can't see it any more.\""
+     },
+     {
+      "if": "quest('dm_lantern') == 120",
+      "text": "\"We did what we were told,\" says the ropeman. He's looking at the blade. \"One blow. He's taught us that, that it's got to be one.\""
+     },
+     {
+      "if": "night()",
+      "text": "The lantern goes up, and looks at you, and goes down again. \"All tight,\" says the ropeman. \"Don't fall in. I'd have to take my boots off.\""
+     },
+     {
+      "text": "\"Four hundred and eleven knots,\" says the ropeman. \"Every night. And then my wife asks me to tie her shoes.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "What's the axe for?",
+      "to": "axe",
+      "any": true
+     },
+     {
+      "text": "When does the town leave?",
+      "to": "when",
+      "any": true
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "axe": {
+    "text": "\"Fire. If one's burning, it's got to go, or they all go. You've got about a minute.\" He turns it a bit, and the light runs along it. \"It's only for fire. It was only ever for fire.\" He's said that one time too many, and knows it.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "when": {
+    "text": [
+     {
+      "if": "drift_days() <= 0",
+      "text": "\"Tonight. At four. You'll hear the whistle, and then about two hundred people swearing.\""
+     },
+     {
+      "if": "drift_days() == 1",
+      "text": "\"Tomorrow night, at four.\""
+     },
+     {
+      "text": "\"Every sixth day, at four in the morning. There's a few days yet.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "mine": {
+    "text": "\"That's not on my round,\" says the ropeman, fast.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "dm_folk": {
+  "name": "Boat dweller",
+  "portrait": "",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "(quest('dm_lantern') == 100 or quest('dm_lantern') == 105)",
+      "text": "\"Two hundred and one,\" says the boat dweller, by way of good morning. People seem to do that at present. It's said a little shyly, as if it were a word in another language."
+     },
+     {
+      "if": "quest('dm_lantern') == 130",
+      "text": "\"We came back,\" says the boat dweller. \"Most of us. I've tied up with three ropes. I'd never have thought that I'd lie awake because it's *quiet*.\""
+     },
+     {
+      "if": "flag('dm_lady_dead')",
+      "text": "\"Catfish,\" says the boat dweller. \"Fried, boiled, soused. I'm not complaining. My youngest asked whether we could have something else.\""
+     },
+     {
+      "text": "\"Morning. Mind the gap,\" says the boat dweller. There isn't a gap here. They simply say it."
+     }
+    ],
+    "options": [
+     {
+      "text": "Which way is what?",
+      "to": "way",
+      "any": true
+     },
+     {
+      "text": "What's it like, living on the water?",
+      "to": "live",
+      "any": true
+     },
+     {
+      "text": "Heard anything?",
+      "to": "news",
+      "any": true
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "way": {
+    "text": "\"The Ring, that's here: scales, market, the Count, harbour office, the inn. Long Street goes off to both sides, chapel in the west, fish in the east. Fish Street goes down to the quay, where it smells. And right at the back there's Last Street. Nobody goes there. I mean, people live there. But nobody *goes* there.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "live": {
+    "text": "\"You never have to cut the grass,\" says the boat dweller. \"And if you can't stand your neighbour, you ask Alida, and then you've got a different one on Thursday. My parents lived on land. They had the same neighbour for forty years. They must have been saints.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "news": {
+    "text": "\"{rumour}\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "rumour()"
+    ]
+   },
+   "mine": {
+    "text": "You've never seen anybody remember so suddenly that there's something on the stove.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "dm_king": {
+  "name": "The big knot",
+  "portrait": "",
+  "start": [
+   {
+    "if": "quest('dm_lantern') == 130",
+    "to": "done"
+   },
+   {
+    "if": "flag('dm_wiet_axe') and quest('dm_lantern') == 40 and (hour() >= 22 or hour() < 4)",
+    "to": "night"
+   },
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "look": {
+    "text": "A hawser as thick as a thigh, in eights round two posts. Here the gangway meets the Ring, and all three streets hang on it. Every night somebody comes by with a lantern and puts his hand on it, as one puts a hand on a horse.",
+    "options": [
+     {
+      "text": "[Wait for the night.]",
+      "to": "wait",
+      "any": true,
+      "if": "flag('dm_wiet_axe') and quest('dm_lantern') == 40 and hour() >= 4 and hour() < 22"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "You sit on the edge with your feet over the water. People greet you. One of them brings you soup.",
+    "options": [
+     {
+      "text": "[It's ten o'clock.]",
+      "to": "night",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(maxi(0, (22 - hour()) * 60))"
+    ]
+   },
+   "done": {
+    "text": "It's new. The old one's been tarred over and put away somewhere where nobody has to look at it. Left over right.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "night": {
+    "text": "The man with the lantern has gone by. He's put his hand on it. In the middle of the town the Count is burning, all sixty-seven, and there's wind from the north-west.\n\nShe's standing in the shadow of the arch of a boat, and she's so quiet that you've been standing beside her for some time. She holds the axe out to you, and doesn't quite let go of it.\n\n\"You could still say something,\" says Wietske Brandsma.",
+    "options": [
+     {
+      "text": "[One blow.]",
+      "to": "cut",
+      "any": true,
+      "do": [
+       "quest_set('dm_lantern', 130)"
+      ]
+     },
+     {
+      "text": "Your father called their names. And you?",
+      "to": "no",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "no": {
+    "text": "She doesn't say anything for a long time. Somewhere a child coughs, and a light goes on, and somebody says *ssh, ssh*. It goes out again.\n\n\"Damn you,\" says Wietske. She lowers the axe. \"Then find me something else. But find it *soon*.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('dm_wiet_axe', False)"
+    ]
+   },
+   "cut": {
+    "text": "It says *tock*. It's not loud.\n\nAt first nothing happens, for quite a long time. Then there's a strip of black water between the Ring and the gangway, and it's as wide as a hand, and then as wide as a bed. The streets open like a fist. Somebody shouts. Lights go on. And then they start to call, from boat to boat, the names, the numbers; and it gets fainter, and it comes from every side, and some of it comes from very far out.\n\nShe stands beside you, and you can see her lips moving. She's calling too. She isn't making any sound.\n\nIn the middle of it all the Count is burning. And an old woman's voice shouts out numbers, one after the other, the whole night, until it's light.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "pass_time(480)"
+    ]
+   }
+  }
+ },
+ "dm_paint": {
+  "name": "No. 118, the Lange Adem",
+  "portrait": "",
+  "start": [
+   {
+    "if": "(quest('dm_lantern') == 100 or quest('dm_lantern') == 105)",
+    "to": "bare"
+   },
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "look": {
+    "text": [
+     {
+      "if": "quest('dm_lantern') >= 20 and quest('dm_lantern') < 50",
+      "text": "Grey paint, thick, and put on by somebody who was in a hurry. THE LANGE ADEM, it says. The long breath.\n\nYou look at it from the side, with the light along the wall. There's another name underneath. It stands up out of the paint by the thickness of a hair, and once you've seen it you can't not see it. GOEDE HOOP. And beside it, much smaller, at the height of a six-year-old, somebody has scratched a boat with five people in it."
+     },
+     {
+      "text": "Grey paint, thick, and put on by somebody who was in a hurry. THE LANGE ADEM, it says. The long breath."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Lay your hand on it.]",
+      "to": "hand",
+      "any": true,
+      "if": "quest('dm_lantern') == 30 or quest('dm_lantern') == 20"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hand": {
+    "text": "It's warm from the stove on the inside. You can hear somebody humming in there.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('dm_saw_paint')",
+     "only(quest('dm_lantern') == 30, \"quest_set('dm_lantern', 40)\")"
+    ]
+   },
+   "bare": {
+    "text": "GOEDE HOOP, in yellow, on what was once the green of a door factory. The grey's in flakes on the boards. The boat with the five people in it has been left exactly as it was. Somebody has drawn a lantern over it.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "dm_board": {
+  "name": "Board",
+  "portrait": "",
+  "start": [
+   {
+    "to": "read"
+   }
+  ],
+  "nodes": {
+   "read": {
+    "text": [
+     {
+      "if": "drift_at() == 0",
+      "text": "WE ARE AT, it says, and then three names, one below the other: THE MILL. THE RIBS. THE STEEPLE. The red peg is beside THE MILL.\n\nUnderneath, in chalk that has been wiped off and written again for years: EVERY SIXTH NIGHT, AT FOUR. WE DO NOT WAIT. WE HAVE WAITED."
+     },
+     {
+      "if": "drift_at() == 1",
+      "text": "WE ARE AT, it says, and then three names, one below the other: THE MILL. THE RIBS. THE STEEPLE. The red peg is beside THE RIBS.\n\nUnderneath, in chalk that has been wiped off and written again for years: EVERY SIXTH NIGHT, AT FOUR. WE DO NOT WAIT. WE HAVE WAITED."
+     },
+     {
+      "text": "WE ARE AT, it says, and then three names, one below the other: THE MILL. THE RIBS. THE STEEPLE. The red peg is beside THE STEEPLE.\n\nUnderneath, in chalk that has been wiped off and written again for years: EVERY SIXTH NIGHT, AT FOUR. WE DO NOT WAIT. WE HAVE WAITED."
+     }
+    ],
+    "options": [
+     {
+      "text": "[How long is it still?]",
+      "to": "left",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "left": {
+    "text": [
+     {
+      "if": "drift_days() <= 0",
+      "text": "Somebody has made strokes in the corner, for the days. There are six of them, and the sixth is from this morning. Tonight, then."
+     },
+     {
+      "if": "drift_days() == 1",
+      "text": "Somebody has made strokes in the corner, for the days. There are five. Tomorrow night."
+     },
+     {
+      "text": "Somebody has made strokes in the corner, for the days. There are fewer than five of them. There's time."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ }
+}
