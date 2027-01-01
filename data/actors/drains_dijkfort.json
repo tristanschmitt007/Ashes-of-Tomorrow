@@ -1,0 +1,283 @@
+{
+ "wc_hille": {
+  "name": "Hille",
+  "sprite": "tp_villager_f",
+  "tint": "#a0a8a8",
+  "portrait": "f_villager",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 50,
+   "melee": 45
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wc_hille",
+  "desc": "She had a barge once. Now she's got the calves of a racehorse, and she's tapping her heel even while she's sitting still.",
+  "barks": [
+   "Forty. Forty. Forty.",
+   "Four hours off. That's three hours fifty till you hear it again.",
+   {
+    "if": "flag('wc_pump')",
+    "text": "D'you hear that? It's doing it by *itself*."
+   },
+   "Amsterdam's under water, they say. I've been there and back twice."
+  ]
+ },
+ "wc_ruurd": {
+  "name": "Ruurd Tas",
+  "sprite": "tp_soldier",
+  "tint": "#8c9490",
+  "portrait": "m_old",
+  "level": 6,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 60,
+   "melee": 55
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wc_ruurd",
+  "desc": "Overseer of the engine. He's got a pipe that isn't lit and eyes like somebody who sleeps with one ear open.",
+  "barks": [
+   "Tock. Tock. Tock.",
+   "You'll not repeat what you've seen down here. Up there we call it the engine.",
+   {
+    "if": "flag('wc_pump')",
+    "text": "I keep waking up because it *doesn't* stop."
+   }
+  ]
+ },
+ "wc_guard": {
+  "name": "Casemate guard",
+  "sprite": "tp_soldier",
+  "tint": "#98a09c",
+  "portrait": "m_villager",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 50
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wc_folk",
+  "desc": "He's moving his lips. He's counting as well. It gets into you.",
+  "barks": [
+   "Thirty-nine... forty.",
+   "I've got nothing against them. It's only that somebody's got to.",
+   "Mind your feet. It's always wet, just there."
+  ]
+ },
+ "wc_t0": {
+  "name": "Long Dirk",
+  "sprite": "tp_villager_m",
+  "tint": "#a8a090",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wc_folk",
+  "desc": "He's walking, and he isn't getting anywhere, and it's been four years.",
+  "barks": [
+   "And *up*. And *up*.",
+   "Don't talk to me. I'll lose it.",
+   {
+    "if": "flag('wc_pump')",
+    "text": "My legs keep going. I lie there, and they keep going."
+   },
+   "What's the weather like? No, don't tell me."
+  ]
+ },
+ "wc_t1": {
+  "name": "Mina",
+  "sprite": "tp_villager_f",
+  "tint": "#a09888",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wc_folk",
+  "desc": "She treads with her eyes shut. She says it's less far like that.",
+  "barks": [
+   "And *up*. And *up*.",
+   "Don't talk to me. I'll lose it.",
+   {
+    "if": "flag('wc_pump')",
+    "text": "My legs keep going. I lie there, and they keep going."
+   },
+   "What's the weather like? No, don't tell me."
+  ]
+ },
+ "wc_t2": {
+  "name": "Jaap",
+  "sprite": "tp_villager_m",
+  "tint": "#989c98",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wc_folk",
+  "desc": "He had cramp once. Nobody's forgiven him for it, least of all himself.",
+  "barks": [
+   "And *up*. And *up*.",
+   "Don't talk to me. I'll lose it.",
+   {
+    "if": "flag('wc_pump')",
+    "text": "My legs keep going. I lie there, and they keep going."
+   },
+   "What's the weather like? No, don't tell me."
+  ]
+ },
+ "wc_t3": {
+  "name": "Old Sien",
+  "sprite": "tp_villager_f",
+  "tint": "#a8a8a0",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wc_folk",
+  "desc": "She's over sixty. She sings out the step for the others, in a voice like a door.",
+  "barks": [
+   "And *up*. And *up*.",
+   "Don't talk to me. I'll lose it.",
+   {
+    "if": "flag('wc_pump')",
+    "text": "My legs keep going. I lie there, and they keep going."
+   },
+   "What's the weather like? No, don't tell me."
+  ]
+ }
+}

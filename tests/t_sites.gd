@@ -44,7 +44,7 @@ func _ready() -> void:
 	G.reset()
 	G.state["player"] = G.new_player({"name": "Kessler", "background": "watchman", "tags": ["pistols", "medicine", "survival"]})
 	G.state["time"] = 10 * 60
-	_all_locations()
+	if OS.get_environment("SITES") != "walk": _all_locations()      # SITES=walk: part 2 alone
 	await _walk_in()
 	print("%d checks, %d failed" % [checks, fails.size()])
 	if fails.is_empty(): print("SITES OK")
@@ -268,11 +268,15 @@ func _walk_in() -> void:
 			if m.hex_dist(a.hex, Vector2i(int(a.def["x"]), int(a.def["y"]))) > 4: far += 1
 		ok(far == 0, "by day residents are where the map put them")
 		G.state["time"] = 22 * 60
-		life._t = 99.0
-		life._process(0.1)
 		var going := 0
-		for a in life.residents():
-			if a.home == Vector2i(int(a.def["night"][0]), int(a.def["night"][1])) and (a.moving or not a.path.is_empty() or m.hex_dist(a.hex, a.home) <= 3) or a.rest == "lie": going += 1
+		for turn in 12:                                   # who is in the middle of a stroll is called at the next turn
+			life._t = 99.0
+			life._process(0.1)
+			going = 0
+			for a in life.residents():
+				if a.home == Vector2i(int(a.def["night"][0]), int(a.def["night"][1])) and (a.moving or not a.path.is_empty() or m.hex_dist(a.hex, a.home) <= 3) or a.rest == "lie": going += 1
+			if going >= life.residents().size() - 1: break
+			await _frames(20)
 		ok(life.is_night() and going >= life.residents().size() - 1, "at 22:00 residents head for their beds (%d of %d)" % [going, life.residents().size()])
 	# leave by the map edge, come back at night: same map, people indoors
 	m.store_state()

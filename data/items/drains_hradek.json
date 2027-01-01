@@ -1,0 +1,60 @@
+{
+ "hr_page": {
+  "name": "Page out of a Songbook",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "SIX DOORS, the sixth. In the margin it says: slower! The sixth door is a low one, so bow your head, my dear. The lamp's been lit, the bed's been made, and nobody else is here. Now cover up the fire, love, and let the dancers go: we've sung until the morning came, and there's nothing more to know."
+ },
+ "hr_lager": {
+  "name": "Tun Nine",
+  "type": "drink",
+  "icon": "vodka",
+  "weight": 0.5,
+  "value": 60,
+  "rarity": "rare",
+  "desc": "No label, only a nine in chalk. It's as round as a good evening. There's something in it that you want to hum.",
+  "use": {
+   "water": 25,
+   "food": 10,
+   "heal": 18,
+   "status": [
+    [
+     "drunk",
+     6
+    ]
+   ],
+   "sfx": "drink"
+  }
+ },
+ "hr_knife": {
+  "name": "The Cake Knife",
+  "type": "weapon",
+  "base": "machete",
+  "tier": 2,
+  "special": "lucky",
+  "icon": "t_machete",
+  "weight": 0.8,
+  "value": 520,
+  "rarity": "unique",
+  "fixed": true,
+  "desc": "Silver, as long as your forearm, with a ribbon round the handle that was white. *To Ludmila and Karel, 14 May 2073. Cut it together.*",
+  "weapon": {
+   "skill": "melee",
+   "dmg": [
+    8,
+    18
+   ],
+   "ap": 3,
+   "range": 1,
+   "crit": 18,
+   "status": "bleeding",
+   "status_chance": 30,
+   "str": 3,
+   "sfx": "swing",
+   "sprite": "w_blade",
+   "acc": 10
+  }
+ }
+}

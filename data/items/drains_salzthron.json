@@ -1,0 +1,62 @@
+{
+ "sa_key": {
+  "name": "Key to the Outfall",
+  "type": "quest",
+  "icon": "key",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "It's the only thing in the chamberlain's desk that isn't paper. Somebody's tied a label on it: *I have never asked what for. I.K.*"
+ },
+ "sa_sum": {
+  "name": "A Page out of the Ledger",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "Number 140. Two thousand four hundred and ninety-six days, less ninety, at a day labourer's wage. Underlined twice, by somebody who never underlines anything."
+ },
+ "sa_sandwich": {
+  "name": "Wendelin's Sandwich",
+  "type": "food",
+  "icon": "bread",
+  "weight": 0.3,
+  "value": 9,
+  "desc": "Cheese, and a gherkin cut in such thin slices that it goes all the way to the edge. Wrapped in a page that says *Counted. 312.*",
+  "use": {
+   "food": 30,
+   "heal": 8,
+   "sfx": "eat"
+  }
+ },
+ "sa_petition": {
+  "name": "Petitioner",
+  "type": "weapon",
+  "base": "revolver",
+  "tier": 2,
+  "special": "finisher",
+  "icon": "t_revolver",
+  "weight": 1.1,
+  "value": 980,
+  "rarity": "unique",
+  "fixed": true,
+  "desc": "It was lying on the chamberlain's desk afterwards, on the left-hand scale, with a receipt: *From the King's own belt. In part payment.* The grip is rock salt, and doesn't melt.",
+  "weapon": {
+   "skill": "pistols",
+   "dmg": [
+    10,
+    18
+   ],
+   "ap": 4,
+   "range": 16,
+   "ammo": "ammo_357",
+   "mag": 6,
+   "crit": 8,
+   "sfx": "shot_pistol",
+   "sprite": "w_pistol",
+   "acc": 8,
+   "mods": {
+    "skill_persuasion": 8
+   }
+  }
+ }
+}

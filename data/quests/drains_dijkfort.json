@@ -1,0 +1,91 @@
+{
+ "wc_steps": {
+  "name": "Forty Steps a Minute",
+  "cat": "side",
+  "giver": "Hille",
+  "loc": "dijkfort_zeven",
+  "pay": "nothing was said about pay",
+  "desc": "Dijkfort Zeven has never flooded. Under it eleven people are treading a wheel, because an engine has been broken since 2188.",
+  "stages": {
+   "10": {
+    "log": "Eleven people who owe somebody something keep the sea out of Dijkfort Zeven, in a treadwheel, day and night. They have told the town it is an engine. The real engine has wanted a valve for nine years; there should be one among the spares in the drowned magazine. There is also a red wheel in the sluice chamber. And there is money.",
+    "obj": "Get the treaders out of the wheel: mend the beam pump, buy their debts from Ruurd Tas, or open the sluice",
+    "mark": [
+     {
+      "prop": "wc_engine",
+      "on": "drains_dijkfort"
+     },
+     {
+      "actor": "wc_ruurd",
+      "on": "drains_dijkfort"
+     },
+     {
+      "prop": "wc_sluice",
+      "on": "drains_dijkfort"
+     }
+    ]
+   },
+   "20": {
+    "log": "I have got the valve. It has never been used. Nobody had looked in the chest.",
+    "obj": "Fit the valve into the beam pump in the engine hall",
+    "xp": 90,
+    "mark": [
+     {
+      "prop": "wc_engine",
+      "on": "drains_dijkfort"
+     }
+    ]
+   },
+   "30": {
+    "log": "The beam pump is running. Twenty-three strokes a minute, and nobody is treading. Ruurd Tas has got the folders with the debts.",
+    "obj": "Talk to Ruurd Tas in the guardroom",
+    "xp": 120,
+    "mark": [
+     {
+      "actor": "wc_ruurd",
+      "on": "drains_dijkfort"
+     }
+    ]
+   },
+   "100": {
+    "log": "The engine is running, and this time it is true. Ruurd Tas has burnt the folders and carried Old Sien up the ladder on his back.",
+    "xp": 420,
+    "done": true,
+    "do": [
+     "karma_add(5)",
+     "rep_add('free_cities', 5)",
+     "deed('mercy')"
+    ]
+   },
+   "105": {
+    "log": "I paid three hundred and thirty tokens, and eleven people went up the ladder. By the evening there were eleven others.",
+    "xp": 260,
+    "done": true,
+    "do": [
+     "karma_add(3)",
+     "rep_add('free_cities', 1)",
+     "deed('charity')"
+    ]
+   },
+   "110": {
+    "log": "I opened the sluice. They all got out: a hundred and ninety steps, and Old Sien called them. In Dijkfort Zeven there is water in every cellar now. They have painted over the sentence on the gate.",
+    "xp": 320,
+    "done": true,
+    "do": [
+     "karma_add(1)",
+     "rep_add('free_cities', -5)"
+    ]
+   },
+   "115": {
+    "log": "I opened the sluice. I had not told anybody. They were not looking up.",
+    "xp": 80,
+    "done": true,
+    "do": [
+     "karma_add(-15)",
+     "rep_add('free_cities', -5)",
+     "deed('cruelty')"
+    ]
+   }
+  }
+ }
+}

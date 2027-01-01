@@ -1,0 +1,132 @@
+{
+ "hr_locker": {
+  "rolls": [
+   2,
+   3
+  ],
+  "items": [
+   [
+    "@pool_junk",
+    3
+   ],
+   [
+    "beer_dark",
+    3
+   ],
+   [
+    "coin",
+    2
+   ]
+  ],
+  "always": []
+ },
+ "hr_cold": {
+  "rolls": [
+   2,
+   3
+  ],
+  "items": [
+   [
+    "meat_dried",
+    3
+   ],
+   [
+    "@pool_food",
+    4
+   ],
+   [
+    "beer_dark",
+    2
+   ]
+  ],
+  "always": []
+ },
+ "hr_bottles": {
+  "rolls": [
+   2,
+   4
+  ],
+  "items": [
+   [
+    "beer_dark",
+    5
+   ],
+   [
+    "schnapps_plum",
+    2
+   ],
+   [
+    "@pool_junk",
+    1
+   ]
+  ],
+  "always": []
+ },
+ "hr_larder": {
+  "rolls": [
+   2,
+   3
+  ],
+  "items": [
+   [
+    "@pool_food",
+    3
+   ],
+   [
+    "@pool_junk",
+    2
+   ]
+  ],
+  "always": []
+ },
+ "hr_gifts": {
+  "rolls": [
+   2,
+   3
+  ],
+  "items": [
+   [
+    "val_silver",
+    3
+   ],
+   [
+    "val_watch",
+    1
+   ],
+   [
+    "@pool_valuables",
+    4
+   ],
+   [
+    "cloth",
+    2
+   ]
+  ],
+  "always": []
+ },
+ "hr_coats": {
+  "rolls": [
+   2,
+   4
+  ],
+  "items": [
+   [
+    "coin",
+    3
+   ],
+   [
+    "@pool_valuables",
+    2
+   ],
+   [
+    "@pool_junk",
+    3
+   ],
+   [
+    "cloth",
+    2
+   ]
+  ],
+  "always": []
+ }
+}

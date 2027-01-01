@@ -21,6 +21,7 @@ const Lakes = preload("res://scripts/systems/lakes.gd")
 const Borders = preload("res://scripts/systems/borders.gd")
 const Placement = preload("res://scripts/systems/placement.gd")      # A40: placement rules for generated places
 const Outland = preload("res://scripts/systems/outland.gd")          # the wide land around every place
+const Undertown = preload("res://scripts/systems/undertown.gd")      # drains under generated towns
 const DUNGEN := "res://scripts/systems/dungen.gd"
 const WALL_CH := {"concrete": "C", "brick": "B", "scrap": "S", "plaster": "P", "bunker": "K", "wood": "W", "rock": "R"}
 const GENS := ["village", "town", "camp", "ruin", "landmark", "park", "facility", "entrance", "farm"]
@@ -74,7 +75,7 @@ static func loc_of(mid: String) -> String:
 	for id in DB.locations:
 		var loc = DB.locations[id]
 		if loc is Dictionary and String(loc.get("map", "")) == mid: return id
-	return ""
+	return Undertown.loc_of(mid)                      # the drains under a generated town
 
 static func level_of(mid: String) -> int:
 	## 0 on the surface (or on a map that is no site), n on underground level n.

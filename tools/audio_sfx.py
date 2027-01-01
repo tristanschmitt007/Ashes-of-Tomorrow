@@ -499,6 +499,54 @@ def thunder_far1(r): return room(_roll(r, 8.5, 210, .5, [(.9, .7, .5), (2.4, 1.,
 def thunder_far2(r): return room(_roll(r, 7., 260, .6, [(.5, 1., .35), (1.9, .5, .5), (3.6, .7, .7)]), r, 3., .4, 800)
 @sfx(-18)
 def thunder_far3(r): return room(_roll(r, 9.5, 170, .4, [(1.6, .6, .9), (3.8, 1., .8), (6.4, .5, 1.)]), r, 3.4, .45, 600)
+# -------- the drains under the towns (tools/maps/drains_*.py)
+_FO = {'m': ((260, 60), (900, 200), (2200, 300)), 'u': ((330, 60), (760, 90), (2240, 170)), 'o': ((450, 75), (880, 95), (2380, 170)), 'a': ((680, 90), (1120, 110), (2440, 170))}
+def _choir(r, tune, beat, who, last=False):
+    """people who have sung the same thing for a very long time: each a little late, a little flat, and all of them breathing in at once.
+    tune = phrases of (note, beats, vowel); who = (semitones, loudness, size of the head)"""
+    T = sum(b for ph in tune for _, b, _ in ph)*beat+1.2; y = Z(T+.4)
+    for off, g, sc in who:
+        late = r.uniform(0, .11); det = r.normal(0, .16); t0 = .5
+        for ph in tune:
+            d = sum(b for _, b, _ in ph)*beat; n = secs(d); ed = np.cumsum([0]+[b for _, b, _ in ph])*beat; tl = tt(n); f = np.zeros(n)
+            for (nt, b, _), a in zip(ph, ed): f[min(n-1, secs(a) if a else 0):] = midi(nt)+off+det+r.normal(0, .07)
+            k = secs(.13); f = np.convolve(np.pad(f, (k, k), 'edge'), np.hanning(2*k+1)/k, 'same')[k:-k] if k else f
+            vib = np.clip((tl-.3)/.8, 0, 1)*.16*np.sin(TAU*r.uniform(4.3, 5.4)*tl+r.uniform(0, 6)); f = f+vib-.22*np.clip((tl-d+.7)/.7, 0, 1)
+            x = glottal(r, 440*2**((f-69)/12), n, .006, .035, 1.35); seq = []
+            for (_, b, vo), a in zip(ph, ed): seq += [(min(1, (a+.03)/d), _FO[vo]), (min(1, (a+b*beat*.85)/d), _FO[vo])]
+            e = np.ones(n)
+            for a in ed[1:-1]: e -= .28*np.exp(-((tl-a)/.05)**2)
+            x = morph(x, seq, sc)*e; x = x/(np.sqrt((x**2).mean())+1e-9)*.2; put(y, fade(x, .16, .42 if not last else .8), t0+late, g); t0 += d
+            put(y, bp(N(r, .3), 900, 4200)*np.hanning(secs(.3)), t0-.27+late, .018*g)
+    return y
+_WHO = [(-12, 1., .94), (-12, .9, .98), (-12, .8, .91), (-12, .7, 1.), (-24, .55, .86), (0, .8, 1.13), (0, .7, 1.17), (0, .6, 1.1), (-5, .35, .95), (7, .22, 1.16)]
+_VERSE = [[('D4', 2, 'o'), ('E4', 1, 'o'), ('F4', 2, 'a'), ('E4', 1, 'o'), ('D4', 2, 'u'), ('A3', 1, 'm'), ('D4', 3, 'o')], [('F4', 2, 'a'), ('G4', 1, 'a'), ('A4', 2, 'a'), ('G4', 1, 'o'), ('F4', 2, 'o'), ('D4', 1, 'u'), ('E4', 3, 'm')],
+          [('A4', 2, 'a'), ('A4', 1, 'a'), ('A#4', 2, 'a'), ('A4', 1, 'o'), ('G4', 2, 'o'), ('E4', 1, 'u'), ('F4', 3, 'o')]]
+@sfx(-19)
+def dr_choir(r):
+    """a wedding party behind a wall: three lines of the verse and the fourth, which stops one note before the end"""
+    return room(lp(_choir(r, _VERSE+[[('G4', 2, 'a'), ('F4', 1, 'o'), ('E4', 2, 'o'), ('F4', 1, 'u'), ('E4', 3, 'm')]], .62, _WHO), 3400), r, 3.0, .6, 1900)
+@sfx(-18)
+def dr_last(r):
+    """the sixth verse: the same tune with the note that was missing, and then a house full of people who have finished"""
+    return room(lp(_choir(r, _VERSE+[[('G4', 2, 'a'), ('F4', 1, 'o'), ('E4', 2, 'o'), ('C#4', 1, 'u'), ('D4', 7, 'm')]], .66, _WHO, True), 3600), r, 3.6, .6, 2000)
+@sfx(-21)
+def dr_tread(r):
+    """a treadwheel with four people in it: forty steps a minute, wet oak, and an axle that wants grease; eight steps, the seam lies in the quiet before the first"""
+    y = Z(12.0)
+    for i in range(8):
+        t = .18+i*1.5
+        for k in range(4): a = t+r.normal(.03*k, .022); put(y, lp(sweep(r.uniform(150, 190), r.uniform(62, 80), .16, .03)*decay(secs(.16), .12)+.25*N(r, .16)*decay(secs(.16), .05), 900), max(0, a), r.uniform(.5, .9))
+        put(y, creak(r, .55, r.uniform(150, 190), r.uniform(70, 95)), t+.28, .20 if i % 2 else .13); put(y, bp(N(r, .5), 500, 2600)*np.hanning(secs(.5)), t+.55, .035)
+    return room(y, r, 1.4, .3, 1700)[:secs(12.0)]
+@sfx(-20)
+def dr_beam(r):
+    """a beam pump: steam in, the beam over, the valve shut, and the water it has lifted running away"""
+    y = Z(10.4)
+    for i in range(4):
+        t = .1+i*2.6; n = secs(.9); u = np.linspace(0, 1, n); put(y, bp(N(r, .9), 700, 5200)*(u**.3)*(1-u)**1.6, t, .22); put(y, lp(sweep(96, 44, .5, .07)*decay(secs(.5), .4), 400), t+.05, 1.1); put(y, clank(r, 210, .22, 1.3, 9), t+1.28, .30); put(y, lp(sweep(80, 40, .4, .06)*decay(secs(.4), .3), 300), t+1.30, .8)
+        n = secs(1.5); put(y, bp(N(r, 1.5), 240, 1500)*np.hanning(n), t+.9, .12)
+    return room(y, r, 1.6, .3, 2200)[:secs(10.4)]
 if __name__ == '__main__':
     import audio_lib as L
     for k in sys.argv[1:] or S:

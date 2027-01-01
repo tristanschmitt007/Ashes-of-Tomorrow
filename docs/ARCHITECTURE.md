@@ -743,7 +743,7 @@ fights; fights count hexes and action points as before.
   of a save. Sludge and litter come with the level (`data/dungen.json` `litter`).
 - **Pictures:** `tools/shot.sh out.png --map=eisenheim_sewer --at=20,23 --bright=0.5` lights a dark place evenly; `--wake=x,y,dx,dy`
   shows what swims at that place; `--site=lock_nine:1` enters the first level below a place.
-- **Open.** The other towns have no sewer of their own yet. The player cannot wade. Nothing in the water can be attacked.
+- **Other towns:** five more have drains of their own, see section 35. **Open.** The player cannot wade. Nothing in the water can be attacked.
 
 ## 22. Weather
 
@@ -1076,3 +1076,24 @@ line, sorts its parts into layers and writes `tools/data/boats.json`: which tile
 - **People, talk, quests:** `data/{actors,dialogues,quests,items,loot}/drijfmarkt.json`. `dm_lantern` Two Hundred and One, `dm_weight` Fair Weight,
   `dm_old_lady` Nine Years of Bait, `dm_letter` One Day Late. Flags begin with `dm_`.
 - **Test:** `t_drijfmarkt`; one part alone: `DM=kit|drift|lantern|weight|lady|letter|day`.
+
+## 35. The drains under five towns
+
+Dreistrom, Hradek, Salzthron, Dijkfort Zeven and Kingsyard are generated towns with a hand-made map under them. Each has its own look, its own people and one quest with three or four ends.
+
+- **The way down** (`scripts/systems/undertown.gd`, `data/undertown.json`): one line per town: `map`, `spawn`, and name, description and hint of the cover. The streets above are generated and may
+  lie in a save since long before there was anything under them, so the cover is put into the finished map when somebody walks in: on a paved tile in the open, the nearest to the middle of the town,
+  always the same one. It gives the town the spawn `under`; the map below leads back to `map:s_<location>:under`. A new town needs a map, a line here, and nothing else.
+- **The maps** (`tools/maps/drains_<name>.py`, shared parts in `tools/maps/drains.py`): `drain()` makes the map with `"sewer": true`, which gives it everything of section 21 (mist, drops, kerbs),
+  `masonry()` ribs and pipe mouths along brick channels, `dirt()` litter. What is in the channel is a look of `data/water.json`: `sewage`, `lager` (Hradek), `brine`, `sump`, `oil`.
+- **`"drowns": true`** in a map with `patches`: the map is meant to be shut off when the patches come (the sluice in Dijkfort Zeven). Reachability is then checked without them.
+- **Sounds from a place** (`scripts/world/ext/voices.gd`, map key `"voices"`): a choir behind a wall, a treadwheel, a pump, clicking in a firebox. Loudness falls with the distance, a wall takes a few
+  decibels more, and a condition switches the voice off. Works on every map.
+- **Pieces:** `tools/art_drains.py` (tuns, casks, treadwheel, beam pump, flush gate, the engine, the bricked-up door, the wedding cake and so on) through `tools/kit.py`.
+  The salt people of Salzthron are made by `tools/art_salt_people.py` out of the figures of the game: colour away, folds kept, crystals and icicles of salt added.
+- **Figures that stand elsewhere the next time:** in Salzthron `sa_in` counts the visits (`on_enter`), and a few of the salt people have `int(num('sa_in')) % 3 != k` as their condition.
+  (`num()` can be a float after `add_num` or a save: always `int()` before `%`.)
+- **After a decision** the scene is shown by entering the map again (`goto_map` to the same map): people, props and floors with an `"if"` are then built anew.
+- **Quests:** `du_votes` Fourteen to Thirteen, `hr_sixth` The Sixth Verse, `sa_count` Three Hundred and Twelve, `wc_steps` Forty Steps a Minute, `ap_ninety` Ninety-Nine. Data in
+  `data/{actors,dialogues,quests,items,loot}/drains_<name>.json`.
+- **Test:** `t_drains`; one part alone: `DR=kit|dreistrom|hradek|salzthron|dijkfort|kingsyard`.

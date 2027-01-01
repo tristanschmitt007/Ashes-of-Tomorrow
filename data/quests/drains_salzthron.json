@@ -1,0 +1,71 @@
+{
+ "sa_count": {
+  "name": "Three Hundred and Twelve",
+  "cat": "side",
+  "giver": "Wendelin Au",
+  "loc": "salzthron",
+  "pay": "90 tokens",
+  "desc": "Under Salzthron stand those who could not pay their salt. A clerk counts them every evening. Since September there has been one too many.",
+  "stages": {
+   "10": {
+    "log": "Wendelin Au counts the King's debtors, who have turned to salt in the drains under Salzthron. There are three hundred and eleven. Since September he has been counting three hundred and twelve. He would like to know which one is too many. It will not have a plate round its neck.",
+    "obj": "Find the one too many among the figures in the gallery",
+    "mark": [
+     {
+      "actor": "sa_tilla",
+      "on": "drains_salzthron"
+     }
+    ]
+   },
+   "20": {
+    "log": "The one too many is called Tilla. She is fourteen and alive, and has inherited six sacks of debt from number 140. She hides where nobody looks for her. She will run if the grate at the outfall is open: the chamberlain keeps the key in her desk. Or I could read the Salt Law on the wall properly, all four articles of it, and talk to the clerk about it. Or I could tell him what he would rather not know.",
+    "obj": "Decide what happens to Tilla",
+    "xp": 90,
+    "mark": [
+     {
+      "actor": "sa_tilla",
+      "on": "drains_salzthron"
+     },
+     {
+      "actor": "sa_wendelin",
+      "on": "drains_salzthron"
+     },
+     {
+      "actor": "sa_kern",
+      "on": "drains_salzthron"
+     }
+    ]
+   },
+   "100": {
+    "log": "Tilla has run out through the outfall, into the wind. In the evening Wendelin Au counted three hundred and eleven.",
+    "xp": 320,
+    "done": true,
+    "do": [
+     "karma_add(3)",
+     "deed('mercy')"
+    ]
+   },
+   "105": {
+    "log": "Article four had never been needed. Whoever has stood for longer than ninety days has been used without cause, and the King owes them a wage. He owes them one million nine hundred thousand tokens. They have settled out of court: all debts are struck off, and the three hundred and eleven have been carried up and given back to their families.",
+    "xp": 520,
+    "done": true,
+    "do": [
+     "karma_add(6)",
+     "rep_add('salt_kings', -3)",
+     "rep_add('free_cities', 5)",
+     "deed('honour')"
+    ]
+   },
+   "110": {
+    "log": "I told the clerk which one it was. He wrote it down. It is all quite correct.",
+    "xp": 120,
+    "done": true,
+    "do": [
+     "rep_add('salt_kings', 4)",
+     "karma_add(-12)",
+     "deed('cruelty')"
+    ]
+   }
+  }
+ }
+}

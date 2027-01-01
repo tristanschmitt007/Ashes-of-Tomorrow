@@ -1,0 +1,946 @@
+{
+ "du_odile": {
+  "name": "Odile Quast",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "quest('du_votes') == 105",
+    "to": "names"
+   },
+   {
+    "if": "quest('du_votes') == 110",
+    "to": "bell"
+   },
+   {
+    "if": "quest('du_votes') == 100",
+    "to": "wreck"
+   },
+   {
+    "if": "quest('du_votes') >= 10 and quest('du_votes') < 100",
+    "to": "hub"
+   },
+   {
+    "if": "flag('du_met')",
+    "to": "again"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "Twenty-seven people stop eating.\n\n\"Shoes,\" says the woman at the head of the table. She's pointing at yours with a ladle. \"Off, or wiped. People *live* here.\"",
+    "options": [
+     {
+      "text": "[Wipe your shoes.]",
+      "to": "wiped",
+      "any": true
+     },
+     {
+      "text": "You live in a drain?",
+      "to": "drain",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('du_met')"
+    ]
+   },
+   "drain": {
+    "text": "\"In three,\" she says. \"Shoes.\"",
+    "options": [
+     {
+      "text": "[Wipe your shoes.]",
+      "to": "wiped",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wiped": {
+    "text": "They go on eating. Somebody moves up, and there's a bowl in front of you, and it's good: onions, eel, and a bit of something that was a goose upstairs on Sunday.\n\n\"Odile Quast. Speaker of the Lower Council.\" She sits down. \"In the bank up there sit nine of them and say they run Dreistrom. They've never found the time to come down and look at what it stands on. What they lose, we find. What they throw away, we mend, and sell back to them on Thursdays. It's a living.\"",
+    "options": [
+     {
+      "text": "There are nine coats by the door.",
+      "to": "coats",
+      "any": true
+     },
+     {
+      "text": "What's behind the big iron gate?",
+      "to": "gate",
+      "any": true
+     }
+    ],
+    "do": [
+     "heal(6)",
+     "feed(30)"
+    ]
+   },
+   "again": {
+    "text": "\"You again. Shoes.\" But she's already pushed the bowl across.",
+    "options": [
+     {
+      "text": "There are nine coats by the door.",
+      "to": "coats",
+      "any": true
+     },
+     {
+      "text": "What's behind the big iron gate?",
+      "to": "gate",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "gate": {
+    "text": "\"The river. Once a month a man up in the gate house turns a wheel, and it comes down the north drain three metres high and takes everything along that's in the way. It keeps the streets sweet.\" She shrugs. \"It's a good system. My grandmother was proud of it. Ten minutes before, they rang a bell. Ten minutes is a long time, if you've got ladders. You pick up the children, you take the soup off the stove.\"",
+    "options": [
+     {
+      "text": "They *rang* a bell?",
+      "to": "coats",
+      "any": true
+     }
+    ]
+   },
+   "coats": {
+    "text": "It gets quiet. Not all at once; it goes along the table.\n\n\"Since last winter there's no bell,\" says Odile Quast. \"They still flush. Same man, same wheel, same night of the moon. Only nobody rings. The first time we thought, well, he's forgotten. We wrote to the council. We've written eleven times.\" She looks into the pot. \"They've all been *received*.\"",
+    "options": [
+     {
+      "text": "And what are you going to do?",
+      "to": "vote",
+      "any": true
+     }
+    ]
+   },
+   "vote": {
+    "text": "\"We voted. We vote about everything, it takes all night. Fourteen for breaking the gate, so that it never opens again. Thirteen for moving out, and there isn't anywhere to move to. So we'll break it.\"\n\nShe lowers her voice. \"Only, when that gate's broken they can't let the spring flood through it either. And there are four thousand people up there with cellars. I said so. I was one of the thirteen. But I'm the Speaker. I do what's been voted.\"",
+    "options": [
+     {
+      "text": "Has anybody talked to the man at the wheel?",
+      "to": "fahl",
+      "any": true
+     },
+     {
+      "text": "Give me the good knife and a hacksaw. I'll do it.",
+      "to": "fahl",
+      "any": true
+     }
+    ]
+   },
+   "fahl": {
+    "text": "\"We can't. We don't exist. He's told us so, through the door.\" She wipes the ladle. \"You came down a ladder. You've got a name, and daylight on you. To *you* he'd have to say something. Benno Fahl, he's called, up the stairs on the right of the north drain.\n\nAnd if it's no use, the gate hangs on two chains. I won't ask you which it was.\"",
+    "options": [
+     {
+      "text": "I'll see what can be done.",
+      "to": "done10",
+      "any": true
+     },
+     {
+      "text": "This isn't my drain.",
+      "to": "no",
+      "any": true
+     }
+    ]
+   },
+   "done10": {
+    "text": "\"Then eat up first,\" says the Speaker of the Lower Council.",
+    "options": [
+     {
+      "text": "[Eat up.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('du_votes', 10)",
+     "only(has_item('du_bell'), \"quest_set('du_votes', 30)\")"
+    ]
+   },
+   "no": {
+    "text": "\"No,\" she says. \"It's nobody's. That's what's the matter with it.\" She gives you a mushroom to take along. It's grown on the door of the bank.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(not flag('du_onion'), \"give('mushroom_grey', 1)\")",
+     "set_flag('du_onion')"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "has_item('du_bell')",
+      "text": "She looks at what you've got under your arm. She puts out a hand, and doesn't quite touch it.\n\n\"That's her. That's *her*. Where was she?\""
+     },
+     {
+      "text": "\"Well? Shoes. Well?\""
+     }
+    ],
+    "options": [
+     {
+      "text": "In the bone house, with a dent in the floor. He threw it over the rail himself.",
+      "to": "threw",
+      "any": true,
+      "if": "has_item('du_bell')"
+     },
+     {
+      "text": "Who were the nine?",
+      "to": "nine",
+      "any": true,
+      "if": "not flag('du_names')"
+     },
+     {
+      "text": "Whose vote was it, in the end?",
+      "to": "vote2",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "threw": {
+    "text": "\"He...\" says Odile Quast. And then, after quite a while: \"Then hang her up again. I don't want his head. What would we do with it? I want ten minutes.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "nine": {
+    "text": "She tells you without having to think, in the order in which they hang: \"Anton. Liesel. Old Wim. Marta, and Marta's, she wasn't called anything yet. Jost. Fee. The Hungarian, he had a name, but he never let on. And Paulchen.\"\n\nShe straightens the smallest coat. \"Up there it'll say something else, I expect.\"",
+    "options": [
+     {
+      "text": "[Remember them.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('du_names')"
+    ]
+   },
+   "vote2": {
+    "text": "\"The fourteenth? Ferris. He's blind, he sits by the gate all day, with his hand on it. He said: I'd rather hear nothing at all than hear *nothing* again.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "wreck": {
+    "text": "There's a feast, and nobody's enjoying it very much.\n\n\"It's a good piece of work,\" says Odile Quast. \"It'll never open again. We went and looked at it, all of us, the children as well.\" She fills your bowl up to the brim. \"In April we'll be able to hear them up there, with buckets. I've said we'll go up and help. It was fourteen to thirteen.\"",
+    "options": [
+     {
+      "text": "[Take what they've put together for you.]",
+      "to": "got",
+      "any": true,
+      "if": "not flag('du_paid')"
+     },
+     {
+      "text": "[Eat.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "bell": {
+    "text": "\"He rang it. Yesterday, just to try. I had the soup off the stove and both the little ones under my arm before I knew it.\" She laughs, and has to sit down. \"Ten minutes. We were all up in four. We stood in the street in our socks, and a gentleman asked us if there was a fire.\"",
+    "options": [
+     {
+      "text": "[Take what they've put together for you.]",
+      "to": "got",
+      "any": true,
+      "if": "not flag('du_paid')"
+     },
+     {
+      "text": "[Eat.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "names": {
+    "text": "She's got a piece of paper in front of her, and she's reading it, with a finger, and doesn't look up.\n\n\"He's copied it out for us. *Anton. Liesel. Old Wim.* He's even put: *Marta's, not yet named.* In that handwriting of his. And a stamp.\" She folds it very small. \"So they've been. Somebody's written down that they've *been*.\"",
+    "options": [
+     {
+      "text": "[Take what they've put together for you.]",
+      "to": "got",
+      "any": true,
+      "if": "not flag('du_paid')"
+     },
+     {
+      "text": "[Eat.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "got": {
+    "text": "It's in a cigar box. Everybody's put something in. There's a hook as long as your arm on top, with a handle of whalebone.\n\n\"It's what we go in front with, where it's dark,\" says Odile Quast. \"Nobody's ever come back without it.\"",
+    "options": [
+     {
+      "text": "[Say thank you.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('du_paid')",
+     "give('du_gully', 1)",
+     "give('coin', 60)"
+    ]
+   }
+  }
+ },
+ "du_ferris": {
+  "name": "Ferris",
+  "portrait": "m_old",
+  "start": [
+   {
+    "if": "quest_done('du_votes')",
+    "to": "after"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Stand still,\" says the old man. He's got his palm on the iron. \"Three metres and a hand. It snowed in the hills on Tuesday.\" Then he turns his face to you, more or less. \"You came down the ladder like somebody who's used to stairs. Welcome.\"",
+    "options": [
+     {
+      "text": "You can feel the river through that?",
+      "to": "feel",
+      "any": true
+     },
+     {
+      "text": "What happened to the bell?",
+      "to": "bell",
+      "any": true
+     },
+     {
+      "text": "[Leave him to it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "feel": {
+    "text": "\"You could as well. It's only that you've got so much else to do, with those eyes.\"",
+    "options": [
+     {
+      "text": "What happened to the bell?",
+      "to": "bell",
+      "any": true
+     },
+     {
+      "text": "[Leave him to it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "bell": {
+    "text": "\"They say he sold it. He didn't sell it. I was sitting here.\" He holds up a finger. \"It was February, and about three in the morning. Steps, up there, on the gallery, twelve of them, and heavy. He was carrying something, and he was crying. Then nothing. And then it *rang*. All the way down, from wall to wall, and along the east drain, and over the edge into the bone house. It rang for quite a while down there. It's a very good bell.\"",
+    "options": [
+     {
+      "text": "In the bone house.",
+      "to": "bone",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('du_bell_clue')"
+    ]
+   },
+   "bone": {
+    "text": "\"South side of the east drain. I'd not go alone. There's something living in there that doesn't have eyes either, and we don't get on.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": [
+     {
+      "if": "quest('du_votes') == 100",
+      "text": "He's still sitting there, with his hand on the iron. \"Nothing,\" says Ferris. \"She's leaning on it, and nothing. She'll be leaning on it when I'm dead.\" He doesn't say whether that's good."
+     },
+     {
+      "text": "\"He's oiled it,\" says Ferris. \"The bell. I could hear him do it. And then he stood there for a bit, and then he said *sorry*. To the bell, I think. But you've got to begin somewhere.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Leave him to it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "du_fahl": {
+  "name": "Benno Fahl",
+  "portrait": "m_scientist",
+  "start": [
+   {
+    "if": "quest('du_votes') == 120",
+    "to": "sold"
+   },
+   {
+    "if": "quest('du_votes') == 100",
+    "to": "broken"
+   },
+   {
+    "if": "quest('du_votes') == 105 or quest('du_votes') == 110",
+    "to": "rings"
+   },
+   {
+    "if": "flag('du_nine')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Visitors to the gate house must sign,\" says the man at the desk. He's laid one hand over the page he was writing on. Behind him on the wall there's a red wheel as big as a cart's.",
+    "options": [
+     {
+      "text": "There are people living in the drains.",
+      "to": "people",
+      "any": true
+     },
+     {
+      "text": "What happened to the flush bell?",
+      "to": "bell0",
+      "any": true
+     },
+     {
+      "text": "[Look at the page under his hand.]",
+      "to": "page",
+      "any": true,
+      "if": "attr('PER') >= 6 or flag('du_book')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "people": {
+    "text": "\"No,\" says Benno Fahl, quickly. \"There are not. I'd know. I keep the book.\" He doesn't take the hand away. \"There are obstructions. After a flushing. I make a note of them.\"",
+    "options": [
+     {
+      "text": "How many since last winter?",
+      "to": "nine",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "bell0": {
+    "text": "\"It was... withdrawn. It was surplus. There's nobody to ring it *for*.\" He moves the inkwell a little to the left. \"Is there?\"",
+    "options": [
+     {
+      "text": "There are people living in the drains.",
+      "to": "people",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "page": {
+    "text": "*Obstruction, cleared,* it says between his fingers. *Obstruction, cleared. Obstruction, small, cleared.*",
+    "options": [
+     {
+      "text": "How many, all together?",
+      "to": "nine",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('du_book')"
+    ]
+   },
+   "nine": {
+    "text": "\"Nine,\" says Benno Fahl.\n\nHe'd said it before he could stop himself. It's a small room, and the word stays in it. He takes his hand off the page and puts it in his lap, and looks at it there.",
+    "options": [
+     {
+      "text": "You threw the bell down the drain.",
+      "to": "threw",
+      "any": true,
+      "if": "flag('du_bell_clue') or has_item('du_bell')"
+     },
+     {
+      "text": "Why did you stop ringing?",
+      "to": "threw",
+      "any": true
+     },
+     {
+      "text": "[Say nothing.]",
+      "to": "threw",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('du_nine')"
+    ]
+   },
+   "threw": {
+    "text": "\"You don't know what it's like,\" he says. \"Ten minutes, with that thing going, right over my head. And while it's ringing I *know* that somebody's running. Somebody's looking for a shoe. Every month, for nineteen years, and then I have to turn the wheel, and I don't know if they've found the shoe.\n\nWhen it doesn't ring there's nobody there. You see? It was a great deal quieter. There was nobody there at all.\"",
+    "options": [
+     {
+      "text": "And if it were hanging there again?",
+      "to": "article",
+      "any": true
+     },
+     {
+      "text": "They've voted to break your gate.",
+      "to": "sell",
+      "any": true,
+      "if": "quest('du_votes') >= 10 and quest('du_votes') < 100"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "article": {
+    "text": "\"Then I'd have to ring it,\" says Benno Fahl. \"Article four. *The signal shall be given.*\" He seems to be listening to how that sounds. \"I'd have to. I couldn't do anything about it.\"",
+    "options": [
+     {
+      "text": "[Put the bell on his desk.]",
+      "to": "desk",
+      "any": true,
+      "if": "quest('du_votes') >= 10 and quest('du_votes') < 100 and has_item('du_bell')"
+     },
+     {
+      "text": "Then I'll find it.",
+      "to": "find",
+      "any": true,
+      "if": "quest('du_votes') >= 10 and quest('du_votes') < 100 and not has_item('du_bell')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "find": {
+    "text": "\"It went to the left,\" he says. \"At the big pillar. I didn't look. I heard.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('du_bell_clue')",
+     "only(quest('du_votes') == 10, \"quest_set('du_votes', 20)\")"
+    ]
+   },
+   "hub": {
+    "text": "He's sitting just as you left him, and the page is still uncovered.",
+    "options": [
+     {
+      "text": "And if the bell were hanging there again?",
+      "to": "article",
+      "any": true,
+      "if": "not has_item('du_bell')"
+     },
+     {
+      "text": "[Put the bell on his desk.]",
+      "to": "desk",
+      "any": true,
+      "if": "quest('du_votes') >= 10 and quest('du_votes') < 100 and has_item('du_bell')"
+     },
+     {
+      "text": "They've voted to break your gate.",
+      "to": "sell",
+      "any": true,
+      "if": "quest('du_votes') >= 10 and quest('du_votes') < 100"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "desk": {
+    "text": "It says *dong*, all by itself, when you set it down.\n\nBenno Fahl looks at it for a long time. Then he gets up, and takes four bolts out of the top drawer. They've been lying there since February, wrapped in a handkerchief, and oiled.",
+    "options": [
+     {
+      "text": "[Hold it while he does up the bolts.]",
+      "to": "hang",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('du_bell', 1)",
+     "set_flag('du_bell_up')"
+    ]
+   },
+   "hang": {
+    "text": "It takes ten minutes. He notices that as well.\n\n\"The signal shall be given,\" he says. His hands are quite steady now. \"Every time. I'll write it in front. Is there anything else?\"",
+    "options": [
+     {
+      "text": "Yes. The book. It doesn't say *obstruction*. It says Anton.",
+      "to": "write",
+      "any": true,
+      "if": "flag('du_names')"
+     },
+     {
+      "text": "No. That was all.",
+      "to": "fine",
+      "any": true
+     }
+    ]
+   },
+   "fine": {
+    "text": "He sits down, and covers the page with his hand again. But he's left a gap between the fingers.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('du_votes', 110)"
+    ]
+   },
+   "write": {
+    "text": "You say them slowly, in the order in which they hang, and he crosses out a line, and writes, and crosses out a line, and writes. At the fifth one he stops.\n\n\"How do you spell it?\" says Benno Fahl. \"If she wasn't called anything yet?\"\n\nIn the end he writes *Marta's, not yet named*, and blots it, and doesn't cover it up.",
+    "options": [
+     {
+      "text": "[Leave him with it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('du_votes', 105)"
+    ]
+   },
+   "sell": {
+    "text": "All the blood goes out of his face, and then quite a lot of it comes back.\n\n\"*Voted*,\" he says. \"How many of them? No. Don't.\" He's on his feet. \"They'd break city property. There's a fund. For the prevention of damage. Two hundred tokens, and no signature. I could flush tonight.\" He looks at the wheel. \"I could flush *now*. And then there'd be nobody there.\"",
+    "options": [
+     {
+      "text": "[Take the two hundred, and look at the wall while he turns it.]",
+      "to": "turn",
+      "any": true
+     },
+     {
+      "text": "Sit down, Fahl.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "turn": {
+    "text": "It's a heavy wheel, and it turns very easily. He's always kept it greased.\n\nYou feel it in the floor first. Then in the teeth. It goes on for four minutes, and in those four minutes Benno Fahl talks to you without stopping, rather loudly, about the price of ink.\n\nThen it's quiet. It's really very quiet.",
+    "options": [
+     {
+      "text": "[Go down and look.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('drains_dreistrom', 'gate')"
+      ]
+     }
+    ],
+    "do": [
+     "set_flag('du_flushed')",
+     "give('coin', 200)",
+     "quest_set('du_votes', 120)",
+     "shake(14)",
+     "sfx('sluice')"
+    ]
+   },
+   "sold": {
+    "text": "He's writing. He doesn't look up, and he's got his hand over the page.\n\n\"Obstructions,\" says Benno Fahl. \"Cleared.\" And then: \"Do you know, I thought it'd be quieter than this.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "broken": {
+    "text": "He's sitting under his wheel. It goes round, if you push it. It goes round and round.\n\n\"Nineteen years,\" says Benno Fahl. \"I suppose I ought to report it.\" He takes a clean page, and looks at it, and for the first time since you've known him he's got both his hands on the table. \"I think I'll report it tomorrow.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "rings": {
+    "text": "\"The signal shall be given,\" says Benno Fahl. He's wearing a clean collar. \"They come up the ladder, you know. I go to the window. Yesterday I counted them. I wasn't sure at first if I should put that in the book.\"",
+    "options": [
+     {
+      "text": "And? Did you?",
+      "to": "count",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "count": {
+    "text": "He turns it round, so that you can read it. *Twenty-seven,* it says. *All.*",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "du_folk": {
+  "name": "",
+  "start": [
+   {
+    "to": "x"
+   }
+  ],
+  "nodes": {
+   "x": {
+    "text": [
+     {
+      "if": "quest('du_votes') == 100",
+      "text": "\"It's quiet now,\" is the answer. \"Well. It *was* quiet. Now it's quiet and nothing's going to happen. You've got to get used to it.\""
+     },
+     {
+      "if": "flag('du_bell_up')",
+      "text": "\"Ten minutes,\" is the answer, and there's a sort of smile. \"D'you know what you can do in ten minutes? I went back for the *cat*.\""
+     },
+     {
+      "text": "\"Talk to Odile. She's the Speaker. I only fish.\" There's a glance at the nine coats by the door, as there always is when somebody new has come in, in case it's one of them after all."
+     }
+    ],
+    "options": [
+     {
+      "text": "Anything worth finding down here?",
+      "to": "find",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "find": {
+    "text": "\"West drain's all rings and teeth. East drain's buttons, and something that eats you. And behind the door without a handle, on the left as you go west, that's the bank. It's been coming through the ceiling since '94.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "du_wheel": {
+  "name": "Gate wheel",
+  "start": [
+   {
+    "to": "x"
+   }
+  ],
+  "nodes": {
+   "x": {
+    "text": [
+     {
+      "if": "quest('du_votes') == 100",
+      "text": "It turns. There's nothing on the other end any more."
+     },
+     {
+      "if": "flag('du_flushed')",
+      "text": "It's still warm where the hands go."
+     },
+     {
+      "text": "One and a half turns, says the brass plate, and a red line on the rim where you have to stop. It would move with two fingers. You take your hand away again."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "du_gate": {
+  "name": "Flush gate",
+  "start": [
+   {
+    "if": "quest('du_votes') == 100",
+    "to": "stuck"
+   },
+   {
+    "if": "quest('du_votes') >= 10 and quest('du_votes') < 100",
+    "to": "x"
+   },
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "look": {
+    "text": "Iron plates, rivets as big as eggs, and behind it a river that leans. A thread of water comes out at the bottom and is cold enough to hurt. It hangs on two chains that go up to a beam.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "stuck": {
+    "text": "It's come down crooked, a hand deep into the stone sill, and has wedged itself between the posts. There isn't a machine in Dreistrom that would get it out again. In April the river will find another way.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "x": {
+    "text": "It hangs on two chains as thick as your wrist, and on a counterweight in a shaft in the wall. Without the weight it would never move again. Nobody's looking, apart from Ferris, and he isn't looking either.",
+    "options": [
+     {
+      "text": "[Take the chains apart at the shackle, with the tool kit.]",
+      "to": "cut",
+      "any": true,
+      "if": "has_item('tool_kit')"
+     },
+     {
+      "text": "[Get your shoulder under the counterweight and lift it off its hook.]",
+      "to": "cut",
+      "any": true,
+      "if": "attr('STR') >= 8"
+     },
+     {
+      "text": "[Dynamite, in the shaft.]",
+      "to": "boom",
+      "any": true,
+      "if": "has_item('dynamite')"
+     },
+     {
+      "text": "[Work out where a small person would have to push.]",
+      "to": "cut",
+      "any": true,
+      "if": "quest('du_votes') >= 10 and quest('du_votes') < 100",
+      "skill": [
+       "engineering",
+       50
+      ],
+      "fail": "no"
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "no": {
+    "text": "You push. It's been pushed by a river for two hundred years, and doesn't notice.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "boom": {
+    "text": "It's a small bang, for down here. The echo comes back three times, once out of every drain, and then the weight goes.",
+    "options": [
+     {
+      "text": "[Look.]",
+      "to": "cut",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('dynamite', 1)",
+     "sfx('explosion')"
+    ]
+   },
+   "cut": {
+    "text": "The weight goes down its shaft, and you can hear it going for a long time. Then the gate comes down.\n\nIt's as if somebody had shut a very large book. The dust falls off the vault all the way to the pillar. Ferris has taken his hand off the iron, and is holding it against his chest.\n\n\"Well,\" says Ferris. \"That's that. That's the fourteenth vote.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "sfx('door_blast')",
+     "shake(16)",
+     "quest_set('du_votes', 100)"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "ap_grete": {
+  "name": "Grete Russ",
+  "sprite": "tp_villager_f",
+  "tint": "#6f645c",
+  "portrait": "f_old",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 60,
+   "melee": 50
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "ap_grete",
+  "desc": "She's black to the elbows and grey from there on up. When she laughs you can see that she's got all her teeth, and is proud of it.",
+  "barks": [
+   "No pipes. No nails. No hurry.",
+   "It floats. Everything worth having floats.",
+   {
+    "if": "flag('ap_king')",
+    "text": "Well. Was it worth it?"
+   },
+   {
+    "if": "flag('ap_cold')",
+    "text": "In a *line*, they went. Like people with suitcases."
+   },
+   "Ott! Your sleeve's in it!"
+  ]
+ },
+ "ap_ott": {
+  "name": "Ott",
+  "sprite": "tp_villager_m",
+  "tint": "#6a625c",
+  "portrait": "m_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 40
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "ap_sons",
+  "desc": "The elder one. He begins the sentences.",
+  "barks": [
+   "If you lean over too far...",
+   "It's warm, that's the...",
+   "Ma says..."
+  ]
+ },
+ "ap_emil": {
+  "name": "Emil",
+  "sprite": "tp_villager_m",
+  "tint": "#726a60",
+  "portrait": "m_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 40
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "ap_sons",
+  "desc": "The younger one. He finishes them.",
+  "barks": [
+   "...you'll see yourself coming up.",
+   "...nice thing about it.",
+   "...we're not to go past the nose of the engine."
+  ]
+ },
+ "ap_lohe": {
+  "name": "Hannes Lohe",
+  "sprite": "tp_villager_m",
+  "tint": "#a07860",
+  "portrait": "m_old",
+  "level": 6,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "engineering": 70,
+   "melee": 55
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "ap_lohe",
+  "desc": "Stoker to the King. He's got no eyebrows, and he talks to the fire as one talks to a dog that one's fond of.",
+  "barks": [
+   "There. There's a good one.",
+   "A hundred and ten degrees, he wants it. In the *bath*.",
+   {
+    "if": "flag('ap_cold')",
+    "text": "They let me do it every Sunday now. He calls it a *fast*."
+   },
+   "Don't shut that. It wants to look at you."
+  ],
+  "faction": "scrap_kings"
+ },
+ "ap_kingman": {
+  "name": "The King's oilman",
+  "sprite": "tp_raider",
+  "tint": "#9a8a70",
+  "portrait": "m_villager",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 50
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "ap_kingfolk",
+  "desc": "Clean gloves. He's holding a gauge as if it might go off.",
+  "barks": [
+   "His Majesty's oil. Keep back.",
+   "It's just oil. I don't see what they made such a fuss about."
+  ],
+  "faction": "scrap_kings"
+ }
+}

@@ -1,0 +1,796 @@
+{
+ "ap_grete": {
+  "name": "Grete Russ",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "quest('ap_ninety') == 100",
+    "to": "burnt"
+   },
+   {
+    "if": "quest('ap_ninety') == 105",
+    "to": "killed"
+   },
+   {
+    "if": "quest('ap_ninety') == 120",
+    "to": "cold"
+   },
+   {
+    "if": "quest('ap_ninety') >= 10 and quest('ap_ninety') < 100",
+    "to": "hub"
+   },
+   {
+    "if": "flag('ap_killed')",
+    "to": "killed0"
+   },
+   {
+    "if": "flag('ap_met')",
+    "to": "again"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Show me your soles,\" says the woman. She's holding a lantern behind a pane of thick glass. \"Lift 'em up. No nails? Good. One nail, one spark, and we're all in the papers.\"\n\nThen she wipes her hand on something that's blacker than the hand, and gives it to you. \"Grete Russ. We skim. What drips down from up there, we take off again, and sell it back to 'em.\"",
+    "options": [
+     {
+      "text": "Is it a good living?",
+      "to": "living",
+      "any": true
+     },
+     {
+      "text": "The slate there. Three names are crossed out.",
+      "to": "slate",
+      "any": true,
+      "if": "flag('ap_slate') or attr('PER') >= 6"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ap_met')"
+    ]
+   },
+   "again": {
+    "text": "\"Soles!\" says Grete Russ. Then she sees who it is. \"Oh, you. You're clean.\"",
+    "options": [
+     {
+      "text": "Is it a good living?",
+      "to": "living",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "living": {
+    "text": "\"It was. There's a hundred and twenty-four years of oil on that water. The engines drip, and we skim. Nobody up there knows how deep it goes, and I'm not going to tell 'em. We were seven.\" She looks at her sons, and counts them. She does that often, you think. \"Now we're three.\"",
+    "options": [
+     {
+      "text": "What happened?",
+      "to": "slate",
+      "any": true
+     }
+    ]
+   },
+   "slate": {
+    "text": "\"Fritz was first. He went out as far as the engine. Number ninety-nine, you can't miss her, she's lying on her nose in the middle of it. There's an island of clinker round her firebox. Then Karl, he was going to look for Fritz. Then there was a new one, who'd only just come. I hadn't even got round to asking...\" She rubs at the slate with her sleeve.\n\n\"There's something in that firebox. It clicks. And there are more of them every week.\"",
+    "options": [
+     {
+      "text": "I could have a look at it.",
+      "to": "take",
+      "any": true
+     },
+     {
+      "text": "Why don't you burn it out?",
+      "to": "burnq",
+      "any": true
+     }
+    ]
+   },
+   "burnq": {
+    "text": "She stares at you, and then she starts to laugh, and she laughs till she's got to hold on to the table. \"*Burn* it! Down here! Oh, that's good. Ott, did you hear?\" Then she stops laughing. \"You *could*,\" says Grete Russ slowly. \"Once. If the separator was shut overnight, it'd stand a hand deep by the morning. One match. It'd burn for three days. There'd be nothing left of them. There wouldn't be anything left of us either, mind you. No oil, no skimmers.\"",
+    "options": [
+     {
+      "text": "I could have a look at it.",
+      "to": "take",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ap_burnq')"
+    ]
+   },
+   "take": {
+    "text": "\"Do. Only you've got no reason to, and I can't pay you much.\" She thinks. \"She's got a number plate. Brass, as big as a tea tray. The King would give his left leg for it, if he knew it was still there. I've had it under my bunk for years. You can have that.\n\nAnd if it comes to burning... ask me first. Or don't. But then don't tell me beforehand.\"",
+    "options": [
+     {
+      "text": "[Go and have a look.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('ap_ninety', 10)",
+     "only(flag('ap_killed'), \"quest_set('ap_ninety', 105)\")"
+    ]
+   },
+   "hub": {
+    "text": "\"Well?\" says Grete Russ. \"All your fingers? Show me.\"",
+    "options": [
+     {
+      "text": "They're sitting in the warm. In the clinker from the King's boilers.",
+      "to": "warm",
+      "any": true,
+      "if": "flag('ap_warm') and not flag('ap_lknow')"
+     },
+     {
+      "text": "What if the separator's shut, and somebody's got a match?",
+      "to": "burn2",
+      "any": true
+     },
+     {
+      "text": "Tell me about the engine.",
+      "to": "engine",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "warm": {
+    "text": "\"In the *warm*,\" says Grete Russ. She sits down. \"Well, of course they are. I'd be too. It comes down every quarter of an hour. It's Lohe's leavings. Hannes Lohe, over there, behind the iron door: he's the King's stoker. He's not a bad man. He's only got eyes for his fire.\" She works it out on her fingers. \"If that went out for a night... But he'd never. The King wants his bath.\"",
+    "options": [
+     {
+      "text": "I'll talk to him.",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ap_lknow')"
+    ]
+   },
+   "burn2": {
+    "text": "\"Then it burns,\" she says. \"And we go up the ladder, and I learn to knit.\" She isn't laughing. \"I won't stop you. I've got two sons, and I'd like to go on having two. But it'd be a pity.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ap_burnq')"
+    ]
+   },
+   "engine": {
+    "text": "\"Number ninety-nine. Express. She came in late, on that last night, by eleven minutes, and the roof wasn't there any more, and neither was the track. She had her lamps on. My gran saw it.\" It's easy to see that she's told this often, and that she likes to. \"Those lamps were on for three weeks. Under the oil. It looked like a cat.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "burnt": {
+    "text": [
+     {
+      "if": "flag('ap_paid')",
+      "text": "\"It's warm, anyway,\" says Grete Russ. She's knitting. It's terrible to look at."
+     },
+     {
+      "text": "Her face is red, on one side, as if she'd been sitting by a stove. She's watched it from the door for three days, she says. All three of them have.\n\n\"It was *blue*,\" says Grete Russ. \"On top. And underneath it was every colour there is. I never knew what we were swimming about on.\" She pulls something out from under her bunk, wrapped in a blanket. \"Here. I always keep my word. And up there, they tell me, for three days, nobody in the whole palace had cold feet.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Take the number plate.]",
+      "to": "got",
+      "any": true,
+      "if": "not flag('ap_paid')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "killed": {
+    "text": [
+     {
+      "if": "flag('ap_paid')",
+      "text": "\"Fourteen drums this week,\" says Grete Russ. \"And a pair of spectacles.\""
+     },
+     {
+      "text": "She looks you over, from the top to the bottom and back again, and counts your fingers, aloud.\n\n\"With your *hands*,\" says Grete Russ. \"Ott, Emil, come and look. That's what it looks like when somebody isn't afraid.\" She rummages under her bunk. \"We've fetched Fritz's boots. And Karl's. And the new one's. We've put them by the stove, till we find out what he was called.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Take the number plate.]",
+      "to": "got",
+      "any": true,
+      "if": "not flag('ap_paid')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "killed0": {
+    "text": "\"It's stopped clicking,\" says Grete Russ. \"All of a sudden. And you've got something on your sleeve that isn't oil.\" She doesn't ask. She goes and fetches something from under her bunk.",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "got",
+      "any": true,
+      "if": "not flag('ap_paid')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "cold": {
+    "text": [
+     {
+      "if": "flag('ap_paid')",
+      "text": "\"Lohe came over on Sunday,\" says Grete Russ. \"He brought a cake. It was burnt.\""
+     },
+     {
+      "text": "\"We were standing at the door,\" says Grete Russ. \"All three of us. You could hear it getting colder, the iron does that, it goes *tink*. And at four in the morning they came out. The big one in front, and the small ones behind her, each with an egg. Right past us! Down the outflow, and away. In a *line*.\" She shakes her head. \"I nearly waved.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Take the number plate.]",
+      "to": "got",
+      "any": true,
+      "if": "not flag('ap_paid')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "got": {
+    "text": "It's as big as a tea tray, and weighs as much as a dog. A nine and a nine, in brass, polished till you can see your face in it. Somebody's riveted two straps on the back.\n\n\"You hang it round your neck,\" says Grete Russ. \"My husband wore it when he went out. He used to say: nobody stops an express.\"",
+    "options": [
+     {
+      "text": "[Put it under your arm.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ap_paid')",
+     "give('ap_plate', 1)",
+     "give('coin', 60)"
+    ]
+   }
+  }
+ },
+ "ap_sons": {
+  "name": "",
+  "start": [
+   {
+    "to": "x"
+   }
+  ],
+  "nodes": {
+   "x": {
+    "text": [
+     {
+      "if": "quest('ap_ninety') == 105 or quest('ap_ninety') == 120",
+      "text": "\"We're going out to the engine tomorrow...\" says Ott.\n\n\"...just so as to have been there,\" says Emil."
+     },
+     {
+      "if": "quest('ap_ninety') == 100",
+      "text": "\"Ma's knitting us...\" says Ott.\n\n\"...something,\" says Emil. They both look worried."
+     },
+     {
+      "text": "\"It doesn't come near the light...\" says Ott.\n\n\"...but it comes near the warm,\" says Emil. \"Fritz had a hot-water bottle.\"\n\nThey look at one another. It's possible that they've never thought that sentence through to the end before."
+     }
+    ],
+    "options": [
+     {
+      "text": "Is there anything worth having down here?",
+      "to": "find",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(not flag('ap_killed') and quest('ap_ninety') < 100, \"set_flag('ap_warm')\")"
+    ]
+   },
+   "find": {
+    "text": "\"The paymaster's chest...\" says Ott.\n\n\"...in the wagon pits, right at the back,\" says Emil. \"We've never got it...\"\n\n\"...open,\" says Ott. For once they've got it the wrong way round, and it bothers them.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "ap_lohe": {
+  "name": "Hannes Lohe",
+  "portrait": "m_old",
+  "start": [
+   {
+    "if": "flag('ap_king')",
+    "to": "king_done"
+   },
+   {
+    "if": "flag('ap_cold')",
+    "to": "cold"
+   },
+   {
+    "if": "flag('ap_lmet')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Ssh,\" says the big man. He's sitting on a chair in front of an open fire door, with his hands on his knees. \"She's just caught. Look at that. That's beech, and a bit of coal, and a chair leg.\"\n\nAfter a while he remembers you. \"Lohe. I keep the King warm. What can I do for you?\"",
+    "options": [
+     {
+      "text": "Where does the ash go?",
+      "to": "ash",
+      "any": true
+     },
+     {
+      "text": "What does the King need so much heat for?",
+      "to": "bath",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ap_lmet')"
+    ]
+   },
+   "hub": {
+    "text": "\"Ssh,\" says Hannes Lohe. \"Oh, it's you. Sit down. Look at it.\"",
+    "options": [
+     {
+      "text": "Where does the ash go?",
+      "to": "ash",
+      "any": true,
+      "if": "not flag('ap_lash')"
+     },
+     {
+      "text": "What does the King need so much heat for?",
+      "to": "bath",
+      "any": true
+     },
+     {
+      "text": "Something's hatching in your ash.",
+      "to": "hatch",
+      "any": true,
+      "if": "flag('ap_warm') and quest('ap_ninety') >= 10 and quest('ap_ninety') < 100"
+     },
+     {
+      "text": "The skimmers over there have got a lot of oil.",
+      "to": "oil",
+      "any": true,
+      "if": "quest('ap_ninety') >= 10 and quest('ap_ninety') < 100"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ash": {
+    "text": "\"Down the chute. Every quarter of an hour. What happens to it then I don't know.\" He looks a little ashamed. \"One ought to know, oughtn't one? It's been *fire*, after all.\"",
+    "options": [
+     {
+      "text": "What does the King need so much heat for?",
+      "to": "bath",
+      "any": true
+     },
+     {
+      "text": "Something's hatching in it.",
+      "to": "hatch",
+      "any": true,
+      "if": "flag('ap_warm') and quest('ap_ninety') >= 10 and quest('ap_ninety') < 100"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ap_lash')"
+    ]
+   },
+   "bath": {
+    "text": "\"His bath. A hundred and ten degrees, morning and evening, in the tender of a Pacific. He sits in there and governs.\" Lohe sighs. \"And at night it's got to be kept up, in case he wakes and feels like it. He never does. It burns all night for *nobody*. I sit here and apologize to it.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hatch": {
+    "text": "He listens to all of it, and his face gets redder and redder, and it isn't the fire.\n\n\"On *my* clinker?\" says Hannes Lohe. \"They've been brooding on... and three people...\" He stands up. He's very large. \"I heard it clicking. I thought it was the pipes.\" He puts his hand on a lever with three words on it, and takes it away again. \"If I bank it for a night they'd freeze out. But then there'd be no bath in the morning. The last one who let the bath go cold was *in* the next one.\"",
+    "options": [
+     {
+      "text": "Tell him the tubes have to be scaled. Or she'll burst.",
+      "to": "scale",
+      "any": true,
+      "if": "not (quest('ap_ninety') >= 100)",
+      "skill": [
+       "engineering",
+       35
+      ],
+      "fail": "nope"
+     },
+     {
+      "text": "Tell him that a King ought to fast for one night. It's good for the character.",
+      "to": "scale",
+      "any": true,
+      "skill": [
+       "persuasion",
+       45
+      ],
+      "fail": "nope"
+     },
+     {
+      "text": "The fire's tired, Lohe. Look at it. It's burning for nobody.",
+      "to": "scale",
+      "any": true,
+      "if": "flag('ap_lbath')"
+     },
+     {
+      "text": "Leave it, then.",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ap_lknow')",
+     "set_flag('ap_lbath')"
+    ]
+   },
+   "nope": {
+    "text": "\"He'd ask questions,\" says Lohe. \"I'm no good at questions. I go red, and nobody notices, because I'm always red, and then I start to sweat.\"",
+    "options": [
+     {
+      "text": "[Think of something else.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "scale": {
+    "text": "He looks into the fire for quite a while. It's possible that he's asking it.\n\n\"Yes,\" says Hannes Lohe. \"Yes. She's earned it.\" And he takes hold of the lever, on the side where there's still paint on it, and draws it across, and shuts the doors, one after another, from the top to the bottom, as one shuts a child's eyes.\n\nIt gets dark. It gets quiet. You hadn't noticed how loud it was. After an hour the iron begins to tick, and after three you can see your breath.\n\nAt four in the morning something goes by outside, in a long line, clicking.",
+    "options": [
+     {
+      "text": "[Open the door a crack.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('drains_kingsyard', 'stoke')"
+      ]
+     }
+    ],
+    "do": [
+     "set_flag('ap_cold')",
+     "pass_time(420)",
+     "quest_set('ap_ninety', 120)"
+    ]
+   },
+   "cold": {
+    "text": "\"Every Sunday,\" says Hannes Lohe. \"He says he's never *thought* so clearly. He sat there in the tender, with his teeth chattering, and abolished two taxes.\" He pats the iron. \"She sleeps right through.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "oil": {
+    "text": "\"What oil?\" says Lohe. Then he says: \"Oh. *That* oil.\" He lowers his voice, though there's nobody here but the fire. \"The King's oilman would pay two hundred and fifty for knowing that. You'd only have to shut the separator, and open the cock on the old pipe. Then it'd all run up into the tank by itself.\" He doesn't look at you. \"And those down there would be standing beside it. They'd have to go. I'm only saying what he'd pay. I've not said that you should.\"",
+    "options": [
+     {
+      "text": "[Remember it.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ap_oil')"
+    ]
+   },
+   "king_done": {
+    "text": "\"It burns well,\" says Hannes Lohe. He's turned his chair a little, so that he's got his back to you. \"The old woman came by, with her bundle. She asked if I'd got room for her two lads. I said I'd have to ask. I asked the fire. It didn't say anything.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "ap_sep": {
+  "name": "Oil separator",
+  "start": [
+   {
+    "if": "flag('ap_king')",
+    "to": "king"
+   },
+   {
+    "if": "flag('ap_burnt')",
+    "to": "empty"
+   },
+   {
+    "if": "flag('ap_shut')",
+    "to": "shut"
+   },
+   {
+    "if": "quest('ap_ninety') >= 10 and quest('ap_ninety') < 100",
+    "to": "x"
+   },
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "look": {
+    "text": "Water goes out at the bottom. What swims on top runs over a lip, as thin and as golden as honey, into a drum. It makes almost no noise.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "king": {
+    "text": "It's shut. In the pipe overhead something's running upwards.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "empty": {
+    "text": "Clean water, in and out. It looks as if it didn't know what it was for.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "x": {
+    "text": "There's a gate on it with a red hand wheel. If that's shut the oil can't get out of the pit, and stands there, and gets deeper.\n\nOver your head runs an old pipe with a cock on it. KING'S TANK, it says.",
+    "options": [
+     {
+      "text": "[Shut the gate, and wait till morning.]",
+      "to": "close",
+      "any": true
+     },
+     {
+      "text": "[Shut the gate, open the cock, and go and tell the King's oilman.]",
+      "to": "sell",
+      "any": true,
+      "if": "flag('ap_oil')"
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "shut": {
+    "text": "It's shut. It's been shut for a night. The drums are empty, and from over there, from the pit, comes a smell that makes your eyes water.",
+    "options": [
+     {
+      "text": "[Open it again.]",
+      "to": "reopen",
+      "any": true
+     },
+     {
+      "text": "[Open the cock, and go and tell the King's oilman.]",
+      "to": "sell",
+      "any": true,
+      "if": "flag('ap_oil') and quest('ap_ninety') >= 10 and quest('ap_ninety') < 100"
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "close": {
+    "text": "It goes round eleven times. The golden thread gets thinner, and breaks.\n\nYou sit down on a drum and wait. Nobody comes. Along towards morning you can hear that the clicking has got closer together, as if they were all sitting a bit nearer to each other.",
+    "options": [
+     {
+      "text": "[Get up.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ap_shut')",
+     "pass_time(480)"
+    ]
+   },
+   "reopen": {
+    "text": "It goes round eleven times. The golden thread's back.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('ap_shut', false)"
+    ]
+   },
+   "sell": {
+    "text": "You hear it go up the pipe, with a gurgle, like somebody who's been thirsty for a long time.\n\nThe oilman's got clean gloves on, and he counts out the money without taking them off. \"And the people?\" he says. \"Oh, we'll tell them. They can apply.\"\n\nBy the time you're back down there's a nail in the wall where the slate used to hang. They've taken the slate with them.",
+    "options": [
+     {
+      "text": "[Count it again.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('drains_kingsyard', 'ladder')"
+      ]
+     }
+    ],
+    "do": [
+     "set_flag('ap_king')",
+     "set_flag('ap_shut')",
+     "pass_time(180)",
+     "give('coin', 250)",
+     "quest_set('ap_ninety', 110)"
+    ]
+   }
+  }
+ },
+ "ap_edge": {
+  "name": "Skimmers' step",
+  "start": [
+   {
+    "if": "flag('ap_burnt')",
+    "to": "after"
+   },
+   {
+    "if": "quest('ap_ninety') >= 10 and quest('ap_ninety') < 100 and flag('ap_shut') and not flag('ap_king')",
+    "to": "deep"
+   },
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "after": {
+    "text": "You look down, and see water. Ordinary water, with an old face in it.",
+    "options": [
+     {
+      "text": "[Get down.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "look": {
+    "text": "It's only as thick as a finger, here at the edge. Under it's the water. You drop a bit of ash on it, and it goes round once, and sinks.",
+    "options": [
+     {
+      "text": "[Get down.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "deep": {
+    "text": "It's a hand deep now, and it's so still that you can see the vault in it, and the lamps, and the chutes with their red mouths. Over there, by the engine, they're clicking.\n\nIt would only take a very little.",
+    "options": [
+     {
+      "text": "[Throw a light on it, and run.]",
+      "to": "burn",
+      "any": true
+     },
+     {
+      "text": "[Get down.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "burn": {
+    "text": "It doesn't catch at once. The match lies on it, and burns, and for a moment you think that that's all.\n\nThen a blue ring goes out from it, quite slowly, like the ring from a stone. When it gets to the far wall there's a sound as if somebody had pulled a very large sheet off a very large piece of furniture.",
+    "options": [
+     {
+      "text": "[Run.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('drains_kingsyard', 'ladder')"
+      ]
+     }
+    ],
+    "do": [
+     "set_flag('ap_burnt')",
+     "sfx('explosion')",
+     "shake(12)",
+     "pass_time(30)",
+     "quest_set('ap_ninety', 100)"
+    ]
+   }
+  }
+ },
+ "ap_kingfolk": {
+  "name": "",
+  "start": [
+   {
+    "to": "x"
+   }
+  ],
+  "nodes": {
+   "x": {
+    "text": "\"Forty drums a week,\" says the man with the gloves. \"We might've had that for a hundred years. Nobody thought of asking what was under the floor.\" Something clicks, out in the pit. He looks up. \"What's that?\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ }
+}

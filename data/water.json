@@ -12,6 +12,10 @@
   "clear": {"shallow": "#5d7f80", "deep": "#14343f", "sky": "#a8bcc4", "murk": 0.40, "mirror": 0.34},
   "toxic": {"shallow": "#48521f", "deep": "#171e0d", "sky": "#7c8a5e", "murk": 0.84, "mirror": 0.16, "scum": 0.42, "scum_col": "#5a6227", "glow": 0.10, "speed": 0.7},
   "toxic_deep": {"shallow": "#3d4d1c", "deep": "#0f1807", "sky": "#738550", "murk": 0.90, "mirror": 0.18, "scum": 0.35, "scum_col": "#525d22", "glow": 0.10, "speed": 0.7},
-  "sewage": {"shallow": "#40351b", "deep": "#1b170c", "sky": "#64624b", "murk": 0.92, "mirror": 0.22, "scum": 0.10, "scum_col": "#3f3717", "speed": 1.3}
+  "sewage": {"shallow": "#40351b", "deep": "#1b170c", "sky": "#64624b", "murk": 0.92, "mirror": 0.22, "scum": 0.10, "scum_col": "#3f3717", "speed": 1.3},
+  "brine": {"shallow": "#8a9482", "deep": "#39463f", "sky": "#a9b2a6", "murk": 0.72, "mirror": 0.30, "scum": 0.22, "scum_col": "#b9b7a6", "speed": 0.5},
+  "lager": {"shallow": "#80581f", "deep": "#52330f", "sky": "#b0935c", "murk": 0.82, "mirror": 0.28, "scum": 0.10, "scum_col": "#94763f", "speed": 0.9},
+  "sump": {"shallow": "#2f3e37", "deep": "#0b1211", "sky": "#6f7f7a", "murk": 0.60, "mirror": 0.34, "scum": 0.06, "scum_col": "#3c4438", "speed": 0.6},
+  "oil": {"shallow": "#17140f", "deep": "#050504", "sky": "#77727c", "murk": 0.97, "mirror": 0.40, "scum": 0.20, "scum_col": "#3b2c44", "speed": 0.5}
  }
 }

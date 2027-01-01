@@ -1,0 +1,18 @@
+{
+ "wc_valve": {
+  "name": "Foot Valve",
+  "type": "quest",
+  "icon": "misc",
+  "weight": 3,
+  "value": 0,
+  "desc": "Brass, as big as a saucer, in oiled paper. On the label: BEAM PUMP, LEFT. 300 TOKENS. URGENT."
+ },
+ "wc_boots": {
+  "name": "The Fitter's Boots",
+  "type": "misc",
+  "icon": "misc",
+  "weight": 1.2,
+  "value": 180,
+  "desc": "Double-soled, no nails, hardly worn. You catch yourself walking forty steps a minute in them."
+ }
+}

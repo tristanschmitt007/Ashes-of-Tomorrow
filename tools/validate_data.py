@@ -909,7 +909,7 @@ def map_grids(m, props_man):
                 terr[y][x] = True
             if x < len(wrow) and wk.get(wrow[x], "") != "":
                 wall[y][x] = True
-    for q in A(m.get("patches")):             # floors that change: what may stand there is judged by the floor that comes
+    for q in ([] if m.get("drowns") else A(m.get("patches"))):             # floors that change: what may stand there is judged by the floor that comes  (not where the map is meant to be shut off then: "drowns")
         for y in range(int(q["y"]), int(q["y"]) + int(q["h"])):
             for x in range(int(q["x"]), int(q["x"]) + int(q["w"])):
                 if 0 <= x < w and 0 <= y < h:
@@ -951,6 +951,7 @@ def check_maps(db, exprs):
         mid = parts[1]
         spawn = parts[2] if len(parts) > 2 else "default"
         used_maps.add(mid)
+        if mid.startswith("s_") and mid[2:] in db.locations: return      # a generated place, built when somebody walks in
         if mid not in db.maps:
             if ('"%s"' % mid) in scripts_txt:
                 warn("maps", file, who, "%s -> map '%s' has no file (a script mentions the id, maybe a runtime map)" % (what, mid))

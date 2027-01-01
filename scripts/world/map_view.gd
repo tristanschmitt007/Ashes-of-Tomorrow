@@ -141,6 +141,7 @@ func load_map(map_id: String, spawn := "default") -> void:
 		return
 	if saved.has("def") and not bool(def.get("tidy", false)): _tidy_stored()
 	if saved.has("def") and bool(def.get("outdoor", true)) and not bool(def.get("grown", false)): _grow_stored()
+	if saved.has("def"): preload("res://scripts/systems/undertown.gd").way_in(map_id, def)
 	if saved.has("def"): load("res://scripts/systems/bunkers.gd").fit(map_id)      # numbered bunkers: door, stores, strongroom, keycards
 	w = int(def["w"]); h = int(def["h"])
 	G.mapview = self
@@ -206,7 +207,7 @@ func _a39_prefetch(saved: Dictionary) -> void:
 
 ## Map extensions: every script res://scripts/world/ext/<name>.gd (extends Node) is added as a child named <name>
 ## after the map is built and gets attach(map) called. Order as listed. A missing file is skipped.
-const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer", "sky", "daily", "blood", "longroad", "tide", "critters", "small", "tiny", "lit", "height", "wehr", "afloat"]      # caravans first: no grass grows through a trader's cart
+const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer", "sky", "daily", "blood", "longroad", "tide", "critters", "small", "tiny", "lit", "height", "wehr", "afloat", "voices"]      # caravans first: no grass grows through a trader's cart
 var ext := {}
 func _load_ext() -> void:
 	for n in EXT:
@@ -401,7 +402,7 @@ func water_look() -> String:
 
 func is_sewer() -> bool:
 	## Dirty water between walls: channels with straight sides, and what ext/sewer.gd does in them.
-	return not def.get("outdoor", true) and water_look() == "sewage"
+	return not def.get("outdoor", true) and (water_look() == "sewage" or def.get("sewer", false))
 
 func _water_weather() -> void:
 	DB.water_rain(float(DB.weather(weather).get("rings", 0.0)) if def.get("outdoor", true) else 0.0)

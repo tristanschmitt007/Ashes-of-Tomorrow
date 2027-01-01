@@ -1,0 +1,70 @@
+{
+ "ap_ninety": {
+  "name": "Ninety-Nine",
+  "cat": "side",
+  "giver": "Grete Russ",
+  "loc": "kingsyard",
+  "pay": "a number plate",
+  "desc": "Under Kingsyard three skimmers have not come back from an engine that fell through the roof in 2073. Something is clicking in its firebox.",
+  "stages": {
+   "10": {
+    "log": "Grete Russ and her sons skim the oil off the water under Kingsyard. They used to be seven. There is something in the firebox of engine number ninety-nine, and there are more of them every week. I can go there and kill it. If the separator is shut for a night, the oil stands a hand deep, and then one light from the skimmers' step is enough; but then the skimmers have nothing to live on. Perhaps there is a reason why it likes being there.",
+    "obj": "Get rid of what is nesting in number ninety-nine",
+    "mark": [
+     {
+      "actor": "ap_brood",
+      "on": "drains_kingsyard"
+     },
+     {
+      "actor": "ap_lohe",
+      "on": "drains_kingsyard"
+     },
+     {
+      "prop": "ap_sep",
+      "on": "drains_kingsyard"
+     }
+    ]
+   },
+   "100": {
+    "log": "The pit burnt for three days, blue on top. There is nothing left in the firebox. There is nothing left on the water either. In the palace nobody had cold feet.",
+    "xp": 300,
+    "done": true,
+    "do": [
+     "karma_add(-1)",
+     "rep_add('free_cities', 1)"
+    ]
+   },
+   "105": {
+    "log": "I went to number ninety-nine and killed it, by hand. They are skimming again. By the stove stand three pairs of boots.",
+    "xp": 420,
+    "done": true,
+    "do": [
+     "karma_add(3)",
+     "rep_add('free_cities', 3)",
+     "deed('honour')"
+    ]
+   },
+   "110": {
+    "log": "The oil runs into the King's tank now. Two hundred and fifty tokens. The skimmers can apply. Nobody has asked me what was in the firebox.",
+    "xp": 140,
+    "done": true,
+    "do": [
+     "rep_add('scrap_kings', 5)",
+     "karma_add(-9)",
+     "deed('greed')"
+    ]
+   },
+   "120": {
+    "log": "Hannes Lohe banked the King's fires for one night. At four in the morning the brood moved out, in a line, each of them with an egg. Nobody had to burn, and nobody had to fight. The King has had a cold bath, and abolished two taxes.",
+    "xp": 460,
+    "done": true,
+    "do": [
+     "karma_add(4)",
+     "rep_add('free_cities', 3)",
+     "rep_add('scrap_kings', 2)",
+     "deed('knowledge')"
+    ]
+   }
+  }
+ }
+}

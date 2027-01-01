@@ -1,0 +1,23 @@
+{
+ "sa_files": {
+  "rolls": [
+   2,
+   3
+  ],
+  "items": [
+   [
+    "@pool_junk",
+    3
+   ],
+   [
+    "coin",
+    2
+   ],
+   [
+    "@pool_valuables",
+    1
+   ]
+  ],
+  "always": []
+ }
+}

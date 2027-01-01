@@ -1,0 +1,24 @@
+{
+ "ap_plate": {
+  "name": "Ninety-Nine",
+  "type": "armor",
+  "icon": "combat_armor",
+  "weight": 7.5,
+  "value": 1400,
+  "rarity": "unique",
+  "fixed": true,
+  "desc": "The number plate of an express that came in eleven minutes late. Brass, as big as a tea tray, with two straps. Unique: blows glance off it, fire knows it, and nobody stops an express.",
+  "armor": {
+   "slot": "armor",
+   "mods": {
+    "ac": 8,
+    "dr_normal": 30,
+    "dt_normal": 4,
+    "dr_fire": 40,
+    "dt_fire": 3,
+    "dr_blunt": 30,
+    "sequence": 1
+   }
+  }
+ }
+}

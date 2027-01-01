@@ -230,8 +230,8 @@ class Map:
                         if self.inside(p["x"] + i, p["y"] + j): b[p["y"] + j][p["x"] + i] = True
         return b
     def validate(self):
-        keep = self.fl; self.fl = [list(r) for r in keep]           # as the map is when everything that can happen to its floor has
-        for q in self.meta.get("patches", []): self.fill(q["x"], q["y"], q["w"], q["h"], q["floor"])
+        keep = self.fl; self.fl = [list(r) for r in keep]           # as the map is when everything that can happen to its floor has (drowns: it is meant to be shut off then)
+        for q in ([] if self.meta.get("drowns") else self.meta.get("patches", [])): self.fill(q["x"], q["y"], q["w"], q["h"], q["floor"])
         try: return self._validate()
         finally: self.fl = keep
     def _validate(self):

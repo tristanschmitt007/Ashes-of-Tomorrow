@@ -1,0 +1,697 @@
+{
+ "wc_hille": {
+  "name": "Hille",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "flag('wc_gone')",
+    "to": "bye"
+   },
+   {
+    "if": "quest('wc_steps') >= 10 and quest('wc_steps') < 100",
+    "to": "hub"
+   },
+   {
+    "if": "flag('wc_met')",
+    "to": "again"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Sit down,\" says the woman on the bench, \"you're making me tired.\" Her heel's going up and down. She looks at it, and it stops, and then it starts again.\n\n\"Hille. I had a barge. I owed for a loaf of bread, and I said I'd pay on Friday. And you? What do you owe?\"",
+    "options": [
+     {
+      "text": "Nothing. What is all this?",
+      "to": "what",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wc_met')"
+    ]
+   },
+   "again": {
+    "text": "\"Still here? Good. Sit down.\"",
+    "options": [
+     {
+      "text": "What is all this?",
+      "to": "what",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "what": {
+    "text": "\"This is why Dijkfort Zeven's never flooded.\" She points with her chin at the wheels. \"Two metres and a half below the sea. It comes in everywhere, day and night, and what comes in has to go out again. There was an engine. It broke in '88, and the new valve would've cost three hundred tokens. And the commandant looked at the sum. And then he looked at the list of people who owed somebody something.\"",
+    "options": [
+     {
+      "text": "Nobody up there knows about this?",
+      "to": "know",
+      "any": true
+     },
+     {
+      "text": "And how long do you have to stay?",
+      "to": "howlong",
+      "any": true
+     }
+    ]
+   },
+   "know": {
+    "text": "\"They come as far as the door on feast days, with the children, and listen. *It's running nicely.* The children wave.\" Her heel's going. \"I waved back once. I'd forgotten that you can't see in.\"",
+    "options": [
+     {
+      "text": "And how long do you have to stay?",
+      "to": "howlong",
+      "any": true
+     }
+    ]
+   },
+   "howlong": {
+    "text": "\"Till it's paid off. The loaf was four tokens. Then there's the bread and the bunk, those go on the bill as well. I'm at eleven hundred.\" She laughs, though there isn't much left in it. \"I've worked it out. If I live to be three hundred I'll be even with them.\"",
+    "options": [
+     {
+      "text": "What could be done about it?",
+      "to": "could",
+      "any": true
+     }
+    ]
+   },
+   "could": {
+    "text": "She holds up three fingers, close to her chest, so that the guard doesn't see them.\n\n\"One. The engine. The fitter swore there was a valve among the spares in the old magazine. He went to get it. That was nine years ago.\n\nTwo. There's a red wheel in the sluice chamber. If you turn that, there's no more *keeping* dry. Then there's nothing left to tread for.\n\nThree. You're rich.\" She looks at your shoes. \"Well. Two, then.\"",
+    "options": [
+     {
+      "text": "I'll see about the engine.",
+      "to": "go",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('wc_steps', 10)",
+     "only(has_item('wc_valve'), \"quest_set('wc_steps', 20)\")"
+    ]
+   },
+   "go": {
+    "text": "\"There's something in the water there,\" says Hille. \"In the magazine. I don't know what. It hasn't got a *rhythm*.\" She shudders. It's the worst thing she can think of.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "flag('wc_pump')",
+      "text": "She's sitting quite still. Both heels are on the floor.\n\n\"It's going,\" says Hille. \"I can hear it. It's going, and I'm *sitting*.\" She grips the edge of the bench. \"Now somebody's got to tell him. He's got the folders.\""
+     },
+     {
+      "text": "\"Well?\" says Hille. \"Quick. I'm on again in a bit.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "If I open the sluice, can you get everybody out?",
+      "to": "ready",
+      "any": true,
+      "if": "not flag('wc_ready') and not flag('wc_pump')"
+     },
+     {
+      "text": "What's Ruurd Tas like?",
+      "to": "ruurd",
+      "any": true
+     },
+     {
+      "text": "Tell me again what could be done.",
+      "to": "could2",
+      "any": true,
+      "if": "not flag('wc_pump')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "could2": {
+    "text": "\"Valve. Magazine, on the dry bit, in the corner. Or the red wheel. Or money.\" She's counted them off on her toes.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "ready": {
+    "text": "She thinks about it, and while she's thinking her heel keeps time.\n\n\"From the wheel to the top of the ladder it's a hundred and ninety steps,\" says Hille. \"With Sien on Dirk's back. Eleven minutes, it took, when Jaap had cramp, till it was up to *there*.\" She holds her hand against the wall. \"I'll tell them. When they hear the sea they'll go, and they'll leave the boots. But the town, you know. The cellars. That'll be that, with *never*.\"",
+    "options": [
+     {
+      "text": "I know.",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wc_ready')"
+    ]
+   },
+   "ruurd": {
+    "text": "\"He's got a bed in the guardroom, and he's never in it. If the wheel stops for as long as you need to sneeze he's standing there in his socks. He isn't a brute. He's *frightened*. He knows how high the sea is, that's all. He's the only one up there who does.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "bye": {
+    "text": "\"I'm going to go and lie down somewhere,\" says Hille, \"on a hill.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "wc_ruurd": {
+  "name": "Ruurd Tas",
+  "portrait": "m_old",
+  "start": [
+   {
+    "if": "quest('wc_steps') == 105",
+    "to": "bought"
+   },
+   {
+    "if": "quest('wc_steps') == 100",
+    "to": "done"
+   },
+   {
+    "if": "flag('wc_pump') and quest('wc_steps') >= 10 and quest('wc_steps') < 100",
+    "to": "pump"
+   },
+   {
+    "if": "flag('wc_rmet')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "There's a box with a pendulum on the desk, and it goes *tock*, and the man behind it nods each time, very slightly.\n\n\"Who let you down here?\" says Ruurd Tas. *Tock.* \"It says engine room.\" *Tock.* \"This is the engine room. What you see out there's the engine. I'd take it kindly if you'd say that, upstairs, if anybody asks.\"",
+    "options": [
+     {
+      "text": "Those are people.",
+      "to": "people",
+      "any": true
+     },
+     {
+      "text": "It sounds very well.",
+      "to": "well",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wc_rmet')"
+    ]
+   },
+   "well": {
+    "text": "\"Forty,\" says Ruurd Tas. For a moment he looks almost happy.",
+    "options": [
+     {
+      "text": "Those are people.",
+      "to": "people",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "people": {
+    "text": "\"Two metres forty-one,\" he says. \"That's how high it's standing outside, at this moment. Four thousand people are asleep in there. *Tock.* If that stops for eleven minutes it's up to a child's chin. So: yes. They're people. I count them every morning. I know their birthdays.\" *Tock.* \"Give me an engine and I'll carry them up the ladder on my back.\"",
+    "options": [
+     {
+      "text": "There was an engine.",
+      "to": "engine",
+      "any": true
+     },
+     {
+      "text": "What would their debts come to?",
+      "to": "buy",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "engine": {
+    "text": "\"It wants a valve. Three hundred tokens, and it's got to come by sea. I've asked every year. The commandant says: it's running nicely, isn't it?\" He lays two fingers on the box. \"We had a fitter who said there was one in the spares. He's owed us a pair of boots since.\"",
+    "options": [
+     {
+      "text": "What would their debts come to?",
+      "to": "buy",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": "*Tock.* \"You again. Don't stand in the draught, it makes them cough.\"",
+    "options": [
+     {
+      "text": "There was an engine.",
+      "to": "engine",
+      "any": true
+     },
+     {
+      "text": "What would their debts come to?",
+      "to": "buy",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "buy": {
+    "text": "He's got the sum in his head. \"Eight thousand and some. But nobody'd ever get that out of them, and the commandant knows it. If somebody put three hundred and thirty on the table I could write *settled* on all eleven.\" He looks at you, and his pipe's gone still. \"You do know that I'd need eleven others by the evening?\"",
+    "options": [
+     {
+      "text": "[Put three hundred and thirty tokens on the table.]",
+      "to": "paid",
+      "any": true,
+      "if": "quest('wc_steps') >= 10 and quest('wc_steps') < 100 and money() >= 330 and not flag('wc_pump')"
+     },
+     {
+      "text": "Others?",
+      "to": "others",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "others": {
+    "text": "\"There's always somebody who owes something,\" says Ruurd Tas. \"I don't like it. I've never met anybody who did. That's how I know it'll go on.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "paid": {
+    "text": "He counts it, and writes *settled* eleven times, and blots it eleven times. Then he goes out into the hall. You don't hear what he says. You only hear that, for the first time in nine years, the wheels are slowing down.\n\nThen there's the sound of a great many bare feet on a ladder.\n\n\"Eleven minutes,\" says Ruurd Tas when he comes back. He's taken off his jacket. He's rolling up his trousers. \"You could lend a hand. Or a foot.\"",
+    "options": [
+     {
+      "text": "[Tread with him till the others come.]",
+      "to": "tread",
+      "any": true
+     }
+    ],
+    "do": [
+     "pay(330)",
+     "set_flag('wc_gone')",
+     "set_flag('wc_bought')"
+    ]
+   },
+   "tread": {
+    "text": "You find the step after a while. It isn't hard. That's the terrible thing about it.\n\nTowards evening the door opens and eleven people are brought in. One owes for a goose. One's very young. Nobody looks at you, and you go up the ladder, and your legs keep on going all night.",
+    "options": [
+     {
+      "text": "[Lie down somewhere.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('drains_dijkfort', 'ladder')"
+      ]
+     }
+    ],
+    "do": [
+     "pass_time(420)",
+     "quest_set('wc_steps', 105)"
+    ]
+   },
+   "pump": {
+    "text": "He's standing in the doorway in his socks. He's got his head on one side.\n\n\"Twenty-three strokes,\" says Ruurd Tas. \"Twenty-three. That's the beat of the *engine*. I haven't heard that since...\" He puts out a hand and stops the pendulum. The box goes quiet. Outside it goes on.\n\n\"It'll hold,\" he says. He isn't asking. He's begging.",
+    "options": [
+     {
+      "text": "It'll hold. You don't need them any more.",
+      "to": "free",
+      "any": true
+     },
+     {
+      "text": "You said you'd carry them up the ladder.",
+      "to": "free",
+      "any": true
+     }
+    ]
+   },
+   "free": {
+    "text": "He takes the eleven folders off the shelf, and opens the door of the stove, and puts them in one after another. He reads out the names as he does it, and the birthdays.\n\nThen he goes out into the hall, and bends down in front of an old woman, and she looks at his back for quite some time before she climbs on.",
+    "options": [
+     {
+      "text": "[Hold the ladder.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('drains_dijkfort', 'ladder')"
+      ]
+     }
+    ],
+    "do": [
+     "set_flag('wc_gone')",
+     "pass_time(60)",
+     "quest_set('wc_steps', 100)"
+    ]
+   },
+   "done": {
+    "text": [
+     {
+      "if": "flag('wc_paid')",
+      "text": "He's asleep. He's sitting at his desk with his cheek on the box with the pendulum, and the pump's going, and he doesn't wake up."
+     },
+     {
+      "text": "\"I slept,\" says Ruurd Tas. \"Nine hours. I dreamt of nothing at all.\" He pushes a pair of boots across the desk, good ones, double-soled, and a tin. \"The boots were the fitter's. I had them put by. And that's out of the coffee fund. The commandant's very pleased with the engine. He says it's running *nicely*.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Take the boots and the tin.]",
+      "to": "got",
+      "any": true,
+      "if": "not flag('wc_paid')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "got": {
+    "text": "They're a good fit. They've never been anywhere.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wc_paid')",
+     "give('wc_boots', 1)",
+     "give('coin', 110)"
+    ]
+   },
+   "bought": {
+    "text": "*Tock*, goes the box. *Tock.* There are eleven new folders on the shelf.\n\n\"One's called Hille as well,\" says Ruurd Tas. \"I thought you'd like to... no. Perhaps not.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "wc_engine": {
+  "name": "Beam pump",
+  "start": [
+   {
+    "if": "flag('wc_pump')",
+    "to": "runs"
+   },
+   {
+    "to": "x"
+   }
+  ],
+  "nodes": {
+   "runs": {
+    "text": "The beam goes over, and back. Twenty-three strokes to the minute. With every stroke the sea goes a little further away.",
+    "options": [
+     {
+      "text": "[Leave it be.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "x": {
+    "text": "There's nothing wrong with it. It's been greased, it's been polished, the boiler's full. Only, in the left-hand cylinder, where the foot valve should be, there's a hole as big as a saucer, with a bunch of dried flowers in it.",
+    "options": [
+     {
+      "text": "[Fit the valve, with the tool kit.]",
+      "to": "fit",
+      "any": true,
+      "if": "has_item('wc_valve') and has_item('tool_kit')"
+     },
+     {
+      "text": "[Fit the valve with whatever's on the bench.]",
+      "to": "fit",
+      "any": true,
+      "if": "has_item('wc_valve')",
+      "skill": [
+       "engineering",
+       40
+      ],
+      "fail": "no"
+     },
+     {
+      "text": "[Put the flowers back.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "no": {
+    "text": "It's in, and it's crooked. It hisses at you. You take it out again before something breaks that isn't broken yet.",
+    "options": [
+     {
+      "text": "[Have another look at it.]",
+      "to": "x",
+      "any": true
+     },
+     {
+      "text": "[Leave it be.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "fit": {
+    "text": "It goes in with a click, as if somebody had been waiting to say something.\n\nYou light the boiler. For quite a while nothing happens. Then the beam gives a sort of sigh, and dips, and comes up again, and in the hall next door somebody misses a step, for the first time in years, and somebody else says: *listen!*",
+    "options": [
+     {
+      "text": "[Listen.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('drains_dijkfort', 'engine')"
+      ]
+     }
+    ],
+    "do": [
+     "take('wc_valve', 1)",
+     "set_flag('wc_pump')",
+     "sfx('dr_beam')",
+     "only(quest('wc_steps') < 30, \"quest_set('wc_steps', 30)\")"
+    ]
+   }
+  }
+ },
+ "wc_sluice": {
+  "name": "Sluice wheel",
+  "start": [
+   {
+    "if": "flag('wc_flood')",
+    "to": "over"
+   },
+   {
+    "if": "quest('wc_steps') >= 10 and quest('wc_steps') < 100 and not flag('wc_pump')",
+    "to": "x"
+   },
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "look": {
+    "text": "You put your hand on the gate. It's cold, and it's pushing back.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "over": {
+    "text": "It's done. It can't be undone.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "x": {
+    "text": "Eleven coats of red paint. Under the last one somebody's scratched: *please*. It doesn't say what.\n\nBehind it's the sea, two metres and forty-one higher than your shoes.",
+    "options": [
+     {
+      "text": "[Turn it. They know what they have to do.]",
+      "to": "open",
+      "any": true,
+      "if": "flag('wc_ready')"
+     },
+     {
+      "text": "[Turn it. They'll hear it in time.]",
+      "to": "blind",
+      "any": true,
+      "if": "not flag('wc_ready')"
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "open": {
+    "text": "You'd thought there would be a roar. There's only a sort of breath, and then the floor's gone, and where it was there's something black that is getting higher, quite calmly, and has all the time in the world.\n\nYou run. Above you, a long way off, you can hear feet on a ladder: bare ones, a lot of them, and somebody with a voice like a door who's calling out the step. *And up. And up. And up.*",
+    "options": [
+     {
+      "text": "[Up to the dyke.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('drains_dijkfort', 'river')"
+      ]
+     }
+    ],
+    "do": [
+     "sfx('sluice')",
+     "shake(16)",
+     "set_flag('wc_flood')",
+     "set_flag('wc_gone')",
+     "quest_set('wc_steps', 110)"
+    ]
+   },
+   "blind": {
+    "text": "You'd thought there would be a roar. There's only a sort of breath, and then the floor's gone, and where it was there's something black that is getting higher, quite calmly, and has all the time in the world.\n\nYou run. Behind you the wheels are still turning. Forty. Forty. They won't look up, you remember, because then you miss the step.\n\nThen it's thirty-eight. Then it's a lot of people shouting. Then, after eleven minutes, it's nothing.",
+    "options": [
+     {
+      "text": "[Up to the dyke.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('drains_dijkfort', 'river')"
+      ]
+     }
+    ],
+    "do": [
+     "sfx('sluice')",
+     "shake(16)",
+     "set_flag('wc_flood')",
+     "set_flag('wc_gone')",
+     "quest_set('wc_steps', 115)"
+    ]
+   }
+  }
+ },
+ "wc_folk": {
+  "name": "",
+  "start": [
+   {
+    "to": "x"
+   }
+  ],
+  "nodes": {
+   "x": {
+    "text": [
+     {
+      "if": "flag('wc_pump') and not flag('wc_gone')",
+      "text": "\"It's going by itself,\" is the answer. \"We've stopped. We've *stopped*, and nobody's come.\" There's a look at your feet, as if they might have the answer. \"What does one do now?\""
+     },
+     {
+      "if": "flag('wc_gone')",
+      "text": "\"It's running nicely,\" says the guard, and looks past you."
+     },
+     {
+      "text": "\"Not now,\" is the answer, between two steps. \"Ask Hille. She's off.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "What are you thinking about, when you're treading?",
+      "to": "think",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "think": {
+    "text": "\"Stairs,\" comes the answer. \"I think that they're stairs, and that they go up.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ }
+}

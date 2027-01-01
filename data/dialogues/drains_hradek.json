@@ -1,0 +1,798 @@
+{
+ "hr_radka": {
+  "name": "Radka Holub",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "quest('hr_sixth') == 120",
+    "to": "nine"
+   },
+   {
+    "if": "quest('hr_sixth') == 110",
+    "to": "killed"
+   },
+   {
+    "if": "quest('hr_sixth') == 100",
+    "to": "sung"
+   },
+   {
+    "if": "quest('hr_sixth') >= 10 and quest('hr_sixth') < 100",
+    "to": "hub"
+   },
+   {
+    "if": "flag('hr_quiet')",
+    "to": "quiet0"
+   },
+   {
+    "if": "flag('hr_met')",
+    "to": "again"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Door!\" says the woman at the desk. Then she hears that it's shut, and that it's a stranger, and takes off one pair of spectacles and puts on another.\n\n\"You're not from the council. You're not from the night shift either, they don't come back down. Radka Holub. I look after the cellars. Can you see in the dark, and are you easily upset?\"",
+    "options": [
+     {
+      "text": "Yes. No.",
+      "to": "job",
+      "any": true
+     },
+     {
+      "text": "What happened to the night shift?",
+      "to": "shift",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('hr_met')"
+    ]
+   },
+   "again": {
+    "text": "\"Door! Oh. You.\" She changes her spectacles. \"Well? Have you thought about it?\"",
+    "options": [
+     {
+      "text": "Tell me about the night shift.",
+      "to": "shift",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "shift": {
+    "text": "\"Five men and a woman since September,\" says Radka Holub. \"They go down at eight in the evening, they come up at nine, white as foam, and put the key on my desk. And the beer wants turning. If it isn't turned at night it goes flat, and if it goes flat there's no money, and if there's no money in Hradek there's no Hradek.\n\nI've got one left. He's nineteen. He sweeps the same four metres all night.\"",
+    "options": [
+     {
+      "text": "What is it they hear?",
+      "to": "job",
+      "any": true
+     }
+    ]
+   },
+   "job": {
+    "text": "She tilts her head, and waits till you do it as well.\n\nIt's far away, and it's coming from behind a great deal of stone. It's a lot of people, singing.\n\n\"The festival cellar,\" says Radka Holub. \"At the end, behind tun nine. There was a wedding, in May of '73. And then the sirens went. My great-great-grandfather walled the door up. They'd asked him to, mind you, from the inside. For a *fortnight*.\" She puts the other spectacles on again. \"He knocked, after that. He wrote it all down. They were singing. So he waited until they'd finished.\"",
+    "options": [
+     {
+      "text": "A hundred and twenty-four years?",
+      "to": "years",
+      "any": true
+     },
+     {
+      "text": "I'll go and look.",
+      "to": "take",
+      "any": true
+     }
+    ]
+   },
+   "years": {
+    "text": "\"Well, you don't interrupt,\" says Radka Holub. Then she goes quite red. \"It was always so *low*. You got used to it. My father used to hum it when he was shaving. But since September it's got louder. And it stops, and begins again, all night, always in the same place. As if they were stuck.\"",
+    "options": [
+     {
+      "text": "I'll go and look.",
+      "to": "take",
+      "any": true
+     },
+     {
+      "text": "Leave them alone, then.",
+      "to": "alone",
+      "any": true
+     }
+    ]
+   },
+   "alone": {
+    "text": "\"I'd like to,\" she says. \"Find me six people who'd work next door to it.\"",
+    "options": [
+     {
+      "text": "I'll go and look.",
+      "to": "take",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "take": {
+    "text": "\"A hundred and eighty tokens if it's quiet down here tomorrow night. How you do that I don't want to know. Or... no. I do want to know. Afterwards.\" She holds out a lantern, sees that you've got one, and puts it back. \"The wall's a fortnight's wall. It won't give you any trouble. And there's another way, through the returns, for people who don't mind about their shoes.\"",
+    "options": [
+     {
+      "text": "[Go and look.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('hr_sixth', 10)",
+     "only(has_item('hr_page'), \"quest_set('hr_sixth', 30)\")"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('hr_sixth') == 30",
+      "text": "She reads the page twice, once with each pair of spectacles. \"Six Doors,\" she says. \"They sang that at mine. I never knew there was a *sixth* verse. Everybody always mumbles there, and then somebody starts to clap.\""
+     },
+     {
+      "text": "\"They're still at it,\" says Radka Holub, as if you might not have noticed."
+     }
+    ],
+    "options": [
+     {
+      "text": "Do you know how the song ends?",
+      "to": "ends",
+      "any": true,
+      "if": "quest('hr_sixth') < 30"
+     },
+     {
+      "text": "Which is your best tun?",
+      "to": "best",
+      "any": true,
+      "if": "not flag('hr_quiet')"
+     },
+     {
+      "text": "How long's the wedding supposed to have been going on?",
+      "to": "years2",
+      "any": true,
+      "if": "flag('hr_book')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ends": {
+    "text": "\"Everybody knows Six Doors. The mill, the bridge, the church, the inn, the garden gate.\" She counts on her fingers, and is left with a thumb. \"That's five,\" she says. \"That's funny.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "years2": {
+    "text": "\"I know what it says in the book. I wrote the last one myself.\" She looks at her hands. \"One line a year. I knocked, too, you know. In May. I thought, if somebody answers, I'll say: congratulations. I couldn't think of anything else.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "best": {
+    "text": "\"Nine,\" says Radka Holub, without having to think. \"Seventeen medals. The council won't drink anything else. We've moved the malt about, we've changed the yeast, we've scrubbed it with four different brushes. It's always nine.\"",
+    "options": [
+     {
+      "text": "And which one stands next to the wall?",
+      "to": "wall",
+      "any": true,
+      "if": "flag('hr_nine_clue')"
+     },
+     {
+      "text": "And which one stands next to the wall?",
+      "to": "wall",
+      "any": true,
+      "if": "not flag('hr_nine_clue')",
+      "skill": [
+       "persuasion",
+       45
+      ],
+      "fail": "wallno"
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "wallno": {
+    "text": "\"Nine. It's drier there,\" she says. \"It's a question of the draught.\" And that's that.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "wall": {
+    "text": "She opens her mouth, and shuts it again. She looks at the cellar books. She gets up and takes out one from a long way back, and turns the pages very fast, and then one from further on, and then she sits down.\n\n\"1874 the tun was made,\" says Radka Holub. \"No medals. Not one. Two hundred years, nearly, nothing. And then from '74 on...\" She takes off her spectacles and doesn't put on the others. \"It *likes* it. Oh, good Lord. Lager wants company while it's asleep. Any child knows that, you sing when you're cleaning them. And those poor people...\"",
+    "options": [
+     {
+      "text": "They don't seem to mind. And it's a good tune.",
+      "to": "keep",
+      "any": true,
+      "if": "quest('hr_sixth') >= 10 and quest('hr_sixth') < 100"
+     },
+     {
+      "text": "They ought to be let go all the same.",
+      "to": "let",
+      "any": true
+     }
+    ]
+   },
+   "let": {
+    "text": "\"Yes,\" says Radka Holub. \"They ought. I know they ought.\" She shuts the book very gently. \"You do it. I'll say it was the draught.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "keep": {
+    "text": "It takes her quite a while. You can see her doing sums, and then not doing sums.\n\n\"I'll have a bench put there,\" she says at last. \"By the wall. And whoever's got the night shift can sit on it, with a mug, and sing along. And once a year, in May, I'll knock.\" She counts out the money, and then takes a third of it back again. \"That's for the bench. It isn't right, is it? It isn't *wrong*, either. Don't tell me which.\"",
+    "options": [
+     {
+      "text": "[Take the money.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('hr_sixth', 120)",
+     "give('coin', 120)",
+     "give('hr_lager', 2)"
+    ]
+   },
+   "sung": {
+    "text": [
+     {
+      "if": "flag('hr_paid')",
+      "text": "\"Eight degrees,\" says Radka Holub. \"And quiet. I've got four people who want to work here.\" She tilts her head. She'll always do that, you think."
+     },
+     {
+      "text": "She's standing up. She's got her coat on, a good one, for going to church in.\n\n\"I heard it,\" says Radka Holub. \"I was sitting here, and they breathed in, and I thought: and now from the front. And then it went *on*. I never knew how it ended. I've had that tune in my head since I was born.\" She wipes both pairs of spectacles. \"We'll take the wall down properly, tomorrow. And we'll bring them up, all together, in the order they were sitting in. In May we'll drink their health.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Take the money.]",
+      "to": "paid",
+      "any": true,
+      "if": "not flag('hr_paid')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "paid": {
+    "text": "It's a hundred and eighty tokens, and two bottles without a label, with a nine on them in chalk.\n\n\"That's the last of it that's any good, I shouldn't wonder,\" she says. \"It'll miss them.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('hr_paid')",
+     "give('coin', 180)",
+     "give('hr_lager', 2)"
+    ]
+   },
+   "killed": {
+    "text": [
+     {
+      "if": "flag('hr_paid')",
+      "text": "\"It's quiet,\" says Radka Holub. \"That's what I wanted, isn't it?\""
+     },
+     {
+      "text": "\"It stopped in the middle,\" says Radka Holub. \"In the second verse. On the bridge.\"\n\nShe's got the money ready, in a paper bag. She holds it out at arm's length. \"I said I'd want to know. I don't think I do.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Take the money.]",
+      "to": "paid2",
+      "any": true,
+      "if": "not flag('hr_paid')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "paid2": {
+    "text": "You take it. She's already bent over her invoices. After a while she begins to hum, and stops herself.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('hr_paid')",
+     "give('coin', 180)"
+    ]
+   },
+   "quiet0": {
+    "text": "\"It's stopped,\" says Radka Holub, before you can say anything. She's standing at her desk with her head on one side. \"Somebody's been in there. Was that you? You might've *asked* somebody.\" She looks for her purse, and then she doesn't know what for. She gives you a bottle with a nine on it in chalk.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(not flag('hr_paid'), \"give('hr_lager', 1)\")",
+     "set_flag('hr_paid')"
+    ]
+   },
+   "nine": {
+    "text": "\"I've got a *waiting list* for the night shift,\" says Radka Holub. \"They bring cushions. Vitek's given them parts: he says they were short of a tenor.\" She tilts her head, and this time she keeps time with one finger. \"Eight's getting better as well. I've moved it a bit closer.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hr_vitek": {
+  "name": "Vitek",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "if": "quest('hr_sixth') == 120",
+    "to": "happy"
+   },
+   {
+    "if": "flag('hr_quiet')",
+    "to": "quiet"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"I'm not singing,\" says the boy with the broom. \"I wasn't. I was just... sweeping.\" He's standing exactly where the light stops. \"Are you the new night shift? Please say you're the new night shift.\"",
+    "options": [
+     {
+      "text": "You know the song?",
+      "to": "song",
+      "any": true
+     },
+     {
+      "text": "Have you ever been up to the wall?",
+      "to": "wall",
+      "any": true
+     },
+     {
+      "text": "[Leave him to it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "song": {
+    "text": "\"It's Six Doors. They bring the bride home, and every verse is a door. The mill, the bridge, the church, the inn, the garden gate. You sing it standing up, and you don't stop, because whoever stops first dies first. That's what they say. It's only a thing people *say*.\" He swallows. \"I know five verses by heart now. Both parts. But then, after the fifth, they all breathe in. All of them, at once. You can hear it through a metre of stone. And then there's nothing. And then it's from the front again.\"",
+    "options": [
+     {
+      "text": "Because there's another verse.",
+      "to": "sixth",
+      "any": true
+     }
+    ]
+   },
+   "sixth": {
+    "text": "\"There *must* be! It's called SIX Doors!\" He's forgotten to be afraid for a moment. \"My gran says nobody ever knew it. They had to look it up, at weddings. The schoolmaster had the book. He'd stand there with his spectacles on, and read it out line by line.\" He thinks. \"So where was the schoolmaster?\"",
+    "options": [
+     {
+      "text": "[Good question.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('hr_six_clue')",
+     "only(quest('hr_sixth') == 10, \"quest_set('hr_sixth', 20)\")"
+    ]
+   },
+   "wall": {
+    "text": "\"Once. I put my ear on it. It was warm.\" He holds on to the broom. \"I'd been told it was the draught. So I said, *hello?* And they went on singing, only there was one of them who sang it just to me.\"",
+    "options": [
+     {
+      "text": "You know the song?",
+      "to": "song",
+      "any": true
+     },
+     {
+      "text": "[Leave him to it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "quiet": {
+    "text": "\"They've finished,\" says Vitek. \"Haven't they? I was at tun eight.\" He's put the broom down. \"I went all the way to the wall, and I stood there. It isn't frightening at all any more. It's just a cellar.\" He sounds as if somebody had taken something away from him. \"It's very *big*, without them.\"",
+    "options": [
+     {
+      "text": "[Leave him to it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "happy": {
+    "text": "He's sitting on the new bench with his back against tun nine, and a mug, and he doesn't stop singing when he sees you. He beats time on the cask and nods at the place beside him.\n\nAfter the fifth verse everybody breathes in. He does as well. There are two metres of brick between him and them, and you couldn't get a sheet of paper between the breaths.",
+    "options": [
+     {
+      "text": "[Sit down for one verse.]",
+      "to": "sit",
+      "any": true
+     },
+     {
+      "text": "[Leave him to it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "sit": {
+    "text": "It's a good tune. It goes round and round, and nobody wants anything from you. When you stand up again it's later than you thought.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(not flag('hr_sat'), \"heal(20)\")",
+     "set_flag('hr_sat')",
+     "pass_time(50)"
+    ]
+   }
+  }
+ },
+ "hr_folk": {
+  "name": "",
+  "start": [
+   {
+    "to": "x"
+   }
+  ],
+  "nodes": {
+   "x": {
+    "text": [
+     {
+      "if": "flag('hr_quiet')",
+      "text": "\"It's quiet,\" is the answer. Then a shrug. \"You catch yourself humming, and there's nobody joining in.\""
+     },
+     {
+      "text": "\"I'm off before eight,\" is the answer. \"By day you've got the pumps, and the carts, and you can tell yourself it's the pipes. At night you can't tell yourself anything.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Which beer's the best?",
+      "to": "nine",
+      "any": true
+     },
+     {
+      "text": "Where does all that go?",
+      "to": "gutter",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "nine": {
+    "text": "\"Nine. Ask anybody. It stands all on its own, at the back by the wall, where nobody likes to go. And it's rounder than the others. It's like... you know how somebody looks who's been listening to music.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('hr_nine_clue')"
+    ]
+   },
+   "gutter": {
+    "text": "\"Into the returns. Round and round, and then out through the old drain. It used to run under the festival cellar, so they could pour the dregs straight in. There's somebody lying there, by the way, where the drain comes in. He's been there for ever. Good coat. We always say good morning to him.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hr_brick": {
+  "name": "Bricked-up door",
+  "start": [
+   {
+    "if": "flag('hr_quiet')",
+    "to": "still"
+   },
+   {
+    "to": "x"
+   }
+  ],
+  "nodes": {
+   "still": {
+    "text": "Nothing. It's a wall, and it's cold, as walls are.",
+    "options": [
+     {
+      "text": "[Knock the brick out with whatever's to hand.]",
+      "to": "through",
+      "any": true
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "x": {
+    "text": "You put your hand on it. It's warm, and it's trembling a little, in three-four time.\n\nSomebody has scratched five strokes into one of the bricks, like a prisoner. Beside them is a question mark.",
+    "options": [
+     {
+      "text": "[Lever the bricks out, with the crowbar.]",
+      "to": "through",
+      "any": true,
+      "if": "has_item('crowbar')"
+     },
+     {
+      "text": "[Put your shoulder against it.]",
+      "to": "through",
+      "any": true,
+      "if": "attr('STR') >= 7"
+     },
+     {
+      "text": "[Dynamite. It's a wedding, after all.]",
+      "to": "boom",
+      "any": true,
+      "if": "has_item('dynamite')"
+     },
+     {
+      "text": "[Take it down brick by brick. It's bad mortar.]",
+      "to": "slow",
+      "any": true
+     },
+     {
+      "text": "[Knock.]",
+      "to": "knock",
+      "any": true
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "knock": {
+    "text": "You knock. They're on the bridge, in the second verse. Nobody misses a note.\n\nBut somebody in there, a man, close to the door, knocks back. Three times, and in time.",
+    "options": [
+     {
+      "text": "[Take your hand away.]",
+      "to": "x",
+      "any": true
+     }
+    ]
+   },
+   "slow": {
+    "text": "It takes an hour and a half. You lay the bricks on top of one another, so as not to make a noise, and about half-way through you notice that you're laying them down on the beat.",
+    "options": [
+     {
+      "text": "[Climb through.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('drains_hradek', 'hall')"
+      ]
+     }
+    ],
+    "do": [
+     "set_flag('hr_open')",
+     "pass_time(90)"
+    ]
+   },
+   "boom": {
+    "text": "The dust goes through the lager hall as far as the cooperage. When your ears have stopped ringing you can hear that they've sung straight on.",
+    "options": [
+     {
+      "text": "[Climb through.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('drains_hradek', 'hall')"
+      ]
+     }
+    ],
+    "do": [
+     "take('dynamite', 1)",
+     "set_flag('hr_open')",
+     "sfx('explosion')",
+     "shake(14)"
+    ]
+   },
+   "through": {
+    "text": "It was meant to hold for a fortnight. It comes down all in one piece, like a curtain, and behind it there's light.",
+    "options": [
+     {
+      "text": "[Climb through.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('drains_hradek', 'hall')"
+      ]
+     }
+    ],
+    "do": [
+     "set_flag('hr_open')",
+     "sfx('door_blast')",
+     "shake(6)"
+    ]
+   }
+  }
+ },
+ "hr_bride": {
+  "name": "The bride",
+  "portrait": "hollow",
+  "start": [
+   {
+    "if": "has_item('hr_page')",
+    "to": "page"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "They're standing with their hands on the tables, in what's left of their good clothes, and they're singing. It's not a groan and it's not a howl. They're singing in four parts, and it's very nearly in tune.\n\nYou wait. The mill. The bridge. The church. The inn. The garden gate. Then all of them breathe in, and the bride looks at the bridegroom, and the bridegroom looks at the empty chair beside the cake, and there's nothing.\n\nShe isn't suffering, you'd say, if it's possible to say. She looks like somebody who's forgotten a name, and everybody's watching. Then they begin again from the front.",
+    "options": [
+     {
+      "text": "[Look at the empty chair.]",
+      "to": "chair",
+      "any": true
+     },
+     {
+      "text": "[Sing something. Anything. Just so that it stops.]",
+      "to": "wrong",
+      "any": true
+     },
+     {
+      "text": "[Go quietly.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(quest('hr_sixth') == 10, \"quest_set('hr_sixth', 20)\")"
+    ]
+   },
+   "chair": {
+    "text": "There's a name card on it. *The Schoolmaster.* On the plate there's a note, in pencil, folded once: *Have gone to fetch the book. Ten minutes. Through the kitchen, by the drain. Do NOT stop. K.*",
+    "options": [
+     {
+      "text": "[Put it back.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('hr_six_clue')"
+    ]
+   },
+   "wrong": {
+    "text": "You sing. It's the first thing that comes into your head, and it has nothing to do with doors.\n\nAll of them turn round.",
+    "options": [
+     {
+      "text": "[Oh.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_hostile('hr_wedding')"
+    ]
+   },
+   "page": {
+    "text": "The mill. The bridge. The church. The inn. The garden gate.\n\nYou've got the page in your hand. It's gone brown, and there's a ring on it from a glass. Somebody has written in the margin: *slower!*\n\nAll of them breathe in.",
+    "options": [
+     {
+      "text": "[Read it out, line by line, the way the schoolmaster did.]",
+      "to": "sing",
+      "any": true
+     },
+     {
+      "text": "[Not yet.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "sing": {
+    "text": "*The sixth door is a low one,\nso bow your head, my dear.\nThe lamp's been lit, the bed's been made,\nand nobody else is here.\nNow cover up the fire, love,\nand let the dancers go:\nwe've sung until the morning came,\nand there's nothing more to know.*\n\nThey're half a line behind you at first. Then they've got it. By the fire they've overtaken you, and you can put the page down.",
+    "options": [
+     {
+      "text": "[Listen to the end.]",
+      "to": "end6",
+      "any": true
+     }
+    ],
+    "do": [
+     "sfx('dr_last')"
+    ]
+   },
+   "end6": {
+    "text": "There's a last note, and they hold it for a long time, as if they'd like to have a proper look at it.\n\nThen somebody laughs. Somebody says *well!*, or something like it. Benches scrape. The bridegroom touches his glass against hers, and it gives a small clear sound, and they sit down, all of them, like people who've been on their feet all evening.\n\nNobody gets up again.",
+    "options": [
+     {
+      "text": "[Blow out the candles.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('drains_hradek', 'hall')"
+      ]
+     }
+    ],
+    "do": [
+     "set_flag('hr_quiet')",
+     "only(quest('hr_sixth') >= 10, \"quest_set('hr_sixth', 100)\", \"xp(300)\")"
+    ]
+   }
+  }
+ }
+}

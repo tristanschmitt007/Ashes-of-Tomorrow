@@ -1,0 +1,894 @@
+{
+ "sa_wendelin": {
+  "name": "Wendelin Au",
+  "portrait": "m_old",
+  "start": [
+   {
+    "if": "quest('sa_count') == 110",
+    "to": "sold"
+   },
+   {
+    "if": "quest('sa_count') == 105",
+    "to": "free"
+   },
+   {
+    "if": "quest('sa_count') == 100",
+    "to": "out"
+   },
+   {
+    "if": "flag('sa_empty') or flag('sa_free')",
+    "to": "out0"
+   },
+   {
+    "if": "quest('sa_count') >= 10 and quest('sa_count') < 100 and flag('sa_found')",
+    "to": "knows"
+   },
+   {
+    "if": "quest('sa_count') >= 10 and quest('sa_count') < 100",
+    "to": "hub"
+   },
+   {
+    "if": "flag('sa_met')",
+    "to": "again"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "He holds up one finger, and goes on murmuring, and makes a stroke in his ledger. Then he looks at the stroke as if it had bitten him.\n\n\"Three hundred and twelve,\" says the little man. \"Good evening. Wendelin Au, Clerk of the Standing. You wouldn't happen to be good at counting?\"",
+    "options": [
+     {
+      "text": "Three hundred and twelve what?",
+      "to": "what",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('sa_met')"
+    ]
+   },
+   "again": {
+    "text": "\"Good evening. Three hundred and twelve,\" says Wendelin Au, by way of a greeting.",
+    "options": [
+     {
+      "text": "Three hundred and twelve what?",
+      "to": "what",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "what": {
+    "text": "\"Debtors. Through there, to the left. Those who owe the King salt are put under the Drip for ninety days, and then they're... paid up. And then they're brought over to me, and I give them a plate.\" He takes off his spectacles and polishes them. \"They don't do it much any more. The last one was seven years ago. Three hundred and eleven. It's been three hundred and eleven every evening for *seven years*.\"",
+    "options": [
+     {
+      "text": "And now?",
+      "to": "now",
+      "any": true
+     }
+    ]
+   },
+   "now": {
+    "text": "\"Since September it's three hundred and twelve,\" says Wendelin Au. \"I've counted from the left. I've counted from the right. I've bought new spectacles. There's one too many in there, and I have to write it down, and if I write it down the chamberlain will read it on Tuesday.\n\nI'm not a brave man. I don't go up to them. Would you look for me which one it is? I've got ninety tokens put by.\"",
+    "options": [
+     {
+      "text": "I'll have a look at them.",
+      "to": "yes",
+      "any": true
+     },
+     {
+      "text": "You leave sandwiches there.",
+      "to": "sand",
+      "any": true,
+      "if": "attr('PER') >= 7"
+     },
+     {
+      "text": "Count them yourself.",
+      "to": "no",
+      "any": true
+     }
+    ]
+   },
+   "sand": {
+    "text": "He goes as red as a man can who never sees the sun. \"That's for the mice,\" says Wendelin Au. \"There are mice.\" And then, not quite so loud: \"They like cheese.\"",
+    "options": [
+     {
+      "text": "I'll have a look at them.",
+      "to": "yes",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "yes": {
+    "text": "\"The one too many won't have a plate,\" he says. \"I'd start with that. And would you...\" He pushes something across to you, wrapped in paper. \"If you're going in anyway. It's for the mice.\"",
+    "options": [
+     {
+      "text": "[Go and count.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('sa_count', 10)",
+     "only(flag('sa_found'), \"quest_set('sa_count', 20)\")",
+     "give('sa_sandwich', 1)"
+    ]
+   },
+   "no": {
+    "text": "\"I do,\" says Wendelin Au. \"That's just it.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": "He's stopped murmuring. \"Well? Which one is it?\"",
+    "options": [
+     {
+      "text": "I haven't found it yet.",
+      "to": "yet",
+      "any": true
+     },
+     {
+      "text": "What happens to the one too many?",
+      "to": "happens",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "yet": {
+    "text": "\"It won't have a plate,\" he says. \"And it's in the last row, towards the right, if I'm not much mistaken. Not that I've looked.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "happens": {
+    "text": "\"It would have to be put in order,\" says Wendelin Au. He's stopped polishing. \"Everything has to be put in order, in the end.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "knows": {
+    "text": "He looks at your face, and then he takes off his new spectacles, and lays them on the ledger with great care.\n\n\"Please don't tell me,\" says Wendelin Au. \"If I know it I have to write it down. Six sacks, he owed. Number a hundred and forty. She used to wait for him by the ladder, with his supper, and sit on that box there and swing her legs. She's fourteen since August.\"",
+    "options": [
+     {
+      "text": "Is there another way out of here?",
+      "to": "way",
+      "any": true
+     },
+     {
+      "text": "She's in the last row. Write it down.",
+      "to": "tell",
+      "any": true
+     },
+     {
+      "text": "What do the laws say, exactly?",
+      "to": "law",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "way": {
+    "text": "\"There's the outfall. At the far end, where the brine runs out on the marsh. There's a grate, and it's got a lock, and I know for a fact that the lock has been *oiled*.\" He looks at his oily cuff. \"The chamberlain has the key in her desk. I've never asked what for.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('sa_way')"
+    ]
+   },
+   "law": {
+    "text": "\"It's on the wall. Four articles. I know it by heart, everybody does.\" He moves his lips. \"Article four hasn't ever been needed. It's only in there because four looks better than three.\" He moves his lips again, more slowly. \"Ninety days,\" says Wendelin Au. \"And then the debt is *paid*. And number a hundred and forty's been standing there for...\"\n\nHe reaches for the abacus.",
+    "options": [
+     {
+      "text": "How many days?",
+      "to": "days",
+      "any": true
+     }
+    ]
+   },
+   "days": {
+    "text": "\"Two thousand four hundred and ninety-six,\" says Wendelin Au. \"Less ninety.\" The beads have stopped. \"At a day labourer's wage. Oh dear. Oh dear, oh dear. And that's only *one* of them.\" He's tearing a page out of the ledger. He's never torn a page out of anything in his life. \"Tuesdays,\" he says. \"She has to hear it, if it's in writing. Even if it isn't a Tuesday.\"",
+    "options": [
+     {
+      "text": "[Take the page.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(not has_item('sa_sum'), \"give('sa_sum', 1)\")",
+     "set_flag('sa_law_read')"
+    ]
+   },
+   "tell": {
+    "text": "\"In the last row,\" says Wendelin Au.\n\nHe puts on his spectacles. He dips the pen. He's got a very small, upright hand, and it takes him no time at all. Then he rings a bell under the desk, and two men with long rakes go past you, and he gives you the ninety tokens, and sixty more, which is what it says in the tariff, and asks you to sign.\n\n\"It's all quite correct,\" says Wendelin Au.",
+    "options": [
+     {
+      "text": "[Sign.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('drains_salzthron', 'ladder')"
+      ]
+     }
+    ],
+    "do": [
+     "set_flag('sa_sold')",
+     "give('coin', 150)",
+     "quest_set('sa_count', 110)"
+    ]
+   },
+   "out": {
+    "text": "\"Three hundred and eleven,\" says Wendelin Au. He turns the ledger round and shows you, and his finger's shaking a little. \"It's a beautiful number, isn't it? You could look at it for hours.\"",
+    "options": [
+     {
+      "text": "She's through the grate. She's all right.",
+      "to": "ok",
+      "any": true,
+      "if": "not flag('sa_paid')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ok": {
+    "text": "\"I don't know what you're talking about,\" says Wendelin Au, and blows his nose. \"There were mice.\" He counts out the ninety tokens. Then he gives you a packet as well, and it's heavy. \"I'd made them already. For the whole week. I've got into the *habit*.\"",
+    "options": [
+     {
+      "text": "[Take them.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('sa_paid')",
+     "give('coin', 90)",
+     "give('sa_sandwich', 5)"
+    ]
+   },
+   "out0": {
+    "text": "\"Three hundred and eleven!\" says Wendelin Au, before you can say anything. \"All of a sudden. I was going to *ask* somebody about it, and now it's put itself right.\" He beams at you. He's got no idea who you are.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "free": {
+    "text": "The ledger's shut. He's sitting with his hands on top of it, and he doesn't know what to do with his lips.\n\n\"None,\" says Wendelin Au. \"They came with carts. Aunts, grandchildren. An old man with a wreath who didn't know which one it was, and then did. I gave every one of them the plate to take along. I've counted. None.\"",
+    "options": [
+     {
+      "text": "And now?",
+      "to": "free2",
+      "any": true,
+      "if": "not flag('sa_paid')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "free2": {
+    "text": "\"They've asked me if I'd count the *sacks*,\" he says. \"Sacks! They all look the same.\" He pushes a packet and ninety tokens across the desk. \"She sits on the box again. She says I ought to try it with ham.\"",
+    "options": [
+     {
+      "text": "[Take them.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('sa_paid')",
+     "give('coin', 90)",
+     "give('sa_sandwich', 5)"
+    ]
+   },
+   "sold": {
+    "text": "\"Three hundred and twelve,\" says Wendelin Au. \"It's correct.\"\n\nThere's a plate with a cheese sandwich on his desk. Nobody's touched it. He doesn't look at you, and he doesn't look at the plate.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "sa_tilla": {
+  "name": "Number 312",
+  "start": [
+   {
+    "if": "quest('sa_count') == 105",
+    "to": "home"
+   },
+   {
+    "if": "flag('sa_found')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "It's the smallest one in the row. Arms crossed, chin down, white all over, like the rest.\n\nIt hasn't got a plate round its neck.",
+    "options": [
+     {
+      "text": "[Look at the hands.]",
+      "to": "hands",
+      "any": true
+     },
+     {
+      "text": "[Hold your own breath, and listen.]",
+      "to": "breath",
+      "any": true
+     },
+     {
+      "text": "[Put the sandwich down in front of it.]",
+      "to": "cheese",
+      "any": true,
+      "if": "has_item('sa_sandwich')"
+     },
+     {
+      "text": "[Go on to the next one.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hands": {
+    "text": "The fingernails are dirty. On none of the others has anything been dirty for a very long time.",
+    "options": [
+     {
+      "text": "You're alive.",
+      "to": "alive",
+      "any": true
+     },
+     {
+      "text": "[Go on to the next one.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "breath": {
+    "text": "It's quiet. It drips. And quite close to you somebody is breathing in through the nose, very slowly and very carefully, as one does when one's been practising.",
+    "options": [
+     {
+      "text": "You're alive.",
+      "to": "alive",
+      "any": true
+     },
+     {
+      "text": "[Go on to the next one.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "cheese": {
+    "text": "You put it down on the floor and turn your back. There's a sound like a mouse, if mice were in a hurry.\n\n\"You're not him,\" somebody says with their mouth full.",
+    "options": [
+     {
+      "text": "No. Who are you?",
+      "to": "who",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('sa_sandwich', 1)",
+     "set_flag('sa_found')",
+     "only(quest('sa_count') == 10, \"quest_set('sa_count', 20)\")"
+    ]
+   },
+   "alive": {
+    "text": "One eye opens. It's brown, and after all that white it's like a hole in a wall.\n\n\"*Don't*,\" it says without moving its lips. \"He's counting.\"",
+    "options": [
+     {
+      "text": "Who are you?",
+      "to": "who",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('sa_found')",
+     "only(quest('sa_count') == 10, \"quest_set('sa_count', 20)\")"
+    ]
+   },
+   "who": {
+    "text": "\"Tilla. Tilla Tiller, yes, I know.\" She speaks as if she were being charged for it. \"That's my dad over there, in the second row. A hundred and forty. Six sacks. And now I'm fourteen, so it's my six sacks. So I thought: where does nobody look for somebody who's supposed to be standing under the Drip?\" She sniffs. \"You rub it on with lard. It holds for two days. It itches like *anything*.\"",
+    "options": [
+     {
+      "text": "How long have you been standing here?",
+      "to": "long",
+      "any": true
+     },
+     {
+      "text": "You can't stay here.",
+      "to": "stay",
+      "any": true
+     }
+    ]
+   },
+   "long": {
+    "text": "\"Since September. At night I go and run up and down by the pans. You have to, or it takes hold of you. In the knees first.\" She looks along the row. \"I don't know if they all stopped moving because they had to. I think some of them just thought: oh well.\"",
+    "options": [
+     {
+      "text": "You can't stay here.",
+      "to": "stay",
+      "any": true
+     }
+    ]
+   },
+   "stay": {
+    "text": "\"I know. But the ladder comes up in the market, and the outfall's got a grate with a lock on it. I've tried it with a spoon.\" She thinks. \"The grey one's got the key, in the desk. If it's open I'll go. I can run ever so fast, when nobody's looking. But I'm not going without telling him.\" She means a hundred and forty.",
+    "options": [
+     {
+      "text": "I'll see about the grate.",
+      "to": "go",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('sa_way')"
+    ]
+   },
+   "go": {
+    "text": "She shuts her eye again. You could swear that there's nobody there.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": "The eye opens. \"Well?\"",
+    "options": [
+     {
+      "text": "The grate's open. Run.",
+      "to": "run",
+      "any": true,
+      "if": "quest('sa_count') >= 10 and quest('sa_count') < 100 and has_item('sa_key')"
+     },
+     {
+      "text": "[Give her a set of picks, and show her how.]",
+      "to": "run",
+      "any": true,
+      "if": "quest('sa_count') >= 10 and quest('sa_count') < 100 and has_item('lockpick') and not has_item('sa_key')"
+     },
+     {
+      "text": "How did your father come to owe six sacks?",
+      "to": "dad",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "dad": {
+    "text": "\"He salted fish. You need salt for it. Then the fish didn't come.\" She says it the way one says that it rained. \"It wasn't anybody's *fault*. They were very sorry about it, upstairs. They had it in writing.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "run": {
+    "text": "She doesn't ask twice. She shakes herself like a dog, and it snows, and underneath there's a thin girl in a fisherman's jersey.\n\nShe goes to number a hundred and forty. He's got his hand out, a little way from his side and low down. She has to stoop now, to get her head under it. She stands there like that for a moment.\n\nThen you hear her feet on the salt, and the grate, and then the wind.",
+    "options": [
+     {
+      "text": "[Watch her go.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('drains_salzthron', 'gallery')"
+      ]
+     }
+    ],
+    "do": [
+     "set_flag('sa_free')",
+     "quest_set('sa_count', 100)"
+    ]
+   },
+   "home": {
+    "text": "She's sitting on the crate, swinging her legs. She's still got some salt behind her ears. \"They're going to let me *count*,\" says Tilla. \"Sacks. He says I've got the patience.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "sa_father": {
+  "name": "Number 140",
+  "start": [
+   {
+    "to": "x"
+   }
+  ],
+  "nodes": {
+   "x": {
+    "text": [
+     {
+      "if": "flag('sa_free')",
+      "text": "He's holding his hand out, a little way from his side and low down. Underneath it the salt's been rubbed off the sleeve, in a place about as big as a head."
+     },
+     {
+      "text": "He's holding his hand out, a little way from his side and low down, at about the height where a child would be. On the plate it says: 140. J. TILLER. 6 SACKS."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Read the card that goes with it.]",
+      "to": "card",
+      "any": true
+     },
+     {
+      "text": "[Leave him.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "card": {
+    "text": "*To stand ninety days, from 2 March 2190.*\n\nThat's seven years ago. Under it somebody has written *paid*, in June, and crossed it out again, and written: *see heir.*",
+    "options": [
+     {
+      "text": "[Put it back.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('sa_card')"
+    ]
+   }
+  }
+ },
+ "sa_kern": {
+  "name": "Isolde Kern",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "quest('sa_count') == 105",
+    "to": "after"
+   },
+   {
+    "if": "flag('sa_kmet')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"It isn't Tuesday,\" says the woman with the scales. She puts out a hand all the same, for whatever you've brought in writing. When you haven't brought anything she seems a little disappointed.\n\n\"Isolde Kern. Chamberlain. The King's up there,\" and she looks at the ceiling, where the rope goes, \"and the people are down here, and I'm what's in between. What is it?\"",
+    "options": [
+     {
+      "text": "The people out there, in the rows.",
+      "to": "rows",
+      "any": true
+     },
+     {
+      "text": "Nothing. Good evening.",
+      "to": "bye",
+      "any": true
+     },
+     {
+      "text": "[Put Wendelin's page on the scales.]",
+      "to": "page",
+      "any": true,
+      "if": "quest('sa_count') >= 10 and quest('sa_count') < 100 and has_item('sa_sum')"
+     }
+    ],
+    "do": [
+     "set_flag('sa_kmet')"
+    ]
+   },
+   "rows": {
+    "text": "\"Yes,\" she says. \"I walk through there every morning. There's no other way to my office. I think that was done on purpose.\" She straightens her scales. \"It's the law. I didn't make it. I've looked for a mistake in it for nineteen years. It's very short, and it hasn't got one.\"",
+    "options": [
+     {
+      "text": "Article four.",
+      "to": "art",
+      "any": true,
+      "if": "flag('sa_law_read')"
+     },
+     {
+      "text": "And the children inherit it.",
+      "to": "kids",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "kids": {
+    "text": "\"In their fourteenth year,\" says Isolde Kern. \"I've got a list. There's one on it since August whom we can't find.\" She looks at you for exactly as long as it takes. \"I haven't looked very hard. But the King can count as well.\"",
+    "options": [
+     {
+      "text": "Article four.",
+      "to": "art",
+      "any": true,
+      "if": "flag('sa_law_read')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "art": {
+    "text": "\"*For every day that the King makes use of a subject without cause...*\" She stops. \"It hasn't ever been needed. They're not being *used*. They're standing.\"",
+    "options": [
+     {
+      "text": "What for, after ninety days?",
+      "to": "what4",
+      "any": true,
+      "skill": [
+       "persuasion",
+       50
+      ],
+      "fail": "no4"
+     },
+     {
+      "text": "[Put Wendelin's page on the scales.]",
+      "to": "page",
+      "any": true,
+      "if": "quest('sa_count') >= 10 and quest('sa_count') < 100 and has_item('sa_sum')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "no4": {
+    "text": "\"It's the custom,\" says Isolde Kern. \"Bring me a sum. I can do something with a sum.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "what4": {
+    "text": "\"So that the others...\" says Isolde Kern. \"So that everyone who owes...\" She looks through the open door, at the backs of three hundred and eleven people. \"As a *notice*,\" she says slowly. \"They've been used as a notice. Oh.\" She takes a clean sheet, and begins to work it out herself.",
+    "options": [
+     {
+      "text": "[Wait.]",
+      "to": "page2",
+      "any": true,
+      "if": "quest('sa_count') >= 10 and quest('sa_count') < 100"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true,
+      "if": "not (quest('sa_count') >= 10 and quest('sa_count') < 100)"
+     }
+    ]
+   },
+   "hub": {
+    "text": "\"Is it Tuesday?\" says Isolde Kern.",
+    "options": [
+     {
+      "text": "The people out there, in the rows.",
+      "to": "rows",
+      "any": true
+     },
+     {
+      "text": "[Put Wendelin's page on the scales.]",
+      "to": "page",
+      "any": true,
+      "if": "quest('sa_count') >= 10 and quest('sa_count') < 100 and has_item('sa_sum')"
+     },
+     {
+      "text": "No. Good evening.",
+      "to": "bye",
+      "any": true
+     }
+    ]
+   },
+   "bye": {
+    "text": "\"Mind the step,\" says Isolde Kern. \"It's grown.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "page": {
+    "text": "It weighs nothing at all. She reads it, and turns it over to see if it goes on, and reads it again.",
+    "options": [
+     {
+      "text": "[Wait.]",
+      "to": "page2",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('sa_sum', 1)"
+    ]
+   },
+   "page2": {
+    "text": "\"Two thousand four hundred and six days. At four tokens. That's number a hundred and forty. Number seven's been standing there since my *grandmother* was chamberlain.\" The pen scratches. It scratches for a long time. Then she puts it down.\n\n\"The King of Salzthron owes his debtors one million nine hundred thousand tokens,\" says Isolde Kern. \"He hasn't got that. Nobody's got that.\" She's gone very pale, and there's something about her mouth which you don't recognize at once, because it's the first time it's been there. \"He can't *pay*. And do you know what the law says about somebody who can't pay?\"",
+    "options": [
+     {
+      "text": "Ninety days.",
+      "to": "ninety",
+      "any": true
+     },
+     {
+      "text": "You could come to an arrangement.",
+      "to": "ninety",
+      "any": true
+     }
+    ]
+   },
+   "ninety": {
+    "text": "She steps into the iron basket, smooths down her grey dress, and pulls the bell rope twice. \"I'll tell him,\" she says. \"I expect I'll go *up* a little, for once.\"\n\nYou hear the winch. You hear it stop. You hear somebody, a very long way above you, shouting. And then you don't hear him shouting any more.\n\nBy evening there's a slip of paper on the slab of salt, over articles one to three. *Settled out of court.* And in the street they've begun to harness the horses.",
+    "options": [
+     {
+      "text": "[See them carried up.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('drains_salzthron', 'gallery')"
+      ]
+     }
+    ],
+    "do": [
+     "set_flag('sa_empty')",
+     "set_flag('sa_free')",
+     "pass_time(240)",
+     "give('sa_petition', 1)",
+     "quest_set('sa_count', 105)"
+    ]
+   },
+   "after": {
+    "text": "\"I walked through there this morning,\" says Isolde Kern, \"and there was nobody there. I said good morning all the same.\" She's taken the weights off her scales and put them into a drawer. \"The King's asked if article four might be made a bit longer. I've told him to come on a Tuesday.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "sa_folk": {
+  "name": "",
+  "start": [
+   {
+    "to": "x"
+   }
+  ],
+  "nodes": {
+   "x": {
+    "text": [
+     {
+      "if": "flag('sa_empty')",
+      "text": "\"My uncle was one of them,\" is the answer. \"Number eighty-two. We've put him in the garden. He's sort of... looking at the beans.\""
+     },
+     {
+      "text": "\"You don't look at the faces,\" is the answer. \"You look at the salt. It's just work. Somebody's got to rake it.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Do they ever move?",
+      "to": "move",
+      "any": true,
+      "if": "not flag('sa_empty')"
+     },
+     {
+      "text": "What's in the chamber on the west side?",
+      "to": "drip",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "move": {
+    "text": "\"No,\" comes the answer, much too quickly. And then: \"The tall one with his hand up. He was next to the lamp. Ask anybody. He was always next to the *lamp*.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "drip": {
+    "text": "\"That's where it's done. Ninety days. Nobody goes in, it's not been used for years. Only, some of them were never fetched. And standing still for that long...\" There's a shrug. \"It isn't the same thing as being dead. We hear them, now and then.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ }
+}

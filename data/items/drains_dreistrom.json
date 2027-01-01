@@ -1,0 +1,39 @@
+{
+ "du_bell": {
+  "name": "Flush Bell",
+  "type": "quest",
+  "icon": "misc",
+  "weight": 9,
+  "value": 0,
+  "desc": "Bronze, the size of a bucket, with DREISTROM DRAINS, 1871 round the edge. There's a new dent in it."
+ },
+ "du_gully": {
+  "name": "The Gully Hook",
+  "type": "weapon",
+  "base": "spear",
+  "tier": 2,
+  "special": "reach",
+  "icon": "t_spear",
+  "weight": 2.4,
+  "value": 640,
+  "rarity": "unique",
+  "fixed": true,
+  "desc": "As long as your arm, with a handle of whalebone. It's what they go in front with, where it's dark. Nobody has ever come back without it.",
+  "weapon": {
+   "skill": "melee",
+   "dmg": [
+    10,
+    21
+   ],
+   "ap": 4,
+   "range": 2,
+   "crit": 10,
+   "status": "bleeding",
+   "status_chance": 20,
+   "str": 4,
+   "sfx": "swing",
+   "sprite": "w_blade",
+   "acc": 8
+  }
+ }
+}

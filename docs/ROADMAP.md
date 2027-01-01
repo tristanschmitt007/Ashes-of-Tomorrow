@@ -158,7 +158,7 @@ Three limits stand over everything below:
 
 ## Agreed on 1 January, in this order
 
-1. Sewers and cellars under other towns than Eisenheim (Bastion Halden first).
+1. Done: sewers and cellars under other towns than Eisenheim (Bastion Halden has its own; Dreistrom, Hradek, Salzthron, Dijkfort Zeven, Kingsyard).
 2. Beaches with wrecks where the land on the world map meets the sea.
 3. By hand: Talsperre Kaltwasser (the dam), then Platform Nordstern (the leaning rig, on foot at low tide or by boat from Wrackhafen).
 4. A home of one's own.

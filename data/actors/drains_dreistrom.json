@@ -1,0 +1,348 @@
+{
+ "du_odile": {
+  "name": "Odile Quast",
+  "sprite": "tp_villager_f",
+  "tint": "#b09880",
+  "portrait": "f_old",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 70,
+   "melee": 50
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "du_odile",
+  "desc": "Sixty, built like a door, with a ladle in her belt where other people have a gun. She's the Speaker of the Lower Council. She also cooks.",
+  "barks": [
+   "Shoes!",
+   "Who's had the good knife?",
+   {
+    "if": "flag('du_bell_up')",
+    "text": "Listen. Hear that? No? *That's* it. That's a good sound."
+   },
+   "Twenty-seven. Sit, sit. Twenty-eight, then."
+  ],
+  "faction": "free_cities"
+ },
+ "du_ferris": {
+  "name": "Ferris",
+  "sprite": "tp_villager_m",
+  "tint": "#98a0a0",
+  "portrait": "m_old",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "survival": 70
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "du_ferris",
+  "desc": "He's been blind since a boiler in '61. He sits by the flush gate with one hand flat on the iron, like a doctor.",
+  "barks": [
+   "Three metres and a hand. She's rising.",
+   "You've got a nail loose in your left boot.",
+   "Ssh. ... No. Only a rat."
+  ],
+  "faction": "free_cities"
+ },
+ "du_fahl": {
+  "name": "Benno Fahl",
+  "sprite": "tp_villager_m",
+  "tint": "#8c98a8",
+  "portrait": "m_scientist",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "du_fahl",
+  "desc": "A registrar of the city's drains, grade four. He's shaved so carefully that there's nothing left to look at. He covers the page with his hand.",
+  "barks": [
+   "Please sign. In the book. Not *that* book.",
+   "It's a very regular river, on the whole.",
+   "I don't go down there. There's nothing down there."
+  ],
+  "faction": "free_cities"
+ },
+ "du_t1": {
+  "name": "Marthe",
+  "sprite": "tp_villager_f",
+  "tint": "#a89890",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "du_folk",
+  "desc": "One of the twenty-seven. The clothes have all belonged to somebody else, and they've all been washed.",
+  "barks": [
+   "Onions don't peel themselves.",
+   "Found a wedding ring in the eel. *In* it.",
+   "I brush the coats on Sundays."
+  ],
+  "faction": "free_cities",
+  "scale": 1
+ },
+ "du_t2": {
+  "name": "Big Lutz",
+  "sprite": "tp_villager_m",
+  "tint": "#8f9a88",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "du_folk",
+  "desc": "One of the twenty-seven. The clothes have all belonged to somebody else, and they've all been washed.",
+  "barks": [
+   "Mind your head. Mind mine, too.",
+   "Upstairs they throw away whole *chairs*.",
+   "I voted for breaking it. I'd vote for it again."
+  ],
+  "faction": "free_cities",
+  "scale": 1
+ },
+ "du_t3": {
+  "name": "Selma",
+  "sprite": "tp_villager_f",
+  "tint": "#a8a090",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "du_folk",
+  "desc": "One of the twenty-seven. The clothes have all belonged to somebody else, and they've all been washed.",
+  "barks": [
+   "I don't sleep on the nights with no moon.",
+   "The ladder's twenty-two rungs. With a child on your back it's forty-four."
+  ],
+  "faction": "free_cities",
+  "scale": 1
+ },
+ "du_t4": {
+  "name": "The Doctor",
+  "sprite": "tp_villager_m",
+  "tint": "#98a8a8",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "du_folk",
+  "desc": "One of the twenty-seven. The clothes have all belonged to somebody else, and they've all been washed.",
+  "barks": [
+   "I'm not a doctor. I've got the bag, that's all.",
+   "The bag came down in March. It was still warm."
+  ],
+  "faction": "free_cities",
+  "scale": 1
+ },
+ "du_kid1": {
+  "name": "Nuschi",
+  "sprite": "tp_villager_f",
+  "tint": "#b8a078",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "du_folk",
+  "desc": "Seven or eight, very clean, in a man's shirt with the arms cut off.",
+  "barks": [
+   "I can do the ladder in nine.",
+   "Do they have weather today, up there?"
+  ],
+  "faction": "free_cities",
+  "scale": 0.7
+ },
+ "du_kid2": {
+  "name": "Kaspar",
+  "sprite": "tp_villager_m",
+  "tint": "#a8a888",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "du_folk",
+  "desc": "Seven or eight, very clean, in a man's shirt with the arms cut off.",
+  "barks": [
+   "That's Paulchen's hook. He's coming back for it.",
+   "I found an eye. It's glass. D'you want to see?"
+  ],
+  "faction": "free_cities",
+  "scale": 0.64
+ }
+}

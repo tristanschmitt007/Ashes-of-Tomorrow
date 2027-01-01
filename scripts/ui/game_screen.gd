@@ -38,6 +38,9 @@ func _process(dt: float) -> void:
 	if G.can_save() == "" and G.save_game("autosave", "", true): G.say("Autosave.", "dim")
 
 func enter_map(map_id: String, spawn := "default") -> void:
+	if map_id.begins_with("s_") and not G.state["maps"].get(map_id, {}).has("def"):      # up out of the drains into a town one has never walked into
+		var Sites = load("res://scripts/systems/sites.gd")
+		Sites.prepare(Sites.loc_of(map_id))
 	_auto_t = 0.0
 	close_window()
 	if map != null:

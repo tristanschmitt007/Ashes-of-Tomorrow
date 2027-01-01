@@ -1,0 +1,87 @@
+{
+ "du_votes": {
+  "name": "Fourteen to Thirteen",
+  "cat": "side",
+  "giver": "Odile Quast",
+  "loc": "dreistrom",
+  "pay": "what twenty-seven people can spare",
+  "desc": "Under Dreistrom live people whom the city does not know about. Once a month the city flushes its drains. There used to be a bell.",
+  "stages": {
+   "10": {
+    "log": "Twenty-seven people live in the drains under Dreistrom. Once a month a man called Benno Fahl turns a wheel in the gate house, and the river comes down the north drain. Since last winter nobody rings the bell before. Nine people are dead. The Lower Council has voted to break the gate, fourteen to thirteen. Then the spring flood will be in four thousand cellars. I can talk to Fahl. Or I can have a look at the chains.",
+    "obj": "Talk to Benno Fahl in the gate house, or break the gate in the north drain",
+    "mark": [
+     {
+      "actor": "du_fahl",
+      "on": "drains_dreistrom"
+     },
+     {
+      "prop": "du_gate",
+      "on": "drains_dreistrom"
+     }
+    ]
+   },
+   "20": {
+    "log": "Benno Fahl threw the bell down the drain himself, because he could not bear to hear it. If it were hanging there again he would have to ring it: article four. It fell down the east drain and rolled into the bone house.",
+    "obj": "Find the flush bell in the bone house",
+    "xp": 60,
+    "mark": [
+     {
+      "prop": "du_bell",
+      "on": "drains_dreistrom"
+     }
+    ]
+   },
+   "30": {
+    "log": "I have got the bell. It is small and very heavy, and it says something whenever I put it down.",
+    "obj": "Take the bell to Benno Fahl in the gate house",
+    "xp": 80,
+    "mark": [
+     {
+      "actor": "du_fahl",
+      "on": "drains_dreistrom"
+     }
+    ]
+   },
+   "100": {
+    "log": "The gate has come down and will never open again. Nobody under Dreistrom has to be afraid of the nights without a moon. In April the river will be in the cellars of four thousand people. It was fourteen to thirteen.",
+    "xp": 300,
+    "done": true,
+    "do": [
+     "rep_add('free_cities', -4)",
+     "karma_add(1)"
+    ]
+   },
+   "105": {
+    "log": "The bell hangs again, with the old bolts. And in the book of the gate house there are nine names now, where it said *obstruction*. One of them is: Marta's, not yet named.",
+    "xp": 420,
+    "done": true,
+    "do": [
+     "rep_add('free_cities', 4)",
+     "karma_add(4)",
+     "deed('honour')"
+    ]
+   },
+   "110": {
+    "log": "The bell hangs again, with the old bolts. The signal shall be given: ten minutes before, every time. That is a long time, if one has got ladders.",
+    "xp": 340,
+    "done": true,
+    "do": [
+     "rep_add('free_cities', 3)",
+     "karma_add(3)",
+     "deed('mercy')"
+    ]
+   },
+   "120": {
+    "log": "I told Benno Fahl about the vote. He turned the wheel at once. I have got two hundred tokens, without a signature. I have not been down to look.",
+    "xp": 120,
+    "done": true,
+    "do": [
+     "rep_add('free_cities', 1)",
+     "karma_add(-14)",
+     "deed('cruelty')"
+    ]
+   }
+  }
+ }
+}

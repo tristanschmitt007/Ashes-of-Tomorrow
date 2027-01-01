@@ -1,0 +1,234 @@
+{
+ "sa_wendelin": {
+  "name": "Wendelin Au",
+  "sprite": "tp_villager_m",
+  "tint": "#a8a8b0",
+  "portrait": "m_old",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 30
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "sa_wendelin",
+  "desc": "Clerk of the Standing. A small grey man with new spectacles who counts under his breath, and doesn't stop while he's talking to you.",
+  "barks": [
+   "...two hundred and nine, two hundred and ten...",
+   "Nobody's supposed to touch them. They come off.",
+   {
+    "if": "flag('sa_free')",
+    "text": "Three hundred and eleven. I've counted it twice. For pleasure."
+   },
+   {
+    "if": "flag('sa_sold')",
+    "text": "Three hundred and twelve. It's correct. It's all quite correct."
+   },
+   "Cheese on Thursdays. I must remember that."
+  ],
+  "faction": "salt_kings"
+ },
+ "sa_kern": {
+  "name": "Isolde Kern",
+  "sprite": "tp_villager_f",
+  "tint": "#b8b8c0",
+  "portrait": "f_villager",
+  "level": 7,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 90,
+   "pistols": 60
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "sa_kern",
+  "desc": "Chamberlain to the King of Salzthron. Grey dress, grey hair, a pair of scales. She weighs the paper before she reads it.",
+  "barks": [
+   "Tuesdays.",
+   "The King regrets. I do it for him, he hasn't got the time.",
+   "Is that wet? Don't put it down there if it's wet."
+  ],
+  "faction": "salt_kings"
+ },
+ "sa_guard": {
+  "name": "Cage guard",
+  "sprite": "tp_soldier",
+  "tint": "#a8a89a",
+  "portrait": "m_villager",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 50
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "sa_folk",
+  "desc": "He's got salt in his eyebrows. He's stood here so long that one checks, out of habit, if he's breathing.",
+  "barks": [
+   "Tuesdays.",
+   "Don't lick anything."
+  ],
+  "faction": "salt_kings"
+ },
+ "sa_ortwin": {
+  "name": "Ortwin",
+  "sprite": "tp_villager_m",
+  "tint": "#b8b0a0",
+  "portrait": "m_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "sa_folk",
+  "desc": "He rakes. His hands look like something from the sea.",
+  "barks": [
+   "White, white, white.",
+   "You get used to the taste. Then there's nothing else you can taste."
+  ],
+  "faction": "salt_kings"
+ },
+ "sa_hedda": {
+  "name": "Hedda",
+  "sprite": "tp_villager_f",
+  "tint": "#c0b8a8",
+  "portrait": "f_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "sa_folk",
+  "desc": "She rakes as well. She's tied a cloth over her mouth, and laughs with her eyes.",
+  "barks": [
+   "I say good evening to them. It costs nothing.",
+   "Number twelve used to owe me a chair."
+  ],
+  "faction": "salt_kings"
+ },
+ "sa_tilla": {
+  "name": "Number 312",
+  "sprite": "tp_villager_f",
+  "tint": "#f4f1e6",
+  "portrait": "",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "stealth": 80
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "sa_tilla",
+  "desc": "Small, white from head to foot, arms crossed over the chest. There's no plate round its neck.",
+  "barks": [
+   {
+    "if": "flag('sa_found')",
+    "text": "Ssh. He's counting."
+   }
+  ],
+  "scale": 0.84,
+  "pale": 0.93
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "hr_sixth": {
+  "name": "The Sixth Verse",
+  "cat": "side",
+  "giver": "Radka Holub",
+  "loc": "hradek",
+  "pay": "180 tokens",
+  "desc": "Under Hradek somebody has been singing since May 2073, and lately it has got louder. The night shift has run away.",
+  "stages": {
+   "10": {
+    "log": "There was a wedding in the festival cellar under Hradek when the war began. They had themselves walled up for a fortnight. They are still singing. Radka Holub, the cellar mistress, will pay a hundred and eighty tokens if it is quiet tomorrow night. The bricked-up door is behind tun nine. There is another way in through the returns basin and the old drain.",
+    "obj": "Find out what is singing behind tun nine",
+    "mark": [
+     {
+      "prop": "hr_brick",
+      "on": "drains_hradek"
+     },
+     {
+      "actor": "hr_bride",
+      "on": "drains_hradek"
+     }
+    ]
+   },
+   "20": {
+    "log": "The song is called Six Doors. They know five verses. Then they breathe in, and nobody knows how it goes on, and they begin again. Whoever stops first dies first, people say. The schoolmaster had the book with the sixth verse. He went to fetch it, through the drain.",
+    "obj": "Find the sixth verse",
+    "xp": 80,
+    "mark": [
+     {
+      "prop": "hr_master",
+      "on": "drains_hradek"
+     }
+    ]
+   },
+   "30": {
+    "log": "The schoolmaster got as far as the returns basin, on his way back. The sixth verse was in his satchel.",
+    "obj": "Sing the sixth verse to the wedding party",
+    "xp": 80,
+    "mark": [
+     {
+      "actor": "hr_bride",
+      "on": "drains_hradek"
+     }
+    ]
+   },
+   "100": {
+    "log": "I read them the sixth verse, line by line. They sang it to the end. Then they sat down.",
+    "xp": 420,
+    "done": true,
+    "do": [
+     "karma_add(4)",
+     "deed('mercy')",
+     "rep_add('free_cities', 3)"
+    ]
+   },
+   "110": {
+    "log": "It is quiet in the festival cellar. They did not get to the end.",
+    "xp": 260,
+    "done": true,
+    "do": [
+     "karma_add(-2)",
+     "rep_add('free_cities', 1)"
+    ]
+   },
+   "120": {
+    "log": "Tun nine has won seventeen medals since somebody began to sing to it. Radka Holub is having a bench put by the wall. It is not right, she says. It is not wrong, either.",
+    "xp": 300,
+    "done": true,
+    "do": [
+     "deed('knowledge')",
+     "rep_add('free_cities', 2)"
+    ]
+   }
+  }
+ }
+}

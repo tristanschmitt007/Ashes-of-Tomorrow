@@ -1,0 +1,44 @@
+{
+ "ap_shelf": {
+  "rolls": [
+   2,
+   3
+  ],
+  "items": [
+   [
+    "@pool_food",
+    4
+   ],
+   [
+    "machine_oil",
+    2
+   ],
+   [
+    "@pool_junk",
+    2
+   ]
+  ],
+  "always": []
+ },
+ "ap_clutch": {
+  "rolls": [
+   1,
+   2
+  ],
+  "items": [
+   [
+    "@pool_junk",
+    4
+   ],
+   [
+    "coin",
+    2
+   ],
+   [
+    "@pool_valuables",
+    1
+   ]
+  ],
+  "always": []
+ }
+}

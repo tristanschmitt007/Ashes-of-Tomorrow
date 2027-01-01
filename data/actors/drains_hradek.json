@@ -1,0 +1,156 @@
+{
+ "hr_radka": {
+  "name": "Radka Holub",
+  "sprite": "tp_villager_f",
+  "tint": "#a89878",
+  "portrait": "f_old",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 60
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "hr_radka",
+  "desc": "Cellar mistress of Hradek, the sixth of the name. She wears two cardigans, and she's got a way of tilting her head, as if somebody were calling her from another room.",
+  "barks": [
+   "Shut the door. SHUT the door.",
+   "Eight degrees. Not nine. *Eight*.",
+   {
+    "if": "flag('hr_quiet')",
+    "text": "D'you hear that? ... No. I keep thinking it."
+   },
+   "The council wants forty casks by Friday. The council can carry them up itself."
+  ]
+ },
+ "hr_vitek": {
+  "name": "Vitek",
+  "sprite": "tp_villager_m",
+  "tint": "#9098a0",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "stealth": 40
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "hr_vitek",
+  "desc": "The night shift. All of it. He's nineteen and holds a broom as if it were loaded.",
+  "barks": [
+   "La la-la *laa*... no. No! I'm not.",
+   "I only go as far as tun eight. It's in my contract.",
+   {
+    "if": "flag('hr_quiet')",
+    "text": "It's so *quiet*. I've started whistling. I can't bear it."
+   },
+   "There it is. Now they breathe in. Now... and from the front."
+  ]
+ },
+ "hr_lada": {
+  "name": "Ladislav",
+  "sprite": "tp_villager_m",
+  "tint": "#a08868",
+  "portrait": "m_old",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "hr_folk",
+  "desc": "The cooper. His hands are the same colour as the casks, and he knocks on everything before he sits down on it, chairs as well.",
+  "barks": [
+   "Hear that? That's a tight one.",
+   "A cask's only a lot of boards that have agreed on something.",
+   "I go up at six. At *six*."
+  ]
+ },
+ "hr_bozena": {
+  "name": "Bozena",
+  "sprite": "tp_villager_f",
+  "tint": "#b0a080",
+  "portrait": "f_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "hr_folk",
+  "desc": "She tastes. Eight jugs, eight mugs, every day for twenty years, and she's never been seen to sway.",
+  "barks": [
+   "Three's sulking. Three always sulks.",
+   "Eight's a bit sharp. Nine... nine's nine.",
+   "You don't swallow. That's what I tell them."
+  ]
+ }
+}
