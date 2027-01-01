@@ -57,7 +57,7 @@ with level-up and 68 perks, inventory, barter, crafting, weapons and armour with
 turn-based combat with aimed shots and the FOCUS mode, save and load, settings, journal with quest tracking, the map
 of the area, the world map with free travel and random encounters. Every one of the 161 world locations can be
 entered (10 with hand-made maps, 151 generated, with generated dungeon levels below them). Eleven biomes with their own
-ground, plants and weather, a vegetation layer that moves in the wind, 24 mutations, survival and medicine, six
+ground, plants and weather, a vegetation layer that moves in the wind, 25 mutations, survival and medicine, six
 companions, eleven bosses, environmental puzzles, traps and dungeon events, job boards, six factions with standing and
 entry quest lines, side quests, the roadhouse "The Last Litre", the amusement park Lunapark Seebad, the alien crash site.
 

@@ -19,12 +19,12 @@ var _props: Array = []
 var _human := "tp_raider"
 
 const IDS := ["ironhide", "hollow_bones", "tendon_coil", "siege_muscles", "nightglass_eyes", "echo_sense", "scent_reader", "future_twitch",
-	"gill_lungs", "filter_blood", "sunskin", "cold_heart", "rapid_knit", "spare_heart", "scar_memory", "bone_bloom", "arc_nerves", "static_veil",
+	"gill_lungs", "filter_blood", "sump_gut", "sunskin", "cold_heart", "rapid_knit", "spare_heart", "scar_memory", "bone_bloom", "arc_nerves", "static_veil",
 	"living_battery", "magnetic_grip", "choir_link", "borrowed_voice", "shared_pain", "quiet_mind"]
-const ACTIVE := ["tendon_coil", "arc_nerves", "magnetic_grip", "echo_sense", "scent_reader", "future_twitch", "living_battery", "borrowed_voice", "choir_link", "gill_lungs"]
+const ACTIVE := ["tendon_coil", "arc_nerves", "magnetic_grip", "echo_sense", "scent_reader", "future_twitch", "living_battery", "borrowed_voice", "choir_link", "gill_lungs", "sump_gut"]
 const TESTS := ["data", "slots", "stability", "growth", "offer", "removal", "window", "hud", "reaction",
 	"ironhide", "hollow_bones", "tendon_coil", "siege_muscles", "nightglass_eyes", "echo_sense", "scent_reader", "future_twitch",
-	"gill_lungs", "filter_blood", "sunskin", "cold_heart", "rapid_knit", "spare_heart", "scar_memory", "bone_bloom", "arc_nerves",
+	"gill_lungs", "filter_blood", "sump_gut", "sunskin", "cold_heart", "rapid_knit", "spare_heart", "scar_memory", "bone_bloom", "arc_nerves",
 	"static_veil", "living_battery", "magnetic_grip", "choir_link", "borrowed_voice", "shared_pain", "quiet_mind"]
 
 func _arg(name: String, default := "") -> String:
@@ -275,7 +275,7 @@ func _ready() -> void:
 
 # ================================================================ system
 func t_data() -> void:
-	ok(DB.mutations.size() == 24, "24 mutations in the data (%d)" % DB.mutations.size())
+	ok(DB.mutations.size() == 25, "25 mutations in the data (%d)" % DB.mutations.size())
 	for id in IDS:
 		var md: Dictionary = DB.mutations.get(id, {})
 		ok(not md.is_empty(), "%s exists" % id)
@@ -674,7 +674,7 @@ func t_reaction() -> void:
 	M.set_active(G.player, "ironhide", false, true)
 	ok(G.mut_reaction("directorate") > -30 or int(M.visible_weight(G.player)) >= 3, "a suppressed mutation does not show")
 
-# ================================================================ the 24 mutations
+# ================================================================ the 25 mutations
 func t_ironhide() -> void:
 	var pc: Dictionary = G.player
 	var r0 := Rules.resist(pc, "normal")
@@ -933,6 +933,50 @@ func t_filter_blood() -> void:
 	mut("filter_blood", 3)
 	G.status_add(pc, "poisoned")
 	ok(not pc["statuses"].has("poisoned"), "Filter Blood stage 3: immune to poisoning")
+
+func t_sump_gut() -> void:
+	var pc: Dictionary = G.player
+	give("water_dirty", 6); give("water_irradiated", 4); give("water_clean", 4)
+	# without it: dirty water carries radiation
+	pc["thirst"] = 90.0; pc["rad"] = 0.0
+	G.use_item(pc, inst_of("water_dirty"))
+	ok(is_equal_approx(float(pc["rad"]), 8.0) and is_equal_approx(float(pc["thirst"]), 55.0), "unchanged: dirty water brings 8 rads")
+	for s in pc["statuses"].keys():
+		if String(s).begins_with("cistern"): pc["statuses"].erase(s)
+	mut("sump_gut")
+	pc["thirst"] = 90.0; pc["rad"] = 0.0
+	G.use_item(pc, inst_of("water_dirty"))
+	ok(float(pc["rad"]) == 0.0 and is_equal_approx(float(pc["thirst"]), 55.0), "Sump Gut: dirty water without the radiation (%.1f rads, thirst %.0f)" % [float(pc["rad"]), float(pc["thirst"])])
+	ok(int(st("sump_gut").get("xp", 0)) > 0, "foul water feeds the mutation")
+	for id in ["water_dirty", "water_irradiated", "rainwater"]:
+		ok(M.drink_use(pc, id, DB.item(id)["use"]).get("sick") == [], "%s cannot make you ill" % id)
+	pc["thirst"] = 90.0
+	G.use_item(pc, inst_of("water_irradiated"))
+	ok(is_equal_approx(float(pc["rad"]), 15.0), "stage 1: glowing water leaves half its radiation (%.1f)" % float(pc["rad"]))
+	pc["thirst"] = 90.0
+	G.use_item(pc, inst_of("water_clean"))
+	ok(is_equal_approx(float(pc["thirst"]), 67.5), "Sump Gut drawback: clean water quenches half (%.1f)" % float(pc["thirst"]))
+	ok(float(DB.item("water_clean")["use"]["water"]) == 45.0 and DB.item("water_dirty")["use"].has("rad"), "the item data itself stays as it was")
+	var xp := int(st("sump_gut").get("xp", 0))
+	pc["thirst"] = 0.0
+	G.use_item(pc, inst_of("water_dirty"))
+	ok(int(st("sump_gut").get("xp", 0)) == xp, "drinking without thirst teaches it nothing")
+	mut("sump_gut", 3, "pond_soup")
+	pc["thirst"] = 90.0; pc["rad"] = 0.0; pc["hunger"] = 50.0; pc["hp"] = 100
+	G.use_item(pc, inst_of("water_irradiated"))
+	ok(float(pc["rad"]) == 0.0 and is_equal_approx(float(pc["thirst"]), 30.0) and int(pc["hp"]) == 105 and is_equal_approx(float(pc["hunger"]), 42.0), "stage 3, Pond Soup: glowing water is harmless, quenches more, heals and feeds")
+	mut("sump_gut", 3, "two_taps")
+	ok(is_equal_approx(float(M.p(pc, "sump_gut", "clean_less_pct")), 15.0), "Two Taps: clean drinks lose only 15%")
+	# straight from the shore
+	for y in range(2, 7): water_tile(at(5, y))
+	p.teleport(at(12, 4))
+	pc["thirst"] = 80.0
+	ok(String(M.ability_why(m, "sump_gut")).find("water's edge") >= 0, "Drink: only at the water's edge")
+	p.teleport(at(4, 4))
+	pc["rad"] = 0.0
+	ok(bar.use("sump_gut") and float(pc["thirst"]) < 1.0 and float(pc["rad"]) == 0.0, "Drink: straight from the shore until the thirst is gone (%.1f)" % float(pc["thirst"]))
+	ready_ability("sump_gut")
+	ok(String(M.ability_why(m, "sump_gut")).find("not thirsty") >= 0, "Drink: not without thirst")
 
 func t_sunskin() -> void:
 	var pc: Dictionary = G.player

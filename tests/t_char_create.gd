@@ -126,7 +126,7 @@ func _ready() -> void:
 	for a in Rules.ATTRS: ok(int(cc.attrs[a]) == 5, "%s starts at 5" % a)
 	ok(cc.btn_begin.disabled, "BEGIN is disabled on an empty form")
 	ok(cc.status_lbl.text.find("BEGIN is locked") >= 0 and cc.status_lbl.text.find("name") >= 0, "the reason is visible on an empty form")
-	ok(cc.trait_btns.size() == DB.traits.size() and cc.skill_btns.size() == 19 and cc.bg_btns.size() == DB.backgrounds.size(), "all traits, 19 skills and all backgrounds are listed")
+	ok(cc.mut_btns.keys() == cc.start_muts() and cc.mut_btns.size() == 8 and cc.skill_btns.size() == 19 and cc.bg_btns.size() == DB.backgrounds.size(), "the 8 starting mutations, 19 skills and all backgrounds are listed")
 	ok(cc.attr_plus.size() == 8 and cc.attr_minus.size() == 8, "plus and minus buttons for 8 attributes")
 	for seed_n in 25:
 		cc.randomize_char(seed_n)
@@ -138,15 +138,15 @@ func _ready() -> void:
 		var tags_ok: bool = cc.tags.size() == 3
 		for s in cc.tags:
 			if not DB.skills.has(s) or cc.tags.count(s) != 1: tags_ok = false
-		var traits_ok: bool = cc.traits.size() <= 2
-		for t in cc.traits:
-			if not DB.traits.has(t) or cc.traits.count(t) != 1: traits_ok = false
-		ok(cc.problems().is_empty() and sum == 45 and in_range and tags_ok and traits_ok and DB.backgrounds.has(cc.background) and int(cc.attrs["INT"]) >= 4
+		var muts_ok: bool = cc.muts.size() <= 2
+		for m in cc.muts:
+			if not cc.start_muts().has(m) or cc.muts.count(m) != 1 or cc.mut_clash(m) != "": muts_ok = false
+		ok(cc.problems().is_empty() and sum == 45 and in_range and tags_ok and muts_ok and DB.backgrounds.has(cc.background) and int(cc.attrs["INT"]) >= 4
 			and cc.c_name.strip_edges() != "" and cc.age >= 18 and cc.age <= 70 and not cc.btn_begin.disabled,
 			"RANDOM seed %d gives a valid character (%s)" % [seed_n, str(cc.char_data())])
 	cc.btn_random.pressed.emit()
 	ok(cc.problems().is_empty() and not cc.btn_begin.disabled, "the RANDOM button gives a valid character")
-	cc.trait_btns["all_in"].mouse_entered.emit()
+	cc.mut_btns["bone_bloom"].mouse_entered.emit()
 	await _shot("_2_random")
 	cc.btn_back.pressed.emit()
 	await get_tree().process_frame
@@ -157,7 +157,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	await get_tree().process_frame
 	cc = main.screen
-	ok(_is_creation(cc) and cc.points_left() == 5 and cc.tags.is_empty() and cc.traits.is_empty() and cc.c_name == "", "a new screen starts empty")
+	ok(_is_creation(cc) and cc.points_left() == 5 and cc.tags.is_empty() and cc.muts.is_empty() and cc.c_name == "", "a new screen starts empty")
 
 	# the description panel follows the real mouse
 	ok(cc.desc_title == "WHO ARE YOU?", "the description panel starts with instructions")
@@ -167,15 +167,15 @@ func _ready() -> void:
 	ok(cc.desc_title == "AGILITY (AGI)", "mouse over a plus button describes the attribute (%s)" % cc.desc_title)
 	await _mouse_to(cc.skill_btns["science"])
 	ok(cc.desc_title == "SCIENCE" and cc.desc_text.find("Starting value") >= 0, "mouse over a skill describes it (%s)" % cc.desc_title)
-	await _mouse_to(cc.trait_btns["scar_tissue"])
-	ok(cc.desc_title == "SCAR TISSUE", "mouse over a trait describes it (%s)" % cc.desc_title)
+	await _mouse_to(cc.mut_btns["scent_reader"])
+	ok(cc.desc_title == "SCENT READER", "mouse over a mutation describes it (%s)" % cc.desc_title)
 	await _mouse_to(cc.bg_btns["clerk"])
 	ok(cc.desc_title == "TOWN CLERK", "mouse over a background describes it (%s)" % cc.desc_title)
 	await _mouse_to(cc.derived_lbl["carry"].get_parent(), Vector2(0.2, 0.5))
 	ok(cc.desc_title == "CARRY WEIGHT", "mouse over a derived value describes it (%s)" % cc.desc_title)
 	await _mouse_to(cc.btn_begin)
 	ok(cc.desc_title == "BEGIN" and cc.desc_text.find("Enter a name.") >= 0, "mouse over the locked BEGIN lists what is missing (%s)" % cc.desc_title)
-	for b in [cc.name_edit, cc.preview, cc.portrait, cc.btn_begin, cc.btn_random, cc.btn_back, cc.status_lbl, cc.summary_lbl, cc.skill_btns["animals"], cc.trait_btns[DB.traits.keys()[-1]], cc.bg_btns[DB.backgrounds.keys()[-1]]]:
+	for b in [cc.name_edit, cc.preview, cc.portrait, cc.btn_begin, cc.btn_random, cc.btn_back, cc.status_lbl, cc.summary_lbl, cc.skill_btns["animals"], cc.mut_btns[cc.start_muts()[-1]], cc.bg_btns[DB.backgrounds.keys()[-1]]]:
 		var r: Rect2 = b.get_global_rect()
 		ok(r.size.x > 0 and r.size.y > 0 and r.position.x >= 0 and r.position.y >= 0 and r.end.x <= 1600.5 and r.end.y <= 900.5, "widget lies inside 1600x900: %s %s" % [b.get_class(), str(r)])
 
@@ -214,21 +214,22 @@ func _ready() -> void:
 	ok(cc.desc_title.find("INTELLIGENCE") >= 0 and cc.desc_text.find("very different") >= 0 and cc.desc_text.find("3 or lower") >= 0, "hovering INT at 3 warns about dialogue")
 	ok(cc.status_lbl.text.find("Intelligence 3 or lower") >= 0, "INT 3 hint stays visible in the summary")
 
-	# traits: two at most
-	var hp_before := int(cc.derived()["hp"])
-	_press(cc.trait_btns["bookish"])
-	ok(cc.traits == ["bookish"] and int(cc.derived()["sp"]) == 17 and int(cc.derived()["hp"]) < hp_before, "Bookish: +3 skill points per level, fewer HP")
-	_press(cc.trait_btns["wiry"])
-	ok(cc.traits.size() == 2 and int(cc.derived()["ap"]) == Rules.max_ap(cc.preview_char()) and Rules.attr(cc.preview_char(), "AGI") == 9, "Wire and Gristle: AGI 9 with the trait")
-	_press(cc.trait_btns["all_in"])
-	ok(cc.traits.size() == 2 and not cc.traits.has("all_in"), "a third trait is refused")
-	ok(not cc.toggle_trait("jumpy") and cc.traits.size() == 2, "toggle_trait refuses a third trait")
-	_press(cc.trait_btns["wiry"])
-	ok(cc.traits == ["bookish"], "a trait can be dropped again")
-	_press(cc.trait_btns["jumpy"])
-	ok(cc.traits == ["bookish", "jumpy"] and int(cc.derived()["seq"]) == 20, "Jumpy: +6 sequence")
-	cc.trait_btns["jumpy"].mouse_entered.emit()
-	ok(cc.desc_title == "JUMPY" and cc.desc_text.find("+ ") >= 0 and cc.desc_text.find("- ") >= 0, "hovering a trait explains advantage and drawback")
+	# starting mutations: a few weaker ones, two at most
+	for id in ["rapid_knit", "spare_heart", "future_twitch", "ironhide", "hollow_bones", "siege_muscles", "sump_gut"]:
+		ok(not cc.mut_btns.has(id) and not cc.toggle_mut(id) and cc.muts.is_empty(), "%s has to be found in the world" % id)
+	var carry_before := int(cc.derived()["carry"])
+	_press(cc.mut_btns["bone_bloom"])
+	ok(cc.muts == ["bone_bloom"] and int(cc.derived()["carry"]) < carry_before, "Bone Bloom: less carry weight, live on the form")
+	_press(cc.mut_btns["nightglass_eyes"])
+	ok(cc.muts.size() == 2, "a second mutation is accepted")
+	_press(cc.mut_btns["cold_heart"])
+	ok(cc.muts.size() == 2 and not cc.muts.has("cold_heart") and cc.status_lbl.text.find("at most 2") >= 0, "a third mutation is refused, with the reason")
+	_press(cc.mut_btns["bone_bloom"])
+	ok(cc.muts == ["nightglass_eyes"], "a mutation can be dropped again")
+	_press(cc.mut_btns["cold_heart"])
+	ok(cc.muts == ["nightglass_eyes", "cold_heart"], "another one can take its place")
+	cc.mut_btns["nightglass_eyes"].mouse_entered.emit()
+	ok(cc.desc_title == "NIGHTGLASS EYES" and cc.desc_text.find("+ ") >= 0 and cc.desc_text.find("- ") >= 0 and cc.desc_text.find("visible") >= 0 and cc.desc_text.find("Sunskin") >= 0, "hovering a mutation explains advantage, drawback, visibility and what it excludes")
 
 	# background
 	var rifles_before := Rules.skill(cc.preview_char(), "rifles")
@@ -292,7 +293,7 @@ func _ready() -> void:
 	ok(cc.btn_begin.disabled and cc.status_lbl.text.find("Spend all attribute points (1 left).") >= 0, "an unspent point locks BEGIN, with the reason")
 	_press(cc.attr_plus["WIL"])
 	ok(not cc.btn_begin.disabled and cc.status_lbl.text.find("Record complete") >= 0, "the form is complete")
-	cc.trait_btns["bookish"].mouse_entered.emit()
+	cc.mut_btns["nightglass_eyes"].mouse_entered.emit()
 	await _shot("_3_filled")
 
 	# ------------------------------------------------ BEGIN
@@ -318,8 +319,9 @@ func _ready() -> void:
 		if int(p["attrs"].get(a, -1)) != int(build[a]): attrs_ok = false
 	ok(attrs_ok, "G.player has the chosen attributes: %s" % str(p["attrs"]))
 	ok(p.get("tags", []) == ["rifles", "stealth", "lockpicking"], "G.player has the chosen tags: %s" % str(p.get("tags")))
-	ok(p.get("traits", []) == ["bookish", "jumpy"], "G.player has the chosen traits: %s" % str(p.get("traits")))
-	ok(p.get("background", "") == "hunter" and G.bg("hunter") and G.has_trait("jumpy") and G.gender("f"), "script queries bg(), has_trait(), gender() see the choices")
+	ok((p.get("muts", {}) as Dictionary).keys() == ["nightglass_eyes", "cold_heart"] and p.get("traits", []) == [], "G.player has the chosen mutations and no traits: %s" % str(p.get("muts")))
+	ok(G.Mut.has(p, "nightglass_eyes") and G.Mut.has(p, "cold_heart") and Rules.active_muts(p) == 2 and G.Mut.tier(p) == 0 and G.visible_mut(), "both are awake, the body is stable and the eyes show")
+	ok(p.get("background", "") == "hunter" and G.bg("hunter") and G.knows_mut("cold_heart") and G.gender("f"), "script queries bg(), knows_mut(), gender() see the choices")
 	var bgd: Dictionary = DB.backgrounds["hunter"]
 	var w = p.get("eq", {}).get("weapon")
 	var ar = p.get("eq", {}).get("armor")

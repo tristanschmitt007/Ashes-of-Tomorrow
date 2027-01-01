@@ -316,10 +316,16 @@ func _ready() -> void:
 	win = gs.window
 	win._tab_btn["status"].pressed.emit()
 	ok(win._tab == "status", "STATUS tab")
-	for t in ["ATTRIBUTES", "BODY AND COMBAT", "RESISTANCES", "NEEDS", "CONDITIONS", "TRAITS", "BACKGROUND", "RECORD", "Hungry", "Night Watchman", "Karma", "Kills", "EXPERIENCE", "Strength", "Willpower", "Psychic", "Radiation", "Fatigue", "Carry weight", "Sequence", "Critical chance", "Armour class"]:
+	for t in ["ATTRIBUTES", "BODY AND COMBAT", "RESISTANCES", "NEEDS", "CONDITIONS", "BACKGROUND", "RECORD", "Hungry", "Night Watchman", "Karma", "Kills", "EXPERIENCE", "Strength", "Willpower", "Psychic", "Radiation", "Fatigue", "Carry weight", "Sequence", "Critical chance", "Armour class"]:
 		ok(_find_label(win, t), "status tab shows '%s'" % t)
 	await _shot("status")
 	p["statuses"].erase("hungry")
+	# a character from before the starting mutations keeps the traits and sees them; a new one has no such section
+	ok(not _find_label(win, "TRAITS"), "no traits section for a new character")
+	p["traits"] = ["bookish"]
+	win.show_tab("skills"); win.show_tab("status")
+	ok(_find_label(win, "TRAITS") and _find_label(win, "Bookish"), "an old character's traits are shown")
+	p["traits"] = []
 	win.show_tab("skills")
 	for s in DB.skills:
 		ok(_find_label(win, DB.skills[s]["name"]) and _find_label(win, DB.skills[s]["desc"]), "skills tab shows %s with description" % s)

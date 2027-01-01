@@ -321,14 +321,13 @@ func _build_status() -> Control:
 		var fx := effect_lines(sd)
 		c3.add_child(_wrap(String(sd.get("desc", "")) + ((" (" + ", ".join(fx) + ")") if not fx.is_empty() else "")))
 	c3.add_child(UI.spacer(0, 4))
-	c3.add_child(_section("TRAITS"))
-	var trs: Array = p.get("traits", [])
-	if trs.is_empty(): c3.add_child(UI.label("None.", 15, GREY))
+	var trs: Array = p.get("traits", [])      # only characters from before the starting mutations have traits
+	if not trs.is_empty(): c3.add_child(_section("TRAITS"))
 	for t in trs:
 		var td: Dictionary = DB.traits.get(t, {})
 		c3.add_child(UI.label(td.get("name", String(t).capitalize()), 16, UI.GREEN))
 		if td.has("desc"): c3.add_child(_wrap(td["desc"]))
-	c3.add_child(UI.spacer(0, 4))
+	if not trs.is_empty(): c3.add_child(UI.spacer(0, 4))
 	c3.add_child(_section("BACKGROUND"))
 	if bgd.is_empty():
 		c3.add_child(UI.label("None.", 15, GREY))
