@@ -314,11 +314,38 @@ func their_day() -> void:
 	var awake: Array = m.actors.filter(func(a): return String(a.id).begins_with("hd_guard") and a.rest == "")
 	ok(awake.size() == 9, "the wall is awake (%d)" % awake.size())
 
+func old_saves() -> void:
+	## Somebody saved in the hall before it was rebuilt: wherever it was, they wake where one can walk out.
+	await new_game(TOWN)
+	var main_ := {m.player.hex: true}
+	var q: Array = [m.player.hex]
+	while q.size() > 0:
+		for i in m._astar.get_point_connections(m.ti(q.pop_back())):
+			var t := Vector2i(int(i) % m.w, int(i) / m.w)
+			if main_.has(t) or (m.is_blocked(t) and not (m.prop_tile.get(t) != null and m.prop_tile[t]["def"].has("door"))): continue
+			main_[t] = true
+			q.append(t)
+	var moved := 0
+	var stuck: Array = []
+	for y in range(8, 60):
+		for x in range(8, 70):
+			var at: Vector2i = m.free_hex_near(Vector2i(x, y))
+			var to: Vector2i = m._out_of_pocket(at)
+			if to != at: moved += 1
+			if not main_.has(to): stuck.append([x, y, to])
+	ok(moved > 10 and stuck.is_empty(), "every place in and round the hall has a way out (%d moved, shut in: %s)" % [moved, str(stuck.slice(0, 8))])
+	for at in [[22, 14], [21, 13], [62, 45], [48, 13]]:
+		m.player.hex = Vector2i(at[0], at[1])              # leaving the map writes down where one stands
+		await main.game.enter_map(TOWN, "_saved")
+		m = main.game.map
+		var d: int = maxi(absi(m.player.hex.x - at[0]), absi(m.player.hex.y - at[1]))
+		ok(main_.has(m.player.hex) and d <= 4, "a game saved at %s goes on at %s" % [str(at), str(m.player.hex)])
+
 func _ready() -> void:
 	await get_tree().process_frame
 	town_data()
 	var only := OS.get_environment("HALDEN")
-	for p in [["kit", kit_check], ["short", short_measure], ["well", dry_well], ["lower", lower_down], ["mara", mara_ward], ["count", the_count], ["day", their_day]]:
+	for p in [["kit", kit_check], ["saves", old_saves], ["short", short_measure], ["well", dry_well], ["lower", lower_down], ["mara", mara_ward], ["count", the_count], ["day", their_day]]:
 		if only != "" and not only.split(",").has(p[0]): continue
 		print("-- ", p[0])
 		await p[1].call()

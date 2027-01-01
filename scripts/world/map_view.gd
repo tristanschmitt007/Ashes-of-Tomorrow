@@ -758,6 +758,7 @@ func _spawn_actors(saved: Dictionary, spawn: String) -> void:
 	var sp = def.get("spawns", {}).get(spawn, def.get("spawns", {}).get("default", [w / 2, h / 2]))
 	if spawn == "_saved" and G.state.has("pos"): sp = G.state["pos"]
 	var ph := free_hex_near(Vector2i(int(sp[0]), int(sp[1])))
+	if spawn == "_saved": ph = _out_of_pocket(ph)
 	player = _add_actor(G.player, ph, {"id": "player", "face": int(def.get("spawn_face", 2))}, int(def.get("spawn_face", 2)))
 	_player_light = PointLight2D.new()
 	_player_light.texture = _light_tex
@@ -807,6 +808,51 @@ func free_hex_near(hx: Vector2i, min_d := 0) -> Vector2i:
 				q.append(n)
 			elif seen.size() < 40: q.append(n)
 		if seen.size() > 600: break
+	return hx
+
+const POCKET := 90
+func _pocket(from: Vector2i) -> Dictionary:
+	## The tiles one can walk to from here, when they are few and lead nowhere: no door, no exit, no spawn, nothing to go through.
+	## Empty when this is a part of the map proper.
+	var ways := {}
+	for s in def.get("spawns", {}).values(): ways[Vector2i(int(s[0]), int(s[1]))] = true
+	var seen := {from: true}
+	var q: Array = [from]
+	while q.size() > 0:
+		var cur: Vector2i = q.pop_back()
+		if ways.has(cur): return {}
+		for e in def.get("exits", []):
+			if Rect2i(int(e["x"]), int(e["y"]), int(e.get("w", 1)), int(e.get("h", 1))).has_point(cur): return {}
+		for n in neighbors(cur):
+			var p = prop_tile.get(n)
+			if p != null and (p["def"].has("door") or p["def"].has("to") or str(p["def"].get("use", "")).contains("goto_map")): return {}
+		for i in _astar.get_point_connections(ti(cur)):
+			var t := Vector2i(int(i) % w, int(i) / w)
+			if seen.has(t) or is_blocked(t): continue
+			seen[t] = true
+			if seen.size() > POCKET: return {}
+			q.append(t)
+	return seen
+
+func _out_of_pocket(hx: Vector2i) -> Vector2i:
+	## A saved game from before a place was rebuilt: where one stood there may now be a gap behind a row of beds. The nearest
+	## free tile that belongs to the rest of the map takes its place.
+	var shut := {} if is_blocked(hx) else _pocket(hx)      # blocked: a house stands there now, and free_hex_near found nothing close by
+	if shut.is_empty() and not is_blocked(hx): return hx
+	var seen := {hx: true}
+	var q: Array = [hx]
+	var k := 0
+	while k < q.size() and k < 4000:
+		var cur: Vector2i = q[k]
+		k += 1
+		if not is_blocked(cur) and not shut.has(cur) and not occ.has(cur):
+			var more := _pocket(cur)
+			if more.is_empty(): return cur
+			shut.merge(more)
+		for n in neighbors(cur):
+			if inside(n) and not seen.has(n):
+				seen[n] = true
+				q.append(n)
 	return hx
 
 func move_actor(a: Actor, hx: Vector2i) -> void:

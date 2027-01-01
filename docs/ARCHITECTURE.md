@@ -1261,3 +1261,6 @@ to 45% from half as much again. Not in a fight, where steps cost the same action
   outside that reach into it, the fires and the player's lamp, or the last ones stay dark without a word.
 - `"face"` of a seat is `"-y"`, `"+y"`, `"-x"` or `"+x"`, not a number.
 - `tools/shot.sh`: `--cam=@<actor or template>[:metres up]`, `--who=<template>`, and `--peace=1` now also keeps bosses from speaking up.
+- **Saves from before a place was rebuilt** (`MapView._out_of_pocket`, only for the spawn `_saved`): when the saved tile lies in a solid block now, or in a
+  gap of at most `POCKET` tiles without a door, an exit or a spawn, the player wakes on the nearest free tile of the map proper. `t_halden` (part `saves`)
+  tries every tile in and round the Issue Hall; a place that is rebuilt needs the same check.
