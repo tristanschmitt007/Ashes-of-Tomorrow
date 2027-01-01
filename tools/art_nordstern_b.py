@@ -42,7 +42,7 @@ def flat2(x0, z0, x1, z1, h, col=(.085, .078, .070)):
     box('a', 'steel', x0 - .15, z0 - .15, h, x1 + .15, z1 + .15, h + .14, col)
 QW, QL, QS = 7.0, 15.0, 3.1                              # half the width, half the length, a storey
 def quarters():
-    """where forty-seven people slept: three storeys, a room of glass on top, and a stair outside"""
+    """where forty-seven people slept: three storeys and a room of glass on top (the fire stair outside is a piece of its own, np_fire)"""
     H = 3 * QS
     plates('x', QW, -QL, QL, .0, H, CREAM, 3.0, 3); plates('z', QL, -QW, QW, .0, H, CREAM, 2.8, 3); box('a', 'plain', -QW, -QL, 0, QW - .1, QL - .1, H, (.03, .03, .03)); flat2(-QW, -QL, QW, QL, H)
     for h in (QS, 2 * QS): beam('a', 'steel', (QW + .14, -QL, h), (QW + .14, QL, h), .16, .26, (.24, .06, .03)); beam('a', 'steel', (-QW, QL + .14, h), (QW, QL + .14, h), .16, .26, (.24, .06, .03))
@@ -55,10 +55,8 @@ def quarters():
         for i in range(4): opening('z', QL, -4.9 + 3.2 * i, s * QS + 1.15, 1.2, 1.05, (s, i) == (2, 1), 0 if (s + i) % 5 else 1)
     opening('x', QW, 1.3, .1, 1.5, 2.2, False, 0); box('a', 'steel', QW + .05, .5, .12, QW + .15, 2.0, 2.25, (.05, .11, .10)); torus('a', 'steel', (QW + .22, 1.25, 1.3), .2, .03, TAR, 0, 14, 5); slab(QW, -.3, 2.6, QW + 1.6, 3.0, 2.72, CREAM, 'steel'); bulkhead(QW + .02, 2.5, 2.3, (1, 0))
     text('a', 'NORDSTERN', QW + .17, 1.2, 2 * QS + .42, .62, (.05, .055, .06), 0)
-    for k in range(2):                                   # the stair, storey by storey
-        for i in range(11): q = i / 10; x = QW + .9; z = 5.2 + 4.4 * q if k == 0 else 9.6 - 4.4 * q; box('a', 'steel', x - .55, z - .2, k * QS + QS * q - .05, x + .55, z + .2, k * QS + QS * q + .03, (.14, .13, .12))
-        for x in (QW + .35, QW + 1.45): z0, z1 = (5.2, 9.6) if k == 0 else (9.6, 5.2); beam('a', 'steel', (x, z0, k * QS), (x, z1, k * QS + QS), .06, .2, SAFE); pipe('a', 'steel', [(x, z0, k * QS + 1), (x, z1, k * QS + QS + 1)], .028, SAFE, 5)
-        z = 9.6 if k == 0 else 5.2; box('a', 'steel', QW, z - .3, (k + 1) * QS - .05, QW + 1.5, z + 1.2 if k == 0 else z + .3, (k + 1) * QS + .03, (.14, .13, .12))
+    pipe('a', 'steel', [(QW + .16, -3.0, H + .1), (QW + .16, -3.0, 4.5), (QW + .35, -3.0, 4.2), (QW + 1.0, -3.0, 4.0), (QW + 1.0, -3.0, 3.55)], .075, (.22, .20, .17), 8); [pipe('a', 'steel', [(QW, -3.0, h_), (QW + .26, -3.0, h_)], .11, OXIDE, 6) for h_ in (8.4, 6.9, 5.0)]      # rain from the roof, down into the tank
+    pipe('a', 'plain', [(QW + 1.0, -3.0, 3.62), (QW + 1.02, -3.0, 3.25)], [.10, .05], (.36, .30, .22), 8)
     for a, b in (((-QW, QL), (QW, QL)), ((QW, -QL), (QW, QL))): railing(a, b, H + .14, SAFE)
     h = H + .14; box('a', 'plain', -5.6, 4.2, h, 4.6, 13.4, h + 2.8, (.03, .03, .03)); plates('x', 4.7, 4.1, 13.5, h, h + 1.0, CREAM, 3, 1); plates('z', 13.5, -5.7, 4.7, h, h + 1.0, CREAM, 3, 1); strip(-5.6, 4.6, 13.52, h + 1.0, h + 2.4, 7); sidestrip(4.2, 13.4, 4.72, h + 1.0, h + 2.4, 6)
     for z in (7.8, 11): face('a', 'glow', [(4.745, z - .6, h + 1.1), (4.745, z + .6, h + 1.1), (4.745, z + .6, h + 2.3), (4.745, z - .6, h + 2.3)], (.9, .6, .25))
@@ -79,13 +77,14 @@ def boom():
     for k in range(3): pipe('a', 'steel', P[k], .11, SAFE if k < 2 else (.28, .15, .03), 7)
     for i in range(n):
         for a, b in ((0, 1), (1, 2), (0, 2)): c = tone(SAFE, .2); pipe('a', 'steel', [P[a][i], P[b][i]], .05, c, 5, cap=False); pipe('a', 'steel', [P[a][i], P[b][i + 1]] if i % 2 else [P[b][i], P[a][i + 1]], .045, c, 5, cap=False)
+    pipe('a', 'steel', [(-1.42, .79, 1.3), (-.95, .79, 1.3), (-.40, .35, 1.05), A(0, .0, -.6), A(.02, .0, -.3)], [.24, .24, .2, .17, .16], (.24, .10, .04), 12); torus('a', 'steel', (-1.35, .79, 1.3), .30, .07, TAR, 0, 16, 5)      # from the valve
     pipe('a', 'steel', [A(0, .0, -.6)] + [A(t, 0, .35) for t in (.05, .5, 1.0)] + [A(1.03, 0, 1.3)], .16, (.16, .12, .10), 9); pipe('a', 'steel', [A(t, .35, .25) for t in (0, .5, 1.0)], .05, (.25, .16, .06), 6)
     e = A(1.03, 0, 1.3); pipe('a', 'steel', [e, (e[0], e[1], e[2] + 1.0), (e[0], e[1], e[2] + 1.1)], [.2, .34, .44], SOOT, 14); torus('a', 'steel', (e[0], e[1], e[2] + .9), .62, .06, SOOT, 2, 18, 5); [pipe('a', 'steel', [(e[0] + .6 * math.cos(a), e[1] + .6 * math.sin(a), e[2] + .9), (e[0] + .35 * math.cos(a), e[1] + .35 * math.sin(a), e[2] + .4)], .03, SOOT, 4) for a in (0, 2.1, 4.2)]
     for s in (-.9, .9): x, z = s * .7071, s * .7071; pipe('a', 'steel', [(x - .8, z + .8, 0), A(.18, s * .9, 0)], .10, HULL, 7); box('a', 'steel', x - .35, z - .35, 0, x + .35, z + .35, 1.25, HULL)
     for s in (-1, 1): pipe('a', 'plain', [A(.72, s * .6, .8), (-1.5 + 5 * (s > 0), -1.5 - 5 * (s < 0) , .4)], .03, TAR, 4)
 def valvehouse():
     """the foot of the flare: a pipe as thick as a thigh, three wheels, and somebody's chair in the lee of it. 5 by 4"""
-    pipe('a', 'steel', [(-2.4, .6, -.0), (-2.4, .6, 1.0), (-1.9, .6, 1.3), (1.6, .6, 1.3), (2.1, .6, 1.5), (2.4, .2, 1.9)], .24, (.30, .10, .03), 12); [torus('a', 'steel', (x, .6, 1.3), .30, .07, TAR, 0, 16, 5) for x in (-1.2, -.4, .6, 1.3)]
+    pipe('a', 'steel', [(-2.4, .6, -.0), (-2.4, .6, 1.0), (-1.9, .6, 1.3), (2.90, .6, 1.3)], .24, (.30, .10, .03), 12); [torus('a', 'steel', (x, .6, 1.3), .30, .07, TAR, 0, 16, 5) for x in (-1.2, -.4, .6, 1.3, 2.78)]
     for x, r in ((-.8, .30), (.95, .46)): pipe('a', 'steel', [(x, .6, 1.4), (x, .6, 2.0)], .09, TAR, 8); torus('a', 'steel', (x, .6, 2.02), r, .045, (.34, .035, .02), 2, 22, 6); [pipe('a', 'steel', [(x - r * math.cos(a), .6 - r * math.sin(a), 2.02), (x + r * math.cos(a), .6 + r * math.sin(a), 2.02)], .025, (.34, .035, .02), 5) for a in (.3, 1.35, 2.4)]
     pipe('a', 'plain', [(.1, .86, 1.3), (.1, .96, 1.3)], .17, (.5, .47, .4), 18); pipe('a', 'steel', [(.1, .84, 1.3), (.1, .94, 1.3)], .20, BRASS, 18)
     for x in (-1.6, 1.6): beam('a', 'steel', (x, .6, 0), (x, .6, 1.1), .16, .16, HULL)
@@ -126,6 +125,47 @@ def rail(k=0):
         beam('a', 'steel', (-2, 0, .10), (2, 0, .10), .03, .2, OXIDE)
         if k: pipe('a', 'plain', [(P[1], .25, 1.0), (-.2, .35, .62), (P[2] + .1, .75, .8)], .018, TAR, 4)
     return f
+def firestair():
+    """the way out if the house burns: from the deck to a door on each floor, with a landing in front of it. Wall at z = -1; 12 by 2. The doors are 1.1 m left of the middle"""
+    G_ = (.14, .13, .12); y1, y2, yh = QS, 2 * QS, 1.5 * QS
+    def flight(x0, h0, x1, h1, z, rails=()):
+        n = max(3, round((h1 - h0) / .19))
+        for i in range(n): q = (i + .5) / n; x = x0 + (x1 - x0) * q; h = h0 + (h1 - h0) * (i + 1) / n; box('a', 'steel', x - .15, z - .43, h - .045, x + .15, z + .43, h, tone(G_, .12))
+        for s_ in (-.45, .45): beam('a', 'steel', (x0, z + s_, h0 + .02), (x1, z + s_, h1 - .06), .05, .2, SAFE)
+        for s_ in rails: pipe('a', 'steel', [(x0, z + s_, h0 + 1.0), (x1, z + s_, h1 + 1.0)], .026, SAFE, 5); pipe('a', 'steel', [(x0, z + s_, h0 + .5), (x1, z + s_, h1 + .5)], .02, SAFE, 5); [pipe('a', 'steel', [(x0 + (x1 - x0) * q, z + s_, h0 + (h1 - h0) * q), (x0 + (x1 - x0) * q, z + s_, h0 + (h1 - h0) * q + 1.0)], .024, SAFE, 4) for q in (0, .33, .66, 1)]
+    def landing(x0, x1, h): box('a', 'steel', x0, -1, h - .07, x1, 1, h, G_); beam('a', 'steel', (x0, .98, h - .08), (x1, .98, h - .08), .06, .18, SAFE); [beam('a', 'steel', (x, -1, h - .08), (x, .98, h - .08), .06, .18, SAFE) for x in (x0, x1)]
+    for x, h in ((.28, y2), (-2.5, y2), (-5.78, yh)): box('a', 'steel', x - .18, .74, 0, x + .18, 1.0, .05, TAR); beam('a', 'steel', (x, .9, 0), (x, .9, h - .1), .13, .13, HULL, up=(1, 0, 0))
+    beam('a', 'steel', (.28, .9, .2), (-2.5, .9, y1 - .2), .05, .05, HULL); beam('a', 'steel', (-2.5, .9, .2), (.28, .9, y1 - .2), .05, .05, HULL)
+    flight(4.7, 0, .3, y1, -.5, (.45,)); landing(-2.55, .32, y1); flight(-2.55, y1, -4.65, yh, -.5); landing(-5.85, -4.62, yh); flight(-4.65, yh, -2.55, y2, .5, (.45,)); landing(-2.55, .32, y2)
+    railing((-2.5, .97), (.3, .97), y1, SAFE); railing((.3, .05), (.3, .97), y1, SAFE); railing((-2.5, .97), (.3, .97), y2, SAFE); railing((.3, -.95), (.3, .97), y2, SAFE); railing((-5.82, -.95), (-5.82, .97), yh, SAFE); railing((-5.82, .97), (-4.65, .97), yh, SAFE); railing((-2.55, -.95), (-2.55, .0), y2, SAFE)
+    for i, h in ((1, y1), (2, y2)):                      # a door to each, a lamp over it, and the number of the floor
+        opening('z', -1.02, -1.1, h + .04, .96, 2.06, False, 0); box('a', 'steel', -1.52, -.96, h + .06, -.68, -.90, h + 2.04, (.05, .11, .10)); torus('a', 'steel', (-.84, -.86, h + 1.05), .09, .018, TAR, 1, 12, 5); bulkhead(-1.1, -1.0, h + 2.42, (0, 1)); text('a', str(i), -1.1, -.885, h + 1.55, .42, (.40, .38, .31), 1)
+def flattext(s, x, z, size, col, turn=0.0, h=.012):
+    """letters painted on the deck; turn 0 reads along x"""
+    fo = os.path.join(ROOT, 'assets/fonts'); cu = bpy.data.curves.new('t', 'FONT'); cu.body = s; cu.font = bpy.data.fonts.load([os.path.join(fo, f) for f in sorted(os.listdir(fo)) if f.endswith('.ttf') and ('stencil' in f.lower() or 'blackops' in f.lower().replace('-', '') or 'saira' in f.lower())][0]); cu.size = size; cu.align_x = 'CENTER'; cu.align_y = 'CENTER'
+    t = bpy.data.objects.new('t', cu); bpy.context.scene.collection.objects.link(t); t.location = (x, -z, h); t.rotation_euler = (0, 0, math.radians(turn)); bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(t.evaluated_get(bpy.context.evaluated_depsgraph_get())); me.transform(t.matrix_world); bpy.data.objects.remove(t)
+    for p in me.polygons: v = [me.vertices[i].co for i in p.vertices]; BUF.setdefault(('a', 'plain'), []).append(([tuple(q) for q in v], col, [(q.x / 2, q.y / 2) for q in v]))
+YEL, WHI = (.30, .205, .035), (.34, .325, .27)
+def worn(a, b, w, col, gap=.10):
+    """a painted line, as far as boots and weather have left it"""
+    d = math.dist(a, b); n = max(1, round(d / .22)); px, pz = -(b[1] - a[1]) / d * w / 2, (b[0] - a[0]) / d * w / 2
+    for i in range(n):
+        if R.random() < gap: continue
+        q, q2 = i / n, (i + 1.02) / n; c = tone(col, .22); k = R.uniform(.72, 1); P_ = lambda t, s_: (a[0] + (b[0] - a[0]) * t + px * s_, a[1] + (b[1] - a[1]) * t + pz * s_, .008); face('a', 'plain', [P_(q, -1), P_(q2, -1), P_(q2, k), P_(q, k)], c)
+def lane():
+    """where one is allowed to walk: two yellow lines. 4 by 2"""
+    [worn((-2, s_ * .9), (2, s_ * .9), .11, YEL) for s_ in (-1, 1)]
+def crossing():
+    """where two of them meet: the four corners. 2 by 2"""
+    [worn(a, b, .11, YEL) for sx in (-1, 1) for sz in (-1, 1) for a, b in (((sx * 1.0, sz * .9), (sx * .9, sz * .9)), ((sx * .9, sz * 1.0), (sx * .9, sz * .9)))]
+def bay(no):
+    """a place for a container of six metres, with its letter at the end. 7 by 2; the container stands on the first six"""
+    def f():
+        x0, x1, w = -3.72, 2.72, 1.40; [worn(a, b, .10, WHI, .16) for a, b in (((x0, -w), (x1, -w)), ((x0, w), (x1, w)), ((x0, -w), (x0, w)), ((x1, -w), (x1, w)))]; flattext(no, 3.2, 0, .95, tuple(v * .8 for v in WHI), 90)
+    return f
+def keepclear():
+    """keep clear: yellow stripes in a frame. 4 by 2"""
+    [worn(a, b, .10, YEL) for a, b in (((-1.9, -.9), (1.9, -.9)), ((-1.9, .9), (1.9, .9)), ((-1.9, -.9), (-1.9, .9)), ((1.9, -.9), (1.9, .9)))]; [worn((x, .85), (x + 1.3, -.85), .16, YEL, .14) for x in (-1.85, -1.1, -.35, .4)]
 def stairhatch():
     """a hole in the deck with a stair in it, a wall round three sides of it, and a door that no longer shuts. 4 by 3"""
     for a, b in (((-2, -1.5), (2, -1.5)), ((-2, -1.5), (-2, 1.5)), ((2, -1.5), (2, 1.5))): beam('a', 'steel', (*a, .5), (*b, .5), .12, 1.0, HULL)
@@ -264,3 +304,5 @@ piece('np_derrick_low', derrick_low, clips=DRY, s=1.5); piece('np_derrick', derr
 piece('np_pipes', piperack, XY, clips=DRY); piece('np_silo_a', lambda: mudtank(0), clips=DRY); piece('np_silo_b', lambda: mudtank(1), clips=DRY); piece('np_rail', rail(0), XY, clips=DRY); piece('np_rail_b', rail(1), XY, clips=DRY); piece('np_hatch', stairhatch, XY, clips=DRY); piece('np_vent', ventbox, clips=DRY); piece('np_winch', winch, XY, clips=DRY)
 piece('np_heli', lambda: helideck(False), clips=[[-14, -14, 14, 14, -.05, .3]], s=1.5); piece('np_boat', chute, XY, clips=DRY); piece('np_sling', sling, clips=ALLH, s=1.5); piece('np_third', valve3, clips=DRY, s=3, samples=24); piece('np_eggs_a', nest_, clips=DRY, s=2.5); piece('np_eggs_b', nest_, clips=DRY, s=2.5); piece('np_tags', tagboard, XY, clips=DRY, s=3); piece('np_bottles', bottles, XY, clips=DRY, s=3); piece('np_clock', clockwork, clips=DRY, s=3, samples=24); piece('np_cage', cage, clips=DRY, s=2); piece('np_stage', stage, clips=DRY, s=2)
 piece('np_slid_a', slid(0), XY, clips=DRY, s=2.5); piece('np_slid_b', slid(1), XY, clips=DRY, s=2.5); piece('np_pump', mudpump, XY, clips=DRY); piece('np_run_a', pipewall(0), XY, clips=DRY); piece('np_run_b', pipewall(1), XY, clips=DRY)
+piece('np_fire', firestair, glow=LAMPS, clips=DRY, s=2, samples=22); piece('np_lane', lane, XY, clips=DRY, s=2); piece('np_cross', crossing, clips=DRY, s=2); piece('np_keep', keepclear, XY, clips=DRY, s=2)
+for n in 'abcdef': piece('np_bay_' + n, bay(n.upper()), clips=DRY, s=2)

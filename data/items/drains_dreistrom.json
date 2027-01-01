@@ -12,12 +12,13 @@
   "type": "weapon",
   "base": "spear",
   "tier": 2,
-  "special": "reach",
+  "special": "opener",
   "icon": "t_spear",
   "weight": 2.4,
   "value": 640,
   "rarity": "unique",
   "fixed": true,
+  "gift": true,
   "desc": "As long as your arm, with a handle of whalebone. It's what they go in front with, where it's dark. Nobody has ever come back without it.",
   "weapon": {
    "skill": "melee",
@@ -33,7 +34,11 @@
    "str": 4,
    "sfx": "swing",
    "sprite": "w_blade",
-   "acc": 8
+   "acc": 8,
+   "pen": 10,
+   "mods": {
+    "attr_PER": 1
+   }
   }
  }
 }

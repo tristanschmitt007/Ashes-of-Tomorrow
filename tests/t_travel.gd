@@ -153,6 +153,7 @@ func _step(w, max_steps := 4000) -> int:
 func _game() -> void:
 	# fake world, in memory only
 	DB.regions = {"t_reg": {"name": "Test Basin", "n": 1, "desc": "A region that exists only in this test.", "biome": "plain", "danger": 2, "center": [455, 540]}}
+	_places = DB.locations
 	DB.locations = {
 		"t_home": {"name": "Testheim", "region": "t_reg", "x": 455, "y": 540, "type": "settlement", "desc": "Home.", "map": "eisenheim"},
 		"t_near": {"name": "Nearby Ruin", "region": "t_reg", "x": 500, "y": 546, "type": "ruin", "desc": "Close to the road."},
@@ -186,6 +187,7 @@ func _game() -> void:
 	ok(w._can_return and w._btn_return.visible and w._btn_return.text == "RETURN TO " + String(gs.map.def.get("name", "")).to_upper(), "RETURN button names the local map: %s" % w._btn_return.text)
 	ok(w._mapc.size.x > 600.0 and w._mapc.size.y > 500.0, "the map view has a size (%s)" % str(w._mapc.size))
 
+	_round_the_bay(w)
 	# a trip that the engine animates by itself, then interrupted with Esc
 	var t0 := int(G.state["time"])
 	ok(w.travel_to(Vector2(700, 520)), "a trip to a free point starts")
@@ -318,3 +320,66 @@ func _game() -> void:
 		await get_tree().process_frame
 		ok(gs.window == null and gs.map != null and gs.map.id == "eisenheim" and not gs.map.paused, "RETURN puts the player back on the local map")
 	ok(not log.any(func(l): return String(l).find("SCRIPT ERROR") >= 0), "no script error text in the log")
+
+var _places := {}
+func _round_the_bay(w) -> void:
+	## One click is enough, even if a bay lies between: from Wrackhafen to the rig, and from any town to any other.
+	var img := Travel.zone_image()
+	var mine: Dictionary = DB.locations
+	DB.locations = _places
+	var t := Time.get_ticks_msec()
+	var wh := Travel.loc_pos(DB.locations["wrackhafen"])
+	var rig := Travel.loc_pos(DB.locations["platform_nordstern"])
+	var way := Travel.route(img, wh, rig)
+	ok(way.size() > 1 and way[-1] == rig, "round the bay to the rig (%d corners, %d km, straight %d km, %d ms)" % [way.size(), int(Travel.length(wh, way)), int(Travel.km(wh, rig)), Time.get_ticks_msec() - t])
+	var towns: Array = []
+	for id in DB.locations:
+		if String(DB.locations[id].get("type", "")) in ["town", "city", "settlement", "camp", "dungeon"]: towns.append(id)
+	var round := 0
+	var none := 0
+	var worst := 0
+	for i in towns.size():
+		var a := Travel.loc_pos(DB.locations[towns[i]])
+		for j in range(i + 1, towns.size(), 3):
+			var b := Travel.loc_pos(DB.locations[towns[j]])
+			t = Time.get_ticks_msec()
+			var r := Travel.route(img, a, b)
+			worst = maxi(worst, Time.get_ticks_msec() - t)
+			if r.is_empty():
+				none += 1
+				continue
+			if r.size() > 1: round += 1
+			var at := a
+			var dry := true
+			for q in r:
+				if Travel.clip_to_land(img, at, q).distance_to(q) > 1.0: dry = false
+				at = q
+			if not dry or Travel.length(a, r) < Travel.km(a, b) - 0.5: ok(false, "%s to %s is dry all the way" % [towns[i], towns[j]])
+	print("  ways between %d places: %d go round water, %d have none, the slowest took %d ms" % [towns.size(), round, none, worst])
+	ok(round > 0 and worst < 120, "ways round water, found at once (%d ms)" % worst)
+	# on the window itself: one click, all the way
+	var was: Vector2 = w._pos
+	var hp: Dictionary = G.player.duplicate(true)
+	var minute = G.state["time"]
+	var here := [_world_xy(w), String(w._world.get("at", ""))]
+	w._pos = wh
+	ok(w.travel_to(rig, "platform_nordstern") and w._target_loc == "platform_nordstern" and not w._way.is_empty(), "one click sets off for the rig")
+	ok(absf(w._to_go() - Travel.length(wh, way)) < 1.0, "the way left is the real one (%d km)" % int(w._to_go()))
+	var left: int = w._way.size()
+	w._pos = w._way[0] + Vector2(0.2, 0.0)         # just before the first corner
+	w._advance(0.05)
+	ok(w._way.size() == left - 1 and w.is_travelling(), "it goes round the corner and on")
+	w._travelling = false
+	w._way = []
+	w._pos = was
+	w._world["x"] = here[0].x
+	w._world["y"] = here[0].y
+	w._world["away"] = false
+	w._can_return = true
+	w._trail.clear()
+	w._min_acc = 0.0
+	G.state["player"].merge(hp, true)
+	G.state["time"] = minute
+	DB.locations = mine
+
+func _world_xy(w) -> Vector2: return Vector2(float(w._world["x"]), float(w._world["y"]))

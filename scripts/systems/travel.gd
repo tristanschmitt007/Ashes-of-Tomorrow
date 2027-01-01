@@ -146,6 +146,70 @@ static func clip_to_land(img: Image, a: Vector2, b: Vector2) -> Vector2:
 		last = p
 	return b
 
+const CELL := 5                         # px of the world map to one step of the search for a way round the water
+static var _dry: AStarGrid2D = null
+
+static func _dry_grid(img: Image) -> AStarGrid2D:
+	if _dry != null: return _dry
+	var g := AStarGrid2D.new()
+	g.region = Rect2i(0, 0, img.get_width() / CELL, img.get_height() / CELL)
+	g.cell_size = Vector2(CELL, CELL)
+	g.offset = Vector2(CELL, CELL) * 0.5
+	g.diagonal_mode = AStarGrid2D.DIAGONAL_MODE_ONLY_IF_NO_OBSTACLES
+	g.update()
+	for y in g.region.size.y:
+		for x in g.region.size.x:
+			var px := x * CELL + CELL / 2
+			var py := y * CELL + CELL / 2
+			if img.get_pixel(px, py).r < 0.03: g.set_point_solid(Vector2i(x, y))
+			elif px > 5 and py > 5 and px < img.get_width() - 5 and py < img.get_height() - 5 and is_water(img, Vector2(px, py)): g.set_point_solid(Vector2i(x, y))
+	_dry = g
+	return g
+
+static func route(img: Image, a: Vector2, b: Vector2) -> Array:
+	## The way from a to b on dry land, as the corners one walks to, b last: [b] when nothing lies between, [] when the
+	## sea lies all round b. The corners are pulled tight, so a party that goes round a bay follows its shore.
+	if img == null or img.is_empty() or clip_to_land(img, a, b).distance_to(b) <= 1.0: return [b]
+	var g := _dry_grid(img)
+	var near := func(p: Vector2) -> Vector2i:          # the dry cell that somebody at the water's edge starts from
+		var c := Vector2i(p / CELL).clamp(Vector2i.ZERO, g.region.size - Vector2i.ONE)
+		for r in 4:
+			var best := Vector2i(-1, -1)
+			for dy in range(-r, r + 1):
+				for dx in range(-r, r + 1):
+					var q := c + Vector2i(dx, dy)
+					if g.is_in_boundsv(q) and not g.is_point_solid(q) and (best.x < 0 or g.get_point_position(q).distance_to(p) < g.get_point_position(best).distance_to(p)): best = q
+			if best.x >= 0: return best
+		return Vector2i(-1, -1)
+	var ca: Vector2i = near.call(a)
+	var cb: Vector2i = near.call(b)
+	if ca.x < 0 or cb.x < 0: return []
+	var way := g.get_point_path(ca, cb)
+	if way.is_empty(): return []
+	var out: Array = []
+	var at := a
+	var i := 0
+	while i < way.size():                 # the furthest corner one can see from here, then from there
+		var k := i
+		var step := way.size() - 1 - i
+		while step > 0:
+			while k + step < way.size() and clip_to_land(img, at, way[k + step]).distance_to(way[k + step]) <= 1.0: k += step
+			step /= 2
+		at = way[k]
+		out.append(at)
+		if clip_to_land(img, at, b).distance_to(b) <= 1.0: break
+		i = k + 1
+	if out.is_empty() or (out[-1] as Vector2).distance_to(b) > 0.5: out.append(b)
+	return out
+
+static func length(from: Vector2, way: Array) -> float:
+	## km along these corners
+	var d := 0.0
+	for p in way:
+		d += km(from, p)
+		from = p
+	return d
+
 # ---------------------------------------------------------------- vehicles, speed, time, fuel
 static func vehicle_of(world: Dictionary, vehicles: Dictionary) -> Dictionary:
 	var id := String(world.get("vehicle", ""))

@@ -129,7 +129,7 @@
   "name": "Eleven Men",
   "cat": "side",
   "giver": "A board with brass hooks",
-  "loc": "nordstern_machine",
+  "loc": "platform_nordstern",
   "pay": "nothing",
   "desc": "On the Platform Nordstern eleven men have never been signed off.",
   "stages": {

@@ -132,6 +132,7 @@ def helideck(stub=True):
     line((-.84, -.84), (.84, .84), .6)
     for i in range(8):
         a, b = V[i], V[(i + 1) % 8]; beam('a', 'steel', (*a, -.215), (*b, -.215), .25, .5, OXIDE); m = [(p[0] * 1.10, p[1] * 1.10) for p in (a, b)]; n = 9
+        if not stub and a[1] + b[1] < -8: continue         # no net where it touches the deck: one walks on there
         for k in range(n + 1): p = [a[j] + (b[j] - a[j]) * k / n for j in (0, 1)]; q = [m[0][j] + (m[1][j] - m[0][j]) * k / n for j in (0, 1)]; pipe('a', 'steel', [(*p, -.1), (*q, .12)], .03, SAFE, 4)
         for q in (.5, 1.0): pipe('a', 'steel', [(a[0] * (1 + .1 * q), a[1] * (1 + .1 * q), -.1 + .22 * q), (b[0] * (1 + .1 * q), b[1] * (1 + .1 * q), -.1 + .22 * q)], .03, SAFE, 4)
     for i in range(34):                                  # rust that has come through the paint: no two patches have the same edge

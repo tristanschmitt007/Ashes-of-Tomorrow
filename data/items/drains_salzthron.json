@@ -39,6 +39,7 @@
   "value": 980,
   "rarity": "unique",
   "fixed": true,
+  "gift": true,
   "desc": "It was lying on the chamberlain's desk afterwards, on the left-hand scale, with a receipt: *From the King's own belt. In part payment.* The grip is rock salt, and doesn't melt.",
   "weapon": {
    "skill": "pistols",
@@ -55,7 +56,8 @@
    "sprite": "w_pistol",
    "acc": 8,
    "mods": {
-    "skill_persuasion": 8
+    "skill_persuasion": 8,
+    "attr_CHA": 1
    }
   }
  }

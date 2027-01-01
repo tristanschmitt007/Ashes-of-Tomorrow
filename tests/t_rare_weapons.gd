@@ -28,10 +28,10 @@ func _data() -> void:
 		if not d.has("weapon"): continue
 		ok(not names.has(d["name"]), "%s: the name %s is used twice" % [id, d["name"]])
 		names[d["name"]] = true
-		if d.get("rarity", "") != "unique": ok(RareWeapons.by_base().has(id), "%s has no rare variant" % id)
+		if d.get("rarity", "") != "unique" and not d.get("gift", false): ok(RareWeapons.by_base().has(id), "%s has no rare variant" % id)
 		if not d.has("base"): continue
 		var b: Dictionary = DB.item(d["base"])
-		ok(b.has("weapon") and RareWeapons.by_base()[d["base"]] == id, "%s: base" % id)
+		ok(b.has("weapon") and (RareWeapons.by_base()[d["base"]] == id) != bool(d.get("gift", false)), "%s: base" % id)
 		ok(DB.specials.has(d["special"]), "%s: special %s" % [id, d["special"]])
 		used[d["special"]] = true
 		var w := Rules.weapon_of({"id": id})

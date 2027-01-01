@@ -7,7 +7,7 @@ extends Control
 
 const TERMINAL_PROPS := ["t_pc", "console", "desk_terminal", "printer_terminal"]
 const STAIR_WORDS := ["stairs", "ladder", "hatch", "elevator"]
-const ROADS := ["asphalt", "cobble", "concrete", "concrete_cracked", "gravel", "metal_plate", "metal_grate"]
+const ROADS := ["asphalt", "cobble", "concrete", "concrete_cracked", "gravel", "metal_plate", "deck_steel", "metal_grate"]
 const COL := {"player": Color("ffffff"), "companion": Color("7dffb0"), "npc": Color("2fa860"), "hostile": Color("ff5a48"), "door_open": Color("56ff8a"),
 	"door_closed": Color("56ff8a"), "door_locked": Color("ffb648"), "exit": Color("ffd24a"), "stairs": Color("8fe0ff"), "terminal": Color("b6ff6a"),
 	"container": Color("d9c9a3"), "container_empty": Color("7d745e")}

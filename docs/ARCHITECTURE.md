@@ -1227,3 +1227,22 @@ Loot: `pool_packs` (lockers, crates, dead civilians, caches), `pool_packs_mil`, 
 
 **Too much load:** `Rules.load_pace` slows the player on foot (`pathing.gd`, `pace()`): 75% of the speed just above the limit, down
 to 45% from half as much again. Not in a fight, where steps cost the same action points. On the world map it is 60% (`Travel.walk_kmh`).
+
+## 42. Lurkers by the water, the rig's deck, the way round a bay
+
+- **Lurkers outside Nordstern** (`scripts/world/ext/lurk.gd`, extension `lurk`). At night, outdoors, a den at the water's edge
+  sends one to three lurkers ashore. A place without orders rolls for a den by its biome (`CHANCE`: none in snow and mountains) and never
+  gets one where eight or more people live or on a map named in `OWN`; the den lies far from people. Orders go into the map's JSON:
+  `"lurkers": false`, `{"tpl": "lake_lurker", "n": 2}` or `[{"at": [x, y], "n": 1, "tpl": ".."}]` (in a map script: `m.meta["lurkers"]`).
+  The breeds are in `data/actors/lurkers.json`: lake, bog, canal and cellar. By day a den shows only old bones and prints.
+  The cellar lurker lives in flooded rooms of generated bunkers, sewers and metros at any hour (`DunGen._lurkers`). On beaches they come
+  out of the sea. They hear, they do not see: who stands still or sneaks is passed by. Tests switch the dens off (`ambient`); `t_lurk`
+  switches them on. Pictures: `tools/shot.sh out.png --wild=black_forest:502 --hour=23 --lamp=1 --lurk=5:0:up`.
+- **Deck of the rig.** The floor `deck_steel` comes from `tools/art_deck_floor.py`. New floors are appended to the end of maplib's list,
+  because the letters in every map's JSON count from its start. Painted lanes, bays and KEEP CLEAR fields are flat pieces
+  (`np_lane`, `np_bay_a..f`, `np_keep`, `np_cross`). The fire stair (`np_fire`) leads to a door on each floor of the quarters.
+- **Two big pictures over the same footprint**: pictures are cut into strips of 24 px with a depth of their own, so the upper one needs `"zb"` of
+  13 or more, otherwise the two show through each other in stripes (derrick and crane on the rig: 14).
+- **The way round a bay** (`Travel.route(img, a, b)`): a search over cells of 5 px on the world map's picture, corners pulled tight. It gives `[b]`
+  when the straight line is dry and `[]` when there is no way by land. `Travel.length(from, way)` counts the whole way.
+- **Gifts.** A weapon with `"gift": true` belongs to a quest: the rare weapons' generator leaves it alone, so it never turns up in a crate.

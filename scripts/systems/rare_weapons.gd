@@ -16,10 +16,10 @@ const THROWN := 3                                  # throwing weapons come as a 
 static var _by_base := {}
 
 static func by_base() -> Dictionary:
-	## {normal weapon id: id of its rare variant}
+	## {normal weapon id: id of its rare variant}; what somebody gives you for a piece of work ("gift") is never found in a box
 	if _by_base.is_empty():
 		for id in DB.items:
-			if DB.items[id].has("base"): _by_base[String(DB.items[id]["base"])] = id
+			if DB.items[id].has("base") and not DB.items[id].get("gift", false): _by_base[String(DB.items[id]["base"])] = id
 	return _by_base
 
 static func found(id: String) -> bool:

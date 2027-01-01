@@ -53,19 +53,23 @@
   "value": 760,
   "rarity": "unique",
   "fixed": true,
+  "gift": true,
   "desc": "A marlinspike as long as your forearm, forged for splicing hawsers. The first bosun of the Blackwater settled arguments with it: he only laid it on the table. Unique: it goes through a plate as if the plate had agreed to it.",
   "weapon": {
    "skill": "melee",
    "dmg": [
-    10,
-    20
+    8,
+    16
    ],
-   "ap": 3,
+   "ap": 2,
    "range": 1,
    "crit": 16,
    "pen": 30,
    "sfx": "swing",
-   "sprite": "w_blade"
+   "sprite": "w_blade",
+   "mods": {
+    "attr_STR": 1
+   }
   }
  }
 }

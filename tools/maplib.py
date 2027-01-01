@@ -9,7 +9,7 @@ ROOFS = json.load(open(os.path.join(ROOT, 'assets/roofs/manifest.json'))) if os.
 KIT = json.load(open(os.path.join(ROOT, 'data/kit.json'))) if os.path.exists(os.path.join(ROOT, 'data/kit.json')) else {}      # tools/kit.py
 DATA = json.load(open(os.path.join(ROOT, 'data/props.json')))          # what a prop is by nature: flat things and things one walks over
 FLOORS = ["dirt", "grass_dry", "mud", "ash", "sand", "rubble", "rock", "gravel", "asphalt", "concrete", "concrete_cracked", "tiles_clinic", "tiles_dark",
-          "metal_plate", "metal_grate", "wood_planks", "carpet_red", "cobble", "water", "toxic"]
+          "metal_plate", "metal_grate", "wood_planks", "carpet_red", "cobble", "water", "toxic", "deck_steel"]
 WALLS = ["concrete", "brick", "scrap", "plaster", "bunker", "wood", "rock", "hull", "hulldry"]
 FLAT = {"water_puddle", "blood_stain", "crater", "bridge_plank", "stairs_down", "ladder_down", "hatch_open", "hatch_closed"}
 NON_SOLID = FLAT | {"grass_tuft", "mushroom_glow", "bush_dry", "bone_pile", "stairs_up", "ladder_up", "corpse_bag", "grave_marker"}

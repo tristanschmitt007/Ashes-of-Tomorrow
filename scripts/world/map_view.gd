@@ -13,11 +13,11 @@ var _doors: Array = []                     # runtime props with a door
 var _low_walls := {}                       # walls cut down right now
 var _wall_caps := {}                       # front tile of four wall tiles in a square -> what lies on top between them (a wall two tiles thick)
 var floor_tones := {}                      # floor -> Vector3: how this map tints its grounds towards each other (Ground.tones)
-const FLOOR_ORDER := ["tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "metal_grate", "concrete", "concrete_cracked", "asphalt", "asphalt_overgrown", "cobble",
+const FLOOR_ORDER := ["tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "deck_steel", "metal_grate", "concrete", "concrete_cracked", "asphalt", "asphalt_overgrown", "cobble",
 	"gravel", "rock", "alpine_rock", "glass_ground", "salt_flat", "sand", "sand_wet", "dirt", "farmland", "mud", "swamp_mud", "grass_dry", "heather_ground", "leaf_litter", "forest_floor",
 	"orchard_grass", "grass_lush", "meadow", "moss", "snow", "ash", "rubble", "water", "toxic"]      # A15: biome grounds of tools/art_biome_floors.py (later = bleeds over earlier)
-const HARD := ["tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "metal_grate"]
-const STEP := {"metal_plate": "metal", "metal_grate": "metal", "concrete": "concrete", "concrete_cracked": "concrete", "asphalt": "concrete", "cobble": "concrete",
+const HARD := ["tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "deck_steel", "metal_grate"]
+const STEP := {"metal_plate": "metal", "deck_steel": "metal", "metal_grate": "metal", "concrete": "concrete", "concrete_cracked": "concrete", "asphalt": "concrete", "cobble": "concrete",
 	"tiles_clinic": "concrete", "tiles_dark": "concrete", "rock": "concrete", "wood_planks": "wood", "carpet_red": "wood"}
 
 var def: Dictionary = {}
@@ -209,7 +209,7 @@ func _a39_prefetch(saved: Dictionary) -> void:
 
 ## Map extensions: every script res://scripts/world/ext/<name>.gd (extends Node) is added as a child named <name>
 ## after the map is built and gets attach(map) called. Order as listed. A missing file is skipped.
-const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer", "sky", "daily", "blood", "longroad", "tide", "critters", "small", "tiny", "lit", "height", "wehr", "afloat", "voices", "beacon", "dam", "rig"]      # caravans first: no grass grows through a trader's cart
+const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer", "sky", "daily", "blood", "longroad", "tide", "critters", "small", "tiny", "lit", "height", "wehr", "afloat", "voices", "beacon", "dam", "rig", "lurk"]      # caravans first: no grass grows through a trader's cart
 var ext := {}
 func _load_ext() -> void:
 	for n in EXT:

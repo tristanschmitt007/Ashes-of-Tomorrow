@@ -19,6 +19,7 @@
   "value": 780,
   "rarity": "unique",
   "fixed": true,
+  "gift": true,
   "desc": "The axe of the Drijfmarkt ropemen. It was for fire, and it was only ever used once for something else. The blade is like a mirror. Nobody has liked looking into it.",
   "weapon": {
    "skill": "melee",
@@ -34,7 +35,10 @@
    "str": 5,
    "sfx": "swing",
    "sprite": "w_blade",
-   "acc": 5
+   "acc": 5,
+   "mods": {
+    "attr_STR": 1
+   }
   }
  },
  "dm_litre": {

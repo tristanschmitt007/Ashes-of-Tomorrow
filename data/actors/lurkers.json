@@ -1,0 +1,226 @@
+{
+ "lake_lurker": {
+  "name": "Lake Lurker",
+  "sprite": "tp_lurker",
+  "level": 4,
+  "hp_max": 42,
+  "ap_max": 9,
+  "ac_base": 9,
+  "attrs": {
+   "STR": 7,
+   "PER": 8,
+   "END": 6,
+   "AGI": 9,
+   "INT": 3,
+   "CHA": 1
+  },
+  "skills": {
+   "unarmed": 75,
+   "stealth": 80
+  },
+  "natural": {
+   "name": "Hooked Claws",
+   "dmg": [
+    8,
+    15
+   ],
+   "ap": 4,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "creature_growl",
+   "status": "poisoned",
+   "status_chance": 30
+  },
+  "mods": {
+   "bright_penalty": 10
+  },
+  "flags": [
+   "night_vision"
+  ],
+  "team": "beasts",
+  "ai": "beast",
+  "morale": 65,
+  "xp": 170,
+  "tags": [
+   "animal",
+   "beast",
+   "mutant"
+  ],
+  "sfx": {
+   "hurt": "creature_growl",
+   "die": "creature_die"
+  },
+  "loot": "wl_lurker",
+  "desc": "Long, smooth and green as a bottle. There's duckweed in the folds of its neck. People who fish here have a name for it, and they don't say it near the water.",
+  "tint": "#5c6b5a",
+  "scale": 1.15
+ },
+ "bog_lurker": {
+  "name": "Bog Lurker",
+  "sprite": "tp_lurker",
+  "level": 5,
+  "hp_max": 50,
+  "ap_max": 9,
+  "ac_base": 9,
+  "attrs": {
+   "STR": 7,
+   "PER": 8,
+   "END": 6,
+   "AGI": 9,
+   "INT": 3,
+   "CHA": 1
+  },
+  "skills": {
+   "unarmed": 75,
+   "stealth": 80
+  },
+  "natural": {
+   "name": "Hooked Claws",
+   "dmg": [
+    8,
+    15
+   ],
+   "ap": 4,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "creature_growl",
+   "status": "poisoned",
+   "status_chance": 30
+  },
+  "mods": {
+   "bright_penalty": 10
+  },
+  "flags": [
+   "night_vision"
+  ],
+  "team": "beasts",
+  "ai": "beast",
+  "morale": 65,
+  "xp": 170,
+  "tags": [
+   "animal",
+   "beast",
+   "mutant"
+  ],
+  "sfx": {
+   "hurt": "creature_growl",
+   "die": "creature_die"
+  },
+  "loot": "wl_lurker",
+  "desc": "The colour of peat, and it smells of matches. Moss grows along its spine. In the bog one hears it breathe before one sees that the log has legs.",
+  "tint": "#6b6244",
+  "scale": 1.2
+ },
+ "canal_lurker": {
+  "name": "Canal Lurker",
+  "sprite": "tp_lurker",
+  "level": 5,
+  "hp_max": 52,
+  "ap_max": 9,
+  "ac_base": 9,
+  "attrs": {
+   "STR": 7,
+   "PER": 8,
+   "END": 6,
+   "AGI": 9,
+   "INT": 3,
+   "CHA": 1
+  },
+  "skills": {
+   "unarmed": 75,
+   "stealth": 80
+  },
+  "natural": {
+   "name": "Hooked Claws",
+   "dmg": [
+    8,
+    15
+   ],
+   "ap": 4,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "creature_growl",
+   "status": "poisoned",
+   "status_chance": 30
+  },
+  "mods": {
+   "bright_penalty": 10
+  },
+  "flags": [
+   "night_vision"
+  ],
+  "team": "beasts",
+  "ai": "beast",
+  "morale": 65,
+  "xp": 170,
+  "tags": [
+   "animal",
+   "beast",
+   "mutant"
+  ],
+  "sfx": {
+   "hurt": "creature_growl",
+   "die": "creature_die"
+  },
+  "loot": "wl_lurker",
+  "desc": "Grey like the walls of the canal it came out of. Somebody has shot at it, a long time ago: three dimples in a row across the ribs, healed over.",
+  "tint": "#767a78",
+  "scale": 1.18
+ },
+ "cellar_lurker": {
+  "name": "Pale Lurker",
+  "sprite": "tp_lurker",
+  "level": 5,
+  "hp_max": 46,
+  "ap_max": 9,
+  "ac_base": 9,
+  "attrs": {
+   "STR": 7,
+   "PER": 8,
+   "END": 6,
+   "AGI": 9,
+   "INT": 3,
+   "CHA": 1
+  },
+  "skills": {
+   "unarmed": 75,
+   "stealth": 80
+  },
+  "natural": {
+   "name": "Hooked Claws",
+   "dmg": [
+    8,
+    15
+   ],
+   "ap": 4,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "creature_growl",
+   "status": "poisoned",
+   "status_chance": 30
+  },
+  "mods": {
+   "bright_penalty": 10
+  },
+  "flags": [
+   "night_vision"
+  ],
+  "team": "beasts",
+  "ai": "beast",
+  "morale": 65,
+  "xp": 170,
+  "tags": [
+   "animal",
+   "beast",
+   "mutant"
+  ],
+  "sfx": {
+   "hurt": "creature_growl",
+   "die": "creature_die"
+  },
+  "loot": "wl_lurker",
+  "desc": "It has never been outside. It's white, nearly clear at the edges, and one can see the blood go round in its ears. The water down here came in one spring and stayed, and so did this.",
+  "tint": "#d6d4c4",
+  "scale": 1.05
+ }
+}

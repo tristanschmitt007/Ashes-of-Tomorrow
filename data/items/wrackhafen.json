@@ -13,6 +13,7 @@
   "icon": "t_knife",
   "weight": 0.3,
   "value": 95,
+  "gift": true,
   "desc": "A short blade, a horn handle, S.R. burnt into it. One of a pair. It opens anything that would rather stay shut.",
   "weapon": {
    "skill": "melee",

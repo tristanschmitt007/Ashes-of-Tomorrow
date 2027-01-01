@@ -16,7 +16,7 @@
  "first_enter": ["show_text('Forty-seven men', 'It smells of soap.\\n\\nYou had expected a good many things, but not that. The passage has been scrubbed, all the way along and a hand\\'s breadth up the walls. On a hook hangs an oilskin, and under it is a tin to catch the drips, and the tin has been emptied.\\n\\nOnly from the first landing on is it as it was. Somebody has put a rope across the stairs there, and on the rope hangs a card: NOT TODAY.')"],
  "apart": ["down1", "down2", "bridge"],
  "blocks": [[27, 13, 3, 3, 1], [36, 25, 3, 3, 1]],
- "floor_key": {"a": "dirt", "b": "grass_dry", "c": "mud", "d": "ash", "e": "sand", "f": "rubble", "g": "rock", "h": "gravel", "i": "asphalt", "j": "concrete", "k": "concrete_cracked", "l": "tiles_clinic", "m": "tiles_dark", "n": "metal_plate", "o": "metal_grate", "p": "wood_planks", "q": "carpet_red", "r": "cobble", "s": "water", "t": "toxic", "u": "sand_wet", "v": "swamp_mud", "w": "moss"},
+ "floor_key": {"a": "dirt", "b": "grass_dry", "c": "mud", "d": "ash", "e": "sand", "f": "rubble", "g": "rock", "h": "gravel", "i": "asphalt", "j": "concrete", "k": "concrete_cracked", "l": "tiles_clinic", "m": "tiles_dark", "n": "metal_plate", "o": "metal_grate", "p": "wood_planks", "q": "carpet_red", "r": "cobble", "s": "water", "t": "toxic", "u": "deck_steel", "v": "sand_wet", "w": "swamp_mud", "x": "moss"},
  "floor": [
   "                                                                          ",
   "                                                                          ",
@@ -51,7 +51,7 @@
   "     pppppppppppp          ppppmmmmpppp          pppp mm pppp             ",
   "     pppppppppppp          pppp mm pppp          pppp mm pppp             ",
   "     pppppppppppp          pppp mm pppp          pppp mm pppp             ",
-  "                                                                          ",
+  "                                m                     m                   ",
   "                                                                          ",
   "                                                                          ",
   "                                                                          ",
@@ -114,7 +114,7 @@
   "....P............P........P............P........P....P..P....P............",
   "....P............P........P....P..P....P........P....P..P....P............",
   "....P............P........P....P..P....P........P....P..P....P............",
-  "....PPPPPPPPPPPPPP........PPPPPPPPPPPPPP........PPPPPPPPPPPPPP............",
+  "....PPPPPPPPPPPPPP........PPPPPP.PPPPPPP........PPPPPP.PPPPPPP............",
   "..........................................................................",
   "..........................................................................",
   "..........................................................................",
@@ -311,9 +311,11 @@
   {"tpl": "ns_ruta", "x": 31, "y": 48, "id": "ns_ruta", "face": 6, "if": "not flag('ns_ruta_gone') and not ((hour() == 6 or hour() == 15 or hour() == 0) and num('ns_watch') == 0 and not (flag('ns_clock') or flag('ns_burnt') or flag('ns_gone') or flag('ns_dark') or flag('ns_cleared')))"}
  ],
  "exits": [
-  {"x": 17, "y": 20, "w": 1, "h": 2, "to": "map:nordstern_top:quarters", "name": "Out on deck"}
+  {"x": 17, "y": 20, "w": 1, "h": 2, "to": "map:nordstern_top:quarters", "name": "Out on deck"},
+  {"x": 32, "y": 33, "w": 1, "h": 1, "to": "map:nordstern_top:fire", "name": "Down the fire stair"},
+  {"x": 54, "y": 33, "w": 1, "h": 1, "to": "map:nordstern_top:fire", "name": "Down the fire stair"}
  ],
- "spawns": {"default": [15, 20], "deck": [15, 20], "up0": [14, 23], "down1": [32, 30], "up1": [32, 7], "down2": [54, 7], "up2": [54, 30], "bridge": [29, 49]},
+ "spawns": {"default": [15, 20], "deck": [15, 20], "up0": [14, 23], "down1": [33, 29], "up1": [32, 7], "down2": [54, 7], "up2": [55, 29], "bridge": [29, 49], "fire": [32, 31]},
  "triggers": [
   
  ]

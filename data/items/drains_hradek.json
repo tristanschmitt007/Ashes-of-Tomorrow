@@ -39,6 +39,7 @@
   "value": 520,
   "rarity": "unique",
   "fixed": true,
+  "gift": true,
   "desc": "Silver, as long as your forearm, with a ribbon round the handle that was white. *To Ludmila and Karel, 14 May 2073. Cut it together.*",
   "weapon": {
    "skill": "melee",
@@ -54,7 +55,10 @@
    "str": 3,
    "sfx": "swing",
    "sprite": "w_blade",
-   "acc": 10
+   "acc": 10,
+   "mods": {
+    "attr_LCK": 1
+   }
   }
  }
 }

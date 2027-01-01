@@ -155,6 +155,25 @@ func _ready() -> void:
 		m.player.teleport(m.free_hex_near(Vector2i(int(bd["x"]) + 1, int(bd["y"]) + 1)))
 		m._update_cutaway()
 		m._center_cam(true)
+	if _arg("lurk") != "":                                 # --lurk=<steps>[:<den>][:up]: the player stands so far from the den of a lurker; "up": it has climbed out already
+		var lq := _arg("lurk").split(":")
+		var le = m.ext["lurk"]
+		le.settle()
+		if le._shore != "" and le.dens.is_empty(): for i in 80: if le.dens.is_empty(): le._from_the_sea()
+		if le.dens.is_empty():                         # no den on this map: put one there
+			var lr := RandomNumberGenerator.new()
+			lr.seed = int(_arg("lurkseed", "3"))
+			le._choose(le.banks(), lr, le._folk(), int(_arg("lurkn", "2")), String(le.KIND.get(String(m.def.get("biome", "")), "lake_lurker")))
+		print("DENS ", le.dens.map(func(d): return [d["at"], d["tpl"], d["n"]]), " banks ", le.banks().size())
+		if not le.dens.is_empty():
+			var ld: Dictionary = le.dens[clampi(int(lq[1]) if lq.size() > 1 else 0, 0, le.dens.size() - 1)]
+			var inland: Vector2 = Vector2(ld["at"] - ld["wet"]).normalized() * float(lq[0])
+			m.player.teleport(m.free_hex_near(ld["at"] + Vector2i(inland.round())))
+			m.player.face_to(ld["at"])
+			m._center_cam(true)
+			if lq.has("up"):
+				le.set_process(false)
+				for i in 24: le.tick(0.2)
 	if _arg("alone", "0") == "1":                         # --alone=1: nobody else is there (no fight starts over a window)
 		for a in m.actors.duplicate():
 			if a != m.player and not a.c.get("companion", false): G.remove_actor(a.id)
@@ -226,7 +245,7 @@ func _ready() -> void:
 		print("BIRDS cam ", m.cam.get_screen_center_position(), " view ", m.stream.view_rect())
 		for f in cr.flocks: if f["awake"]: print("BIRDS ", f["kind"], " ", f["at"], " ", (f["birds"] as Array).map(func(b): return "%s %.1f,%.1f,%.1f" % [b.mode, b.p.x, b.p.y, b.z]))
 		m.paused = was
-		cr.set_process(false)      # the birds hold still until the picture is taken
+		cr.set_process(_arg("film") != "")      # the birds hold still until the picture is taken; in a film they live
 	if _arg("small") != "" and m.ext.has("small"):      # --small=1 (as in the game) or --small="hare:+3:-1:low:2[:phase];..." kind:x:y:what it does:facing; [--smallsecs=3]
 		var sm = m.ext["small"]
 		m._center_cam(true)
@@ -247,6 +266,7 @@ func _ready() -> void:
 				an.ph = float(q[5]) if q.size() > 5 else 0.0
 				an.pose = int(an.ph * 4.0) if q.size() > 5 else 0
 				sm._make(an)
+			if _arg("smallsecs") == "": sm.set_process(false)      # they hold still until the picture is taken
 		var was2: bool = m.paused
 		m.paused = false
 		if _arg("small") == "1" or _arg("smallsecs") != "": for i in int(float(_arg("smallsecs", "3")) * 20.0): sm._process(0.05)

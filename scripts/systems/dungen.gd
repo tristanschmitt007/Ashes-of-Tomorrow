@@ -25,7 +25,7 @@ extends RefCounted
 const DATA_PATH := "res://data/dungen.json"
 const THEMES := ["bunker", "cave", "mine", "sewer", "metro", "lab", "factory", "crypt"]
 const BASE_FLOORS := ["dirt", "grass_dry", "mud", "ash", "sand", "rubble", "rock", "gravel", "asphalt", "concrete", "concrete_cracked", "tiles_clinic",
-	"tiles_dark", "metal_plate", "metal_grate", "wood_planks", "carpet_red", "cobble", "water", "toxic"]
+	"tiles_dark", "metal_plate", "metal_grate", "wood_planks", "carpet_red", "cobble", "water", "toxic", "deck_steel"]
 const WALLS := ["concrete", "brick", "scrap", "plaster", "bunker", "wood", "rock"]
 const WALL_CH := "CBSPKWR"
 const FLAT := ["water_puddle", "blood_stain", "crater", "bridge_plank", "stairs_down", "ladder_down", "hatch_open", "hatch_closed",
@@ -325,6 +325,7 @@ static func _generate(S: Dictionary, D: Dictionary, attempt: int, bare: bool) ->
 	_boss(c)
 	_enemies(c)
 	if not bare: _dress(c)
+	_lurkers(c)
 	return _emit(c)
 
 static func _split(a: int, b: int, n: int) -> Array:
@@ -1763,6 +1764,7 @@ static func _add_actor(c: Ctx, tpl: String, x: int, y: int, extra := {}) -> Dict
 	# what lives in a dungeon attacks on sight, whatever team its template has above ground (the boss keeps its own)
 	var team := String(DB.actors.get(tpl, {}).get("team", "neutral"))
 	if not extra.has("id") and not ["raiders", "beasts", "hollows", "machines", "hostile"].has(team) and not bool(DB.factions.get(team, {}).get("hostile", false)): ad["team"] = "hostile"
+	for k in extra: ad[k] = extra[k]                         # where it looks, how far it wanders, the round it walks
 	c.actors.append(ad)
 	c.used[c.ti(x, y)] = 1
 	return ad
@@ -1889,6 +1891,26 @@ static func _enemies(c: Ctx) -> void:
 			if at.is_empty(): continue
 			_add_actor(c, String(pool[rng.randi() % pool.size()]), at[0], at[1], {"wander": 1})
 			total += 1
+
+static func _lurkers(c: Ctx) -> void:
+	## Where water has stood long enough, something has moved in: the basins of the drains, and the washrooms of deep shelters
+	## whose drain has come up. Own dice, and last of all, so that nothing else in a level changes by it.
+	if c.danger < 2: return
+	var dice: int = c.rng.state
+	var rng := RandomNumberGenerator.new()
+	rng.seed = hash("lurk:%s" % String(c.S["id"]))
+	var left := 1 + (1 if c.danger >= 4 else 0)
+	for i in c.nodes.size():
+		var nd: Dictionary = c.nodes[i]
+		if left <= 0 or i == c.entry or nd["junction"] or nd.get("secret", false) or int(nd["depth"]) <= 1: continue
+		var wet := String(_kind(c, nd["kind"]).get("pool", "")) == "water"
+		if not wet and not (String(nd["kind"]) == "washroom" and c.danger >= 3): continue
+		if rng.randf() > (0.6 if wet else 0.35): continue
+		var at := _actor_spot(c, i, nd["c"], 0, 3)
+		if at.is_empty(): continue
+		_add_actor(c, "cellar_lurker", at[0], at[1], {"wander": 1})
+		left -= 1
+	c.rng.state = dice
 
 static func _patrol_route(c: Ctx, node: int) -> Array:
 	var out: Array = []

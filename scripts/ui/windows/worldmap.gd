@@ -37,6 +37,7 @@ var _placed := false
 var _pos := Vector2.ZERO
 var _target := Vector2.ZERO
 var _target_loc := ""
+var _way: Array = []                    # the corners still to come before _target, when the sea lies between (Travel.route)
 var _travelling := false
 var _to_beach := false                # the click was on the sea: on arrival one walks straight down to the water
 var _sel := ""
@@ -352,7 +353,7 @@ func _info_text() -> String:
 		else:
 			s += UI.col("Open country.", UI.GREEN_DIM) + "\n"
 		if _travelling:
-			var left := Travel.km(_pos, _target)
+			var left := _to_go()
 			s += "\n" + UI.col("On the move. %d km to go." % int(round(left)), UI.GREEN)
 	return s.strip_edges()
 
@@ -409,10 +410,15 @@ func travel_to(wp: Vector2, loc_id := "") -> bool:
 		loc_id = ""
 		_sel = ""
 	_to_beach = false
+	var way: Array = []
 	if not Travel.vehicle_of(_world, DB.vehicles).get("water", false):
 		var wet := Travel.zone_at(dest) == "sea"
 		var clipped := Travel.clip_to_land(_img, _pos, dest)
-		if clipped.distance_to(dest) > 1.0:
+		if clipped.distance_to(dest) > 1.0 and not wet: way = Travel.route(_img, _pos, dest)
+		if way.size() > 1:
+			way.pop_back()
+			_say("The sea lies in the way. You go round it, %d km in all." % int(round(Travel.length(_pos, way + [dest]))), "dim")
+		elif clipped.distance_to(dest) > 1.0:
 			dest = clipped; loc_id = ""
 			_to_beach = wet and not Shore.near(dest).is_empty()
 			_say("You make for the sea." if _to_beach else "The sea lies in the way. You can go no further than the shore.", "dim")
@@ -424,12 +430,15 @@ func travel_to(wp: Vector2, loc_id := "") -> bool:
 		return false
 	_target = dest
 	_target_loc = loc_id
+	_way = way
 	_travelling = true
 	_follow = true
 	_trip_km = 0.0
 	_trip_min = 0.0
 	_refresh()
 	return true
+
+func _to_go() -> float: return Travel.length(_pos, _way + [_target])
 
 func stop_travel() -> void:
 	if not _travelling: return
@@ -466,7 +475,8 @@ func _advance(dt: float) -> void:
 	var kmh := Travel.speed_kmh(c, terrain, _world, DB.vehicles, rid)
 	if _escort != "": kmh = minf(kmh, float(Caravans.cfg("speed_kmh", 3.2)))      # the cart sets the pace
 	var dist := kmh * dt * TIME_RATE / 60.0
-	var to := _target - _pos
+	var goal: Vector2 = _target if _way.is_empty() else _way[0]
+	var to := goal - _pos
 	var left := to.length() / Travel.PX_PER_KM
 	var arrive := dist >= left
 	if arrive: dist = left
@@ -475,7 +485,7 @@ func _advance(dt: float) -> void:
 	if res["dry"] and not _dry_said:
 		_dry_said = true
 		_say("The tank is dry. You go on on foot.", "bad")
-	var np: Vector2 = _target if arrive else _pos + to.normalized() * dist * Travel.PX_PER_KM
+	var np: Vector2 = goal if arrive else _pos + to.normalized() * dist * Travel.PX_PER_KM
 	var found := Travel.discover_along(_pos, np, DB.locations, _world["known"], Travel.sight_km(c, G.night()))
 	_pos = np
 	_world["x"] = _pos.x; _world["y"] = _pos.y
@@ -497,12 +507,15 @@ func _advance(dt: float) -> void:
 	if int(c.get("hp", 1)) <= 0:
 		_travelling = false
 		return
+	if arrive and not _way.is_empty():
+		_way.pop_front()                           # round this corner, on to the next
+		arrive = false
 	if arrive:
 		_arrive()
 		return
 	if _escort != "":
 		_stretch = 0.0                             # raiders think twice about a guarded cart; what comes is the one ambush, if any
-		if encounters_enabled and Caravans.escort_ambush_due(Travel.km(_pos, _target)): show_caravan(_escort, "ambush")
+		if encounters_enabled and Caravans.escort_ambush_due(_to_go()): show_caravan(_escort, "ambush")
 		return
 	if _stretch >= Travel.STEP_KM:
 		_stretch -= Travel.STEP_KM
@@ -1168,7 +1181,11 @@ func _draw_map() -> void:
 	c.draw_arc(pp, sight, 0.0, TAU, 64, Color(0.6, 1.0, 0.6, 0.35), 1.0, true)
 	if _travelling:
 		var tp := _w2s(_target)
-		c.draw_dashed_line(pp, tp, ROUTE, 2.0, 9.0)
+		var from := pp
+		for q in _way:
+			c.draw_dashed_line(from, _w2s(q), ROUTE, 2.0, 9.0)
+			from = _w2s(q)
+		c.draw_dashed_line(from, tp, ROUTE, 2.0, 9.0)
 		c.draw_line(tp + Vector2(-6, -6), tp + Vector2(6, 6), ROUTE, 2.5)
 		c.draw_line(tp + Vector2(-6, 6), tp + Vector2(6, -6), ROUTE, 2.5)
 	var pulse := 10.0 + 3.0 * sin(_t * 4.0)
@@ -1185,7 +1202,7 @@ func _draw_map() -> void:
 	c.draw_line(b0 + Vector2(bar, 0), b0 + Vector2(bar, -6), INK, 2.0)
 	c.draw_string(fl, b0 + Vector2(6, -7), "50 km", HORIZONTAL_ALIGNMENT_LEFT, -1, 14, INK)
 	var hint := ("Click a place to read about it  |  drag to move the map  |  wheel to zoom  |  Esc: back" if _look != "" else "Click the map to walk there  |  click again or Esc to stop  |  drag to move the map  |  wheel to zoom")
-	if _travelling: hint = "On the move: %d km to go  |  click or Esc to stop" % int(round(Travel.km(_pos, _target)))
+	if _travelling: hint = "On the move: %d km to go  |  click or Esc to stop" % int(round(_to_go()))
 	var hw := fl.get_string_size(hint, HORIZONTAL_ALIGNMENT_LEFT, -1, 15).x
 	var h0 := Vector2(c.size.x - hw - 24.0, c.size.y - 16.0)
 	if h0.x > bar + 40.0:

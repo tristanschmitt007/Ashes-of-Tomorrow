@@ -19,7 +19,7 @@ extends RefCounted
 const Facing = preload("res://scripts/systems/facing.gd")
 const ZP := 58.79
 const PAVED := ["gravel", "cobble", "asphalt", "concrete", "concrete_cracked"]
-const LAID := ["tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "metal_grate"]
+const LAID := ["tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "deck_steel", "metal_grate"]
 const TREES := ["tree_", "g_oak", "g_birch", "g_pine", "g_acacia", "g_joshua", "g_dead_", "g_sapling", "bush_desert_tree", "bush_hazel"]
 const LAMPS := ["lamp_post", "w_streetlamp", "w_pole_lamp", "w_streetlamp_broken"]
 const VEHICLES := ["t_car", "w_tow_truck", "w_camper_bus", "cargo_container"]

@@ -173,6 +173,7 @@ m.meta["dam"] = {"deep": {"drop": 25, "river": [[66, 84], [88, 84], [90, 100], [
 m.meta["voices"] = m.meta.get("voices", []) + [{"id": "weir", "amb": "weir", "x": 82, "y": 74, "db": -13, "fall": .28, "reach": 66}]        # gate II runs all year: one hears it on the crest before one sees it
 m.meta["tide"] = {"steep": True, "still": [[LOW, .16], 2.2], "rows": ["".join("~" if v > 5 or (y >= 58) or xx[0][x] > RIGHT else chr(97 + int(np.clip(round((v + 1.2) / .15), 0, 24))) for x, v in enumerate(bed[y])) for y in range(H)], "decks": []}
 m.meta["tide"]["decks"] = [[90, 48, 20, 10]]
+m.meta["lurkers"] = {"tpl": "lake_lurker", "n": 2}          # by night, where nobody lives (scripts/world/ext/lurk.gd)
 
 # ---------------------------------------------------------------- what grows here
 TREES = ["tree_spruce_black", "tree_spruce_black", "tree_spruce", "tree_fir_wind", "tree_fir_young", "tree_fir_young_b", "tree_dead_conifer"]; SOIL = ["grass_dry", "alpine_rock", "moss", "snow"]

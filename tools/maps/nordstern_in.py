@@ -210,10 +210,12 @@ def quarters():
     doors(m, [(Y + 5, 8, D, dict(type="wood", name="Master")), (Y + 8, 8, D, dict(type="wood", name="Radio")), (Y + 5, 17, D, dict(type="wood", name="Office")), (Y + 8, 17, D, dict(type="wood", name="Chief engineer")), (Y + 5, 27, D, dict(type="wood", name="Library")), (Y + 8, 27, D, dict(type="wood", name="Chapel"))])
     # ---- the bridge: one room of glass, and she lives in it
     room(m, 27, 43, 36, 51, W); enclose(m)
-    m.spawn("default", 15, 20); m.spawn("deck", 15, 20); m.spawn("up0", 14, 23); m.spawn("down1", X + 6, 30); m.spawn("up1", X + 6, 7); m.spawn("down2", Y + 6, 7); m.spawn("up2", Y + 6, 30); m.spawn("bridge", 29, 49)
+    m.spawn("default", 15, 20); m.spawn("deck", 15, 20); m.spawn("up0", 14, 23); m.spawn("down1", X + 7, 29); m.spawn("up1", X + 6, 7); m.spawn("down2", Y + 6, 7); m.spawn("up2", Y + 7, 29); m.spawn("bridge", 29, 49)
     m.apart = m.meta["apart"] = ["down1", "down2", "bridge"]; ME = "map:nordstern_quarters:"
     for y in (20, 21): m.fl[y][17] = D; m.wl[y][17] = ""
     m.exit(17, 20, 1, 2, "map:nordstern_top:quarters", name="Out on deck")
+    for x in (X + 6, Y + 6): m.fl[33][x] = D; m.wl[33][x] = ""; m.exit(x, 33, 1, 1, "map:nordstern_top:fire", name="Down the fire stair")      # the way out if the house burns: at the end of both corridors
+    m.spawn("fire", X + 6, 31)
     L = lambda x, y, k=BULB: m.light(x, y, **k)
     st = lambda p, x, y, to, nm, d: P(p, x, y, to=ME + to, name=nm, desc=d)
     st("stairs_up", 13, 23, "down1", "Up to the cabins", "A rope hangs across it with a card: NOT TODAY. It's been there so long that the dust lies on it evenly."); st("stairs_down", X + 7, 31, "up0", "Down to the mess", "It smells of soap down there."); st("stairs_up", X + 7, 5, "down2", "Up to the second floor", "Narrower, and with a handrail of brass: officers."); st("stairs_down", Y + 7, 5, "up1", "Down to the cabins", "The carpet stops here."); st("stairs_up", Y + 7, 31, "bridge", "Up to the bridge", "There's a mat in front of it. WELCOME, it says, and it's new.") ; st("stairs_down", 27, 50, "up2", "Down into the house", "Eleven steps. The sixth one talks.")

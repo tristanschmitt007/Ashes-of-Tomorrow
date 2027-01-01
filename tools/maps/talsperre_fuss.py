@@ -120,4 +120,5 @@ A = m.actor; HERE = "not flag('kw_ruhl') and not flag('kw_drowned')"
 A("kw_dorli", 97, 54, id="kw_dorli", face=2, **{"if": HERE}); A("kw_matthis", 113, 55, id="kw_matthis", face=2, **{"if": HERE}); A("kw_sepp", 104, 62, id="kw_sepp", face=6, **{"if": HERE + " and not flag('kw_sepp_left')"})
 A("kw_soldier", 78, 24, id="kw_foot0", face=2, **{"if": "flag('kw_ruhl')"}); A("kw_soldier", 100, 52, id="kw_foot1", face=2, **{"if": "flag('kw_ruhl')"}); A("kw_soldier", 68, 48, id="kw_foot2", face=2, **{"if": "flag('kw_ruhl')"})
 for i, (x, y) in enumerate(((95, 57), (107, 57), (100, 59), (111, 59))): A("kw_guest%d" % (i % 3), x, y, id="kw_guest%d" % i, face=(2, 4, 6, 0)[i], **{"if": "flag('kw_truth')"})
+m.meta["lurkers"] = {"tpl": "lake_lurker", "n": 1}          # by night, in the old river (scripts/world/ext/lurk.gd)
 m.validate(); m.save()

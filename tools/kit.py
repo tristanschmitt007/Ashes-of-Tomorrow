@@ -168,6 +168,8 @@ SINGLE.update(np_cage=dict(size=(4, 4), mid=(0, .3), down=0), np_clock=dict(size
 for d in 'xy':
     q = lambda w, h: (w, h) if d == 'x' else (h, w)
     for n, sz in (('ten', (7, 2)), ('last', (3, 2)), ('shaft_a', (2, 1)), ('shaft_b', (2, 1)), ('claws', (4, 1)), ('bones_a', (4, 2)), ('trail', (7, 2)), ('silt_a', (6, 2)), ('silt_b', (4, 2)), ('silt_c', (4, 3)), ('weed', (4, 1)), ('run_c', (4, 1)), ('gen_a', (3, 6)), ('gen_b', (3, 6))): SINGLE['np_%s_%s' % (n, d)] = dict(size=q(*sz), mid=(0, 0), down=0)
+SINGLE.update(np_fire=dict(size=(12, 2), mid=(0, 0), down=0), np_cross=dict(size=(2, 2), mid=(0, 0), down=0), **{'np_bay_' + c: dict(size=(7, 2), mid=(0, 0), down=0) for c in 'abcdef'})
+for d in 'xy': SINGLE['np_lane_' + d] = SINGLE['np_keep_' + d] = dict(size=(4, 2) if d == 'x' else (2, 4), mid=(0, 0), down=0)
 SINGLE.update(np_den=dict(size=(5, 5), mid=(0, 0), down=0), np_bones_b=dict(size=(4, 3), mid=(0, 0), down=0), np_rim=dict(size=(10, 10), mid=(0, 0), down=0))
 def thinned(im, j, a, b):
     """a picture that thins out between the heights a and b (metres): the trunk of a fir that goes on above what one sees, or down into the haze"""

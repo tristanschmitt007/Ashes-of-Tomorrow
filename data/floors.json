@@ -6,6 +6,7 @@
   "tiles_clinic": {"name": "Clinic tiles", "move": 0.92, "ap": 1, "noise": 1.1, "soil": false, "step": "concrete"},
   "tiles_dark": {"name": "Dark tiles", "move": 0.92, "ap": 1, "noise": 1.1, "soil": false, "step": "concrete"},
   "metal_plate": {"name": "Steel plate", "move": 0.95, "ap": 1, "noise": 1.5, "soil": false, "step": "metal"},
+  "deck_steel": {"name": "Steel deck", "move": 0.95, "ap": 1, "noise": 1.4, "soil": false, "step": "metal"},
   "metal_grate": {"name": "Steel grating", "move": 1.0, "ap": 1, "noise": 1.8, "soil": false, "step": "metal"},
   "wood_planks": {"name": "Floorboards", "move": 0.95, "ap": 1, "noise": 1.3, "soil": false, "step": "wood"},
   "carpet_red": {"name": "Carpet", "move": 1.0, "ap": 1, "noise": 0.3, "soil": false, "step": "carpet"},
