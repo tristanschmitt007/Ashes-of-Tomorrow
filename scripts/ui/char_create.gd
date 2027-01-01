@@ -1,5 +1,6 @@
 extends Control
-## Character creation: identity, background, attributes, traits and tag skills on one screen.
+## Character creation: identity, background, attributes, starting mutations and tag skills on one screen.
+## (Starting mutations replaced the old traits; data/traits.json is only kept for saves made before that.)
 ## main.show_creation() adds this node; BEGIN calls main.begin(char_data()) (intro, then start_game), BACK calls main.show_menu().
 ## Every button calls one of the public functions below, so tests can drive the screen the same way.
 
@@ -9,7 +10,7 @@ const POINTS := 5          # free attribute points
 const ATTR_BASE := 5
 const ATTR_MIN := 1
 const ATTR_MAX := 10
-const MAX_TRAITS := 2
+const MAX_MUTS := 2         # as many as a new character has slots for (Rules.mut_slots)
 const TAG_COUNT := 3
 const AGE_MIN := 18
 const AGE_MAX := 70
@@ -21,7 +22,6 @@ const BODIES := {
 	"heavy": {"name": "Heavy", "desc": "A lot of person. You carry more, and the floorboards announce you.", "mods": {"carry": 10, "skill_stealth": -5}, "scale": 1.05},
 }
 const COMBAT_SKILLS := ["pistols", "rifles", "heavy", "energy", "melee", "unarmed"]
-const TRAIT_CONFLICTS := [["jumpy", "deliberate"], ["pit_fighter", "far_sighted"], ["ox_built", "wiry"]]   # RANDOM avoids these pairs
 const NAMES_M := ["Jonas", "Emil", "Kaspar", "Lorenz", "Matthis", "Ruben", "Anton", "Henrik", "Tilo", "Volker", "Arne", "Gregor"]
 const NAMES_F := ["Greta", "Ilse", "Marta", "Lene", "Johanna", "Rieke", "Thea", "Wilma", "Edda", "Klara", "Frieda", "Selma"]
 const SURNAMES := ["Kessler", "Hartung", "Lindner", "Amsel", "Rauch", "Dorn", "Falk", "Winter", "Krahe", "Eisner", "Holt", "Stark"]
@@ -54,8 +54,8 @@ var gender := "m"
 var age := 30
 var body := "average"
 var background := "watchman"
-var attrs := {}             # base values without traits
-var traits: Array = []
+var attrs := {}             # the values bought with points
+var muts: Array = []         # ids of the starting mutations
 var tags: Array = []
 var notice := ""            # why the last click was refused
 var refused := 0            # how often a click was refused: the notice blinks again each time, also when it says the same
@@ -75,7 +75,7 @@ var attr_plus := {}
 var attr_minus := {}
 var attr_val := {}
 var derived_lbl := {}
-var trait_btns := {}
+var mut_btns := {}
 var skill_btns := {}
 var points_lbl: Label
 var status_lbl: RichTextLabel
@@ -87,7 +87,7 @@ var btn_back: Button
 var _age_lbl: Label
 var _body_lbl: Label
 var _attr_eff := {}
-var _traits_lbl: Label
+var _muts_lbl: Label
 var _tags_lbl: Label
 var _desc_title: Label
 var _desc_body: RichTextLabel
@@ -124,14 +124,35 @@ func change_attr(a: String, delta: int) -> bool:
 	attrs[a] = v
 	return _accept()
 
-func toggle_trait(id: String) -> bool:
-	if not DB.traits.has(id): return false
-	if traits.has(id):
-		traits.erase(id)
+func start_muts() -> Array:
+	## The few mutations a new character may begin with (data key "start"). The strong ones have to be found in the world.
+	var out: Array = []
+	for id in DB.mutations:
+		if DB.mutations[id].get("start", false): out.append(id)
+	return out
+
+func mut_clash(id: String) -> String:
+	## Id of a chosen mutation that can never be awake together with `id` ("" = none).
+	for o in muts:
+		if o != id and ((DB.mutations[o].get("incompatible", []) as Array).has(id) or (DB.mutations[id].get("incompatible", []) as Array).has(o)): return o
+	return ""
+
+func toggle_mut(id: String) -> bool:
+	if not start_muts().has(id): return false
+	if muts.has(id):
+		muts.erase(id)
 		return _accept()
-	if traits.size() >= MAX_TRAITS: return _refuse("You can take at most %d traits. Drop one first." % MAX_TRAITS)
-	traits.append(id)
+	if muts.size() >= MAX_MUTS: return _refuse("You can start with at most %d mutations. Drop one first." % MAX_MUTS)
+	var o := mut_clash(id)
+	if o != "": return _refuse("%s and %s cannot be awake in the same body." % [DB.mutations[id].get("name", id), DB.mutations[o].get("name", o)])
+	muts.append(id)
 	return _accept()
+
+func mut_state() -> Dictionary:
+	## The chosen mutations as the player carries them: awake, at stage 1 (same layout as G.learn_mutation).
+	var out := {}
+	for id in muts: out[id] = {"lvl": 1, "active": true, "spec": "", "xp": 0}
+	return out
 
 func toggle_tag(id: String) -> bool:
 	if not DB.skills.has(id): return false
@@ -173,8 +194,8 @@ func portrait_id() -> String:
 
 func preview_char() -> Dictionary:
 	## A level 1 character with the current choices, for Rules (same layout as the player dict).
-	var c := {"id": "player", "name": c_name, "level": 1, "attrs": attrs.duplicate(), "skill_pts": {}, "tags": tags.duplicate(), "traits": traits.duplicate(),
-		"background": background, "perks": {}, "muts": {}, "statuses": {}, "eq": {}, "inv": []}
+	var c := {"id": "player", "name": c_name, "level": 1, "attrs": attrs.duplicate(), "skill_pts": {}, "tags": tags.duplicate(), "traits": [],
+		"background": background, "perks": {}, "muts": mut_state(), "statuses": {}, "eq": {}, "inv": []}
 	var bm: Dictionary = BODIES[body]["mods"]
 	if not bm.is_empty(): c["mods"] = bm.duplicate()
 	return c
@@ -196,7 +217,7 @@ func problems() -> Array:
 		if int(attrs[a]) < ATTR_MIN or int(attrs[a]) > ATTR_MAX: out.append("%s is out of range." % a)
 	if tags.size() < TAG_COUNT: out.append("Tag %d more skill%s." % [TAG_COUNT - tags.size(), "" if TAG_COUNT - tags.size() == 1 else "s"])
 	elif tags.size() > TAG_COUNT: out.append("Too many tagged skills.")
-	if traits.size() > MAX_TRAITS: out.append("Too many traits.")
+	if muts.size() > MAX_MUTS: out.append("Too many starting mutations.")
 	return out
 
 func char_data() -> Dictionary:
@@ -205,7 +226,7 @@ func char_data() -> Dictionary:
 	# never hand the game a sheet it cannot load (the player would be invisible); fall back to the default sheet
 	if DB.tex("chars/%s.png" % spr) == null and DB.tex("chars/tp_player.png") != null: spr = "tp_player"
 	var d := {"name": c_name.strip_edges(), "gender": gender, "age": age, "body": body, "background": background,
-		"attrs": attrs.duplicate(), "traits": traits.duplicate(), "tags": tags.duplicate(), "sprite": spr, "portrait": portrait_id()}
+		"attrs": attrs.duplicate(), "muts": mut_state(), "tags": tags.duplicate(), "sprite": spr, "portrait": portrait_id()}
 	var bd: Dictionary = BODIES[body]
 	if not (bd["mods"] as Dictionary).is_empty(): d["mods"] = (bd["mods"] as Dictionary).duplicate()
 	if float(bd["scale"]) != 1.0: d["scale"] = float(bd["scale"])
@@ -289,15 +310,12 @@ func randomize_char(rng_seed: int = -1) -> void:
 		while pool > 0 and int(attrs[a]) < ATTR_MAX:
 			attrs[a] = int(attrs[a]) + 1
 			pool -= 1
-	# traits: none, one or two that do not cancel each other
-	traits = []
+	# starting mutations: none, one or two that can be awake together
+	muts = []
 	var want: int = [0, 1, 1, 2, 2][rng.randi() % 5]
-	for t in _shuffled(DB.traits.keys(), rng):
-		if traits.size() >= mini(want, MAX_TRAITS): break
-		var clash := false
-		for pair in TRAIT_CONFLICTS:
-			if pair.has(t) and (traits.has(pair[0]) or traits.has(pair[1])): clash = true
-		if not clash: traits.append(t)
+	for m in _shuffled(start_muts(), rng):
+		if muts.size() >= mini(want, MAX_MUTS): break
+		if mut_clash(m) == "": muts.append(m)
 	_accept()
 
 func _shuffled(src: Array, rng: RandomNumberGenerator) -> Array:
@@ -363,7 +381,7 @@ func describe(kind: String, id: String = "") -> void:
 			title = "%s (%s)" % [String(ad.get("name", id)).to_upper(), id]
 			body_t = String(ad.get("desc", ""))
 			body_t += "\n\nValue: %d" % int(attrs.get(id, ATTR_BASE))
-			if eff != int(attrs.get(id, ATTR_BASE)): body_t += UI.col("   %d with your traits" % eff, UI.AMBER)
+			if eff != int(attrs.get(id, ATTR_BASE)): body_t += UI.col("   %d with your mutations" % eff, UI.AMBER)
 			body_t += "\n" + UI.col(String(ATTR_NOTES.get(id, "")), UI.GREEN_DIM)
 			var feeds: Array = []
 			for s in DB.skills:
@@ -392,17 +410,25 @@ func describe(kind: String, id: String = "") -> void:
 			body_t += "\n" + UI.col("  %s = %d" % [" + ".join(parts), base], UI.GREEN_DIM)
 			var other := total - base - (tag_bonus if tags.has(id) else 0)
 			if tags.has(id): body_t += "\n" + UI.col("  Tagged: +%d" % tag_bonus, UI.GREEN)
-			if other != 0: body_t += "\n" + UI.col("  Background, traits, body: %+d" % other, UI.GREEN_DIM)
+			if other != 0: body_t += "\n" + UI.col("  Background, mutations, body: %+d" % other, UI.GREEN_DIM)
 			if tags.has(id): body_t += "\n\nThis is one of your tagged skills. Click to untag it."
 			elif tags.size() < TAG_COUNT: body_t += "\n\nTag it and it starts %d points higher." % tag_bonus
 			else: body_t += "\n\n" + UI.col("You have tagged %d skills already. Untag one to change your mind." % TAG_COUNT, UI.GREEN_DIM)
-		"trait":
-			var td: Dictionary = DB.traits.get(id, {})
-			title = String(td.get("name", id)).to_upper()
-			body_t = String(td.get("desc", ""))
-			body_t += "\n\n" + UI.col("+ " + String(td.get("good", "")), UI.GREEN)
-			body_t += "\n" + UI.col("- " + String(td.get("bad", "")), UI.RED)
-			body_t += "\n\n" + UI.col("Traits are optional and permanent. Take none, one or two. %s" % ("You carry this one." if traits.has(id) else ""), UI.GREEN_DIM)
+		"mut":
+			var md: Dictionary = DB.mutations.get(id, {})
+			title = String(md.get("name", id)).to_upper()
+			body_t = UI.col("%s mutation, %s" % [G.Mut.CAT_NAME.get(String(md.get("cat", "")), "Unknown"), "visible: people will see it" if md.get("visible", false) else "hidden: nobody can tell"], UI.AMBER if md.get("visible", false) else UI.GREEN_DIM)
+			body_t += "\n\n" + String(md.get("desc", ""))
+			body_t += "\n\n" + UI.col("+ " + String(md.get("good", "")), UI.GREEN)
+			body_t += "\n" + UI.col("- " + String(md.get("bad", "")), UI.RED)
+			var ab: Dictionary = md.get("ability", {})
+			if not ab.is_empty(): body_t += "\n\n" + UI.col("Ability %s: " % String(ab.get("name", "")), UI.GREEN_DIM) + String(ab.get("desc", ""))
+			body_t += "\n\n" + UI.col("Starts at stage 1 of 3. " + String(md.get("grow_text", "")), UI.GREEN_DIM)
+			var inc: Array = []
+			for o in DB.mutations:
+				if o != id and ((md.get("incompatible", []) as Array).has(o) or (DB.mutations[o].get("incompatible", []) as Array).has(id)): inc.append(String(DB.mutations[o].get("name", o)))
+			if not inc.is_empty(): body_t += "\n" + UI.col("Not together with: %s." % ", ".join(inc), UI.GREEN_DIM)
+			body_t += "\n\n" + UI.col("You start with this one. Click to drop it." if muts.has(id) else "Optional. Take none, one or two; the strong ones are out in the wasteland.", UI.GREEN_DIM)
 		"background":
 			var bd: Dictionary = DB.backgrounds.get(id, {})
 			title = String(bd.get("name", id)).to_upper()
@@ -436,10 +462,10 @@ func describe(kind: String, id: String = "") -> void:
 			body_t += "\n\nNow: %s" % _derived_text(id, derived(pc))
 		"random":
 			title = "RANDOM"
-			body_t = "Let the ledger decide. Rolls a complete, playable character: a name, a trade, attributes that suit it, three tagged skills and up to two traits. Everything you have chosen so far is replaced."
+			body_t = "Let the ledger decide. Rolls a complete, playable character: a name, a trade, attributes that suit it, three tagged skills and up to two starting mutations. Everything you have chosen so far is replaced."
 		"begin":
 			title = "BEGIN"
-			body_t = "Close the record and step onto the wall. Attributes, traits and tagged skills cannot be changed afterwards."
+			body_t = "Close the record and step onto the wall. Attributes and tagged skills cannot be changed afterwards. Mutations can: press M in the game to see them, suppress them or watch them grow."
 			for p in problems(): body_t += "\n" + UI.col("- " + String(p), UI.AMBER)
 		"back":
 			title = "BACK"
@@ -447,7 +473,7 @@ func describe(kind: String, id: String = "") -> void:
 		_:
 			title = "WHO ARE YOU?"
 			body_t = "Point at anything on this form to read about it here.\n\n" + UI.col("1.", UI.GREEN_DIM) + " Give yourself a name and a trade.\n" + UI.col("2.", UI.GREEN_DIM) + (" Spend %d attribute points. Every attribute starts at %d and may go from %d to %d.\n" % [POINTS, ATTR_BASE, ATTR_MIN, ATTR_MAX]) \
-				+ UI.col("3.", UI.GREEN_DIM) + (" Take up to %d traits. Each one gives and takes.\n" % MAX_TRAITS) + UI.col("4.", UI.GREEN_DIM) + (" Tag exactly %d skills. Tagged skills start much higher.\n\n" % TAG_COUNT) \
+				+ UI.col("3.", UI.GREEN_DIM) + (" Take up to %d starting mutations. Each one gives and takes.\n" % MAX_MUTS) + UI.col("4.", UI.GREEN_DIM) + (" Tag exactly %d skills. Tagged skills start much higher.\n\n" % TAG_COUNT) \
 				+ "Or press RANDOM and let the ledger decide."
 	desc_title = title
 	desc_text = body_t
@@ -701,20 +727,25 @@ func _col_attributes() -> Control:
 		derived_lbl[e[0]] = val2
 		(dleft if i % 2 == 0 else dright).add_child(drow)
 	(d["v"] as VBoxContainer).add_child(dcols)
-	# traits
-	_traits_lbl = UI.label("", 22, UI.GREEN, "crt")
-	var t := _section("TRAITS", _traits_lbl)
+	# starting mutations
+	_muts_lbl = UI.label("", 22, UI.GREEN, "crt")
+	var t := _section("STARTING MUTATIONS", _muts_lbl)
 	(t["panel"] as Control).size_flags_vertical = Control.SIZE_EXPAND_FILL
 	col.add_child(t["panel"])
 	var tg := GridContainer.new()
-	tg.columns = 2
+	tg.columns = 1
+	tg.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	tg.add_theme_constant_override("h_separation", 4)
 	tg.add_theme_constant_override("v_separation", 0)
-	for id in DB.traits:
-		var btn := _row_button(toggle_trait.bind(id), 16)
+	for id in start_muts():
+		var btn := _row_button(toggle_mut.bind(id), 16)
 		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		_hover(btn, "trait", id)
-		trait_btns[id] = btn
+		btn.icon = DB.tex("ui/mut/%s.png" % id)
+		btn.add_theme_constant_override("icon_max_width", 22)
+		btn.add_theme_constant_override("h_separation", 8)
+		btn.custom_minimum_size.y = 29
+		_hover(btn, "mut", id)
+		mut_btns[id] = btn
 		tg.add_child(btn)
 	(t["v"] as VBoxContainer).add_child(UI.scroll(tg))
 	return col
@@ -806,12 +837,12 @@ func _refresh() -> void:
 		(attr_plus[a] as Button).disabled = base >= ATTR_MAX or left <= 0
 	var dv := derived(pc)
 	for k in derived_lbl: (derived_lbl[k] as Label).text = _derived_text(k, dv)
-	# traits
-	_traits_lbl.text = "%d / %d" % [traits.size(), MAX_TRAITS]
-	for id in trait_btns:
-		var tb: Button = trait_btns[id]
-		tb.text = "%s %s" % ["[x]" if traits.has(id) else "[ ]", DB.traits[id].get("name", id)]
-		_mark(tb, traits.has(id), traits.size() >= MAX_TRAITS)
+	# starting mutations
+	_muts_lbl.text = "%d / %d" % [muts.size(), MAX_MUTS]
+	for id in mut_btns:
+		var tb: Button = mut_btns[id]
+		tb.text = "%s %s" % ["[x]" if muts.has(id) else "[ ]", DB.mutations[id].get("name", id)]
+		_mark(tb, muts.has(id), muts.size() >= MAX_MUTS or mut_clash(id) != "")
 	# skills
 	var tl := TAG_COUNT - tags.size()
 	_tags_lbl.text = "TAGS LEFT %d" % tl
@@ -824,14 +855,14 @@ func _refresh() -> void:
 	var dim := UI.GREEN_DIM
 	var tag_names: Array = []
 	for s in tags: tag_names.append(String(DB.skills[s].get("name", s)))
-	var trait_names: Array = []
-	for t in traits: trait_names.append(String(DB.traits[t].get("name", t)))
+	var mut_names: Array = []
+	for m in muts: mut_names.append(String(DB.mutations[m].get("name", m)))
 	var lines: Array = [
 		UI.col("NAME    ", dim) + (c_name.strip_edges() if c_name.strip_edges() != "" else UI.col("(not entered)", UI.AMBER)),
 		UI.col("RECORD  ", dim) + "%s, %d years, %s build" % ["female" if gender == "f" else "male", age, String(BODIES[body]["name"]).to_lower()],
 		UI.col("TRADE   ", dim) + String(DB.backgrounds.get(background, {}).get("name", "(none)")),
 		UI.col("TAGGED  ", dim) + (", ".join(tag_names) if not tag_names.is_empty() else UI.col("(none)", UI.AMBER)),
-		UI.col("TRAITS  ", dim) + (", ".join(trait_names) if not trait_names.is_empty() else "none"),
+		UI.col("MUTANT  ", dim) + (", ".join(mut_names) if not mut_names.is_empty() else "no, unchanged"),
 		UI.col("GEAR    ", dim) + ", ".join(gear_names(background)),
 	]
 	summary_lbl.text = "\n".join(lines)

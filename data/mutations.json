@@ -50,7 +50,7 @@
     "grow_text": "Grows with every round you spend in a fight."
   },
   "tendon_coil": {
-    "name": "Tendon Coil", "cat": "physical", "visible": false, "instability": 11, "rad": 1.0,
+    "name": "Tendon Coil", "start": true, "cat": "physical", "visible": false, "instability": 11, "rad": 1.0,
     "desc": "The tendons behind your knees have wound themselves into springs. You can clear a collapsed stair or a parked car from standing. Your lungs were not consulted.",
     "good": "Leap over gaps, obstacles and people; later quicker off the mark",
     "bad": "Winded for two rounds after every leap (-2 action points), and every leap tires you",
@@ -101,7 +101,7 @@
     "grow_text": "Grows with every melee blow you land."
   },
   "nightglass_eyes": {
-    "name": "Nightglass Eyes", "cat": "sensory", "visible": true, "vis": 2, "instability": 12, "rad": 1.0,
+    "name": "Nightglass Eyes", "start": true, "cat": "sensory", "visible": true, "vis": 2, "instability": 12, "rad": 1.0,
     "look": "Your eyes are black from lid to lid and throw back lamplight.",
     "desc": "The pupils opened one night and never closed. Darkness is now a kind of grey afternoon. Real afternoons are the problem.",
     "good": "See in darkness: no aiming penalty in the dark, longer sight, your own night light",
@@ -152,7 +152,7 @@
     "grow_text": "Grows with every pulse that finds something."
   },
   "scent_reader": {
-    "name": "Scent Reader", "cat": "sensory", "visible": false, "instability": 11, "rad": 1.0,
+    "name": "Scent Reader", "start": true, "cat": "sensory", "visible": false, "instability": 11, "rad": 1.0,
     "desc": "Blood has a colour now, and fear has a direction. You can follow a wounded thing through three walls and a lie. Smoke and ash turn it all into shouting.",
     "good": "Hunt the wounded: +15% damage against bleeding or badly hurt targets. Read the Air finds the living, the hurt and the dead",
     "bad": "Nose-blind in ash, storm and fire: Perception -2, -5 to hit, no bonus, no reading",
@@ -204,7 +204,7 @@
     "grow_text": "Grows with every attack you saw coming."
   },
   "gill_lungs": {
-    "name": "Gill Lungs", "cat": "survival", "visible": true, "vis": 1, "instability": 9, "rad": 1.0,
+    "name": "Gill Lungs", "start": true, "cat": "survival", "visible": true, "vis": 1, "instability": 9, "rad": 1.0,
     "look": "Three pale slits open and close along each side of your neck.",
     "desc": "Slits along the neck that open in water and itch in dust. The flooded places of the old world are corridors to you now. Dry heat is a hand around your throat.",
     "good": "Breathe underwater: Dive from one shore to another through any water in reach; later the gills close against gas and spores",
@@ -225,14 +225,15 @@
       {"id": "moist_skin", "name": "Moist Skin", "desc": "Your skin holds water. Dry heat no longer troubles you unless you are already thirsty.", "params": {"dry_immune": 1}}
     ],
     "synergy": [
-      {"with": "filter_blood", "name": "Brackish", "desc": "You can live on water nothing else would touch: thirst grows 20% slower, +5% poison resistance.", "mods": {"thirst_pct": -20}}
+      {"with": "filter_blood", "name": "Brackish", "desc": "You can live on water nothing else would touch: thirst grows 20% slower, +5% poison resistance.", "mods": {"thirst_pct": -20}},
+      {"with": "sump_gut", "name": "Pond Life", "desc": "You drink where you dive: thirst grows 10% slower, Survival +5.", "mods": {"skill_survival": 5}}
     ],
     "grow": {"use": 12, "special": 2, "hour": 1},
     "grow_text": "Grows with every dive and every hex swum."
   },
   "filter_blood": {
-    "name": "Filter Blood", "cat": "survival", "visible": false, "instability": 10, "rad": 1.0,
-    "desc": "A second liver, or something doing the work of one, strains everything you take in. Venom, bad water, spoiled meat: all of it comes out as a mild headache. So does most medicine.",
+    "name": "Filter Blood", "start": true, "cat": "survival", "visible": false, "instability": 10, "rad": 1.0,
+    "desc": "A second liver, or something doing the work of one, strains everything you take in. Venom, spores, spoiled meat: all of it comes out as a mild headache. So does most medicine.",
     "good": "+70% poison resistance; later radiation resistance and full immunity to poisoning",
     "bad": "Medicine heals 30% less",
     "unlock": "Radiation, or a survival mutagen.",
@@ -253,6 +254,31 @@
     ],
     "grow": {"special": 8, "hit_taken_poison": 8, "hour": 1},
     "grow_text": "Grows when poison is in you, and slowly with time."
+  },
+  "sump_gut": {
+    "name": "Sump Gut", "cat": "survival", "visible": false, "instability": 8, "rad": 1.0,
+    "desc": "Something has settled in your stomach that grew up in ditches, and it keeps house there. It eats whatever swims, rots or glows in the water before it reaches you. What it cannot stand is a clean glass.",
+    "good": "Drink dirty water without falling ill and without the radiation, from a bottle or straight from any shore; later even water that glows, and foul water starts to heal you",
+    "bad": "Clean drinks quench only half as much",
+    "unlock": "Radiation, or a survival mutagen.",
+    "offer": "You have been looking at a puddle for some time now. It looks back like supper.",
+    "incompatible": [],
+    "params": {"clean_less_pct": 50, "glow_rad_pct": [50, 100, 100], "foul_more_pct": [0, 25, 50], "foul_heal": [0, 0, 5]},
+    "ability": {"name": "Drink", "desc": "Standing at the water's edge: kneel down and drink your fill, whatever is in it.", "ap": 0, "cd": 10, "target": "self", "range": 0, "combat": "never"},
+    "levels": [
+      {"desc": "Ditch stomach. Dirty water and rainwater are harmless. Glowing water cannot make you ill and leaves half its radiation.", "mods": {}},
+      {"desc": "House guest. Glowing water is harmless too. Foul water quenches 25% more.", "mods": {}},
+      {"desc": "Sump. Foul water quenches 50% more, and every drink of it heals 5 health.", "mods": {}}
+    ],
+    "specs": [
+      {"id": "pond_soup", "name": "Pond Soup", "desc": "The guest learns to share its meals. Foul water also takes the edge off your hunger. Clean drinks quench another 20% less.", "params": {"foul_food": 8, "clean_less_pct": 20}},
+      {"id": "two_taps", "name": "Two Taps", "desc": "The guest learns manners. Clean drinks quench only 15% less.", "params": {"clean_less_pct": -35}}
+    ],
+    "synergy": [
+      {"with": "gill_lungs", "name": "Pond Life", "desc": "You drink where you dive: thirst grows 10% slower, Survival +5.", "mods": {"thirst_pct": -10}}
+    ],
+    "grow": {"use": 10, "special": 10, "hour": 1},
+    "grow_text": "Grows with every drink of foul water, as long as you are thirsty."
   },
   "sunskin": {
     "name": "Sunskin", "cat": "survival", "visible": true, "vis": 2, "instability": 13, "rad": 1.0,
@@ -281,7 +307,7 @@
     "grow_text": "Grows whenever the sun closes a wound, and with hours spent under it."
   },
   "cold_heart": {
-    "name": "Cold Heart", "cat": "survival", "visible": false, "instability": 10, "rad": 1.0,
+    "name": "Cold Heart", "start": true, "cat": "survival", "visible": false, "instability": 10, "rad": 1.0,
     "desc": "Your heart beats forty times a minute and your blood runs a few degrees under the living. Frost is weather that happens to other people. Fire has noticed, and takes it personally.",
     "good": "Immune to cold; from the second stage, steadier hands for aimed shots",
     "bad": "+30% fire damage taken",
@@ -382,7 +408,7 @@
     "grow_text": "Grows every time a remembered kind of damage hits you again."
   },
   "bone_bloom": {
-    "name": "Bone Bloom", "cat": "regeneration", "visible": true, "vis": 2, "instability": 11, "rad": 1.0,
+    "name": "Bone Bloom", "start": true, "cat": "regeneration", "visible": true, "vis": 2, "instability": 11, "rad": 1.0,
     "look": "Pale ridges of new bone stand out along your forearms and collar.",
     "desc": "Break a limb and the bone flowers: white growth knits the fracture overnight, sometimes in seconds. The extra bone has to go somewhere. Straps do not sit right and packs ride badly.",
     "good": "Once per rest a crippling limb injury simply does not take; a rest mends one crippled limb",
@@ -435,7 +461,7 @@
     "grow_text": "Grows with every arc you throw."
   },
   "static_veil": {
-    "name": "Static Veil", "cat": "bioelectric", "visible": false, "instability": 10, "rad": 1.0,
+    "name": "Static Veil", "start": true, "cat": "bioelectric", "visible": false, "instability": 10, "rad": 1.0,
     "desc": "A faint field crawls over your skin. Lenses fog when you pass; sensors report weather. Your own equipment suffers the same static, and it does not care whose side it is on.",
     "good": "Machines see you at 60% of their range and aim 10 points worse at you; later the field bleeds off electric shocks",
     "bad": "-15 Energy Weapons and Computing, and machines on your side aim worse too",

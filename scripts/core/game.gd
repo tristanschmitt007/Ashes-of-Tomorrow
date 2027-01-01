@@ -570,6 +570,7 @@ func use_item(c: Dictionary, it: Dictionary) -> bool:
 				set_flag("read_" + it["id"]); run(d["read_do"])
 			return true
 		return false
+	u = Mut.drink_use(c, String(it["id"]), u, true)      # Sump Gut: foul water is harmless, clean water quenches less
 	var eff := 1.0
 	if u.get("medical", false): eff *= (1.0 + Rules.skill(c, "medicine") / 200.0) * (1.0 + Rules.mod(c, "med_pct") / 100.0)
 	if u.has("heal"):

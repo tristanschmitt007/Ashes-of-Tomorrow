@@ -5,12 +5,13 @@ extends Control
 ##     targeting mode, queues mutation offers, and listens to G.request / G.time_passed.
 ##
 ## ---------------------------------------------------------------------------------------------------------------
-## DATA  data/mutations.json   {id: definition}      (the 24 ids are fixed, see /docs and wave contracts)
+## DATA  data/mutations.json   {id: definition}      (25 ids, see docs/MUTATIONS.md)
 ##   name, cat ("physical"|"sensory"|"survival"|"regeneration"|"bioelectric"|"mental"), desc, good, bad, unlock (texts)
 ##   visible: bool      people can see it.   look: sentence shown to the player.   vis: 1..3 weight for NPC reactions
 ##   tint: "#rrggbb"    multiplied onto the player sprite while the mutation is active
 ##   instability: n     stability cost while active (Rules.stability also takes 5 per stage above the first)
 ##   rad: weight        chance weight when radiation makes an offer (0 = never from radiation)
+##   start: true        may be chosen in character creation (a few weaker ones; the rest is found in the world)
 ##   incompatible: [ids]  cannot be awake together (checked in both directions)
 ##   levels: [{desc, mods, flags} x3]   the three stages; exactly one is applied (Rules.sources)
 ##   specs:  [{id, name, desc, mods, flags, params} x2]   final specialisations, chosen once at stage 3
@@ -42,6 +43,7 @@ extends Control
 ##   tendon_coil: jump_range, winded (rounds of -2 AP), fatigue, pounce_pct, free_hop
 ##   echo_sense: pulse_radius, pulse_rounds, reveal_rounds, silent       scent_reader: wounded_dmg_pct, read_radius, read_rounds
 ##   future_twitch: dodges (free dodges per fight), riposte              gill_lungs: dive_range, dive_sneak, dry_immune
+##   sump_gut: clean_less_pct, glow_rad_pct, foul_more_pct, foul_heal, foul_food (read by drink_use, called by G.use_item)
 ##   sunskin: sun_turn_pct, sun_hour, dim_light                          cold_heart: cold_immune
 ##   rapid_knit: knit_pct, surge                                         spare_heart: revive_pct, charges, purge
 ##   scar_memory: adapt_pct, other_pct, memory                           bone_bloom: charges, thorns
@@ -980,6 +982,48 @@ static func _choir_ok(c: Dictionary) -> bool:
 static func _metal(inst) -> bool:
 	return inst is Dictionary and DB.item(inst.get("id", "")).get("weapon", {}).get("metal", true)
 
+static func is_foul(id: String, u: Dictionary) -> bool:
+	## A drink that carries dirt, disease or radiation. `id`: the item, `u`: its "use".
+	return float(u.get("water", 0)) > 0.0 and (float(u.get("rad", 0)) > 0.0 or ["water_dirty", "water_irradiated", "rainwater"].has(id))
+
+static func drink_use(c: Dictionary, id: String, u: Dictionary, drunk := false) -> Dictionary:
+	## Called by G.use_item: what a drink does to somebody with an awake Sump Gut. Foul water loses its illness and its
+	## radiation, clean drinks quench less. Returns `u` itself when nothing changes, otherwise a changed copy.
+	## `drunk`: it is really being drunk, so it feeds the mutation (the world map only asks what would be best).
+	if float(u.get("water", 0)) <= 0.0 or not has(c, "sump_gut") or String(DB.item(id).get("type", "")) != "drink": return u
+	var out := u.duplicate(true)
+	if not is_foul(id, u):
+		out["water"] = float(u["water"]) * maxf(0.0, 1.0 - p(c, "sump_gut", "clean_less_pct") / 100.0)
+		return out
+	out["sick"] = []                                              # nothing to catch (Survival.used)
+	var rad := float(u.get("rad", 0))
+	var left := rad * (1.0 - p(c, "sump_gut", "glow_rad_pct") / 100.0) if rad >= 20.0 else 0.0      # dirty water is clean to it, glowing water only later
+	if left > 0.0: out["rad"] = left
+	else: out.erase("rad")
+	out["water"] = float(u["water"]) * (1.0 + p(c, "sump_gut", "foul_more_pct") / 100.0)
+	var heal := p(c, "sump_gut", "foul_heal")
+	if heal > 0.0: out["heal"] = float(u.get("heal", 0)) + heal
+	var food := p(c, "sump_gut", "foul_food")
+	if food > 0.0: out["food"] = float(u.get("food", 0)) + food
+	if drunk and float(c.get("thirst", 0.0)) >= 10.0: grow_ev(c, "sump_gut", "special")      # water for its own sake teaches it nothing
+	return out
+
+static func at_water(map) -> bool:
+	for n in MapView.neighbors(map.player.hex):
+		if _water(map, n): return true
+	return false
+
+static func _do_drink(_map) -> void:
+	## Sump Gut at the water's edge: as good as bottles of dirty water until the thirst is gone.
+	var pc: Dictionary = G.player
+	var u := drink_use(pc, "water_dirty", DB.item("water_dirty").get("use", {}))
+	pc["thirst"] = 0.0
+	if u.has("food"): pc["hunger"] = maxf(0.0, float(pc.get("hunger", 0.0)) - float(u["food"]))
+	if u.has("heal"): pc["hp"] = mini(Rules.max_hp(pc), int(pc["hp"]) + int(u["heal"]))
+	Audio.sfx("drink")
+	G.say("You kneel and drink until you are full. It tastes of leaves and old iron, and it does you good.", "mut")
+	G.pass_time(2)
+
 static func dive_targets(map) -> Dictionary:
 	## Shore hexes the player can reach under water from here: hex -> hexes of water swum.
 	var out := {}
@@ -1064,6 +1108,9 @@ static func _target_why(map, id: String, target) -> String:
 				if _water(map, n): water = true
 			if not water: return "You are not standing at the water's edge."
 			if not dive_targets(map).has(target): return "The water does not reach that shore within %d hexes." % rng
+		"sump_gut":
+			if not at_water(map): return "You are not standing at the water's edge."
+			if float(pc.get("thirst", 0.0)) < 10.0: return "You are not thirsty."
 		"scent_reader":
 			if pc["statuses"].has("scent_swamped"): return "You cannot smell anything but ash and smoke."
 		"living_battery":
@@ -1132,6 +1179,7 @@ static func ability_use(map, id: String, target = null) -> bool:
 	match id:
 		"tendon_coil": _do_leap(map, target)
 		"gill_lungs": _do_dive(map, target)
+		"sump_gut": _do_drink(map)
 		"echo_sense": _do_pulse(map)
 		"scent_reader": _do_read(map)
 		"future_twitch": _do_foresee(map, target)

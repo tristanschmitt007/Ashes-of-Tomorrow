@@ -2,7 +2,7 @@ extends Node
 ## Mutation content and balance (agent A09, headless):
 ##   timeout 300 godot --headless --path . -- --test=t_mutation_content [--only=content,costs,sources,sim,clinic] [--reps=40] [--table=1]
 ##
-## content  every one of the 24 mutations is complete: texts, three stages that differ, two final shapes, a drawback at
+## content  every one of the 25 mutations is complete: texts, three stages that differ, two final shapes, a drawback at
 ##          every stage that only one of the two final shapes may soften, synergies, incompatibilities, look and notice
 ##          texts for the visible ones, stability budget.
 ## costs    the drawback of every mutation measured on a real character with the real rules (Rules / G.Mut).
@@ -514,7 +514,7 @@ const BUILDS := [
 ]
 
 const IDS := ["ironhide", "hollow_bones", "tendon_coil", "siege_muscles", "nightglass_eyes", "echo_sense", "scent_reader", "future_twitch",
-	"gill_lungs", "filter_blood", "sunskin", "cold_heart", "rapid_knit", "spare_heart", "scar_memory", "bone_bloom",
+	"gill_lungs", "filter_blood", "sump_gut", "sunskin", "cold_heart", "rapid_knit", "spare_heart", "scar_memory", "bone_bloom",
 	"arc_nerves", "static_veil", "living_battery", "magnetic_grip", "choir_link", "borrowed_voice", "shared_pain", "quiet_mind"]
 const CATS := ["physical", "sensory", "survival", "regeneration", "bioelectric", "mental"]
 # the drawback of every mutation, as the rules read it: a mod with the sign that hurts, a parameter, or a condition
@@ -522,7 +522,7 @@ const COST := {
 	"ironhide": ["mod", "ap_move", 1], "hollow_bones": ["mod", "taken_pct_blunt", 1], "tendon_coil": ["param", "winded"],
 	"siege_muscles": ["mod", "ap_aimed", 1], "nightglass_eyes": ["mod", "bright_penalty", 1], "echo_sense": ["param", "reveal_rounds"],
 	"scent_reader": ["status", "scent_swamped"], "future_twitch": ["mod", "ap_first_round", -1], "gill_lungs": ["status", "gills_dry"],
-	"filter_blood": ["mod", "med_pct", -1], "sunskin": ["mod", "taken_pct_energy", 1], "cold_heart": ["mod", "taken_pct_fire", 1],
+	"filter_blood": ["mod", "med_pct", -1], "sump_gut": ["param", "clean_less_pct"], "sunskin": ["mod", "taken_pct_energy", 1], "cold_heart": ["mod", "taken_pct_fire", 1],
 	"rapid_knit": ["mod", "max_hp_pct", -1], "spare_heart": ["mod", "sequence", -1], "scar_memory": ["param", "other_pct"],
 	"bone_bloom": ["mod", "carry_pct", -1], "arc_nerves": ["mod", "taken_pct_electric", 1], "static_veil": ["mod", "skill_energy", -1],
 	"living_battery": ["mod", "hunger_pct", 1], "magnetic_grip": ["mod", "taken_pct_explosive", 1], "choir_link": ["mod", "taken_pct_psychic", 1],
@@ -596,7 +596,7 @@ func _compatible(ids: Array) -> bool:
 	return true
 
 func p_content() -> void:
-	ok(DB.mutations.size() == 24, "24 mutations (%d)" % DB.mutations.size())
+	ok(DB.mutations.size() == 25, "25 mutations (%d)" % DB.mutations.size())
 	var per_cat := {}
 	var pairs := 0
 	for id in IDS:
@@ -650,7 +650,7 @@ func p_content() -> void:
 			ok(nt is Dictionary and _text_ok(nt.get("fear")) and _text_ok(nt.get("awe")), "%s: what people do when they see it (fear, awe)" % id)
 		if md.has("ability"):
 			ok(_text_ok(md["ability"].get("desc")) and String(md["ability"].get("name", "")) != "", "%s: ability has name and text" % id)
-	for c in CATS: ok(int(per_cat.get(c, 0)) == 4, "category %s has four mutations (%d)" % [c, int(per_cat.get(c, 0))])
+	for c in CATS: ok(int(per_cat.get(c, 0)) == (5 if c == "survival" else 4), "category %s has four mutations, survival five (%d)" % [c, int(per_cat.get(c, 0))])
 	var incompat := 0
 	for id in IDS: incompat += (DB.mutations[id].get("incompatible", []) as Array).size()
 	ok(pairs / 2 >= 16 and incompat / 2 >= 8, "builds: %d synergy pairs, %d incompatible pairs" % [pairs / 2, incompat / 2])
@@ -865,7 +865,7 @@ func p_sim() -> void:
 	#    The fights do NOT show a losing matchup for every build: builds with Rapid Knit (5% a round against -15%
 	#    health, the brief's numbers, pays for itself in any fight longer than three rounds) and the sabre in
 	#    Ironhide with Siege Muscles are ahead or level everywhere. Their price lies outside the fight: stability,
-	#    slots, perks, stealth, fine work, how people look at them. p_costs proves a rules-level cost for all 24.
+	#    slots, perks, stealth, fine work, how people look at them. p_costs proves a rules-level cost for all 25.
 	const EVEN := 5.0
 	var sum2 := 0.0; var n2 := 0; var sum4 := 0.0; var n4 := 0
 	var ahead: Array = []; var behind := 0; var gainers := 0
