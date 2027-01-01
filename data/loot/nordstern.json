@@ -1,0 +1,337 @@
+{
+ "ns_tools": {
+  "rolls": [
+   2,
+   4
+  ],
+  "items": [
+   [
+    "@pool_tools",
+    4
+   ],
+   [
+    "@pool_components",
+    3
+   ],
+   [
+    "gears",
+    2
+   ],
+   [
+    "spring",
+    1.5
+   ],
+   [
+    "scrap_metal",
+    2
+   ]
+  ],
+  "always": []
+ },
+ "ns_tools2": {
+  "rolls": [
+   2,
+   3
+  ],
+  "items": [
+   [
+    "@pool_tools",
+    3.5
+   ],
+   [
+    "@pool_components",
+    3
+   ],
+   [
+    "gears",
+    2.5
+   ],
+   [
+    "spring",
+    1.5
+   ],
+   [
+    "duct_tape",
+    1
+   ]
+  ],
+  "always": []
+ },
+ "ns_gear": {
+  "rolls": [
+   2,
+   4
+  ],
+  "items": [
+   [
+    "rope",
+    2
+   ],
+   [
+    "@pool_materials",
+    3
+   ],
+   [
+    "@pool_components",
+    2
+   ],
+   [
+    "@pool_tools",
+    1.5
+   ],
+   [
+    "@pool_ammo",
+    1
+   ],
+   [
+    "ammo_flare",
+    1.2
+   ]
+  ],
+  "always": []
+ },
+ "ns_drift": {
+  "rolls": [
+   2,
+   4
+  ],
+  "items": [
+   [
+    "@pool_junk",
+    3
+   ],
+   [
+    "@pool_materials",
+    2
+   ],
+   [
+    "@pool_valuables",
+    1.5
+   ],
+   [
+    "@pool_coins",
+    1.5
+   ],
+   [
+    "@pool_ammo",
+    1
+   ]
+  ],
+  "always": []
+ },
+ "ns_box": {
+  "rolls": [
+   4,
+   6
+  ],
+  "items": [
+   [
+    "@pool_meds",
+    2
+   ],
+   [
+    "@pool_components",
+    3
+   ],
+   [
+    "@pool_tools",
+    2
+   ],
+   [
+    "@pool_food",
+    2
+   ],
+   [
+    "@pool_ammo_mil",
+    1
+   ]
+  ],
+  "always": [
+   [
+    "ns_onions",
+    6
+   ]
+  ]
+ },
+ "ns_locker": {
+  "rolls": [
+   1,
+   3
+  ],
+  "items": [
+   [
+    "@pool_junk",
+    3
+   ],
+   [
+    "@pool_coins_small",
+    2
+   ],
+   [
+    "@pool_books",
+    1
+   ],
+   [
+    "@pool_valuables",
+    1
+   ],
+   [
+    "@pool_drink",
+    1
+   ]
+  ],
+  "always": []
+ },
+ "ns_office": {
+  "rolls": [
+   1,
+   3
+  ],
+  "items": [
+   [
+    "@pool_books",
+    3
+   ],
+   [
+    "@pool_junk",
+    2
+   ],
+   [
+    "@pool_coins_small",
+    1.5
+   ],
+   [
+    "electronics",
+    1
+   ]
+  ],
+  "always": []
+ },
+ "ns_linen": {
+  "rolls": [
+   1,
+   2
+  ],
+  "items": [
+   [
+    "cloth",
+    4
+   ],
+   [
+    "@pool_materials",
+    1
+   ]
+  ],
+  "always": []
+ },
+ "ns_med": {
+  "rolls": [
+   2,
+   4
+  ],
+  "items": [
+   [
+    "@pool_meds",
+    4
+   ],
+   [
+    "@pool_chemicals",
+    1
+   ]
+  ],
+  "always": []
+ },
+ "ns_food": {
+  "rolls": [
+   2,
+   4
+  ],
+  "items": [
+   [
+    "@pool_food",
+    4
+   ],
+   [
+    "canned_food",
+    3
+   ],
+   [
+    "@pool_drink",
+    1.5
+   ]
+  ],
+  "always": []
+ },
+ "ns_safe": {
+  "rolls": [
+   3,
+   4
+  ],
+  "items": [
+   [
+    "@pool_coins_big",
+    3
+   ],
+   [
+    "@pool_valuables",
+    3
+   ],
+   [
+    "@pool_ammo_mil",
+    1.5
+   ],
+   [
+    "@pool_weapons_mil",
+    0.5
+   ]
+  ],
+  "always": [
+   [
+    "wine_prewar",
+    1
+   ],
+   [
+    "coin",
+    120
+   ]
+  ]
+ },
+ "ns_boat": {
+  "rolls": [
+   3,
+   5
+  ],
+  "items": [
+   [
+    "@pool_food",
+    3
+   ],
+   [
+    "water_clean",
+    2
+   ],
+   [
+    "@pool_meds",
+    2
+   ],
+   [
+    "ammo_flare",
+    3
+   ],
+   [
+    "rope",
+    1
+   ]
+  ],
+  "always": [
+   [
+    "pistol_flare",
+    1
+   ],
+   [
+    "ammo_flare",
+    4
+   ]
+  ]
+ }
+}

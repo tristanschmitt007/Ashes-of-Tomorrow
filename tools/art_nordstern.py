@@ -122,20 +122,27 @@ def lifeboat(col=ORANGE, L=6.6):
 def helideck(stub=True):
     """a plate with eight corners and a letter; origin in its middle, its face at height 0"""
     r = 11.0 / math.cos(math.pi / 8); V = [(r * math.cos(math.pi / 8 + math.pi / 4 * i), r * math.sin(math.pi / 8 + math.pi / 4 * i)) for i in range(8)]
+    face('a', 'plain', [(p[0], p[1], -.03) for p in V], tuple(v * .8 for v in PLATE))
     for i in range(11):                                  # planks of plate, cut to the eight corners
         x0, x1 = -11 + 2 * i, -9 + 2 * i; e = lambda x: 11 if abs(x) < 4.556 else 11 - (abs(x) - 4.556); q_ = R.uniform(.8, 1.15); c = tuple(v * q_ for v in PLATE)
         for z0 in range(-12, 12, 4): P = [(x, max(-e(x), min(e(x), z))) for x, z in ((x0, z0), (x1, z0), (x1, z0 + 4), (x0, z0 + 4))]; q2 = R.uniform(.9, 1.1); c2 = tuple(v * q2 for v in c); face('a', 'steel', [(x, z, 0) for x, z in P], c2)
     def line(p, q, w, col=(.40, .38, .31)): beam('a', 'plain', (*p, .012), (*q, .012), w, .012, col, k=.04)
     for i in range(40): a, b = 6.283 * i / 40, 6.283 * (i + 1) / 40; (i % 11 != 4) and line((7.6 * math.cos(a), 7.6 * math.sin(a)), (7.6 * math.cos(b), 7.6 * math.sin(b)), .42, (.36, .22, .04))
     for s in (-1, 1): line((s * 1.5 * .7 - 2.3 * .7, s * 1.5 * .7 + 2.3 * .7), (s * 1.5 * .7 + 2.3 * .7, s * 1.5 * .7 - 2.3 * .7), .6)
-    line((-1.05, -1.05), (1.05, 1.05), .6)
+    line((-.84, -.84), (.84, .84), .6)
     for i in range(8):
-        a, b = V[i], V[(i + 1) % 8]; beam('a', 'steel', (*a, -.25), (*b, -.25), .25, .5, OXIDE); m = [(p[0] * 1.10, p[1] * 1.10) for p in (a, b)]; n = 9
+        a, b = V[i], V[(i + 1) % 8]; beam('a', 'steel', (*a, -.215), (*b, -.215), .25, .5, OXIDE); m = [(p[0] * 1.10, p[1] * 1.10) for p in (a, b)]; n = 9
         for k in range(n + 1): p = [a[j] + (b[j] - a[j]) * k / n for j in (0, 1)]; q = [m[0][j] + (m[1][j] - m[0][j]) * k / n for j in (0, 1)]; pipe('a', 'steel', [(*p, -.1), (*q, .12)], .03, SAFE, 4)
         for q in (.5, 1.0): pipe('a', 'steel', [(a[0] * (1 + .1 * q), a[1] * (1 + .1 * q), -.1 + .22 * q), (b[0] * (1 + .1 * q), b[1] * (1 + .1 * q), -.1 + .22 * q)], .03, SAFE, 4)
-    for i in range(30): x, z = R.uniform(-8, 8), R.uniform(-8, 8); k = R.uniform(.2, 1.1); y_ = .008 + .0012 * i; [face('a', 'plain', [(x, z, y_), (x + k * math.cos(a), z + k * math.sin(a), y_), (x + k * math.cos(a + .785), z + k * math.sin(a + .785), y_)], tone((.085, .034, .016), .25)) for a in [6.283 * j / 8 for j in range(8)]]
+    for i in range(34):                                  # rust that has come through the paint: no two patches have the same edge
+        x, z = R.uniform(-9, 9), R.uniform(-9, 9); k = R.uniform(.15, .9); y_ = .004 + .0003 * i; n = 22; ph = [R.uniform(0, 6.283) for _ in range(4)]; st = R.uniform(.45, 1.0); tw = R.uniform(0, 3.14); col = tone((.105, .055, .032), .22)
+        if abs(x) + abs(z) > 13: continue
+        rr = [k * (1 + .30 * math.sin(2 * t + ph[0]) + .20 * math.sin(3 * t + ph[1]) + .15 * math.sin(5 * t + ph[2]) + .12 * math.sin(9 * t + ph[3])) for t in [6.283 * j / n for j in range(n)]]
+        Q = [(x + q * (math.cos(t) * math.cos(tw) - st * math.sin(t) * math.sin(tw)), z + q * (math.cos(t) * math.sin(tw) + st * math.sin(t) * math.cos(tw)), y_) for q, t in zip(rr, [6.283 * j / n for j in range(n)])]
+        for j in range(n): face('a', 'steel', [(x, z, y_), Q[j], Q[(j + 1) % n]], col)
     if stub:                                             # what holds it: struts back to the box
         for x in (-7, 0, 7): pipe('a', 'steel', [(x, 7.5, -.5), (x, -4, -5.4)], .22, HULL, 9); pipe('a', 'steel', [(x, 0, -.5), (x, -4, -5.4)], .16, HULL, 8)
         for z in (1, 7.5): beam('a', 'steel', (-9, z, -.6), (9, z, -.6), .3, .5, HULL)
 HELI = (-10.0, 32.5)
 exec(open(os.path.join(_d, 'art_nordstern_b.py')).read())
+exec(open(os.path.join(_d, 'art_nordstern_c.py')).read())

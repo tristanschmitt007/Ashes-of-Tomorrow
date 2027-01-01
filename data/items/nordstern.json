@@ -1,0 +1,104 @@
+{
+ "ns_wick": {
+  "name": "Two Metres of Wick",
+  "type": "misc",
+  "icon": "rope",
+  "weight": 0.2,
+  "value": 16,
+  "desc": "Woven cotton, flat, as broad as a thumb. For a lamp that somebody carries round."
+ },
+ "ns_onions": {
+  "name": "Onions",
+  "type": "food",
+  "icon": "mushroom",
+  "weight": 0.8,
+  "value": 10,
+  "desc": "A string of eleven. They keep for ever, if it's dry, and salt, and nobody can reach them.",
+  "use": {
+   "food": 20,
+   "heal": 2,
+   "sfx": "eat"
+  }
+ },
+ "ns_spanner": {
+  "name": "Spanner, 32",
+  "type": "quest",
+  "icon": "t_wrench",
+  "weight": 2.6,
+  "value": 0,
+  "desc": "There's a place worn into it, and that's where the hand goes."
+ },
+ "ns_key3": {
+  "name": "Key to Leg Three",
+  "type": "quest",
+  "icon": "key",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "Three padlocks, one key. She has kept it in the tea."
+ },
+ "ns_tags11": {
+  "name": "Eleven Brass Tags",
+  "type": "quest",
+  "icon": "misc",
+  "weight": 0.3,
+  "value": 0,
+  "desc": "ALBERS to JANSEN, and one for a pilot. They've been polished until the letters went soft."
+ },
+ "ns_hand": {
+  "name": "Ommen's Hand",
+  "type": "quest",
+  "icon": "gears",
+  "weight": 11,
+  "value": 0,
+  "desc": "A brass arm with a hook, seven wheels, a weight on a chain. It goes round for nine hours, and then it gives a push. It doesn't know what for."
+ },
+ "ns_last_bottle": {
+  "name": "Bottle One Hundred and Forty-Eight",
+  "type": "drink",
+  "icon": "vodka",
+  "weight": 0.9,
+  "value": 260,
+  "rarity": "rare",
+  "desc": "Riesling, 2068, sealed with candle wax. It's the only one of them that still has anything in it. She'd hidden it from herself.",
+  "use": {
+   "water": 15,
+   "heal": 12,
+   "status": [
+    [
+     "drunk",
+     20
+    ]
+   ],
+   "sfx": "drink"
+  }
+ },
+ "ns_thirtytwo": {
+  "name": "Nine Hours",
+  "type": "weapon",
+  "icon": "t_wrench",
+  "weight": 3.4,
+  "value": 1380,
+  "rarity": "unique",
+  "fixed": true,
+  "desc": "A thirty-two, as long as a forearm, with a place worn into the handle by one single hand. It has opened the same valve eight thousand seven hundred and sixty times, and has never once been late. Unique: it hits slowly and very surely, and what it hits stays down for a while.",
+  "weapon": {
+   "skill": "melee",
+   "dmg": [
+    14,
+    25
+   ],
+   "ap": 4,
+   "range": 1,
+   "acc": 14,
+   "crit": 10,
+   "dtype": "blunt",
+   "status": "stunned",
+   "status_chance": 24,
+   "vs": {
+    "machine": 50
+   },
+   "sfx": "swing",
+   "sprite": "w_club"
+  }
+ }
+}

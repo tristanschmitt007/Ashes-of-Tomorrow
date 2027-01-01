@@ -140,6 +140,8 @@ func _build() -> void:
 	_frame = int(man.get("frame", 144))
 	_run = man.get("run", [])
 	_graze = man.get("graze", [])
+	_stride = man.get("stride", [])
+	_listen = man.get("listen", []); _ear = randf_range(2.0, 9.0)
 	var anchor := Vector2(man["anchor"][0], man["anchor"][1])
 	_anchor = anchor
 	_body = _mk(sprite_id, anchor)
@@ -738,8 +740,15 @@ func muzzle() -> Vector2:
 var _cur_frame := 0
 var _run: Array = []                    # manifest "run": [first column, frames] of a gallop, used when the actor moves fast
 var _graze: Array = []                  # manifest "graze": [first column, frames]
+var _listen: Array = []                 # manifest "listen": [first column, frames]: now and then it raises its head and looks about
+var _ear := 0.0                         # seconds until it does so again; below 0 it is at it
+const EAR_FPS := 1.8
+func stroll() -> float:
+	## how fast it goes about when nothing is the matter, metres per second: about three steps in two seconds, if the sheet says how long they are
+	return 2.2 if _stride.is_empty() else clampf(float(_stride[0]) * 1.5, 0.7, 2.2)
 const RUN_FROM := 4.0                   # hexes per second from which an animal with a run cycle gallops
 var _walk_fi := -1                      # last frame of the walk cycle that was shown
+var _stride: Array = []                 # metres covered in one round of the legs, walking and running, if the sheet says so: then no foot slides
 const WALK_REF := 3.25                  # hexes per second at which the walk cycle plays at its drawn speed
 func _set_frame(col: int) -> void:
 	_cur_frame = col
@@ -829,9 +838,21 @@ func _process(dt: float) -> void:
 	elif _two and _anim == "hit" and String(_hand_inf.get("hold", "")) == "gun2" and not cols_of("hit2").is_empty(): a = [cols_of("hit2")[0], a[1], a[2], false]
 	if _anim == "walk" and moving and _run.size() == 2 and speed * pace >= RUN_FROM: a = [_run[0], _run[1], 12.0, true]
 	elif _anim == "graze" and _graze.size() == 2: a = [_graze[0], _graze[1], 1.5, true]
+	elif _listen.size() == 2 and not (map != null and map.in_combat):
+		if _anim != "idle": _ear = maxf(_ear, 3.0)
+		else:
+			var was := _ear
+			_ear -= dt
+			if _ear <= 0.0:
+				if was > 0.0: _t = 0.0
+				if _ear < -float(_listen[1]) / EAR_FPS: _ear = randf_range(5.0, 13.0); _t = 0.0
+				else: a = [_listen[0], _listen[1], EAR_FPS, true]
 	if _anim == "walk" and moving:
 		# the legs keep time with the ground covered: slower when walking or sneaking, quicker when running
-		if free_move: _t += dt * clampf(free_speed / WALK_REF, 0.45, 1.25) * (-1.0 if free_back else 1.0)
+		if _stride.size() == 2:
+			var gallop := a[0] is int and not _run.is_empty() and int(a[0]) == int(_run[0])
+			_t += dt * clampf(speed * pace / maxf(0.2, float(_stride[1 if gallop else 0])) * float(a[1]) / float(a[2]), 0.35, 2.0)
+		elif free_move: _t += dt * clampf(free_speed / WALK_REF, 0.45, 1.25) * (-1.0 if free_back else 1.0)
 		else: _t += dt * clampf(speed * pace * (0.55 if sneaking else 1.0) / WALK_REF, 0.6, 1.25)
 	else:
 		_t += dt

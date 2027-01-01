@@ -10,7 +10,7 @@ extends Node
 ##   "rope": {"x", "y", "from", "to", "if"}       a wire from `from` down to `to` metres over (x, y)
 ##   "below": {"map": id, "at": [x, y], "here": [x, y], "drop": 20}
 ##        what lies down there is another map with a tide: its sand and its sea, as they are at this minute. `at` there is under `here` here.
-##        "hole": [x, y, w, h] = it is seen only through these tiles (the moon pool); they have no floor.
+##        "hole": [x, y, w, h] = it is seen only through these tiles (the moon pool); they have no floor. By day, daylight comes up out of it.
 ##   "flares": [{"id", "x", "y", "h", "size", "r", "if", "low"}]
 ##        a gas flame with its foot h metres over (x, y), `size` metres long; by night it lights everything within r metres. if = it burns, low = it is turned down.
 ##   "plumb": [{"pic" (a prop's picture), "x", "y", "h", "if"}]      what hangs on a rope and does not lean with the rest: it is fixed h metres over (x, y)
@@ -35,6 +35,7 @@ var _hung: Array = []
 var _alt: Array = []                    # {if, on, tiles: [[sprite, as always, with something missing]]}
 var _t := 0.0
 var _tick := 0.0
+var _pool: Array = []                   # [[light, energy at noon]]: the daylight down in the hole, and what of it gets up into the room
 static var _round: ImageTexture = null
 
 func attach(m) -> void:
@@ -165,6 +166,9 @@ func _below(q: Dictionary) -> void:
 		deep.z_index = 0
 		win.add_child(deep)
 		map.add_child(win)
+		var mid := MapView.w2s(r.get_center().x, r.get_center().y)
+		_pool = [_lamp(mid, 2600.0, false, DEEP_MASK, 0.85), _lamp(mid, maxf(r.size.x, r.size.y) * 90.0, true, 1, 0.34)]
+		for l in _pool: l[0].color = Color(0.80, 0.90, 1.0)
 	else: map.add_child(deep)
 	var inner := Node2D.new()
 	inner.position = -MapView.w2s(float(q["at"][0]), float(q["at"][1]))
@@ -303,6 +307,7 @@ func _show() -> void:
 			l[0].energy = e
 			l[0].enabled = e > 0.02
 	for g in _glow: g.visible = dark > 0.25
+	for l in _pool: l[0].energy = float(l[1]) * (0.10 + 0.90 * map.daylight())
 
 func covered(at: Vector2) -> bool:
 	## Is there something of it in front of this point of the world?

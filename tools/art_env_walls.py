@@ -89,6 +89,30 @@ def t_bunker(vs):
     c = mix(c, col(96, 58, 34), smooth(T(vs+5, 1.4, 4, 60, ay=.07)*WIN, .9, 2.2)*.55)
     return grime(c, h, 365, vs, .7)
 
+def t_hull(vs, tide=1.52):
+    """the inside of a ship or of a rig's leg: plates of a metre, welded; red lead above, and below the tide line what has grown on it"""
+    n, m = T(380, 1.8, 1), T(381, 1.1, 12, ay=.4)
+    c = ramp(np.clip(.5+.13*n+.06*m, 0, 1), [(0, (66, 48, 41)), (.5, (92, 66, 55)), (1, (116, 88, 75))]); h = n*.5+m*.2
+    c = c*(1+.10*np.sign(np.sin(Um*2*np.pi))*np.where(Zm > 1.35, 1, -1))[..., None]                       # two plates side by side were not painted on the same day
+    jz = np.abs(Zm-1.35)*TPM; ju = np.minimum(Um % .5, .5-Um % .5)*TPM; w = np.maximum(1-smooth(jz, 1.5, 4), (1-smooth(ju, 1.5, 4))*(np.abs((Um % 1)-.5) > .2)); c = c*(1-.28*w)[..., None]; h = h+w*3*(1+.4*T(382, 1, 20))      # weld seams
+    rm = T(383, 1.7, 2)*.4+T(vs+4, 1.7, 2)*WIN*.9+.5*w; r = smooth(rm, .95, 1.35)
+    c = mix(c, ramp(np.clip(.5+.22*T(384, 1.2, 8), 0, 1), [(0, (40, 22, 15)), (.5, (94, 52, 28)), (1, (146, 88, 48))]), r); h = h+r*T(385, 1, 16)*.9
+    c = mix(c, col(58, 34, 22), smooth(T(vs+5, 1.4, 4, 60, ay=.07)*WIN, .8, 2.1)*.6)
+    if tide <= 0: return grime(c, h, 365, vs, .8)
+    tl = tide+.05*T(386, 1.4, 1, 20)+.03*T(vs+6, 1.4, 2, 40)*WIN                                            # the tide line: lime, then weed, then mussels
+    lime = np.exp(-((Zm-tl)/.035)**2)*.75; c = mix(c, col(150, 146, 128), lime*np.clip(.6+.4*T(387, 1.2, 6), 0, 1))
+    wet = smooth(tl-Zm, 0, .10); gr = ramp(np.clip(.5+.22*T(388, 1.2, 6)-.25*(tl-Zm), 0, 1), [(0, (20, 23, 19)), (.5, (36, 43, 28)), (1, (62, 70, 38))]); c = mix(c, gr, wet*.93); h = h+wet*T(389, 1, 10)*1.1
+    rr = rng(vs+21); Y0, X0 = np.mgrid[0:TH, 0:TW]
+    for _ in range(240):                                                                                     # mussels and barnacles, thicker further down
+        if _ % 12 == 0: gu, gz = rr.uniform(.1, .9), (rr.random()**1.4)*1.35
+        u, z = gu+rr.normal(0, .06), gz+rr.normal(0, .08); q = rr.uniform(1.8, 4.2)
+        if not (.05 < u < .95 and .02 < z < tide-.08): continue
+        x0, y0 = int(u*TPM), int(z*TPM); a, b = slice(max(0, y0-8), y0+9), slice(max(0, x0-8), x0+9); d = np.hypot((X0[a, b]-x0), (Y0[a, b]-y0)/1.3)/q; k = np.clip(1-d*d, 0, 1)
+        cc = col(112, 108, 94) if rr.random() < .30 else col(24, 26, 33); c[a, b] = mix(c[a, b], cc*(.75+.35*k)[..., None] if isinstance(cc, np.ndarray) else cc, smooth(k, .05, .4)); h[a, b] = h[a, b]+np.sqrt(k)*5
+    return grime(c, h, 365, vs, .5)
+
+def t_hulldry(vs): return t_hull(vs, 0)
+
 def img(name, a, data=False):
     h, w = a.shape[:2]; im = bpy.data.images.new(name, w, h, alpha=False, float_buffer=data)
     if data: im.colorspace_settings.name = 'Non-Color'
@@ -136,7 +160,7 @@ M = {}
 def mats(mat, vs):
     if 'dark' not in M:
         M['dark'] = flat_mat((30, 27, 24)); M['cut'] = flat_mat((36, 32, 28), .3)
-        M['t_concrete'] = flat_mat((112, 107, 97)); M['t_plaster'] = flat_mat((122, 116, 102)); M['t_bunker'] = flat_mat((72, 75, 68)); M['t_brick'] = flat_mat((108, 103, 94))
+        M['t_concrete'] = flat_mat((112, 107, 97)); M['t_plaster'] = flat_mat((122, 116, 102)); M['t_bunker'] = flat_mat((72, 75, 68)); M['t_hull'] = M['t_hulldry'] = flat_mat((66, 48, 40)); M['weedy'] = flat_mat((24, 28, 20), .6); M['t_brick'] = flat_mat((108, 103, 94))
     k = f'{mat}{vs}'
     if k not in M:
         c, h = globals()['t_'+mat](vs); M[k] = tex_mat(c, h, 1.)
@@ -279,6 +303,11 @@ def build(name, mat, mask, low, vs):
         elif mat == 'brick': L = [(.142, 0, h if low else 2.5)]+([] if low else [(.165, 2.5, 2.6)])
         elif mat == 'plaster': L = [(.145, 0, h), (.162, 0, .11)]+([] if low else [(.160, 1.08, 1.13), (.158, 2.5, 2.6)])
         elif mat == 'bunker': L = [(.132, 0, h), (.152, 0, .22)]+([] if low else [(.148, 1.18, 1.34), (.155, 2.38, 2.6)])
+        elif mat in ('hull', 'hulldry'): L = [(.118, 0, h)]+([] if low else [(.158, 1.02, 1.07), (.158, 2.02, 2.07), (.15, 2.5, 2.6)])
+        if mat in ('hull', 'hulldry') and mask in (5, 10):                                                                # a frame every metre
+            for s_ in (-1, 1):
+                for z0, z1, ma in ([(0, min(h, 1.5), M['weedy']), (1.5, h, M['t_hull'])] if mat == 'hull' else [(0, h, M['t_hull'])]):
+                    if z1 > z0: S.box(0 if mask == 10 else s_*.145, s_*.145 if mask == 10 else 0, z0, .035 if mask == 10 else .09, .09 if mask == 10 else .035, z1-z0, ma, bevel=0); S.box(0 if mask == 10 else s_*.19, s_*.19 if mask == 10 else 0, z0, .12 if mask == 10 else .02, .02 if mask == 10 else .12, z1-z0, ma, bevel=0)
         for i, (t, z0, z1) in enumerate(L):
             sd = m
             if mat == 'brick' and i == 1: sd = M['t_brick']
@@ -290,7 +319,7 @@ def build(name, mat, mask, low, vs):
     a, anc = render(b2, .25); a, anc = crop(a, anc); S.clear()
     Image.fromarray(a).save(f'{OUT}/{name}.png'); return anc
 
-CAP = dict(brick=(1.05, 1.05, 1.04), bunker=(.59, .60, .59), concrete=(1.05, 1.05, 1.05), plaster=(.61, .595, .58), scrap=(.76, .78, .76), wood=(.92, .92, .82))      # as light as the strip round it: measured
+CAP = dict(hull=(.9, .9, .9), hulldry=(.9, .9, .9), brick=(1.05, 1.05, 1.04), bunker=(.59, .60, .59), concrete=(1.05, 1.05, 1.05), plaster=(.61, .595, .58), scrap=(.76, .78, .76), wood=(.92, .92, .82))      # as light as the strip round it: measured
 def cap(name, mat, low, vs):
     """the top of a wall that is two tiles thick: what lies between four wall tiles, drawn with the front one of them (map_view.gd, _build_walls)"""
     S = Scene(vs); h = (HL if low else HF)-(0 if low or mat not in ('wood', 'scrap') else .12 if mat == 'wood' else .22); t = (.085 if mat in ('wood', 'scrap') else .13)-.02; mats(mat if mat not in ('wood', 'scrap') else 'concrete', 7000)
@@ -300,7 +329,7 @@ def cap(name, mat, low, vs):
     a = a.copy(); a[..., :3] = np.clip(a[..., :3]*np.array((1.16, 1.14, 1.11) if low else CAP[mat]), 0, 255).astype(a.dtype)
     Image.fromarray(a).save(f'{OUT}/{name}.png'); return anc
 
-MATS = 'concrete brick scrap plaster bunker wood rock'.split()
+MATS = 'concrete brick scrap plaster bunker wood rock hull hulldry'.split()
 if __name__ == '__main__':
     LIB.WALL['on'] = True; setup(9, sun=False)
     mp = OUT+'/manifest.json'; want = sys.argv[1:]; man = {}

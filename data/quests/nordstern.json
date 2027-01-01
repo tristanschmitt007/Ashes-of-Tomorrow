@@ -1,0 +1,255 @@
+{
+ "ns_flare": {
+  "name": "The Star in the Wrong Place",
+  "cat": "side",
+  "giver": "Ruta Behm",
+  "loc": "platform_nordstern",
+  "pay": "a spanner, or five hundred tokens, or nothing",
+  "desc": "On the Platform Nordstern a woman of sixty-one has been opening a valve every nine hours for nine years.",
+  "stages": {
+   "10": {
+    "log": "Ruta Behm keeps the flare on the Platform Nordstern. Every nine hours somebody has to turn the valve, or it goes out, and as long as it burns the lurkers stay down in the legs. She needs two metres of wick, onions, a thirty-two spanner, and news.",
+    "obj": "Bring Ruta Behm what she wrote for",
+    "count": [
+     {
+      "flag": "ns_brought",
+      "n": 4,
+      "text": "Wick, onions, spanner, news"
+     }
+    ],
+    "mark": [
+     {
+      "actor": "ns_ruta",
+      "on": "nordstern_quarters"
+     },
+     {
+      "actor": "ns_krol",
+      "on": "platform_nordstern"
+     },
+     {
+      "prop": "nt_crane",
+      "on": "nordstern_top"
+     },
+     {
+      "actor": "wh_pieter",
+      "on": "wrackhafen"
+     },
+     {
+      "actor": "wh_meta",
+      "on": "wrackhafen"
+     }
+    ],
+    "xp": 60
+   },
+   "20": {
+    "log": "She hasn't slept for longer than nine hours at a stretch since '88. I'm to take a watch: one night, from nine till six, on the chair by the valve. If something talks, I'm not to answer.",
+    "obj": "Speak to Ruta Behm, then sit down at the valve under the flare",
+    "mark": [
+     {
+      "actor": "ns_ruta",
+      "on": "nordstern_quarters"
+     },
+     {
+      "prop": "nt_valve",
+      "on": "nordstern_top"
+     }
+    ],
+    "xp": 60
+   },
+   "30": {
+    "log": "At ten past two it knocked in the pipe and spoke with my own voice. I've got the key to the chains on leg three. Ruta Behm would like to know who's knocking. At low water one can also get in from outside, through the hole in leg two.",
+    "obj": "Look into leg three: find out who was there, and who's there now",
+    "mark": [
+     {
+      "prop": "ns_third",
+      "on": "nordstern_machine"
+     },
+     {
+      "prop": "nl_tin",
+      "on": "nordstern_legs"
+     },
+     {
+      "actor": "ns_listener",
+      "on": "nordstern_legs"
+     }
+    ],
+    "xp": 90
+   },
+   "40": {
+    "log": "Eleven men lived for four days on the shelf in leg three. What's knocking there now is an old lurker that repeats everything it's ever heard, and for nine years that has been Ruta Behm, saying good night. Something has to be done about the valve, or about the nest: a hand for the one, or an end to the other. There's a gas line from the flare down into the leg.",
+    "obj": "Talk to Ruta Behm about what's to be done",
+    "mark": [
+     {
+      "actor": "ns_ruta",
+      "on": "nordstern_quarters"
+     },
+     {
+      "actor": "wh_tjark",
+      "on": "wrackhafen"
+     },
+     {
+      "prop": "ns_vent",
+      "on": "nordstern_machine"
+     },
+     {
+      "prop": "nt_valve",
+      "on": "nordstern_top"
+     }
+    ],
+    "xp": 120
+   },
+   "100": {
+    "log": "Tjark Ommen has built a hand for the valve: wheels, a hook and a weight. The flare burns, the nest stays below, and Ruta Behm slept until ten.",
+    "done": true,
+    "xp": 420
+   },
+   "110": {
+    "log": "The gas went down into leg three instead of up to the flare, and then a match. There isn't a nest any more, and there isn't a star in the wrong place any more either. It asked for her to the last.",
+    "done": true,
+    "xp": 380
+   },
+   "120": {
+    "log": "The light had kept them in. For one night it was dark on the Nordstern, and at the top of the tide they went out, all of them, away from the coast, to where it's deep. Then she lit it again, for the boats.",
+    "done": true,
+    "xp": 480
+   },
+   "130": {
+    "log": "I shut the valve and threw the wheel into the sea. The flare has gone out. What was waiting in the legs has come up, and it's looking for the next light.",
+    "done": true,
+    "xp": 120
+   },
+   "140": {
+    "log": "I've killed everything that lived in the legs, and the one that talked as well. The flare can burn now or leave it. Ruta Behm said thank you, and then she counted the legs, and stopped at two.",
+    "done": true,
+    "xp": 340
+   }
+  }
+ },
+ "ns_eleven": {
+  "name": "Eleven Men",
+  "cat": "side",
+  "giver": "A board with brass hooks",
+  "loc": "nordstern_machine",
+  "pay": "nothing",
+  "desc": "On the Platform Nordstern eleven men have never been signed off.",
+  "stages": {
+   "10": {
+    "log": "Forty-seven tags belong on the board in the muster hall. Eleven were never taken away by the men whose names are on them. What became of them?",
+    "obj": "Find out what became of the eleven",
+    "count": [
+     {
+      "flag": "ns_eleven_n",
+      "n": 3,
+      "text": "The log, the helicopter, leg three"
+     }
+    ],
+    "mark": [
+     {
+      "prop": "ns_log",
+      "on": "nordstern_machine"
+     },
+     {
+      "prop": "nt_wreck",
+      "on": "nordstern_top"
+     },
+     {
+      "prop": "nl_tin",
+      "on": "nordstern_legs"
+     }
+    ],
+    "xp": 40
+   },
+   "20": {
+    "log": "Ten of them were sent down into leg three, and the hatch was chained over their heads to save the deck. The helicopter pilot was told that they were dead. He heard them knocking, and went down to them. They lived for four days. Somebody ought to be told, and somebody ought to bury something.",
+    "obj": "Take the eleven tags to Pastor Ulfert in the churchyard of Wrackhafen",
+    "mark": [
+     {
+      "prop": "ns_tags",
+      "on": "nordstern_machine"
+     },
+     {
+      "actor": "wh_ulfert",
+      "on": "wrackhafen"
+     }
+    ],
+    "xp": 90
+   },
+   "100": {
+    "log": "Pastor Ulfert had had eleven oars lying under his lifeboat for nine years, paid for, without names. Now there are names on them.",
+    "done": true,
+    "xp": 260
+   },
+   "110": {
+    "log": "Hedda Krol gave me forty for the lot. It was good brass.",
+    "done": true,
+    "xp": 10
+   }
+  }
+ },
+ "ns_fourth": {
+  "name": "The Fourth Man",
+  "cat": "side",
+  "giver": "Hedda Krol",
+  "loc": "platform_nordstern",
+  "pay": "160 tokens",
+  "desc": "Four scrappers went into leg two of the Platform Nordstern, and three came out.",
+  "stages": {
+   "10": {
+    "log": "On Monday Wim Tjaden heard his wife's voice in the leg of the rig, and nobody has seen him since. Hedda Krol pays 160 if he's alive. If he isn't she wants the rope back.",
+    "obj": "Find Wim Tjaden on the Platform Nordstern",
+    "mark": [
+     {
+      "prop": "nt_crane",
+      "on": "nordstern_top"
+     }
+    ],
+    "xp": 30
+   },
+   "20": {
+    "log": "He's sitting in the cab of the crane, right at the top, because that's as far away from the legs as one can get. He won't come down for anybody who knows his name.",
+    "obj": "Get Wim Tjaden down from the crane",
+    "mark": [
+     {
+      "prop": "nt_crane",
+      "on": "nordstern_top"
+     },
+     {
+      "actor": "ns_ruta",
+      "on": "nordstern_quarters"
+     },
+     {
+      "actor": "ns_pim",
+      "on": "platform_nordstern"
+     }
+    ],
+    "xp": 40
+   },
+   "30": {
+    "log": "He's down. He's sitting in the middle of the deck and holding on to it. He has to get across the sand now.",
+    "obj": "Get Wim Tjaden ashore, at low water or by boat, then see Hedda Krol",
+    "mark": [
+     {
+      "actor": "ns_wim_deck",
+      "on": "nordstern_top"
+     },
+     {
+      "actor": "ns_krol",
+      "on": "platform_nordstern"
+     }
+    ],
+    "xp": 60
+   },
+   "100": {
+    "log": "There are four of them again, round the fire on the shore. Hedda Krol has paid, and counted it twice.",
+    "done": true,
+    "xp": 180
+   },
+   "120": {
+    "log": "When the flare went out there was still somebody sitting in the crane. In the morning the door of the cab was banging.",
+    "done": true,
+    "failed": true,
+    "xp": 0
+   }
+  }
+ }
+}

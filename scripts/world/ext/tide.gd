@@ -239,7 +239,7 @@ func tick() -> void:
 	if map.def.has("surf"):                 # an open beach has breakers, and the wind decides how many
 		_mat.set_shader_parameter("surf", float(map.def["surf"]) * float({"storm": 1.7, "rain": 1.15, "fog": 0.7}.get(String(G.state.get("weather", "")), 1.0)))
 	## Twice a second, and at once after hours that were slept or waited away.
-	if busy or _still: return
+	if busy or _still or not map.def.has("tide"): return      # (somebody who waits for low water on the deck is not on a shore)
 	if map.def["tide"].has("less"): _less = move_toward(_less, Dam.value(map.def["tide"]["less"]), 0.02)      # a pump takes its time
 	set_level(here(now() + (map._clock if not map.in_combat else 0.0)))
 	var up := Tide.rising(now())

@@ -769,9 +769,18 @@
   "flash": false,
   "tripo": true,
   "s": 2,
-  "die_face": {
-   "3": 2
-  }
+  "run": [
+   26,
+   6
+  ],
+  "stride": [
+   0.83,
+   1.92
+  ],
+  "listen": [
+   32,
+   6
+  ]
  },
  "tp_drone": {
   "frame": 144,

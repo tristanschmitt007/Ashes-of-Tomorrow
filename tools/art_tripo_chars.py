@@ -6,13 +6,16 @@ Sheet: 8 rows (facing k*45 deg) x 26 columns: idle 0-3, walk 4-11, melee 12-15, 
 --beast: a four-legged animal with real clips (idle, walk, run, hit, die and attack or graze). Its sheet has more
 columns, named in the manifest: "run": [26, 6] and, if the model can graze, "graze": [32, 6]. --shoulder scales the
 animal by the height of its back instead of its full height (antlers and a raised head would make it too small).
+--pose <kind>: a four-legged creature whose model has no clips worth using (a walk alone, or none): every frame is posed
+by tools/pose_beast.py from the rest pose. The sheet is that of --beast, with "listen": [32, 6] (looking about) at its end.
+--part 0/3 draws every third column into /tmp, so that three can run side by side; --join 3 puts them together.
 --death: only the five dying columns anew, in a sheet that exists: the body lies on the ground and nothing of it is cut
 off. They may sit elsewhere in their frames than the others; the manifest says how far ("die": [dx, dy]).
 """
 import bpy, sys, math, json, os
 import numpy as np
 from mathutils import Vector, Matrix
-from PIL import Image
+from PIL import Image, ImageFilter
 
 args = sys.argv[1:]
 glb, out_id = args[0], args[1]
@@ -23,7 +26,7 @@ def opt(name, default=None):
         return args[i + 1] if i + 1 < len(args) and not args[i + 1].startswith('--') else True
     return default
 FRAME = int(opt('--frame', 144)); QUAD = bool(opt('--quad', False)); YAW = float(opt('--yaw', 0)); TEST = bool(opt('--test', False))
-BEAST = bool(opt('--beast', False)); SHOULDER = float(opt('--shoulder', 0))
+POSE = opt('--pose', None); BEAST = bool(opt('--beast', False)) or bool(POSE); PB = None; SHOULDER = float(opt('--shoulder', 0))
 STATIC = bool(opt('--static', False))      # model without skeleton (tracked robot, drone, static boss): all motion is synthesised
 HOVER = float(opt('--hover', 0))           # metres above ground (drones)
 STYLE = opt('--style', 'beast')            # beast | machine : flavour of the synthesised attack / death
@@ -105,6 +108,12 @@ if STATIC:
     def set_clip(name): return (0, 1)
     hipn = None
     def bone_pos(name): return Vector((CEN.x, CEN.y, CEN.z + HGT * 0.5))
+elif POSE:
+    import importlib.util
+    _sp = importlib.util.spec_from_file_location('pose_beast', os.path.join(os.path.dirname(os.path.abspath(__file__)), 'pose_beast.py')); _pb = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(_pb)
+    PB = _pb.Rig(arm, POSE); acts = {a: a for a in PB.moves}; hipn = PB.k['root']; PB.at = 'idle'
+    def set_clip(name): PB.at = name; PB.apply(name, 0.0); return (0.0, 1.0)
+    def bone_pos(name): return arm.pose.bones[name].head.copy()
 else:
     ad = arm.animation_data
     for t in ad.nla_tracks: t.mute = True
@@ -120,7 +129,7 @@ else:
 NCOL = 26
 if BEAST:
     # The clips are made on the spot, so the animal is placed once, by the box of its standing pose: a lunge or a fall keeps its travel.
-    NCOL += 6 + (6 if 'graze' in acts else 0)
+    NCOL += 6 + (6 if 'graze' in acts or 'listen' in acts else 0)
     HD = 1 if (opt('--sd', False) or FRAME * SS * NCOL > 16384) else SS
     lo, hi = set_clip('idle'); sc.frame_set(int(lo)); bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get(); pts = []
@@ -136,7 +145,20 @@ if BEAST:
     S *= k
     BC = Vector(((lo3[0] + hi3[0]) / 2 * k, (lo3[1] + hi3[1]) / 2 * k, lo3[2] * k))
     print('beast: long axis %s, length %.2f m, back %.2f m, full height %.2f m, columns %d, HD %d' % ('xy'[ax], ln * k, bkh * k, (hi3[2] - lo3[2]) * k, NCOL, HD))
+def lowest():
+    """how far the lowest point of the figure is above the ground, with the body where it is now"""
+    bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); z = 1e9
+    for m in meshes:
+        ev = m.evaluated_get(dg); me = ev.to_mesh(); co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co)
+        M = np.array(ev.matrix_world); z = min(z, float((co.reshape(-1, 3) @ M[2, :3]).min() + M[2, 3])); ev.to_mesh_clear()
+    return z
 def pose(clip, f, yaw_k, extra=None):
+    if PB:
+        PB.apply(clip, f); arm.location = (-BC.x, -BC.y, -BC.z); arm.rotation_euler = (0, 0, 0); arm.scale = (S, S, S)
+        pivot.rotation_euler = (0, 0, 0)
+        if PB.ground: arm.location.z -= lowest()               # it lies on what is lowest of it
+        pivot.rotation_euler = (0, 0, -math.radians(yaw_k * 45) + math.radians(YAW))
+        return
     if BEAST:
         set_clip(clip); sc.frame_set(int(f), subframe=f - int(f))
         arm.location = (-BC.x, -BC.y, -BC.z); arm.rotation_euler = (0, 0, 0); arm.scale = (S, S, S)
@@ -202,6 +224,7 @@ if BEAST:
     plan += span('die', (.2, .4, .6, .8, 1.0))
     plan += span('run', [i / 6 for i in range(6)], 0.5)
     if has('graze'): plan += span('graze', (.08, .22, .4, .55, .7, .9))
+    elif has('listen'): plan += span('listen', (.10, .24, .38, .55, .75, .90))
 elif not QUAD and not STATIC:
     lo, hi = set_clip('idle')
     for t in (0, 14, 28, 14): plan.append(('idle', lo + t, None))
@@ -1126,24 +1149,53 @@ if EXTRA:
     sys.exit(0)
 
 tmp = '/tmp/tripo_%s.png' % out_id
+if POSE:
+    # where hands, feet and a body that lies there meet the ground: a dark soft edge, drawn by a second picture of the ground alone
+    bpy.ops.mesh.primitive_plane_add(size=12, location=(0, 0, 0)); GROUND = bpy.context.object; GROUND.hide_render = True
+    gm = bpy.data.materials.new('contact'); gm.use_nodes = True; gn = gm.node_tree.nodes; gn.clear()
+    ao = gn.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = .17; ao.samples = 12; em = gn.new('ShaderNodeEmission'); go = gn.new('ShaderNodeOutputMaterial')
+    gm.node_tree.links.new(ao.outputs['AO'], em.inputs['Color']); gm.node_tree.links.new(em.outputs['Emission'], go.inputs['Surface']); GROUND.data.materials.append(gm)
+    def contact():
+        for m in meshes: m.visible_camera = False
+        GROUND.hide_render = False; keep = sc.cycles.samples, sc.cycles.use_denoising, sc.render.resolution_percentage; sc.cycles.samples = 24; sc.cycles.use_denoising = False; sc.render.resolution_percentage = keep[2] // 2      # (it is blurred anyway)
+        sc.render.filepath = tmp + '.g.png'; bpy.ops.render.render(write_still=True); v = np.asarray(Image.open(tmp + '.g.png').convert('RGB').resize((int(sc.render.resolution_x * keep[2] / 100), int(sc.render.resolution_y * keep[2] / 100)), Image.BICUBIC))[..., 0] / 255.0
+        for m in meshes: m.visible_camera = True
+        GROUND.hide_render = True; sc.cycles.samples, sc.cycles.use_denoising, sc.render.resolution_percentage = keep
+        lin = np.where(v <= .04045, v / 12.92, ((v + .055) / 1.055) ** 2.4); d = np.clip((1 - lin - .05) / .75, 0, 1) ** .85 * .8
+        return np.asarray(Image.fromarray((d * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.6 * HD)), float) / 255.0
 def render():
     sc.render.filepath = tmp; bpy.ops.render.render(write_still=True)
     im = Image.open(tmp).convert('RGBA')
-    a = np.asarray(im).astype(np.float32) / 255
+    if POSE:
+        a = np.asarray(im).astype(np.float32) / 255; d = contact(); o = a[..., 3] + d * (1 - a[..., 3]); q = np.zeros_like(a); q[..., 3] = o
+        q[..., :3] = a[..., :3] * (a[..., 3] / np.maximum(o, 1e-5))[..., None]; im = Image.fromarray((np.clip(q, 0, 1) * 255 + .5).astype(np.uint8))
     return im if HD == SS else im.resize((FRAME, FRAME), Image.LANCZOS)
 
 dirs = range(8)
 cols = range(NCOL)
 if TEST:
     cols = [0, 6, 13, 17, 24] + ([27, NCOL - 3] if BEAST else [])
-F2 = FRAME * HD
-sheet = Image.new('RGBA', (F2 * (len(list(cols))), F2 * 8), (0, 0, 0, 0))
+F2 = FRAME * HD; PART = opt('--part', None); JOIN = int(opt('--join', 0))
+CS = [int(v) for v in str(opt('--cols', '')).split('-') if v]; CS = list(range(CS[0], CS[1] + 1)) if CS else []      # --cols 4-11: only these again; the join takes the rest from the parts of the last whole run
+if PART: cols = (CS or list(range(NCOL)))[int(PART.split('/')[0])::int(PART.split('/')[1])]; tmp = '/tmp/tripo_%s_%s.png' % (out_id, PART.split('/')[0])
+if JOIN: cols = []
+sheet = Image.new('RGBA', (F2 * max(1, len(list(cols))), F2 * 8), (0, 0, 0, 0))
 for ci, c in enumerate(cols):
     clip, f, extra = plan[c]
     for k in dirs:
         pose(clip, f, k, extra)
         sheet.paste(render(), (ci * F2, k * F2))
     print('col', c, flush=True)
+if PART: sheet.save('/tmp/tripo_%s_%s_%s.png' % ('cols' if CS else 'part', out_id, PART.split('/')[0])); print('part', PART); sys.exit(0)
+if JOIN:
+    sheet = Image.new('RGBA', (F2 * NCOL, F2 * 8), (0, 0, 0, 0))
+    for i in range(JOIN):
+        im = Image.open('/tmp/tripo_part_%s_%d.png' % (out_id, i))
+        for n, c in enumerate(list(range(NCOL))[i::JOIN]): sheet.paste(im.crop((n * F2, 0, (n + 1) * F2, F2 * 8)), (c * F2, 0))
+    for i in range(JOIN if CS else 0):
+        im = Image.open('/tmp/tripo_cols_%s_%d.png' % (out_id, i))
+        for n, c in enumerate(CS[i::JOIN]): sheet.paste(im.crop((n * F2, 0, (n + 1) * F2, F2 * 8)), (c * F2, 0))
+        im.close()
 if TEST:
     bg = Image.new('RGBA', sheet.size, (70, 64, 58, 255)); bg.alpha_composite(sheet); bg.save('/tmp/tripo_test_%s.png' % out_id)
 else:
@@ -1160,6 +1212,8 @@ else:
         if HD > 1: man[out_id]['s'] = HD
         if BEAST:
             man[out_id]['run'] = [26, 6]
+            if POSE: man[out_id]['stride'] = [round(v * S, 2) for v in _pb.stride(POSE)]       # metres in one round of the legs, walking and running
             if has('graze'): man[out_id]['graze'] = [32, 6]
+            elif has('listen'): man[out_id]['listen'] = [32, 6]
         json.dump(man, open(mp, 'w'), indent=1)
 print('done', out_id)

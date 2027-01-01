@@ -78,6 +78,8 @@ Three limits stand over everything below:
 | Enterable buildings | Done | every building of a generated place has a door and a furnished interior. Wave 4: the sixteen 3D building shells stand in generated villages, towns, farms, camps and ruins and at the roadhouse, mixed with the older roofs; sixteen pieces of 3D furniture furnish them. Each shell was looked at in a screenshot from outside and inside |
 | Beaches along the whole coast | Done | about 220 stretches, two tides a day, wrecks one can climb into, three places with quests (Red Sand Light, Strand Seven, the Blackwater); `t_shore`. Looked at in pictures; nobody has heard the surf |
 | Talsperre Kaltwasser, by hand | Done | the crest with the lake on one side and twenty-five metres of air on the other, the hamlet at its foot, two galleries and the turbine hall inside; 18 people, four quests, four endings that change all three maps; `t_kaltwasser`. Looked at in pictures; nobody has heard the weir or the turbines |
+| Platform Nordstern, by hand | Done | the leaning rig over its flats, deck, machine deck, living quarters and three legs; on foot at low water or by boat from Wrackhafen; 7 people, three quests, five endings, lurkers and old watch robots; `t_nordstern`. Looked at in pictures; nobody has heard the flame. All figures on it are reused models |
+| Creatures posed by hand | Started | the lurker stands flat on hands and feet with a contact shadow under each, creeps with three feet on the ground, gallops, listens, leaps, flinches and collapses; its legs keep time with the ground (`tools/pose_beast.py`). Hound, rat, beetle, boar, bear, brass and the foreman still use one walk, frozen and tilted |
 | Furniture that makes sense | Done | chairs turn to their table, fronts of cupboards stay free, desks have chairs; all hand-made maps gone through, generated places tidy themselves up (`t_placement`). In about 210 generated places some 225 odd pieces are left that the rules cannot place, about one each. Places already stored in a saved game keep their furniture |
 | Farmsteads | Done | three farms are built entirely from the 3D shells (generator `farm`) |
 | Six factions: standing, ranks, crimes, bounties, disguise, an entry quest line each | Done | ranks give pay, issue and a discount only; factions have no stock tables of their own |
@@ -163,7 +165,7 @@ Three limits stand over everything below:
 
 1. Done: sewers and cellars under other towns than Eisenheim (Bastion Halden has its own; Dreistrom, Hradek, Salzthron, Dijkfort Zeven, Kingsyard).
 2. Done: beaches with wrecks where the land on the world map meets the sea.
-3. By hand: Talsperre Kaltwasser (done), then Platform Nordstern (the leaning rig, on foot at low tide or by boat from Wrackhafen).
+3. By hand: Talsperre Kaltwasser (done), Platform Nordstern (done).
 4. A huge shopping centre whose people never left: big departments, each a small realm, raiders who roam through it, quests.
 5. A home of one's own.
 6. A livelier world: patrols that walk, factions that fight over places, and places that look different after what the player decided.

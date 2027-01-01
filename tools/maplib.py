@@ -10,7 +10,7 @@ KIT = json.load(open(os.path.join(ROOT, 'data/kit.json'))) if os.path.exists(os.
 DATA = json.load(open(os.path.join(ROOT, 'data/props.json')))          # what a prop is by nature: flat things and things one walks over
 FLOORS = ["dirt", "grass_dry", "mud", "ash", "sand", "rubble", "rock", "gravel", "asphalt", "concrete", "concrete_cracked", "tiles_clinic", "tiles_dark",
           "metal_plate", "metal_grate", "wood_planks", "carpet_red", "cobble", "water", "toxic"]
-WALLS = ["concrete", "brick", "scrap", "plaster", "bunker", "wood", "rock"]
+WALLS = ["concrete", "brick", "scrap", "plaster", "bunker", "wood", "rock", "hull", "hulldry"]
 FLAT = {"water_puddle", "blood_stain", "crater", "bridge_plank", "stairs_down", "ladder_down", "hatch_open", "hatch_closed"}
 NON_SOLID = FLAT | {"grass_tuft", "mushroom_glow", "bush_dry", "bone_pile", "stairs_up", "ladder_up", "corpse_bag", "grave_marker"}
 LIGHTS = {"campfire": dict(color="#ff9a4a", r=7, e=1.1, flicker=.35, z=.4, always=True), "fire_barrel": dict(color="#ff9a4a", r=6, e=1.0, flicker=.35, z=1.0, always=True),
@@ -278,7 +278,7 @@ class Map:
         if len(ids) != len(set(ids)): print("  ! duplicate prop ids"); ok = False
         return ok
     def _dict(self):
-        fk = {f: "abcdefghijklmnopqrstuvwxyz"[i] for i, f in enumerate(FLOORS)}; wk = {m: "CBSPKWR"[i] for i, m in enumerate(WALLS)}
+        fk = {f: "abcdefghijklmnopqrstuvwxyz"[i] for i, f in enumerate(FLOORS)}; wk = {m: "CBSPKWRHD"[i] for i, m in enumerate(WALLS)}
         d = dict(id=self.id, w=self.w, h=self.h, outdoor=self.meta.get("outdoor", True), floor_key={v: k for k, v in fk.items()}, wall_key={v: k for k, v in wk.items()},
                  floor=["".join(fk.get(f, " ") if f else " " for f in row) for row in self.fl], walls=["".join(wk[m] if m else "." for m in row) for row in self.wl],
                  zones=self.zones, props=self.props, blocks=self.meta.get("blocks", []))
@@ -331,7 +331,7 @@ class Map:
             for f in row:
                 if f and f not in fk: raise SystemExit("unknown floor " + f)
             rows.append("".join(fk[f] if f else " " for f in row))
-        wk = {m: "CBSPKWR"[i] for i, m in enumerate(WALLS)}
+        wk = {m: "CBSPKWRHD"[i] for i, m in enumerate(WALLS)}
         wrows = ["".join(wk[m] if m else "." for m in row) for row in self.wl]
         ok = self.validate()
         d = dict(id=self.id, name=self.name, w=self.w, h=self.h)

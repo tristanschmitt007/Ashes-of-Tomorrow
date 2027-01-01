@@ -147,6 +147,13 @@ def turbines():
     for t in rnd(T, 20): T.add(drip(r, r.uniform(600, 1600), .2), t, r.uniform(.008, .022), r.uniform(-1, 1), 1.8)
     for t in rnd(T, 5): T.add(clank(r, r.uniform(140, 300), 1.3, 1.8), t, .020, r.uniform(-.9, .9), 1.4)
     return fin(T, -26, rt=2.8, wet=.6, dark=2600, size=2)
-ALL = dict(weir=weir, turbines=turbines, sea=sea, hull=hull, rain_light=rain_light, rain_heavy=rain_heavy, rain_roof=rain_roof, sandstorm=sandstorm, snow_wind=snow_wind, wind=wind, bunker_hum=bunker_hum, cave_drips=cave_drips, town_day=town_day, night=night, geiger_storm=geiger_storm, machinery=machinery, radio_static=radio_static)
+def flare():
+    """a gas flame seven metres high at the end of an arm: it roars, flaps in the wind and now and then catches its breath"""
+    T = Track(40, 79); r = T.rng
+    T.layer(T.noise(45, 190, .6), .090*T.lfo(9, .5, 1), .1); T.layer(T.noise(160, 750, .5), .050*T.lfo(37, .45, 1)*T.lfo(5, .7, 1), .15); T.layer(T.noise(900, 4200, .7), .012*T.lfo(61, .4, 1)*T.lfo(7, .5, 1), .2)
+    for t in rnd(T, 90): n = secs(r.uniform(.10, .30)); T.add(bp(r.standard_normal(n), 70, 520)*np.hanning(n)**.7, t, r.uniform(.05, .15), r.uniform(-.4, .4), .25)       # it flaps
+    for t in rnd(T, 6): n = secs(1.1); T.add(bp(r.standard_normal(n), 50, 260)*adsr(n, .08, r=.9), t, .20, r.uniform(-.3, .3), .5)                                       # a gulp of gas
+    return fin(T, -24, rt=1.2, wet=.25, low=34, dark=4200)
+ALL = dict(flare=flare, weir=weir, turbines=turbines, sea=sea, hull=hull, rain_light=rain_light, rain_heavy=rain_heavy, rain_roof=rain_roof, sandstorm=sandstorm, snow_wind=snow_wind, wind=wind, bunker_hum=bunker_hum, cave_drips=cave_drips, town_day=town_day, night=night, geiger_storm=geiger_storm, machinery=machinery, radio_static=radio_static)
 if __name__ == '__main__':
     for k in sys.argv[1:] or ALL: save('amb', k, ALL[k](), 4)

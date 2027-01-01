@@ -165,6 +165,10 @@ SINGLE.update(np_cage=dict(size=(4, 4), mid=(0, .3), down=0), np_clock=dict(size
               np_kran_w=dict(size=(6, 14), mid=(-3, 0), down=0), np_kran_o=dict(size=(6, 14), mid=(3, 0), down=0), np_kran_top=dict(size=(12, 14), mid=(0, 0), down=0), np_kran_rope=dict(size=(1, 1), mid=(24, 0), down=0), np_sling=dict(size=(1, 1), mid=(0, 0), down=0), np_quarters=dict(size=(14, 30), mid=(0, 0), down=0),
               np_silo_a=dict(size=(4, 4), mid=(0, 0), down=0), np_silo_b=dict(size=(4, 4), mid=(0, 0), down=0), np_stage=dict(size=(8, 7), mid=(0, 1.3), down=0), np_third=dict(size=(4, 4), mid=(0, 0), down=0), np_valve=dict(size=(5, 3), mid=(0, -.3), down=0), np_vent=dict(size=(2, 2), mid=(0, 0), down=0),
               np_wreck=dict(size=(10, 9), mid=(0, -1.1), down=0), np_tail=dict(size=(5, 6), mid=(0, -5.2), down=0), np_eggs_a=dict(size=(3, 2), mid=(0, 0), down=0), np_eggs_b=dict(size=(3, 2), mid=(0, 0), down=0), **{'np_leg_%d' % i: dict(size=(10, 10), mid=(0, 0), down=0) for i in (1, 2, 3, 4)})
+for d in 'xy':
+    q = lambda w, h: (w, h) if d == 'x' else (h, w)
+    for n, sz in (('ten', (7, 2)), ('last', (3, 2)), ('shaft_a', (2, 1)), ('shaft_b', (2, 1)), ('claws', (4, 1)), ('bones_a', (4, 2)), ('trail', (7, 2)), ('silt_a', (6, 2)), ('silt_b', (4, 2)), ('silt_c', (4, 3)), ('weed', (4, 1)), ('run_c', (4, 1)), ('gen_a', (3, 6)), ('gen_b', (3, 6))): SINGLE['np_%s_%s' % (n, d)] = dict(size=q(*sz), mid=(0, 0), down=0)
+SINGLE.update(np_den=dict(size=(5, 5), mid=(0, 0), down=0), np_bones_b=dict(size=(4, 3), mid=(0, 0), down=0), np_rim=dict(size=(10, 10), mid=(0, 0), down=0))
 def thinned(im, j, a, b):
     """a picture that thins out between the heights a and b (metres): the trunk of a fir that goes on above what one sees, or down into the haze"""
     A = np.asarray(im).copy(); h = (j['anchor'][1] - np.arange(A.shape[0])) / (58.8 * j['s']); k = np.clip((b - h) / (b - a), 0, 1); k = k * k * (3 - 2 * k); A[..., 3] = (A[..., 3] * k[:, None]).astype(np.uint8); im = Image.fromarray(A, 'RGBA'); t = im.getchannel('A').point(lambda v: 255 if v > 3 else 0).getbbox()

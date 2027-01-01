@@ -73,7 +73,7 @@ def quarters():
 def cloth2(x, z, h, w, l, col): grid('a', 'plain', lambda u, v: (x + .10 * v * math.sin(u * 9 + z * 3) + .16 * v, z + w * u, h - l * v), 8, 6, col, .05)
 def boom():
     """the arm the flame stands at the end of: from the foot at the origin up and out, straight to the right of the picture"""
-    L, Hh = 22.0, 13.0; n = 12; A = lambda t, a, b: (L * t + a * .7071, -L * t + a * .7071, 1.2 + Hh * t + b); S_ = ((-.9, 0), (.9, 0), (0, 1.5))
+    L, Hh = 9.0, 5.5; n = 6; A = lambda t, a, b: (L * t + a * .7071, -L * t + a * .7071, 1.2 + Hh * t + b); S_ = ((-.9, 0), (.9, 0), (0, 1.5))
     sc_ = lambda t: 1 - .45 * t
     P = [[A(i / n, a * sc_(i / n), b * sc_(i / n)) for i in range(n + 1)] for a, b in S_]
     for k in range(3): pipe('a', 'steel', P[k], .11, SAFE if k < 2 else (.28, .15, .03), 7)
@@ -162,7 +162,7 @@ def valve3():
 def nest_():
     """what hangs from the walls down there: sacks of skin with something in them that turns over. 3 by 2"""
     for i in range(15):
-        x, z = R.uniform(-1.3, 1.3), R.uniform(-.7, .7); r = R.uniform(.16, .36); ball((x, z, r * .9), r, tone(R.choice(((.19, .17, .13), (.14, .15, .12), (.22, .17, .15))), .2), 12, 8, (1, 1, 1.25), 'glass'); [pipe('a', 'plain', [(x + r * .9 * math.cos(a), z + r * .9 * math.sin(a), r * .7), (x + r * 1.7 * math.cos(a), z + r * 1.7 * math.sin(a), .02)], [.02, .008], (.10, .10, .08), 4) for a in [R.uniform(0, 6.28) for _ in range(5)]]
+        x, z = R.uniform(-1.3, 1.3), R.uniform(-.7, .7); r = R.uniform(.16, .36); ball((x, z, r * .9), r, tone(R.choice(((.19, .17, .13), (.14, .15, .12), (.22, .17, .15))), .2), 34, 22, (1, 1, 1.25), 'glass'); [pipe('a', 'plain', [(x + r * .9 * math.cos(a), z + r * .9 * math.sin(a), r * .7), (x + r * 1.7 * math.cos(a), z + r * 1.7 * math.sin(a), .02)], [.02, .008], (.10, .10, .08), 4) for a in [R.uniform(0, 6.28) for _ in range(5)]]
 def tagboard():
     """a board with forty-seven hooks by the lifeboat deck; on eleven of them a tag is still hanging. 3 wide"""
     box('a', 'paint', -1.3, -.06, .9, 1.3, .04, 2.3, (.05, .11, .10)); [beam('a', 'steel', (s, 0, 0), (s, 0, 2.4), .08, .08, TAR) for s in (-1.25, 1.25)]; text('a', 'ON BOARD', 0, .05, 2.14, .17, (.45, .43, .36), 1); left = set(R.sample(range(47), 11))
