@@ -24,7 +24,7 @@ const Outland = preload("res://scripts/systems/outland.gd")          # the wide 
 const Undertown = preload("res://scripts/systems/undertown.gd")      # drains under generated towns
 const DUNGEN := "res://scripts/systems/dungen.gd"
 const WALL_CH := {"concrete": "C", "brick": "B", "scrap": "S", "plaster": "P", "bunker": "K", "wood": "W", "rock": "R"}
-const GENS := ["village", "town", "camp", "ruin", "landmark", "park", "facility", "entrance", "farm"]
+const GENS := ["village", "town", "camp", "ruin", "landmark", "park", "facility", "entrance", "farm", "shore"]
 static var last_attempt := 0        # which try build() accepted last (0 = first; 2 = the bare fallback layout)
 
 # ================================================================ public API
@@ -145,6 +145,10 @@ static func build(loc_id: String, grow := true) -> Dictionary:
 	var c := conf(loc_id)
 	var gen := String(c.get("gen", ""))
 	var def := {}
+	if gen == "shore":                      # a beach with a name (scripts/systems/shore.gd does all of it, the country behind it too)
+		def = load("res://scripts/systems/shore.gd").for_place(loc_id, c, map_id(loc_id), seed_of(loc_id, 11))
+		if not def.is_empty(): def["loc"] = loc_id
+		return def
 	for attempt in 3:
 		var bare := attempt == 2
 		match gen:

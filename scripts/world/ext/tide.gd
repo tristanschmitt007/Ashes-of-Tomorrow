@@ -110,8 +110,21 @@ func _sheet() -> void:
 				for q in range(-2, 3):
 					sum += o[y * w + clampi(x + q, 0, w - 1)] if turn == 0 else o[clampi(y + q, 0, h - 1) * w + x]
 				s[y * w + x] = sum * 0.2
-	var img := Image.create_from_data(w, h, false, Image.FORMAT_RF, s.to_byte_array())
-	img.convert(Image.FORMAT_RH)
+	var img: Image
+	var ln: Array = map.def["tide"].get("line", [])
+	if ln.is_empty():
+		img = Image.create_from_data(w, h, false, Image.FORMAT_RF, s.to_byte_array())
+		img.convert(Image.FORMAT_RH)
+	else:                                # an open beach: how far it is to the land, for the breakers (shore.gd)
+		var two := PackedFloat32Array()
+		two.resize(w * h * 2)
+		var side := String(map.def.get("shore", "s"))
+		for y in h:
+			for x in w:
+				two[(y * w + x) * 2] = s[y * w + x]
+				two[(y * w + x) * 2 + 1] = {"n": h - 1 - y, "s": y, "w": w - 1 - x, "e": x}[side] - float(ln[x if side == "n" or side == "s" else y])
+		img = Image.create_from_data(w, h, false, Image.FORMAT_RGF, two.to_byte_array())
+		img.convert(Image.FORMAT_RGH)
 	_mat = DB.water_mat("", "tide", "tide")
 	_mat.set_shader_parameter("bed_tex", ImageTexture.create_from_image(img))
 	_mat.set_shader_parameter("size", Vector2(w, h))
@@ -198,6 +211,8 @@ func _process(dt: float) -> void:
 	tick()
 
 func tick() -> void:
+	if map.def.has("surf"):                 # an open beach has breakers, and the wind decides how many
+		_mat.set_shader_parameter("surf", float(map.def["surf"]) * float({"storm": 1.7, "rain": 1.15, "fog": 0.7}.get(String(G.state.get("weather", "")), 1.0)))
 	## Twice a second, and at once after hours that were slept or waited away.
 	if busy or _still: return
 	set_level(Tide.level(now() + (map._clock if not map.in_combat else 0.0)))

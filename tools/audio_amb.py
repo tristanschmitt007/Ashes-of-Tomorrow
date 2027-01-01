@@ -109,6 +109,29 @@ def snow_wind():
     T = Track(44, 59); T.layer(T.noise(60, 320, .6), .09*T.lfo(3, .45, 1), .2); gust(T, 240, 800, 4, .07); T.layer(T.noise(2500, 8000, .7), .010*T.lfo(5, .3, 1), .2)
     for f, k in [(380, 4), (560, 6)]: T.layer(T.noise(f*.97, f*1.03), .035*(T.lfo(k)*T.lfo(k+3))**2, .6)
     return fin(T, -26, rt=2.4, dark=2600)
-ALL = dict(rain_light=rain_light, rain_heavy=rain_heavy, rain_roof=rain_roof, sandstorm=sandstorm, snow_wind=snow_wind, wind=wind, bunker_hum=bunker_hum, cave_drips=cave_drips, town_day=town_day, night=night, geiger_storm=geiger_storm, machinery=machinery, radio_static=radio_static)
+def sea():
+    """an open beach: seven breakers in a minute, each comes in, falls over, and runs back through the shells"""
+    T = Track(56, 61); r = T.rng; T.layer(T.noise(45, 260, .5), .045*T.lfo(4, .6, 1), .15); T.layer(T.noise(300, 1500, .6), .016*T.lfo(5, .5, 1), .2); gust(T, 300, 1100, 3, .018)
+    at = np.arange(8)*7.0+r.uniform(-.9, .9, 8)
+    for i, t in enumerate(at):
+        k = r.uniform(.65, 1.25); p = r.uniform(-.35, .35); n = secs(7.5); u = tt(n); w = r.standard_normal(n)
+        swell = np.clip(u/2.6, 0, 1)**2*np.clip((3.6-u)/.9, 0, 1)                                                     # it gathers itself
+        fall = np.clip((u-2.5)/.30, 0, 1)*np.exp(-np.clip(u-2.8, 0, None)/.85)                                         # and falls over
+        run = np.clip((u-2.9)/.8, 0, 1)*np.exp(-np.clip(u-3.7, 0, None)/1.25)*np.clip((7.5-u)/1.5, 0, 1)               # foam, up the sand
+        rough = .7+.5*np.clip(smooth_rand(r, n, 22), 0, 2)
+        y = lp(w, 420)*swell*1.3+bp(w, 90, 1500)*fall*1.9*rough+bp(r.standard_normal(n), 1100, 7800)*(fall*1.5+run*1.25)*rough
+        T.add(y, t, .105*k, p, .25)
+        m = secs(2.6); q = bp(r.standard_normal(m), 2600, 8200)*np.clip(smooth_rand(r, m, 60), 0, 3)*np.hanning(m)      # shells, going back with the water
+        T.add(q, t+5.4, .020*k, -p, .2)
+    return fin(T, -23, rt=1.5, wet=.3, low=36, dark=7500)
+def hull():
+    """inside the Blackwater: a flywheel with an anvil on it, a dynamo, plates that work, water that stands"""
+    T = Track(48, 67); r = T.rng; T.layer(T.cloud([(50*k, a, .03) for k, a in [(1, 1), (2, .6), (3, .3), (4, .2), (6, .1)]]), .060, .1); T.layer(T.noise(60, 300, .5), .035*T.lfo(5, .6, 1), .3)
+    for i in range(20):
+        t = i*2.4; T.add(boom(r, 74, 36, 1.3, .12), t, .17, 0, .5); T.add(clank(r, 128+3*(i % 3), 1.1, 2.2), t+.03, .030, .15, 1.)
+    for t in rnd(T, 9): T.add(lp(scrape(r, r.uniform(.8, 1.9), r.uniform(170, 420)), 1400), t, .030, r.uniform(-.9, .9), 1.4)
+    for t in rnd(T, 16): T.add(drip(r, r.uniform(500, 1500), .2), t, r.uniform(.01, .03), r.uniform(-1, 1), 1.5)
+    return fin(T, -25, rt=2.6, wet=.7, dark=2400, size=2)
+ALL = dict(sea=sea, hull=hull, rain_light=rain_light, rain_heavy=rain_heavy, rain_roof=rain_roof, sandstorm=sandstorm, snow_wind=snow_wind, wind=wind, bunker_hum=bunker_hum, cave_drips=cave_drips, town_day=town_day, night=night, geiger_storm=geiger_storm, machinery=machinery, radio_static=radio_static)
 if __name__ == '__main__':
     for k in sys.argv[1:] or ALL: save('amb', k, ALL[k](), 4)

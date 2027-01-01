@@ -1,0 +1,191 @@
+{
+ "bp_bottles": {
+  "name": "Seven Bottles",
+  "cat": "side",
+  "giver": "Ruta Behm",
+  "loc": "platform_nordstern",
+  "pay": "to have been asked",
+  "desc": "Somebody is throwing letters into the sea, and the sea delivers them, one to a beach.",
+  "stages": {
+   "10": {
+    "log": "On a beach lay a bottle with a letter in it, from Ruta Behm, who keeps the flare burning on the Platform Nordstern. She needs a wick, onions, a spanner and news. She had 147 bottles, she writes. There must be more of them along the coast: a click on the sea on the world map leads to the beach, and it's a different beach every few miles.",
+    "obj": "Look for more bottles on the beaches along the coast",
+    "count": [
+     {
+      "flag": "bp_n",
+      "n": 7,
+      "text": "Letters read"
+     }
+    ],
+    "xp": 40
+   },
+   "100": {
+    "log": "The seventh letter was the last one. Something lives in the third leg of the Platform Nordstern, it can do voices, and it's only the light of the flare that keeps it there. Ruta Behm is sixty-one and alone with the valve. She doesn't need the onions, she writes. She'd just like to have been asked. I know where the platform is now.",
+    "done": true,
+    "xp": 220
+   }
+  }
+ },
+ "sh_six": {
+  "name": "After Six",
+  "cat": "side",
+  "giver": "Detlef",
+  "loc": "strand_seven",
+  "pay": "a pair of field glasses",
+  "desc": "The last guest on Strand Seven is still in the water. The lifeguard can't close until he's out.",
+  "stages": {
+   "10": {
+    "log": "Detlef is the lifeguard on Strand Seven. On 14 August 2167, at ten to six, a man with a blue cap swam out. Detlef should have whistled, and didn't. He's been waiting for thirty years, because one can't close the tower as long as there's somebody in the water. At the very bottom of the low tide a last bank comes up, straight out from the tower and a little to the left. Detlef can't leave his post. I can.",
+    "obj": "At low water, look at the last bank in front of Strand Seven",
+    "mark": [
+     {
+      "prop": "sh_bather",
+      "on": "s_strand_seven"
+     }
+    ],
+    "xp": 30
+   },
+   "20": {
+    "log": "He lay on the last bank, with the cap still on, and he was facing the land. Detlef is waiting at the foot of the tower. He saw me wave.",
+    "obj": "Bring Detlef the blue cap",
+    "mark": [
+     {
+      "actor": "sh_detlef",
+      "on": "s_strand_seven"
+     }
+    ],
+    "xp": 60
+   },
+   "100": {
+    "log": "I told Detlef that the man had nearly got back. He wrote it into the log, *out of water*, with the time, and took down the flag. He has gone off over the dune, to see how long it goes on.",
+    "done": true,
+    "xp": 260
+   },
+   "105": {
+    "log": "I told Detlef that the man had probably got out at Strand Eight and never come for his shoes. I'm not sure that he believed it. But he laughed, and wrote it in, and closed the beach.",
+    "done": true,
+    "xp": 260
+   }
+  }
+ },
+ "sh_ships": {
+  "name": "Ships Passed Tonight",
+  "cat": "side",
+  "giver": "LT-3",
+  "loc": "red_sand_light",
+  "pay": "a clear conscience, or a full lamp",
+  "desc": "A lamp that has burnt for a hundred and twenty-three years, an attendant who counts the ships, and somebody who sends thank-you cards.",
+  "stages": {
+   "10": {
+    "log": "LT-3 has kept the lamp of Red Sand Light burning since 2073. Six ships have steered by it in that time, exactly as the chart says, and all six ran aground. It can't find its mistake. Somebody brings it twelve drums of oil each month, with a card.",
+    "obj": "Look at the chart in the lamp room, and at the slip of paper in the oil store",
+    "mark": [
+     {
+      "actor": "sh_lt3",
+      "on": "red_light_in"
+     },
+     {
+      "prop": "sh_note",
+      "on": "red_light_in"
+     }
+    ],
+    "xp": 30
+   },
+   "20": {
+    "log": "The Red Sand has wandered since 2073, and the light hasn't. It leads everybody who trusts it right up onto the bank. And those who bring the oil know that.",
+    "obj": "Decide whether LT-3 should be told",
+    "mark": [
+     {
+      "actor": "sh_lt3",
+      "on": "red_light_in"
+     }
+    ],
+    "xp": 60
+   },
+   "30": {
+    "log": "LT-3 knows now. It can put out the lamp. Or the red glass could be turned over the bank, so that the light tells the truth: that takes somebody who understands such things (engineering or science 45), or the Tide Tables of Tjark Ommen from Wrackhafen. Or else it goes on as before.",
+    "obj": "Decide with LT-3 what the lamp of Red Sand should say",
+    "mark": [
+     {
+      "actor": "sh_lt3",
+      "on": "red_light_in"
+     }
+    ]
+   },
+   "100": {
+    "log": "We turned the red glass. Red over the bank, white where it's deep: for the first time in a hundred years the light tells the truth. LT-3 has sent the oil suppliers a card.",
+    "done": true,
+    "xp": 300
+   },
+   "110": {
+    "log": "LT-3 has put out the lamp. *Ships passed tonight: unknown.* That's a better number than nought, it says. It has discovered the stars.",
+    "done": true,
+    "xp": 240
+   },
+   "120": {
+    "log": "I told LT-3 to go on as before. The lamp burns. The card stands in its frame. On the beach the carts are waiting.",
+    "done": true,
+    "xp": 90
+   }
+  }
+ },
+ "bw_nine": {
+  "name": "Nine Days to Port",
+  "cat": "side",
+  "giver": "Juno Reet",
+  "loc": "blackwater",
+  "pay": "land",
+  "desc": "Forty-one people live in a tanker on the beach. They believe that they're still at sea, and that it's nine days to port.",
+  "stages": {
+   "10": {
+    "log": "Juno Reet, engineer of the Blackwater, has found dry sand in the bilge. Everybody aboard believes that they're in the middle of the Atlantic, nine days from port, as their grandparents did. Somebody must know the truth and be keeping the ship shut. Juno suspects the mate, Isko Farr, and the captain. And in tank three, where everything they eat is grown, salt water's coming through a seam.",
+    "obj": "Talk to Captain Vane on the bridge about the sand in the bilge",
+    "mark": [
+     {
+      "actor": "bw_edda",
+      "on": "blackwater_in"
+     },
+     {
+      "actor": "bw_farr",
+      "on": "blackwater_in"
+     }
+    ],
+    "xp": 50
+   },
+   "20": {
+    "log": "The captain's great-grandfather ran aground in 2074, in the night, while warm snow was falling. He welded up every hatch and said: nine days to port. He had meant to tell them on the tenth day. Edda Vane has inherited the coat and the sentence. She could tell them that they've arrived; perhaps it would help if she knew that one of the small ones really wants it. The seam in tank three could be welded, with three pieces of scrap metal, and nobody would need to know. Or somebody breaks open the loading port.",
+    "obj": "Decide: persuade the captain, weld the seam in tank three, or break open the loading port",
+    "mark": [
+     {
+      "actor": "bw_edda",
+      "on": "blackwater_in"
+     },
+     {
+      "prop": "bw_crack",
+      "on": "blackwater_in"
+     },
+     {
+      "prop": "bw_port",
+      "on": "blackwater_in"
+     }
+    ],
+    "xp": 70
+   },
+   "100": {
+    "log": "\"This is the captain. Land.\" Then somebody switched off the Noise, and they cut open the port and went out, Wren first. The Blackwater has arrived.",
+    "done": true,
+    "xp": 420
+   },
+   "110": {
+    "log": "The seam's been welded. It'll hold for thirty years. Aboard the Blackwater all's well. It's nine days to port.",
+    "done": true,
+    "xp": 260
+   },
+   "120": {
+    "log": "I broke open the loading port without asking anybody. Some of them walked out as if they'd only been waiting for it. Some of them stand at the edge of the shadow and say that it's rough outside. The captain has taken off the coat.",
+    "done": true,
+    "xp": 260
+   }
+  }
+ }
+}

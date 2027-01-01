@@ -1,0 +1,2636 @@
+{
+ "sh_comber": {
+  "name": "Beachcomber",
+  "portrait": "m_old",
+  "start": [
+   {
+    "if": "flag('sh_comber')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "He goes on raking until he's finished his metre. Then he looks at your feet.\n\n\"Two of them,\" he says. \"That's rare. Mostly I only get the one.\" He points along the tide line with the handle. \"Everything that's ever been lost comes along here sooner or later. I've found a piano. I've found a door, with the key in it, locked.\"",
+    "options": [
+     {
+      "text": "What have you got?",
+      "to": "hub",
+      "any": true,
+      "do": [
+       "barter('sh_comber')"
+      ]
+     },
+     {
+      "text": "Anything I should know about this coast?",
+      "to": "coast",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('sh_comber')"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "num('bp_n') > 0 and num('bp_n') < 7",
+      "text": "\"Bottles,\" he says, before you've asked. \"Green ones, with wax. I leave those. They're addressed.\""
+     },
+     {
+      "text": "\"Left shoe?\" he says hopefully."
+     }
+    ],
+    "options": [
+     {
+      "text": "What have you got?",
+      "to": "hub",
+      "any": true,
+      "do": [
+       "barter('sh_comber')"
+      ]
+     },
+     {
+      "text": "Addressed to whom?",
+      "to": "bottles",
+      "any": true,
+      "if": "num('bp_n') > 0 and num('bp_n') < 7"
+     },
+     {
+      "text": "Anything I should know about this coast?",
+      "to": "coast",
+      "any": true
+     },
+     {
+      "text": "Heard anything?",
+      "to": "rum",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "bottles": {
+    "text": "\"*To whoever walks on beaches.* Well, that's me, I thought, and I opened one. And then I put it back in.\" He rakes a bit. \"I'm not good with letters where somebody wants something. I'd have had to go there. I know what's there, I've found its teeth.\n\nThere's hardly a beach without one. She must've had the whole cellar to herself.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "coast": {
+    "text": "\"Twice a day the sea goes out for a walk, and then she comes home. You don't want to be standing in the hall.\" He counts on his fingers. \"If the bell goes, turn round. If you're too late, get up something: any ship with a ladder will do. And where the water never quite goes, out in the gully, there's long white things that hold very still. They don't see you. They *listen*.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "rum": {
+    "text": "{rumour}",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "rumour()"
+    ]
+   }
+  }
+ },
+ "sh_hermit": {
+  "name": "Somebody",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "flag('sh_hermit')",
+    "to": "again"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"It's taken,\" says the woman on the bunk. And then, when you don't do anything: \"You can sit. Not there. That's his.\"\n\nThere's nobody else here. She has laid two places.",
+    "options": [
+     {
+      "text": "Whose?",
+      "to": "whose",
+      "any": true
+     },
+     {
+      "text": "How long have you lived here?",
+      "to": "long",
+      "any": true
+     },
+     {
+      "text": "[Leave her in peace.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('sh_hermit')"
+    ]
+   },
+   "whose": {
+    "text": "\"The captain's. He was here when I moved in.\" She nods at the corner. It's been swept there. \"I've read his book. Somebody had to. So I know him better than most wives do, and he's never any trouble.\"",
+    "options": [
+     {
+      "text": "How long have you lived here?",
+      "to": "long",
+      "any": true
+     },
+     {
+      "text": "[Leave them in peace.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "long": {
+    "text": "\"Three ships. They break up, after a while, and then I look for the next. This coast's very good for ships.\" She pours something out of a kettle into the captain's cup, thinks about it, and pushes it over to you. \"He's not thirsty. It's only nettles.\"",
+    "options": [
+     {
+      "text": "[Drink it.]",
+      "to": "drink",
+      "any": true
+     },
+     {
+      "text": "[Leave them in peace.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "drink": {
+    "text": "It's only nettles. It's very good.\n\n\"{rumour}\" says the woman, as if somebody had asked. \"Well. That's what he says.\"",
+    "options": [
+     {
+      "text": "[Say thank you, to both of them.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "heal(8)",
+     "quench(20)",
+     "rumour()"
+    ]
+   },
+   "again": {
+    "text": "\"Still taken,\" she says. But she takes the spike down.",
+    "options": [
+     {
+      "text": "[Sit for a while.]",
+      "to": "drink",
+      "any": true,
+      "if": "not flag('sh_herm_tea')",
+      "do": [
+       "set_flag('sh_herm_tea')"
+      ]
+     },
+     {
+      "text": "[Leave her in peace.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "sh_mine": {
+  "name": "Sea mine",
+  "portrait": "",
+  "start": [
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "As high as your chest, and it has horns. Some of them have been bent by eighty winters of being rolled up a beach. Inside it there's glass, and the glass is whole, or you wouldn't be standing here.",
+    "options": [
+     {
+      "text": "[Unscrew the plate, very slowly.]",
+      "to": "open",
+      "any": true,
+      "skill": [
+       "explosives",
+       45
+      ],
+      "fail": "tick"
+     },
+     {
+      "text": "[Scrape round the plate with a knife, listening.]",
+      "to": "open",
+      "any": true,
+      "if": "skill('engineering') >= 60 or skill('explosives') >= 60"
+     },
+     {
+      "text": "[Walk away backwards.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "open": {
+    "text": "The plate comes off with a sigh. Somebody filled this in by hand, in clean overalls, and laid a piece of waxed paper on top so that the powder would stay dry, and it has. Under the paper, for no reason at all, there's a pressed flower.",
+    "options": [
+     {
+      "text": "[Take out what can be used.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('dynamite', 2)",
+     "give('wire', 1)",
+     "give('scrap_metal', 3)",
+     "xp(60)",
+     "shore('gone')"
+    ]
+   },
+   "tick": {
+    "text": "The plate turns a quarter, and something behind it says *tick*.\n\nIt's very polite, as a sound. It leaves you about as long as you need to think about running.",
+    "options": [
+     {
+      "text": "[Run.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "shore('boom')"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "bp_bottle": {
+  "name": "A bottle",
+  "portrait": "",
+  "start": [
+   {
+    "if": "int(num('bp_n')) == 0",
+    "to": "l1"
+   },
+   {
+    "if": "int(num('bp_n')) == 1",
+    "to": "l2"
+   },
+   {
+    "if": "int(num('bp_n')) == 2",
+    "to": "l3"
+   },
+   {
+    "if": "int(num('bp_n')) == 3",
+    "to": "l4"
+   },
+   {
+    "if": "int(num('bp_n')) == 4",
+    "to": "l5"
+   },
+   {
+    "if": "int(num('bp_n')) == 5",
+    "to": "l6"
+   },
+   {
+    "if": "int(num('bp_n')) == 6",
+    "to": "l7"
+   },
+   {
+    "to": "none"
+   }
+  ],
+  "nodes": {
+   "l1": {
+    "text": "The cork comes out with a small breath of somebody else's air. The paper has been rolled very tightly. It's the back of a duty roster, and the handwriting slopes, all in the same direction, as if the table did.\n\n*To whoever walks on beaches.*\n\n*I am well. I keep the flare on the Platform Nordstern. You will have seen it at night: it's the star that's in the wrong place.*\n\n*I need: one wick, two metres. Onions. A spanner, 32. News, any, it may be old.*\n\n*Come by boat and not on foot.*\n\n*R. Behm*\n\n*P.S. There are 147 bottles here. If I send off one a week, somebody would have to be very unlucky not to get any.*",
+    "options": [
+     {
+      "text": "[Keep it.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "add_num('bp_n', 1)",
+       "give('bottle_empty', 1)",
+       "shore('gone')",
+       "quest_set('bp_bottles', 10)"
+      ]
+     }
+    ]
+   },
+   "l2": {
+    "text": "The same wax, the same slope.\n\n*To whoever walks on beaches.*\n\n*No onions yet. I'm not complaining. I've thought about it: perhaps you've written back long ago and thrown it in, and it has gone to Denmark.*\n\n*I've started to talk to the flare. It's the only thing here that moves when I come into the room. It doesn't say much, but it leans towards you when you do.*\n\n*The spanner is for a valve. It isn't urgent. It's only that it ought to be done before winter.*\n\n*R. Behm*",
+    "options": [
+     {
+      "text": "[Put it with the others.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "add_num('bp_n', 1)",
+       "give('bottle_empty', 1)",
+       "shore('gone')"
+      ]
+     }
+    ]
+   },
+   "l3": {
+    "text": "You know the hand by now.\n\n*I've counted the bottles. A hundred and forty. I should like to say that I haven't drunk them all. They were here. The crew of '81 had good taste and no time.*\n\n*So that you can picture it: a table on four legs, and somebody has kicked it. Three of the legs stand on the sand at low water. I live at the high end. At night I go round once with the lamp and say good night to the legs. One gets like that.*\n\n*I mention it because of what I've got to tell you next.*\n\n*R. B.*",
+    "options": [
+     {
+      "text": "[Put it with the others.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "add_num('bp_n', 1)",
+       "give('bottle_empty', 1)",
+       "shore('gone')"
+      ]
+     }
+    ]
+   },
+   "l4": {
+    "text": "It hasn't been rolled as carefully as the others.\n\n*Three knocks. From inside leg three.*\n\n*Then a pause, the way one does, to hear whether somebody's coming to the door.*\n\n*There is nobody in leg three. It's been full of water since '81.*\n\n*I've written this down with the time (ten past two), so that it's been written down.*\n\n*R. B.*",
+    "options": [
+     {
+      "text": "[Put it with the others.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "add_num('bp_n', 1)",
+       "give('bottle_empty', 1)",
+       "shore('gone')"
+      ]
+     }
+    ]
+   },
+   "l5": {
+    "text": "Half a sheet. It's been torn off.\n\n*I knocked back.*\n\n*That was a mistake.*",
+    "options": [
+     {
+      "text": "[Put it with the others.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "add_num('bp_n', 1)",
+       "give('bottle_empty', 1)",
+       "shore('gone')"
+      ]
+     }
+    ]
+   },
+   "l6": {
+    "text": "The writing's firm again. Someone has made up her mind to be sensible.\n\n*If you come after all, and haven't got a boat: at low water one can walk it. There's an hour in it, and no more. Take leg one. It has the good ladder.*\n\n*Leave the third one alone, whoever it sounds like. It's become very good at it. On Tuesday it was the cook, and him I never liked. On Thursday it was my mother, and she wanted to know if I was warm enough.*\n\n*I said: yes, thank you. One's been brought up.*\n\n*R. B.*",
+    "options": [
+     {
+      "text": "[Put it with the others.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "add_num('bp_n', 1)",
+       "give('bottle_empty', 1)",
+       "shore('gone')"
+      ]
+     }
+    ]
+   },
+   "l7": {
+    "text": "This one's been written slowly, on good paper.\n\n*This is the last bottle. Either I've miscounted or somebody's been helping himself.*\n\n*So, in order. They don't like the light. As long as the flare burns they stay down there. The flare wants a hand on the valve every nine hours, and that's the valve with the 32. I'm sixty-one, and it's been a long autumn. When it goes out they'll come up, and when they've been up here and found that there's nobody left, they'll go where the next light is. That's you. That's all of you, along the whole coast.*\n\n*I don't want to frighten anybody. I don't even need the onions.*\n\n*I'd just like to have been asked.*\n\n*Ruta Behm*\n*Keeper of the flare*",
+    "options": [
+     {
+      "text": "[Put it with the others.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "add_num('bp_n', 1)",
+       "give('bottle_empty', 1)",
+       "shore('gone')",
+       "quest_set('bp_bottles', 100)",
+       "discover('platform_nordstern')"
+      ]
+     }
+    ]
+   },
+   "none": {
+    "text": "It's empty. Somebody has drunk to your health, or to his own.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "sh_detlef": {
+  "name": "Detlef",
+  "portrait": "m_old",
+  "start": [
+   {
+    "if": "quest('sh_six') >= 10",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"After six nobody bathes,\" says the man at the foot of the tower. He hasn't turned his head. \"It's on the board. If you were thinking of it.\"",
+    "options": [
+     {
+      "text": "I wasn't.",
+      "to": "who",
+      "any": true
+     },
+     {
+      "text": "Who are you looking for?",
+      "to": "who",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "who": {
+    "text": "\"There's still one in,\" he says.\n\nHe holds out a book to you without looking: LOG, TOWER 7. Every day has a line. *18:00, one still in. 18:00, one still in.* You leaf back. It's a thick book, and there are others like it under the chair.\n\n\"Ten to six,\" says Detlef. \"Blue cap, good stroke, straight out. I should've whistled. I had it in my mouth. And there was a girl with an ice cream, and I thought: let him have his ten minutes. The fourteenth of August.\"",
+    "options": [
+     {
+      "text": "Which year?",
+      "to": "year",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('sh_six', 10)"
+    ]
+   },
+   "year": {
+    "text": "\"Sixty-seven,\" says Detlef.\n\nThirty years. The sea comes in a hand's breadth, and goes out again.\n\n\"I can't leave as long as there's one in. That's the first thing they teach you. You close the tower when the last one's out of the water. Not before.\" He rubs his eyes, one at a time. \"His shoes are under the bench. I air them.\"",
+    "options": [
+     {
+      "text": "Have you looked out there?",
+      "to": "look",
+      "any": true
+     },
+     {
+      "text": "He isn't coming back, Detlef.",
+      "to": "not",
+      "any": true
+     }
+    ]
+   },
+   "not": {
+    "text": "\"That's what it says *there*,\" says Detlef, and taps on the book, on the empty column on the right: OUT OF WATER. \"That's where that'd go, if it were so. I can't write anything in there that I haven't seen. What would it be worth, then?\"",
+    "options": [
+     {
+      "text": "Have you looked out there?",
+      "to": "look",
+      "any": true
+     },
+     {
+      "text": "[Leave him.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "look": {
+    "text": "\"I can't leave the tower. Article two.\" For a moment he does look at you. His eyes are very pale, from all that water. \"When it's right out, at the bottom of the low, there's a bank, straight on from the tower and a bit to the left. It only comes up for an hour. Things lie there. I've never been able to make them out from here.\n\n*You* haven't got a tower.\"",
+    "options": [
+     {
+      "text": "I'll have a look.",
+      "to": "go",
+      "any": true
+     },
+     {
+      "text": "[Leave him.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "go": {
+    "text": "\"When the bell goes you turn round,\" says Detlef. \"I'm watching you. I've got a whistle.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "has_item('sh_cap')",
+      "text": "\"Well?\" says Detlef. He's seen you come back; he's seen you the whole way. He hasn't seen what you've got in your hand."
+     },
+     {
+      "text": "\"One still in,\" says Detlef."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Show him the blue cap.]",
+      "to": "cap",
+      "any": true,
+      "if": "has_item('sh_cap') and quest('sh_six') < 100"
+     },
+     {
+      "text": "Have you looked out there?",
+      "to": "look",
+      "any": true,
+      "if": "not has_item('sh_cap')"
+     },
+     {
+      "text": "There was something in his shoes.",
+      "to": "ring",
+      "any": true,
+      "if": "flag('sh_ring') and not flag('sh_ring_told')"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ring": {
+    "text": "\"The list,\" says Detlef. \"I know it by heart. *Back at six. Order me the plaice.* I did. I went over to the kitchen and ordered it. They kept it warm until ten.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('sh_ring_told')"
+    ]
+   },
+   "cap": {
+    "text": "He takes it from you with both hands. The rubber has gone hard, and it has kept its shape, and the shape is that of a head.\n\nDetlef looks at the sea. He looks at the cap. Quite a long time goes by, and one wave.",
+    "options": [
+     {
+      "text": "He was on the last bank. He'd nearly got back.",
+      "to": "truth",
+      "any": true
+     },
+     {
+      "text": "It was lying there on its own. Perhaps he got out further down.",
+      "to": "lie",
+      "any": true,
+      "skill": [
+       "persuasion",
+       50
+      ],
+      "fail": "seen"
+     },
+     {
+      "text": "[Say nothing.]",
+      "to": "truth",
+      "any": true
+     }
+    ]
+   },
+   "truth": {
+    "text": "\"Nearly,\" says Detlef. \"On the way back.\" It seems to matter to him. \"So he'd turned round. He'd have been out by six, then. He'd have been *punctual*.\"\n\nHe takes the pencil from behind his ear, and opens the book, and finds the line. He needs both hands for it. *18:00, one still in*; and on the right, in the empty column: **Out of water.** He thinks about the time. Then he looks at the sun and writes down what it is.",
+    "options": [
+     {
+      "text": "[Wait till he's finished.]",
+      "to": "close",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('sh_cap', 1)",
+     "quest_set('sh_six', 100)",
+     "deed('honour', 2)"
+    ]
+   },
+   "seen": {
+    "text": "\"No,\" says Detlef, quite kindly. \"You've got sand on your knees. One doesn't kneel down for a cap.\"",
+    "options": [
+     {
+      "text": "He was on the last bank. He'd nearly got back.",
+      "to": "truth",
+      "any": true
+     }
+    ]
+   },
+   "lie": {
+    "text": "\"Further down,\" says Detlef slowly. \"At Strand Eight. There's a path up, there. He'll have... And then barefoot, all the way to the hotel!\" And he begins to laugh. He's got a laugh that hasn't been used for thirty years, and it starts with a cough. \"And never came for his shoes! Thirty *years* I've been airing them!\"\n\nHe writes it in, with a flourish: **Out of water, Strand 8. Shoes not collected.**\n\nWhen he looks up, he looks at you, for rather a long time. \"That's how I'll write it,\" he says. \"Thank you.\"",
+    "options": [
+     {
+      "text": "[Wait till he's finished.]",
+      "to": "close",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('sh_cap', 1)",
+     "quest_set('sh_six', 105)",
+     "deed('mercy', 2)"
+    ]
+   },
+   "close": {
+    "text": "Then he takes down the flag. He folds it. He goes up the ladder and turns the chair round, with its back to the water, and comes down again, and all at once he doesn't know what to do with his eyes.\n\n\"I've never seen that,\" says Detlef. He's looking at the dunes. \"That's nice, there. Does it go on for long?\"\n\nHe puts the glasses into your hand, strap and all, warm from his neck. \"Article nine. At the end of duty the equipment is to be handed over.\"",
+    "options": [
+     {
+      "text": "It goes on for a long time. Have a look at it.",
+      "to": "bye",
+      "any": true
+     },
+     {
+      "text": "[Shake his hand.]",
+      "to": "bye",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('sh_glasses', 1)",
+     "give('canned_fish', 2)",
+     "set_flag('sh_closed')"
+    ]
+   },
+   "bye": {
+    "text": "He goes off over the dune in his red shorts. At the top he stops, turns round, and blows his whistle, once, long, for nobody.\n\nThen the beach is closed.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "remove_actor('sh_detlef')"
+    ]
+   }
+  }
+ },
+ "sh_shoes": {
+  "name": "A pair of shoes",
+  "portrait": "",
+  "start": [
+   {
+    "if": "quest_done('sh_six')",
+    "to": "after"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "Brown, size 43, polished. They've been polished every day for thirty years; you could shave in them. In the right one there's a slip of paper.",
+    "options": [
+     {
+      "text": "[Read it.]",
+      "to": "read",
+      "any": true
+     },
+     {
+      "text": "[Leave them.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "read": {
+    "text": "*Back at six. Order me the plaice. And a beer for the lad in the tower, he looks as if he's being boiled.*",
+    "options": [
+     {
+      "text": "[Put it back.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('sh_ring')"
+    ]
+   },
+   "after": {
+    "text": "They're still standing there, side by side. But they've stopped waiting. It's hard to say how one can see that.",
+    "options": [
+     {
+      "text": "[Leave them.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "sh_bather": {
+  "name": "Something white",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('sh_bather')",
+    "to": "after"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "It's the last bank. Behind it there's only more of it, all the way.\n\nHe's lying on his side, like somebody asleep, and the sand has tucked him in. There isn't much. But the cap's still on, blue, with a chin strap. He's facing the land. He'd turned round.",
+    "options": [
+     {
+      "text": "[Take the cap. Cover the rest with sand.]",
+      "to": "cover",
+      "any": true
+     },
+     {
+      "text": "[Leave him.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "cover": {
+    "text": "It doesn't take long. The sea will take it off again, and put it back, twice a day. From here you can see the tower quite clearly, and a red dot at the foot of it. It waves.",
+    "options": [
+     {
+      "text": "[Wave back.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('sh_cap', 1)",
+     "set_flag('sh_bather')",
+     "only(quest('sh_six') == 10, \"quest_set('sh_six', 20)\")",
+     "karma_add(2)"
+    ]
+   },
+   "after": {
+    "text": "A bit of sand that's higher than the rest.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "sh_lt3": {
+  "name": "LT-3",
+  "portrait": "brass",
+  "start": [
+   {
+    "if": "quest('sh_ships') == 110",
+    "to": "dark"
+   },
+   {
+    "if": "quest('sh_ships') == 100",
+    "to": "red"
+   },
+   {
+    "if": "quest('sh_ships') == 120",
+    "to": "kept"
+   },
+   {
+    "if": "quest('sh_ships') >= 10",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Forty-five thousand and nine,\" says the robot. It puts down the pencil, and turns, and its whole front lights up a little. \"A visitor. You've wiped your feet. I heard. Welcome to Red Sand Light. LT-3, attendant. The head keeper's out.\"\n\nHe's been out since October 2073.",
+    "options": [
+     {
+      "text": "What are you counting?",
+      "to": "count",
+      "any": true
+     },
+     {
+      "text": "Who brings you the oil?",
+      "to": "oil",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "count": {
+    "text": "\"Nights. And ships.\" It shows you the book, page after page of noughts, as neat as buttons. \"It's been rather quiet. But one doesn't burn a lamp because there are ships. One burns it *so that* there can be.\"\n\nThe pencil taps, very lightly, on a 1. \"Only I don't understand these. Six times in all these years somebody came in from the sea and steered by my lamp. They steered beautifully. Straight down the white sector, just as the chart says. And then they were on the sand. I've gone through it again every night. I can't find the mistake.\"",
+    "options": [
+     {
+      "text": "[Look at the chart.]",
+      "to": "chart",
+      "any": true
+     },
+     {
+      "text": "Who brings you the oil?",
+      "to": "oil",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(quest('sh_ships') == 0, \"quest_set('sh_ships', 10)\")"
+    ]
+   },
+   "oil": {
+    "text": "\"Somebody very kind. It's always there on the first of the month, twelve drums. With a card.\" It leans forward a little. \"*Thank you,* it says. I've kept them all. In forty-five thousand nights nobody else has ever written to me.\"",
+    "options": [
+     {
+      "text": "[Say what you think of that.]",
+      "to": "think",
+      "any": true,
+      "if": "flag('sh_note') or flag('sh_chart')"
+     },
+     {
+      "text": "What are you counting?",
+      "to": "count",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "chart": {
+    "text": "It's chart number 89, corrected to October 2073. The Red Sand lies two miles north of the light, and the channel leads in right beside it, deep and clean.\n\nYou came over on foot. The Red Sand's under the window. It has walked, as sandbanks do, a few metres each winter, and the light has stood still, and shone, and shown everybody exactly where the water used to be.",
+    "options": [
+     {
+      "text": "[Say it.]",
+      "to": "tell",
+      "any": true
+     },
+     {
+      "text": "[Say nothing yet.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('sh_chart')",
+     "only(quest('sh_ships') == 10, \"quest_set('sh_ships', 20)\")"
+    ]
+   },
+   "think": {
+    "text": "\"Yes?\" says LT-3.\n\nThe card's in front of it, in a little frame that it has made out of matches.",
+    "options": [
+     {
+      "text": "[Say it: they bring the oil because the ships strand.]",
+      "to": "tell",
+      "any": true
+     },
+     {
+      "text": "[Say that it's nice of them.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": "\"I've still got a little time before the wick,\" says LT-3.",
+    "options": [
+     {
+      "text": "About the six ships.",
+      "to": "chart",
+      "any": true,
+      "if": "not flag('sh_chart')"
+     },
+     {
+      "text": "LT-3. The sandbank has moved.",
+      "to": "tell",
+      "any": true,
+      "if": "flag('sh_chart')"
+     },
+     {
+      "text": "Who brings you the oil?",
+      "to": "oil",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "tell": {
+    "text": "It doesn't say anything for eleven seconds. For something like LT-3 that's a winter.\n\n\"Then it was the lamp,\" it says. \"Without the lamp they'd have been careful. They'd have felt their way in with a lead. They saw me, and thought: *ah*.\" It looks at the matches round the card. \"And the oil?\"\n\n\"They fetch what's washed up,\" it answers itself. \"In the morning. With carts. I've seen the carts. I thought they were *helping*.\"",
+    "options": [
+     {
+      "text": "Put it out, then.",
+      "to": "out",
+      "any": true
+     },
+     {
+      "text": "The lamp's good. It only says the wrong thing. Let's turn the red glass over the bank.",
+      "to": "turn",
+      "any": true,
+      "if": "skill('engineering') >= 45 or skill('science') >= 45 or has_item('wh_tide_tables')"
+     },
+     {
+      "text": "It would take somebody who knows where the sand lies today.",
+      "to": "need",
+      "any": true,
+      "if": "not (skill('engineering') >= 45 or skill('science') >= 45 or has_item('wh_tide_tables'))"
+     },
+     {
+      "text": "It isn't your fault. Go on as before.",
+      "to": "keep",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(quest('sh_ships') < 30, \"quest_set('sh_ships', 30)\")",
+     "karma_add(1)"
+    ]
+   },
+   "need": {
+    "text": "\"Measured anew,\" says LT-3. \"By somebody with tables. There's one in the town who does the tides: he used to send up a copy each New Year, until the cards came instead.\"\n\nIt looks at the flame. \"I'd wait for that. Not for long. But I'd wait.\"",
+    "options": [
+     {
+      "text": "I'll get you his tables.",
+      "to": "wait",
+      "any": true
+     },
+     {
+      "text": "Put it out, then.",
+      "to": "out",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "\"The Tide Tables,\" says LT-3. \"A small grey book. He's called Ommen. They've all been called Ommen.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "turn": {
+    "text": "You work until it gets light. The red panes come out of their slot for the first time since they were put in; LT-3 has polished them every week, just in case. You walk round the gallery with a lead line and a lantern, and call out, and it turns the glass by a finger's breadth, and another one.\n\nThen it lights the wick. Over the bank lies red, over the carts, over the dunes, over the whole of that kindly coast. And far out, where it's deep, there's one thin strip of white.",
+    "options": [
+     {
+      "text": "[Look at it for a while.]",
+      "to": "turned",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('sh_ships', 100)",
+     "karma_add(5)",
+     "deed('mercy', 2)",
+     "pass_time(240)"
+    ]
+   },
+   "turned": {
+    "text": "\"That's *right*,\" says LT-3. It writes it down. And then, without being asked, it takes the card out of its frame, turns it over, and writes on the back of it, in its neat hand: *No further deliveries, please.*\n\n\"There's still oil for nine years. By then somebody will have come by.\" It hands you something in a leather, heavy and cold. \"The spare prism. It won't be needed. You've made me very precise.\"",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('sh_prism', 1)",
+     "discover('wreckers_cove')",
+     "rep_add('free_cities', 4)"
+    ]
+   },
+   "out": {
+    "text": "It has to look up how that's done. It takes out a small booklet, and finds the page, and the page has never been opened.\n\nIt puts a brass hat over the flame, quite gently. All over the room the glass goes on glowing for a little while, by itself. Then it doesn't.\n\n\"Ships passed tonight,\" says LT-3's voice in the dark. You can hear the pencil. \"Unknown.\" It thinks about that. \"That's a better number than nought.\"",
+    "options": [
+     {
+      "text": "[Stay a while.]",
+      "to": "outed",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('sh_ships', 110)",
+     "karma_add(3)",
+     "deed('mercy', 1)"
+    ]
+   },
+   "outed": {
+    "text": "\"Take the coffee money,\" it says after a time. \"The keepers never came back for it. And if you go past there, in the town: tell nobody. They'll see it. They've been looking this way every night.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('coin', 140)",
+     "discover('wreckers_cove')"
+    ]
+   },
+   "keep": {
+    "text": "\"As before,\" says LT-3. It sounds relieved, in a way that you don't care for.\n\nIt trims the wick. It puts the card back into its frame, and moves it a little, so that it's straight. \"Ships passed tonight,\" it says, \"nought,\" and it sounds as if it were hoping so, now.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('sh_ships', 120)",
+     "karma_add(-4)"
+    ]
+   },
+   "dark": {
+    "text": "It's sitting by the window. It has never had the time for that before.\n\n\"There are stars,\" says LT-3. \"Nobody told me. They must always have been there, behind the lamp.\"",
+    "options": [
+     {
+      "text": "[Sit with it for a while.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "pass_time(30)"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "red": {
+    "text": "\"One,\" says LT-3, before you're through the hatch. \"The night before last, at ten past three. A small one, with a brown sail. She came in as far as the red, and stopped, and I could hear them talking. And then she went round.\"\n\nIt has written it very large: **1**. And after it, in the small writing: *passed.*",
+    "options": [
+     {
+      "text": "[Read it again.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "kept": {
+    "text": "\"Nought,\" says LT-3 quickly. \"Nought. Nought. Visibility good.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "sh_note": {
+  "name": "A slip of paper",
+  "portrait": "",
+  "start": [
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "*THANK YOU. 12 DRUMS, AS EVER. KEEP HER BRIGHT, OLD FRIEND. ESPECIALLY IN FOG.*\n\nNo name. But on the back somebody's been doing sums, and has forgotten to cross them out: *1 cutter, 40 crates, 9 pr. boots, 2 rings (one stuck). By four.*",
+    "options": [
+     {
+      "text": "[Put it back.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('sh_note')"
+    ]
+   }
+  }
+ },
+ "bw_hatch": {
+  "name": "Speaking tube",
+  "portrait": "",
+  "start": [
+   {
+    "if": "quest('bw_nine') == 100",
+    "to": "open"
+   },
+   {
+    "if": "visited('blackwater_in')",
+    "to": "known"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "At the top of the ladder there's a hatch, and beside it a brass funnel with a lid. You lift the lid. Warm air comes out of it, and a smell of potatoes, and somebody humming.\n\n\"Hello?\" you say.\n\nThe humming stops. \"*Holy mother,*\" says the funnel. \"There's somebody *out* there. — MAN OVERBOARD! Man overboard, starboard side! Hold on! Can you hold on? Is there much sea?\"",
+    "options": [
+     {
+      "text": "There's no sea at all. I'm standing on a beach.",
+      "to": "beach",
+      "any": true
+     },
+     {
+      "text": "I'm holding on.",
+      "to": "hold",
+      "any": true
+     },
+     {
+      "text": "[Put the lid back.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "beach": {
+    "text": "It's quiet in the funnel for a moment.\n\n\"He says he's on a beach,\" says the voice, not to you.\n\n\"They all say that,\" says another one. \"It's the cold. Poor devil. *Keep talking to us, all right? Tell us about the beach. We're coming.*\"",
+    "options": [
+     {
+      "text": "[Tell them about the beach.]",
+      "to": "hold",
+      "any": true
+     }
+    ]
+   },
+   "hold": {
+    "text": "Bolts. Then more bolts. The hatch goes up by a hand's breadth, four arms come out of it, they feel about in the air, and catch hold of you, and pull.",
+    "options": [
+     {
+      "text": "[Let them.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('blackwater_in', 'default')"
+      ]
+     }
+    ]
+   },
+   "known": {
+    "text": "\"You again?\" says the funnel. \"How do you keep *falling in*?\"",
+    "options": [
+     {
+      "text": "I slipped.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('blackwater_in', 'default')"
+      ]
+     },
+     {
+      "text": "[Put the lid back.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "open": {
+    "text": "The hatch stands open. Somebody's hung bedding out over the rail.",
+    "options": [
+     {
+      "text": "[Climb in.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "goto_map('blackwater_in', 'default')"
+      ]
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "bw_juno": {
+  "name": "Juno Reet",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "quest('bw_nine') == 100",
+    "to": "landed"
+   },
+   {
+    "if": "quest('bw_nine') == 120",
+    "to": "broke"
+   },
+   {
+    "if": "quest('bw_nine') == 110",
+    "to": "kept"
+   },
+   {
+    "if": "quest('bw_nine') >= 10",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "She doesn't look at your face. She squats down and looks at your boots. Then she takes something off the left one, between two fingers, and holds it up against the lamp.\n\nIt's a blade of grass.\n\n\"What's that?\" asks Juno Reet, very quietly.",
+    "options": [
+     {
+      "text": "Grass.",
+      "to": "grass",
+      "any": true
+     },
+     {
+      "text": "Nothing. Seaweed.",
+      "to": "weed",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "weed": {
+    "text": "\"Seaweed's got no *root*,\" says Juno. \"I know seaweed. I clean the intakes. Or rather I don't. There's never anything in them.\"",
+    "options": [
+     {
+      "text": "It's grass.",
+      "to": "grass",
+      "any": true
+     }
+    ]
+   },
+   "grass": {
+    "text": "\"Grass,\" she says. She puts it into her breast pocket and buttons it up.\n\n\"On Tuesday I went right down into the bilge, to find out why pump two's grinding. It was full of sand. *Dry* sand, at the top. Now you tell me how one gets dry sand into a ship in the middle of the Atlantic.\" She's whispering, though the Noise is going. \"I've looked at the log. I've looked at the fuel. We've been nine days from port since my grandmother was a child. I thought, I'm bad at sums. I'm *not* bad at sums.\"",
+    "options": [
+     {
+      "text": "You aren't at sea, Juno. You're on a beach.",
+      "to": "told",
+      "any": true
+     },
+     {
+      "text": "What do you think?",
+      "to": "think",
+      "any": true
+     }
+    ]
+   },
+   "think": {
+    "text": "\"I think somebody knows,\" says Juno. \"Somebody who keeps her shut. I'd like to hear it from *them*. Not from a wet person who came in through the ceiling. Sorry.\"",
+    "options": [
+     {
+      "text": "Who keeps her shut?",
+      "to": "who",
+      "any": true
+     }
+    ]
+   },
+   "told": {
+    "text": "She nods, several times, as if she were counting something off.\n\n\"Say it again,\" she says. And then: \"No, don't. If you say it again I'll have to scream, and there are children asleep.\" She wipes her hands, each finger. \"It has to be somebody who *knows*. I want to hear it from them. And I want to know what for.\"",
+    "options": [
+     {
+      "text": "Who keeps her shut?",
+      "to": "who",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('bw_told_juno')"
+    ]
+   },
+   "who": {
+    "text": "\"Farr gets up at six and does something in here, and comes out with a red finger. The captain sleeps on the bridge and not in her cabin. And the big door up forward has been welded from the *inside*.\" She shrugs. \"And in tank three it's coming through the plates. Salt, twice a day. That's where our bread grows. So I haven't got another hundred years for finding out.\"",
+    "options": [
+     {
+      "text": "I'll ask.",
+      "to": "done10",
+      "any": true
+     },
+     {
+      "text": "This is between you lot.",
+      "to": "no",
+      "any": true
+     }
+    ]
+   },
+   "done10": {
+    "text": "\"You do that,\" says Juno. \"They can't put you in the brig. You've come from outside. You're weather.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('bw_nine', 10)"
+    ]
+   },
+   "no": {
+    "text": "\"Yes,\" she says, and she pats her breast pocket. \"Only there's nobody else who's got two sides to his boots.\"",
+    "options": [
+     {
+      "text": "All right. I'll ask.",
+      "to": "done10",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('bw_nine') == 20",
+      "text": "She looks at you and puts down the spanner. It makes no sound.\n\n\"You know,\" says Juno. \"It's all over your face.\""
+     },
+     {
+      "text": "\"Well?\" says Juno Reet."
+     }
+    ],
+    "options": [
+     {
+      "text": "It was her great-grandfather. He wanted to spare them.",
+      "to": "why",
+      "any": true,
+      "if": "quest('bw_nine') == 20"
+     },
+     {
+      "text": "How bad is tank three?",
+      "to": "tank",
+      "any": true
+     },
+     {
+      "text": "How would one get that door open?",
+      "to": "door",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "why": {
+    "text": "She listens to all of it: the night, the warm snow, the nine days. It takes as long as it takes. In between the Noise goes *dumm*, and *dumm*.\n\n\"He meant to tell them in nine days,\" says Juno. \"And then it was the tenth day, and everybody was so *cheerful*.\" She laughs, and it doesn't work. \"I'd have done it as well. That's what's so horrible. I'd have gone round with the torch myself.\"\n\n\"She ought to say it. Not I. They'd believe it if *she* said it: they'd even be pleased. But tank three won't wait till she's brave.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('bw_juno_why')"
+    ]
+   },
+   "tank": {
+    "text": "\"A seam, low down, starboard. She works, when the water lifts her. I could weld it if I'd got three good plates of scrap, and if somebody held the lamp. Then it'll hold for thirty years.\" She looks at her hands. \"And then nobody'd *need* to know anything. Everything'd go on. I've thought about that as well. Don't tell me I haven't.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('bw_tank')"
+    ]
+   },
+   "door": {
+    "text": "\"With a cutting torch, two hours. With one of those, two minutes.\" She's looking at the fire axe. \"It's a good weld, but it's old, and it was done by somebody who was crying. They're never straight.\"\n\nShe hesitates. \"At low water, please. And not at night. They've never seen *far*.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('bw_door')"
+    ]
+   },
+   "landed": {
+    "text": "She's got sand on her up to the knees. She's brought in half a pocketful, and it's lying on the bench, in front of the vice, and she's looking at it through a lens.\n\n\"They're all *different*,\" says Juno Reet. \"Every single one! Did you know that? Nobody's ever said.\" Then she takes something off the wall, wrapped in an oily rag. \"The bosun's. The first one's. It hung there for emergencies. I think that's been, now.\"",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "got",
+      "any": true,
+      "if": "not flag('bw_paid')"
+     },
+     {
+      "text": "[Leave her to her sand.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "got": {
+    "text": "\"Come by,\" says Juno. \"We'll be *here*.\" It seems to strike her as very funny.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('bw_paid')",
+     "give('bw_spike', 1)",
+     "give('coin', 80)"
+    ]
+   },
+   "broke": {
+    "text": "\"Two minutes,\" says Juno. She's sitting with her back against the dynamo. \"I told you that. I know I did.\"\n\nThe Noise is off. It's the first time that you've heard how big the ship is.\n\n\"Pell walked out as if he'd only been waiting for the bus. Mrs. Ames hasn't got out of bed since. Edda's up there and winding the chronometer.\" She shrugs. \"They'd have liked to *arrive*. That's all. One only gets to do it once.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "kept": {
+    "text": "\"It's holding,\" says Juno. She doesn't look up. \"Dry as a bone. It's the best weld I've ever done.\"\n\nShe has sewn up her breast pocket, with very small stitches.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "bw_edda": {
+  "name": "Captain Edda Vane",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "quest('bw_nine') == 100",
+    "to": "landed"
+   },
+   {
+    "if": "quest('bw_nine') == 120",
+    "to": "broke"
+   },
+   {
+    "if": "quest('bw_nine') == 110",
+    "to": "kept"
+   },
+   {
+    "if": "quest('bw_nine') == 20",
+    "to": "hub"
+   },
+   {
+    "if": "quest('bw_nine') == 10 and flag('bw_met')",
+    "to": "again"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"You were lucky,\" says the captain, with her face to the window. In the window there's an evening, grey-green, and it has brush marks. \"My lookout's an old man. Another swell, and he'd have missed you. What ship?\"",
+    "options": [
+     {
+      "text": "None. I walked here.",
+      "to": "walked",
+      "any": true
+     },
+     {
+      "text": "The *Undine*.",
+      "to": "undine",
+      "any": true
+     },
+     {
+      "text": "It's a fine view.",
+      "to": "view",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('bw_met')"
+    ]
+   },
+   "undine": {
+    "text": "\"I don't know her,\" says Captain Vane. \"But it's a big sea. You'll have a berth and a place at table. In nine days we're in port, and then you can go wherever you like.\" She says it quite lightly. She must have said it some twenty thousand times.",
+    "options": [
+     {
+      "text": "Nine days.",
+      "to": "nine",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "view": {
+    "text": "\"My great-grandfather did the water. The light is my father's. I did the gull.\" For the first time she does turn round. \"I've never been satisfied with the gull.\"",
+    "options": [
+     {
+      "text": "Have you ever seen one?",
+      "to": "gull",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "gull": {
+    "text": "\"I hear them,\" says the captain. \"From the couch.\"\n\nThen she's quiet, and one can see her go through the sentence once more and find the place.",
+    "options": [
+     {
+      "text": "There's sand in your bilge, captain.",
+      "to": "sand",
+      "any": true,
+      "if": "quest('bw_nine') == 10"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "walked": {
+    "text": "\"Of course,\" says Captain Vane, as one talks to somebody with a fever. But her hands, behind her back, have taken hold of each other. \"Lie down for a bit. That passes. By the time that we're in port it'll have passed.\"",
+    "options": [
+     {
+      "text": "When will that be?",
+      "to": "nine",
+      "any": true
+     },
+     {
+      "text": "There's sand in your bilge, captain.",
+      "to": "sand",
+      "any": true,
+      "if": "quest('bw_nine') == 10"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "nine": {
+    "text": "\"Nine days,\" says the captain. \"With a fair wind.\"",
+    "options": [
+     {
+      "text": "And yesterday?",
+      "to": "yest",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "yest": {
+    "text": "\"Yesterday,\" she says, \"it was nine as well. We had a head wind.\"",
+    "options": [
+     {
+      "text": "There's sand in your bilge, captain.",
+      "to": "sand",
+      "any": true,
+      "if": "quest('bw_nine') == 10"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "again": {
+    "text": "\"Yes?\" says Captain Vane to the evening in the window.",
+    "options": [
+     {
+      "text": "There's sand in your bilge, captain.",
+      "to": "sand",
+      "any": true
+     },
+     {
+      "text": "When shall we be in port?",
+      "to": "nine",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "sand": {
+    "text": "She doesn't start. She only goes over to the door, looks into the corridor, left and right, and shuts it. Then she stands there with her hand on the handle.\n\n\"Who else?\"",
+    "options": [
+     {
+      "text": "Your engineer. She found it on Tuesday.",
+      "to": "juno",
+      "any": true
+     },
+     {
+      "text": "Nobody you need worry about.",
+      "to": "juno",
+      "any": true
+     }
+    ]
+   },
+   "juno": {
+    "text": "\"Juno,\" she says. \"Of course it's Juno. She was the one who asked why the moon never came past.\"\n\nShe takes a book out of the chart table, from right at the back: the log, the first one. She doesn't open it.\n\n\"The third of January 2074. Ten past four in the morning. He had the watch himself. She went up so gently that nobody woke. He went out on deck, and it was snowing, and the snow was *warm*. So he went from hatch to hatch, with the torch. Every one, by himself, until it got light. And at breakfast they asked him why she'd stopped rolling. And he said: it's calm. Nine days to port.\"",
+    "options": [
+     {
+      "text": "And on the tenth day?",
+      "to": "tenth",
+      "any": true
+     }
+    ]
+   },
+   "tenth": {
+    "text": "\"On the tenth day they were happy,\" says Edda Vane. \"You have to picture it. Everybody else in the world was dead, or wished that they were, and forty-one people in a steel box were sewing flags for when they came in. He hadn't the heart. Then it was his daughter who hadn't the heart. It's a thing one inherits, like the coat.\"\n\nShe looks at the painted sea. \"In a hundred and twenty-three years nobody on this ship has ever been sad for longer than nine days. What've you got out there? What have you got that's *better*?\"",
+    "options": [
+     {
+      "text": "[Think about it.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('bw_nine', 20)"
+    ]
+   },
+   "hub": {
+    "text": "She's waiting. She's holding the log with both arms, like something that one carries out of a fire.",
+    "options": [
+     {
+      "text": "You needn't tell them that it was a lie. Tell them that you've arrived.",
+      "to": "arrive",
+      "any": true
+     },
+     {
+      "text": "Tank three is leaking. They'll be hungry long before they're sad.",
+      "to": "leak",
+      "any": true,
+      "if": "flag('bw_tank') or flag('bw_crack')"
+     },
+     {
+      "text": "[Give her Wren's drawing.]",
+      "to": "draw",
+      "any": true,
+      "if": "has_item('bw_drawing')"
+     },
+     {
+      "text": "I can have that seam welded. Then nobody needs to know.",
+      "to": "secret",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "arrive": {
+    "text": "\"Arrived,\" says the captain. She tries it out, under her breath, like a word in a foreign language. \"One can't just... It'd have to be said *properly*. There's an announcement for it. He wrote it down, it's in here. Nobody's ever...\"\n\nHer eyes go to the gull.",
+    "options": [
+     {
+      "text": "Then read it out. It's been nine days.",
+      "to": "yes",
+      "any": true,
+      "skill": [
+       "persuasion",
+       55
+      ],
+      "fail": "notyet"
+     },
+     {
+      "text": "What are you afraid of?",
+      "to": "afraid",
+      "any": true
+     },
+     {
+      "text": "[Leave her to think.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "afraid": {
+    "text": "\"That they'll look at me,\" says Edda Vane. \"And do the sum.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "notyet": {
+    "text": "\"Tomorrow,\" she says. And when she's heard herself say it, she puts a hand over her mouth.\n\n\"I need... I'd have to know that one of them *wants* it. Really wants. Not Juno: Juno wants to know things. Somebody small.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('bw_small')"
+    ]
+   },
+   "leak": {
+    "text": "\"I know,\" says the captain. \"I do the accounts.\" She shuts her eyes for a moment. \"Two winters. I thought: something will turn up. Somebody'll come in through the ceiling, for instance.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('bw_small')"
+    ]
+   },
+   "draw": {
+    "text": "She holds it a long way off, and then quite close.\n\nLAND, BY WREN. It's green. It has legs. It's smiling, and somebody very small, with an anchor on her jersey, is holding it by the hand.\n\n\"She's never asked me,\" says the captain. \"She'd have asked me whether it was *kind*.\" She smooths it out on the chart table, over the Atlantic, over the hole in the middle of it. \"Is it kind?\"",
+    "options": [
+     {
+      "text": "Not very. But it stays where it is.",
+      "to": "yes",
+      "any": true
+     },
+     {
+      "text": "In places.",
+      "to": "yes",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('bw_drawing', 1)"
+    ]
+   },
+   "yes": {
+    "text": "Captain Vane buttons up the coat, all the way, including the one that's always been left. She opens the log at the last page; there's only one sentence on it. She takes the speaking tube down from its hook, and blows into it, and on the whole ship everybody stands still.\n\n\"This is the captain,\" she says. \"*Land.*\"",
+    "options": [
+     {
+      "text": "[Listen.]",
+      "to": "land",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('bw_nine', 100)",
+     "karma_add(6)",
+     "deed('mercy', 3)"
+    ]
+   },
+   "land": {
+    "text": "At first there's nothing. Then, far down, one single voice, a cook's: \"*Where?*\" And then the whole ship's roaring.\n\nSomebody has switched off the Noise. In the sudden quiet one can hear a saw, and hammers, and forty-one people who all talk at once; then a clang like a great bell; and then something that none of them has ever felt, and they fall silent, one after the other, all along the corridor.\n\nIt's a draught.",
+    "options": [
+     {
+      "text": "[Go with them.]",
+      "to": "out",
+      "any": true
+     }
+    ],
+    "do": [
+     "sfx('ship_horn')"
+    ]
+   },
+   "out": {
+    "text": "They stand in the doorway with their feet apart, as they've learnt it. In front of them it's wide, and it's light, and it doesn't move.\n\nThe teacher starts to say something, and doesn't. It's Wren who goes. She walks down the sand as far as the first tuft of grass, and squats down in front of it, and looks at it for a long time. Then she turns round and calls back to the ship:\n\n\"It hasn't got any *legs*!\"",
+    "options": [
+     {
+      "text": "[Stay for a while.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "xp(60)",
+     "rumour('far')"
+    ]
+   },
+   "secret": {
+    "text": "\"You'd do that,\" says Captain Vane. It isn't quite a question, and she isn't quite glad. \"Juno would have to keep quiet. She'd do it if it were done *well*. She can't bear a good piece of work being spoilt.\"\n\nShe lays the log back into the drawer. \"The plates are down there. I'll see to it that nobody's in tank three.\"",
+    "options": [
+     {
+      "text": "[Go and have a look at the seam.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('bw_secret')"
+    ]
+   },
+   "landed": {
+    "text": "She's standing at the window, but there's no evening in it any more. Somebody has washed the paint off, all but one corner. In the corner sits the gull.\n\nOn the sill outside sits another one.\n\n\"Look at the *legs*,\" says Edda Vane. \"I got the legs quite wrong.\"",
+    "options": [
+     {
+      "text": "[Look at the gull.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "broke": {
+    "text": "\"One might have knocked,\" says the captain. She's taken off the coat. Underneath she's quite a small woman in a cardigan.\n\n\"It'd have been a good sentence. It's only one word, you know, but he'd thought about it for a long time.\" She closes the log. \"Half of them won't go out. They stand at the door and say that it's *rough*.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "kept": {
+    "text": "\"Steady as she goes,\" says Captain Vane. She shakes your hand, and there's a purse in it. \"You know where we'd set you down. But you're welcome to stay aboard until we're in port.\"\n\nShe smiles. It's a very good smile. It's been handed down.",
+    "options": [
+     {
+      "text": "When will that be?",
+      "to": "nine2",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(not flag('bw_paid'), \"give('coin', 220)\")",
+     "only(not flag('bw_paid'), \"give('canned_fish', 3)\")",
+     "set_flag('bw_paid')"
+    ]
+   },
+   "nine2": {
+    "text": "\"Nine days,\" says the captain.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "bw_farr": {
+  "name": "Isko Farr",
+  "portrait": "m_old",
+  "start": [
+   {
+    "if": "quest('bw_nine') == 100",
+    "to": "landed"
+   },
+   {
+    "if": "quest('bw_nine') == 120",
+    "to": "broke"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Hold on to the rail,\" says the mate. \"There's a bit of a sea on.\" His finger's hooked into a loop of string that runs up the wall and along under the ceiling, from lamp to lamp. He pulls. All the lamps swing to the left.",
+    "options": [
+     {
+      "text": "What's the string for?",
+      "to": "string",
+      "any": true
+     },
+     {
+      "text": "You know where we are.",
+      "to": "know",
+      "any": true,
+      "if": "quest('bw_nine') >= 10"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "string": {
+    "text": "\"What string?\" says Isko Farr, and pulls it. All the lamps swing to the right.",
+    "options": [
+     {
+      "text": "You know where we are.",
+      "to": "know",
+      "any": true,
+      "if": "quest('bw_nine') >= 10"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "know": {
+    "text": "He goes on pulling. Left. Right.\n\n\"My father did it, and his. *The mate makes the weather,* that's how you get told, the day you're given the finger.\" He does look tired. \"I'll tell you something. I've never once got it wrong. Fifty-one years, and nobody's ever said: that wasn't a real wave. But when Wren was born, and she cried so, I let it go quite still for a night. I said we were in the doldrums. She slept like a stone.\"\n\n\"It's the captain's to say. Not mine. But if she says it, I'd like to be the one who ties off the string.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('bw_farr')",
+     "set_flag('bw_small')"
+    ]
+   },
+   "landed": {
+    "text": "He has tied off the string with a very beautiful knot.\n\n\"It's calm,\" says Isko Farr. He says it several times a day, and every time he has to sit down.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "broke": {
+    "text": "He's sitting on the floor, with the string in his lap, and winding it up. It's a very long string.\n\n\"Nobody *said* anything,\" says the mate. \"There was just a bang, and then there was weather.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "bw_hale": {
+  "name": "Tomas Hale",
+  "portrait": "m_scientist",
+  "start": [
+   {
+    "if": "(quest('bw_nine') == 100 or quest('bw_nine') == 120)",
+    "to": "after"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Ah! The shipwrecked person! Children, what do we say?\"\n\n\"WHAT SHIP,\" say the children.\n\n\"We're doing geography,\" says Tomas Hale. \"That is to say, we're doing the North Atlantic. There's a great deal of it.\"",
+    "options": [
+     {
+      "text": "What's under the sock?",
+      "to": "sock",
+      "any": true
+     },
+     {
+      "text": "May I see the drawings?",
+      "to": "draw",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "sock": {
+    "text": "He goes a little red. \"A globe. I took it off once. They only asked about the *brown* bits. For weeks. Whether one can fall off at the edge. Whether it hurts when one bumps into one.\" He lowers his voice. \"I told them that it was rust.\"",
+    "options": [
+     {
+      "text": "May I see the drawings?",
+      "to": "draw",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "draw": {
+    "text": "\"My ship, my ship, my ship,\" says the teacher, walking along them. \"And this one's Wren's. We don't usually hang up that sort of thing. But it's got something.\" He straightens the pin. \"She's asked me what comes after port. I've been teaching for twenty years, and I had no idea what to say.\"",
+    "options": [
+     {
+      "text": "You'd better ask her about it.",
+      "to": "ask",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('bw_drawings')"
+    ]
+   },
+   "ask": {
+    "text": "\"She'd give it to you,\" says Hale. \"She gives everything away. She says that one needs one's hands free, for when we land.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": "He's taken the sock off the globe. It turns, a bit crooked, and the brown bits come past, one after the other.\n\n\"All of that,\" says Tomas Hale. \"*All of that.* I've only got until four o'clock.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "bw_kids": {
+  "name": "A child",
+  "portrait": "",
+  "start": [
+   {
+    "if": "quest('bw_nine') == 100",
+    "to": "after"
+   },
+   {
+    "if": "quest('bw_nine') == 120",
+    "to": "broke"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"You've been *outside*,\" says the child. It has come quite close, and smells at your sleeve. \"Is it big?\"",
+    "options": [
+     {
+      "text": "Quite big.",
+      "to": "big",
+      "any": true
+     },
+     {
+      "text": "May I have your picture of land?",
+      "to": "pic",
+      "any": true,
+      "if": "(flag('bw_drawings') or flag('bw_small')) and not has_item('bw_drawing') and quest('bw_nine') < 100"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "big": {
+    "text": "\"Bigger than tank three?\"",
+    "options": [
+     {
+      "text": "Bigger than tank three.",
+      "to": "bigger",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "bigger": {
+    "text": "The child thinks about it. \"I don't believe that,\" it decides. \"But it's nice.\"",
+    "options": [
+     {
+      "text": "May I have your picture of land?",
+      "to": "pic",
+      "any": true,
+      "if": "(flag('bw_drawings') or flag('bw_small')) and not has_item('bw_drawing') and quest('bw_nine') < 100"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "pic": {
+    "text": "\"The one with the legs? That's Wren's.\" It's unpinned and in your hand before you've thought of a reason. \"What do you want it for?\"\n\n\"I'd like to show it to the captain.\"\n\n\"She *knows* what it looks like,\" says Wren, scornfully. \"She's the captain.\"",
+    "options": [
+     {
+      "text": "[Take it along.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('bw_drawing', 1)"
+    ]
+   },
+   "after": {
+    "text": "\"I've got a *stone*,\" says the child. \"It was just lying there. Nobody wanted it! There's another one over there!\"",
+    "options": [
+     {
+      "text": "[Look at the stone.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "broke": {
+    "text": "\"Mr. Hale says that it's the same world as before, only with the door open,\" says the child. It holds on to the rail while it says so, with both hands.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "bw_berta": {
+  "name": "Berta Low",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "(quest('bw_nine') == 100 or quest('bw_nine') == 120)",
+    "to": "after"
+   },
+   {
+    "if": "flag('bw_ate')",
+    "to": "again"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Sit!\" says the cook. \"Forty-one places, and one for the pilot, and today you're the pilot. It's potato, with potato, in a sauce of...\" She makes a pause. \"*Mushroom.*\"",
+    "options": [
+     {
+      "text": "[Eat.]",
+      "to": "eat",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "eat": {
+    "text": "It tastes of potato, mushroom, and very slightly of crude oil. Everybody watches you eat. When you've finished they breathe out.\n\n\"When we're in port,\" says Berta Low, \"I'm making an *egg*. I've got the recipe. It only says: *take an egg*.\"",
+    "options": [
+     {
+      "text": "[Say thank you.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('bw_ate')",
+     "feed(40)",
+     "heal(10)"
+    ]
+   },
+   "again": {
+    "text": "\"It's Thursday,\" says the cook, \"so it's the other way round: *mushroom*. In a sauce of potato.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": "In front of her on the counter, on a folded cloth, lies an egg. She's put a lamp beside it.\n\n\"Somebody brought it over from a farm. I can't,\" says Berta Low. \"I've been standing here since this morning. Look how it's *made*.\"",
+    "options": [
+     {
+      "text": "[Look at it.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "bw_pell": {
+  "name": "Old Pell",
+  "portrait": "m_old",
+  "start": [
+   {
+    "if": "(quest('bw_nine') == 100 or quest('bw_nine') == 120)",
+    "to": "after"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "He doesn't take his ear off the plates. He beckons you down beside him and moves over, so that there's room for your ear as well.\n\nThe steel's cold. Under the *dumm* and *dumm* there's something: wind. And, quite small, and a long way off, a lark.",
+    "options": [
+     {
+      "text": "That's a lark.",
+      "to": "lark",
+      "any": true
+     },
+     {
+      "text": "[Listen for a while.]",
+      "to": "lark",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "lark": {
+    "text": "\"I thought it might be called something,\" says Old Pell.\n\nAfter a time he says: \"I've never said so. One doesn't like to be the one. Fifty years. I thought, perhaps it's only me. And then *you* come, and your boots are dry.\" His eyes are shut. \"Don't tell them on my account. But I'm eighty-one. I'd like to see what sort of dog.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('bw_small')"
+    ]
+   },
+   "after": {
+    "text": "\"Brown,\" says Old Pell. \"With one white ear! I'd never have thought of the *ear*.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "bw_folk": {
+  "name": "Seaman",
+  "portrait": "",
+  "start": [
+   {
+    "if": "quest('bw_nine') == 100",
+    "to": "after"
+   },
+   {
+    "if": "quest('bw_nine') == 120",
+    "to": "broke"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "They look at you with the sort of kindness that one has for somebody who's been in cold water for a long time.\n\n\"Nine days,\" they tell you. \"You've just got to hold on for nine more days.\"",
+    "options": [
+     {
+      "text": "What's the first thing you'll do?",
+      "to": "port",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "port": {
+    "text": "\"In port?\" There's no need to think about it. They've got it ready: they all have. \"I'll take my shoes off. And then I'll walk straight on, and I won't turn round *once*. You can't do that here. There's always an end.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": "\"Four hundred and eleven,\" they say. \"Steps. In *one direction*. And then I got frightened and came back.\" A radiant smile. \"Tomorrow I'll do five hundred.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "broke": {
+    "text": "\"Is it always so *loud*?\" they ask. They mean the quiet.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "bw_noise": {
+  "name": "The Noise",
+  "portrait": "",
+  "start": [
+   {
+    "if": "(quest('bw_nine') == 100 or quest('bw_nine') == 120)",
+    "to": "off"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "*Dumm,* and *dumm,* and *dumm.* An electric motor, a flywheel, and on one side of the flywheel an anvil. It does nothing at all except make a ship feel like a ship.\n\nThere's a switch. On the switch it says, in white paint, in an old-fashioned hand: FORGIVE ME.",
+    "options": [
+     {
+      "text": "[Keep your hands off it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "off": {
+    "text": "It's standing still. Somebody's put a jam jar on top of the anvil, and in the jar there's some grass.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "bw_bilge": {
+  "name": "The bilge",
+  "portrait": "",
+  "start": [
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "You climb down as far as the lamp reaches. It isn't water that glitters there. It's sand, blown into ripples, yellow and dry, and across it, from one side to the other, run the footprints of a very small crab.",
+    "options": [
+     {
+      "text": "[Climb up again.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(quest('bw_nine') == 10, \"set_flag('bw_sand')\")"
+    ]
+   }
+  }
+ },
+ "bw_crack": {
+  "name": "A seam",
+  "portrait": "",
+  "start": [
+   {
+    "if": "quest('bw_nine') == 110",
+    "to": "welded"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "It's a seam between two plates, at knee height, as long as your arm. The sea's coming through it in a thin bright line. Below it the potatoes have gone yellow, three rows deep.\n\nPut a finger on it, and you can feel her lift.",
+    "options": [
+     {
+      "text": "[Weld plates over it. It takes three pieces of scrap metal.]",
+      "to": "weld",
+      "any": true,
+      "if": "quest('bw_nine') == 20 and has_item('scrap_metal', 3)",
+      "skill": [
+       "engineering",
+       40
+      ],
+      "fail": "bad"
+     },
+     {
+      "text": "[It would take three pieces of scrap metal.]",
+      "to": "first2",
+      "any": true,
+      "if": "quest('bw_nine') == 20 and not has_item('scrap_metal', 3)"
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('bw_crack')"
+    ]
+   },
+   "first2": {
+    "text": "You haven't got them. And it'd be as well to have thought beforehand about what it means if this *holds*.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "bad": {
+    "text": "It hisses, it spits, and it runs out again at the lower end. But you've seen now how it has to be done. Juno Reet's standing behind you. She takes the torch out of your hand.\n\n\"Hold the lamp,\" she says.",
+    "options": [
+     {
+      "text": "[Hold the lamp.]",
+      "to": "weld",
+      "any": true
+     }
+    ]
+   },
+   "weld": {
+    "text": "An hour. At the end there's a seam that one would like to run a finger along, straight and blue, like a line in a ledger.\n\nBehind it the sea goes up, and goes down again, and nothing comes through. Up on the bridge the captain writes: *Calm. Nine days to port.* And everybody's happy.\n\nJuno looks at it for a long time. \"That'll hold,\" she says. She takes a blade of grass out of her pocket, and looks for somewhere to put it, and doesn't find anywhere, and puts it back.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('scrap_metal', 3)",
+     "quest_set('bw_nine', 110)",
+     "karma_add(-1)",
+     "deed('lie', 2)",
+     "pass_time(60)"
+    ]
+   },
+   "welded": {
+    "text": "Dry as a bone.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "bw_port": {
+  "name": "Loading port",
+  "portrait": "",
+  "start": [
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "Steel, three metres of it. The weld runs all the way round, as wide as a thumb. In some places there are small round marks in it, as if it had rained on it while it was still hot.\n\nIf you lay your hand flat on the plate, it's warm. That's the sun.",
+    "options": [
+     {
+      "text": "[Break it open.]",
+      "to": "sure",
+      "any": true,
+      "if": "quest('bw_nine') == 20 and (flag('bw_door') or attr('STR') >= 7)"
+     },
+     {
+      "text": "[Take your hand away.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "sure": {
+    "text": "It's a good hundred metres to the bridge, and a hundred and twenty-three years. Nobody has asked you to do it. Nobody knows except for four people, and one of those is you.",
+    "options": [
+     {
+      "text": "[Do it.]",
+      "to": "done",
+      "any": true
+     },
+     {
+      "text": "[Not like this.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "done": {
+    "text": "It takes two minutes. At the last blow the whole thing leans outwards, slowly, and groans, and falls flat on the sand, and the light comes in like water.\n\nThen they come: with soup spoons, with chalk in their hands, with a potato. They stop where the shadow stops. They look. Somebody begins to cry, and somebody else says: \"But we've not *packed*.\"\n\nOnly Old Pell goes straight past you, with his hands in his pockets, like a man who's getting off at his stop.",
+    "options": [
+     {
+      "text": "[Step aside.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('bw_nine', 120)",
+     "shake(10)",
+     "sfx('explosion')",
+     "karma_add(-1)",
+     "pass_time(5)"
+    ]
+   }
+  }
+ }
+}

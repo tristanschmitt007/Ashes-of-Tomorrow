@@ -207,7 +207,7 @@ func _a39_prefetch(saved: Dictionary) -> void:
 
 ## Map extensions: every script res://scripts/world/ext/<name>.gd (extends Node) is added as a child named <name>
 ## after the map is built and gets attach(map) called. Order as listed. A missing file is skipped.
-const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer", "sky", "daily", "blood", "longroad", "tide", "critters", "small", "tiny", "lit", "height", "wehr", "afloat", "voices"]      # caravans first: no grass grows through a trader's cart
+const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer", "sky", "daily", "blood", "longroad", "tide", "critters", "small", "tiny", "lit", "height", "wehr", "afloat", "voices", "beacon"]      # caravans first: no grass grows through a trader's cart
 var ext := {}
 func _load_ext() -> void:
 	for n in EXT:
@@ -323,7 +323,8 @@ func _build_floor() -> void:
 	if ring > 0: type_at = fl.floor_at
 	var wall_at := func(x: int, y: int) -> bool:
 		return _wall_mat(x, y) != ""
-	if w * h > Stream.WHOLE:                                       # a wide map: in squares, those on screen first
+	# a floor in one piece takes the light of sixteen lamps and no more (GL Compatibility), so a map with many lamps is laid in squares as well
+	if w * h > Stream.WHOLE or (w * h > 900 and (def.get("props", []) as Array).filter(func(pd): return (pd as Dictionary).has("light")).size() > 14):      # a wide map: in squares, those on screen first
 		var walled := PackedByteArray()
 		walled.resize(w * h)
 		var area := {}
@@ -331,15 +332,17 @@ func _build_floor() -> void:
 		for y in range(-ring, h + ring):
 			for x in range(-ring, w + ring):
 				var ft: String = type_at.call(x, y)
+				var wl: bool = x >= 0 and y >= 0 and x < w and y < h and _wall_mat(x, y) != ""
+				if wl: walled[y * w + x] = 1          # also where no floor lies under it: the ground next to it then reaches up to the wall
 				if ft == "": continue
 				used[ft] = true
-				if x >= 0 and y >= 0 and x < w and y < h and _wall_mat(x, y) != "": walled[y * w + x] = 1
-				elif not Ground.WET.has(ft) and not HARD.has(ft): area[ft] = int(area.get(ft, 0)) + 1
+				if not wl and not Ground.WET.has(ft) and not HARD.has(ft): area[ft] = int(area.get(ft, 0)) + 1
 		var ww := w
 		var hh := h
 		var is_wall := func(x: int, y: int) -> bool: return x >= 0 and y >= 0 and x < ww and y < hh and walled[y * ww + x] == 1
 		floor_tones = Ground.tones(area, HARD, DB.floor_rgb())
 		for ft in used:
+			if Ground.WET.has(ft): continue                     # water has a look of its own: its old picture (5 MB) is not needed
 			if DB.tex("floors/%s.png" % ft) != null: DB.floor_mat(ft).set_shader_parameter("tone", floor_tones.get(ft, Vector3.ONE))
 		_center_cam(true)
 		stream.start_ground(-ring, -ring, w + ring, h + ring, [FLOOR_ORDER, HARD, type_at, is_wall, is_sewer()])

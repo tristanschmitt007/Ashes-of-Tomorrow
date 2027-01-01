@@ -1,0 +1,825 @@
+{
+ "sh_lurker": {
+  "name": "Tide Lurker",
+  "sprite": "tp_lurker",
+  "level": 4,
+  "hp_max": 44,
+  "ap_max": 9,
+  "ac_base": 9,
+  "attrs": {
+   "STR": 7,
+   "PER": 8,
+   "END": 6,
+   "AGI": 9,
+   "INT": 3,
+   "CHA": 1
+  },
+  "skills": {
+   "unarmed": 75,
+   "stealth": 80
+  },
+  "natural": {
+   "name": "Hooked Claws",
+   "dmg": [
+    8,
+    15
+   ],
+   "ap": 4,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "creature_growl",
+   "status": "poisoned",
+   "status_chance": 30
+  },
+  "mods": {
+   "bright_penalty": 10
+  },
+  "flags": [
+   "night_vision"
+  ],
+  "team": "beasts",
+  "ai": "beast",
+  "morale": 65,
+  "xp": 170,
+  "tags": [
+   "animal",
+   "beast",
+   "mutant"
+  ],
+  "sfx": {
+   "hurt": "creature_growl",
+   "die": "creature_die"
+  },
+  "loot": "wl_lurker",
+  "desc": "Long, pale, and without eyes. Mussels have settled on its back. It lies on the bottom while the tide goes over it, and it listens.",
+  "tint": "#65715c",
+  "scale": 1.25,
+  "under": true
+ },
+ "sh_comber": {
+  "name": "Beachcomber",
+  "sprite": "tp_villager_m_y",
+  "tint": "#a89a84",
+  "portrait": "m_old",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "survival": 70
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "sh_comber",
+  "desc": "A hand cart, a rake, and a face like the sand at low water. He walks along the line the tide has drawn and reads it from left to right.",
+  "barks": [
+   "Left shoe. Left shoe. It's always the left.",
+   "The sea gives back. It only doesn't say whose.",
+   {
+    "if": "flood()",
+    "text": "She's coming in. I'd stand further up."
+   },
+   {
+    "if": "ebb()",
+    "text": "Going out. Now it gets interesting."
+   }
+  ],
+  "barter": {
+   "stock": "sh_stock",
+   "money": [
+    90,
+    170
+   ],
+   "markup": 1.25,
+   "buys": "all",
+   "restock_days": 3
+  }
+ },
+ "sh_hermit": {
+  "name": "Somebody",
+  "sprite": "tp_villager_f_y",
+  "tint": "#a0988c",
+  "portrait": "f_old",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 45
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "sh_hermit",
+  "desc": "She has moved in. There's a curtain on the porthole and a doormat on the ladder, and she's holding a marlinspike, not very high.",
+  "barks": [
+   "It's taken.",
+   "You might've knocked. It's a *ship*. They ring.",
+   "At high water it rocks. I've never slept so well."
+  ]
+ },
+ "sh_detlef": {
+  "name": "Detlef",
+  "sprite": "tp_villager_m",
+  "tint": "#c08060",
+  "portrait": "m_old",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "survival": 60,
+   "unarmed": 40
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "sh_detlef",
+  "desc": "Fifty-two, in red shorts and a red jacket with SUPERVISOR on the back. He's as brown as a bench. He is talking to you, and he's looking at the water.",
+  "barks": [
+   "After six nobody bathes.",
+   {
+    "if": "quest('sh_six') > 0 and quest('sh_six') < 100",
+    "text": "Seventeen fifty. Blue cap. Good stroke."
+   },
+   {
+    "if": "sea() > 1.2",
+    "text": "Red flag. Nobody goes in with a red flag."
+   },
+   "Don't stand in the picture, please.",
+   "One still in."
+  ]
+ },
+ "sh_lt3": {
+  "name": "LT-3",
+  "sprite": "tp_brass",
+  "tint": "#b8a888",
+  "portrait": "brass",
+  "level": 6,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "engineering": 70
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "robot"
+  ],
+  "sfx": {
+   "hurt": "hit_metal",
+   "die": "explosion"
+  },
+  "dialogue": "sh_lt3",
+  "desc": "A lamp attendant, type three. Somebody has polished him down to the bare metal, and that somebody was himself. Round his neck he wears a chamois leather like a napkin.",
+  "barks": [
+   "Ships passed tonight: nought.",
+   "The wick wants trimming. Excuse me.",
+   {
+    "if": "quest('sh_ships') == 110",
+    "text": "It's very dark. Is that what dark is?"
+   },
+   {
+    "if": "quest('sh_ships') == 100",
+    "text": "Red over the bank. White in the channel. Red over the bank."
+   },
+   "Twenty-one sea miles. Twenty-two, in frost."
+  ]
+ },
+ "bw_edda": {
+  "name": "Captain Edda Vane",
+  "sprite": "tp_villager_f_z",
+  "tint": "#8c98a4",
+  "portrait": "f_old",
+  "level": 6,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 80,
+   "pistols": 50
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "bw_edda",
+  "desc": "Fifty-eight, in the coat of her great-grandfather, and she's had it taken in. She stands at the painted window with her hands behind her back, and she stands very straight, like somebody who knows that people take their bearings by her.",
+  "barks": [
+   {
+    "if": "(quest('bw_nine') == 100 or quest('bw_nine') == 120)",
+    "text": "It's very *still*, isn't it? Nobody'd told me that."
+   },
+   "Steady as she goes.",
+   "Nine days, with a fair wind.",
+   {
+    "if": "sea() > 1.2",
+    "text": "She's lifting. No. No, it's nothing."
+   }
+  ]
+ },
+ "bw_farr": {
+  "name": "Isko Farr",
+  "sprite": "tp_villager_m_z",
+  "tint": "#98948a",
+  "portrait": "m_old",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 50,
+   "engineering": 50
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "bw_farr",
+  "desc": "The mate, seventy-two. He's the one who winds up the Noise at six, lets the water across from starboard to port, and swings the lamps on their string. He's got a rope burn on the finger that does it.",
+  "barks": [
+   "Ten o'clock. She'll be rolling to port, I shouldn't wonder.",
+   "Mind the step. I mean the swell.",
+   {
+    "if": "(quest('bw_nine') == 100 or quest('bw_nine') == 120)",
+    "text": "Habit. I still got up at six. I just sat there, and didn't pull."
+   }
+  ]
+ },
+ "bw_juno": {
+  "name": "Juno Reet",
+  "sprite": "tp_ada",
+  "tint": "#b89c84",
+  "portrait": "f_villager",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "engineering": 75,
+   "melee": 45
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "bw_juno",
+  "desc": "The engineer, twenty-three, oil to the elbows. She's tied a rag round the handle of her spanner so that it doesn't make a sound when she puts it down. She's listening to something.",
+  "barks": [
+   "Hear that? No. That's the trouble with it. It's too *regular*.",
+   "Who greases a propeller with no grease coming out?",
+   {
+    "if": "(quest('bw_nine') == 100 or quest('bw_nine') == 120)",
+    "text": "I went all the way round her. On *foot*. It took me twenty minutes."
+   }
+  ]
+ },
+ "bw_hale": {
+  "name": "Tomas Hale",
+  "sprite": "tp_scientist",
+  "tint": "#a8a89c",
+  "portrait": "m_scientist",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "bw_hale",
+  "desc": "The teacher. Chalk on both cuffs. He teaches knots, sums, and the North Atlantic, and there's a globe on his desk with a sock over it.",
+  "barks": [
+   "Bowline. Again. The rabbit comes out of the hole...",
+   "What's a rabbit? A kind of knot.",
+   {
+    "if": "(quest('bw_nine') == 100 or quest('bw_nine') == 120)",
+    "text": "I shall have to start again. From *dirt*."
+   }
+  ]
+ },
+ "bw_berta": {
+  "name": "Berta Low",
+  "sprite": "tp_villager_f",
+  "tint": "#b4988c",
+  "portrait": "f_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "bw_berta",
+  "desc": "The cook. She can do fourteen things with a potato, and she announces each of them as if it were news.",
+  "barks": [
+   "Potatoes! And guess what with.",
+   "When we're in port I'll make an egg. I've read how.",
+   {
+    "if": "(quest('bw_nine') == 100 or quest('bw_nine') == 120)",
+    "text": "That's an *egg*? It's so small. And it comes out of *what*?"
+   }
+  ]
+ },
+ "bw_pell": {
+  "name": "Old Pell",
+  "sprite": "tp_villager_m",
+  "tint": "#8c9494",
+  "portrait": "m_old",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "bw_pell",
+  "desc": "The lookout. There's nothing to look out of, so he sits at the end of the corridor with his ear against the hull. He's been doing it for fifty years.",
+  "barks": [
+   "Ssh. Gulls. In mid-ocean.",
+   "There's a *dog* out there, some nights. I don't say so at table.",
+   {
+    "if": "(quest('bw_nine') == 100 or quest('bw_nine') == 120)",
+    "text": "I knew about the dog. I *knew* about the dog."
+   }
+  ]
+ },
+ "bw_wren": {
+  "name": "Wren",
+  "sprite": "tp_villager_f",
+  "tint": "#b8a888",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "bw_kids",
+  "desc": "Seven or eight, pale as a shoot in a cellar, in a jersey with a small anchor on it. Walks with its feet apart, like everybody here.",
+  "barks": [
+   "Is it true that it's *green*?",
+   "I can hold my breath till Thursday."
+  ],
+  "scale": 0.68
+ },
+ "bw_kit": {
+  "name": "Kit",
+  "sprite": "tp_villager_m",
+  "tint": "#a0a8a0",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "bw_kids",
+  "desc": "Seven or eight, pale as a shoot in a cellar, in a jersey with a small anchor on it. Walks with its feet apart, like everybody here.",
+  "barks": [
+   "A bowline, a sheet bend, and this one's mine.",
+   "I've been seasick! Nearly!"
+  ],
+  "scale": 0.72
+ },
+ "bw_folk1": {
+  "name": "Seaman",
+  "sprite": "tp_villager_m",
+  "tint": "#98a4a8",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "bw_folk",
+  "desc": "Born aboard, like the mother and the grandmother. Very pale, very neat, and holds on to the rail without noticing.",
+  "barks": [
+   "Fair weather, for the time of year.",
+   "Nine days. I can already smell it. Can you smell it?",
+   {
+    "if": "(quest('bw_nine') == 100 or quest('bw_nine') == 120)",
+    "text": "It doesn't *move*. I've been sick twice."
+   },
+   {
+    "if": "sea() > 1.2",
+    "text": "She's riding nicely."
+   },
+   "You were in the *water*? All by yourself?"
+  ]
+ },
+ "bw_folk2": {
+  "name": "Seaman",
+  "sprite": "tp_villager_f",
+  "tint": "#a8a098",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "bw_folk",
+  "desc": "Born aboard, like the mother and the grandmother. Very pale, very neat, and holds on to the rail without noticing.",
+  "barks": [
+   "Fair weather, for the time of year.",
+   "Nine days. I can already smell it. Can you smell it?",
+   {
+    "if": "(quest('bw_nine') == 100 or quest('bw_nine') == 120)",
+    "text": "It doesn't *move*. I've been sick twice."
+   },
+   {
+    "if": "sea() > 1.2",
+    "text": "She's riding nicely."
+   },
+   "You were in the *water*? All by yourself?"
+  ]
+ },
+ "bw_folk3": {
+  "name": "Seaman",
+  "sprite": "tp_villager_m",
+  "tint": "#a09c8c",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "bw_folk",
+  "desc": "Born aboard, like the mother and the grandmother. Very pale, very neat, and holds on to the rail without noticing.",
+  "barks": [
+   "Fair weather, for the time of year.",
+   "Nine days. I can already smell it. Can you smell it?",
+   {
+    "if": "(quest('bw_nine') == 100 or quest('bw_nine') == 120)",
+    "text": "It doesn't *move*. I've been sick twice."
+   },
+   {
+    "if": "sea() > 1.2",
+    "text": "She's riding nicely."
+   },
+   "You were in the *water*? All by yourself?"
+  ]
+ },
+ "bw_folk4": {
+  "name": "Seaman",
+  "sprite": "tp_villager_f",
+  "tint": "#98a098",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "bw_folk",
+  "desc": "Born aboard, like the mother and the grandmother. Very pale, very neat, and holds on to the rail without noticing.",
+  "barks": [
+   "Fair weather, for the time of year.",
+   "Nine days. I can already smell it. Can you smell it?",
+   {
+    "if": "(quest('bw_nine') == 100 or quest('bw_nine') == 120)",
+    "text": "It doesn't *move*. I've been sick twice."
+   },
+   {
+    "if": "sea() > 1.2",
+    "text": "She's riding nicely."
+   },
+   "You were in the *water*? All by yourself?"
+  ]
+ },
+ "bw_folk5": {
+  "name": "Seaman",
+  "sprite": "tp_villager_m",
+  "tint": "#a8a8a0",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "bw_folk",
+  "desc": "Born aboard, like the mother and the grandmother. Very pale, very neat, and holds on to the rail without noticing.",
+  "barks": [
+   "Fair weather, for the time of year.",
+   "Nine days. I can already smell it. Can you smell it?",
+   {
+    "if": "(quest('bw_nine') == 100 or quest('bw_nine') == 120)",
+    "text": "It doesn't *move*. I've been sick twice."
+   },
+   {
+    "if": "sea() > 1.2",
+    "text": "She's riding nicely."
+   },
+   "You were in the *water*? All by yourself?"
+  ]
+ },
+ "bw_folk6": {
+  "name": "Seaman",
+  "sprite": "tp_villager_f",
+  "tint": "#a09098",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "bw_folk",
+  "desc": "Born aboard, like the mother and the grandmother. Very pale, very neat, and holds on to the rail without noticing.",
+  "barks": [
+   "Fair weather, for the time of year.",
+   "Nine days. I can already smell it. Can you smell it?",
+   {
+    "if": "(quest('bw_nine') == 100 or quest('bw_nine') == 120)",
+    "text": "It doesn't *move*. I've been sick twice."
+   },
+   {
+    "if": "sea() > 1.2",
+    "text": "She's riding nicely."
+   },
+   "You were in the *water*? All by yourself?"
+  ]
+ }
+}

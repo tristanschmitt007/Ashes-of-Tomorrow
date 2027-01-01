@@ -87,7 +87,10 @@ SINGLE['z_laterne'] = (0, 0)
 # tools/data/kit_plans.json = where the hull meets the sand, for the sea that climbs up it (scripts/world/ext/tide.gd)
 for kid, plan, nm in (('atlas_a', 'atlas_a', 'The Atlas'), ('atlas_b', 'atlas_b', 'The Atlas'), ('elmo_a', 'elmo_a', 'The Saint Elmo'), ('elmo_b', 'elmo_b', 'The Saint Elmo'), ('oriole', 'oriole', 'The Oriole'),
                       ('mole', 'mole', 'The Mole'), ('brutus_g0', 'brutus_0', 'Tug'), ('brutus_g1', 'brutus_1', 'Tug'), ('marlin_o0', 'marlin_0', 'The Marlin'), ('marlin_g1', 'marlin_1', 'Trawler'), ('marlin_k0', 'marlin_0', 'Trawler'),
-                      ('marlin_k1', 'marlin_1', 'Trawler'), ('kite_o0', 'kite_0', 'The Kite'), ('kite_o1', 'kite_1', 'The Kite'), ('kite_g0', 'kite_0', 'Sloop'), ('kite_k1', 'kite_1', 'Sloop'), ('wren_0', 'wren_0', 'Launch'), ('wren_1', 'wren_1', 'Launch')):
+                      ('marlin_k1', 'marlin_1', 'Trawler'), ('kite_o0', 'kite_0', 'The Kite'), ('kite_o1', 'kite_1', 'The Kite'), ('kite_g0', 'kite_0', 'Sloop'), ('kite_k1', 'kite_1', 'Sloop'), ('wren_0', 'wren_0', 'Launch'), ('wren_1', 'wren_1', 'Launch'),
+                      # other headings, for the beaches (scripts/systems/shore.gd), and the giant that lies on one of them
+                      ('marlin_v2', 'marlin_2', 'Trawler'), ('marlin_v3', 'marlin_3', 'Trawler'), ('kite_v2', 'kite_2', 'Sloop'), ('kite_v3', 'kite_3', 'Sloop'), ('brutus_k2', 'brutus_2', 'Tug'), ('brutus_k3', 'brutus_3', 'Tug'),
+                      ('oriole_1', 'oriole_1', 'Ferry'), ('mole_1', 'mole_1', 'Dredger'), ('bw_a', 'bw_a', 'The Blackwater'), ('bw_b', 'bw_b', 'The Blackwater'), ('bw_c', 'bw_c', 'The Blackwater')):
     if 'wf_' + plan in PLANS: K['wf_' + kid] = dict(name=nm, raw='wf_' + kid, loose=runs('wf_' + plan), flat=[('deb', 0)], parts=['hull'], base=['hull'], foot=dict(hull=PLANS['wf_' + plan]['foot']), outside=ALL)
 # ---- Wrackhafen's own houses and harbour gear (tools/art_wrackhafen.py)
 for h, door, nm in (('bone', (1, 3), 'Boat house'), ('tar', (-2, 3), 'Boat house'), ('green', (0, 3), 'Boat house'), ('anker', (-1, 4), 'Zum Anker'), ('box', (1, 2), 'Box house'), ('box2', (1, 2), 'Box house')):
@@ -97,6 +100,14 @@ SINGLE.update({'wh_' + n: None for n in ('hatch', 'bell', 'rack', 'nets', 'pots'
 SINGLE.update({'wh_' + n: None for n in ('plates', 'plates_b', 'hook', 'line_x', 'line_y', 'fence_x', 'fence_y', 'skiff_a_x', 'skiff_a_y', 'skiff_b_x', 'skiff_b_y', 'shells_x', 'shells_y')})
 SINGLE.update(wh_machine=dict(size=(3, 1), mid=(0, 0), down=0), wh_helm=dict(size=(3, 1), mid=(0, -.1), down=0), wh_screw=dict(size=(3, 3), mid=(0, 0), down=0), wh_hook=dict(size=(2, 1), mid=(0, 0), down=0))
 SINGLE.update({'wh_walk%d%s_%s' % (w, c, d): dict(size=(8, w) if d == 'x' else (w, 8), mid=(4, w / 2) if d == 'x' else (w / 2, 4), down=0) for w in (4, 5, 6) for c in 'ab' for d in 'xy'})
+# ---- what lies on the beaches (tools/art_beach.py)
+for d in 'xy':
+    q = lambda w, h: (w, h) if d == 'x' else (h, w)
+    for n, sz, mid in [('basket_' + c, (2, 1), (0, .1)) for c in 'abcde'] + [('hut_' + c, (2, 2), (0, 0)) for c in 'abcd'] + [('box_' + c, (6, 3), (0, 0)) for c in 'abc'] + [('pier_' + c, (6, 4), (0, 0)) for c in 'ab'] + [
+                       ('swan', (3, 2), (0, 0)), ('groyne', (8, 1), (0, 0)), ('whale', (11, 3), (.3, .2)), ('log_a', (5, 1), (0, 0)), ('log_b', (3, 1), (0, 0)), ('pillbox', (5, 5), (0, 0)), ('brush', (4, 1), (0, 0)), ('ladder', (1, 1), (0, .6))]:
+        SINGLE['be_%s_%s' % (n, d)] = dict(size=q(*sz), mid=q(*mid), down=0)
+SINGLE.update(be_tower=dict(size=(3, 3), mid=(0, 0), down=0), be_castle=dict(size=(2, 2), mid=(0, 0), down=0), be_sign=dict(size=(2, 1), mid=(0, 0), down=0), be_mine=dict(size=(1, 1), mid=(0, 0), down=0), be_bottle=dict(size=(1, 1), mid=(0, 0), down=0),
+              be_light=dict(size=(5, 6), mid=(0, .6), down=0))
 SINGLE.update({'wh_' + n: (0, 0) for n in ('gauge', 'bollard', 'withy', 'lamp', 'oar_a', 'oar_b', 'oar_c')})
 # a jetty: size in tiles, its middle in the model, where its near edges are, how far down (m) its piles stand in the mud
 for n, sz, mid in (('x_deck', (8, 4), (4, 2)), ('x_side', (8, 1), (4, 3.5)), ('x_end', (1, 4), (7.5, 2)), ('y_deck', (4, 8), (2, 4)), ('y_side', (1, 8), (3.5, 4)), ('y_end', (4, 1), (2, 7.5))): SINGLE['wh_jetty_' + n] = dict(size=sz, mid=mid, down=0 if 'deck' in n else 1.95)
@@ -226,7 +237,7 @@ for kid, D in K.items():
         im, j = got['offen']; s = j['s']; ax, ay = j['anchor']; px = back_line(j, im.width, s); al = np.asarray(im.getchannel('A')); row = np.arange(im.height)[:, None]
         fl, bk = im.copy(), im.copy(); fl.putalpha(Image.fromarray(np.where(row >= px[None, :] - 5 * s, al, 0).astype(np.uint8))); bk.putalpha(Image.fromarray(np.where(row <= px[None, :] + 1, al, 0).astype(np.uint8)))
         got['offen'] = (fl, j); bb = bk.getchannel('A').getbbox(); bk = bk.crop((0, bb[1], im.width, bb[3])); got['hinten'] = (bk, dict(j, anchor=[ax, ay - bb[1]])); parts = ['hinten'] + list(parts)
-        foot_of = [round((min(float(px[int(x * s)]), float(px[min(im.width, int((x + 24) * s)) - 1])) - bb[1]) / s, 1) for x in range(0, math.ceil(im.width / s), 24)]
+        foot_of = [round((min(float(px[int(x * s)]), float(px[min(im.width, int((x + 24) * s)) - 1])) - bb[1]) / s - 14, 1) for x in range(0, math.ceil(im.width / s), 24)]      # 14 further back: a bed that stands against the wall is in front of it
     if 'boat' in D and 'hinten' in got: im, j = got['hinten']; s = j['s']; px = back_line(j, im.width, s); foot_of = [round(min(float(px[int(x * s)]), float(px[min(im.width, int((x + 24) * s)) - 1])) / s, 1) for x in range(0, math.ceil(im.width / s), 24)]
     if 'boat' in D and 'hinten' in got:                  # the counter (or the locker, in a boat that lies the other way) once more by itself: who stands behind it is behind it
         im, j = got['hinten']; s = j['s']; u0, v0, u1, v1, hh = dict(jun_s=(1.42, -.71, 2.58, 1.71, 1.05), fin_s=(1.96, -.65, 3.06, 1.65, 1.0), way_s=(2.64, -1.17, 3.76, 1.17, 1.02), jun_e=(1.41, 3.94, 2.21, 4.52, 1.44), fin_e=(1.47, 4.4, 2.22, 4.95, 1.36), way_e=(1.45, 5.11, 2.22, 5.66, 1.39))[kid[3:8]]; q = lambda x, z, h: (j['anchor'][0] + at(x, z)[0] * s, j['anchor'][1] + (at(x, z)[1] - h * 58.8) * s)

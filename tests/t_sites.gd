@@ -98,7 +98,7 @@ func _all_locations() -> void:
 		ok(to_world >= 1 and int(def.get("w", 0)) >= 30 and (def.get("floor", []) as Array).size() == int(def.get("h", 0)), "%s: map edges lead back to the world map" % id)
 		var bad_ref := ""
 		for pd in def.get("props", []):
-			if not pd.has("door") and not man.has(String(pd.get("prop", ""))): bad_ref = "prop " + String(pd.get("prop", ""))
+			if not pd.has("door") and not man.has(String(pd.get("prop", ""))) and not (not pd.has("prop") and (pd.has("light") or pd.has("beacon") or pd.has("to"))): bad_ref = "prop " + String(pd.get("prop", ""))
 			if pd.get("container") is Dictionary and String(pd["container"].get("loot", "")) != "" and not DB.loot.has(String(pd["container"]["loot"])): bad_ref = "loot " + String(pd["container"]["loot"])
 		for ad in def.get("actors", []):
 			if not DB.actors.has(String(ad.get("tpl", ""))): bad_ref = "actor " + String(ad.get("tpl", ""))

@@ -11,6 +11,7 @@
     "Mind the ground over the old galleries. A sinkhole gives no warning and keeps what it takes.",
     "Checkpoints with quotas to fill. Have your answers ready before they have their questions."],
    "rumours": [
+    {"id": "sh_r_seven", "loc": "strand_seven", "text": "There is a lifeguard still on duty at Strand Seven. Thirty years, and he blows his whistle at anybody who goes in above the knee. He is waiting for somebody.", "if": "quest('sh_six') == 0"},
     {"id": "ib_halden", "loc": "bastion_halden", "text": "Bastion Halden is cut into a slag mountain west of here and painted the colour of rain. Every ration book in the Basin is stamped there. They count you at the gate, and then they keep counting."},
     {"id": "ib_furnace", "loc": "hochofen_drei", "text": "Blast Furnace Three is warm again. Slag beetles. The Directorate pays by the mandible, and the beetles pay nothing at all for the people they get."},
     {"id": "ib_shelter", "loc": "schutzraum_sieben", "text": "There is a shelter under an old school yard, Shelter Seven. The wheel on the door was welded shut from outside. Somebody wanted very badly for it to stay closed, and it has."},
@@ -31,6 +32,9 @@
     "A light on the sandbars at night is not a harbour. It is the wreckers, and they are hoping you are tired.",
     "Rotten piers. Test every plank with a stick, and do not trust the stick."],
    "rumours": [
+    {"id": "sh_coast", "text": "The sea has been bringing things in. Go down to the water anywhere along the coast and you will find a ship with her back broken, and a crate that somebody is missing. Mind the tide. It comes back quicker than it goes."},
+    {"id": "sh_r_light", "loc": "red_sand_light", "text": "There is a lighthouse that has never gone out, not once since the war. They say a machine keeps it. They also say that no ship has ever got past it, and nobody seems to put the two together.", "if": "quest('sh_ships') == 0"},
+    {"id": "sh_r_letters", "text": "Somebody writes letters and throws them in the sea. My cousin found one, green glass, sealed with wax. Very polite. Asks for onions.", "if": "int(num('bp_n')) == 0"},
     {"id": "dc_wrackhafen", "loc": "wrackhafen", "text": "Wrackhafen is built out of beached hulls, with a freighter for a town hall. They will sell you anything there except the tide tables. Those you earn."},
     {"id": "dc_neuwerk", "loc": "neuwerk_mound", "text": "Neuwerk Mound is an island twice a day. The causeway posts are numbered, so that when somebody drowns they can say where."},
     {"id": "dc_luna", "loc": "seebad_luna", "text": "There is a funfair on a pier up the coast, Lunapark Seebad. At spring tide the ghost train runs by itself. A boy counted the cars. More came out than went in."},
@@ -243,6 +247,7 @@
     "A dust storm takes the skin off a mule. When the horizon goes brown, get behind a wagon and stay there.",
     "Wild flowers along the old border mean mines. Prettiest field you ever saw. Admire it from the road."],
    "rumours": [
+    {"id": "sh_r_black", "loc": "blackwater", "text": "A tanker lies on the sand north of Amber Junction, longer than most towns. I put my ear to her side once. They were having a dance in there.", "if": "quest('bw_nine') == 0"},
     {"id": "ar_kingsyard", "loc": "kingsyard", "text": "The Scrap Kings hold court at Kingsyard, in a palace welded out of locomotives. Everything that moves on the line pays there. So does everything that stops."},
     {"id": "ar_wagen", "loc": "wagenstadt", "text": "Wagenstadt is four hundred wagons on a tangle of sidings. Twice a year they couple the whole town up and haul it somewhere safer, market square and all."},
     {"id": "ar_grube", "loc": "bernsteingrube", "text": "The diggers at Bernsteingrube are yellow to the elbows. Now and then a piece of amber comes up with something in it that is not an insect. They sell those quietly."},

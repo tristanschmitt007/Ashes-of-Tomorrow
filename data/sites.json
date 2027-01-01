@@ -181,6 +181,9 @@
   "_doc": "A40: settings of single places, merged over the location (same keys as a location's own 'site' block). gen 'farm' makes a farmstead of the 3D building shells.",
   "immenhof": {"gen": "farm"},
   "mostkeller": {"gen": "farm"},
-  "kuckucksnest": {"gen": "farm"}
+  "kuckucksnest": {"gen": "farm"},
+  "red_sand_light": {"gen": "shore", "shore": {"side": "n", "arrive": 92, "bottle": 1, "scenes": [["wreck", 34], ["boxes", 70], ["light", 112], ["camp", 150], ["wreck", 188]]}},
+  "strand_seven": {"gen": "shore", "shore": {"side": "n", "arrive": 96, "bottle": 1, "scenes": [["launch", 24], ["pier", 52], ["baskets", 88], ["guard", 116], ["huts", 146], ["swan", 178], ["whale", 200]]}},
+  "blackwater": {"gen": "shore", "shore": {"side": "n", "long": 272, "arrive": 84, "bottle": 1, "scenes": [["camp", 24], ["giant", 136], ["boxes", 246]]}}
  }
 }

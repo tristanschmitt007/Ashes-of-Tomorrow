@@ -9,6 +9,8 @@ extends Control
 const Travel = preload("res://scripts/systems/travel.gd")
 const MAPGEN := "res://scripts/systems/mapgen.gd"
 const Sites = preload("res://scripts/systems/sites.gd")      # A16: every location opens a map
+const Shore = preload("res://scripts/systems/shore.gd")      # a click on the sea leads to the beach
+const LOOK_TEXT := "LOOK AROUND HERE"
 const Caravans = preload("res://scripts/systems/caravans.gd")      # travelling traders: carts on the map, meetings on the road, walking with a cart
 const TIME_RATE := 180.0          # game minutes per real second while travelling
 const TIME_CHUNK := 30            # minutes handed to G.pass_time in one go
@@ -36,6 +38,7 @@ var _pos := Vector2.ZERO
 var _target := Vector2.ZERO
 var _target_loc := ""
 var _travelling := false
+var _to_beach := false                # the click was on the sea: on arrival one walks straight down to the water
 var _sel := ""
 var _hover := ""
 var _origin_name := ""
@@ -210,7 +213,7 @@ func _build() -> void:
 	_btn_drink.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	er.add_child(_btn_drink)
 	v.add_child(er)
-	_btn_look = UI.button("LOOK AROUND HERE", look_around, 0, "Leave the road and walk the country around you (you can rest, sort your pack and save there).")
+	_btn_look = UI.button(LOOK_TEXT, look_around, 0, "Leave the road and walk the country around you (you can rest, sort your pack and save there).")
 	v.add_child(_btn_look)
 	_btn_return = UI.button("RETURN", return_to_map)
 	v.add_child(_btn_return)
@@ -295,6 +298,7 @@ func _refresh() -> void:
 	_ration_button(_btn_eat, "food", "EAT")
 	_ration_button(_btn_drink, "drink", "DRINK")
 	_btn_look.visible = _has_mapgen() and not _can_return
+	_btn_look.text = LOOK_TEXT if _travelling or Shore.near(_pos).is_empty() else "WALK THE BEACH"
 	_btn_look.disabled = _travelling or (at != "" and (String(DB.locations[at].get("map", "")) != "" or Sites.can_enter(at)))
 	_btn_return.visible = _can_return
 	_btn_return.text = "RETURN TO %s" % _origin_name.to_upper()
@@ -403,11 +407,17 @@ func travel_to(wp: Vector2, loc_id := "") -> bool:
 	else:
 		loc_id = ""
 		_sel = ""
+	_to_beach = false
 	if not Travel.vehicle_of(_world, DB.vehicles).get("water", false):
+		var wet := Travel.zone_at(dest) == "sea"
 		var clipped := Travel.clip_to_land(_img, _pos, dest)
 		if clipped.distance_to(dest) > 1.0:
 			dest = clipped; loc_id = ""
-			_say("The sea lies in the way. You can go no further than the shore.", "dim")
+			_to_beach = wet and not Shore.near(dest).is_empty()
+			_say("You make for the sea." if _to_beach else "The sea lies in the way. You can go no further than the shore.", "dim")
+			if _to_beach and dest.distance_to(_pos) < 0.5:      # one is standing there already
+				walk_beach()
+				return true
 	if dest.distance_to(_pos) < 0.5:
 		_refresh()
 		return false
@@ -529,6 +539,7 @@ func _arrive() -> void:
 		_say("You reach the place after %d km (%s). A ring of flattened reed, mooring posts with the bark rubbed off them, and water. %s has moved on." % [int(round(_trip_km)), Travel.fmt_hours(_trip_min), DB.locations[_target_loc].get("name", "")], "dim")
 	else:
 		_say("You stop after %d km (%s)." % [int(round(_trip_km)), Travel.fmt_hours(_trip_min)], "dim")
+		if _to_beach and walk_beach(): return
 	_refresh()
 
 # ---------------------------------------------------------------- travelling traders
@@ -759,9 +770,19 @@ func _goto_wild(id: String, todo = null) -> void:
 	gs.close_window()
 	G.goto_map(id, "default")
 
+func walk_beach() -> bool:
+	## down to the water: the beach of this stretch of coast (scripts/systems/shore.gd); false where there is none
+	_to_beach = false
+	if _look != "" or _travelling or _card != null: return false
+	var id := Shore.prepare(_pos)
+	if id == "": return false
+	_goto_wild(id)
+	return true
+
 func look_around() -> void:
 	if _look != "": return
 	if _travelling or _card != null: return
+	if walk_beach(): return
 	var rid := _region_id()
 	var id := _wild_map({"id": "", "kind": "event", "title": "Open country", "text": "", "region": [rid], "weight": 1, "danger": 1, "actors": []})
 	if id == "":

@@ -1406,6 +1406,18 @@ func wehr(what: String, arg := "") -> void:
 # Effects: tide('wait') = sit it out on a wreck, tide('high') = let time pass until it is nearly up, tide('bell') = the bell,
 # tide('sail') = the Marlin floats (quest wh_salvage), tide('table') = the printed table.
 const Tides := preload("res://scripts/systems/tide.gd")
+func shore(what := "") -> void:
+	## Beaches (scripts/systems/shore.gd), about the thing one has just used: shore('gone') = it is not there any more, shore('boom') = a sea mine.
+	var pd = ctx.get("prop")
+	if pd is Dictionary and pd.has("id"): set_prop(String(pd["id"]), "removed", true)
+	if what != "boom": return
+	sfx("explosion")
+	shake(16.0)
+	set_flag("sh_boomed")
+	var n := randi_range(14, 26)
+	if int(player.get("hp", 1)) <= n: n = maxi(0, int(player.get("hp", 1)) - 1)      # it leaves one alive, if only just
+	hurt(n)
+	say("The mine goes up. When you can hear again you are lying four metres further up the beach, and it is raining sand.", "bad")
 func sea() -> float: return Tides.level(float(state["time"]))
 func ebb() -> bool: return sea() < 0.45
 func flood() -> bool: return Tides.rising(float(state["time"]))

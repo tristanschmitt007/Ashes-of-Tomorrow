@@ -812,7 +812,7 @@ def check_dialogues(db, exprs):
         for nid in nodes:
             if nid in seen and nid in edges and nid not in can_end:
                 err("dialogues", f, "%s/%s" % (dl, nid), "no way out: from this node the conversation can never reach 'end'")
-        if dl not in referenced and dl not in {str(e.get("dialogue")) for e in A(D(db.longroad).get("places")) if isinstance(e, dict)}:
+        if dl not in referenced and ('"dialogue": "%s"' % dl) not in all_script_text() and dl not in {str(e.get("dialogue")) for e in A(D(db.longroad).get("places")) if isinstance(e, dict)}:
             warn("dialogues", f, dl, "dialogue is not used by any actor template, map actor, prop or dialogue() effect")
 
 
@@ -951,6 +951,7 @@ def check_maps(db, exprs):
         mid = parts[1]
         spawn = parts[2] if len(parts) > 2 else "default"
         used_maps.add(mid)
+        if mid == "@OUT" and who.startswith("wreck_"): return             # the inside of a wreck: Shore.ensure_inside() puts the beach there
         if mid.startswith("s_") and mid[2:] in db.locations: return      # a generated place, built when somebody walks in
         if mid not in db.maps:
             if ('"%s"' % mid) in scripts_txt:
@@ -1121,6 +1122,11 @@ def check_maps(db, exprs):
             sx, sy = int(spawns["default"][0]), int(spawns["default"][1])
             if inside(sx, sy):
                 seen, todo = {(sx, sy)}, [(sx, sy)]
+                for sn in A(m.get("apart")):          # parts of a map that a jump leads to: their spawns are ways in as well
+                    sp = spawns.get(sn)
+                    if isinstance(sp, list) and len(sp) == 2 and (int(sp[0]), int(sp[1])) not in seen:
+                        seen.add((int(sp[0]), int(sp[1])))
+                        todo.append((int(sp[0]), int(sp[1])))
                 while todo:
                     x, y = todo.pop()
                     o = y & 1
@@ -1141,7 +1147,7 @@ def check_maps(db, exprs):
                         if (int(a["x"]), int(a["y"])) not in seen and not why_blocked(int(a["x"]), int(a["y"])):
                             warn("maps", f, "%s/%s" % (mid, a.get("id", "a%d" % (n + 1))), "actor cannot be reached on foot from spawns.default")
     for mid in db.maps:
-        if mid not in used_maps and ('"%s"' % mid) not in scripts_txt:
+        if mid not in used_maps and ('"%s"' % mid) not in scripts_txt and not mid.startswith("wreck_"):
             warn("maps", db.map_file[mid], mid, "no location, exit, prop or goto_map() leads to this map")
 
 

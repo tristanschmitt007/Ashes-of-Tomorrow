@@ -40,6 +40,8 @@
   "flora": [
    {"set": "reeds", "density": 0.40, "on": ["swamp_mud", "sand_wet"]},
    {"set": "salt_scrub", "density": 0.34, "on": ["sand", "sand_wet", "gravel"]},
+   {"set": "grass_tall", "density": 0.75, "on": ["grass_dry"]},
+   {"set": "grass_dry", "density": 0.60, "on": ["grass_dry"]},
    {"set": "grass_lush", "density": 0.50, "on": ["grass_lush", "moss"]},
    {"set": "grass_tall", "density": 0.22, "on": ["grass_lush", "sand"]},
    {"set": "moss_tufts", "density": 0.20, "on": ["moss", "gravel"]},

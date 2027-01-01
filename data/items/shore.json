@@ -1,0 +1,71 @@
+{
+ "sh_cap": {
+  "name": "Blue Bathing Cap",
+  "type": "quest",
+  "icon": "misc",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "Rubber, blue, with a chin strap. It has been in the sea for a long time, and it has kept its shape."
+ },
+ "sh_glasses": {
+  "name": "Lifeguard's Glasses",
+  "type": "armor",
+  "icon": "helmet",
+  "weight": 0.7,
+  "value": 640,
+  "rarity": "unique",
+  "fixed": true,
+  "desc": "Field glasses on a red strap, with TOWER 7 scratched into the brass. He looked through them for thirty years and hardly ever blinked. Unique: worn on the head, one sees further, and a little sooner.",
+  "armor": {
+   "slot": "head",
+   "mods": {
+    "ac": 1,
+    "sight": 3,
+    "sequence": 2
+   }
+  }
+ },
+ "sh_prism": {
+  "name": "Prism from Red Sand Light",
+  "type": "misc",
+  "icon": "misc",
+  "weight": 1.8,
+  "value": 420,
+  "rarity": "rare",
+  "desc": "Cut glass as long as your forearm. Hold it up, and there's a rainbow on the wall, and it lies exactly where you want it. LT-3 polished it every week for a hundred and twenty-three years, and it was only the spare."
+ },
+ "bw_drawing": {
+  "name": "Land, by Wren",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "Crayon on the back of a duty roster. Land is green, it has legs, and it's smiling. Somebody small is holding it by the hand."
+ },
+ "bw_spike": {
+  "name": "The Bosun's Last Word",
+  "type": "weapon",
+  "base": "pipe_wrench",
+  "tier": 2,
+  "special": "finisher",
+  "icon": "t_knife",
+  "weight": 1.1,
+  "value": 760,
+  "rarity": "unique",
+  "fixed": true,
+  "desc": "A marlinspike as long as your forearm, forged for splicing hawsers. The first bosun of the Blackwater settled arguments with it: he only laid it on the table. Unique: it goes through a plate as if the plate had agreed to it.",
+  "weapon": {
+   "skill": "melee",
+   "dmg": [
+    10,
+    20
+   ],
+   "ap": 3,
+   "range": 1,
+   "crit": 16,
+   "pen": 30,
+   "sfx": "swing",
+   "sprite": "w_blade"
+  }
+ }
+}

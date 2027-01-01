@@ -78,6 +78,8 @@ func _ready() -> void:
 		var lenc := {"id": "shot", "kind": "event", "title": "Wilderness", "danger": 1, "actors": []}
 		if Tr.own_biome(lp, DB.regions[lr]) != "": lenc["biome"] = Tr.own_biome(lp, DB.regions[lr])
 		map_id = String(load("res://scripts/systems/mapgen.gd").prepare(int(lf[1]) if lf.size() > 1 else 1, lr, lenc))
+	if _arg("shore") != "":                        # --shore=<x>,<y>: the beach at a point of the world map
+		map_id = String(load("res://scripts/systems/shore.gd").prepare(Vector2(float(_arg("shore").split(",")[0]), float(_arg("shore").split(",")[1]))))
 	if _arg("pre") != "": G.run(_arg("pre").split(";"))      # --pre="set_flag('x');..": what has happened before the map is entered
 	await gs.enter_map(map_id, _arg("spawn", "default"))
 	var m: MapView = gs.map

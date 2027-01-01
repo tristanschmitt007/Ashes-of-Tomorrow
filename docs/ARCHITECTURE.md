@@ -1097,3 +1097,31 @@ Dreistrom, Hradek, Salzthron, Dijkfort Zeven and Kingsyard are generated towns w
 - **Quests:** `du_votes` Fourteen to Thirteen, `hr_sixth` The Sixth Verse, `sa_count` Three Hundred and Twelve, `wc_steps` Forty Steps a Minute, `ap_ninety` Ninety-Nine. Data in
   `data/{actors,dialogues,quests,items,loot}/drains_<name>.json`.
 - **Test:** `t_drains`; one part alone: `DR=kit|dreistrom|hradek|salzthron|dijkfort|kingsyard`.
+
+## 36. Beaches, wrecks and the tanker
+
+Wherever the land on the world map meets the sea one can walk down to the water: a click on the sea leads to the shore and, on arrival, straight on to the beach; standing by the sea, the button
+LOOK AROUND HERE says WALK THE BEACH (`worldmap.gd: walk_beach()`).
+
+- **`scripts/systems/shore.gd`** builds a beach of 224 x 176 m in about a quarter of a second. `near(pos)` says whether a point is a shore and on which side the sea lies; a stretch of coast of 22 map units is
+  one beach, always the same one (seed = its id, `shore_<x>_<y>_<side>`). Six are remembered, older ones are forgotten and built again. A beach is made in its own coordinates, `u` along the water and `v` from
+  the land to the sea, and turned to its side by `t()`. The country behind the dunes comes from `outland.gd`.
+- **Scenes:** one every forty metres, at least two of them ships: wrecks, a launch, beach chairs, bathing huts, a lifeguard tower, a pier, lost containers, a whale, sea mines, a pillbox, a pleasure boat, graves,
+  a camp of beachcombers, a hermit. Ships with names and logs, names of beaches and the weights of the scenes are in `data/shores.json`.
+- **The sea:** the bed goes into `def["tide"]` (section 32). `"surf": 1.0` gives breakers (`shaders/tide.gdshader`); `tide.line` holds the edge of the highest tide, so that they run along the shore and not
+  along lines of equal depth. In a storm they are higher. Sound: `assets/audio/amb/sea.ogg`.
+- **Inside a wreck:** `data/maps/wreck_{sloop,trawler,tug}.json` (by `tools/maps/shore_in.py`) are patterns (`meta.pattern`) with `@SHIP`, `@LOG` and the exit `map:@OUT`. `ensure_inside()` makes
+  `<beach>_in<n>` out of them when somebody climbs in; `"odds"` on a prop or an actor throws the dice then.
+- **Three places** with `"gen": "shore"` in `data/sites.json`: **Red Sand Light** (quest `sh_ships`, the lamp keeper LT-3 in `red_light_in`), **Strand Seven** (`sh_six`, the lifeguard) and **the Blackwater**
+  (`bw_nine`, a tanker of 238 m with sixty people in it who believe they are at sea; `blackwater_in`). `bp_bottles`: letters in bottles on six of ten beaches, seven in all, from the keeper of Platform Nordstern.
+- **`scripts/world/ext/beacon.gd`**: a prop with `"beacon"` is a lamp that goes round: two beams over the ground and through the air, by night, with a condition, and red between two directions.
+- **Effects:** `shore('gone')` takes away the prop one has just used, `shore('boom')` is a sea mine (14 to 26 points, never the last one).
+- **Hulls and pieces:** `tools/art_beach.py` (dune fence, chairs, huts, lighthouse, pier and so on) and the plans `wf_*` in `tools/data/kit_plans.json`, both through `tools/kit.py`.
+- **Pictures:** `tools/shot.sh out.png --shore=<x>,<y>` (world map coordinates). **Test:** `t_shore`; one part alone: `SH=near|build|world|inside|bottles|six|ships|nine|mine`.
+
+Two rules that came out of this:
+
+- **Sixteen lights:** in the Compatibility renderer a canvas item takes at most 16 lights and ignores the rest. A floor in one piece therefore stayed dark in rooms with many lamps. `_build_floor()` lays it in
+  squares when a map is large or has more than 14 lamps.
+- **Open kit houses:** what stands in the room must not be painted on the floor picture (`*_offen`), or people stand on top of it. `tools/kit_floor.py` takes posts out of the floors of alder, aspen, dune and
+  solis; they stay in the `*_front` picture. Run it after `tools/kit.py` for these four. The back walls (`*_hinten`) are sorted 14 px further back than their foot, so that a bed against the wall is in front of them.

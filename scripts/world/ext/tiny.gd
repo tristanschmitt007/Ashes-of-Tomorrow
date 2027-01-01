@@ -54,7 +54,9 @@ class _Air extends Node2D:
 			for s in [-1.0, 1.0]:
 				var mid: Vector2 = p + side * 5.0 * s + tip * 0.8
 				var end: Vector2 = p + side * 10.5 * s + tip * (0.1 if f > 0.0 else 1.25) - d * 2.0 * k
-				draw_colored_polygon(PackedVector2Array([p + d * 2.0 * k, mid + d * 1.6 * k, end, mid - d * 2.6 * k]), c)
+				# two triangles of its own: at some beats the four points lie on one line, and a polygon cannot be cut up then
+				for w in [[p + d * 2.0 * k, mid + d * 1.6 * k, mid - d * 2.6 * k], [mid + d * 1.6 * k, end, mid - d * 2.6 * k]]:
+					draw_primitive(PackedVector2Array(w), PackedColorArray([c, c, c]), PackedVector2Array())
 
 class _Wet extends Node2D:
 	var o

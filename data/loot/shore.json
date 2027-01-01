@@ -1,0 +1,258 @@
+{
+ "sh_wreck": {
+  "rolls": [
+   3,
+   4
+  ],
+  "items": [
+   [
+    "@pool_components",
+    3
+   ],
+   [
+    "@pool_tools",
+    2
+   ],
+   [
+    "@pool_ammo",
+    2.5
+   ],
+   [
+    "@pool_valuables",
+    1.5
+   ],
+   [
+    "@pool_meds",
+    1.5
+   ],
+   [
+    "@pool_coins",
+    1.5
+   ],
+   [
+    "@pool_weapons_civ",
+    1
+   ],
+   [
+    "canned_fish",
+    2
+   ]
+  ],
+  "always": []
+ },
+ "sh_box": {
+  "rolls": [
+   3,
+   5
+  ],
+  "items": [
+   [
+    "@pool_materials",
+    3
+   ],
+   [
+    "@pool_components",
+    2.5
+   ],
+   [
+    "@pool_ammo",
+    2
+   ],
+   [
+    "@pool_junk",
+    2.5
+   ],
+   [
+    "@pool_armor",
+    1
+   ],
+   [
+    "@pool_books",
+    1
+   ],
+   [
+    "@pool_drink",
+    1.5
+   ],
+   [
+    "@pool_weapons_civ",
+    1
+   ]
+  ],
+  "always": []
+ },
+ "sh_small": {
+  "rolls": [
+   1,
+   3
+  ],
+  "items": [
+   [
+    "@pool_junk",
+    3
+   ],
+   [
+    "@pool_coins_small",
+    2
+   ],
+   [
+    "canned_fish",
+    2
+   ],
+   [
+    "@pool_drink",
+    1.5
+   ],
+   [
+    "@pool_materials",
+    1.5
+   ],
+   [
+    "rope",
+    1
+   ]
+  ],
+  "always": []
+ },
+ "sh_bather": {
+  "rolls": [
+   1,
+   3
+  ],
+  "items": [
+   [
+    "@pool_books",
+    2
+   ],
+   [
+    "@pool_coins_small",
+    2
+   ],
+   [
+    "@pool_drink",
+    2
+   ],
+   [
+    "val_watch",
+    0.7
+   ],
+   [
+    "@pool_junk",
+    2
+   ]
+  ],
+  "always": []
+ },
+ "sh_hut": {
+  "rolls": [
+   2,
+   3
+  ],
+  "items": [
+   [
+    "@pool_junk",
+    2
+   ],
+   [
+    "@pool_valuables",
+    1
+   ],
+   [
+    "@pool_coins",
+    1.5
+   ],
+   [
+    "@pool_armor",
+    1
+   ],
+   [
+    "@pool_meds",
+    1
+   ],
+   [
+    "rope",
+    1
+   ]
+  ],
+  "always": []
+ },
+ "sh_pillbox": {
+  "rolls": [
+   3,
+   4
+  ],
+  "items": [
+   [
+    "@pool_ammo",
+    5
+   ],
+   [
+    "@pool_weapons_civ",
+    1.5
+   ],
+   [
+    "@pool_meds",
+    1.5
+   ],
+   [
+    "@pool_armor",
+    1
+   ]
+  ],
+  "always": []
+ },
+ "sh_stock": {
+  "rolls": [
+   7,
+   10
+  ],
+  "items": [
+   [
+    "@pool_components",
+    3
+   ],
+   [
+    "@pool_junk",
+    3
+   ],
+   [
+    "@pool_valuables",
+    1.5
+   ],
+   [
+    "@pool_ammo",
+    3
+   ],
+   [
+    "@pool_tools",
+    2
+   ],
+   [
+    "@pool_meds",
+    1.5
+   ],
+   [
+    "@pool_books",
+    1
+   ],
+   [
+    "@pool_weapons_civ",
+    1.5
+   ],
+   [
+    "canned_fish",
+    3
+   ],
+   [
+    "rope",
+    1.5
+   ]
+  ],
+  "always": [
+   [
+    "canned_fish",
+    3
+   ]
+  ]
+ }
+}

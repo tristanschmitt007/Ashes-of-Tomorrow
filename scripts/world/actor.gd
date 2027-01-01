@@ -1012,7 +1012,7 @@ func bark(text: String) -> void:
 	if bark_t > 0: return
 	bark_t = 4.0
 	var l := Label.new()
-	l.text = text
+	l.text = text.replace("*", "")             # *stress* is for books and dialogues, a label would show the stars
 	l.add_theme_font_override("font", UI.f_cond)
 	l.add_theme_font_size_override("font_size", 18)
 	l.add_theme_color_override("font_color", Color("e8e2c8"))

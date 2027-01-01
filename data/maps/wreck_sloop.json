@@ -1,0 +1,79 @@
+{
+ "id": "wreck_sloop",
+ "name": "@SHIP",
+ "w": 22,
+ "h": 14,
+ "outdoor": false,
+ "music": "wasteland",
+ "amb": "wind",
+ "cutaway": "all",
+ "region": "drowned_coast",
+ "weather": ["clear"],
+ "ambient": [0.2208, 0.24, 0.2544],
+ "dark": 30,
+ "spawn_face": 6,
+ "pattern": true,
+ "floor_key": {"a": "dirt", "b": "grass_dry", "c": "mud", "d": "ash", "e": "sand", "f": "rubble", "g": "rock", "h": "gravel", "i": "asphalt", "j": "concrete", "k": "concrete_cracked", "l": "tiles_clinic", "m": "tiles_dark", "n": "metal_plate", "o": "metal_grate", "p": "wood_planks", "q": "carpet_red", "r": "cobble", "s": "water", "t": "toxic", "u": "sand_wet", "v": "swamp_mud"},
+ "floor": [
+  "                      ",
+  "                      ",
+  "                      ",
+  "                      ",
+  "    pvppvvvpppp       ",
+  "    vvvpvvvupppup     ",
+  "    pvvpppuuupuuup    ",
+  "    ppppppuuuuuuu     ",
+  "    ppppppuuuuu       ",
+  "         oo           ",
+  "         oo           ",
+  "                      ",
+  "                      ",
+  "                      "
+ ],
+ "wall_key": {"C": "concrete", "B": "brick", "S": "scrap", "P": "plaster", "K": "bunker", "W": "wood", "R": "rock"},
+ "walls": [
+  "......................",
+  "......................",
+  "......................",
+  "...SSSSSSSSSSSSS......",
+  "...S...........SSS....",
+  "...S.............SS...",
+  "...S..............S...",
+  "...S.............SS...",
+  "...S...........SSS....",
+  "...SSSSSS..SSSSS......",
+  "........S..S..........",
+  "........SSSS..........",
+  "......................",
+  "......................"
+ ],
+ "zones": [
+  
+ ],
+ "props": [
+  {"prop": "bunk", "x": 12, "y": 4, "name": "Bunk", "desc": "The blanket has been folded into a square, and it's still a square, and it's green.", "id": "p1"},
+  {"prop": "bunk", "x": 15, "y": 5, "name": "Bunk", "solid": false, "desc": "Too short for anybody but a boy.", "id": "p2"},
+  {"prop": "f_table_folding", "x": 9, "y": 5, "name": "Cabin table", "desc": "There's a rim round it so that nothing falls off when she rolls. Everything has slid against the rim on one side, and stayed there.", "id": "p3"},
+  {"prop": "chair", "x": 8, "y": 5, "solid": false, "name": "Stool", "id": "p4"},
+  {"prop": "desk", "x": 6, "y": 4, "name": "Chart table", "desc": "A chart with a pencil line on it. The line goes very straight for a long way, and then it stops, and there's a small hole where the pencil went through.", "id": "p5"},
+  {"prop": "rg_ledger", "x": 6, "y": 6, "name": "Log book", "text": "@SHIP\n\n@LOG", "solid": false, "id": "p6"},
+  {"prop": "footlocker", "x": 12, "y": 7, "container": {"loot": "sh_wreck"}, "name": "Seaman's chest", "desc": "There's a photograph inside the lid. The sea has taken the faces and left the dresses.", "id": "p7"},
+  {"prop": "f_locker_green", "x": 4, "y": 4, "container": {"loot": "sh_hut"}, "name": "Oilskins", "desc": "They're hanging up, all four, and the boots are under them, as if it were only that nobody was in them just now.", "id": "p8"},
+  {"prop": "crate", "x": 15, "y": 7, "container": {"loot": "sh_small"}, "name": "Stores", "desc": "Tins. No labels: the sea has eaten them off. Dinner will be a surprise.", "id": "p9"},
+  {"prop": "w_barrel_stove", "x": 4, "y": 7, "name": "Stove", "desc": "Cold. There's a pan on it, and the rust in the pan has kept the shape of two eggs.", "id": "p10"},
+  {"prop": "w_lantern", "x": 11, "y": 7, "solid": false, "name": "Lantern", "light": {"color": "#ffb668", "r": 6, "e": 1.0, "flicker": 0.12, "z": 1.6, "always": true}, "odds": 0.5, "id": "p11"},
+  {"x": 7, "y": 6, "solid": false, "light": {"color": "#a9bcc4", "r": 6, "e": 0.75, "flicker": 0.0, "z": 3.0, "always": true}, "id": "p12"},
+  {"x": 13, "y": 6, "solid": false, "light": {"color": "#a9bcc4", "r": 6, "e": 0.75, "flicker": 0.0, "z": 3.0, "always": true}, "id": "p13"},
+  {"prop": "bone_pile", "x": 15, "y": 6, "solid": false, "name": "Somebody", "desc": "He had lain down for a minute.", "odds": 0.35, "id": "p14"}
+ ],
+ "actors": [
+  {"tpl": "sh_hermit", "x": 12, "y": 6, "id": "sh_hermit", "face": 4, "odds": 0.28}
+ ],
+ "exits": [
+  {"x": 9, "y": 10, "w": 2, "h": 1, "to": "map:@OUT", "name": "Up the companionway"}
+ ],
+ "spawns": {"default": [9, 8]},
+ "triggers": [
+  
+ ]
+}
