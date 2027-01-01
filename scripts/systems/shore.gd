@@ -32,6 +32,7 @@ static func kit() -> Dictionary:
 
 # ================================================================ the world map
 static func near(pos: Vector2) -> Dictionary:
+	pos = Travel.ashore(Travel.zone_image(), pos)          # somebody who stands at the water's edge may have it all round their boots
 	var here := Travel.zone_at(pos)
 	if here == "" or here == "sea" or here == "mountains" or here == "snowfield": return {}
 	var sum := Vector2.ZERO

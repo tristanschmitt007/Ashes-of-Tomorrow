@@ -72,6 +72,39 @@ func near_check() -> void:
 
 const Travel = preload("res://scripts/systems/travel.gd")
 
+func click_check() -> void:
+	## Every click on the sea leads to a beach, wherever one comes from: where the way ends there is land under one's feet, and the sea is near.
+	var img := Travel.zone_image()
+	var n := 0
+	var wet := 0
+	var none := 0
+	var rock := 0
+	var ends := {}
+	for from in [Vector2(1200, 300), Vector2(560, 420), Vector2(1020, 760)]:
+		ok(Travel.zone_at(from) != "sea", "  %s is a place to start from" % str(from))
+		for y in range(10, img.get_height(), 22):
+			for x in range(10, img.get_width(), 22):
+				var to := Vector2(x, y)
+				if Travel.zone_at(to) != "sea": continue
+				var stop := Travel.clip_to_land(img, from, to)
+				if stop.distance_to(to) <= 1.0: continue
+				n += 1
+				ends[stop] = true
+				var z := Travel.zone_at(stop)
+				if z == "sea": wet += 1
+				elif Shore.near(stop).is_empty():
+					if z == "mountains" or z == "snowfield": rock += 1
+					else: none += 1
+	print("SHORE clicks %d, ends %d, in the water %d, without a beach %d, rock and ice %d" % [n, ends.size(), wet, none, rock])
+	ok(n > 500 and ends.size() > 60, "clicks on the sea: %d, with %d different ends" % [n, ends.size()])
+	ok(wet == 0, "none of them ends in the water (%d)" % wet)
+	ok(none == 0, "and every one at a beach (%d do not)" % none)
+	for v in [Vector2(440, 50), Vector2(950, 50), Vector2(1280, 50)]:      # three that did not (reported from the PC on 1 January)
+		var stop := Travel.clip_to_land(img, Vector2(1200, 300), v)
+		ok(Travel.zone_at(stop) != "sea" and not Shore.near(stop).is_empty(), "  a click at %s ends at a beach (%s)" % [str(v), str(stop)])
+	for v in [Vector2(1066, 256), Vector2(1091, 191), Vector2(1219, 240)]:      # somebody who has saved the game standing there
+		ok(not Shore.near(v).is_empty(), "  and from %s one walks onto it too" % str(v))
+
 func sane(def: Dictionary, what: String) -> void:
 	var bad: Array = Sites4.check(def)
 	ok(bad.is_empty(), "%s: everything can be reached %s" % [what, str(bad.slice(0, 4))])
@@ -159,6 +192,12 @@ func world_check() -> void:
 	gs.open_window("worldmap")
 	await wait(0.4)
 	var w = gs.window
+	w._pos = v
+	w._refresh()
+	for q in [Vector2(440, 50), Vector2(950, 50), Vector2(1280, 50)]:
+		w._pos = Vector2(1200, 300)
+		ok(w.travel_to(q) and w._to_beach and w._travelling, "a click at %s out on the sea sets off for the beach" % str(q))
+		w.stop_travel()
 	w._pos = v
 	w._refresh()
 	ok(w._btn_look.text == "WALK THE BEACH", "by the sea the button says so: %s" % w._btn_look.text)
@@ -446,7 +485,7 @@ func _ready() -> void:
 	await get_tree().process_frame
 	var only := OS.get_environment("SH")
 	if only == "" or only.split(",").has("near"): town_data()
-	for p in [["near", near_check], ["build", build_check], ["world", world_check], ["inside", inside_check], ["bottles", bottles_check], ["six", six_check], ["ships", ships_check], ["nine", nine_check], ["mine", mine_check]]:
+	for p in [["near", near_check], ["click", click_check], ["build", build_check], ["world", world_check], ["inside", inside_check], ["bottles", bottles_check], ["six", six_check], ["ships", ships_check], ["nine", nine_check], ["mine", mine_check]]:
 		if only != "" and not only.split(",").has(p[0]): continue
 		print("-- ", p[0])
 		await p[1].call()

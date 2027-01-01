@@ -113,15 +113,36 @@ static func is_water(img: Image, pos: Vector2) -> bool:
 		if img.get_pixel(x, y).r < 0.03: hits += 1
 	return n > 0 and hits * 2 > n
 
+static func ashore(img: Image, pos: Vector2, reach := 12) -> Vector2:
+	## the nearest point that is land itself; pos when it is land already, or when there is none within reach
+	if img == null or img.is_empty(): return pos
+	var c := Vector2i(pos.floor())
+	var land := func(q: Vector2i) -> bool: return q.x >= 0 and q.y >= 0 and q.x < img.get_width() and q.y < img.get_height() and img.get_pixelv(q).r >= 0.03
+	if land.call(c): return pos
+	var best := pos
+	var far := INF
+	for r in range(1, reach + 1):
+		if far < r: break                  # nothing on this ring or beyond it can be nearer
+		for dy in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				if maxi(absi(dx), absi(dy)) != r: continue
+				var q := c + Vector2i(dx, dy)
+				var d := (Vector2(q) + Vector2(0.5, 0.5)).distance_to(pos)
+				if d < far and land.call(q):
+					far = d
+					best = Vector2(q) + Vector2(0.5, 0.5)
+	return best
+
 static func clip_to_land(img: Image, a: Vector2, b: Vector2) -> Vector2:
 	## the last point on the way from a to b before the sea begins (b itself when the way is dry)
+	## It is always land itself: is_water() asks for most of what lies around, and on a ragged coast the middle of that may be wet.
 	if img == null or img.is_empty(): return b
 	var d := a.distance_to(b)
 	var steps := int(d / 3.0)
 	var last := a
 	for i in range(1, steps + 1):
 		var p := a.lerp(b, float(i) / float(steps))
-		if is_water(img, p): return last
+		if is_water(img, p): return ashore(img, last)
 		last = p
 	return b
 
