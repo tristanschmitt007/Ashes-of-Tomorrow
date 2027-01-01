@@ -1,0 +1,5 @@
+{
+ "pool_packs": {"rolls": 1, "items": [["pack_satchel", 6], ["pack_day", 3], ["pack_army", 0.7], ["pack_courier", 0.5], ["pack_porter", 0.2]]},
+ "pool_packs_mil": {"rolls": 1, "items": [["pack_army", 6], ["pack_day", 2], ["pack_courier", 0.7], ["pack_porter", 0.5], ["pack_expedition", 0.4]]},
+ "pool_packs_trade": {"rolls": 1, "items": [["pack_satchel", 2], ["pack_day", 4], ["pack_army", 3], ["pack_courier", 2], ["pack_porter", 1.5], ["pack_expedition", 0.5]]}
+}

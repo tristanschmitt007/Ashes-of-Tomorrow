@@ -11,12 +11,12 @@
  },
  "rh_stock_shop": {
   "rolls": [7, 10],
-  "items": [["canned_food", 4, [1, 2]], ["hardtack", 3, [1, 3]], ["canned_fish", 2, 1], ["canned_peaches", 1, 1], ["rope", 2, 1], ["battery", 2, 1], ["junk_soap", 2, [1, 2]], ["junk_cards", 1, 1], ["junk_tobacco", 2, [1, 2]], ["junk_cigarettes", 1, 1], ["bandage", 3, [1, 2]], ["painkiller", 2, 1], ["sewing_kit", 1, 1], ["cloth", 2, [1, 3]], ["flashlight", 1, 1], ["goggles", 1, 1], ["cap", 2, 1], ["scarf", 2, 1], ["tea_nettle", 2, [1, 2]], ["lockpick", 0.5, 1], ["filter_cartridge", 1, 1]],
-  "always": [["water_clean", 3], ["hardtack", 3], ["bandage", 2], ["rope", 1], ["bedroll", 1]]
+  "items": [["canned_food", 4, [1, 2]], ["hardtack", 3, [1, 3]], ["canned_fish", 2, 1], ["canned_peaches", 1, 1], ["rope", 2, 1], ["battery", 2, 1], ["junk_soap", 2, [1, 2]], ["junk_cards", 1, 1], ["junk_tobacco", 2, [1, 2]], ["junk_cigarettes", 1, 1], ["bandage", 3, [1, 2]], ["painkiller", 2, 1], ["sewing_kit", 1, 1], ["cloth", 2, [1, 3]], ["flashlight", 1, 1], ["goggles", 1, 1], ["cap", 2, 1], ["scarf", 2, 1], ["tea_nettle", 2, [1, 2]], ["lockpick", 0.5, 1], ["filter_cartridge", 1, 1], ["@pool_packs_trade", 1]],
+  "always": [["water_clean", 3], ["hardtack", 3], ["bandage", 2], ["rope", 1], ["bedroll", 1], ["pack_satchel", 1]]
  },
  "sq_stock_dora": {
   "rolls": [5, 8],
-  "items": [["@pool_junk", 6], ["cloth", 3, [1, 3]], ["scrap_metal", 3, [1, 4]], ["canned_food", 2, 1], ["bandage", 2, 1], ["lockpick", 2, 1], ["knife", 1, 1], ["rope", 2, 1], ["bottle_empty", 2, [1, 3]], ["leather", 2, 1], ["wire", 2, [1, 2]], ["duct_tape", 1, 1], ["@pool_valuables", 1], ["junk_boots", 1, 1]],
+  "items": [["@pool_junk", 6], ["cloth", 3, [1, 3]], ["scrap_metal", 3, [1, 4]], ["canned_food", 2, 1], ["bandage", 2, 1], ["lockpick", 2, 1], ["knife", 1, 1], ["rope", 2, 1], ["bottle_empty", 2, [1, 3]], ["leather", 2, 1], ["wire", 2, [1, 2]], ["duct_tape", 1, 1], ["@pool_valuables", 1], ["junk_boots", 1, 1], ["@pool_packs", 1]],
   "always": [["canned_food", 2], ["water_clean", 2], ["bandage", 1]]
  }
 }

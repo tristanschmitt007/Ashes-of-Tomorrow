@@ -292,7 +292,7 @@ func item_tooltip(inst: Dictionary) -> String:
 	var d: Dictionary = DB.item(inst["id"])
 	var lines: Array = [DB.item_name(inst)]
 	var rar := Rules.item_rarity(inst)
-	lines.append("%s %s" % [rar.capitalize(), String(d.get("type", "item")).capitalize()])
+	lines.append("%s %s" % [rar.capitalize(), "Backpack" if d.has("pack") else String(d.get("type", "item")).capitalize()])
 	if d.has("weapon"):
 		var w := Rules.weapon_of(inst)
 		lines.append("Damage %d-%d %s   AP %d   Range %d" % [w["dmg"][0], w["dmg"][1], w["dtype"], w["ap"], w["range"]])
@@ -303,17 +303,20 @@ func item_tooltip(inst: Dictionary) -> String:
 			lines.append("\u2605 %s: %s" % [sp.get("name", ""), sp.get("desc", "")])
 		if d.has("base"): lines.append("Rare variant of: %s" % DB.item(String(d["base"])).get("name", ""))
 	if d.has("armor"):
-		var a: Dictionary = d["armor"].get("mods", {})
-		var parts: Array = []
-		for k in a: parts.append("%s %s%s" % [mod_name(k), "+" if float(a[k]) >= 0 else "", str(snappedf(float(a[k]), 0.1)).trim_suffix(".0")])
-		lines.append(", ".join(parts))
+		lines.append(_mods_line(d["armor"].get("mods", {})))
 		lines.append_array(Rules.armor_notes(d))       # weapons agent: armour flags (night vision, eye protection)
+	if d.has("pack"): lines.append(_mods_line(d["pack"].get("mods", {})))
 	for af in inst.get("affixes", []):
 		lines.append("* %s: %s" % [DB.affixes.get(af, {}).get("name", af), DB.affixes.get(af, {}).get("desc", "")])
 	if inst.has("cond"): lines.append("Condition %d%%" % int(inst["cond"]))
 	if d.has("desc"): lines.append(d["desc"])
 	lines.append("Weight %.1f   Value %d" % [Rules.item_weight(inst), Rules.item_value(inst)])
 	return "\n".join(lines)
+
+func _mods_line(mods: Dictionary) -> String:
+	var parts: Array = []
+	for k in mods: parts.append("%s %s%s%s" % [mod_name(k), "+" if float(mods[k]) >= 0 else "", str(snappedf(float(mods[k]), 0.1)).trim_suffix(".0"), " kg" if k == "carry" else ""])
+	return ", ".join(parts)
 
 func mod_name(k: String) -> String:
 	var names := {"ac": "Armor Class", "dr_normal": "Physical DR%", "dr_fire": "Fire DR%", "dr_energy": "Energy DR%", "dr_electric": "Electric DR%", "dr_poison": "Poison DR%", "dr_explosive": "Blast DR%",

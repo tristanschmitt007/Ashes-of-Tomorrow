@@ -48,6 +48,8 @@ static func sources(c: Dictionary) -> Array:
 			if not ad.is_empty(): out.append(ad)
 			for a in it.get("affixes", []):
 				if DB.affixes.has(a): out.append(DB.affixes[a])
+	var bp = eq.get("back")      # a backpack counts only while it is worn
+	if bp is Dictionary: out.append(DB.item(bp.get("id", "")).get("pack", {}))
 	# the wielded weapon: "mods" inside its weapon definition and "mods" of its affixes act on the wielder
 	var wi = eq.get("weapon")
 	if wi is Dictionary and DB.items.has(wi.get("id", "")):

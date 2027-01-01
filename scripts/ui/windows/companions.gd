@@ -9,7 +9,7 @@ extends Control
 ## talk(), dismiss() (twice: the first call arms the button), give(inst), take(inst), wear(inst), take_off(slot),
 ## open_pack(), buttons() -> Array of every Button that is visible now.
 
-const SLOTS := [["weapon", "WEAPON"], ["weapon2", "SECOND WEAPON"], ["armor", "ARMOUR"], ["head", "HEAD"]]
+const SLOTS := [["weapon", "WEAPON"], ["weapon2", "SECOND WEAPON"], ["armor", "ARMOUR"], ["head", "HEAD"], ["back", "BACK"]]
 
 var _gs = null
 var _lib = null

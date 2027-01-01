@@ -5,7 +5,7 @@ extends Control
 
 const FILTERS := [["all", "ALL"], ["weapon", "WEAPONS"], ["armor", "ARMOUR"], ["aid", "AID"], ["ammo", "AMMO"], ["misc", "MISC"], ["quest", "QUEST"]]
 const SORTS := ["type", "name", "weight", "value", "rarity"]
-const SLOTS := [["weapon", "WEAPON 1 (ACTIVE)"], ["weapon2", "WEAPON 2"], ["armor", "ARMOUR"], ["head", "HEAD"]]
+const SLOTS := [["weapon", "WEAPON 1 (ACTIVE)"], ["weapon2", "WEAPON 2"], ["armor", "ARMOUR"], ["head", "HEAD"], ["back", "BACK"]]
 const CAT_ORDER := ["weapon", "armor", "aid", "ammo", "misc", "quest"]
 const LOWER_BETTER := ["ap_move", "ap_aimed", "bright_penalty", "hunger_pct", "thirst_pct", "wear_pct", "taken_pct"]
 const DTYPES := [["normal", "Physical"], ["blunt", "Blunt"], ["fire", "Fire"], ["energy", "Energy"], ["electric", "Electric"], ["poison", "Poison"],
@@ -139,9 +139,10 @@ static func destroy(c: Dictionary, inst: Dictionary, n := -1) -> int:
 	return int(part.get("n", 0))
 
 static func armor_mods(inst: Dictionary) -> Dictionary:
-	## Armour modifiers of an instance including its affixes.
+	## Modifiers of worn things (armour, backpacks) including their affixes.
 	var out := {}
-	var base: Dictionary = DB.item(inst["id"]).get("armor", {}).get("mods", {})
+	var d: Dictionary = DB.item(inst["id"])
+	var base: Dictionary = d.get("armor", d.get("pack", {})).get("mods", {})
 	for k in base: out[k] = float(out.get(k, 0.0)) + float(base[k])
 	for a in inst.get("affixes", []):
 		var m: Dictionary = DB.affixes.get(a, {}).get("mods", {})
@@ -314,9 +315,9 @@ class Slot extends PanelContainer:
 	var _name: Label
 	var _info: Label
 
-	func setup(w, s: String, title: String) -> void:
+	func setup(w, s: String, title: String, wide := 168) -> void:
 		win = w; slot = s
-		custom_minimum_size = Vector2(168, 150)
+		custom_minimum_size = Vector2(wide, 150)
 		add_theme_stylebox_override("panel", UI.flat(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 2))
 		var v := VBoxContainer.new()
 		v.add_theme_constant_override("separation", 2)
@@ -331,7 +332,7 @@ class Slot extends PanelContainer:
 		_icon = UI.icon_rect(null, 68)
 		_box.add_child(_icon)
 		v.add_child(_box)
-		_name = UI.label("", 14, UI.GREEN)
+		_name = UI.label("", 14 if wide >= 150 else 16, UI.GREEN, "mono" if wide >= 150 else "cond")
 		_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_name.clip_text = true
 		_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -469,16 +470,16 @@ func _build_left() -> Control:
 	v.add_child(top)
 	_stats = UI.rich("", 15, true)
 	v.add_child(_stats)
-	var grid := GridContainer.new()
-	grid.columns = 2
-	grid.add_theme_constant_override("h_separation", 12)
-	grid.add_theme_constant_override("v_separation", 6)
+	var hands := UI.hbox(12)             # the two weapons side by side, below them what is worn
+	var worn := UI.hbox(8)
 	for s in SLOTS:
 		var box := Slot.new()
-		box.setup(self, s[0], s[1])
-		grid.add_child(box)
+		var held: bool = String(s[0]).begins_with("weapon")
+		box.setup(self, s[0], s[1], 168 if held else 112)
+		(hands if held else worn).add_child(box)
 		_slot_boxes[s[0]] = box
-	v.add_child(grid)
+	v.add_child(hands)
+	v.add_child(worn)
 	v.add_child(UI.spacer(0, 0, true))
 	v.add_child(UI.button("SWAP WEAPONS", _swap, 0, "Make weapon 2 the active weapon (key X on the map)."))
 	return v

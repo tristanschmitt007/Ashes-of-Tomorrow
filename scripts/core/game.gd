@@ -323,8 +323,17 @@ func new_player(d: Dictionary) -> Dictionary:
 			var wd: Dictionary = DB.item(it["id"]).get("weapon", {})
 			if int(wd.get("mag", 0)) > 0: it["ammo"] = int(wd["mag"])
 			c["eq"][slot] = it
+	if not d.is_empty(): start_pack(c)      # {} = only the defaults for load_game
 	c["hp"] = Rules.max_hp(c)
 	return c
+
+func start_pack(c: Dictionary) -> void:
+	## What the figure of the player wears from the first day: the man a pack on his back, the woman a pouch on her belt.
+	## Once in a game ("pack0"); saves from before the backpacks get theirs when they are loaded.
+	if c.has("pack0"): return
+	c["pack0"] = true
+	if c["eq"].get("back") is Dictionary: return
+	c["eq"]["back"] = make_item("pack_pouch" if String(c.get("sprite", "")).begins_with("tp_player_f") else "pack_road")
 
 func party() -> Array:
 	var p: Array = [player]
@@ -507,11 +516,12 @@ func slot_for(it: Dictionary) -> String:
 	var d: Dictionary = DB.item(it["id"])
 	if d.has("weapon"): return "weapon"
 	if d.has("armor"): return d["armor"].get("slot", "armor")
+	if d.has("pack"): return "back"
 	return ""
 
 func equip(c: Dictionary, it: Dictionary, slot := "") -> bool:
 	## slot "" = choose automatically (a second weapon goes to the free weapon2 slot); an explicit slot is honoured
-	## but must fit the item (weapons: weapon / weapon2, armour: its own slot).
+	## but must fit the item (weapons: weapon / weapon2, armour and backpacks: their own slot).
 	var want := slot_for(it)
 	if want == "": return false
 	if c.get("no_gear", false):      # A24: Brass and Pip carry things but cannot use weapons or armour
@@ -799,6 +809,7 @@ func load_game(slot: String) -> bool:
 	_migrate(d, from)
 	_fill(d, state)
 	_fix_char(d["player"], new_player({}))
+	start_pack(d["player"])
 	var comps: Array = []
 	for c in d["companions"]:
 		if not (c is Dictionary) or String(c.get("id", "")) == "": continue

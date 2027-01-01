@@ -5,8 +5,9 @@
     ["scrap_metal", 2, [2, 5]], ["electronics", 1, 1], ["rope", 3, 1], ["adhesive", 2, [1, 2]], ["machine_oil", 2, 1], ["battery", 2, [1, 2]],
     ["filter_cartridge", 1, 1], ["fuel_can", 1, 1], ["knife", 1, 1], ["crowbar", 2, 1], ["flashlight", 2, 1], ["sewing_kit", 2, 1], ["cooking_pot", 1, 1],
     ["armor_patch", 2, [1, 2]], ["repair_kit_armor", 1, 1], ["lockpick", 1, 1], ["jacket", 1, 1], ["coat", 2, 1], ["overalls", 2, 1], ["cap", 2, 1], ["scarf", 2, 1],
-    ["goggles", 1, 1], ["junk_soap", 2, [1, 2]], ["junk_tobacco", 2, [1, 2]], ["junk_cards", 1, 1], ["book_foraging", 1, 1], ["geiger_counter", 1, 1]
-   ], "always": [["water_clean", 4], ["bread", 3], ["bandage", 2], ["tool_kit", 1], ["canned_food", 2], ["rope", 1]]},
+    ["goggles", 1, 1], ["junk_soap", 2, [1, 2]], ["junk_tobacco", 2, [1, 2]], ["junk_cards", 1, 1], ["book_foraging", 1, 1], ["geiger_counter", 1, 1],
+    ["@pool_packs_trade", 2]
+   ], "always": [["water_clean", 4], ["bread", 3], ["bandage", 2], ["tool_kit", 1], ["canned_food", 2], ["rope", 1], ["pack_day", 1]]},
  "kw_stock_guns": {"rolls": [8, 11], "items": [
     ["pistol_makeshift", 3, 1], ["pistol_22", 3, 1], ["pistol_9mm", 2, 1], ["revolver", 2, 1], ["pistol_heavy", 1, 1], ["smg_9mm", 1, 1], ["rifle_22", 3, 1],
     ["rifle_hunting", 2, 1], ["rifle_lever", 2, 1], ["crossbow", 2, 1], ["shotgun_pipe", 2, 1], ["shotgun_sawn", 2, 1], ["shotgun_double", 2, 1], ["machete", 2, 1],
