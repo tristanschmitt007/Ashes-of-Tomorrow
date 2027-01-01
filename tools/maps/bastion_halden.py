@@ -63,30 +63,61 @@ for x, y in ((8, 134), (172, 134), (172, 78)): m.prop("w_floodlight", x, y, name
 U = m.kit("k_union", 36, 34, id="hd_union", name="Issue Hall", enter=[say("The Issue Hall. Five decks of concrete overhead, lamps on wires, and some hundred people who keep their voices down. Every stall has a number. So has every customer.")]); T = U["T"]
 def P(o, pid_, x, z, r=0, **kw): a, b = o["T"](x, z); return m.prop(pid_, a, b, r, **kw)
 def C(o, pid_, x, z, r=0, **kw): a, b = o["T"](x, z); return m.container(pid_, a, b, r=r, **kw)
-for x, z in ((-17, 9), (-9, 9), (14, 8)): P(U, "market_stall", x, z, name="Issue stall", desc="Turnips, soap, lamp oil, turnips. A card in a frame: ONE PER BOOK. THE SCALE IS FINAL.")
-for x, z in ((-17, -9), (-8, -10), (5, -10), (20, -10)): P(U, "market_stall_b", x, z, name="Issue stall", desc="Closed. The shutter card says at what minute it will open.")
-P(U, "t_stall", 7, 9, name="Quartermaster's stall", desc="Field grey, stencilled, stacked by size. The price of everything is painted on the board behind it, and has not changed since 2079.")
-P(U, "t_stall", 19, -3, name="Armoury counter", desc="Arms Directorate. Weapons are sold unloaded and wrapped, like fish.")
-P(U, "f_desk_metal", -19, 2, 1, name="Director of Supply", desc="A desk at the head of the hall, where everybody can see it and he can see everybody. Two trays: IN, and IN AGAIN.")
-P(U, "rg_ledger", -19, -1, name="Supply ledger", desc="Sacks out, sacks in, sacks that were lighter than they ought to have been.", dialogue="hd_ledger", id="hd_ledger")
-P(U, "chair", -20, 2, solid=False); P(U, "footlocker", -20, 5); P(U, "banner_directorate", -20, -3, name="Banner", desc="Black and iron grey. ORDER REMEMBERS.")
-P(U, "rg_press", 12, 14, id="hd_scale", name="Ration scale", dialogue="hd_scale", desc="A pre-war platform scale, polished every morning. The brass seal of the Supply Directorate hangs from the beam.")
-P(U, "sack_pile", 15, 14); P(U, "sack_pile", 15, 16); P(U, "sack_pile", 14, 18); P(U, "crate_large", 10, 18)
-C(U, "crate_large", -14, -19, items=[["canned_food", 3], ["cloth", 2]], lock=35, name="Stock crate 114", desc="Nailed, roped, sealed, and written down in three places.", use=THEFT + ["set_flag('hd_stole_hall')"])
-C(U, "w_crate_wood", -6, -19, items=[["duct_tape", 1], ["scrap_metal", 3], ["wire", 2]], lock=20, name="Stock crate 115", use=THEFT)
-for x, z in ((-4, -18), (24, -19), (12, -18), (-18, 13)): P(U, "crate", x, z)
-for x, z in ((1, 13), (-12, 15), (-4, -12), (15, 2), (-18, -5), (22, 14), (-16, -12), (11, -13), (27, -16), (-19, 11), (3, 5), (12, -6), (-4, 3)): P(U, "lamp_floor", x, z, name="Hall lamp", light=dict(color="#ffd9a0", r=8, e=1.05, flicker=.03, z=2.0))
-for x, z in ((-13, 12), (-13, -14), (11, 6)): P(U, "market_stall", x, z + (z == -14), name="Issue stall", desc="Mending, sharpening, soling. Each pair of boots has a ticket, and the ticket has a witness.")
-for x, z, n in ((-9, -14, "Mending table"), (-7, -14, "Mending table"), (16, -15, "Sorting table"), (18, -15, "Sorting table")): P(U, "f_table_trestle", x, z, name=n, desc="Coats without buttons on the left, buttons without coats on the right.")
-for x, z in ((4, -2), (4, 0), (4, 2), (7, -2), (7, 0), (7, 2)): P(U, "bench", x, z, solid=False, name="Waiting bench", desc="Numbered by the seat.")
-P(U, "w_barrel_stove", 10, -3, name="Stove"); P(U, "wall_clock_post", 11, 1, name="Hall clock", desc="Six minutes fast, so that nobody is late."); P(U, "notice_board", 5, 5, name="Issue list", desc="MONDAY SOAP. TUESDAY TURNIPS. WEDNESDAY TURNIPS. THURSDAY COMPLAINTS. FRIDAY LAMP OIL.")
-for x, z in ((-14, -5), (-2, -4), (6, -4), (14, -5)): P(U, "banner_directorate", x, z, name="Banner", desc="Black and iron grey. ORDER REMEMBERS.")
-P(U, "handcart_sacks", 1, -14, name="Issue cart", desc="Forty sacks, forty tags."); P(U, "handcart", 20, 17, name="Handcart"); P(U, "handcart_bottles", -16, -16, name="Milk cart", desc="Powdered milk, stirred at five in the morning. Returned bottles are counted twice.")
-for x, z in ((-19, -14), (-18, -14), (-19, -13), (28, -18), (28, -17), (3, -19), (4, -19), (13, -14)): P(U, "crate" if (x + z) % 2 else "crate_large", x, z, name="Stock crate", desc="Nailed shut and initialled over the nails.")
-for x, z in ((-19, 14), (28, -14), (-7, 17), (-8, 17)): P(U, "sack_pile", x, z, name="Sacks", desc="Turnips, grade B.")
-P(U, "barrel", -19, 9, name="Lamp oil"); P(U, "barrel", -19, 10, name="Lamp oil"); P(U, "w_crate_bottles", -12, 9); P(U, "w_crate_bottles", 9, 18)
-P(U, "fire_barrel", -1, 8, name="Fire barrel", desc="The only warm place in the hall, and the only one without a number."); P(U, "bench", -2, 10, solid=False); P(U, "bench", 1, 7, solid=False)
-P(U, "fence_chain", 9, 12, name="Queue rail"); P(U, "fence_chain", 10, 12); P(U, "fence_chain", 11, 12)
+# The hall is laid out, not filled: eight numbered stalls stand in one row and look at one aisle (x 19-54, y 42-44); the wrecks keep their bays, and what a stall sells lies in the empty bay behind it.
+# South of the aisle, from west to east: issue counter and scale, issue list with its waiting benches, the Director's desk, the fire, the carts in their bays, the stock cage.
+# The bays along the north wall and in the middle are where those sleep who have no house: a bunk, a locker, a blanket on a line towards the next one.
+for i, (x, nm, tx) in enumerate(((19, "soap and lamp oil", "Soap in bars, lamp oil in bottles, matches by the piece. A card in a frame: ONE PER BOOK. THE SCALE IS FINAL."), (23, "general stores", "Field grey, stencilled, stacked by size. The price of everything is painted on the board behind it, and has not changed since 2079."),
+                             (27, "tins", "Tins in pyramids, labels to the front. The labels are honest, and that is why nobody likes to read them."), (35, "cloth and coats", "Coats without buttons on the left, buttons without coats on the right. Mending while you wait, and you will wait."),
+                             (39, "boots", "Soling, sharpening, tools. Each pair of boots has a ticket, and the ticket has a witness."), (43, "bread", "Closed. The shutter card says at what minute it will open."),
+                             (47, "turnips", "Turnips. Firm ones on the right. A card in a frame: ONE PER BOOK. THE SCALE IS FINAL."), (51, "Arms Directorate", "Weapons are sold unloaded and wrapped, like fish.")), 1):
+    m.prop("hd_stall_%d" % i, x, 40, name="Issue stall %d" % i, desc=nm[0].upper() + nm[1:] + ". " + tx, lint=False)
+def pile(*at, name="Stock", desc="Nailed shut and initialled over the nails."):
+    for pid_, x, y in at: m.prop(pid_, x, y, name=name, desc=desc)
+pile(("w_crate_bottles", 19, 38), ("barrel", 20, 38), ("barrel", 21, 38), name="Lamp oil", desc="Full ones left, empties right.")
+pile(("crate_large", 26, 37), ("crate_large", 27, 37), ("crate", 28, 37), ("crate_large", 26, 36), ("crate", 27, 36), name="Stores for stalls 2 and 3"); pile(("crate", 39, 37), ("crate", 40, 37), ("crate_large", 40, 36), ("w_crate_wood", 41, 37), name="Leather and nails")
+pile(("sack_pile", 47, 37), ("sack_pile", 48, 37), ("sack_pile", 49, 37), ("sack_pile", 47, 36), ("sack_pile", 48, 36), name="Sacks", desc="Turnips, grade B."); pile(("sack_pile", 43, 37), ("sack_pile", 44, 37), name="Flour", desc="Rye and something else. The something else is not on the label.")
+pile(("crate_large", 51, 38), ("crate_large", 52, 38), ("crate", 53, 38), name="Arms Directorate", desc="Seal, counter-seal, and a hair glued across the lid.")
+# where the books are stamped, and the scale beside it
+m.prop("hd_issue_y", 17, 43, name="Issue counter", desc="Three windows behind bars. ONE BOOK. ONE PERSON. At window two the wood has been worn hollow by elbows.")
+for y in (44, 46): m.prop("hd_rail_x", 19, y, name="Queue rail", desc="Four posts and a chain. It is taken in every evening and put out again to the centimetre.")
+m.prop("hd_scales_y", 18, 48, id="hd_scale", name="Ration scale", dialogue="hd_scale", desc="A pre-war platform scale, polished every morning. The brass seal of the Supply Directorate hangs from the beam.")
+pile(*[("sack_pile", 15, y) for y in (40, 41, 42)], *[("sack_pile", 16, y) for y in (40, 41)], ("sack_pile", 15, 47), ("sack_pile", 15, 48), name="Sacks", desc="Turnips, grade B. Weighed in, not yet weighed out.")
+# the issue list and the benches in front of it
+m.prop("hd_list", 26, 45, name="Issue list", desc="MONDAY SOAP. TUESDAY TURNIPS. WEDNESDAY TURNIPS. THURSDAY COMPLAINTS. FRIDAY LAMP OIL. Under NOW SERVING hang three numbers, and everybody in the hall can tell you which.", lint=False)
+m.prop("banner_directorate", 25, 45, name="Banner", desc="Black and iron grey. ORDER REMEMBERS."); m.prop("wall_clock_post", 29, 45, name="Hall clock", desc="Six minutes fast, so that nobody is late.")
+for y in (47, 49):
+    for x in (25, 28): m.prop("bench", x, y, solid=False, face="-y", name="Waiting bench", desc="Numbered by the seat.")
+# the Director of Supply, in the middle of his own market: he looks at the stalls, and whoever comes in from the street has to go round him
+m.prop("f_desk_metal", 36, 47, name="Director of Supply", desc="A desk in the middle of the hall, where everybody can see it and he can see everybody. Two trays: IN, and IN AGAIN."); m.prop("rg_ledger", 38, 47, name="Supply ledger", desc="Sacks out, sacks in, sacks that were lighter than they ought to have been.", dialogue="hd_ledger", id="hd_ledger", lint=False)
+m.prop("chair", 36, 48, solid=False, face="-y"); m.prop("banner_directorate", 35, 47, name="Banner", desc="Black and iron grey. ORDER REMEMBERS."); m.prop("banner_directorate", 40, 47, name="Banner", desc="Black and iron grey. ORDER REMEMBERS.")
+# the one warm place
+m.prop("fire_barrel", 48, 47, name="Fire barrel", desc="The only warm place in the hall, and the only one without a number.")
+for pid_, x, y in (("bench", 48, 45), ("bench", 48, 49), ("bench_r", 46, 47), ("bench_r", 50, 47)): m.prop(pid_, x, y, solid=False, name="Bench", desc="Not numbered. People still sit in the same places.")
+# the carts stand in bays, like everything here that has wheels
+m.prop("handcart_sacks", 47, 51, name="Issue cart", desc="Forty sacks, forty tags."); m.prop("handcart", 47, 53, name="Handcart", desc="Property of cart number nine."); m.prop("handcart_bottles", 50, 51, name="Milk cart", desc="Powdered milk, stirred at five in the morning. Returned bottles are counted twice."); m.prop("w_crate_bottles", 50, 53, name="Empties"); m.prop("w_crate_bottles", 51, 53, name="Empties")
+# the stock cage in the corner behind the ramp
+for x in range(57, 64): m.prop("fence_chain", x, 46, name="Stock cage", desc="Wire, two metres high. The gate is open during issue hours.", lint=False)
+for y in (47, 48, 51, 52, 53): m.prop("fence_chain_r", 57, y, name="Stock cage", desc="Wire, two metres high. The gate is open during issue hours.", lint=False)
+m.container("crate_large", 59, 47, items=[["canned_food", 3], ["cloth", 2]], lock=35, name="Stock crate 114", desc="Nailed, roped, sealed, and written down in three places.", use=THEFT + ["set_flag('hd_stole_hall')"]); m.container("w_crate_wood", 61, 47, items=[["duct_tape", 1], ["scrap_metal", 3], ["wire", 2]], lock=20, name="Stock crate 115", use=THEFT)
+pile(("crate_large", 60, 47), ("crate", 62, 47), ("crate_large", 63, 47), ("crate_large", 63, 48), ("crate", 63, 49), ("crate_large", 63, 51), ("crate_large", 63, 52), ("crate", 62, 52), ("crate_large", 59, 53), ("crate", 60, 53), ("crate_large", 61, 53), ("crate_large", 63, 53), name="Stock crate")
+# the sorting room in the other corner: what comes in from the villages is taken apart here
+for x, n in ((56, "Sorting table"), (59, "Sorting table")): m.prop("f_table_trestle_r", x, 16, name=n, desc="Coats without buttons on the left, buttons without coats on the right.")
+for x, n in ((56, "Mending table"), (59, "Mending table")): m.prop("f_table_trestle_r", x, 20, name=n, desc="Thimbles on hooks, each with a name over it.")
+for x, y in ((56, 21), (59, 21), (60, 21), (57, 17)): m.prop("chair", x, y, solid=False, face="-y")
+pile(("crate_large", 63, 14), ("crate_large", 63, 15), ("crate", 63, 16), ("w_crate_wood", 62, 14), ("crate", 61, 14), ("crate_large", 63, 20), ("crate", 63, 21), name="Coats, unsorted", desc="A label on a string: village, house, date. The date is always a Monday.")
+# the sleeping places
+HALL = []                                                          # the bunks, for the days below
+for x, y, bl in ((17, 14, 19), (20, 14, 22), (23, 14, 24), (25, 14, 27), (28, 14, 30), (36, 14, 38), (39, 14, 0), (44, 14, 46), (47, 14, 0), (28, 30, 30), (36, 30, 38), (39, 30, 0), (47, 30, 49)):
+    m.prop("bunk_r", x, y, name="Bunk", desc="A number on the post, and under the number, in pencil, a name."); HALL.append((x, y))
+    if x not in (23,): m.prop("footlocker", x + 1, y, name="Locker", desc="Everything that is not in the book.")
+    if bl: m.prop("hd_blanket_%s_y" % "ab"[len(HALL) % 2], bl, y, name="Blanket", desc="A line, two blankets. It is not a wall. People treat it as one.", lint=False)
+m.prop("w_barrel_stove", 32, 14, name="Stove", desc="For the sleepers. One log an hour, and the log is entered."); m.prop("bench", 31, 16, solid=False, name="Bench")
+# light: wires from pillar to pillar, lamps at the counters
+for y in (28, 38):
+    for x in (22, 30, 38): m.prop("hd_wire_x", x, y, solid=False, name="Hall lamps", lint=False)
+# the floor of the hall is one picture, and a picture takes sixteen lights at most: these eleven, the fire, the stove, the player's own; they burn all day, there are five decks overhead
+for x, y, r, e in ((26.5, 41, 10.5, 1.25), (34.5, 41, 10.5, 1.25), (42.5, 41, 10.5, 1.25), (50.5, 43, 9, 1.05), (28, 29.5, 11, 1.1), (43, 29.5, 11, 1.1), (19, 45.5, 7.5, 1.15), (58.5, 18.5, 8.5, 1.1), (60.5, 50, 7.5, 1.0), (23, 17.5, 9, .9), (44, 17.5, 9, .9)): m.light(x, y, "#ffd9a0", r, e, .015, 2.6, always=True)
+m.prop("w_lantern", 62, 20, name="Lantern", lint=False, unlit=True); m.prop("banner_directorate", 30, 53, name="Banner", desc="Black and iron grey. ORDER REMEMBERS.")
 for a, it in (("auto4", [["scrap_metal", 2], ["cloth", 1]]), ("auto7", [["wire", 2], ["duct_tape", 1]]), ("auto3", [["scrap_metal", 1], ["wire", 1]])):
     if a in U: U[a].update(name="Wreck", container={"items": it}, desc="It has stood in bay %s since the last morning. The tyres went long ago; somebody keeps the windscreen clean." % a[4:])
 for a in ("auto1", "auto2", "auto5", "auto6", "auto8", "auto9", "auto10", "auto11"):
@@ -183,7 +214,7 @@ for n, x, y in (("rg_clerk", 2, 6), ("rg_clerk", 5, 6)): a, b = t(x, y); m.prop(
 for n, x, y in (("rg_files", 1, 1), ("rg_files", 3, 1), ("rg_files", 5, 1)): a, b = t(x, y); m.prop(n, a, b, name="Household files", desc="A drawer for each street. Some of the drawers have been taken out, and the gap has been painted over.")
 a, b = t(6, 9); m.prop("stairs_down", a, b, id="hd_count_stairs", name="Stairs to the Count Room", dialogue="hd_count_stairs", desc="Stone steps, older than the hall. A chain across them, and a soldier beside the chain.")
 a, b = t(1, 9); m.prop("bench", a, b, solid=False); a, b = t(1, 11); m.prop("bench", a, b, solid=False); a, b = t(4, 11); m.prop("w_lantern", a, b); a, b = t(7, 1); m.prop("safe", a, b, id="hd_census_safe", name="Census safe", desc="Grey, waist high. The key for it is on the Colonel's belt.", container=dict(items=[["coin", [90, 140]], ["hd_count_key", 1]], lock=70), use=THEFT + ["set_flag('hd_robbed_census')"])
-for i in range(4): m.prop("fence_chain", 102 + i, 83, name="Queue rail"); m.prop("fence_chain", 102 + i, 87, name="Queue rail")
+for y in (83, 87): m.prop("hd_rail_x", 102, y, name="Queue rail", desc="Four posts and a chain.")
 m.prop("banner_directorate", 101, 82); m.prop("banner_directorate", 101, 88); m.prop("sign_post", 107, 88, name="Sign", desc="CENSUS HALL. BIRTHS MONDAY. DEATHS TUESDAY. CORRECTIONS NEVER.")
 d = buildings.stamp(m, "tb_diner", 118, 79, layout="diner", name="Canteen No. 1", door=dict(open=True), zone={"enter": [say("Canteen Number One. Turnip soup, turnip bread, turnip coffee. The windows are clean and the benches are full, and nobody complains, because complaints are Thursdays.")]})
 gb = buildings.stamp(m, "tb_brick", 138, 79, layout="barracks", name="Guest Barracks", door=dict(open=True), zone={"enter": [say("The Guest Barracks. A bunk, a hook, a number. Lights out at ten; the lights do it themselves.")]})
@@ -223,13 +254,15 @@ m.scatter(["rubble_pile", "rock_small", "scrap_pile"], 26, (8, 8, 160, 20)); m.s
 def A(tpl, x, y, face=2, id=None, **kw): return m.actor(tpl, x, y, id=id or tpl, face=face, **kw)
 A("a38_brenner", 169, 63, 1)
 for n, (x, y, f) in enumerate(((173, 63, 0), (173, 73, 0), (181, 65, 0), (181, 71, 0), (82, 47, 1), (91, 47, 1), (103, 85, 0), (T(-3, 24)[0], T(-3, 24)[1], 1), (111, 63, 1)), 1): A("hd_guard", x, y, f, "hd_guard%d" % n)
-A("hd_reuss", 86, 47, 1); A("hd_wieland", *T(-20, 3), 0); A("hd_grote", *T(11, 16), 5); A("hd_matthes", *T(8, 12), 1); A("hd_bohm", *T(20, 0), 1); A("hd_kunze", *T(-16, 11), 1)
+A("hd_reuss", 86, 47, 1); A("hd_wieland", 37, 48, 6); A("hd_grote", 17, 48, 0); A("hd_matthes", 26, 41, 1); A("hd_bohm", 54, 41, 1); A("hd_kunze", 50, 41, 1)
 A("hd_quandt", *M["T"](-10, 4), 1); A("hd_orderly", *M["T"](9, 0), 1, "hd_orderly1"); A("hd_orderly", *M["T"](-14, -4), 1, "hd_orderly2"); A("hd_dreher", 162, 57, 1)
 A("hd_uhl", *t(4, 5), 1); A("hd_vaultguard", *t(5, 10), 7, "hd_stairguard"); a, b = d["keeper"]; A("hd_pietsch", a, b, 0); a, b = gb["t"](6, 6); A("hd_lauterbach", a, b, 0)
 A("hd_krall", 128, 109, 1)
 for i in range(4): A("hd_conscript", 124 + i * 2, 113, 5, "hd_conscript%d" % (i + 1))
-FOLK = [("hd_townsman", T(-2, 13), 3), ("hd_townswoman", T(9, 14), 2), ("hd_townsman", T(-7, 12), 2), ("hd_townswoman", T(13, 11), 2), ("hd_townswoman", (105, 85), 1), ("hd_townsman", (106, 85), 1), ("hd_townsman", (60, 70), 4), ("hd_townswoman", (96, 60), 3), ("hd_townsman", (42, 86), 3), ("hd_townswoman", (31, 105), 4), ("hd_townsman", (120, 74), 3), ("hd_townswoman", (87, 58), 3), ("hd_townsman", (28, 67), 6), ("hd_townswoman", (52, 69), 6), ("hd_townsman", (110, 68), 6), ("hd_townswoman", (135, 67), 6), ("hd_townsman", (99, 71), 1), ("hd_townswoman", (37, 72), 1), ("hd_townswoman", T(-10, -12), 3), ("hd_townsman", T(5, -1), 2), ("hd_townsman", T(17, -12), 3), ("hd_townswoman", T(-14, 6), 3)]; assert len(FOLK) == 22
-for i, (tp, (x, y), wd) in enumerate(FOLK, 1): A(tp, x, y, 2, "hd_folk%d" % i, wander=wd)
+FOLK = [("hd_townsman", (22, 41), 0), ("hd_townswoman", (30, 41), 0), ("hd_townsman", (38, 41), 0), ("hd_townswoman", (42, 41), 0), ("hd_townswoman", (105, 85), 1), ("hd_townsman", (106, 85), 1), ("hd_townsman", (60, 70), 4), ("hd_townswoman", (96, 60), 3), ("hd_townsman", (42, 86), 3), ("hd_townswoman", (31, 105), 4), ("hd_townsman", (120, 74), 3), ("hd_townswoman", (87, 58), 3), ("hd_townsman", (28, 67), 6), ("hd_townswoman", (52, 69), 6), ("hd_townsman", (110, 68), 6), ("hd_townswoman", (135, 67), 6), ("hd_townsman", (99, 71), 1), ("hd_townswoman", (37, 72), 1), ("hd_townswoman", (47, 48), 0), ("hd_townsman", (27, 48), 0), ("hd_townsman", (30, 48), 0), ("hd_townswoman", (58, 18), 0),
+        ("hd_townsman", (19, 45), 0), ("hd_townswoman", (20, 45), 0), ("hd_townsman", (22, 45), 0), ("hd_townswoman", (23, 43), 0)]; assert len(FOLK) == 26      # 1-4 sell, 19 sits by the fire, 20 and 21 wait, 22 sorts coats, 23-26 queue
+for i, (tp, (x, y), wd) in enumerate(FOLK, 1): A(tp, x, y, 4 if i > 22 else 1 if i < 5 else 2, "hd_folk%d" % i, **({"wander": wd} if wd else {}))
+A("hd_townswoman", 16, 44, 0, "hd_issue_clerk", name="Issue clerk")
 A("hd_walburga", 190, 87, 1, **{"if": "not flag('hd_walburga_in')"}); A("hd_pim", 186, 100, 0)
 for i, (tp, x, y) in enumerate((("hd_outman", 193, 86), ("hd_outwoman", 189, 90), ("hd_outman", 197, 90), ("hd_outwoman", 184, 83), ("hd_outman", 194, 94), ("hd_outwoman", 200, 88)), 1): A(tp, x, y, 2, "hd_out%d" % i, wander=2)
 
@@ -239,15 +272,19 @@ SEAT = {n: [(p["x"], p["y"]) for p in m.props if p.get("prop") == "chair" and k[
 CAN = [(p["x"], p["y"]) for p in m.props if p.get("prop") == "chair" and 118 <= p["x"] < 126 and 79 <= p["y"] < 93]
 BUNK = [(p["x"], p["y"]) for p in m.props if p.get("prop") == "bunk" and 138 <= p["x"] < 148]
 def day(wake, bed, at, noon=None, eve=None): return [[wake, "post"]] + ([[12, "seat", *noon], [13, "post"]] if noon else []) + ([[19, "seat", *eve]] if eve else []) + [[bed, "sleep", *at]]
-DAYS = {"a38_brenner": day(6, 22.5, BED[7][0], CAN[0]), "hd_reuss": day(7, 22, BED[7][1], None, SEAT[7][0]), "hd_wieland": day(7, 22.8, BED[7][2], CAN[1], SEAT[7][1]),
+DAYS = {"a38_brenner": day(6, 22.5, BED[7][0], CAN[0]), "hd_reuss": day(7, 22, BED[7][1], None, SEAT[7][0]), "hd_wieland": [[7, "seat", 36, 48], [12, "seat", *CAN[1]], [13, "seat", 36, 48], [19, "seat", *SEAT[7][1]], [22.8, "sleep", *BED[7][2]]],
         "hd_grote": day(6, 21, BED[3][0], None, SEAT[3][0]), "hd_bohm": day(7, 22, BED[3][1], CAN[2], SEAT[3][1]), "hd_matthes": day(6.5, 21.5, BUNK[0]), "hd_kunze": day(6.5, 22, BED[4][0], None, SEAT[4][0]),
         "hd_dreher": day(6, 22.5, BED[6][0], CAN[3], SEAT[6][0]), "hd_uhl": day(7, 22, BED[1][0], None, SEAT[1][0]), "hd_pietsch": day(5, 23, BED[2][0]), "hd_krall": [[5.5, "post"], [19, "fire", 142, 110], [22, "sleep", *BUNK[1]]]}
 for i in range(1, 5): DAYS["hd_conscript%d" % i] = [[6, "post"], [12, "fire", 142, 110], [13, "post"], [19, "fire", 142, 110], [22, "sleep", 142, 110]]
 for i, (n, b) in enumerate(((2, 1), (2, 2), (4, 1), (6, 1), (6, 2), (1, 1), (3, 2)), 1): DAYS["hd_folk%d" % i] = [[round(6 + i * .15, 2), "post"]] + ([[19, "seat", *SEAT[n][1]]] if b == 1 else [[19, "stroll", 60 + i * 9, 72, 5]]) + [[round(21 + i * .2, 2), "sleep", *BED[n][b]]]
-BAY = [(-1, -17), (1, -19), (8, -17), (16, -19), (-13, -2), (-3, 2), (10, 3), (-15, -9), (-10, -18), (18, 5), (17, 8), (8, -19), (-16, -1), (13, 4), (-2, -6)]
-for i in range(8, 23): x, y = T(*BAY[i - 8]); DAYS["hd_folk%d" % i] = [[round(6 + (i % 5) * .2, 2), "post"], [round(20 + (i % 4) * .3, 2), "stroll", x, y, 3], [round(21.6 + (i % 6) * .1, 2), "lie", x, y, (i * 3) % 8]]
+ROLL = [(18, 16), (21, 16), (26, 16), (29, 16), (37, 16), (45, 16)]; HOMELESS = ["hd_folk%d" % i for i in range(8, 27)]           # thirteen bunks; the rest have a bedroll beside one
+AT = {"hd_folk19": ["seat", 48, 49], "hd_folk20": ["seat", 25, 47], "hd_folk21": ["seat", 28, 49], "hd_folk22": ["work", 57, 17, 6]}
+for k, n in enumerate(HOMELESS):
+    i = k + 8; x, y = HALL[k] if k < len(HALL) else ROLL[k - len(HALL)]; eve = (x + 1, 18) if y < 20 else (x, 34)
+    DAYS[n] = [[round(6 + (i % 5) * .2, 2), *AT.get(n, ["post"])], [round(20 + (i % 4) * .3, 2), *(["seat", 31, 16] if k in (4, 5) else ["seat", *((48, 45), (46, 47), (50, 47), (48, 49))[k // 3 % 4]] if k % 3 == 0 else ["stroll", *eve, 2])], [round(21.6 + (i % 6) * .1, 2), *(["sleep", x, y] if k < len(HALL) else ["lie", x, y, 2])]]
+DAYS["hd_issue_clerk"] = [[6.5, "post"], [19, "stroll", 78, 70, 4], [21.3, "sleep", *BUNK[2]]]
 for j, i in enumerate((5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 20)):                                     # noon: the First Director speaks, attendance is voluntary and recorded
-    e = DAYS["hd_folk%d" % i]; e[1:1] = [[11.5, "stand", 81 + (j % 6) * 2, 51 + (j // 6), 6], [12.5, "post"]]
+    e = DAYS["hd_folk%d" % i]; e[1:1] = [[11.5, "stand", 81 + (j % 6) * 2, 51 + (j // 6), 6], [12.5, *e[0][1:]]]
 for i in range(1, 7): DAYS["hd_out%d" % i] = [[6.5, "post"], [round(18.5 + i * .1, 2), "fire", 191, 88], [21.8, "sleep", 191, 88]]
 DAYS["hd_walburga"] = [[6, "post"], [22.5, "sleep", 191, 88]]
 maplib.daily("bastion_halden", DAYS)

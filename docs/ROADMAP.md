@@ -65,7 +65,7 @@ Three limits stand over everything below:
 | Dungeon generator | Done | eight themes, 47 kinds of room, a level below every generated place that has one |
 | Puzzles | Done | power routing, valves, keypads, a terminal game, pressure plates, flooding and gas |
 | Traps and dungeon events | Done | |
-| Bosses | Partial | eleven are defined with phases and announced attacks; four have hand-made lairs, the others are placed by the generators. Ground markers of boss attacks were never looked at in a picture |
+| Bosses | Partial | eleven are defined with phases and announced attacks; four have hand-made lairs, the others are placed by the generators. Their lairs carry no mark on the world map until one stands before them (rumours name a direction, a sign is seen from afar). To do: fitting rooms for Stahl, the Choir and the Glass Walker; new figures for the Choir, the Surveyor and the Mother; Hollow King, Glass Walker, Brute Chief and Shambler become ordinary enemies. Ground markers of boss attacks were never looked at in a picture |
 | Alternative routes for different builds | Partial | locks, hacking, talking and sneaking exist everywhere; routes that need a jump or a dive exist only where a generator happens to place them |
 | Patrols | Open | the generator writes patrol waypoints, nothing walks them |
 

@@ -1069,7 +1069,7 @@ func _rumour_pool(scope: String) -> Array:
 func has_rumour(scope := "") -> bool: return not _rumour_pool(scope).is_empty()
 func rumour(scope := "") -> String:
 	## Tells one rumour the player has not heard: "" = of this region, "far" = of the neighbouring regions, or a region id.
-	## Marks its location on the world map (`discover`), runs its `do`, files it under notes; the text goes into {rumour}.
+	## Marks its location on the world map (`discover`; a hidden one only becomes easier to find), runs its `do`, files it under notes; the text goes into {rumour}.
 	var pool := _rumour_pool(scope)
 	var text := ""
 	if pool.is_empty():
@@ -1081,7 +1081,11 @@ func rumour(scope := "") -> String:
 		state["flags"]["rum_" + String(r.get("id", ""))] = true
 		text = String(r.get("text", ""))
 		var loc := String(r.get("loc", ""))
-		if loc != "" and DB.locations.has(loc) and not DB.locations[loc].get("hidden", false): discover(loc)
+		if loc != "" and DB.locations.has(loc):
+			if not DB.locations[loc].get("hidden", false): discover(loc)
+			elif not state["world"]["known"].has(loc):                # the lair of a boss gets no mark: one has to go and look, but one sees it from further off
+				if not (state["world"].get("heard") is Dictionary): state["world"]["heard"] = {}
+				state["world"]["heard"][loc] = true
 		run(r.get("do"))
 		state["notes"].append({"t": state["time"], "text": "Heard in %s: %s" % [DB.regions.get(here_region(), {}).get("name", "the wastes"), fmt(text)]})
 		state["stats"]["rumours"] = int(state["stats"].get("rumours", 0)) + 1

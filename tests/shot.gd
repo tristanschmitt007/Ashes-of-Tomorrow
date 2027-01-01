@@ -113,6 +113,7 @@ func _ready() -> void:
 	await gs.enter_map(map_id, _arg("spawn", "default"))
 	var m: MapView = gs.map
 	m.paused = _arg("live", "0") == "0"
+	if _arg("peace", "0") == "1" and m.ext.has("boss"): m.ext["boss"].set_process(false)      # no boss walks up, speaks or attacks either
 	if _arg("list") != "":                                # --list=t_,w_rock: prints where lakes and props with such names are
 		print("LIST lakes ", (m.def.get("lakes", []) as Array).map(func(l): return [l["id"], int(l["x"]), int(l["y"])]))
 		var found := {}
@@ -145,7 +146,7 @@ func _ready() -> void:
 	if _arg("who") != "":                                  # --who=<actor id>[:dx,dy]: the player stands beside that person or animal
 		var wq := _arg("who").split(":")
 		for a in m.actors:
-			if String(a.c.get("id", "")) != wq[0]: continue
+			if String(a.c.get("id", "")) != wq[0] and String(a.c.get("tpl", "")) != wq[0]: continue
 			m.player.teleport(m.free_hex_near(a.hex + (Vector2i(int(wq[1].split(",")[0]), int(wq[1].split(",")[1])) if wq.size() > 1 else Vector2i(1, 2))))
 			m._update_cutaway()
 			m._center_cam(true)
@@ -388,9 +389,13 @@ func _ready() -> void:
 	await get_tree().create_timer(float(_arg("wait", "1.6"))).timeout
 	if _arg("nohud", "0") == "1":      # nobody is talking in a clean picture either
 		for l in m.fx.get_children(): if l is Label: l.visible = false
-	if _arg("cam") != "":              # --cam=x,y: look at this place, wherever the player stands
+	if _arg("cam") != "":              # --cam=x,y: look at this place, wherever the player stands; --cam=@<actor id or template>[:metres up]: at that one
 		m.set_process(false)
-		m.cam.position = m.w2s(float(_arg("cam").split(",")[0]), float(_arg("cam").split(",")[1]))
+		if _arg("cam").begins_with("@"):
+			var cw := _arg("cam").substr(1).split(":")
+			for a in m.actors:
+				if cw[0] in [String(a.c.get("id", "")), String(a.c.get("tpl", ""))]: m.cam.position = a.position - Vector2(0, 58.8 * (float(cw[1]) if cw.size() > 1 else 1.0))
+		else: m.cam.position = m.w2s(float(_arg("cam").split(",")[0]), float(_arg("cam").split(",")[1]))
 		m.cam.reset_smoothing()
 	RenderingServer.render_loop_enabled = true
 	for i in 4: await RenderingServer.frame_post_draw

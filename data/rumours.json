@@ -65,7 +65,7 @@
     {"id": "gh_k3", "loc": "post_k3", "text": "Observation Post K-3 faced the craters when they were made. The instruments are still printing. The same second, over and over, on paper nobody feeds them."},
     {"id": "gh_institut", "loc": "institut_lichtung", "text": "Institut Lichtung ground lenses the size of cartwheels. Not for photographs. The Archive wants what is in there, and so do people with worse manners."},
     {"id": "gh_shard", "loc": "shardrunner_camp", "text": "The Shardrunners armour themselves in glass plate and move at noon, inside the glare. You hear them before you see them. They chime."},
-    {"id": "gh_mirror", "loc": "spiegelgrund", "text": "Ground zero is the Mirror Field: sheets of glass standing taller than a man. Something made of light walks there. Go on a night with no moon, or do not go."}]
+    {"id": "gh_mirror", "loc": "spiegelgrund", "text": "Ground zero is the Mirror Field: sheets of glass standing taller than a man. Something made of light walks there. Go on a night with no moon, or do not go. East of Wrackhafen, two days out. You will see the flash before you see the field; no map has it."}]
   },
   "berlin_hollows": {
    "about": [
@@ -87,7 +87,7 @@
     {"id": "bh_stump", "loc": "the_stump", "text": "The television tower broke off at the shaft. The silver ball lies in the square like a moon that fell, and people live in it. They are friendlier than you would expect of people in a ball."},
     {"id": "bh_wunderland", "loc": "wunderland_spree", "text": "There is a park gone to woods by the river, Wunderland. When the wind is in the east the big wheel turns. The Hollows ride the swan boats. Two by two, in perfect silence."},
     {"id": "bh_ministry", "loc": "ministry_shelter_nine", "text": "Ministry Shelter Nine is stacked with forms for the end of the world, in triplicate. Some are filled in already. With the names of people who are still walking about."},
-    {"id": "bh_court", "loc": "hollow_court", "text": "Under the government quarter the Hollows gather by the thousand and stand in rows. People call it the Hollow Court. Whatever sits in the ticket hall taught them to queue."}]
+    {"id": "bh_court", "loc": "hollow_court", "text": "Under the government quarter the Hollows gather by the thousand and stand in rows. People call it the Hollow Court. Whatever sits in the ticket hall taught them to queue. It is on no map: north-west of the Tiergarten Enclave, they say, and when the birds stop you are close."}]
   },
   "elbe_march": {
    "about": [
@@ -129,7 +129,7 @@
     {"id": "sk_depot", "loc": "depot_salzstock", "text": "Before the war they filled a salt dome with paintings, seed, tinned meat, and a card index of who was meant to get them. Depot Salzstock. I am told none of the names are ours."},
     {"id": "sk_conveyor", "loc": "long_conveyor", "text": "Border quarrels are settled on the Long Conveyor. Single combat, three kilometres up, with the belt running. It keeps the wars short."},
     {"id": "sk_kali", "loc": "kaliwerk_glueckauf", "text": "Kaliwerk Glückauf is still worked down to the fourth gallery. Below that the lamps burn blue and the shift bell rings for crews nobody sent."},
-    {"id": "sk_mutter", "loc": "mutterschacht", "text": "The deepest shaft is sealed with a grate. Every new moon the kings send livestock down and call it tribute. Whatever lives at the bottom calls the kings children."}]
+    {"id": "sk_mutter", "loc": "mutterschacht", "text": "The deepest shaft is sealed with a grate. Every new moon the kings send livestock down and call it tribute. Whatever lives at the bottom calls the kings children. The kings have had it scratched off the maps. It lies north-east of Salzthron, and the cattle track only goes one way."}]
   },
   "black_forest": {
    "about": [
@@ -189,7 +189,7 @@
     {"id": "dz_deserters", "loc": "deserters_hollow", "text": "Men who finally walked away from the fort are hiding in a quarry, Deserters' Hollow. They know the passwords. They are ashamed. Both are for sale."},
     {"id": "dz_weisse", "loc": "weisse_stadt", "text": "The White City is bleached like bone. In the beer halls the tables are laid for thousands. Nobody has touched a stein in a hundred years. Do not be the first."},
     {"id": "dz_depot", "loc": "depot_gruenwald", "text": "The drones at Depot Grünwald were told to keep looters out. They have kept everybody out for a century. The army included."},
-    {"id": "dz_fort", "loc": "fort_letzte_wacht", "text": "Fort Letzte Wacht never got the order to stand down. The commander still holds his briefing every morning. The war he describes has been over for a hundred and twenty-four years."},
+    {"id": "dz_fort", "loc": "fort_letzte_wacht", "text": "Fort Letzte Wacht never got the order to stand down. The commander still holds his briefing every morning. The war he describes has been over for a hundred and twenty-four years. It was never on a civilian map. South-east of Kloster Sankt Corbin you can hear the bugle on a still morning."},
     {"id": "dz_silo", "loc": "silofeld_heuboden", "text": "There are missile tubes under the hay barns at Heuboden. Five are empty. The sixth has a little lamp on it, and the lamp is green."},
     {"id": "dz_fair", "loc": "volksfest_ewigkeit", "text": "The fair was in full swing when the sirens went. The big wheel stopped with the gondolas full. They are still full. The music starts by itself at dusk."},
     {"id": "dz_reaktor", "loc": "reaktor_isental", "text": "Every storm in the south starts at Reaktor Isental, under the cracked white dome. They say the fuel pool is the blue of a summer sky. They say it from a long way off."},
@@ -238,7 +238,7 @@
     {"id": "br_hala", "loc": "montazni_hala_sedm", "text": "Assembly Hall Seven turns out a combat drone every eleven hours. Nobody ordered them. Nobody collects them. They do not wait in the yard for long."},
     {"id": "br_pevnost", "loc": "pevnost_hranicar", "text": "The border forts of Hraničář are joined by tunnels. The minefield maps are locked in the last one. You see the difficulty."},
     {"id": "br_lazne", "loc": "lazne_svata_voda", "text": "The springs at Svatá Voda steam in five colours and one of them heals. The locals will tell you which, for a price. They are right about half the time."},
-    {"id": "br_kladivo", "loc": "kladivo_works", "text": "Kladivo Works is the size of a town and still pouring steel for an order nobody remembers. Its Foreman walks the gantries on four legs. It does not care for idleness."},
+    {"id": "br_kladivo", "loc": "kladivo_works", "text": "Kladivo Works is the size of a town and still pouring steel for an order nobody remembers. Its Foreman walks the gantries on four legs. It does not care for idleness. Nobody will draw it on a map for you. Walk south-west from Pivovar Tři Klíče and listen for the hammer."},
     {"id": "br_dul", "loc": "dul_hlubina", "text": "Prisoners sank the uranium mine at Hlubina and left their tools in the galleries. The ore is rich. The ghosts, I am told, are very well organised."}]
   },
   "amber_railway": {
@@ -352,7 +352,7 @@
     {"id": "sd_road", "loc": "clean_road", "text": "Twenty kilometres of motorway without one wreck. The cars are parked along the shoulder, doors shut, keys in. As if everybody got out in the same moment and walked east."},
     {"id": "sd_erdohr", "loc": "horchposten_erdohr", "text": "At the listening station they turned the dishes round, one by one, to point at the ground. The tapes are still running. They are not blank."},
     {"id": "sd_resonanz", "loc": "institut_resonanz", "text": "There was an institute that tried to teach a hundred minds to think as one. The experiment succeeded. That is the trouble. It has not ended."},
-    {"id": "sd_kantorei", "loc": "kantorei", "text": "The Kantorei is a concert hall with every door open and every seat taken. They have held one chord for a hundred years, and they are always short of voices. It falls silent at seventeen past three. Cross then."}]
+    {"id": "sd_kantorei", "loc": "kantorei", "text": "The Kantorei is a concert hall with every door open and every seat taken. They have held one chord for a hundred years, and they are always short of voices. It falls silent at seventeen past three. Cross then. Nobody who has marked it on a map still has the map. South-east of Flüstern, and then follow what you would rather not hear."}]
   }
  },
  "any": [

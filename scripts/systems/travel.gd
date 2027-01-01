@@ -282,17 +282,35 @@ static func sight_km(c: Dictionary, night := false) -> float:
 	if not c.is_empty(): v += Rules.attr(c, "PER") * 1.2 + Rules.skill(c, "survival") * 0.08
 	return v * (0.6 if night else 1.0)
 
-static func discover_along(a: Vector2, b: Vector2, locations: Dictionary, known: Dictionary, range_km: float) -> Array:
-	## ids of unknown locations within range of the stretch a-b (a location with "hidden": true is never found this way)
+static func discover_along(a: Vector2, b: Vector2, locations: Dictionary, known: Dictionary, range_km: float, heard := {}) -> Array:
+	## ids of unknown locations within range of the stretch a-b. A location with "hidden": true is never found this way; one
+	## with "hidden": "near" (the lair of a boss) only from close by, and from further off by those who have heard of it.
 	var out: Array = []
 	var r := range_km * PX_PER_KM
 	for id in locations:
 		var loc = locations[id]
 		if known.has(id) or not (loc is Dictionary) or not loc.has("x") or not loc.has("y"): continue
-		if loc.get("hidden", false): continue
-		if seg_dist(loc_pos(loc), a, b) <= r: out.append(id)
+		var h = loc.get("hidden", false)
+		if h is bool and h: continue
+		if seg_dist(loc_pos(loc), a, b) <= r * (1.0 if h is bool else (HEARD if heard.has(id) else UNHEARD)): out.append(id)
 	out.sort()
 	return out
+
+const UNHEARD := 0.6                 # of the usual sight: a hidden place nobody has spoken of
+const HEARD := 1.6                   # the same for somebody who knows what to look for
+const SIGN_KM := 42.0                # so far off one sees what gives a hidden place away
+
+static func signs_along(a: Vector2, b: Vector2, locations: Dictionary, known: Dictionary) -> Array:
+	## Hidden places with a "sign" (smoke, a light, a sound) that the stretch a-b passes: [[id, which way from b], ...]
+	var out: Array = []
+	for id in locations:
+		var loc = locations[id]
+		if known.has(id) or not (loc is Dictionary) or not loc.has("sign") or not loc.has("x"): continue
+		var d := loc_pos(loc) - b
+		if seg_dist(loc_pos(loc), a, b) <= SIGN_KM * PX_PER_KM: out.append([id, WAYS[posmod(roundi(d.angle() / (PI / 4.0)), 8)]])
+	out.sort()
+	return out
+const WAYS := ["east", "south-east", "south", "south-west", "west", "north-west", "north", "north-east"]
 
 static func location_at(pos: Vector2, locations: Dictionary, known: Dictionary, radius_px := ARRIVE_PX) -> String:
 	## the nearest known location within radius_px of pos ("" if none)

@@ -486,7 +486,11 @@ func _advance(dt: float) -> void:
 		_dry_said = true
 		_say("The tank is dry. You go on on foot.", "bad")
 	var np: Vector2 = goal if arrive else _pos + to.normalized() * dist * Travel.PX_PER_KM
-	var found := Travel.discover_along(_pos, np, DB.locations, _world["known"], Travel.sight_km(c, G.night()))
+	var found := Travel.discover_along(_pos, np, DB.locations, _world["known"], Travel.sight_km(c, G.night()), _world.get("heard", {}))
+	for q in Travel.signs_along(_pos, np, DB.locations, _world["known"]):      # a hidden place gives itself away once, from afar
+		if found.has(q[0]) or G.flag("sign_" + String(q[0])): continue
+		G.set_flag("sign_" + String(q[0]))
+		_say(String(DB.locations[q[0]]["sign"]).replace("{way}", String(q[1])), "quest")
 	_pos = np
 	_world["x"] = _pos.x; _world["y"] = _pos.y
 	if _can_return or not _world.get("away", false):

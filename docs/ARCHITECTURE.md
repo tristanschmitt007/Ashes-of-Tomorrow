@@ -297,7 +297,7 @@ Timed statuses also run down outside combat (one game minute = one round) in `pa
 hostile together needs its own team name; team `neutral` only turns the victim and witnesses.
 
 **Seals** (see `docs/STORY.md` section 12): hand-over is `give('seal_<x>')` then `quest_set('seal_<x>', 100)`.
-Lore entries use `title` (old `name` still read). Locations may carry `hidden`, `boss`; encounters `faction`.
+Lore entries use `title` (old `name` still read). Locations may carry `hidden` (section 43), `boss`; encounters `faction`.
 Encounter maps are entered with `G.goto_map(MapGen.prepare(seed, region_id, enc))`.
 
 **Tests:** `tools/run_tests.sh [names]` runs the validator and every `tests/t_*.gd`; a test passes when it prints its own
@@ -1246,3 +1246,18 @@ to 45% from half as much again. Not in a fight, where steps cost the same action
 - **The way round a bay** (`Travel.route(img, a, b)`): a search over cells of 5 px on the world map's picture, corners pulled tight. It gives `[b]`
   when the straight line is dry and `[]` when there is no way by land. `Travel.length(from, way)` counts the whole way.
 - **Gifts.** A weapon with `"gift": true` belongs to a quest: the rare weapons' generator leaves it alone, so it never turns up in a crate.
+
+## 43. Hidden lairs, and a market in a car park
+- **Lairs of bosses are on no map.** A location has `"hidden": true` (found only through an event, as The Fallen Star) or `"hidden": "near"`:
+  `Travel.discover_along` finds it from 0.6 of the usual sight, and from 1.6 of it once a rumour has told of the place (`state.world.heard`).
+  `G.rumour()` and travellers never mark such a place; the text of the rumour names a direction from a known town. The key `"sign"` holds one
+  sentence with `{way}`: it is said once, when the route passes within `SIGN_KM` (42 km) of the place. Known places of old saves stay known.
+  `t_travel` checks that every boss with a `loc` has a hidden one with a sign, so a new lair needs both keys.
+- **The Issue Hall of Bastion Halden** (`tools/maps/bastion_halden.py`, pieces `hd_*` from `tools/art_halden_market.py`): eight stalls in one row along one
+  aisle, the goods in the empty bay behind each, counter, queue and scale at the head of the aisle, benches in front of what one waits for,
+  carts in bays, bunks in the bays nobody parks in. The wrecks keep their bays. A new square is planned the same way: first the ways people
+  walk, then what faces them, then what belongs behind it. Nothing is strewn.
+- **Sixteen lights** is the most one picture takes under GL Compatibility, and the floor of a kit building is one picture. Count the lamps
+  outside that reach into it, the fires and the player's lamp, or the last ones stay dark without a word.
+- `"face"` of a seat is `"-y"`, `"+y"`, `"-x"` or `"+x"`, not a number.
+- `tools/shot.sh`: `--cam=@<actor or template>[:metres up]`, `--who=<template>`, and `--peace=1` now also keeps bosses from speaking up.

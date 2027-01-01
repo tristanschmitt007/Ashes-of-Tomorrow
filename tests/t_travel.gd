@@ -64,6 +64,28 @@ func _units() -> void:
 	found = Travel.discover_along(Vector2(100, 100), Vector2(300, 100), locs, {"known": true}, 35.0)
 	ok(found == ["beyond", "far", "near"], "a 35 km range also finds the far ones, never known or hidden ones: %s" % str(found))
 	ok(Travel.discover_along(Vector2(0, 0), Vector2(10, 0), {}, {}, 50.0).is_empty(), "no locations: nothing found")
+	# the lairs of the bosses are on no map
+	var lair := {"lair": {"name": "Lair", "x": 200, "y": 112, "hidden": "near", "sign": "Smoke to the {way}."}}
+	ok(Travel.discover_along(Vector2(100, 100), Vector2(300, 100), lair, {}, 10.0).is_empty(), "a lair 10 km off the route stays unseen with a sight of 10 km")
+	ok(Travel.discover_along(Vector2(100, 100), Vector2(300, 100), lair, {}, 10.0, {"lair": true}) == ["lair"], "whoever has heard of it sees it")
+	ok(Travel.discover_along(Vector2(100, 110), Vector2(300, 110), lair, {}, 10.0) == ["lair"], "and so does whoever walks past its door")
+	var sg := Travel.signs_along(Vector2(200, 60), Vector2(200, 70), lair, {})
+	ok(sg == [["lair", "south"]], "a sign tells from afar which way it lies: %s" % str(sg))
+	ok(Travel.signs_along(Vector2(200, 60), Vector2(200, 70), lair, {"lair": true}).is_empty() and Travel.signs_along(Vector2(200, -100), Vector2(200, -90), lair, {}).is_empty(), "no sign of a known one, none from very far away")
+	for bid in DB.bosses:
+		var bl := String(DB.bosses[bid].get("loc", "")) if DB.bosses[bid] is Dictionary and bid != "_doc" else ""
+		if bl == "" or not DB.locations.has(bl): continue
+		var ld: Dictionary = DB.locations[bl]
+		ok(ld.get("hidden", false) and not ld.get("known", false), "the lair of %s is hidden" % bid)
+		ok(ld.get("hidden") is bool or String(ld.get("sign", "")).contains("{way}"), "and there is a sign of %s" % bl)
+	var was: Dictionary = G.state["world"].get("known", {}).duplicate()
+	var heard := 0
+	for i in 400:
+		if not G.has_rumour("glass_heath"): break
+		G.rumour("glass_heath")
+	if G.state["world"].get("heard", {}).has("spiegelgrund"): heard += 1
+	ok(heard == 1 and not G.state["world"]["known"].has("spiegelgrund"), "a rumour about the Mirror Field puts no mark on the map, but is remembered")
+	G.state["world"]["known"] = was
 	var sharp: Dictionary = c.duplicate(true)
 	sharp["attrs"]["PER"] = 10
 	sharp["skill_pts"]["survival"] = 80

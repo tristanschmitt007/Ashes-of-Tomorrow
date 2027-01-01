@@ -171,6 +171,9 @@ for d in 'xy':
 SINGLE.update(np_fire=dict(size=(12, 2), mid=(0, 0), down=0), np_cross=dict(size=(2, 2), mid=(0, 0), down=0), **{'np_bay_' + c: dict(size=(7, 2), mid=(0, 0), down=0) for c in 'abcdef'})
 for d in 'xy': SINGLE['np_lane_' + d] = SINGLE['np_keep_' + d] = dict(size=(4, 2) if d == 'x' else (2, 4), mid=(0, 0), down=0)
 SINGLE.update(np_den=dict(size=(5, 5), mid=(0, 0), down=0), np_bones_b=dict(size=(4, 3), mid=(0, 0), down=0), np_rim=dict(size=(10, 10), mid=(0, 0), down=0))
+SINGLE.update(hd_list=dict(size=(3, 1), mid=(0, 0), down=0), **{'hd_stall_%d' % i: dict(size=(3, 2), mid=(0, 0), down=0) for i in range(1, 9)})
+for d in 'xy':
+    for n, sz in (('issue', (4, 1)), ('scales', (1, 1)), ('rail', (4, 1)), ('wire', (9, 1)), ('blanket_a', (3, 1)), ('blanket_b', (3, 1))): SINGLE['hd_%s_%s' % (n, d)] = dict(size=sz if d == 'x' else sz[::-1], mid=(0, 0), down=0)
 def thinned(im, j, a, b):
     """a picture that thins out between the heights a and b (metres): the trunk of a fir that goes on above what one sees, or down into the haze"""
     A = np.asarray(im).copy(); h = (j['anchor'][1] - np.arange(A.shape[0])) / (58.8 * j['s']); k = np.clip((b - h) / (b - a), 0, 1); k = k * k * (3 - 2 * k); A[..., 3] = (A[..., 3] * k[:, None]).astype(np.uint8); im = Image.fromarray(A, 'RGBA'); t = im.getchannel('A').point(lambda v: 255 if v > 3 else 0).getbbox()
