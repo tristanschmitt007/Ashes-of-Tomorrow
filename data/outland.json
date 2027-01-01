@@ -47,5 +47,17 @@
   "h": 256,
   "danger": 3,
   "groups": 4
+ },
+ "sage_zoo": {
+  "w": 336,
+  "h": 336,
+  "danger": 2,
+  "groups": 3
+ },
+ "meridian_quarter": {
+  "w": 320,
+  "h": 304,
+  "danger": 3,
+  "groups": 4
  }
 }

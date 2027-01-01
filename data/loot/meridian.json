@@ -1,0 +1,72 @@
+{
+ "mn_stock": {
+  "rolls": [
+   9,
+   13
+  ],
+  "items": [
+   [
+    "@pool_food",
+    5
+   ],
+   [
+    "@pool_drink",
+    4
+   ],
+   [
+    "@pool_tools",
+    3
+   ],
+   [
+    "@pool_components",
+    3
+   ],
+   [
+    "@pool_materials",
+    3
+   ],
+   [
+    "@pool_meds",
+    2
+   ],
+   [
+    "@pool_books",
+    1.5
+   ],
+   [
+    "@pool_ammo",
+    2
+   ],
+   [
+    "@pool_weapons_civ",
+    1
+   ],
+   [
+    "bedroll",
+    1
+   ],
+   [
+    "flashlight",
+    1
+   ]
+  ],
+  "always": [
+   [
+    "water_clean",
+    3
+   ],
+   [
+    "bandage",
+    2
+   ],
+   [
+    "battery",
+    2
+   ],
+   [
+    "lockpick",
+    3
+   ]
+  ]
+ }
+}

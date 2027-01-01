@@ -1,0 +1,2388 @@
+{
+ "mn_guard": {
+  "name": "Deck Zero",
+  "portrait": "m_raider",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "flag('mn_paid') and (hour() >= 17 and hour() < 19.5)",
+      "text": "\"No queue,\" says the guard. He has his rifle the wrong way round, and he hasn't noticed. \"Nine years I've stood here. There's always the queue.\""
+     },
+     {
+      "if": "hour() >= 7.4 and hour() < 8.3",
+      "text": "\"Ssh. They're coming up.\" He isn't afraid. He says it as people say it in a theatre."
+     },
+     {
+      "if": "(hour() >= 17 and hour() < 19.5)",
+      "text": "\"You can go anywhere you like now, as long as it isn't between them and that van.\""
+     },
+     {
+      "if": "night()",
+      "text": "\"All downstairs,\" says the guard. \"If you put your ear on the grating you can hear them stand.\""
+     },
+     {
+      "text": "\"Walk, don't run. Say sorry if you bump one. They like that.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "What do I need to know?",
+      "to": "rules",
+      "any": true
+     },
+     {
+      "text": "Who runs this?",
+      "to": "boss",
+      "any": true
+     },
+     {
+      "text": "Carry on.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "rules": {
+    "text": "He counts on his fingers, which takes him four. \"Eight to twelve they're up in the offices. Twelve to one they sit. Five o'clock they queue, half past seven they go home. Home's the subway.\"\n\n\"And never lay a hand on one. Not because of him.\" He nods across the avenue. \"Because of the other thirty-five.\"",
+    "options": [
+     {
+      "text": "Thank you.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "boss": {
+    "text": "\"Prill. By the camper, with the adding machine. If he's shouting, he's only adding.\"",
+    "options": [
+     {
+      "text": "Thank you.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "mn_prill": {
+  "name": "Kuno Prill",
+  "portrait": "m_merchant",
+  "start": [
+   {
+    "if": "quest('mn_payday') == 110 and not flag('mn_prill_told')",
+    "to": "paid"
+   },
+   {
+    "if": "quest('mn_payday') == 20",
+    "to": "have"
+   },
+   {
+    "if": "flag('mn_prill_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "The man at the desk has an adding machine with no paper in it. He pulls the lever, looks at where the sum would be, and writes it down in a book.\n\n\"Deck Zero,\" he says. \"Six decks of cars, and on the seventh, me. Prill. We buy copper, glass, typewriters, doors. We don't buy anything that somebody is holding.\"",
+    "options": [
+     {
+      "text": "Holding?",
+      "to": "holding",
+      "any": true
+     },
+     {
+      "text": "You live across the street from thirty-six Hollows.",
+      "to": "neighbours",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('mn_prill_met')"
+    ]
+   },
+   "holding": {
+    "text": "\"I had a lad take an umbrella off one. Nice umbrella. It went with him to the camp. It didn't do anything. It just walked behind him with its arm a little bit out.\" Prill pulls the lever. \"Three days. He gave it back. He's in Ostkreuz now, he does fish.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "neighbours": {
+    "text": "\"Best neighbours I ever had. They don't borrow.\" He considers this, and decides to be fair. \"One of them says good morning.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('mn_payday') == 100",
+      "text": "Prill is biting one of the silver pieces. He isn't testing it any more. It has become a habit."
+     },
+     {
+      "if": "flag('mn_paid')",
+      "text": "\"Ah,\" says Kuno Prill. \"The paymaster.\""
+     },
+     {
+      "text": "\"Clear of the desk, please, you're standing in the carry,\" says Prill. Then: \"Well?\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Is there work?",
+      "to": "work",
+      "any": true,
+      "if": "quest('mn_payday') == 0"
+     },
+     {
+      "text": "About that van.",
+      "to": "van",
+      "any": true,
+      "if": "quest('mn_payday') == 10",
+      "once": true
+     },
+     {
+      "text": "The big one in front of the Beacon has a girl.",
+      "to": "whistle",
+      "any": true,
+      "if": "quest('mn_visitor') > 0 and quest('mn_visitor') < 100 and not has_item('mn_whistle')"
+     },
+     {
+      "text": "How did you end up here?",
+      "to": "how",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Who is the woman with the card index?",
+      "to": "asch",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Nothing.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "how": {
+    "text": "\"I was sent to value it. The Scrap Kings wanted a figure for the whole quarter: lead, lifts, everything.\" He turns the book round and shows you. There are nine years in it. \"I'm at the fourth floor of the first house.\"\n\n\"They've stopped asking,\" says Prill, and turns the book back.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "asch": {
+    "text": "\"Archive. She pays rent in conversation.\" He lowers his voice. \"Don't ask her about the insurance. I asked her about the insurance and my supper went cold.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "work": {
+    "text": "He looks at the clock on the camper, and then over his shoulder, out through the drive, at the avenue.\n\n\"At five they'll queue. You'll see. Nice and straight, along the kerb. They are queuing for a yellow van that hit a lamp post on the sixth of November, a hundred and twenty-four years ago, with the month's wages in it.\"\n\nHe pulls the lever. \"Meridian Cash Services. Four hundred envelopes, and in every one of them a silver ten. They were particular about that, the paper money wasn't what it had been.\"",
+    "options": [
+     {
+      "text": "And you want the silver.",
+      "to": "want",
+      "any": true
+     },
+     {
+      "text": "Why has nobody taken it?",
+      "to": "nobody",
+      "any": true
+     }
+    ]
+   },
+   "nobody": {
+    "text": "\"Because of when it's quiet. At night the van's *theirs*. In the day it's in the middle of their street. And at five you'd have to push in.\" Prill shudders. He really does. \"I'm from a decent family.\"",
+    "options": [
+     {
+      "text": "And you want the silver.",
+      "to": "want",
+      "any": true
+     }
+    ]
+   },
+   "want": {
+    "text": "\"I want it weighed. The box has a lock, the key went home with the driver, and the driver went home by subway. Two hundred and forty tokens, on this desk, and I ask you nothing about how you did it.\"",
+    "options": [
+     {
+      "text": "It's their money.",
+      "to": "theirs",
+      "any": true
+     },
+     {
+      "text": "Two hundred and forty.",
+      "to": "deal",
+      "any": true,
+      "do": [
+       "quest_set('mn_payday', 10)"
+      ]
+     },
+     {
+      "text": "Three hundred.",
+      "to": "raise",
+      "any": true,
+      "skill": [
+       "trading",
+       45
+      ],
+      "fail": "noraise"
+     },
+     {
+      "text": "No.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "theirs": {
+    "text": "The lever stays down.\n\n\"Yes,\" says Kuno Prill at last. \"I did wonder when somebody would say that. I've been saying it for nine years. It hasn't got the van open.\"",
+    "options": [
+     {
+      "text": "Two hundred and forty.",
+      "to": "deal",
+      "any": true,
+      "do": [
+       "quest_set('mn_payday', 10)"
+      ]
+     },
+     {
+      "text": "I'll think about it.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "raise": {
+    "text": "\"Three hundred,\" he says with respect, and writes it down, and then the adding machine has to hear it, too.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "deal",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('mn_more')",
+     "quest_set('mn_payday', 10)"
+    ]
+   },
+   "noraise": {
+    "text": "\"Two hundred and forty,\" says Prill, \"because that's what I've already written.\"",
+    "options": [
+     {
+      "text": "All right.",
+      "to": "deal",
+      "any": true,
+      "do": [
+       "quest_set('mn_payday', 10)"
+      ]
+     },
+     {
+      "text": "No.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "deal": {
+    "text": "\"The lost property office has a board of keys. It's in the blockhouse behind the plaza, with Personnel. They never threw anything away, over there; only people.\" He goes back to his sum. \"Or you've got tools.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "van": {
+    "text": "\"Keep out of the line, and nobody will mind you. If you open it while they're standing there, though,\" says Prill, \"I'd have a word ready.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "have": {
+    "text": "You don't have to say anything. He has heard it: four hundred small sounds, every time you move. Prill gets up, and it turns out that he is quite a short man.\n\n\"Put it *there*,\" he whispers.",
+    "options": [
+     {
+      "text": "[Put the cash box on the desk.]",
+      "to": "sold",
+      "any": true,
+      "do": [
+       "take('mn_wages', 1)",
+       "quest_set('mn_payday', 100)"
+      ]
+     },
+     {
+      "text": "I'm going to pay them.",
+      "to": "paythem",
+      "any": true
+     },
+     {
+      "text": "Not yet.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "paythem": {
+    "text": "He sits down again. It takes him some time to find the chair.\n\n\"There's thirty-six of them,\" says Prill. \"There's four hundred in there.\" He looks at the adding machine for help. \"You'd have to do it *properly*. With names.\"\n\n\"After five,\" he says. \"At the van. They won't take it anywhere else.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "sold": {
+    "text": "He opens one envelope, and only one. He slides out a slip, which he reads, and a silver ten, which he holds up to the light from the drive.\n\n\"Overtime,\" Prill reads aloud. \"Half an hour.\" He puts the slip back into the envelope, and the envelope in the drawer, and doesn't say whose it was.\n\nYour money is right. He has counted it twice, and he watches you not counting it.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "paid": {
+    "text": "\"You paid them,\" says Kuno Prill.\n\nHe has been standing at the drive. They all have. You can see it by their hands, which don't know where to go.\n\n\"Three hundred and sixty-four left over,\" he says. \"I kept the tally from here. Nobody in the line for those.\" The lever goes down, very gently. \"Nobody would say a word, if somebody took them off you at the ordinary price.\"",
+    "options": [
+     {
+      "text": "[Give him what was left over.]",
+      "to": "rest",
+      "any": true,
+      "do": [
+       "give('coin', 160)",
+       "set_flag('mn_prill_told')"
+      ]
+     },
+     {
+      "text": "They're in the van, if anybody comes.",
+      "to": "keep",
+      "any": true,
+      "do": [
+       "set_flag('mn_prill_told')",
+       "karma_add(2)"
+      ]
+     }
+    ]
+   },
+   "rest": {
+    "text": "\"Good,\" he says. \"Good. Then it's in the book.\" He writes, stops, and writes one more thing. Upside down you can read it: *WAGES, PAID, 124 YEARS LATE. NO COMPLAINTS.*",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "keep": {
+    "text": "\"In the *van*,\" says Prill, and shuts his eyes for a moment. When he opens them again he looks at you in a new way, as though you were something that he had entered under the wrong heading.\n\n\"I'll put a man on it,\" he says. \"Not for me. So nobody pushes in.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "whistle": {
+    "text": "\"The Commissionaire. I know. I've counted her every morning.\" He opens a drawer, looks into it, and shuts it. \"There's a whistle. The taxis used to come for it. If he hears it, he has to go to the kerb and hold a door, and he can't do anything else until there is a taxi.\"\n\n\"I don't hand that out. If ever I have to get twelve people across that street in a hurry, it's that or God.\"",
+    "options": [
+     {
+      "text": "There is never going to be a taxi.",
+      "to": "never",
+      "any": true,
+      "skill": [
+       "persuasion",
+       40
+      ],
+      "fail": "wno"
+     },
+     {
+      "text": "Fifty tokens.",
+      "to": "wsold",
+      "any": true,
+      "cost": 50
+     },
+     {
+      "text": "Keep it.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "never": {
+    "text": "\"No,\" says Prill. He sits and looks at it. \"Then he'd be out of everybody's way. For good.\" He is a salvage man, and it has just been pointed out to him that he has had a tool for nine years and never used it. \"Here. Bring me the girl, and don't tell the boy it was in the drawer.\"",
+    "options": [
+     {
+      "text": "[Take the whistle.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('mn_whistle', 1)"
+    ]
+   },
+   "wno": {
+    "text": "\"You can't know that,\" says Prill, shocked.",
+    "options": [
+     {
+      "text": "Fifty tokens.",
+      "to": "wsold",
+      "any": true,
+      "cost": 50
+     },
+     {
+      "text": "Keep it.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "wsold": {
+    "text": "He takes the fifty, and hates it. You can see him hate it. \"It's for the boy's keep,\" says Kuno Prill, to the adding machine.",
+    "options": [
+     {
+      "text": "[Take the whistle.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('mn_whistle', 1)"
+    ]
+   }
+  }
+ },
+ "mn_dora": {
+  "name": "Dora Sack",
+  "portrait": "f_merchant",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "quest_done('mn_visitor') and quest('mn_visitor') < 130",
+      "text": "\"She ate four bowls,\" says Dora. \"*Four*. I stood there and watched, I didn't serve anybody else.\""
+     },
+     {
+      "if": "hour() >= 12 and hour() < 13",
+      "text": "\"They're at their lunch,\" says Dora with the ladle in her hand. \"Nothing in front of them. Every day. It gets on my nerves, that does.\""
+     },
+     {
+      "text": "She cooks on a hub cap. \"Soup,\" says Dora Sack. \"What's in it? A good deal of thought.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Show me what you have.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter()"
+      ]
+     },
+     {
+      "text": "Have you ever brought them anything?",
+      "to": "brought",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Just looking.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "brought": {
+    "text": "\"Once.\" She gives the hub cap a stir. \"A pot, and thirty-six spoons. I put it down by the benches at twelve sharp.\"\n\n\"One of them took a spoon. He looked at it on both sides. Then he wiped it, and put it in his breast pocket, and he's still got it. So,\" says Dora. \"I'm thirty-five spoons and one good deed.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "mn_tick": {
+  "name": "Tick",
+  "portrait": "",
+  "start": [
+   {
+    "if": "quest('mn_visitor') == 130 and not flag('mn_tick_told')",
+    "to": "dead"
+   },
+   {
+    "if": "quest_done('mn_visitor')",
+    "to": "after"
+   },
+   {
+    "if": "quest('mn_visitor') > 0",
+    "to": "wait"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A boy of ten or so sits on a crate where the drive begins, with an exercise book on his knees. He doesn't look up. His lips are moving.\n\n\"Fifty-eight. Fifty-nine.\" He makes a stroke in the book. \"You came in at the forty-first minute,\" says the boy. \"I have to write that down. What are you called?\"",
+    "options": [
+     {
+      "text": "[Tell him.]",
+      "to": "told",
+      "any": true
+     },
+     {
+      "text": "What is the book for?",
+      "to": "book",
+      "any": true
+     }
+    ]
+   },
+   "book": {
+    "text": "\"The square clock's stopped. Somebody's got to.\" He shows you. Every page is ruled in sixty. \"They don't need a clock. They've got it in them. I haven't got it in me yet.\"",
+    "options": [
+     {
+      "text": "[Tell him your name.]",
+      "to": "told",
+      "any": true
+     }
+    ]
+   },
+   "told": {
+    "text": "He writes it down and blows on it. The blowing takes longer than it needs to.\n\n\"The big one in front of the Beacon,\" says Tick to the book. \"With the cap. If you go too near he takes you by the elbow. He's not rough. And he brings you to the bench with the chain in front of it, and there's a card on the chain. VISITORS WILL BE CALLED.\"\n\n\"My sister went too near,\" says Tick.",
+    "options": [
+     {
+      "text": "How long ago?",
+      "to": "long",
+      "any": true
+     }
+    ]
+   },
+   "long": {
+    "text": "He doesn't need the book for that one. \"Eleven days, six hours and nineteen minutes.\"\n\n\"She gets up, and he brings her back. I throw bread. I'm good at throwing. She says it's all right and that I'm not to look.\" A stroke. \"I do look. I've got to, for the book.\"",
+    "options": [
+     {
+      "text": "What is her name?",
+      "to": "yes",
+      "any": true
+     },
+     {
+      "text": "Why has nobody from here fetched her?",
+      "to": "nobody",
+      "any": true
+     }
+    ]
+   },
+   "nobody": {
+    "text": "\"Ewald tried. Now Ewald's got an arm that only goes up to here.\" He shows you how far. \"Kuno says we've got to be clever. He's been being clever since Tuesday.\"",
+    "options": [
+     {
+      "text": "What is her name?",
+      "to": "yes",
+      "any": true
+     }
+    ]
+   },
+   "yes": {
+    "text": "\"Mila. She's nineteen. She's wearing my coat.\"",
+    "options": [
+     {
+      "text": "I'll get her out of there.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('mn_visitor', 10)"
+      ]
+     },
+     {
+      "text": "I can't promise anything.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('mn_visitor', 10)"
+      ]
+     }
+    ]
+   },
+   "wait": {
+    "text": [
+     {
+      "if": "quest('mn_visitor') == 20",
+      "text": "\"Did she say anything about me?\" The pencil waits."
+     },
+     {
+      "text": "\"Eleven days and a bit,\" says Tick. He has stopped saying the minutes aloud. They were getting to be a lot."
+     }
+    ],
+    "options": [
+     {
+      "text": "She says you throw well.",
+      "to": "threw",
+      "any": true,
+      "if": "quest('mn_visitor') == 20",
+      "once": true
+     },
+     {
+      "text": "Who knows about the Commissionaire?",
+      "to": "who",
+      "any": true
+     },
+     {
+      "text": "Keep counting.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "threw": {
+    "text": "He goes red to the ears, writes that down, and puts the time next to it.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "wait",
+      "any": true
+     }
+    ]
+   },
+   "who": {
+    "text": "\"Frau Asch has read about him. Kuno's got something in a drawer that he looks at. And there's where they used to write the passes, behind the plaza.\" He thinks. \"I could tell you what he does, minute by minute. He doesn't do anything. He stands there.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "wait",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": "There are two of them on the crate now, and it is too small for two. Neither of them has said so.\n\n\"Fifty-nine,\" says Tick. \"Sixty.\" He makes no stroke. He has given the book to you, after all.",
+    "options": [
+     {
+      "text": "[Leave them to it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "dead": {
+    "text": "He has seen it. From here one sees everything; that is why he sits here.\n\nThe pencil is lying on the ground, and he lets it lie.\n\n\"At the twelfth minute,\" says Tick.",
+    "options": [
+     {
+      "text": "[Say nothing.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('mn_tick_told')"
+    ]
+   }
+  }
+ },
+ "mn_asch": {
+  "name": "Friederun Asch",
+  "portrait": "f_scientist",
+  "start": [
+   {
+    "if": "has_item('mn_cards') and not flag('mn_cards_given')",
+    "to": "cards"
+   },
+   {
+    "if": "flag('mn_asch_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A trestle table, an oil lamp, and some four hundred cards in shoe boxes. The woman behind them wears two pairs of spectacles, one above the other, and looks at you through the lower pair.\n\n\"Asch. Archive. Don't touch the third box, the third box is the ones who are *smiling*.\"",
+    "options": [
+     {
+      "text": "Smiling?",
+      "to": "smiling",
+      "any": true
+     },
+     {
+      "text": "You are studying them.",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('mn_asch_met')"
+    ]
+   },
+   "smiling": {
+    "text": "\"Seven. One of them only on Fridays.\" She shuts the box. \"I don't know what to do with it, so I keep it in a box.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "flag('mn_paid')",
+      "text": "\"They went home at *ten past five*,\" says Asch. She has written it on her hand, because she had no card within reach. \"Do you know what that means? It means they were never mad. They were *waiting*.\""
+     },
+     {
+      "text": "\"Yes?\" says Friederun Asch. \"Speak freely. They don't gossip.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Why do they still go to work?",
+      "to": "why",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "What happened here on the last night?",
+      "to": "night",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "The one with the handle in his hand.",
+      "to": "ernst",
+      "any": true,
+      "if": "quest('mn_six') == 10 or quest('mn_six') == 20",
+      "once": true
+     },
+     {
+      "text": "How do I get somebody away from the Commissionaire?",
+      "to": "comm",
+      "any": true,
+      "if": "quest('mn_visitor') > 0 and quest('mn_visitor') < 100"
+     },
+     {
+      "text": "Is there anything you need?",
+      "to": "need",
+      "any": true,
+      "if": "not flag('mn_cards_given')",
+      "once": true
+     },
+     {
+      "text": "Good day.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "why": {
+    "text": "\"What would *you* leave behind?\" She takes off the upper spectacles. \"If somebody took you out of yourself, all of it, your name and your mother and what you're afraid of. What's left is what you never thought about. Stairs. Doors. How to hold a cup.\"\n\n\"These people went up in that lift eleven years, twelve years, twenty. They didn't think about it *once*.\" The spectacles go back on. \"So nobody took it away.\"",
+    "options": [
+     {
+      "text": "And the hours?",
+      "to": "hours",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hours": {
+    "text": "\"On the dot. Without a clock. I have set my watch by them for two years, and my watch has got better.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "night": {
+    "text": "\"A group policy.\" Her whole face lights up, and across the deck you see Kuno Prill move further away with his bowl. \"Vesper Insurance had its entire staff put down for Morgenrot. As a *benefit*! In place of a Christmas bonus. Meridian House took it up, the Beacon took it up. They were asked to stay on that evening for a short briefing.\"\n\n\"Seventeen past three in the morning,\" says Asch. \"It was a good policy. It paid out in full.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "ernst": {
+    "text": "She doesn't have to look for the card. \"Two hundred and seven. Lindner, Ernst, Claims. I have his name from the lining of the hat he used to have. A briefcase handle in the right hand, and he puts it down next to his chair at lunch as though the case were still on it.\"\n\n\"You won't talk him out of going,\" says Asch. \"He isn't there to be talked to. But he's a clerk. There's one thing that a clerk will always obey, and that is a piece of paper with his name on it.\"",
+    "options": [
+     {
+      "text": "What kind of paper?",
+      "to": "paper",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "paper": {
+    "text": "\"Personnel. In the blockhouse behind the plaza; the typewriter still works, I oiled it. Two lines, a stamp.\" She hesitates. \"There is the other way. One would have to pay them, so that there is no more queue. But that isn't a *way*. That's only what should have happened.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "comm": {
+    "text": "\"He isn't malicious, he's *employed*. Visitors wait until they are called. Nobody has called since 2073.\" She holds up three fingers. \"A visitor may leave when the slip has an OUT stamp on it. Staff may leave at five. And when a taxi is whistled for, he has to go to the kerb. There is no fourth thing. I've watched him for two years, and there's no fourth thing in there.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "need": {
+    "text": "\"Names. I've got four hundred people here and I call them by numbers, like an official. Personnel had a card index, the small one, in the grey drawer.\" She has gone a little pink. \"I would like to be able to say good morning to them.\"",
+    "options": [
+     {
+      "text": "If I see it.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "cards": {
+    "text": "She sees the drawer under your arm, and both pairs of spectacles come off.\n\n\"Oh,\" says Friederun Asch.",
+    "options": [
+     {
+      "text": "[Give her the card index.]",
+      "to": "given",
+      "any": true,
+      "do": [
+       "take('mn_cards', 1)",
+       "set_flag('mn_cards_given')",
+       "give('coin', 80)",
+       "rep_add('archive', 4)",
+       "xp(160)",
+       "train('science', 2)"
+      ]
+     }
+    ]
+   },
+   "given": {
+    "text": "\"Achterberg,\" she reads. \"Ahlers. *Ahlers*! That's the one with the spoon!\" She has forgotten you. Then it comes to her that you are still there, and she pushes money across the table without looking how much it is.\n\n\"Tomorrow at twenty to eight,\" says Asch, \"I'm going to stand at the top of those stairs with a list.\"",
+    "options": [
+     {
+      "text": "[Leave her to it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "mn_ewald": {
+  "name": "Ewald Wachs",
+  "portrait": "m_old",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "He is splicing a cable with one hand and his teeth. The other arm goes up as far as his belt, and there it stops.\n\n\"He said 'this way, sir',\" says Ewald Wachs. \"All the time he was doing it. 'This way, sir. Mind the step.'\"",
+    "options": [
+     {
+      "text": "Could I beat him?",
+      "to": "beat",
+      "any": true
+     },
+     {
+      "text": "Look after that arm.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "beat": {
+    "text": "\"I don't know what you can do.\" He looks you up and down, without hurry. \"He doesn't get tired, and he doesn't get angry. If I did it again I'd do it from a long way off. And at night, when the others are downstairs.\"",
+    "options": [
+     {
+      "text": "[Nod.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "mn_mila": {
+  "name": "Mila",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "quest_done('mn_visitor')",
+    "to": "after"
+   },
+   {
+    "if": "quest('mn_visitor') == 20",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A chain, a bench, a card. On the bench sits a young woman in a coat that is much too small for her. She has her hands in her lap, like somebody in a waiting room, and she talks without turning her head.\n\n\"Don't come round the chain. He's counting us.\" A very small smile. \"Did you bring bread? No. It's all right, he throws it at about six.\"",
+    "options": [
+     {
+      "text": "Your brother sent me.",
+      "to": "tick",
+      "any": true
+     },
+     {
+      "text": "Are you hurt?",
+      "to": "hurt",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(quest('mn_visitor') < 20, \"quest_set('mn_visitor', 20)\")"
+    ]
+   },
+   "hurt": {
+    "text": "\"Only bored. I never thought I'd be held prisoner and be *bored*.\" She moves her feet a little. \"It's cold at night. He noticed. He gave me his newspaper.\"",
+    "options": [
+     {
+      "text": "Your brother sent me.",
+      "to": "tick",
+      "any": true
+     }
+    ]
+   },
+   "tick": {
+    "text": "\"Is he eating?\" she asks at once. And then, more slowly: \"I get up. I get as far as the lamp post. He takes me by the elbow, he says 'if you would care to wait', and I'm sitting here again. I've done it sixty times. I don't think he knows that it's the same person.\"\n\nShe opens her hand. There is a slip of paper in it, soft as cloth. VISITOR. IN: 9:12. OUT: and then nothing.",
+    "options": [
+     {
+      "text": "[Look at the slip.]",
+      "to": "slip",
+      "any": true
+     },
+     {
+      "text": "I'll be back.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "slip": {
+    "text": "\"He gave it to me. He *filled it in*.\" She holds it so that you can read it. \"Where it says 'to see' he has written 'to be advised'.\"",
+    "options": [
+     {
+      "text": "I'll find a stamp, or something better.",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "Wait here.",
+      "to": "wait",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "Mila looks at the chain, and at the card, and at you.\n\n\"Yes,\" she says. \"I thought I might.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": "\"Still here,\" says Mila. \"I was called away, but it was only a pigeon.\"",
+    "options": [
+     {
+      "text": "[Stamp her slip: OUT.]",
+      "to": "stamp",
+      "any": true,
+      "if": "has_item('mn_stamp')"
+     },
+     {
+      "text": "Get ready to run.",
+      "to": "ready",
+      "any": true,
+      "if": "has_item('mn_whistle')"
+     },
+     {
+      "text": "Not long now.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "stamp": {
+    "text": "You do it on your knee. It is a good stamp; it sets itself to the right hour with a small click. OUT.\n\nShe looks at it for a long time. \"I'm going to frame that,\" says Mila. \"Now show it to *him*. He won't look at it if it's me holding it.\"",
+    "options": [
+     {
+      "text": "[Take the slip.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('mn_slip', 1)"
+    ]
+   },
+   "ready": {
+    "text": "She has put one foot in front of the other, under the bench, where nobody can see it. \"I've been ready for eleven days.\"",
+    "options": [
+     {
+      "text": "[Nod.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": "\"I keep wanting to sit down when I see a chain,\" says Mila. \"Dora says that'll pass.\" She has given her brother his coat back, and he is wearing it, although it is warm by the fire.",
+    "options": [
+     {
+      "text": "Look after yourself.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "mn_commissionaire": {
+  "name": "The Commissionaire",
+  "portrait": "hollow",
+  "start": [
+   {
+    "if": "flag('mn_taxi')",
+    "to": "taxi"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "He is a head taller than you, and somebody has brushed his cap. It must have been him. Two rows of buttons, all there. Below the peak there are eyes, and behind the eyes the lights are off.\n\n\"...good morning... have you an appointment...\"",
+    "options": [
+     {
+      "text": "[Show him the stamped slip.]",
+      "to": "slip",
+      "any": true,
+      "if": "has_item('mn_slip')"
+     },
+     {
+      "text": "The young lady is staff. It is after five.",
+      "to": "staff",
+      "any": true,
+      "if": "has_item('mn_badge') and hour() >= 17 and quest('mn_visitor') == 20"
+     },
+     {
+      "text": "She has been waiting for eleven days.",
+      "to": "eleven",
+      "any": true,
+      "if": "quest('mn_visitor') == 20",
+      "once": true
+     },
+     {
+      "text": "[Whistle for a taxi.]",
+      "to": "whistle",
+      "any": true,
+      "if": "has_item('mn_whistle')"
+     },
+     {
+      "text": "[Go for him.]",
+      "to": "fight",
+      "any": true
+     },
+     {
+      "text": "No appointment.",
+      "to": "noapp",
+      "any": true
+     }
+    ]
+   },
+   "noapp": {
+    "text": "A hand closes round your elbow. It isn't unfriendly. It is simply not a hand that one can discuss things with, and when it lets go you are standing a good way back, on the public pavement.\n\n\"...good morning,\" says the Commissionaire.",
+    "options": [
+     {
+      "text": "[Straighten your sleeve.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "eleven": {
+    "text": "\"...the gentleman will be down directly...\"\n\nHe has been saying so for a hundred and twenty-four years. You have the awful feeling that he is the only person in this city who is embarrassed about it.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "slip": {
+    "text": "He takes it in both hands. He reads IN. He reads OUT. He goes to the chain and unhooks it, and steps aside, and his hand goes up to his cap.\n\n\"...thank you for calling...\" says the Commissionaire.\n\nMila walks past him. She walks quite slowly, as far as the lamp post. Then she runs.",
+    "options": [
+     {
+      "text": "[Touch your own cap.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('mn_slip', 1)",
+     "quest_set('mn_visitor', 100)"
+    ]
+   },
+   "staff": {
+    "text": "You hold out the badge. There is a photograph on it, of a man with a moustache. The Commissionaire compares it with the girl on the bench. He does this thoroughly.\n\nSomewhere behind you three dozen people have formed a line, and it is after five.\n\n\"...good night, sir...\" he says to Mila, and unhooks the chain.",
+    "options": [
+     {
+      "text": "Good night.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('mn_badge', 1)",
+     "quest_set('mn_visitor', 105)"
+    ]
+   },
+   "whistle": {
+    "text": "It is a small, silver, ridiculous sound, and it goes down the whole avenue and comes back.\n\nThe Commissionaire's head lifts. Something in his back straightens that you had thought was already straight. He walks past you as if you were not there, and past Mila, out to the kerb; and there he stops, with one white glove raised, and looks down the empty street for a car.\n\nBehind him the chain swings.",
+    "options": [
+     {
+      "text": "[Let him wait.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('mn_taxi')",
+     "take('mn_whistle', 1)",
+     "only(quest('mn_visitor') > 0 and quest('mn_visitor') < 100, \"quest_set('mn_visitor', 110)\")"
+    ]
+   },
+   "taxi": {
+    "text": "His arm is up. It hasn't moved since you whistled. He is looking to the left, where they always used to come from.\n\n\"...one moment, sir...\"",
+    "options": [
+     {
+      "text": "[Leave him.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Go for him.]",
+      "to": "fight",
+      "any": true
+     }
+    ]
+   },
+   "fight": {
+    "text": "\"...this way, sir,\" says the Commissionaire, and takes off his gloves. \"...mind the step...\"",
+    "options": [
+     {
+      "text": "[Fight.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_hostile('mn_door')",
+       "start_combat('mn_door')"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "mn_office": {
+  "name": "Hollow",
+  "portrait": "hollow",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "flag('mn_paid') and (hour() >= 17 and hour() < 19.5)",
+      "text": "\"...good night... see you tomorrow...\"\n\nHe steps round you. He is on his way home, and for once he is not late."
+     },
+     {
+      "if": "(hour() >= 17 and hour() < 19.5)",
+      "text": "He stands exactly one pace behind the one in front of him. Now and then the whole line moves up by half a step, although nobody has gone. \n\n\"...is this the end of the queue...\" he asks you."
+     },
+     {
+      "if": "hour() >= 12 and hour() < 13",
+      "text": "His hands are in his lap. They are holding something flat, about the size of a sandwich, which is not there.\n\n\"...turned out nice again...\""
+     },
+     {
+      "if": "hour() >= 7 and hour() < 8.5",
+      "text": "\"...morning...\" says the Hollow, and lifts two fingers to where the brim of a hat would be."
+     },
+     {
+      "if": "chance(50)",
+      "text": "\"...I have it here somewhere...\" He pats his chest where the pockets were. \"...I have it here...\""
+     },
+     {
+      "text": "\"...after you...\" He waits. He would wait until you were dead, and then he'd hold the door for you."
+     }
+    ],
+    "options": [
+     {
+      "text": "After you.",
+      "to": "after",
+      "any": true
+     },
+     {
+      "text": "[Ask the way.]",
+      "to": "way",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[See what's in the breast pocket.]",
+      "to": "pocket",
+      "any": true,
+      "if": "npc_num('picked') == 0",
+      "skill": [
+       "pickpocket",
+       35
+      ],
+      "fail": "caught"
+     },
+     {
+      "text": "[Step aside.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": "\"...no, no, after *you*...\"\n\nThis could go on for a very long time. It has.",
+    "options": [
+     {
+      "text": "[Step aside.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "way": {
+    "text": "He turns, with his whole body, and points.\n\n\"...third floor... second on the left... you can't miss it...\" His arm stays out. \"...ask for Herr Behrens... he'll be back from lunch directly...\"",
+    "options": [
+     {
+      "text": "Thank you.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "pocket": {
+    "text": "There is hardly a pocket left. There is something in it, though, that he has not lost in a hundred and twenty-four years.",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "took",
+      "any": true,
+      "do": [
+       "npc_set('picked', 1)",
+       "only(not flag('mn_badge_got'), \"give('mn_badge', 1)\", \"give('coin', 3)\")",
+       "set_flag('mn_badge_got')",
+       "karma_add(-1)"
+      ]
+     },
+     {
+      "text": "[Leave it there.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "karma_add(1)"
+      ]
+     }
+    ]
+   },
+   "took": {
+    "text": "His hand goes to the place. It pats it. It pats it again.\n\n\"...I had it here...\" says the Hollow.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "caught": {
+    "text": "He puts his own hand over yours, and keeps it there.\n\nHe isn't stopping you. It is what one does in a crowd when somebody stumbles. But he was a strong man once, and he has forgotten about that.\n\n\"...careful...\" he says.",
+    "options": [
+     {
+      "text": "[Get your hand back.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "hurt(4)",
+     "npc_set('picked', 1)"
+    ]
+   }
+  }
+ },
+ "mn_ernst": {
+  "name": "Ernst Lindner",
+  "portrait": "hollow",
+  "start": [
+   {
+    "if": "flag('mn_ernst_home') and quest('mn_six') < 100",
+    "to": "home"
+   },
+   {
+    "if": "flag('mn_ernst_home') or quest('mn_six') == 110",
+    "to": "rest"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "hour() >= 12 and hour() < 13",
+      "text": "He has put the handle of a briefcase down beside him, upright, with care. There is no briefcase.\n\n\"...only a quarter of an hour today...\" says the Hollow. \"...so much on the desk...\""
+     },
+     {
+      "if": "(hour() >= 17 and hour() < 19.5)",
+      "text": "He is the nineteenth in the line. In his right hand he has the handle of a briefcase, and every few minutes he looks at the wrist of his left.\n\n\"...I said six...\" says the Hollow, to nobody."
+     },
+     {
+      "text": "\"...Lindner, Claims...\" says the Hollow. He has the leather handle of a briefcase in his hand, and it swings a little as he walks, as if something heavy hung from it. \"...I'll look into it personally...\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Hand him the letter from Personnel.]",
+      "to": "letter",
+      "any": true,
+      "if": "has_item('mn_notice')"
+     },
+     {
+      "text": "Agathe is waiting for you.",
+      "to": "agathe",
+      "any": true,
+      "if": "quest('mn_six') > 0"
+     },
+     {
+      "text": "Hedwig has the potatoes on.",
+      "to": "hedwig",
+      "any": true,
+      "if": "flag('mn_hedwig')"
+     },
+     {
+      "text": "[Follow the handle with your eyes.]",
+      "to": "handle",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Let him pass.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(quest('mn_six') == 10, \"quest_set('mn_six', 20)\")"
+    ]
+   },
+   "handle": {
+    "text": "The stitching has been mended, once, with the wrong colour. Inside the loop, where the palm goes, somebody has burnt two letters with a hot needle. H. L. It wasn't his case. It was a present.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('mn_hedwig')"
+    ]
+   },
+   "agathe": {
+    "text": "He waits politely until you have finished. It is not a name he knows. She was born seventy years too late.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hedwig": {
+    "text": "Nothing moves in his face. But he looks at his wrist. He looks at his wrist, and then up, at a window on the other side of the plaza.\n\n\"...I said six...\" says Ernst Lindner. \"...as soon as we've been paid...\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "letter": {
+    "text": [
+     {
+      "if": "flag('mn_retired')",
+      "text": "He sets down the handle, because one reads a thing like that with both hands.\n\n*...retired with immediate effect, with the thanks of the company. You need not come in tomorrow.* He reads it from the top to the stamp, and then he folds it, once, and once again.\n\n\"...well...\" says Ernst Lindner. \"...well now...\"\n\nHe picks up the handle. He looks about him, like somebody getting off a train. And then he sets off across the plaza, against the stream, and nobody stops him, because he has it in writing."
+     },
+     {
+      "text": "He sets down the handle, because one reads a thing like that with both hands.\n\n*...your services are no longer required. You need not come in tomorrow.* He reads it from the top to the stamp. His shoulders come forward a very little.\n\n\"...eleven years...\" says Ernst Lindner.\n\nThen he picks up the handle, and holds it before him in both hands, and goes across the plaza with his head down. It isn't what one would have wished him. But it is the way home."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Watch him go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('mn_notice', 1)",
+     "set_flag('mn_ernst_home')",
+     "quest_set('mn_six', 30)"
+    ]
+   },
+   "home": {
+    "text": "He is sitting at the table. The handle stands beside his chair.",
+    "options": [
+     {
+      "text": "[Leave him.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "rest": {
+    "text": "\"...very good,\" says Ernst Lindner to his plate. \"...very good, dear...\"",
+    "options": [
+     {
+      "text": "[Leave them.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "mn_agathe": {
+  "name": "Agathe Lindner",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "quest('mn_six') == 110 or quest('mn_six') == 100",
+    "to": "after"
+   },
+   {
+    "if": "quest('mn_six') == 30",
+    "to": "home"
+   },
+   {
+    "if": "quest('mn_six') == 120",
+    "to": "end_dead"
+   },
+   {
+    "if": "quest('mn_six') == 130",
+    "to": "end_lie"
+   },
+   {
+    "if": "flag('mn_paid') and quest('mn_six') > 0 and quest('mn_six') < 100",
+    "to": "payday"
+   },
+   {
+    "if": "quest('mn_six') < 100 and not alive('mn_ernst')",
+    "to": "dead"
+   },
+   {
+    "if": "flag('mn_paid') and quest('mn_six') == 0",
+    "to": "paid0"
+   },
+   {
+    "if": "quest('mn_six') > 0",
+    "to": "wait"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "The table is laid for two. White cloth, darned; two plates; a candle that has been lit for a few minutes at a time, for years. The old woman is moving one of the forks by the width of a finger.\n\n\"You're not him,\" she says, quite kindly. \"Wipe your feet.\"",
+    "options": [
+     {
+      "text": "Whom are you expecting?",
+      "to": "who",
+      "any": true
+     },
+     {
+      "text": "I'll go.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "who": {
+    "text": "\"Ernst. He said six.\"\n\nShe takes a card from behind the clock and gives it to you, and keeps one hand under it while you read. A pencil, a hurry, a good school. *Home at six. Potatoes? E.*",
+    "options": [
+     {
+      "text": "When did he write this?",
+      "to": "when",
+      "any": true
+     },
+     {
+      "text": "It is past six.",
+      "to": "past",
+      "any": true,
+      "if": "hour() >= 18"
+     }
+    ]
+   },
+   "past": {
+    "text": "\"Then he has been held up,\" says Agathe Lindner. \"They do hold him up.\"",
+    "options": [
+     {
+      "text": "When did he write this?",
+      "to": "when",
+      "any": true
+     }
+    ]
+   },
+   "when": {
+    "text": "\"On the fifth of November 2073.\" She puts the card back behind the clock. \"He was my grandmother's grandfather. She laid the table that evening. Hedwig, his wife. And the next one. And then my grandmother's mother did, and so on. I don't suppose that any of us ever decided to.\"\n\nShe looks at the fork. \"He goes past this house twice a day. He's the nineteenth in the line. He has the handle of the case that Hedwig gave him. I knock on the glass.\"",
+    "options": [
+     {
+      "text": "And he doesn't look up.",
+      "to": "look",
+      "any": true
+     },
+     {
+      "text": "Frau Lindner, he is a Hollow.",
+      "to": "hollow",
+      "any": true
+     }
+    ]
+   },
+   "hollow": {
+    "text": "\"I know what he is, child. I've got eyes.\" It isn't sharp. \"But he isn't *late* because he's a Hollow. He is late because the office won't let him go. He was always a conscientious man. It's in all the letters.\"",
+    "options": [
+     {
+      "text": "What would you have me do?",
+      "to": "ask",
+      "any": true
+     }
+    ]
+   },
+   "look": {
+    "text": "\"No,\" says Agathe. \"He looks at his watch.\"",
+    "options": [
+     {
+      "text": "What would you have me do?",
+      "to": "ask",
+      "any": true
+     }
+    ]
+   },
+   "ask": {
+    "text": "She has to sit down to say it, and she sits down on her own chair, not on the other one.\n\n\"I'm seventy-one. There isn't anybody after me to lay the table.\" She strokes the cloth flat. \"I'd only like him to have been. Once. At six.\"",
+    "options": [
+     {
+      "text": "I'll see what the office says.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('mn_six', 10)",
+       "set_flag('mn_hedwig_named')"
+      ]
+     },
+     {
+      "text": "He won't come, Frau Lindner.",
+      "to": "wont",
+      "any": true
+     }
+    ]
+   },
+   "wont": {
+    "text": "\"That's what my mother used to say,\" Agathe says. \"While she was peeling.\"",
+    "options": [
+     {
+      "text": "I'll see what the office says.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('mn_six', 10)"
+      ]
+     },
+     {
+      "text": "I'm sorry.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "\"Did you see him?\" asks Agathe Lindner. She has the potato knife in her hand.",
+    "options": [
+     {
+      "text": "I saw him. He said: 'I said six.'",
+      "to": "said",
+      "any": true,
+      "if": "quest('mn_six') == 20",
+      "once": true
+     },
+     {
+      "text": "What was he like?",
+      "to": "like",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "He'll be a little late, Frau Lindner. He asked me to tell you.",
+      "to": "lie",
+      "any": true
+     },
+     {
+      "text": "Not yet.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "said": {
+    "text": "She puts down the knife.\n\n\"He *knows*, then,\" says Agathe. \"He knows that he's late.\" It takes her a while to do anything about her face. \"Poor man. All that time.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "wait",
+      "any": true
+     }
+    ]
+   },
+   "like": {
+    "text": "\"He put the letters in order of date. He was afraid of geese. He once walked back from the station because he wasn't certain that he'd said good night.\" She smiles at the other plate. \"I never met him, of course.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "wait",
+      "any": true
+     }
+    ]
+   },
+   "lie": {
+    "text": "The knife stops. She looks at you for about as long as it takes to peel a potato.\n\n\"Did he,\" says Agathe Lindner.",
+    "options": [
+     {
+      "text": "He did.",
+      "to": "lied",
+      "any": true,
+      "do": [
+       "quest_set('mn_six', 130)"
+      ]
+     },
+     {
+      "text": "No. I made that up.",
+      "to": "wait",
+      "any": true
+     }
+    ]
+   },
+   "lied": {
+    "text": "\"Then I'll keep it warm,\" she says. She says it to be kind. It is hard to tell to whom.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "end_lie": {
+    "text": "\"A little late,\" says Agathe Lindner, and moves the fork by the width of a finger.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "payday": {
+    "text": [
+     {
+      "if": "hour() >= 18 and hour() < 24",
+      "text": "You hear it before you have the door open: nothing. Nobody is peeling, nobody is moving any forks.\n\nHe is sitting at the table. The handle of a briefcase stands beside his chair, upright. There is a brown envelope next to his plate, and she has not opened it.\n\n\"At six,\" says Agathe Lindner. She is whispering. \"At *six*. He wiped his feet.\""
+     },
+     {
+      "text": "\"They didn't queue,\" says Agathe Lindner. She has her good blouse on, and it's buttoned wrong. \"Yesterday, or today, or whenever you did it. I knocked on the glass, and he looked *up*.\"\n\n\"He said six,\" she says. \"Come by at six.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Stay for a moment.]",
+      "to": "stay",
+      "any": true,
+      "if": "hour() >= 18",
+      "do": [
+       "quest_set('mn_six', 110)"
+      ]
+     },
+     {
+      "text": "I'll come back at six.",
+      "to": "end",
+      "any": true,
+      "if": "hour() < 18"
+     }
+    ]
+   },
+   "paid0": {
+    "text": [
+     {
+      "if": "hour() >= 18 and hour() < 24",
+      "text": "The table is laid for two, and two are sitting at it: an old woman in a good blouse that is buttoned wrong, and a Hollow. The handle of a briefcase stands beside his chair, upright. There is a brown envelope next to his plate. You know the envelope. You read out the name.\n\n\"He said six,\" the old woman whispers. \"He wrote it on a card, for my grandmother's grandmother. And it *is* six. He wiped his feet.\""
+     },
+     {
+      "text": "The table is laid for two. White cloth, darned; two plates; a candle. The old woman has her good blouse on, and it's buttoned wrong.\n\n\"They didn't queue,\" says Agathe Lindner. \"A hundred and twenty-four years he's been going to be home at six, my grandmother's grandfather, and every evening they've kept him in that line. I knocked on the glass, and he looked *up*.\" She moves a fork by the width of a finger. \"Come by at six. I'd like somebody to see it.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Stay for a moment.]",
+      "to": "stay",
+      "any": true,
+      "if": "hour() >= 18",
+      "do": [
+       "quest_set('mn_six', 110)"
+      ]
+     },
+     {
+      "text": "I'll come back at six.",
+      "to": "end",
+      "any": true,
+      "if": "hour() < 18",
+      "do": [
+       "quest_set('mn_six', 10)"
+      ]
+     }
+    ]
+   },
+   "stay": {
+    "text": "\"...very good,\" says the Hollow to his plate. \"...very good, dear...\"\n\nThere is nothing on the plate yet. Agathe Lindner gets up and goes to the stove, and stands there with her back to you both for rather longer than one needs for potatoes.",
+    "options": [
+     {
+      "text": "[Shut the door quietly.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "home": {
+    "text": "He is sitting at the table. The handle of a briefcase stands beside his chair. He has the letter in front of him, unfolded, with one finger on his own name.\n\n\"It isn't six,\" says Agathe Lindner. She has both hands over her mouth, and speaks through them. \"It isn't even six. He's *early*. He's never been early in his life.\"",
+    "options": [
+     {
+      "text": "[Say nothing.]",
+      "to": "thanks",
+      "any": true,
+      "do": [
+       "quest_set('mn_six', 100)"
+      ]
+     }
+    ]
+   },
+   "thanks": {
+    "text": "\"I haven't got a thing in the house,\" says Agathe. \"Only potatoes.\"\n\nShe takes the lid off the pot, and steam comes up, and the Hollow lifts his face into it and holds still.",
+    "options": [
+     {
+      "text": "[Shut the door quietly.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": "There are two plates on the table, and both of them have been used.\n\n\"He goes to bed at ten,\" says Agathe Lindner, \"and at half past six he gets up and puts his hat on, only there isn't a hat. And then I say, 'Ernst, it's Sunday'.\" She has a little colour in her face. \"It's been Sunday all week.\"",
+    "options": [
+     {
+      "text": "May I sleep here tonight?",
+      "to": "bed",
+      "any": true
+     },
+     {
+      "text": "All the best, Frau Lindner.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "bed": {
+    "text": "\"On the settle. You'll have to be quiet, he has the office in the morning.\" Then she hears what she has said, and laughs, and has to hold on to the stove.",
+    "options": [
+     {
+      "text": "[Lie down.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "rest_at('bed')"
+      ]
+     },
+     {
+      "text": "Another time.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "dead": {
+    "text": "There is only one plate on the table. She is drying the other one. She has been drying it for some time.\n\n\"He didn't come past,\" says Agathe Lindner.",
+    "options": [
+     {
+      "text": "He is dead. I did it.",
+      "to": "mine",
+      "any": true,
+      "do": [
+       "quest_set('mn_six', 120)"
+      ]
+     },
+     {
+      "text": "[Lay the handle of the briefcase on the table.]",
+      "to": "handle",
+      "any": true,
+      "if": "has_item('mn_handle')",
+      "do": [
+       "take('mn_handle', 1)",
+       "quest_set('mn_six', 120)"
+      ]
+     },
+     {
+      "text": "He has been held up.",
+      "to": "heldup",
+      "any": true,
+      "do": [
+       "quest_set('mn_six', 130)"
+      ]
+     }
+    ]
+   },
+   "mine": {
+    "text": "She puts the plate in the cupboard, and shuts the cupboard.\n\n\"Was it quick?\" she asks. And when you have answered: \"He'd have hated to be a nuisance.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "handle": {
+    "text": "She knows it at once. She turns it over and finds the two letters with her thumb, as if it were dark.\n\n\"Well,\" says Agathe Lindner. \"Now he needn't carry it.\" She puts it on the other plate, and lights the candle, and looks at the clock, which says what it says.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "heldup": {
+    "text": "\"He'll have been held up,\" says Agathe Lindner. She puts the second plate back on the table, and you help her with the fork.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "end_dead": {
+    "text": "The cloth is off the table. Under it the wood is a different colour, in the shape of a cloth.\n\n\"One gets a great deal of room,\" says Agathe Lindner.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "mn_van": {
+  "name": "Cash van",
+  "portrait": "",
+  "start": [
+   {
+    "if": "quest('mn_payday') >= 100",
+    "to": "empty"
+   },
+   {
+    "if": "(quest('mn_payday') >= 20 and quest('mn_payday') < 100) and (hour() >= 17 and hour() < 19.5)",
+    "to": "pay"
+   },
+   {
+    "if": "(quest('mn_payday') >= 20 and quest('mn_payday') < 100)",
+    "to": "early"
+   },
+   {
+    "if": "(hour() >= 17 and hour() < 19.5)",
+    "to": "line"
+   },
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "look": {
+    "text": "MERIDIAN CASH SERVICES, on yellow. The van has been leaning on its lamp post for a hundred and twenty-four years, and an ivy has got to know them both. Behind the driver's cabin there is a steel door with a lock that has kept its shine, because every evening somebody breathes on it.",
+    "options": [
+     {
+      "text": "[Use the brass key.]",
+      "to": "open",
+      "any": true,
+      "if": "has_item('mn_van_key')"
+     },
+     {
+      "text": "[Pick the lock.]",
+      "to": "open",
+      "any": true,
+      "skill": [
+       "lockpicking",
+       60
+      ],
+      "fail": "stuck"
+     },
+     {
+      "text": "[Take the hinges off.]",
+      "to": "open",
+      "any": true,
+      "skill": [
+       "engineering",
+       55
+      ],
+      "fail": "stuck"
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "stuck": {
+    "text": "It is a better lock than you are. It belongs to a bank.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "line": {
+    "text": "They stand at the hatch, one behind the other, along the kerb and round the corner of the plaza. The first in the line has his hand out, flat. It has worn a mark in the paint.\n\nIf you want to get at that door, you'll have to push in.",
+    "options": [
+     {
+      "text": "[Push in and open it.]",
+      "to": "pushed",
+      "any": true,
+      "if": "has_item('mn_van_key')"
+     },
+     {
+      "text": "[Wait until they've gone.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "pushed": {
+    "text": "Thirty-six heads come round. None of them says anything. It is the kind of silence that your mother would have made.\n\n\"...there is a queue...\" says the one you have pushed in front of.",
+    "options": [
+     {
+      "text": "I'm not queuing. I'm paying.",
+      "to": "popen",
+      "any": true
+     },
+     {
+      "text": "[Step back.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "popen": {
+    "text": "The key turns as if it had been oiled this morning. Inside there is a steel cash box, and a cap, and half a cheese roll that has turned to stone. The box is heavy, and it rings.\n\nBehind you, all at once, the whole line moves up by half a step.",
+    "options": [
+     {
+      "text": "[Open the box.]",
+      "to": "pay",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('mn_wages', 1)",
+     "take('mn_van_key', 1)",
+     "only(quest('mn_payday') < 20, \"quest_set('mn_payday', 20)\")"
+    ],
+    "speaker": ""
+   },
+   "open": {
+    "text": "The door gives a sigh. Inside there is a steel cash box, a driver's cap on its hook, and half a cheese roll that has turned to stone. The box is heavy, and when you lift it, it rings.\n\nFour hundred brown envelopes, in alphabetical order. On every one of them a name, a sum, and the remark: *With thanks.*",
+    "options": [
+     {
+      "text": "[Take the cash box.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('mn_wages', 1)",
+       "only(quest('mn_payday') < 20, \"quest_set('mn_payday', 20)\")"
+      ]
+     },
+     {
+      "text": "[Leave it where it is.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "early": {
+    "text": "You have the wages of four hundred people under your arm. The van stands there, and so do you. At five o'clock they will come.",
+    "options": [
+     {
+      "text": "[Put it back inside and wait until five.]",
+      "to": "waited",
+      "any": true,
+      "if": "hour() < 17",
+      "do": [
+       "wait_until(17)",
+       "add_time(0.1)"
+      ]
+     },
+     {
+      "text": "[Not now.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "waited": {
+    "text": "You sit in the driver's cabin. It is a good seat. At a minute to five there is nobody in the street at all, and then there is a sound like rain, and it is shoes.",
+    "options": [
+     {
+      "text": "[Get down and open the hatch.]",
+      "to": "pay",
+      "any": true
+     },
+     {
+      "text": "[Get away from here.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "pay": {
+    "text": "The hatch has a little shelf. You put the box on it. The first in the line has his hand out, flat, and there is a mark in the paint where it has been.\n\nHe has a name. It is on an envelope. You need only find it.",
+    "options": [
+     {
+      "text": "[Pay them, one after the other.]",
+      "to": "paying",
+      "any": true
+     },
+     {
+      "text": "[Close the hatch again.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "paying": {
+    "text": "It takes an hour and ten minutes. You read out a name, and somebody steps forward, and you have no idea whether it's the right one, and then you see that it is.\n\nAhlers, who has a spoon in his pocket. Behrens, back from lunch. A woman called Zoll who opens the envelope, counts, and gives you a receipt that is not there. Every one of them says thank you. Most of them say, \"...same time next month...\"\n\nThe nineteenth looks at his wrist, and then he looks at the envelope, and then he does something that none of the others has done. He hurries.\n\nAt the end there is nobody left. The street is empty. For the first time since anybody can remember, it is simply evening.",
+    "options": [
+     {
+      "text": "[Close the hatch.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('mn_wages', 1)",
+     "add_time(1.17)",
+     "set_flag('mn_paid')",
+     "quest_set('mn_payday', 110)"
+    ],
+    "speaker": ""
+   },
+   "empty": {
+    "text": "The steel door is open. Somebody has hung the driver's cap back on its hook.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   }
+  }
+ },
+ "mn_typewriter": {
+  "name": "Typewriter",
+  "portrait": "",
+  "start": [
+   {
+    "if": "has_item('mn_notice')",
+    "to": "done"
+   },
+   {
+    "if": "quest('mn_six') >= 10 and quest('mn_six') < 30 and alive('mn_ernst')",
+    "to": "look"
+   },
+   {
+    "to": "idle"
+   }
+  ],
+  "nodes": {
+   "idle": {
+    "text": "A black typewriter, freshly oiled. There is a form in it: *We regret to inform*, and then a comma, and then nothing. Somebody was called to a briefing.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "look": {
+    "text": "A black typewriter, freshly oiled. Headed paper in the tray: VESPER INSURANCE, PERSONNEL. The stamp is in the drawer, and the pad is still damp, which ought to be impossible.\n\nLindner, Ernst. Claims. No. 2207. Two lines will do.",
+    "options": [
+     {
+      "text": "[\"Retired with immediate effect, with the thanks of the company.\"]",
+      "to": "retired",
+      "any": true
+     },
+     {
+      "text": "[\"Your services are no longer required.\"]",
+      "to": "fired",
+      "any": true
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   },
+   "retired": {
+    "text": "The E sticks. You have to go back for every one of them, and there are a good many in *immediate effect*. Then the stamp. It looks exactly like what it is, which is the truth, a hundred and twenty-four years late.",
+    "options": [
+     {
+      "text": "[Take the letter.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('mn_retired')",
+     "give('mn_notice', 1)"
+    ],
+    "speaker": ""
+   },
+   "fired": {
+    "text": "It is quickly written. That is the worst of it: the machine seems to know the words.",
+    "options": [
+     {
+      "text": "[Take the letter.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "give('mn_notice', 1)"
+    ],
+    "speaker": ""
+   },
+   "done": {
+    "text": "The ribbon still shows what you wrote, backwards.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   }
+  }
+ },
+ "mn_stairs": {
+  "name": "Subway entrance",
+  "portrait": "",
+  "start": [
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "look": {
+    "text": [
+     {
+      "if": "hour() < 7.5 or hour() >= 19.6",
+      "text": "MERIDIAN ALLEE, in white on blue. The steps go down to a folding gate, and the gate is shut, from the inside. In the dark behind it something large is breathing, slowly and all together.\n\nThen you understand that it isn't large. It is only many."
+     },
+     {
+      "text": "MERIDIAN ALLEE, in white on blue. The steps go down to a folding gate. At half past seven in the evening it opens by itself, and in the morning it opens again. Each step has a hollow in the middle, where a hundred and twenty-four years of shoes have gone."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go back up.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   }
+  }
+ },
+ "mn_clock": {
+  "name": "Plaza clock",
+  "portrait": "",
+  "start": [
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "look": {
+    "text": "Seventeen minutes past three. It stopped along with everything else. Under it somebody has nailed a slate, and on the slate, in chalk, in a child's hand, is the right time.",
+    "options": [
+     {
+      "text": "[Look at the slate.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "say('On the slate it is {time}.', 'dim')"
+      ]
+     },
+     {
+      "text": "[Go on.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "speaker": ""
+   }
+  }
+ },
+ "mn_folk": {
+  "name": "Salvager",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "flag('mn_paid')",
+      "text": "\"First day I found a coin in the street,\" says the salvager. \"A silver ten, on the kerb, all by itself. I put it on the van. I don't know why. It's *stupid*. I put it on the van.\""
+     },
+     {
+      "if": "hour() >= 12 and hour() < 13",
+      "text": "\"If one sits down beside you, you shove up,\" says the salvager with their mouth full. \"That's all. You'd do it for anybody.\""
+     },
+     {
+      "if": "(hour() >= 17 and hour() < 19.5)",
+      "text": "\"I counted a thing once. They let each other in. If one drops back, there's always one who lets him in.\" The salvager watches the line. \"We had a fight here over a ladder, the same night.\""
+     },
+     {
+      "if": "night()",
+      "text": "\"You sleep well here,\" says the salvager. \"Nothing comes up that street at night. I think that everything's afraid of them except us.\""
+     },
+     {
+      "text": "\"We do the fourth floor in the morning, and out by half past eleven. You don't want to be in the lift with them at twelve. They all *face the door*.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Nod.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ }
+}

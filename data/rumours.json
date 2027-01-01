@@ -79,6 +79,7 @@
     {"id": "bh_tower", "loc": "tower_rows", "text": "Forty identical blocks, ten thousand windows. Every night one window is lit. Never the same one twice. Somebody keeps a list, and somebody else pays for copies."},
     {"id": "bh_klinikum", "loc": "klinikum_nord", "text": "Klinikum Nord. Eleven floors, the pharmacy sealed and whole. The wards are full of patients who never checked out, and they still keep visiting hours."},
     {"id": "bh_u8", "loc": "line_u8", "text": "Line U8 is nine stations of black water. It comes out under the old government quarter, where the Hollows stand in rows. A back door, for anyone who can hold their breath that long."},
+    {"id": "bh_meridian", "loc": "meridian_quarter", "text": "There is a street of offices in the middle of Berlin where the Hollows still go to work. Out of the subway at twenty to eight, home at half past seven. They hold the door for you. There are people living across the road from them, in a car park, and they say that they have never had better neighbours."},
     {"id": "bh_stump", "loc": "the_stump", "text": "The television tower broke off at the shaft. The silver ball lies in the square like a moon that fell, and people live in it. They are friendlier than you would expect of people in a ball."},
     {"id": "bh_wunderland", "loc": "wunderland_spree", "text": "There is a park gone to woods by the river, Wunderland. When the wind is in the east the big wheel turns. The Hollows ride the swan boats. Two by two, in perfect silence."},
     {"id": "bh_ministry", "loc": "ministry_shelter_nine", "text": "Ministry Shelter Nine is stacked with forms for the end of the world, in triplicate. Some are filled in already. With the names of people who are still walking about."},
@@ -157,6 +158,7 @@
     "River pirates below the bends. They are cheerful about it, which does not help.",
     "Never dispute a toll with the man collecting it. Dispute it with his council, in writing, and pay him anyway."],
    "rumours": [
+    {"id": "rr_zoo", "loc": "sage_zoo", "text": "Two hours from Dreistrom there is a town that lives in cages. By choice. A bell rings at eight, and then everybody is behind bars and whatever has teeth has the run of the paths. They have signs on the doors, like the animals had. Name, habitat, what it eats."},
     {"id": "rr_dreistrom", "loc": "dreistrom", "text": "Dreistrom is where three rivers and every trade road meet. The council sits in a bank vault. They say there is nothing in the world those people would not sell by the square metre."},
     {"id": "rr_zollburg", "loc": "zollburg", "text": "Every keel on the river stops at Zollburg, the castle on the rock in midstream. There are chains across the channel in case a keel is forgetful."},
     {"id": "rr_bruecke", "loc": "brueckenmarkt", "text": "Brückenmarkt fills six lanes of a motorway bridge. The rich keep their stalls at the middle of the span. Bad debtors leave by the railing."},

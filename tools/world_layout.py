@@ -27,7 +27,7 @@ MIN_DIST = 16
 RESERVED_DIST = 14
 MARGIN = 44                       # the dark rim of the map
 # places of the first region owned by other files (ARCHITECTURE.md section 8); used when their files do not exist yet
-RESERVED = {"eisenheim": (455, 540), "kreuzweg": (512, 528), "rustpit": (486, 566), "bonefield": (424, 508), "bastion_halden": (388, 566)}
+RESERVED = {"eisenheim": (455, 540), "kreuzweg": (512, 528), "rustpit": (486, 566), "bonefield": (424, 508), "bastion_halden": (388, 566), "meridian_quarter": (930, 372), "sage_zoo": (226, 718)}
 TYPES = ["settlement", "town", "camp", "ruin", "dungeon", "bunker", "park", "landmark", "facility", "cave"]
 POPULATED = ("settlement", "town")
 TYPE_COLOR = {"settlement": (90, 255, 120), "town": (255, 255, 255), "camp": (255, 90, 60), "ruin": (170, 170, 170), "dungeon": (200, 60, 255),

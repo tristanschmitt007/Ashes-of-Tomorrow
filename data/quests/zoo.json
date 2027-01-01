@@ -1,0 +1,165 @@
+{
+ "zoo_feeding": {
+  "name": "Feeding Time",
+  "cat": "side",
+  "giver": "Ottilie Brandt",
+  "loc": "sage_zoo",
+  "pay": "200 tokens",
+  "desc": "The people of the Sage Zoo live behind bars because of what walks on the paths at night. For sixteen years that was one old bear, and nothing else dared to. Now she does not get up any more.",
+  "stages": {
+   "10": {
+    "log": "An ash bear lives in the lion rocks of the Sage Zoo. They call her the Director. Every night she makes her rounds, and while she does that no hound comes over the wall. For eleven nights she has not got up, and she does not eat. By day she is at the back of the rocks; her gate is shut in the daytime, but it is only a latch. Dr. Falk, in the reptile house, was a vet.",
+    "obj": "Find out what is wrong with the Director",
+    "mark": [
+     {
+      "actor": "zoo_director"
+     }
+    ]
+   },
+   "20": {
+    "log": "It is a tooth. The left side of her jaw is swollen up to the eye, and she is starving next to her dinner. Dr. Falk knows how it is done: three painkillers in the meat, and a pair of forceps for horses. He does not dare to do it himself. In front of the gate sits a gentleman who would rather have her head, for four hundred tokens. And Wilma Grote, in the bison stable, thinks that the hounds are only afraid of the voice, and that one can have that from a tape.",
+    "obj": "Pull the tooth, with forceps from Dr. Falk and three painkillers. Or find another way",
+    "xp": 60,
+    "mark": [
+     {
+      "actor": "zoo_director"
+     },
+     {
+      "actor": "zoo_falk"
+     },
+     {
+      "actor": "zoo_wilma"
+     },
+     {
+      "actor": "zoo_stetten"
+     }
+    ]
+   },
+   "30": {
+    "log": "The Director is dead. Out in front of the gate Leopold von Stetten has taken his hat off.",
+    "obj": "Talk to Leopold von Stetten in front of the gate",
+    "mark": [
+     {
+      "actor": "zoo_stetten"
+     }
+    ]
+   },
+   "100": {
+    "log": "The tooth is out. At nine the Director went to her gate, and waited till it rolled open, and then she walked once round the whole zoo and looked in everywhere. In the morning there were only her own tracks on the paths.",
+    "xp": 460,
+    "done": true,
+    "do": [
+     "give('coin', 200)",
+     "rep_add('free_cities', 5)"
+    ]
+   },
+   "110": {
+    "log": "I shot an old bear with toothache for a gentleman from Dreistrom. The hounds come over the wall in the evening now, and nobody in the Sage Zoo says anything to me about it.",
+    "xp": 160,
+    "done": true,
+    "do": [
+     "rep_add('free_cities', -6)"
+    ]
+   },
+   "120": {
+    "log": "At nine o'clock the Director of the Sage Zoo roars out of forty horns, and no hound comes near. She herself lies in the lion rocks and listens. She has still got the tooth.",
+    "xp": 260,
+    "done": true,
+    "do": [
+     "karma_add(-1)",
+     "give('coin', 60)"
+    ]
+   }
+  }
+ },
+ "zoo_gates": {
+  "name": "Somebody Opens the Gate",
+  "cat": "side",
+  "giver": "Hedwig Paasch",
+  "loc": "sage_zoo",
+  "pay": "a made-up bed",
+  "desc": "In the visitors' enclosure of the Sage Zoo bread goes missing at night, and a gate rolls that ought to stand still.",
+  "stages": {
+   "10": {
+    "log": "Hedwig Paasch looks after the visitors of the Sage Zoo. After half past ten at night somebody opens her gate and shuts it again. Bread is missing, and a blanket. By the tank behind the stable she found the prints of bare feet. If the gate is not shut one night, there will be hounds among the beds.",
+    "obj": "After half past ten at night, look by the water tank behind the visitors' stable",
+    "mark": [
+     {
+      "prop": "zoo_tank_savanna_tank"
+     }
+    ]
+   },
+   "20": {
+    "log": "It is Theo, the keepers' apprentice. He lets in his mother. Irmgard Lenz began to glow two winters ago, and there is a rule in the Sage Zoo that whoever glows has to go. Since then she has been sleeping in the drain under the wall. The council, that is Magda Kornblum in the reptile house, would have to do something if she knew. Dr. Falk may have an opinion about glowing. And there are places in the north where nobody minds.",
+    "obj": "Decide what becomes of Irmgard Lenz: the council, or the road north",
+    "xp": 80,
+    "mark": [
+     {
+      "actor": "zoo_magda"
+     },
+     {
+      "actor": "zoo_falk"
+     },
+     {
+      "actor": "zoo_irmgard"
+     }
+    ]
+   },
+   "100": {
+    "log": "The Sage Zoo has a new sign. Homo sapiens, forma luminosa. One specimen and her boy. Nocturnal. Please do not turn off. Irmgard Lenz lights the lamps now.",
+    "xp": 420,
+    "done": true,
+    "do": [
+     "karma_add(5)",
+     "deed('mercy')",
+     "rep_add('free_cities', 4)"
+    ]
+   },
+   "110": {
+    "log": "I told the council, and the council had to do something. Irmgard Lenz has gone. Theo has gone with her. Magda Kornblum gave them her hot-water bottle.",
+    "xp": 140,
+    "done": true,
+    "do": [
+     "karma_add(-2)",
+     "give('coin', 80)"
+    ]
+   },
+   "120": {
+    "log": "Irmgard Lenz is on her way north, where they have a choir. Theo is staying, and is going to be a good keeper. In spring he will be allowed to visit her.",
+    "xp": 320,
+    "done": true,
+    "do": [
+     "karma_add(3)",
+     "deed('mercy')"
+    ]
+   }
+  }
+ },
+ "zoo_sign": {
+  "name": "Homo Sapiens, Wandering",
+  "cat": "side",
+  "giver": "Nele Kornblum",
+  "loc": "sage_zoo",
+  "pay": "a sign",
+  "desc": "In the Sage Zoo everybody has a sign: what they are, what they eat, whether they bite. The signs are written by whoever is nine.",
+  "stages": {
+   "10": {
+    "log": "Nele Kornblum is nine, and she writes the signs. She wants to do one of me, and she has four questions.",
+    "obj": "Answer Nele Kornblum's questions",
+    "mark": [
+     {
+      "actor": "zoo_nele"
+     }
+    ]
+   },
+   "100": {
+    "log": "I have a sign. It hangs by the gate of the visitors' enclosure, on the right. I am allowed to read it, but not to change it.",
+    "xp": 90,
+    "done": true,
+    "do": [
+     "rep_add('free_cities', 1)"
+    ]
+   }
+  }
+ }
+}

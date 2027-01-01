@@ -1,0 +1,1675 @@
+{
+ "zoo_bolko": {
+  "name": "Bolko",
+  "sprite": "tp_raider",
+  "tint": "#c0ae92",
+  "portrait": "m_raider",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 55,
+   "melee": 45
+  },
+  "eq": {
+   "weapon": "shotgun_sawn"
+  },
+  "inv": [
+   [
+    "ammo_shells",
+    4
+   ]
+  ],
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "zoo_bolko",
+  "desc": "Ticket office of the Sage Zoo. Stamp, inkpad, shotgun. He is as wide as his window.",
+  "barks": [
+   "Visitors free!",
+   "Be inside by eight.",
+   "No fingers through the bars. Ours or yours."
+  ],
+  "faction": "free_cities"
+ },
+ "zoo_ottilie": {
+  "name": "Ottilie Brandt",
+  "sprite": "tp_soldier",
+  "tint": "#b9b08c",
+  "portrait": "f_soldier",
+  "level": 6,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 60,
+   "melee": 55
+  },
+  "eq": {
+   "weapon": "rifle_hunting"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    8
+   ]
+  ],
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "zoo_ottilie",
+  "desc": "Head keeper, forty-nine. Oil on her hands, a bunch of keys at her belt, and the shoulders of somebody who shifts gates for a living.",
+  "barks": [
+   "Seven shut. Seven open.",
+   "Who greased this?",
+   "At nine she used to cough. Just once. So that one knew."
+  ],
+  "faction": "free_cities"
+ },
+ "zoo_falk": {
+  "name": "Dr. Emmerich Falk",
+  "sprite": "tp_scientist",
+  "tint": "#dcd8cc",
+  "portrait": "m_scientist",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "zoo_falk",
+  "desc": "A veterinary surgeon who treats people, because they hold still. His right hand has three fingers.",
+  "barks": [
+   "Next, please!",
+   "Stand on the scale. No, both feet.",
+   "Two make her *thoughtful*."
+  ],
+  "faction": "free_cities",
+  "barter": {
+   "stock": "zoo_stock_med",
+   "money": [
+    120,
+    200
+   ],
+   "markup": 1.25,
+   "buys": [
+    "meds"
+   ],
+   "restock_days": 3
+  }
+ },
+ "zoo_stetten": {
+  "name": "Leopold von Stetten",
+  "sprite": "tp_commander",
+  "tint": "#c8b48a",
+  "portrait": "m_cultist",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 70,
+   "melee": 30
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    10
+   ],
+   [
+    "coin",
+    [
+     20,
+     40
+    ]
+   ]
+  ],
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "zoo_stetten",
+  "desc": "Loden, moustache wax, a rifle with an engraved stag. He has dressed for a photograph which hasn't been taken yet.",
+  "barks": [
+   "Nineteen days!",
+   "Out of the sun. No. Out of the moon.",
+   "I do *not* migrate."
+  ],
+  "faction": "free_cities"
+ },
+ "zoo_wilma": {
+  "name": "Wilma Grote",
+  "sprite": "tp_ada",
+  "tint": "#c9bda6",
+  "portrait": "f_raider",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "zoo_wilma",
+  "desc": "Mechanic. Goggles pushed up, a soldering iron behind her ear, and a burn where the ear ends.",
+  "barks": [
+   "If it turns, I mend it.",
+   "Who's had my other pliers?",
+   "Will the parents of little Jens please... never mind."
+  ],
+  "faction": "free_cities",
+  "barter": {
+   "stock": "zoo_stock_parts",
+   "money": [
+    110,
+    190
+   ],
+   "markup": 1.3,
+   "buys": "all",
+   "restock_days": 3
+  }
+ },
+ "zoo_magda": {
+  "name": "Magda Kornblum",
+  "sprite": "tp_villager_f",
+  "tint": "#b9a4a0",
+  "portrait": "f_old",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "zoo_magda",
+  "desc": "Seventy, a shawl, a hot-water bottle. Today she is the council.",
+  "barks": [
+   "You're letting the warm out.",
+   "One paints it over, and one goes on.",
+   "Is it luminosa, with one s?"
+  ],
+  "faction": "free_cities"
+ },
+ "zoo_hedwig": {
+  "name": "Hedwig Paasch",
+  "sprite": "tp_villager_f",
+  "tint": "#c8b088",
+  "portrait": "f_merchant",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "zoo_hedwig",
+  "desc": "Keeps the visitors. She has straw in her hair, and chalk behind her ear, and she counts you whenever you come in.",
+  "barks": [
+   "Do you snore?",
+   "Kudu's free. Zebra's taken.",
+   "Feet off the manger, please."
+  ],
+  "faction": "free_cities"
+ },
+ "zoo_theo": {
+  "name": "Theo Lenz",
+  "sprite": "tp_villager_m",
+  "tint": "#b4a88c",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "zoo_theo",
+  "desc": "Seventeen, in a keeper's coat for a man of forty. There are breadcrumbs in the pockets.",
+  "barks": [
+   "I checked it twice.",
+   "It's only rats.",
+   "Good evening. I mean good morning."
+  ],
+  "faction": "free_cities",
+  "scale": 0.96
+ },
+ "zoo_irmgard": {
+  "name": "Irmgard Lenz",
+  "sprite": "tp_villager_f",
+  "tint": "#c9e6c6",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "zoo_irmgard",
+  "desc": "Barefoot, a blanket round her shoulders. In the dark you could read by her.",
+  "barks": [
+   "Ssh. It's only me.",
+   "I used to have to hunt for the matches.",
+   "One can see it through the blanket, can't one?"
+  ],
+  "faction": "free_cities",
+  "light": {
+   "color": "#9dffb4",
+   "r": 3.2,
+   "e": 0.75
+  }
+ },
+ "zoo_nele": {
+  "name": "Nele Kornblum",
+  "sprite": "tp_villager_f",
+  "tint": "#c8d0a8",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "zoo_nele",
+  "desc": "Nine years old, green up to the elbows, and the only person in town whose opinion is written on a board.",
+  "barks": [
+   "What does it *eat*?",
+   "Hold still, I'm describing you.",
+   "You can't change it. It's dry."
+  ],
+  "faction": "free_cities",
+  "scale": 0.7
+ },
+ "zoo_ansgar": {
+  "name": "Ansgar Vogt",
+  "sprite": "tp_merchant",
+  "tint": "#b7b6a8",
+  "portrait": "m_old",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "zoo_ansgar",
+  "desc": "Seventy-four. He has looked up so long that his hat sits at the back of his head of its own accord.",
+  "barks": [
+   "Once more, from the trill.",
+   "Ssh!",
+   "That was a leaf. I think that it was a leaf."
+  ],
+  "faction": "free_cities"
+ },
+ "zoo_jakob": {
+  "name": "Jakob Kornblum",
+  "sprite": "tp_villager_m",
+  "tint": "#a8a884",
+  "portrait": "m_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "zoo_jakob",
+  "desc": "Gardener. He smells of tomato leaves, and talks to both sides of a bed alternately so that neither is offended.",
+  "barks": [
+   "Mind the beans.",
+   "Come on. You can do it. *Grow*."
+  ],
+  "faction": "free_cities"
+ },
+ "zoo_lise": {
+  "name": "Lise Kornblum",
+  "sprite": "tp_villager_f",
+  "tint": "#c49c84",
+  "portrait": "f_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "zoo_lise",
+  "desc": "Flour to the elbows and a ladle like a sceptre.",
+  "barks": [
+   "Onion cake!",
+   "Not out on the path!",
+   "Who wants the crust?"
+  ],
+  "faction": "free_cities",
+  "barter": {
+   "stock": "zoo_stock_food",
+   "money": [
+    70,
+    120
+   ],
+   "markup": 1.2,
+   "buys": [
+    "food"
+   ],
+   "restock_days": 3
+  }
+ },
+ "zoo_erna": {
+  "name": "Erna Kornblum",
+  "sprite": "tp_villager_f",
+  "tint": "#a8a0a4",
+  "portrait": "f_old",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "zoo_erna",
+  "desc": "Ninety or so. Her hands shell beans, and the rest of her is somewhere else.",
+  "barks": [
+   "In with the gibbons, that was.",
+   "Space, space. What does one do with it?"
+  ],
+  "faction": "free_cities"
+ },
+ "zoo_samira": {
+  "name": "Samira Adler",
+  "sprite": "tp_merchant",
+  "tint": "#c8a878",
+  "portrait": "f_merchant",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "zoo_samira",
+  "desc": "General dealer. Saucepans, boots, lamps, and a scar on the left calf that she shows to anybody who wants to stay out late.",
+  "barks": [
+   "Everything for outside!",
+   "Touch the knee before you go.",
+   "Ten to eight, and I'm gone."
+  ],
+  "faction": "free_cities",
+  "barter": {
+   "stock": "zoo_stock",
+   "money": [
+    140,
+    240
+   ],
+   "markup": 1.3,
+   "buys": "all",
+   "restock_days": 3
+  }
+ },
+ "zoo_ruben": {
+  "name": "Ruben Haas",
+  "sprite": "tp_villager_m",
+  "tint": "#9cabab",
+  "portrait": "m_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "zoo_ruben",
+  "desc": "Fisherman. He sits so still that a dragonfly has settled on his hat.",
+  "barks": [
+   "Ssh. They're biting.",
+   "Two heads. One price.",
+   "That was a bubble. Just a bubble."
+  ],
+  "faction": "free_cities",
+  "barter": {
+   "stock": "zoo_stock_fish",
+   "money": [
+    50,
+    90
+   ],
+   "markup": 1.15,
+   "buys": [
+    "food"
+   ],
+   "restock_days": 3
+  }
+ },
+ "zoo_petra": {
+  "name": "Petra Haas",
+  "sprite": "tp_villager_f",
+  "tint": "#a7b0b4",
+  "portrait": "f_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "zoo_petra",
+  "desc": "A knife, an apron, and no illusions about carp.",
+  "barks": [
+   "So far.",
+   "Mind the scales."
+  ],
+  "faction": "free_cities"
+ },
+ "zoo_brother1": {
+  "name": "Alois Sedlmayr",
+  "sprite": "tp_soldier",
+  "tint": "#a3a888",
+  "portrait": "m_soldier",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 68,
+   "melee": 40
+  },
+  "eq": {
+   "weapon": "rifle_hunting"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    10
+   ]
+  ],
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "zoo_brother",
+  "desc": "Lookout. Field glasses, a rifle, and a brother he hasn't looked at since the spring.",
+  "barks": [
+   "Two by the wall.",
+   "*Three* by the wall.",
+   "I'm the elder.",
+   "He snores. Write that down."
+  ],
+  "faction": "free_cities",
+  "barter": {
+   "stock": "zoo_stock_ammo",
+   "money": [
+    60,
+    110
+   ],
+   "markup": 1.35,
+   "buys": "all",
+   "restock_days": 3
+  }
+ },
+ "zoo_brother2": {
+  "name": "Xaver Sedlmayr",
+  "sprite": "tp_soldier",
+  "tint": "#b0a08a",
+  "portrait": "m_soldier",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 68,
+   "melee": 40
+  },
+  "eq": {
+   "weapon": "rifle_hunting"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    10
+   ]
+  ],
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "zoo_brother",
+  "desc": "Lookout. Field glasses, a rifle, and a brother he hasn't looked at since the spring.",
+  "barks": [
+   "Two by the wall.",
+   "*Three* by the wall.",
+   "I'm the elder.",
+   "He snores. Write that down."
+  ],
+  "faction": "free_cities",
+  "barter": {
+   "stock": "zoo_stock_ammo",
+   "money": [
+    60,
+    110
+   ],
+   "markup": 1.35,
+   "buys": "all",
+   "restock_days": 3
+  }
+ },
+ "zoo_oswin": {
+  "name": "Oswin",
+  "sprite": "tp_villager_m",
+  "tint": "#b2aa9c",
+  "portrait": "m_old",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "zoo_oswin",
+  "desc": "Lamplighter. He leans a little to the west.",
+  "barks": [
+   "Forty-two.",
+   "Good light to you.",
+   "Thirty-nine, forty... no. Forty."
+  ],
+  "faction": "free_cities"
+ },
+ "zoo_folk1": {
+  "name": "Resident",
+  "sprite": "tp_villager_m",
+  "tint": "#b0a28a",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "zoo_folk",
+  "desc": "Patched trousers, clean collar. A small enamel number is pinned to it; it is the family's, and has been polished.",
+  "barks": [
+   "Have you read our sign?",
+   "Be in by eight, yes?",
+   "Usually friendly.",
+   "Half past seven already?",
+   {
+    "if": "night()",
+    "text": "Look. That one's been here every night this week."
+   }
+  ],
+  "faction": "free_cities"
+ },
+ "zoo_folk2": {
+  "name": "Resident",
+  "sprite": "tp_villager_f",
+  "tint": "#b89c94",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "zoo_folk",
+  "desc": "There is washing over her arm. She looks up at the sun every few minutes, as others do at a clock.",
+  "barks": [
+   "Have you read our sign?",
+   "Be in by eight, yes?",
+   "Usually friendly.",
+   "Half past seven already?",
+   {
+    "if": "night()",
+    "text": "Look. That one's been here every night this week."
+   }
+  ],
+  "faction": "free_cities"
+ },
+ "zoo_folk3": {
+  "name": "Resident",
+  "sprite": "tp_villager_m",
+  "tint": "#a8ac98",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "zoo_folk",
+  "desc": "Patched trousers, clean collar. A small enamel number is pinned to it; it is the family's, and has been polished.",
+  "barks": [
+   "Have you read our sign?",
+   "Be in by eight, yes?",
+   "Usually friendly.",
+   "Half past seven already?",
+   {
+    "if": "night()",
+    "text": "Look. That one's been here every night this week."
+   }
+  ],
+  "faction": "free_cities"
+ },
+ "zoo_folk4": {
+  "name": "Resident",
+  "sprite": "tp_villager_f",
+  "tint": "#c0b090",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "zoo_folk",
+  "desc": "There is washing over her arm. She looks up at the sun every few minutes, as others do at a clock.",
+  "barks": [
+   "Have you read our sign?",
+   "Be in by eight, yes?",
+   "Usually friendly.",
+   "Half past seven already?",
+   {
+    "if": "night()",
+    "text": "Look. That one's been here every night this week."
+   }
+  ],
+  "faction": "free_cities"
+ },
+ "zoo_folk5": {
+  "name": "Resident",
+  "sprite": "tp_villager_m",
+  "tint": "#9a968a",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "zoo_folk",
+  "desc": "Patched trousers, clean collar. A small enamel number is pinned to it; it is the family's, and has been polished.",
+  "barks": [
+   "Have you read our sign?",
+   "Be in by eight, yes?",
+   "Usually friendly.",
+   "Half past seven already?",
+   {
+    "if": "night()",
+    "text": "Look. That one's been here every night this week."
+   }
+  ],
+  "faction": "free_cities"
+ },
+ "zoo_folk6": {
+  "name": "Resident",
+  "sprite": "tp_villager_f",
+  "tint": "#a89aa4",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "zoo_folk",
+  "desc": "There is washing over her arm. She looks up at the sun every few minutes, as others do at a clock.",
+  "barks": [
+   "Have you read our sign?",
+   "Be in by eight, yes?",
+   "Usually friendly.",
+   "Half past seven already?",
+   {
+    "if": "night()",
+    "text": "Look. That one's been here every night this week."
+   }
+  ],
+  "faction": "free_cities"
+ },
+ "zoo_folk7": {
+  "name": "Resident",
+  "sprite": "tp_villager_m",
+  "tint": "#beb29c",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "zoo_folk",
+  "desc": "Patched trousers, clean collar. A small enamel number is pinned to it; it is the family's, and has been polished.",
+  "barks": [
+   "Have you read our sign?",
+   "Be in by eight, yes?",
+   "Usually friendly.",
+   "Half past seven already?",
+   {
+    "if": "night()",
+    "text": "Look. That one's been here every night this week."
+   }
+  ],
+  "faction": "free_cities"
+ },
+ "zoo_folk8": {
+  "name": "Resident",
+  "sprite": "tp_villager_f",
+  "tint": "#a2aa9a",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "zoo_folk",
+  "desc": "There is washing over her arm. She looks up at the sun every few minutes, as others do at a clock.",
+  "barks": [
+   "Have you read our sign?",
+   "Be in by eight, yes?",
+   "Usually friendly.",
+   "Half past seven already?",
+   {
+    "if": "night()",
+    "text": "Look. That one's been here every night this week."
+   }
+  ],
+  "faction": "free_cities"
+ },
+ "zoo_pupil1": {
+  "name": "Jonte",
+  "sprite": "tp_villager_m",
+  "tint": "#c0a890",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "zoo_pupil",
+  "desc": "Eight or so, hands behind the back, lips pursed.",
+  "barks": [
+   "*Tsip-tsip-tsip-tserrr.*",
+   "That's the wren. It's *small*, so you've got to do it loud.",
+   "Herr Vogt! Herr Vogt! Was that one?"
+  ],
+  "faction": "free_cities",
+  "scale": 0.72
+ },
+ "zoo_pupil2": {
+  "name": "Ida",
+  "sprite": "tp_villager_f",
+  "tint": "#a4b0a8",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "zoo_pupil",
+  "desc": "Eight or so, hands behind the back, lips pursed.",
+  "barks": [
+   "*Tsip-tsip-tsip-tserrr.*",
+   "That's the wren. It's *small*, so you've got to do it loud.",
+   "Herr Vogt! Herr Vogt! Was that one?"
+  ],
+  "faction": "free_cities",
+  "scale": 0.68
+ },
+ "zoo_pupil3": {
+  "name": "Mattis",
+  "sprite": "tp_villager_m",
+  "tint": "#bcae9a",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "zoo_pupil",
+  "desc": "Eight or so, hands behind the back, lips pursed.",
+  "barks": [
+   "*Tsip-tsip-tsip-tserrr.*",
+   "That's the wren. It's *small*, so you've got to do it loud.",
+   "Herr Vogt! Herr Vogt! Was that one?"
+  ],
+  "faction": "free_cities",
+  "scale": 0.76
+ },
+ "zoo_pupil4": {
+  "name": "Ruth",
+  "sprite": "tp_villager_f",
+  "tint": "#b0a0b0",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "zoo_pupil",
+  "desc": "Eight or so, hands behind the back, lips pursed.",
+  "barks": [
+   "*Tsip-tsip-tsip-tserrr.*",
+   "That's the wren. It's *small*, so you've got to do it loud.",
+   "Herr Vogt! Herr Vogt! Was that one?"
+  ],
+  "faction": "free_cities",
+  "scale": 0.7
+ },
+ "zoo_guest1": {
+  "name": "Visitor",
+  "sprite": "tp_merchant",
+  "tint": "#a8a49a",
+  "portrait": "m_merchant",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "zoo_guest",
+  "desc": "Under OKAPI, since March.",
+  "barks": [
+   "Is it eight yet?",
+   "It's watching me like a play."
+  ],
+  "faction": "free_cities"
+ },
+ "zoo_guest2": {
+  "name": "Visitor",
+  "sprite": "tp_villager_f",
+  "tint": "#b4a694",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "zoo_guest",
+  "desc": "Under GNU. She has stopped minding.",
+  "barks": [
+   "Is it eight yet?",
+   "It's watching me like a play."
+  ],
+  "faction": "free_cities"
+ },
+ "zoo_trav1": {
+  "name": "Carter",
+  "sprite": "tp_merchant",
+  "tint": "#a89a80",
+  "portrait": "m_merchant",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 45,
+   "melee": 35
+  },
+  "eq": {
+   "weapon": "rifle_hunting"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    5
+   ]
+  ],
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "zoo_trav",
+  "desc": "Nails, salt and dried fish, for Brückenmarkt. He has his back to the fire and his face to the wall of the zoo.",
+  "barks": [
+   "Big enough fire, that.",
+   "We're off at first light.",
+   "He's got a *sign* now."
+  ],
+  "faction": "free_cities"
+ },
+ "zoo_trav2": {
+  "name": "Carter",
+  "sprite": "tp_villager_m",
+  "tint": "#a29c90",
+  "portrait": "m_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 45,
+   "melee": 35
+  },
+  "eq": {
+   "weapon": "rifle_hunting"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    5
+   ]
+  ],
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "zoo_trav",
+  "desc": "Nails, salt and dried fish, for Brückenmarkt. He has his back to the fire and his face to the wall of the zoo.",
+  "barks": [
+   "Big enough fire, that.",
+   "We're off at first light.",
+   "He's got a *sign* now."
+  ],
+  "faction": "free_cities"
+ },
+ "zoo_director": {
+  "name": "The Director",
+  "sprite": "tp_bear",
+  "level": 8,
+  "hp_max": 130,
+  "ap_max": 8,
+  "ac_base": 6,
+  "attrs": {
+   "STR": 10,
+   "PER": 6,
+   "END": 9,
+   "AGI": 5,
+   "INT": 2,
+   "CHA": 1
+  },
+  "skills": {
+   "unarmed": 80
+  },
+  "natural": {
+   "name": "Claws",
+   "dmg": [
+    12,
+    22
+   ],
+   "ap": 4,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "creature_growl",
+   "status": "bleeding",
+   "status_chance": 35,
+   "crit": 5
+  },
+  "mods": {
+   "dr_normal": 25,
+   "dt_normal": 3,
+   "dr_cold": 50
+  },
+  "team": "zoo_director",
+  "ai": "guard",
+  "morale": 90,
+  "xp": 300,
+  "tags": [
+   "animal",
+   "beast",
+   "mutant"
+  ],
+  "sfx": {
+   "hurt": "creature_growl",
+   "die": "creature_die"
+  },
+  "desc": "An ash bear, grey as a stove and white round the muzzle. She wears an enamel badge on a cord round her neck. It says DIREKTORIN.",
+  "tint": "#d2d2d6",
+  "scale": 1.06,
+  "dialogue": "zoo_director",
+  "on_death": [
+   "set_flag('zoo_bear_dead')",
+   "add_num('zoo_bear_day', day())",
+   "karma_add(-4)",
+   "only(quest('zoo_feeding') < 100, \"quest_set('zoo_feeding', 30)\")"
+  ]
+ },
+ "zoo_hound": {
+  "name": "Ash Hound",
+  "sprite": "tp_hound",
+  "portrait": "brass",
+  "level": 3,
+  "hp_max": 22,
+  "ap_max": 8,
+  "ac_base": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 8,
+   "END": 5,
+   "AGI": 8
+  },
+  "skills": {
+   "unarmed": 60
+  },
+  "natural": {
+   "name": "Bite",
+   "dmg": [
+    3,
+    8
+   ],
+   "ap": 5,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "creature_growl",
+   "status": "bleeding",
+   "status_chance": 20
+  },
+  "team": "beasts",
+  "ai": "beast",
+  "morale": 60,
+  "xp": 55,
+  "tags": [
+   "animal",
+   "mutant"
+  ],
+  "sfx": {
+   "hurt": "creature_growl",
+   "die": "creature_die"
+  },
+  "loot": "hound",
+  "light": {
+   "color": "#6dff5a",
+   "r": 1.6,
+   "e": 0.5
+  },
+  "flags": [
+   "night_vision"
+  ],
+  "desc": "Hairless, green-veined, and very attentive. It has learnt that there are people behind the bars, and that they do not come out."
+ }
+}

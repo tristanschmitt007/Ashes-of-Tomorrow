@@ -982,3 +982,32 @@ laundry, Lower Ward, mine gallery, Count Room). `data/locations/world.json` name
 lurkers were cut in half. `tools/art_tripo_chars.py ... --death` draws only these columns again, with the lowest point on the ground, and lets
 the frame grow if the body does not fit. `"die_face"` in `assets/chars/manifest.json` says which way a beast falls when it looked another way:
 from some sides an animal on its flank looks as if it stood.
+
+
+## 30. The Meridian Quarter
+
+The dead capital's avenue, made by hand: `tools/maps/meridian_quarter.py` (212 x 152 tiles, region berlin_hollows, danger 3). Everything tall stands on
+the back side of the avenue with its front to it; what stands behind a tower of 120 m would never be seen. The car park Orbit is Deck Zero, the
+salvagers' camp: only its ground floor can be entered. The towers Meridian, Vesper and Beacon and the two ruins are scenery.
+
+- **People, talk, quests:** `data/{actors,dialogues,quests,items,loot}/meridian.json`. `mn_six` He Said Six, `mn_payday` Payday, `mn_visitor` Visitors Will Be Called. Flags begin with `mn_`.
+- **Thirty-six Hollows keep office hours** (`DAYS` in the map script, written to `data/daily.json`): they come, sit, eat, queue at the cash van at
+  five and go home. They are not hostile while nobody harms them.
+- **Test:** `t_meridian`; one part alone: `MERIDIAN=kit|cards|six|six2|six3|sold|visitor|visitor2|day`.
+
+
+## 31. The Sage Zoo
+
+A town of the Rhine Republics whose people live inside the enclosures, because the bars keep the beasts out: `tools/maps/sage_zoo.py` (290 x 290 tiles), park
+plan `tools/data/zoo_plan.json`, kit jobs `tools/data/zoo_jobs.py`. The ponds are the game's own water with the look `pond`.
+
+- **`scripts/world/ext/zoo.gd`** is started by the map's effect `zoo()`. It rolls the gates shut at 20:00 and open at 5:00 (the lions' gate the other way
+  round), rings the bell, lets the hounds onto the paths from 21:00 to 4:48, and keeps the Director: sick and lying until `zoo_bear_well`, then she walks
+  her round and the hounds stay away. `zoo_bear_dead`: nothing keeps them away any more.
+- **People, talk, quests:** `data/{actors,dialogues,quests,items,loot}/zoo.json`. `zoo_feeding` Feeding Time, `zoo_gates` Somebody Opens the Gate, `zoo_sign` Homo Sapiens, Wandering. Flags begin with `zoo_`.
+- A beast walks a day of its own only if it has an entry in `data/daily.json` (`scripts/world/ext/daily.gd`).
+- **Test:** `t_zoo`; one part alone: `ZOO=kit|sign|gates|hounds|tooth|theo|shot|day`.
+
+**Cut pieces of a kit** (`tools/art_kit.py`): `"cap": 1` closes what a clip cuts open; it needs `"alone": 1`, or the closed face lies inside the
+uncut original and comes out black. Two pieces in one place (a post at the corner of two fences) are reduced to one. A part that lies across others
+gets a depth of its own with `zb={part: px}` in `tools/kit.py`.

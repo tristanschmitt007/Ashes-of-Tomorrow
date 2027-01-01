@@ -71,7 +71,7 @@ K['z_elephant'] = dict(name='The Elephant', raw='z', loose=runs('z_elephant', 2)
 K['z_platform'] = dict(name='Platform', raw='z', loose=[(-16, -4, -15, -3, 1), (-11, -4, -10, -3, 1), (-16, 0, -15, 1, 1), (-11, 0, -10, 1, 1)], parts=['platform'], outside=ALL)
 K['z_shelter'] = dict(name='Shelter', raw='z', loose=[(-5, 14, -4, 15, 1), (6, 14, 7, 15, 1), (-5, 21, -4, 22, 1), (6, 21, 7, 22, 1), (-3, 19, -1, 21, 2)], parts=['shelter'], outside=ALL)
 K['z_tank'] = dict(name='Water tank', raw='z', loose=[(10, -20, 16, -16, 1), (11, -21, 15, -15, 1)], parts=['tank'], outside=ALL)
-K['z_gate'] = dict(name='Sage Zoo', raw='z_gate', parts=['wall_w', 'w', 'arch', 'bar', 'wall_e', 'e'], outside=ALL, low={'arch': (-8, 1, 8, 2)},
+K['z_gate'] = dict(name='Sage Zoo', raw='z_gate', parts=['wall_w', 'w', 'arch', 'bar', 'wall_e', 'e'], outside=ALL, low={'arch': (-8, 1, 8, 2)}, zb={'arch': 230},      # the sign lies across both pillars
                    loose=[(-15, -4, -7, 4, 1), (-7, -1, -4, 3, 1), (6, -4, 15, 4, 1), (4, -1, 6, 3, 1), (-20, 1, -15, 3, 1), (15, 1, 20, 3, 1), (-5, 3, -3, 4, 2), (-2, 3, 0, 4, 2), (1, 3, 3, 4, 2)])
 K['z_barn'] = dict(name='Stable', raw='z_barn', shell='z_barn', grid=room(-17, -22, 7, -10, (-7, -11, -3, -8)), parts=['nw', 'se'], base=['nw', 'se'], solid=ALL, outside=lambda n: False, inner=[[-16, -21, 22, 10]])
 K['z_dome'] = dict(name='The Aviary', raw='z_dome', shell='z_dome', grid=dome(), parts=['a', 'ring'], base=['a', 'ring'], solid=lambda n: False, outside=lambda n: False, inner=[[-14, -14, 28, 28]])
@@ -184,6 +184,7 @@ for kid, D in K.items():
                 if g.get((x, z)) == '#' and min(x + 1, b[2]) - max(x, b[0]) > .15 and min(z + 1, b[3]) - max(z, b[1]) > .15: kinds[(x, z)] = 1 if kind == 1 or kinds.get((x, z)) == 1 else 2
     E['plan'] = [''.join(g.get((x, z), '.') for x in range(x0, x1)) for z in range(z0, z1)]
     E['flat'], E['parts'] = flat, plist
+    if D.get('zb'): E['zb'] = {'%s_%s' % (kid, n): v for n, v in D['zb'].items()}
     if D.get('inner'): E['inner'] = [[a - x0, b - z0, c, d] for a, b, c, d in D['inner']]
     elif 'door' in D:
         r = [t for t, c in g.items() if c == '_']; a, b = min(t[0] for t in r), min(t[1] for t in r); E['inner'] = [[a - x0, b - z0, max(t[0] for t in r) + 1 - a, max(t[1] for t in r) + 1 - b]]

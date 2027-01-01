@@ -112,7 +112,7 @@ class Map:
                 if ch in "#_," and self.inside(*t) and pave: self.fl[t[1]][t[0]] = pave
         self.meta.setdefault("blocks", []).extend([ox + a, oy + b, c, d, k] for a, b, c, d, k in K["blocks"])
         for n, a, b, ins in K["flat"]: out[n[len(kid) + 1:]] = self.prop(n, ox + a, oy + b, flat=True, solid=False, shell=zid if ins else "", id="%s_%s" % (zid, n[len(kid) + 1:]))
-        for n, a, b, ins in K["parts"]: out[n[len(kid) + 1:]] = self.prop(n, ox + a, oy + b, solid=False, shell=zid if ins else "", id="%s_%s" % (zid, n[len(kid) + 1:]), **({"thin": True} if grass else {}))
+        for n, a, b, ins in K["parts"]: out[n[len(kid) + 1:]] = self.prop(n, ox + a, oy + b, solid=False, shell=zid if ins else "", id="%s_%s" % (zid, n[len(kid) + 1:]), **({"thin": True} if grass else {}), **({"zb": K["zb"][n]} if n in K.get("zb", {}) else {}))
         return out
     def block(self, x, y, w=1, h=1, kind=1):
         """Tiles nobody can walk on, without a picture of their own: 1 = nobody sees across either, 2 = cover."""

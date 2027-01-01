@@ -1,0 +1,83 @@
+{
+ "mn_van_key": {
+  "name": "Brass Key, Tag 88",
+  "type": "quest",
+  "icon": "key",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "\"Found on the up escalator, 6 Nov. Van, yellow. Driver will call for it.\""
+ },
+ "mn_wages": {
+  "name": "Cash Box",
+  "type": "quest",
+  "icon": "coin",
+  "weight": 9,
+  "value": 0,
+  "desc": "Four hundred brown envelopes in alphabetical order, a silver ten in each. It rings when you walk."
+ },
+ "mn_notice": {
+  "name": "Letter from Personnel",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "Vesper Insurance, Personnel. To Herr Ernst Lindner, Claims, No. 2207. Two lines and a stamp."
+ },
+ "mn_handle": {
+  "name": "Briefcase Handle",
+  "type": "quest",
+  "icon": "misc",
+  "weight": 0.2,
+  "value": 0,
+  "desc": "Good leather, mended once with the wrong thread. On the inside, burnt in with a needle: H. L."
+ },
+ "mn_stamp": {
+  "name": "OUT Stamp",
+  "type": "quest",
+  "icon": "misc",
+  "weight": 0.3,
+  "value": 0,
+  "desc": "A self-setting time stamp, Reception, Beacon Tower. It clicks on by itself. It is right, and nobody has wound it."
+ },
+ "mn_slip": {
+  "name": "Visitor's Slip, Stamped",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "IN: 9:12. OUT: and now a time. To see: to be advised."
+ },
+ "mn_badge": {
+  "name": "Staff Badge",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "BEACON TOWER, STAFF. A man with a moustache, who was told to look serious and nearly managed."
+ },
+ "mn_whistle": {
+  "name": "Taxi Whistle",
+  "type": "quest",
+  "icon": "misc",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "Silver plate, hotel pattern. You have only to think of it and your lips purse."
+ },
+ "mn_cards": {
+  "name": "Personnel Card Index",
+  "type": "quest",
+  "icon": "document",
+  "weight": 2,
+  "value": 0,
+  "desc": "A grey drawer with four hundred cards. Name, date of entry, floor, allergies. In the corner of each a small photograph, like a stamp."
+ },
+ "mn_minutes": {
+  "name": "Tick's Minute Book",
+  "type": "misc",
+  "icon": "book",
+  "weight": 0.3,
+  "value": 15,
+  "desc": "An exercise book, ruled in sixty. It is the most exact description of the Meridian Quarter that exists.",
+  "text": "THE DAY IN MERIDIAN ALLEE\n\n7:33 the gate opens, downstairs\n7:40 they come up. The one with the spoon is always first\n8:00 they go in. They hold the door\n12:00 they come out and sit down. 48 minutes\n17:00 they queue\n19:30 they go home\n\nAt night there is nothing. I have checked every minute of it.\n\nOn Sundays they don't work (it's every seventh), they go to the park and sit there and don't know what to do with their hands.\n\nThe Kestrel: 4 men, they aren't from here. They want the van too but they won't queue.\nNorth House: DON'T. Those are the ones who were off sick.\n\nMila: 11 days, 6 hours, 51 minutes. (Crossed out.)"
+ }
+}

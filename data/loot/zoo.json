@@ -1,0 +1,205 @@
+{
+ "zoo_stock": {
+  "rolls": [
+   10,
+   14
+  ],
+  "items": [
+   [
+    "@pool_tools",
+    5
+   ],
+   [
+    "@pool_materials",
+    3
+   ],
+   [
+    "@pool_components",
+    2
+   ],
+   [
+    "@pool_drink",
+    2
+   ],
+   [
+    "@pool_ammo",
+    3
+   ],
+   [
+    "@pool_weapons_civ",
+    1.5
+   ],
+   [
+    "@pool_armor",
+    1.5
+   ],
+   [
+    "@pool_books",
+    1.5
+   ],
+   [
+    "@pool_junk",
+    2
+   ],
+   [
+    "bedroll",
+    1
+   ],
+   [
+    "flashlight",
+    1
+   ]
+  ],
+  "always": [
+   [
+    "water_clean",
+    2
+   ],
+   [
+    "battery",
+    2
+   ],
+   [
+    "lockpick",
+    2
+   ]
+  ]
+ },
+ "zoo_stock_med": {
+  "rolls": [
+   5,
+   8
+  ],
+  "items": [
+   [
+    "@pool_meds",
+    7
+   ],
+   [
+    "@pool_herbs",
+    3
+   ],
+   [
+    "@pool_chems",
+    1
+   ]
+  ],
+  "always": [
+   [
+    "painkiller",
+    2
+   ],
+   [
+    "bandage",
+    3
+   ]
+  ]
+ },
+ "zoo_stock_parts": {
+  "rolls": [
+   7,
+   10
+  ],
+  "items": [
+   [
+    "@pool_components",
+    6
+   ],
+   [
+    "@pool_materials",
+    4
+   ],
+   [
+    "@pool_tools",
+    3
+   ],
+   [
+    "@pool_weapons_civ",
+    1
+   ]
+  ],
+  "always": [
+   [
+    "wire",
+    3
+   ],
+   [
+    "battery",
+    1
+   ],
+   [
+    "duct_tape",
+    2
+   ]
+  ]
+ },
+ "zoo_stock_food": {
+  "rolls": [
+   5,
+   8
+  ],
+  "items": [
+   [
+    "@pool_food",
+    7
+   ],
+   [
+    "@pool_herbs",
+    2
+   ]
+  ],
+  "always": [
+   [
+    "meat_cooked",
+    2
+   ],
+   [
+    "water_clean",
+    3
+   ]
+  ]
+ },
+ "zoo_stock_fish": {
+  "rolls": [
+   3,
+   5
+  ],
+  "items": [
+   [
+    "canned_fish",
+    3
+   ],
+   [
+    "meat_dried",
+    2
+   ],
+   [
+    "@pool_food",
+    1
+   ]
+  ],
+  "always": [
+   [
+    "canned_fish",
+    2
+   ]
+  ]
+ },
+ "zoo_stock_ammo": {
+  "rolls": [
+   4,
+   6
+  ],
+  "items": [
+   [
+    "@pool_ammo",
+    8
+   ],
+   [
+    "@pool_weapons_civ",
+    1
+   ]
+  ],
+  "always": []
+ }
+}

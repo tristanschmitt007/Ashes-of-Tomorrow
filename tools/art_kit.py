@@ -57,7 +57,9 @@ for J in JOBS:
                 for co, no in (((x0, 0, 0), (-1, 0, 0)), ((x1, 0, 0), (1, 0, 0)), ((0, -z0, 0), (0, 1, 0)), ((0, -z1, 0), (0, -1, 0)), ((0, 0, h0), (0, 0, -1)), ((0, 0, h1), (0, 0, 1))):
                     if bm.verts:
                         q = bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=co, plane_no=no, clear_outer=True)
-                        if J.get('cap'): bmesh.ops.holes_fill(bm, edges=[e for e in q['geom_cut'] if isinstance(e, bmesh.types.BMEdge) and e.is_boundary], sides=0)      # a cut through rock is rock
+                        if J.get('cap'):                 # (corners that only look joined are joined first, or the edge of the cut is no ring)
+                            vs = [v for v in q['geom_cut'] if isinstance(v, bmesh.types.BMVert)]; bmesh.ops.remove_doubles(bm, verts=vs, dist=.0008)
+                            bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary and all(abs((v.co - Vector(co)).dot(Vector(no))) < .0012 for v in e.verts)], sides=0)      # a cut through rock is rock
                 if J.get('half') and bm.verts:          # only the half towards the camera (1) or away from it (-1), divided where x + z = c
                     c_, sg = J['half']; bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(c_, 0, 0), plane_no=(-sg, sg, 0), clear_outer=True)
                 if J.get('fit'):                        # a section of a fence, brought to whole metres: [a, b, length, axis, line] = from a..b to 0..length along the axis, the line to .5
@@ -65,6 +67,11 @@ for J in JOBS:
                     for vv in bm.verts:
                         if ax == 'x': vv.co.x = (vv.co.x - f0) * ln / (f1 - f0); vv.co.y = vv.co.y + at - .5
                         else: vv.co.y = -((-vv.co.y - f0) * ln / (f1 - f0)); vv.co.x = vv.co.x - at + .5
+                if J.get('cap'):                        # where two pieces share a wall (the post at the corner of two fences) one of them is enough: two in one place shade each other black
+                    had, two = set(), []
+                    for f in bm.faces:
+                        k = tuple(sorted(tuple(round(c_, 3) for c_ in v.co) for v in f.verts)); two.append(f) if k in had else had.add(k)
+                    if two: bmesh.ops.delete(bm, geom=two, context='FACES')
                 if bm.faces: bm.to_mesh(m); q = bpy.data.objects.new('cut', m); sc.collection.objects.link(q); cut.append(q); q.location = R @ Vector((0, 0, .004))      # a hair towards the camera: the picture is the same, and the whole piece behind it does not shade it
                 bm.free()
             o.visible_camera = False                     # the whole thing still throws its shadow, unless the job says "alone" (the inside of a house without its roof)

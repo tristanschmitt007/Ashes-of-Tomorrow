@@ -1,0 +1,3183 @@
+{
+ "zoo_bolko": {
+  "name": "Bolko",
+  "portrait": "m_raider",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "(hour() >= 20 or hour() < 5)",
+      "text": "\"Shut,\" says Bolko through the ticket window. He has pulled the blind down as far as it goes, which is half way."
+     },
+     {
+      "if": "flag('zoo_bear_dead')",
+      "text": "\"Three hours I sit here now in the evening with my back to the wall,\" says Bolko. \"I never used to. I used to *hear* her, and I'd go to sleep.\""
+     },
+     {
+      "if": "flag('zoo_bear_well')",
+      "text": "\"Went past my window at eleven,\" Bolko reports. \"On the dot. She looked in.\" He is a large man, and he glows like a lamp."
+     },
+     {
+      "text": "The man in the ticket window has a stamp, an inkpad and a shotgun. He uses the stamp.\n\n\"Welcome to the Sage Zoological Garden. You may look at everybody. You may talk to everybody. You don't put your fingers through the bars.\" He thinks. \"That's us telling *you*. It used to be the other way round.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Why do you all live in the cages?",
+      "to": "why",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "What happens at eight?",
+      "to": "eight",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Who is in charge here?",
+      "to": "who",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Who is the gentleman with the tent?",
+      "to": "stetten",
+      "any": true,
+      "if": "not flag('zoo_bear_dead')",
+      "once": true
+     },
+     {
+      "text": "[Go through.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "why": {
+    "text": "\"On the day the sky fell down there were four hundred people in the zoo. It was a Sunday.\" Bolko tells it well; he has had practice. \"And the sirens went, and they all looked round for something with a *door*.\"\n\n\"So the keepers let the animals out, and they let the people in. And then the dogs came over from the city.\" He knocks on the nearest bar. \"Forty millimetres. Made for a bison. Nobody's ever wanted to move.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "eight": {
+    "text": "\"The bell. The gates run shut, the lamps go on, and everybody's indoors with their family and their supper.\" He lowers his voice. \"And *they* go for a walk. Whatever's about. They come right up to the bars, some nights. They look at you eating.\"\n\n\"You can't shoot all of them. We've tried that. It only makes room.\"",
+    "options": [
+     {
+      "text": "And if I'm outside at eight?",
+      "to": "outside",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "outside": {
+    "text": "\"Then go to a gate and lift the latch. It's just a latch! It's only that you've got to have a *hand*,\" says Bolko, and he holds his up, to show you, and wiggles it.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "who": {
+    "text": "\"Magda Kornblum, in the reptile house, with the council. Ottilie Brandt's head keeper, she's got the keys and the bell. And the Director's in with the lions.\" It is said without a smile. \"But you don't want to bother the Director just now.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "stetten": {
+    "text": "\"Von Stetten. From Dreistrom. He's *nobility*.\" Bolko says it as one says that somebody is a vegetarian. \"Nineteen days he's been sitting there with that rifle. I told him: visitors free, rifles out of sight. He said he'd wait.\"\n\n\"He's waiting for her to get worse,\" says Bolko.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "zoo_ottilie": {
+  "name": "Ottilie Brandt",
+  "portrait": "f_soldier",
+  "start": [
+   {
+    "if": "flag('zoo_bear_well') and quest('zoo_feeding') < 100",
+    "to": "well"
+   },
+   {
+    "if": "flag('zoo_bear_dead') and not flag('zoo_ott_dead')",
+    "to": "dead"
+   },
+   {
+    "if": "flag('zoo_ott_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "The head keeper is oiling a wheel. It is the wheel of a gate which weighs four hundred kilos, and she has lifted it on to a jack by herself.\n\n\"Brandt,\" she says without getting up. \"If you are a visitor, be in by eight. If you are a doctor, say so now.\"",
+    "options": [
+     {
+      "text": "What sort of doctor do you need?",
+      "to": "need",
+      "any": true
+     },
+     {
+      "text": "I've a steady hand.",
+      "to": "need",
+      "any": true
+     },
+     {
+      "text": "Just a visitor.",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('zoo_ott_met')"
+    ]
+   },
+   "need": {
+    "text": "She wipes her hands one finger at a time. It takes a while, and it isn't about the oil.\n\n\"There's a bear in our lion rocks. You'll have heard them say the Director, and you'll have thought it was a joke.\" She looks at you to see whether you did. \"Sixteen years. Every night at nine she goes out, and she walks the paths, and there isn't a hound between here and the river that'll put a foot over our wall while she does. Nobody trained her. She's just made that way.\"",
+    "options": [
+     {
+      "text": "And now?",
+      "to": "now",
+      "any": true
+     }
+    ]
+   },
+   "now": {
+    "text": "\"Eleven nights she hasn't got up. She doesn't eat. I put a goat in front of her and she *licks* it.\" The rag goes into a pocket. \"The hounds have noticed. First night there was one. Last night I stopped counting.\"\n\n\"I can keep people in. But that's all I can do; and there's a wall back there by the lagoon that they'll learn to climb before the winter.\"",
+    "options": [
+     {
+      "text": "I'll have a look at her.",
+      "to": "go",
+      "any": true,
+      "do": [
+       "quest_set('zoo_feeding', 10)"
+      ]
+     },
+     {
+      "text": "What if she doesn't get up again?",
+      "to": "not",
+      "any": true
+     },
+     {
+      "text": "That is a job for somebody else.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "not": {
+    "text": "\"Then I'd have to find out what I'm head keeper *of*,\" says Ottilie Brandt.",
+    "options": [
+     {
+      "text": "I'll have a look at her.",
+      "to": "go",
+      "any": true,
+      "do": [
+       "quest_set('zoo_feeding', 10)"
+      ]
+     },
+     {
+      "text": "I'm sorry.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "go": {
+    "text": "\"By day she's in the rocks, right at the back. Her gate is the only one that's shut in the daytime; lift the latch. Go slowly. Don't *creep*, she can't stand creeping.\" She thinks. \"And don't look her in the eye as if you wanted something.\"\n\n\"There's a doctor here, Falk. He was a vet. He'll tell you that he can't go in with her. It's true. Ask him the rest.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "flag('zoo_bear_dead')",
+      "text": "\"Eleven last night,\" says Ottilie Brandt. \"On the big crossing, in a row, like people at a tram stop.\" She doesn't look at you while she says it."
+     },
+     {
+      "if": "flag('zoo_roar')",
+      "text": "\"It works,\" says the head keeper. \"I'm not saying that it doesn't.\" In the evening, when the horns begin, she goes indoors before everybody else."
+     },
+     {
+      "if": "flag('zoo_bear_well')",
+      "text": "She is whistling. When she sees you she stops, and then she decides that you may as well hear it, and goes on."
+     },
+     {
+      "if": "quest('zoo_feeding') >= 10 and quest('zoo_feeding') < 100",
+      "text": "\"Did she lift her head?\" says Ottilie Brandt at once."
+     },
+     {
+      "text": "\"Mind the jack,\" says the head keeper."
+     }
+    ],
+    "options": [
+     {
+      "text": "About the bear.",
+      "to": "need",
+      "any": true,
+      "if": "quest('zoo_feeding') == 0"
+     },
+     {
+      "text": "It's a tooth. Her jaw is swollen up to the eye.",
+      "to": "tooth",
+      "any": true,
+      "if": "quest('zoo_feeding') == 20",
+      "once": true
+     },
+     {
+      "text": "How do the gates work?",
+      "to": "gates",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Somebody is opening a gate at night.",
+      "to": "night",
+      "any": true,
+      "if": "quest('zoo_gates') == 10",
+      "once": true
+     },
+     {
+      "text": "How is Theo doing?",
+      "to": "theo",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Carry on.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "gates": {
+    "text": "\"A wheel, a rail and a latch. I like a thing that one can explain in one breath.\" She spins the wheel with a finger, and it goes round for an astonishingly long time. \"Seven shut at eight and open at five. The Director's does it the other way round. So there's always somebody in, and somebody out, and they never meet. That's the whole zoo.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "tooth": {
+    "text": "\"A *tooth*.\" Ottilie Brandt sits down on the gate. \"I've been lying awake over poison. I've been thinking: age. And it's a tooth.\"\n\nShe laughs, once, not because it is funny. \"I had one in '92. I'd have let the whole town be eaten.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "night": {
+    "text": "\"Not one of mine,\" she says, too quickly for a woman who explains things in one breath. She turns the wheel. \"Mine all know what's out there.\"\n\n\"Ask at the visitors', it's their gate. And if it's only hunger, bring it to me and not to the council. The council has to *do* something, when it's told.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "theo": {
+    "text": "\"He'll be good. He's good *now*. He leaves the lamp on in the tool store all night, and there's always a pail less than I put out.\" She says this to the wheel. \"At seventeen one's hungry. I don't count pails.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "well": {
+    "text": [
+     {
+      "if": "flag('zoo_falk_came')",
+      "text": "She has heard already. It is no use trying to tell Ottilie Brandt something that happened in her zoo.\n\n\"*Falk*,\" she says. \"Falk went in there. With his hands.\" She has to look at something else for a moment. \"I'd have given a year's pay to see his face.\""
+     },
+     {
+      "text": "She has heard already. It is no use trying to tell Ottilie Brandt something that happened in her zoo.\n\n\"She got up,\" she says. \"An hour after you'd gone. She went to the gate and looked at it. I told her: at nine. I said it to her, just like that, as one does, and she went and sat down *and waited*.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Here is the reason.",
+      "to": "reason",
+      "any": true,
+      "if": "has_item('zoo_tooth')"
+     },
+     {
+      "text": "Then it's all right.",
+      "to": "pay",
+      "any": true
+     }
+    ]
+   },
+   "reason": {
+    "text": "The tooth is as long as her middle finger, and brown down to the root. She holds it up to the light.\n\n\"You keep that,\" says Ottilie Brandt. \"But don't ever let her see you with it.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "pay",
+      "any": true
+     }
+    ]
+   },
+   "pay": {
+    "text": "It comes out of a tobacco tin, and it's been counted more than once, in the evenings, by several people. \"We had a collection. I'd have gone as far as Dreistrom with it for a proper vet.\" She presses it into your hand.\n\n\"At nine,\" says the head keeper. \"If you stay. Stand at the bars. You don't have to be afraid, just stand there. It's worth it.\"",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('zoo_feeding', 100)"
+    ]
+   },
+   "dead": {
+    "text": "She doesn't get up. She doesn't say anything, either, and that goes on for some time.\n\n\"She had a badge on,\" says Ottilie Brandt at last. \"Enamel. The Kornblum boy put it round her neck when he was six. He'd walked in there through the bars. We stood outside, all of us, and couldn't breathe; and she held *still* for him.\"\n\nShe picks up the oil can. \"Mind the jack,\" says the head keeper.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('zoo_ott_dead')"
+    ]
+   }
+  }
+ },
+ "zoo_director": {
+  "name": "The Director",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('zoo_bear_well')",
+    "to": "fine"
+   },
+   {
+    "if": "flag('zoo_roar')",
+    "to": "roar"
+   },
+   {
+    "if": "quest('zoo_feeding') == 20",
+    "to": "back"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "At the back of the rocks, on a heap of old coats, lies an ash bear. The coats go up and down. She is grey as a stove, and white round the muzzle; and on a cord about her neck, half grown into the fur, she wears an enamel badge: DIREKTORIN.\n\nA goat's leg lies in front of her. It is some days old. She has one eye open, and it's on you.",
+    "options": [
+     {
+      "text": "[Stand still.]",
+      "to": "still",
+      "any": true
+     },
+     {
+      "text": "[Look at the jaw.]",
+      "to": "jaw",
+      "any": true
+     },
+     {
+      "text": "[Go, slowly.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "still": {
+    "text": "You stand. She breathes. It is like standing next to a cellar.\n\nAfter a time she puts out her tongue, and it goes to the goat's leg, and at the first touch her whole head jerks back, and the eye closes. The left side of her face is lying on bare stone, where somebody has pushed the coats away.\n\nShe has pushed them away. The stone is cold.",
+    "options": [
+     {
+      "text": "[Look at the jaw.]",
+      "to": "jaw",
+      "any": true
+     },
+     {
+      "text": "[Go, slowly.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "jaw": {
+    "text": [
+     {
+      "if": "skill('medicine') >= 40",
+      "text": "Left upper jaw, the big carnassial. The cheek is as hard as wood, up to the eye, and the eye is running. An abscess at the root, eleven or twelve days old, and it has nowhere to go. She isn't dying of age. She is starving next to her dinner, because of one tooth."
+     },
+     {
+      "text": "The left side of her face is half as big again as the right one. The fur on it is wet. There is a smell, sweet and bad, that you know from people.\n\nIt is a tooth. All this, the hounds and the wall and the whispering, is a *tooth*."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Leave her in peace.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "only(quest('zoo_feeding') < 20, \"quest_set('zoo_feeding', 20)\")"
+    ]
+   },
+   "back": {
+    "text": [
+     {
+      "if": "flag('zoo_falk_coming')",
+      "text": "She opens the eye. It goes from you to Dr. Falk, who has stopped by the entrance with his hat held in front of him, and it stays on him. \"Good evening, Frau Direktor,\" says Falk in a voice that you have to lean forward for. \"It's me.\""
+     },
+     {
+      "text": "She opens the eye, and sees that it's you, and shuts it. You have been entered under Things That Stand There."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Put three painkillers into the goat's leg, and wait.]",
+      "to": "wait",
+      "any": true,
+      "if": "has_item('zoo_forceps') and has_item('painkiller', 3)"
+     },
+     {
+      "text": "[You need the forceps, and three painkillers.]",
+      "to": "end",
+      "any": true,
+      "if": "not (has_item('zoo_forceps') and has_item('painkiller', 3))"
+     },
+     {
+      "text": "[Go, slowly.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "She smells it. She smells *you*. Then she licks the goat's leg clean with the right side of her tongue, as if she were doing you a favour.\n\nIt takes twenty minutes. The breathing gets slower, and then deeper, and then there are gaps in it. One paw slides off the coats. The claws are as long as your fingers, and they open.",
+    "options": [
+     {
+      "text": "[Falk's hands are shaking. Then they aren't.]",
+      "to": "falk",
+      "any": true,
+      "if": "flag('zoo_falk_coming')"
+     },
+     {
+      "text": "[Take hold of the tooth.]",
+      "to": "out",
+      "any": true,
+      "if": "not flag('zoo_falk_coming')",
+      "skill": [
+       "medicine",
+       40
+      ],
+      "fail": "bite"
+     },
+     {
+      "text": "[No. Get out while she sleeps.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('painkiller', 3)",
+     "add_time(0.4)"
+    ]
+   },
+   "falk": {
+    "text": "He kneels down. He says some Latin, under his breath, like other people a prayer. You hold up her lip with both hands, and it weighs as much as a wet coat.\n\n\"Hold,\" says Falk. \"Hold. Hold. *There* you are, my girl.\" It comes out with a sound that you will remember at meals. What comes after it you needn't describe to anybody.\n\nHe looks at the thing in the forceps. He has three fingers on that hand, and they're quite steady.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "up",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('zoo_bear_well')",
+     "set_flag('zoo_falk_came')",
+     "take('zoo_forceps', 1)",
+     "give('zoo_tooth', 1)",
+     "karma_add(5)",
+     "deed('mercy')"
+    ]
+   },
+   "out": {
+    "text": "The lip weighs as much as a wet coat. You get the forceps round it, and put your foot against a rock, and think about nothing at all.\n\nIt comes out with a sound that you will remember at meals. What comes after it you needn't describe to anybody.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "up",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('zoo_bear_well')",
+     "take('zoo_forceps', 1)",
+     "give('zoo_tooth', 1)",
+     "karma_add(5)",
+     "deed('mercy')"
+    ]
+   },
+   "up": {
+    "text": "She opens one eye. She looks at you, and then at the forceps. You are standing in the lion rocks of the Sage Zoo with a tooth in your hand, and nobody in the whole world could be less able to deny it.\n\nHer tongue goes to the place. It stops there. It comes back, and goes again.\n\nThen the Director puts her face down on your boots, and goes to sleep.",
+    "options": [
+     {
+      "text": "[Get your feet out. It takes a while.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "bite": {
+    "text": "It slips.\n\nIt isn't even a bite. She is asleep; it is only that her head comes round, and your arm is in the way of it, and you are four metres from where you were. The eye has opened a finger's breadth. It looks at you through the painkillers from very far off, and it is *disappointed*.",
+    "options": [
+     {
+      "text": "[Get out.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "hurt(22)",
+     "shake(8)"
+    ]
+   },
+   "fine": {
+    "text": "She is eating. She doesn't stop for you; but she shifts round a little on the coats so that she has you in front of her and not behind, and from a bear that is a good deal.\n\nThe badge has been polished. DIREKTORIN.",
+    "options": [
+     {
+      "text": "[Nod to the Director.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "roar": {
+    "text": [
+     {
+      "if": "night()",
+      "text": "From the horns on the lamp posts comes a roar. It rolls over the whole park. Her ears turn towards it.\n\nShe listens to the end. She looks as people do who hear somebody tell their own story, and tell it well. She hasn't touched the goat."
+     },
+     {
+      "text": "She lies on the coats. They still go up and down; you have to look for it. The goat's leg hasn't been touched."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "zoo_falk": {
+  "name": "Dr. Emmerich Falk",
+  "portrait": "m_scientist",
+  "start": [
+   {
+    "if": "flag('zoo_falk_came') and not flag('zoo_falk_told')",
+    "to": "after"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "flag('zoo_falk_came')",
+      "text": "\"Next!\" cries Dr. Falk. There is nobody behind you. He has only recently discovered how much he likes the word."
+     },
+     {
+      "text": "\"Stand on that, please.\" It is a cattle scale. \"I treat by weight,\" says Dr. Falk. \"Dosage and fee. Nobody has ever complained who didn't eat too much.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Patch me up.",
+      "to": "end",
+      "any": true,
+      "if": "injured()",
+      "do": [
+       "clinic(0.9)"
+      ]
+     },
+     {
+      "text": "What do you have in the cabinet?",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter()"
+      ]
+     },
+     {
+      "text": "The Director has an abscess. Upper left.",
+      "to": "bear",
+      "any": true,
+      "if": "quest('zoo_feeding') == 20 and not flag('zoo_bear_well')",
+      "once": true
+     },
+     {
+      "text": "I still need something to do it with.",
+      "to": "tools",
+      "any": true,
+      "if": "quest('zoo_feeding') == 20 and not has_item('zoo_forceps') and flag('zoo_falk_asked') and not flag('zoo_bear_well')"
+     },
+     {
+      "text": "Come with me. You do it.",
+      "to": "come",
+      "any": true,
+      "if": "quest('zoo_feeding') == 20 and has_item('zoo_forceps') and not flag('zoo_falk_coming') and not flag('zoo_bear_well')",
+      "skill": [
+       "persuasion",
+       45
+      ],
+      "fail": "nocome"
+     },
+     {
+      "text": "Is there such a thing as a woman who glows?",
+      "to": "glow",
+      "any": true,
+      "if": "quest('zoo_gates') == 20",
+      "once": true
+     },
+     {
+      "text": "What happened to your hand?",
+      "to": "hand",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Nothing.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hand": {
+    "text": "He looks at it, as if to see whether it is still three.\n\n\"Spring of '88. The Director had a thorn. I told everyone to stand back, I was *very* good.\" He folds it away into the other one. \"It wasn't malice. I'd like that to be understood. She didn't even get up. I've been treating people ever since. They hold so beautifully still.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "bear": {
+    "text": "\"The carnassial,\" says Dr. Falk. \"I know. I've been standing at the fence for a week with my opera glasses.\" He has begun to weigh out some powder that nobody has asked for.\n\n\"It would take ten minutes. I could tell you every one of those ten minutes. I got as far as the latch, on Tuesday.\"",
+    "options": [
+     {
+      "text": "Then tell me.",
+      "to": "tell",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('zoo_falk_asked')"
+    ]
+   },
+   "tell": {
+    "text": "\"Three painkillers, in the meat. Not two! Two make her *thoughtful*. Wait for the gaps in the breathing; then you have about six minutes. Lift the lip, get down to the bone, and turn. Don't pull. Everybody pulls.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "tools",
+      "any": true
+     }
+    ]
+   },
+   "tools": {
+    "text": "From under the cattle scale he brings out a pair of forceps as long as your forearm. They have been cleaned. They've been cleaned quite lately, and more than once.\n\n\"For horses,\" says Dr. Falk. \"Bring them back. Or don't.\"",
+    "options": [
+     {
+      "text": "[Take the forceps.]",
+      "to": "hub",
+      "any": true,
+      "do": [
+       "give('zoo_forceps', 1)"
+      ]
+     }
+    ]
+   },
+   "come": {
+    "text": "He says no. He says it four times, and while he is saying it he takes his hat from the hook, puts a clean handkerchief into his pocket, and turns round the sign on the cattle scale so that it says BACK SOON.\n\n\"I'll stand by the entrance,\" says Dr. Falk. \"I'll *only* stand by the entrance. And you hold the lip.\"",
+    "options": [
+     {
+      "text": "[Good.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('zoo_falk_coming')"
+      ]
+     }
+    ]
+   },
+   "nocome": {
+    "text": "\"I would faint,\" he says with dignity. \"She'd be left with two people to deal with, and only one of them any use.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "glow": {
+    "text": "The powder stops.\n\n\"Luminosa,\" says Dr. Falk. \"The veins. You've *seen* one? They settle down after the first year. It's like being very freckled.\" He has found a pencil. \"Catching? My dear sir or madam, one might as well catch red hair. They only send them away because of the children having nightmares.\"\n\nHe writes three lines on a prescription and signs it. \"There. By weight, that's free.\"",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "hub",
+      "any": true,
+      "do": [
+       "give('zoo_opinion', 1)"
+      ]
+     }
+    ]
+   },
+   "after": {
+    "text": "\"Did you see?\" says Dr. Falk. \"I said *my girl*. I've never said my girl to a patient in my life.\"\n\nHe takes your wrist, and counts, and writes your pulse down on his cuff, and it's some time before he remembers that you haven't come about that. \"For you there's no charge,\" he says. \"Never again. Up to ninety kilos.\"",
+    "options": [
+     {
+      "text": "Thank you, Doctor.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('zoo_falk_told')",
+     "give('medkit', 1)"
+    ]
+   }
+  }
+ },
+ "zoo_stetten": {
+  "name": "Leopold von Stetten",
+  "portrait": "m_cultist",
+  "start": [
+   {
+    "if": "flag('zoo_bear_dead') and quest('zoo_feeding') < 110",
+    "to": "done"
+   },
+   {
+    "if": "flag('zoo_bear_dead')",
+    "to": "gone"
+   },
+   {
+    "if": "flag('zoo_bear_well')",
+    "to": "well"
+   },
+   {
+    "if": "flag('zoo_stetten_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "In front of the tent stands a folding table with a white cloth. The gentleman at it is cleaning a rifle that is worth more than the tent, and the road, and very likely you.\n\n\"Von Stetten,\" he says. \"You find me at a disadvantage. I have been here for nineteen days, and the cook has gone home.\"",
+    "options": [
+     {
+      "text": "What are you waiting for?",
+      "to": "wait",
+      "any": true
+     },
+     {
+      "text": "You could go in. It's free.",
+      "to": "free",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('zoo_stetten_met')"
+    ]
+   },
+   "free": {
+    "text": "\"Without *that*,\" he says, and lays his hand on the rifle. \"The person in the ticket window was quite firm. And then they proposed to put me up in a stable, behind a notice.\" He has gone a little pink. \"*Migratory*,\" says Leopold von Stetten.",
+    "options": [
+     {
+      "text": "What are you waiting for?",
+      "to": "wait",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "\"In there is the last grey bear this side of the Alps. Three metres. There are men in Dreistrom who would give a mill for the chance.\" He sights along the barrel, at nothing. \"She's ill. In a month there'll be no more than a rug in there. I'd like to do it while it's still a *bear*. You do see that? It's respect, in a way.\"",
+    "options": [
+     {
+      "text": "And what would you pay?",
+      "to": "pay",
+      "any": true
+     },
+     {
+      "text": "It's murder, in a way.",
+      "to": "murder",
+      "any": true
+     }
+    ]
+   },
+   "murder": {
+    "text": "\"You're a vegetarian,\" he says, with sympathy.",
+    "options": [
+     {
+      "text": "What would you pay?",
+      "to": "pay",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "pay": {
+    "text": "\"I can't take a gun in there. You, I think, could. Nobody has ever been surprised to see *you* with one.\" He puts a purse on the white cloth, and squares it up with the edge. \"Four hundred. You do it, I did it. I should want the head.\"",
+    "options": [
+     {
+      "text": "And the people in there?",
+      "to": "people",
+      "any": true
+     },
+     {
+      "text": "I'll think about it.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('zoo_stetten_offer')"
+      ]
+     },
+     {
+      "text": "No.",
+      "to": "no",
+      "any": true
+     }
+    ]
+   },
+   "people": {
+    "text": "\"They have bars,\" says von Stetten, surprised.",
+    "options": [
+     {
+      "text": "I'll think about it.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('zoo_stetten_offer')"
+      ]
+     },
+     {
+      "text": "No.",
+      "to": "no",
+      "any": true
+     }
+    ]
+   },
+   "no": {
+    "text": "\"I have tinned asparagus for another nine days,\" he says pleasantly. \"Somebody will come along.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "flag('zoo_roar')",
+      "text": "\"I heard her!\" says von Stetten. His eyes are shining. \"Last night. From *all sides*. My God, what an animal.\" He has written to Dreistrom for more asparagus."
+     },
+     {
+      "text": "\"Is she up?\" says von Stetten. And then, politely: \"Asparagus?\""
+     }
+    ],
+    "options": [
+     {
+      "text": "About those four hundred.",
+      "to": "pay",
+      "any": true,
+      "if": "not flag('zoo_roar')"
+     },
+     {
+      "text": "She has toothache. That's all it is.",
+      "to": "ache",
+      "any": true,
+      "if": "quest('zoo_feeding') == 20",
+      "once": true
+     },
+     {
+      "text": "Those are horns on the lamp posts.",
+      "to": "horns",
+      "any": true,
+      "if": "flag('zoo_roar')",
+      "once": true
+     },
+     {
+      "text": "No, thank you.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ache": {
+    "text": "It takes him a moment.\n\n\"I had a wisdom tooth out at Whitsun,\" says Leopold von Stetten slowly. He puts two fingers to his cheek. He doesn't seem to know that he is doing it. \"One would hardly wish to be *shot* while...\" He clears his throat. \"Well. The offer stands, of course.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "horns": {
+    "text": "\"I beg your pardon?\"\n\nYou tell him. He looks at the lamp posts for quite a long time.\n\n\"I think that I'd prefer you not to have said that,\" says von Stetten.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "well": {
+    "text": "He is packing, slowly, folding things that don't need to be folded. \"She came to the gate,\" he says. \"Last night at eleven. I had her at thirty metres, in the moon, from the side. One waits for that all one's life.\"\n\nHe shuts the rifle case. \"She *yawned*,\" says Leopold von Stetten.",
+    "options": [
+     {
+      "text": "You didn't shoot.",
+      "to": "not",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "I have the tooth here.",
+      "to": "tooth",
+      "any": true,
+      "if": "has_item('zoo_tooth')",
+      "once": true
+     },
+     {
+      "text": "Have a good journey.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "not": {
+    "text": "\"It would have been like shooting the mayor,\" he says, annoyed.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "well",
+      "any": true
+     }
+    ]
+   },
+   "tooth": {
+    "text": "He takes it in both hands. You can see what is going on in him. It is a good big tooth.\n\n\"One would have been *close*,\" says von Stetten. \"To have this. Nobody would need to ask how close.\"",
+    "options": [
+     {
+      "text": "A hundred and fifty. You did it, I didn't.",
+      "to": "sell",
+      "any": true,
+      "do": [
+       "take('zoo_tooth', 1)",
+       "give('coin', 150)",
+       "set_flag('zoo_tooth_sold')"
+      ]
+     },
+     {
+      "text": "Ask the man who pulled it. He is a vet, and he was frightened to death.",
+      "to": "truth",
+      "any": true,
+      "if": "flag('zoo_falk_came')"
+     },
+     {
+      "text": "It isn't for sale.",
+      "to": "well",
+      "any": true
+     }
+    ]
+   },
+   "sell": {
+    "text": "He hangs it on his watch chain, and it pulls his waistcoat down on one side.\n\n\"She came at me,\" says Leopold von Stetten, trying it out. \"Out of the sun.\" He shakes his head. \"No. Out of the *moon*.\"",
+    "options": [
+     {
+      "text": "[Leave him to it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "truth": {
+    "text": "He gives it back to you at once. \"No, no. Then it's *his*,\" says von Stetten. He looks over at the gate. \"Frightened to death, and he did it? In there? I should like to shake his hand.\"\n\n\"Mind it,\" you say. \"There are only three fingers.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "karma_add(1)"
+    ]
+   },
+   "done": {
+    "text": "He takes off his hat. He has gone quite white.\n\n\"I heard it,\" he says. \"One does hear it, you know, when it's the right one.\" The purse is on the white cloth, squared up with the edge. He pushes it over with one finger, as if it were hot.\n\n\"They're crying in there,\" says Leopold von Stetten. \"Why are they *crying*? It was a bear.\"",
+    "options": [
+     {
+      "text": "[Take the four hundred.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('coin', 400)",
+       "quest_set('zoo_feeding', 110)"
+      ]
+     },
+     {
+      "text": "[Leave it there.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('zoo_feeding', 110)",
+       "karma_add(2)"
+      ]
+     }
+    ]
+   },
+   "gone": {
+    "text": "\"I'm waiting for a cart. For the head.\" He isn't cleaning the rifle. \"They come over the wall at night now. I sleep up on the ticket office.\" He tries to laugh. \"I say, you don't suppose that there's any room in that stable?\"",
+    "options": [
+     {
+      "text": "They have bars.",
+      "to": "bars",
+      "any": true
+     },
+     {
+      "text": "Ask. They'll let you in.",
+      "to": "ask",
+      "any": true,
+      "do": [
+       "karma_add(1)"
+      ]
+     }
+    ]
+   },
+   "bars": {
+    "text": "He flinches as though you had thrown something.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ask": {
+    "text": "\"Would they?\" says Leopold von Stetten. \"After...?\" And a little later: \"Yes. I'm afraid that they would.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "zoo_wilma": {
+  "name": "Wilma Grote",
+  "portrait": "f_raider",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "flag('zoo_roar')",
+      "text": "\"Every seventy seconds or so,\" says Wilma. \"I put in a bit of chance. If it comes like a clock, they learn it.\" She is good at her job. She isn't enjoying it."
+     },
+     {
+      "text": "She has a soldering iron behind her ear. It's on.\n\n\"If it turns, I mend it,\" says Wilma Grote. \"If it doesn't, I sell it.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Show me.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter()"
+      ]
+     },
+     {
+      "text": "The hounds come because they don't hear her any more.",
+      "to": "hear",
+      "any": true,
+      "if": "quest('zoo_feeding') >= 10 and quest('zoo_feeding') < 100 and not flag('zoo_bear_well') and not flag('zoo_bear_dead')",
+      "once": true
+     },
+     {
+      "text": "About the horns.",
+      "to": "horns",
+      "any": true,
+      "if": "flag('zoo_horns') and not flag('zoo_roar') and not flag('zoo_bear_well') and not flag('zoo_bear_dead') and quest('zoo_feeding') < 100"
+     },
+     {
+      "text": "What is all this for?",
+      "to": "what",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Nothing.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "what": {
+    "text": "\"Public address. Forty horns, one on every second lamp post. *Will the parents of little Jens please come to the penguins.*\" She does the voice; it is a good voice. \"I've got all of it working but the microphone. So now it's a very big secret.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hear": {
+    "text": "The iron comes out from behind the ear.\n\n\"That's right,\" she says slowly. \"They've never *seen* her, most of them. They hear her at nine and they turn round.\" She looks up at the horns. \"I could do loud. I can't do bear.\"\n\n\"There's the audio guide, in front of the gate. Green box. You used to press a number. Four was the lions... and *seven* was the bears.\"",
+    "options": [
+     {
+      "text": "And the real one?",
+      "to": "real",
+      "any": true
+     },
+     {
+      "text": "I'll get you the tape.",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('zoo_horns')"
+    ]
+   },
+   "real": {
+    "text": "Wilma blows on the soldering iron. \"The real one's got toothache, or whatever it is, and she'll get over it or she won't,\" she says. \"I've got a daughter in the reptile house.\" Then: \"Don't tell Ottilie that I said it like that.\"",
+    "options": [
+     {
+      "text": "I'll get you the tape.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "horns": {
+    "text": "\"Tape, two lengths of wire, one dry battery,\" says Wilma. \"The tape's in the green box, in front of the gate.\"",
+    "options": [
+     {
+      "text": "[Solder it in yourself.]",
+      "to": "self",
+      "any": true,
+      "if": "has_item('zoo_tape') and has_item('wire', 2) and has_item('battery', 1)",
+      "skill": [
+       "engineering",
+       40
+      ],
+      "fail": "burn"
+     },
+     {
+      "text": "Here. You do it. Eighty tokens.",
+      "to": "her",
+      "any": true,
+      "if": "has_item('zoo_tape') and has_item('wire', 2) and has_item('battery', 1)",
+      "cost": 80
+     },
+     {
+      "text": "Not yet.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "burn": {
+    "text": "There is a small blue flash, and a smell. \"That was a fuse,\" says Wilma. \"I have another one. I have *one* other one.\" She has moved her chair between you and the rack.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "self": {
+    "text": "It's a good rack. Somebody has labelled every wire, in a round, childish hand, a hundred and thirty years ago.\n\nWilma throws the switch. Nothing happens; then, out over the whole park, from forty horns, an animal that has been dead since before the war tells everybody where it lives.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "on",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('zoo_tape', 1)",
+     "take('wire', 2)",
+     "take('battery', 1)"
+    ]
+   },
+   "her": {
+    "text": "She does it in four minutes, with her tongue between her teeth. Then she throws the switch. Nothing happens; and then, out over the whole park, from forty horns, an animal that has been dead since before the war tells everybody where it lives.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "on",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('zoo_tape', 1)",
+     "take('wire', 2)",
+     "take('battery', 1)"
+    ]
+   },
+   "on": {
+    "text": "You can hear people come out of their houses. Nobody calls out. From the lion rocks there's no answer.\n\n\"That'll do it,\" says Wilma Grote. She turns the knob a little to the left. \"That'll do it. They won't come near us.\" And after a while, still with her hand on the knob: \"I suppose somebody ought to go on taking her the goat.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('zoo_roar')",
+     "add_num('zoo_roar_day', day())",
+     "quest_set('zoo_feeding', 120)"
+    ]
+   }
+  }
+ },
+ "zoo_guidebox": {
+  "name": "Audio guide",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('zoo_tape_taken')",
+    "to": "empty"
+   },
+   {
+    "to": "box"
+   }
+  ],
+  "nodes": {
+   "box": {
+    "text": "A green box on a post, with a handset on a steel cord and ten square buttons. PRESS THE NUMBER OF THE ANIMAL. Behind a little window sits a tape, as thick as a loaf.\n\nYou hold the handset to your ear. You press seven. Very far away a woman's voice says: \"...*and if you are very quiet, you may even hear*...\" Then it stops. The battery has died of being asked.",
+    "options": [
+     {
+      "text": "[Get the tape out with a pick.]",
+      "to": "out",
+      "any": true,
+      "skill": [
+       "lockpicking",
+       25
+      ],
+      "fail": "no"
+     },
+     {
+      "text": "[Hit it where it's rusty.]",
+      "to": "hit",
+      "any": true,
+      "skill": [
+       "engineering",
+       20
+      ],
+      "fail": "no"
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "no": {
+    "text": "It has been outside for a hundred and twenty-four years, and it still doesn't want to.",
+    "options": [
+     {
+      "text": "[Try it another way.]",
+      "to": "box",
+      "any": true
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "out": {
+    "text": "The little door swings open, quite politely.",
+    "options": [
+     {
+      "text": "[Take the tape.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('zoo_tape', 1)",
+       "set_flag('zoo_tape_taken')"
+      ]
+     }
+    ]
+   },
+   "hit": {
+    "text": "The box says *and please keep your children by the hand*, loudly, and the door falls off.",
+    "options": [
+     {
+      "text": "[Take the tape.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('zoo_tape', 1)",
+       "set_flag('zoo_tape_taken')"
+      ]
+     }
+    ]
+   },
+   "empty": {
+    "text": "A green box on a post. You hold the handset to your ear all the same. It sounds like a shell.",
+    "options": [
+     {
+      "text": "[Hang up.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "zoo_magda": {
+  "name": "Magda Kornblum",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "quest('zoo_gates') == 100 and not flag('zoo_magda_lenz')",
+    "to": "lenz"
+   },
+   {
+    "if": "flag('zoo_magda_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "The council of the Sage Zoo sits between two rows of empty terrariums. At the moment it consists of a woman with a shawl and a hot-water bottle.\n\n\"The others are at work,\" says Magda Kornblum. \"We do it in turns. Sit there, by the pipe. That was the python's place, it's the warmest in the house.\"",
+    "options": [
+     {
+      "text": "You run the town?",
+      "to": "run",
+      "any": true
+     },
+     {
+      "text": "It's an odd place for a council.",
+      "to": "odd",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('zoo_magda_met')"
+    ]
+   },
+   "run": {
+    "text": "\"I keep the *signs*,\" she says. \"Every family has one: what we are, what we eat, how many. If somebody is born we paint it over. If somebody dies we paint it over.\" She moves the hot-water bottle. \"It's amazing how little else there is to do, in a town, if that is done properly.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "odd": {
+    "text": "\"We were in the palm house first. Nobody could be got to *finish*, in there, it was too nice.\" She nods at the empty terrariums. \"Here one always has the feeling of having been put somewhere for a reason.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "flag('zoo_bear_dead')",
+      "text": "\"We had a sign for her,\" says Magda Kornblum. \"I've taken it down. I don't know what one paints on the back.\""
+     },
+     {
+      "if": "quest('zoo_gates') == 110",
+      "text": "\"It had to be done,\" Magda says before you have said anything. She has the shawl up to her chin. \"The boy went with her. We hadn't thought about that. That the boy would go with her.\""
+     },
+     {
+      "text": "\"By the pipe,\" says Magda Kornblum. \"You're letting the warm out.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "It's Theo who opens the gate. His mother is out there.",
+      "to": "tell",
+      "any": true,
+      "if": "quest('zoo_gates') == 20"
+     },
+     {
+      "text": "What do you do with somebody who glows?",
+      "to": "glow",
+      "any": true,
+      "if": "quest('zoo_gates') == 10 or quest('zoo_gates') == 20",
+      "once": true
+     },
+     {
+      "text": "Tell me about the signs.",
+      "to": "signs",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Do the Free Cities leave you in peace?",
+      "to": "free",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Leave the warm in.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "signs": {
+    "text": "\"They are written by whoever's nine. That's the law, it's the only one that has never been changed.\" She smiles for the first time. \"At nine one can write; and one hasn't begun to be *kind* yet. My grandson wrote of me: 'Mostly harmless. Likes to be right.' It hung for two years.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "free": {
+    "text": "\"They sent a man to measure us for the tax. By the head. He asked whether he was to count us as inhabitants or as *stock*.\" Magda warms her hands. \"I said that it was his form. He's put us down as stock. It is a good deal cheaper.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "glow": {
+    "text": "She doesn't answer straight away. \"There's a rule,\" says Magda Kornblum. \"From before my time. If somebody begins to glow they go. At night the children can see them through the bars, all the way across the park. And the hounds see it, too.\" She looks at the hot-water bottle. \"The last was Irmgard Lenz. Two winters ago. She went by herself, she didn't make us say it. The boy was fifteen.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "tell": {
+    "text": "She puts the hot-water bottle down on the table. She sits for a while with her hands on it.\n\n\"Irmgard is *alive*,\" says Magda Kornblum. And then, because she is the council: \"Every night? With the hounds out there? He opens that gate, with eleven visitors asleep behind it?\"",
+    "options": [
+     {
+      "text": "Give her an enclosure. She needs a sign, and that's all she needs.",
+      "to": "ask",
+      "any": true
+     },
+     {
+      "text": "I thought that you ought to know. That's all.",
+      "to": "turn",
+      "any": true,
+      "do": [
+       "karma_add(-3)"
+      ]
+     },
+     {
+      "text": "I may have been mistaken.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "ask": {
+    "text": "\"There's a *rule*,\" she says; but she says it like somebody who is reading it off a wall for the first time.",
+    "options": [
+     {
+      "text": "[Put Dr. Falk's three lines on the table.]",
+      "to": "paper",
+      "any": true,
+      "if": "has_item('zoo_opinion')"
+     },
+     {
+      "text": "The Director walks past her every night. She has never touched her.",
+      "to": "bear",
+      "any": true,
+      "if": "flag('zoo_bear_well')"
+     },
+     {
+      "text": "You put a tax man down as right. Put her down as right.",
+      "to": "plead",
+      "any": true,
+      "skill": [
+       "persuasion",
+       50
+      ],
+      "fail": "noplead"
+     },
+     {
+      "text": "Perhaps it's better if she goes.",
+      "to": "turn",
+      "any": true,
+      "do": [
+       "karma_add(-3)"
+      ]
+     },
+     {
+      "text": "Let me think about it.",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "paper": {
+    "text": "She holds it far away, and then close. \"*One might as well catch red hair*,\" she reads aloud. She reads it again, without the voice.\n\n\"Two winters,\" says Magda Kornblum. \"We had a doctor here all the time. Nobody asked him. Do you know why nobody asked him? I know why.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "yes",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('zoo_opinion', 1)"
+    ]
+   },
+   "bear": {
+    "text": "It is very quiet in the reptile house. Somewhere a pipe ticks.\n\n\"Every night,\" says Magda. \"And lets her be.\" She draws the shawl together. \"Well. Then it's been decided, hasn't it? Then it was decided quite some time ago, and by somebody who knows more about it than we do.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "yes",
+      "any": true
+     }
+    ]
+   },
+   "plead": {
+    "text": "\"*That* was cheaper,\" says Magda Kornblum. And then she begins to laugh, and has to hold on to the table, and when it's over she is wiping her eyes, and they don't stop.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "yes",
+      "any": true
+     }
+    ]
+   },
+   "noplead": {
+    "text": "\"It isn't the same,\" she says. \"I wish that it were. Bring me something I can *show* them. I'm one voice, and they all have children.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "yes": {
+    "text": "She has got up. It turns out that she is very small.\n\n\"The corner by the tank's free,\" says Magda. \"It's dry, and it's near the boy. And she can have the lamps! Oswin's legs are bad. Somebody who sees in the dark, who isn't afraid, who goes about at night *anyway*...\" She is already looking for the brush. \"Where's Nele? Somebody fetch me Nele. We need a sign.\"",
+    "options": [
+     {
+      "text": "[Go and tell them.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('zoo_gates', 100)"
+    ]
+   },
+   "turn": {
+    "text": "\"Yes,\" says Magda Kornblum. \"One always thinks that it's going to be somebody else who has to.\"\n\nShe takes the keys from the hook; and the coat; and at the door she turns round and comes back for the hot-water bottle. She doesn't put it down again. She takes it along.\n\n\"It'll be cold, by the tank,\" she says.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('zoo_gates', 110)"
+    ]
+   },
+   "lenz": {
+    "text": "\"*Homo sapiens, forma luminosa*,\" Magda reads out to you, with the spectacles on. \"*One specimen and her boy. Nocturnal. Please do not turn off.*\" She takes the spectacles off. \"The child asked me whether that was kind. I said I didn't know. She said: then it stays.\"\n\n\"Here,\" says the council of the Sage Zoo. \"From the tax. We had it left over.\"",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('zoo_magda_lenz')",
+     "give('coin', 120)"
+    ]
+   }
+  }
+ },
+ "zoo_hedwig": {
+  "name": "Hedwig Paasch",
+  "portrait": "f_merchant",
+  "start": [
+   {
+    "if": "flag('zoo_hed_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"One visitor,\" says the woman in the stable, and chalks a stroke on the door post. \"Do you snore? Do you bite? That isn't a joke, we had one.\"\n\nThere is straw, and it's clean. There are beds in the boxes where the antelopes used to stand, and over each of them a little enamel plate. You are to sleep under KUDU.",
+    "options": [
+     {
+      "text": "What does it cost?",
+      "to": "cost",
+      "any": true
+     },
+     {
+      "text": "I prefer ORYX.",
+      "to": "oryx",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('zoo_hed_met')"
+    ]
+   },
+   "cost": {
+    "text": "\"Nothing. Visitors are free, it says so on the gate. Supper is eight tokens.\" She looks you up and down. \"Ten.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "oryx": {
+    "text": "\"Everybody prefers oryx,\" says Hedwig.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('zoo_gates') == 100",
+      "text": "\"She does my lamp last,\" says Hedwig. \"So she's got time for a tea. She doesn't need the lamp *herself*, mind you, I've read by her.\""
+     },
+     {
+      "if": "(hour() >= 20 or hour() < 5)",
+      "text": "\"Shut the door, if you please. They don't come in, but they do *look*.\""
+     },
+     {
+      "text": "\"Kudu's made up,\" says Hedwig Paasch. \"Gate shuts at eight. Breakfast is when the bell goes and not before.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Supper, ten tokens, and sleep until morning.]",
+      "to": "end",
+      "any": true,
+      "if": "hour() >= 17 or hour() < 4",
+      "cost": 10,
+      "do": [
+       "wait_until(6)",
+       "rest_at('bed')"
+      ]
+     },
+     {
+      "text": "[Lie down under KUDU for a few hours.]",
+      "to": "end",
+      "any": true,
+      "if": "hour() >= 4 and hour() < 17",
+      "do": [
+       "rest(6)"
+      ]
+     },
+     {
+      "text": "Is there anything that needs doing?",
+      "to": "work",
+      "any": true,
+      "if": "quest('zoo_gates') == 0"
+     },
+     {
+      "text": "Nothing is missing but bread?",
+      "to": "bread",
+      "any": true,
+      "if": "quest('zoo_gates') == 10",
+      "once": true
+     },
+     {
+      "text": "What is out there at night?",
+      "to": "out",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Later.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "out": {
+    "text": "\"Hounds, since the Director's poorly. It used to be only her.\" Hedwig shakes out a blanket. \"I had a gentleman here from Dreistrom who didn't believe it. In the morning he'd moved his bed to the back wall, and he had put KUDU *and* ZEBRA in front of it.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "work": {
+    "text": "She looks round at the other beds, and then she draws you in behind the oats.\n\n\"Somebody opens my gate,\" says Hedwig. \"At *night*. I hear it roll. And it shuts again; and in the morning there's bread gone, and once a blanket; and on the wet stones by the tank there are footprints.\" She holds her hands apart. \"Bare ones. People's.\"\n\n\"I've eleven beds in here. If that gate isn't shut one night I've eleven beds and no visitors.\"",
+    "options": [
+     {
+      "text": "I'll keep my eyes open tonight.",
+      "to": "yes",
+      "any": true,
+      "do": [
+       "quest_set('zoo_gates', 10)"
+      ]
+     },
+     {
+      "text": "Ask the keepers.",
+      "to": "keepers",
+      "any": true
+     }
+    ]
+   },
+   "keepers": {
+    "text": "\"I did. Ottilie told me that I'd dreamt it.\" Hedwig sniffs. \"Ottilie has never in her life told me that I'd dreamt something. So I thought that I'd better ask somebody who doesn't *know* everybody.\"",
+    "options": [
+     {
+      "text": "I'll keep my eyes open tonight.",
+      "to": "yes",
+      "any": true,
+      "do": [
+       "quest_set('zoo_gates', 10)"
+      ]
+     },
+     {
+      "text": "Not me.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "yes": {
+    "text": "\"It's always after half past ten. By the tank, behind the stable.\" She gives you an apple, as one does to children who have been brave. \"And go quietly. If it's somebody who is hungry, I don't want them frightened. I just want that *gate* shut.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('canned_food', 1)"
+      ]
+     }
+    ]
+   },
+   "bread": {
+    "text": "\"Bread. Two carrots. The blanket.\" She counts on her fingers. \"And my mother's comb, but that came back again. It was lying on the sill in the morning, washed.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "zoo_theo": {
+  "name": "Theo Lenz",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "if": "quest('zoo_gates') == 100",
+    "to": "good"
+   },
+   {
+    "if": "quest('zoo_gates') == 120",
+    "to": "letter"
+   },
+   {
+    "if": "quest('zoo_gates') == 20",
+    "to": "known"
+   },
+   {
+    "if": "quest('zoo_gates') == 10 and hour() >= 22",
+    "to": "caught"
+   },
+   {
+    "if": "quest('zoo_gates') == 10",
+    "to": "asked"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "He is seventeen, and his keeper's coat was made for somebody of forty. He is raking gravel that's been raked.\n\n\"Gate's shut at eight,\" he says. \"I do this one. I always check it twice.\"",
+    "options": [
+     {
+      "text": "Do you ever hear anything at night?",
+      "to": "hear",
+      "any": true
+     },
+     {
+      "text": "Carry on.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hear": {
+    "text": "\"No,\" says Theo Lenz. His ears have gone red. \"Hounds.\"",
+    "options": [
+     {
+      "text": "[Nod.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "asked": {
+    "text": "He goes on raking. He has raked the same metre since you came in.\n\n\"Rats,\" says Theo. \"They take the bread.\"",
+    "options": [
+     {
+      "text": "Rats with bare feet, size thirty-nine.",
+      "to": "feet",
+      "any": true,
+      "skill": [
+       "persuasion",
+       40
+      ],
+      "fail": "nofeet"
+     },
+     {
+      "text": "I'll be here tonight, then. For the rats.",
+      "to": "warn",
+      "any": true
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "nofeet": {
+    "text": "\"*Big* rats,\" he says miserably.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "warn": {
+    "text": "The rake stops. \"Don't,\" says Theo. Then he says, much more quietly: \"Please don't bring a gun.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "feet": {
+    "text": "The rake falls over. He looks to see where Hedwig is.\n\n\"She only comes to the tank,\" he whispers. \"She only *sits*. She'd never let the gate stand open, she's more afraid for them than they are. She's my mother.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "known",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('zoo_gates', 20)"
+    ]
+   },
+   "caught": {
+    "text": "He's standing with his back to the tank and his arms spread out, a boy in a coat that is too big for him. Behind him it is light. It's a soft light, and greenish; it goes in and out a little, as if it breathed.\n\n\"Put it down,\" says Theo. You aren't holding anything. \"Put it *down*.\"\n\n\"Theo,\" says somebody behind him. \"It's all right. Let them look.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "known",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('zoo_gates', 20)"
+    ]
+   },
+   "known": {
+    "text": "\"They sent her away,\" says Theo. \"Two years ago in January. Because of *nightmares*.\" He wipes his nose on a sleeve that is long enough for it. \"She sleeps in the drain under the wall. Nobody comes there. The hounds do, but she says that they've got used to her.\"\n\n\"Are you going to tell Frau Kornblum?\"",
+    "options": [
+     {
+      "text": "I'm going to ask her for an enclosure.",
+      "to": "ask",
+      "any": true
+     },
+     {
+      "text": "She can't stay in a drain.",
+      "to": "drain",
+      "any": true
+     },
+     {
+      "text": "I have to.",
+      "to": "must",
+      "any": true
+     },
+     {
+      "text": "Not yet.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ask": {
+    "text": "He stares at you. You can see him trying to imagine it. You can see that he has tried it before, often, late at night, and that he always got as far as the sign.\n\n\"They'd have to paint it new,\" says Theo Lenz.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "drain": {
+    "text": "\"I *know* she can't.\" It comes out louder than he wanted. \"You talk to her. She says it's quite roomy.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "must": {
+    "text": "He picks up the rake, and puts it against the wall, straight. Then he begins to take things out of his pockets, and to look at them: string, a whistle, a crust. He is packing, you realise.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "good": {
+    "text": "\"She does the *lamps*,\" says Theo. \"She's got a ladder. All the little ones sit at the bars and wait for her to come round, and she lets them say which one is next.\"\n\nThe coat still doesn't fit. But he has rolled the sleeves up.",
+    "options": [
+     {
+      "text": "[Good.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "letter": {
+    "text": "\"She wrote,\" says Theo. He has the letter inside his coat, and he doesn't show it to you, he only puts his hand on it. \"There's a place up north where half of them do it. Glow. They've got a *choir*.\" He picks up the rake. \"In spring I'm allowed to go and see her. Ottilie's given me the boots.\"",
+    "options": [
+     {
+      "text": "[Good.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "zoo_irmgard": {
+  "name": "Irmgard Lenz",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "quest('zoo_gates') == 100",
+    "to": "good"
+   },
+   {
+    "if": "flag('zoo_irm_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "She's sitting on an upturned pail, with a blanket round her, and bare feet. Where other people have blue veins in their wrists she has something like the hands of an alarm clock. It goes up her neck, and behind her ear, as fine as a fern.\n\n\"I know,\" says Irmgard Lenz. \"One gets used to it. I used to have to hunt for the matches.\"",
+    "options": [
+     {
+      "text": "You're hungry.",
+      "to": "hungry",
+      "any": true
+     },
+     {
+      "text": "What about the hounds?",
+      "to": "hounds",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('zoo_irm_met')",
+     "only(quest('zoo_gates') < 20, \"quest_set('zoo_gates', 20)\")"
+    ]
+   },
+   "hungry": {
+    "text": "\"He brings me bread,\" she says. \"He thinks that I come for the bread.\" She looks over to where a boy's coat is standing in the dark and pretending to keep watch. \"I let him think so. At that age one likes to be *useful*.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hounds": {
+    "text": "\"They sniff at me and go away. I expect I look like something that has gone off.\" She laughs, and it gets lighter for a moment; you can read the writing on the pail. \"The Director used to come and lie down in front of the drain. In the winter. I never knew if it was for me or for the warmth.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": "\"I only sit here,\" says Irmgard Lenz. \"You needn't tell anybody anything. I'll be gone before it's light; I mean, before it's *otherwise* light.\"",
+    "options": [
+     {
+      "text": "I'm going to ask the council to take you back.",
+      "to": "council",
+      "any": true
+     },
+     {
+      "text": "There are places where people like you live openly. I can get you there.",
+      "to": "north",
+      "any": true,
+      "skill": [
+       "survival",
+       35
+      ],
+      "fail": "nonorth"
+     },
+     {
+      "text": "[Give her sixty tokens and a strip of anti-rad.] For the road north.",
+      "to": "gonorth",
+      "any": true,
+      "if": "has_item('antirad') and flag('zoo_irm_north')",
+      "cost": 60,
+      "do": [
+       "take('antirad', 1)"
+      ]
+     },
+     {
+      "text": "Good night.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "council": {
+    "text": "The light goes down, until there is hardly any.\n\n\"Don't,\" she says. \"Magda would have to say no. I've known her for forty years. I went so that she wouldn't have to *say* it.\" She pulls the blanket round her. \"If you can find a way in which she doesn't have to say it, then. Yes. Then I should like to sleep in a bed.\"",
+    "options": [
+     {
+      "text": "[Nod.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "north": {
+    "text": "You tell her about the north: the people in the marshes and the forest who have stopped counting fingers. She listens with her head on one side.\n\n\"A *choir*,\" says Irmgard. \"And nobody puts their hand over the children's eyes?\" She looks across at the coat. \"He'd stay here. He's going to be a good keeper. I should have to write.\"\n\nShe counts on her fingers what one would need, and they light up one after the other. Sixty tokens for the ferries. Something against the rays; for the ones who aren't used to them, if they let her ride with them.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('zoo_irm_north')"
+    ]
+   },
+   "nonorth": {
+    "text": "\"North's big,\" says Irmgard Lenz kindly.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "gonorth": {
+    "text": "She doesn't thank you. She puts the money away in the blanket, and stands up, and goes over to the coat; and for a while there is only one light there, with two people in it.\n\nThen it goes along the wall, and grows smaller. It stops once. It goes on.\n\n\"She's left the pail,\" says Theo's voice in the dark.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('zoo_gates', 120)"
+    ]
+   },
+   "good": {
+    "text": [
+     {
+      "if": "night()",
+      "text": "She's got a ladder over her shoulder and a can of oil in her hand, and she's wearing shoes. \"I'm *on duty*,\" says Irmgard Lenz, and gets a little lighter."
+     },
+     {
+      "text": "\"I ought to be asleep,\" says Irmgard. \"But I like lying there and hearing them all get up.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Good night.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "zoo_nele": {
+  "name": "Nele Kornblum",
+  "portrait": "",
+  "start": [
+   {
+    "if": "quest_done('zoo_sign')",
+    "to": "done"
+   },
+   {
+    "if": "flag('zoo_nele_met')",
+    "to": "again"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A girl with green paint up to her elbows sits on a tin, in front of a board. She looks at you. It takes a good long time, she starts at the boots.\n\n\"I'm nine,\" says the girl. \"I write the signs. You haven't got one.\"",
+    "options": [
+     {
+      "text": "Do I need one?",
+      "to": "need",
+      "any": true
+     },
+     {
+      "text": "[Show her your hands.]",
+      "to": "need",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('zoo_nele_met')"
+    ]
+   },
+   "need": {
+    "text": "\"Otherwise nobody knows what you *are*,\" says Nele Kornblum. She has taken out a pencil and licked it. \"It's only four questions. You've got to say the truth. If you don't, I'll notice and then I'll write *that*.\"",
+    "options": [
+     {
+      "text": "Ask.",
+      "to": "q1",
+      "any": true,
+      "do": [
+       "quest_set('zoo_sign', 10)"
+      ]
+     },
+     {
+      "text": "Another time.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "again": {
+    "text": "\"You still haven't got a sign,\" says Nele.",
+    "options": [
+     {
+      "text": "Ask me.",
+      "to": "q1",
+      "any": true,
+      "do": [
+       "quest_set('zoo_sign', 10)"
+      ]
+     },
+     {
+      "text": "Another time.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "q1": {
+    "text": "\"What does it eat?\"",
+    "options": [
+     {
+      "text": "Whatever's in the tin.",
+      "to": "q2",
+      "any": true,
+      "do": [
+       "set_flag('zoo_e1')"
+      ]
+     },
+     {
+      "text": "What it can shoot.",
+      "to": "q2",
+      "any": true,
+      "do": [
+       "set_flag('zoo_e2')"
+      ]
+     },
+     {
+      "text": "What people give it.",
+      "to": "q2",
+      "any": true,
+      "do": [
+       "set_flag('zoo_e3')"
+      ]
+     }
+    ]
+   },
+   "q2": {
+    "text": "She writes. She has her tongue between her teeth. \"Where does it sleep?\"",
+    "options": [
+     {
+      "text": "Somewhere with its back to a wall.",
+      "to": "q3",
+      "any": true,
+      "do": [
+       "set_flag('zoo_s1')"
+      ]
+     },
+     {
+      "text": "It doesn't, much.",
+      "to": "q3",
+      "any": true,
+      "do": [
+       "set_flag('zoo_s2')"
+      ]
+     },
+     {
+      "text": "Under KUDU.",
+      "to": "q3",
+      "any": true,
+      "do": [
+       "set_flag('zoo_s3')"
+      ]
+     }
+    ]
+   },
+   "q3": {
+    "text": "\"Does it bite?\"",
+    "options": [
+     {
+      "text": "Only back.",
+      "to": "q4",
+      "any": true,
+      "do": [
+       "set_flag('zoo_b1')"
+      ]
+     },
+     {
+      "text": "Yes.",
+      "to": "q4",
+      "any": true,
+      "do": [
+       "set_flag('zoo_b2')"
+      ]
+     },
+     {
+      "text": "It has tried to give it up.",
+      "to": "q4",
+      "any": true,
+      "do": [
+       "set_flag('zoo_b3')"
+      ]
+     }
+    ]
+   },
+   "q4": {
+    "text": "This one she doesn't read from her paper.\n\n\"Is there another one like it?\"",
+    "options": [
+     {
+      "text": "Not that I know of.",
+      "to": "made",
+      "any": true,
+      "do": [
+       "set_flag('zoo_o1')"
+      ]
+     },
+     {
+      "text": "There are a few of us now.",
+      "to": "made",
+      "any": true,
+      "if": "companions() > 0",
+      "do": [
+       "set_flag('zoo_o2')"
+      ]
+     },
+     {
+      "text": "I'm looking.",
+      "to": "made",
+      "any": true,
+      "do": [
+       "set_flag('zoo_o3')"
+      ]
+     }
+    ]
+   },
+   "made": {
+    "text": "She looks at what she has written. She crosses out one word, and puts it in again.\n\n\"It'll be dry tonight,\" says Nele. \"It goes up at the visitors', on the right, by the gate. You can go and look at it. You can't change it.\" She thinks. \"You can come back when you're different. Then I'll do a new one.\"",
+    "options": [
+     {
+      "text": "Thank you, Nele.",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('zoo_sign', 100)"
+    ]
+   },
+   "done": {
+    "text": [
+     {
+      "if": "flag('zoo_bear_dead')",
+      "text": "She's painting a board white. She doesn't look up. \"That was the Director's,\" says Nele. \"I've got to make it empty.\" It takes three coats, and DIREKTORIN is still showing through."
+     },
+     {
+      "if": "quest('zoo_gates') == 100",
+      "text": "\"Is it spelled luminosa or luminossa?\" says Nele. There is paint on her nose. \"Never mind. She says she likes it with two.\""
+     },
+     {
+      "text": "\"People stop and read it,\" says Nele. \"One woman said: how sad. I said: no, that's just how it *lives*.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Nod.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "zoo_yoursign": {
+  "name": "A new sign",
+  "portrait": "",
+  "start": [
+   {
+    "if": "quest_done('zoo_sign')",
+    "to": "a"
+   },
+   {
+    "to": "empty"
+   }
+  ],
+  "nodes": {
+   "empty": {
+    "text": "A board on a post, freshly planed. There's nothing on it yet.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "a": {
+    "text": [
+     {
+      "if": "flag('zoo_e1')",
+      "text": "**{name}**\n*Homo sapiens (vagans)*\n\nFeeds from tins, standing up."
+     },
+     {
+      "if": "flag('zoo_e2')",
+      "text": "**{name}**\n*Homo sapiens (vagans)*\n\nHunts. Carries the rest about with it, and does not like to be asked what it is."
+     },
+     {
+      "text": "**{name}**\n*Homo sapiens (vagans)*\n\nEats what it is given. Says thank you."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Read on.]",
+      "to": "b",
+      "any": true
+     }
+    ]
+   },
+   "b": {
+    "text": [
+     {
+      "if": "flag('zoo_s1')",
+      "text": "Sleeps with its back to a wall. If there is no wall, it does not sleep."
+     },
+     {
+      "if": "flag('zoo_s2')",
+      "text": "Is awake when you think that it is asleep. Do not test this."
+     },
+     {
+      "text": "Sleeps under KUDU. Hedwig says: no snoring."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Read on.]",
+      "to": "c",
+      "any": true
+     }
+    ]
+   },
+   "c": {
+    "text": [
+     {
+      "if": "flag('zoo_b1')",
+      "text": "Bites back."
+     },
+     {
+      "if": "flag('zoo_b2')",
+      "text": "Bites. *It said so itself, so it is polite.*"
+     },
+     {
+      "text": "Used to bite. Is trying to stop. Please help it by not being stupid."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Read on.]",
+      "to": "d",
+      "any": true
+     }
+    ]
+   },
+   "d": {
+    "text": [
+     {
+      "if": "flag('zoo_o1')",
+      "text": "One specimen. There is not another one.\n\n*If you meet it, stand still for a bit, so that it gets used to you.*"
+     },
+     {
+      "if": "flag('zoo_o2')",
+      "text": "Was alone. Now lives in a small herd.\n\n*You can tell by how it turns round to see if they are all there.*"
+     },
+     {
+      "text": "One specimen. Is looking for the others.\n\n*If you are one, say so.*"
+     }
+    ],
+    "options": [
+     {
+      "text": "[Stand there for a bit.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "zoo_ansgar": {
+  "name": "Ansgar Vogt",
+  "portrait": "m_old",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "hour() >= 9 and hour() < 13",
+      "text": "\"Ssh,\" says the old man in the aviary. \"We're doing the nightingale.\" A dozen children, with their hands behind their backs, are whistling something very difficult and nearly all of it right."
+     },
+     {
+      "text": "The old man stands under the biggest birdcage in the country with his head thrown back. There isn't a bird in it. There are fourteen kinds of leaves."
+     }
+    ],
+    "options": [
+     {
+      "text": "What are you waiting for?",
+      "to": "wait",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "You teach them to whistle?",
+      "to": "teach",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "What is in the book?",
+      "to": "book",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Good luck.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "\"The door is open,\" says Ansgar Vogt. \"Up there. See the gap? My great-grandmother sawed it out on the first day so that they could get away. Four hundred and eleven birds.\" He hasn't taken his eyes off it. \"One always leaves it open. They know the way.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "teach": {
+    "text": "\"Lark, blackbird, nightingale, wren. My father taught me, and he had it from his.\" He holds up a finger: behind him a little boy has got hold of a phrase and is running away with it. \"Not one of us has ever heard the real one. It may be that we've been singing wrong for a hundred and twenty years.\"\n\n\"But if one *does* come back,\" says Ansgar Vogt, \"somebody ought to be able to say good morning.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "book": {
+    "text": "He shows you. *Birds seen in the Sage Zoo.* It begins in 2073, on a Sunday, with four hundred and eleven. Then there is one in 2102; and then two, and a question mark. There are nine more pages with the columns already ruled.\n\n\"Crows I don't enter,\" he says. \"Crows never left. That isn't coming *back*.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "zoo_jakob": {
+  "name": "Jakob Kornblum",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "(hour() >= 20 or hour() < 5)",
+      "text": "\"Warm, isn't it?\" says Jakob Kornblum. \"Everybody finds they have something to borrow from us, of an evening.\""
+     },
+     {
+      "text": "\"Mind the beans.\" He has soil up to his elbows, and a tomato in each hand, and he weighs the one against the other as if they'd had a quarrel. \"My grandmother grew bananas in here. I've told the plants. They don't believe me.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "How do you heat it?",
+      "to": "heat",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Your sign says omnivorous.",
+      "to": "sign",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Mind the beans.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "heat": {
+    "text": "\"Dung,\" says Jakob, and waits to see what your face will do. \"Out there on the paths, every morning, a barrow full. They come in the night and look at us, and that's what they leave for the ticket.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "sign": {
+    "text": "\"My daughter wrote it.\" He's proud, and he is trying not to be. \"Under *diet* she'd put: 'everything, if Mama isn't looking'. We had that taken out. It went to the council.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "zoo_lise": {
+  "name": "Lise Kornblum",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "hour() < 11",
+      "text": "\"Onion cake,\" says Lise Kornblum. \"It's not ready. It's never ready when people *stand* there.\""
+     },
+     {
+      "text": "\"Onion cake, tomato, bean soup,\" says Lise Kornblum. \"If you want to eat it here, you eat it *in there*.\" She points with the ladle. \"Out on the path you are not a guest, you're a feeding.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "What do you have?",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter()"
+      ]
+     },
+     {
+      "text": "Smells good.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "zoo_erna": {
+  "name": "Erna Kornblum",
+  "portrait": "f_old",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "She is shelling beans and doesn't need her eyes for it. \"I was born in with the gibbons,\" she says. \"The roof fell in, in '40. We moved over here. My mother cried. She said that one would never get used to all that *space*.\"",
+    "options": [
+     {
+      "text": "[Let her shell.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "zoo_samira": {
+  "name": "Samira Adler",
+  "portrait": "f_merchant",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "hour() >= 18",
+      "text": "\"Ten minutes, then I pack up,\" says Samira. \"I packed up late *once*.\" She pulls up her trouser leg, and you agree that once is enough."
+     },
+     {
+      "text": "\"Everything you need outside, and a good price for everything you don't need in here,\" says Samira Adler. She has her stall right in front of the elephant, and hangs the saucepans on the railing."
+     }
+    ],
+    "options": [
+     {
+      "text": "Let me see.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter()"
+      ]
+     },
+     {
+      "text": "Who was the elephant?",
+      "to": "mara",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Not now.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "mara": {
+    "text": "\"Mara. She could count up to seven. When the bombs came she was the last who would leave; she went round all the gates and *tried* them.\" Samira pats the bronze knee, and it's worn quite bright. \"You touch her when you go away. I don't believe in it. I've never not done it, either.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "zoo_elephant": {
+  "name": "Mara",
+  "portrait": "",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "An elephant, larger than life, in bronze. One knee is as bright as gold, because everybody touches it who goes away.\n\n*MARA. 2031 to 2073. She never forgot anybody.*",
+    "options": [
+     {
+      "text": "[Mara Voss is looking at the plate.]",
+      "to": "voss",
+      "any": true,
+      "if": "companion('mara_voss')",
+      "once": true
+     },
+     {
+      "text": "[Touch the knee.]",
+      "to": "touch",
+      "any": true
+     },
+     {
+      "text": "[Go on.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "voss": {
+    "text": "\"Hm,\" says Mara Voss. She reads it again. \"Good name.\"\n\nA little later, when she thinks that you aren't looking, she goes back and puts her hand on the knee.",
+    "options": [
+     {
+      "text": "[Say nothing.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('zoo_mara_knee')"
+    ]
+   },
+   "touch": {
+    "text": "It is warm from the sun, or from the one before you.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "zoo_ruben": {
+  "name": "Ruben Haas",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "(hour() >= 20 or hour() < 5)",
+      "text": "\"They come and drink on the other side,\" says Ruben quietly. \"If you don't put a light on, they don't mind. It's the same water.\""
+     },
+     {
+      "text": "A man with a rod sits on the edge of the lagoon, where it says DO NOT CLIMB ON THE ROCKS. \"Carp,\" says Ruben Haas. \"Two heads, mostly. You only pay for the one.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Sell me something.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter()"
+      ]
+     },
+     {
+      "text": "What else lives in there?",
+      "to": "else",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Good catch.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "else": {
+    "text": "He thinks about how much you can bear. \"There was a hippopotamus,\" says Ruben. \"On the list, from before. Nobody ever let it out; it wasn't *in*, they said, when they looked.\" He draws the line in a little way. \"They get to be fifty or so. So it can't be.\"\n\nOut in the middle of the lagoon a bubble comes up, about as big as a plate.",
+    "options": [
+     {
+      "text": "[Look at the water for a bit.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "zoo_petra": {
+  "name": "Petra Haas",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "She guts the carp so fast that it looks as if it were being undressed. \"On the sign it says we mate for life,\" says Petra Haas. \"I said to the child, write *so far*.\"",
+    "options": [
+     {
+      "text": "[Nod.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "zoo_brother": {
+  "name": "One of the Sedlmayrs",
+  "portrait": "m_soldier",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "(hour() >= 20 or hour() < 5)",
+      "text": "\"Two by the lagoon,\" says the brother. \"Three,\" says the other one from the next platform. They have been counting for thirty years, and have never yet come to the same number."
+     },
+     {
+      "text": "\"I watch the north side,\" says the brother with the field glasses. \"He watches the south side. That way we needn't look at each other.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Which of you is the elder?",
+      "to": "elder",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Have you ammunition to sell?",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter()"
+      ]
+     },
+     {
+      "text": "[Leave them to it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "elder": {
+    "text": "\"Me,\" they both say, from two platforms, without turning round.",
+    "options": [
+     {
+      "text": "[Ah.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "zoo_oswin": {
+  "name": "Oswin",
+  "portrait": "m_old",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "quest('zoo_gates') == 100",
+      "text": "\"I've retired,\" says Oswin. He sits on the keepers' bench with his legs straight out in front of him. \"She does in one hour what I did in three. And she *sings* while she does it.\""
+     },
+     {
+      "if": "(hour() >= 20 or hour() < 5)",
+      "text": "\"Forty-two lamps,\" says Oswin. \"I do them at seven, and by the last one it's ten to eight, and I've got to walk like a young man.\""
+     },
+     {
+      "text": "\"Forty-two lamps. Forty-two wicks.\" He is trimming one. \"They lean, those on the west side. They've been leaning since I was a boy. I've begun to lean as well, and now they look straight.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Don't you ever get caught outside?",
+      "to": "out",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "Good light to you.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "out": {
+    "text": "\"Once or twice. Then I stand still, and hold up the lamp. And there she'd be.\" He holds up a hand at the height of a door. \"The Director. She'd look at me, and walk along beside me as far as the gate. She's got a *stable* gait,\" says Oswin. \"Lately I walk faster.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "zoo_folk": {
+  "name": "Resident",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "(hour() >= 20 or hour() < 5)",
+      "text": "\"In here,\" they say. \"Come in to the bars. If you stand in the light, they think that you're the *exhibit*.\""
+     },
+     {
+      "if": "flag('zoo_bear_dead')",
+      "text": "They look at your gun and not at you. \"We had sixteen quiet years,\" they say."
+     },
+     {
+      "if": "flag('zoo_bear_well')",
+      "text": "\"She came by at ten,\" they say. \"She stopped, and looked in. My youngest held up his spoon to her. She *nodded*. I know that bears don't nod.\""
+     },
+     {
+      "if": "chance(33)",
+      "text": "\"My cousin moved to Dreistrom,\" they say. \"Into a house. With a *door*. He can't sleep. He says, you don't see what's outside.\""
+     },
+     {
+      "if": "chance(50)",
+      "text": "\"You get people from the towns, and they stand on the path and say: you poor things. Behind bars.\" They shrug. \"And then it gets to half past seven.\""
+     },
+     {
+      "text": "\"Have you read our sign?\" they ask. \"It says 'usually friendly'. Since then I've had to be *careful*.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Nod.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "zoo_pupil": {
+  "name": "Pupil",
+  "portrait": "",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "chance(50)",
+      "text": "The child whistles something at you: three notes up, one down, a rattle. Then it waits.\n\n\"That was the *redstart*,\" it says severely, when you don't answer."
+     },
+     {
+      "text": "\"Do you know how a cuckoo goes?\" asks the child. You tell it. It gives you a look of great pity."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Whistle.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "zoo_guest": {
+  "name": "Visitor",
+  "portrait": "m_merchant",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "(hour() >= 20 or hour() < 5)",
+      "text": "The traveller has the blanket up to the eyes. \"One of them's *sitting* out there,\" the traveller says through it. \"It's just sitting. It's watching me like a play.\""
+     },
+     {
+      "text": "\"I'm from Weinsberg,\" says the traveller. \"I only wanted to stay for one night. That was in March. I'm under OKAPI. You don't know what it's like, in March one isn't *anybody*, and then there's a little plate over one's bed.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Nod.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "zoo_trav": {
+  "name": "Carter",
+  "portrait": "m_merchant",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "(hour() >= 20 or hour() < 5)",
+      "text": "\"The fire's big enough,\" says the carter. He says it to the other one. He has said it several times."
+     },
+     {
+      "text": "\"We don't go in there,\" says the carter. \"They're decent people. But I had an uncle who went in to sell nails, and he's got a *sign* now.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Nod.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ }
+}

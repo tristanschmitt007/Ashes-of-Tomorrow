@@ -1,0 +1,780 @@
+{
+ "mn_prill": {
+  "name": "Kuno Prill",
+  "sprite": "tp_merchant",
+  "tint": "#c2b08a",
+  "portrait": "m_merchant",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "trading": 70,
+   "pistols": 50
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "mn_prill",
+  "desc": "Small, square, a pencil over each ear. He has been valuing this street for nine years and has got as far as the fourth floor.",
+  "barks": [
+   "Carry the three.",
+   "Nobody runs on the avenue!",
+   "Doors, twelve. Door handles, twenty-four."
+  ],
+  "faction": "scrap_kings"
+ },
+ "mn_dora": {
+  "name": "Dora Sack",
+  "sprite": "tp_villager_f",
+  "tint": "#c9a884",
+  "portrait": "f_merchant",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "mn_dora",
+  "desc": "Cook, storekeeper, and the only person on Deck Zero who can be heard from the street.",
+  "barks": [
+   "Soup!",
+   "Bowls come *back*.",
+   "Who's had my hub cap?"
+  ],
+  "barter": {
+   "stock": "mn_stock",
+   "money": [
+    110,
+    190
+   ],
+   "markup": 1.3,
+   "buys": "all",
+   "restock_days": 3
+  }
+ },
+ "mn_ewald": {
+  "name": "Ewald Wachs",
+  "sprite": "tp_villager_m",
+  "tint": "#a79a86",
+  "portrait": "m_old",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "mn_ewald",
+  "desc": "The best electrician between the rivers, until the spring. His left arm goes up as far as his belt.",
+  "barks": [
+   "This way, sir.",
+   "Mind the step."
+  ]
+ },
+ "mn_guard": {
+  "name": "Deck Zero guard",
+  "sprite": "tp_raider",
+  "tint": "#b4a78f",
+  "portrait": "m_raider",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 50,
+   "melee": 40
+  },
+  "eq": {
+   "weapon": "rifle_hunting"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    6
+   ]
+  ],
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "mn_guard",
+  "desc": "A coat of car mats, a rifle, and very quiet shoes.",
+  "barks": [
+   "Walk, don't run.",
+   "They're early. No. I'm late."
+  ]
+ },
+ "mn_digger": {
+  "name": "Salvager",
+  "sprite": "tp_villager_m",
+  "tint": "#a99c88",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "mn_folk",
+  "desc": "Dust to the eyebrows. He has carried a great many doors.",
+  "barks": [
+   "Copper on the left, lead on the right.",
+   "Fourth floor. Still the fourth floor.",
+   "I said sorry to one this morning. He said don't mention it."
+  ]
+ },
+ "mn_digwoman": {
+  "name": "Salvager",
+  "sprite": "tp_villager_f",
+  "tint": "#a7988a",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "mn_folk",
+  "desc": "A crowbar through her belt, and felt soles on her boots.",
+  "barks": [
+   "Felt soles. Everybody gets felt soles.",
+   "You can look at them. They don't mind. It's you that minds."
+  ]
+ },
+ "mn_tick": {
+  "name": "Tick",
+  "sprite": "tp_villager_m",
+  "tint": "#c8b79a",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "mn_tick",
+  "desc": "Ten years old, one pencil, and the only clock in the quarter that goes.",
+  "barks": [
+   "Fifty-eight. Fifty-nine.",
+   "Seventeen past. I mean *really* past."
+  ],
+  "scale": 0.74
+ },
+ "mn_asch": {
+  "name": "Friederun Asch",
+  "sprite": "tp_scientist",
+  "tint": "#d8d2c0",
+  "portrait": "f_scientist",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "mn_asch",
+  "desc": "Of the Archive. Two pairs of spectacles, ink to the elbows, and four hundred friends who do not know her.",
+  "barks": [
+   "Two hundred and seven is limping.",
+   "Ssh. Listen. They're *humming*."
+  ],
+  "faction": "archive"
+ },
+ "mn_mila": {
+  "name": "Mila",
+  "sprite": "tp_villager_f",
+  "tint": "#b9b2a4",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "mn_mila",
+  "desc": "Nineteen, in her little brother's coat. She sits very straight.",
+  "barks": [
+   "He threw it past. It's all right. The pigeons had it.",
+   "I've been called. No. I haven't."
+  ],
+  "on_death": [
+   "only(quest('mn_visitor') > 0 and quest('mn_visitor') < 100, \"quest_set('mn_visitor', 130)\")"
+  ]
+ },
+ "mn_agathe": {
+  "name": "Agathe Lindner",
+  "sprite": "tp_villager_f",
+  "tint": "#b7a59c",
+  "portrait": "f_old",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "mn_agathe",
+  "desc": "Seventy-one. Apron, good shoes, and one eye always on the clock.",
+  "barks": [
+   "He'll have been held up.",
+   "Potatoes, then.",
+   "I do wish they'd mend that clock."
+  ]
+ },
+ "mn_clerk": {
+  "name": "Office Hollow",
+  "sprite": "tp_hollow",
+  "portrait": "hollow",
+  "level": 3,
+  "hp_max": 22,
+  "ap_max": 5,
+  "ac_base": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 3,
+   "END": 5,
+   "CHA": 1,
+   "INT": 1,
+   "AGI": 4,
+   "WIL": 1
+  },
+  "skills": {
+   "unarmed": 50
+  },
+  "natural": {
+   "name": "Grasping hands",
+   "dmg": [
+    2,
+    6
+   ],
+   "ap": 3,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "swing"
+  },
+  "mods": {
+   "sight": -8
+  },
+  "flags": [
+   "fearless"
+  ],
+  "team": "mn_office",
+  "xp": 25,
+  "tags": [
+   "human",
+   "hollow"
+  ],
+  "sfx": {
+   "hurt": "hollow_moan",
+   "die": "hollow_moan"
+  },
+  "barks": [
+   {
+    "if": "(hour() >= 17 and hour() < 19.5)",
+    "text": "...is this the end of the queue..."
+   },
+   {
+    "if": "(hour() >= 17 and hour() < 19.5)",
+    "text": "...won't be long now..."
+   },
+   {
+    "if": "hour() >= 12 and hour() < 13",
+    "text": "...turned out nice again..."
+   },
+   {
+    "if": "hour() < 9",
+    "text": "...morning..."
+   },
+   "...after you...",
+   "...third floor...",
+   "...I'll put it in writing...",
+   "...going up..."
+  ],
+  "desc": "What the years have left of a suit is a waistband, and one cuff. The collar is gone, but he still holds his head as if it were there.",
+  "tint": "#dcd6cb",
+  "ai": "civilian",
+  "dialogue": "mn_office"
+ },
+ "mn_clerk_f": {
+  "name": "Office Hollow",
+  "sprite": "tp_hollow",
+  "portrait": "hollow",
+  "level": 3,
+  "hp_max": 22,
+  "ap_max": 5,
+  "ac_base": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 3,
+   "END": 5,
+   "CHA": 1,
+   "INT": 1,
+   "AGI": 4,
+   "WIL": 1
+  },
+  "skills": {
+   "unarmed": 50
+  },
+  "natural": {
+   "name": "Grasping hands",
+   "dmg": [
+    2,
+    6
+   ],
+   "ap": 3,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "swing"
+  },
+  "mods": {
+   "sight": -8
+  },
+  "flags": [
+   "fearless"
+  ],
+  "team": "mn_office",
+  "xp": 25,
+  "tags": [
+   "human",
+   "hollow"
+  ],
+  "sfx": {
+   "hurt": "hollow_moan",
+   "die": "hollow_moan"
+  },
+  "barks": [
+   {
+    "if": "(hour() >= 17 and hour() < 19.5)",
+    "text": "...you were before me, I think..."
+   },
+   {
+    "if": "hour() >= 12 and hour() < 13",
+    "text": "...I really shouldn't..."
+   },
+   "...please hold the line...",
+   "...he's in a meeting...",
+   "...morning..."
+  ],
+  "desc": "Eleven hairpins, and no hair. She walks a little on her toes: the shoes had heels.",
+  "tint": "#d6c8c0",
+  "ai": "civilian",
+  "dialogue": "mn_office"
+ },
+ "mn_ernst": {
+  "name": "Ernst Lindner",
+  "sprite": "tp_hollow",
+  "portrait": "hollow",
+  "level": 3,
+  "hp_max": 22,
+  "ap_max": 5,
+  "ac_base": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 3,
+   "END": 5,
+   "CHA": 1,
+   "INT": 1,
+   "AGI": 4,
+   "WIL": 1
+  },
+  "skills": {
+   "unarmed": 50
+  },
+  "natural": {
+   "name": "Grasping hands",
+   "dmg": [
+    2,
+    6
+   ],
+   "ap": 3,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "swing"
+  },
+  "mods": {
+   "sight": -8
+  },
+  "flags": [
+   "fearless"
+  ],
+  "team": "mn_office",
+  "xp": 25,
+  "tags": [
+   "human",
+   "hollow"
+  ],
+  "sfx": {
+   "hurt": "hollow_moan",
+   "die": "hollow_moan"
+  },
+  "barks": [
+   "...I said six...",
+   "...Lindner, Claims...",
+   "...I'll look into it personally..."
+  ],
+  "desc": "The leather handle of a briefcase, and a man on the end of it. Every few minutes he looks at the wrist of his left hand, where there is no watch.",
+  "tint": "#e2ddd0",
+  "ai": "civilian",
+  "dialogue": "mn_ernst",
+  "inv": [
+   [
+    "mn_handle",
+    1
+   ]
+  ]
+ },
+ "mn_commissionaire": {
+  "name": "The Commissionaire",
+  "sprite": "tp_hollow",
+  "portrait": "hollow",
+  "level": 7,
+  "hp_max": 120,
+  "ap_max": 8,
+  "ac_base": 12,
+  "scale": 1.3,
+  "tint": "#b9bdc9",
+  "attrs": {
+   "STR": 10,
+   "PER": 6,
+   "END": 10,
+   "CHA": 1,
+   "INT": 1,
+   "AGI": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 78
+  },
+  "natural": {
+   "name": "By the elbow",
+   "dmg": [
+    8,
+    17
+   ],
+   "ap": 4,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "swing"
+  },
+  "mods": {},
+  "flags": [
+   "fearless"
+  ],
+  "team": "mn_door",
+  "xp": 380,
+  "tags": [
+   "human",
+   "hollow"
+  ],
+  "sfx": {
+   "hurt": "hollow_moan",
+   "die": "hollow_moan"
+  },
+  "barks": [
+   "...have you an appointment...",
+   "...this way, sir...",
+   "...mind the step...",
+   "...you will be called..."
+  ],
+  "desc": "A head taller than anybody else, with a peaked cap and two rows of buttons. Somebody polishes them. There is nobody here but him.",
+  "ai": "guard",
+  "dialogue": "mn_commissionaire",
+  "inv": [
+   [
+    "val_silver",
+    1
+   ],
+   [
+    "coin",
+    [
+     20,
+     40
+    ]
+   ]
+  ],
+  "on_death": [
+   "only(quest('mn_visitor') < 100 and alive('mn_mila'), \"quest_set('mn_visitor', 120)\")"
+  ]
+ },
+ "mn_absent": {
+  "name": "Absentee",
+  "sprite": "tp_hollow",
+  "portrait": "hollow",
+  "level": 4,
+  "hp_max": 26,
+  "ap_max": 5,
+  "ac_base": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 3,
+   "END": 5,
+   "CHA": 1,
+   "INT": 1,
+   "AGI": 4,
+   "WIL": 1
+  },
+  "skills": {
+   "unarmed": 50
+  },
+  "natural": {
+   "name": "Grasping hands",
+   "dmg": [
+    4,
+    9
+   ],
+   "ap": 3,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "swing"
+  },
+  "mods": {
+   "sight": -5
+  },
+  "flags": [
+   "fearless"
+  ],
+  "team": "hollows",
+  "xp": 60,
+  "tags": [
+   "human",
+   "hollow"
+  ],
+  "sfx": {
+   "hurt": "hollow_moan",
+   "die": "hollow_moan"
+  },
+  "loot": "e2_hollow",
+  "barks": [
+   "...not feeling at all well...",
+   "...I did ring...",
+   "...who are you... who let you in..."
+  ],
+  "desc": "One of those who were ill that week. Nobody ever told it to come back to work, or to stop.",
+  "tint": "#aab0a0",
+  "ai": "melee"
+ },
+ "mn_absent_big": {
+  "name": "Absentee",
+  "sprite": "tp_hollow",
+  "portrait": "hollow",
+  "level": 5,
+  "hp_max": 40,
+  "ap_max": 6,
+  "ac_base": 5,
+  "scale": 1.08,
+  "tint": "#9fa896",
+  "attrs": {
+   "STR": 7,
+   "PER": 3,
+   "END": 6,
+   "CHA": 1,
+   "INT": 1,
+   "AGI": 5,
+   "WIL": 1
+  },
+  "skills": {
+   "unarmed": 58
+  },
+  "natural": {
+   "name": "Heavy hands",
+   "dmg": [
+    5,
+    12
+   ],
+   "ap": 4,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "swing"
+  },
+  "mods": {
+   "sight": -5
+  },
+  "flags": [
+   "fearless"
+  ],
+  "team": "hollows",
+  "xp": 95,
+  "tags": [
+   "human",
+   "hollow"
+  ],
+  "sfx": {
+   "hurt": "hollow_moan",
+   "die": "hollow_moan"
+  },
+  "loot": "e2_hollow",
+  "barks": [
+   "...I left word with the girl...",
+   "...a doctor's note..."
+  ],
+  "desc": "Head of department, by the size of it. It has the bedclothes round its neck like a toga.",
+  "ai": "melee"
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "zoo_forceps": {
+  "name": "Horse Forceps",
+  "type": "quest",
+  "icon": "t_wrench",
+  "weight": 1.5,
+  "value": 0,
+  "desc": "As long as a forearm, nickel-plated, boiled. Stamped on the hinge: E. FALK, VET. SURG."
+ },
+ "zoo_tooth": {
+  "name": "The Director's Tooth",
+  "type": "misc",
+  "icon": "misc",
+  "weight": 0.3,
+  "value": 90,
+  "desc": "As long as a middle finger, and brown down to the root. It is surprisingly heavy. So was what it did."
+ },
+ "zoo_tape": {
+  "name": "Audio Guide, Tape 7",
+  "type": "quest",
+  "icon": "misc",
+  "weight": 0.6,
+  "value": 0,
+  "desc": "SAGE ZOO. 7: BEARS. A woman's voice, two minutes about berries; and then something takes a deep breath."
+ },
+ "zoo_opinion": {
+  "name": "Three Lines from Dr. Falk",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "\"Forma luminosa. Not infectious, not dangerous, not anybody's business. One might as well catch red hair. E. Falk.\""
+ }
+}

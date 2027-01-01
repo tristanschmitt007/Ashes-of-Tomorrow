@@ -1,0 +1,217 @@
+{
+ "mn_six": {
+  "name": "He Said Six",
+  "cat": "side",
+  "giver": "Agathe Lindner",
+  "loc": "meridian_quarter",
+  "pay": "potatoes, and a bed",
+  "desc": "On the fifth of November 2073 Ernst Lindner left a card for his wife: home at six. In the house on Lindenstrasse the table has been laid for him every evening since.",
+  "stages": {
+   "10": {
+    "log": "In the Meridian Quarter in Berlin lives Agathe Lindner, who lays the table for her grandmother's grandfather. He said that he would be home at six. He is a Hollow now, and he still goes to work: out of the subway at twenty to eight, into the Vesper Tower at eight, lunch on the plaza at twelve, and from five on in the queue at the cash van. He has the handle of a briefcase in his hand. She would like him to have come home. Once, at six.",
+    "obj": "Find Ernst Lindner: the one with the handle of a briefcase",
+    "mark": [
+     {
+      "actor": "mn_ernst"
+     }
+    ]
+   },
+   "20": {
+    "log": "Ernst Lindner, Claims. He knows that he is late; he keeps looking at his wrist. He cannot leave before the office lets him go, and the office has been dead for a hundred and twenty-four years. Frau Asch on Deck Zero says that a clerk will always obey one thing, a piece of paper with his name on it. There is a typewriter in Personnel. Or else somebody would have to end the queue.",
+    "obj": "Get Ernst Lindner home: a letter from Personnel, or an end to the queue at the van",
+    "xp": 60,
+    "mark": [
+     {
+      "prop": "mn_typewriter"
+     },
+     {
+      "prop": "mn_van"
+     }
+    ]
+   },
+   "30": {
+    "log": "I gave Ernst Lindner his letter. He read it with both hands, and then he went across the plaza, the wrong way, towards Lindenstrasse.",
+    "obj": "Look in at Agathe Lindner's",
+    "xp": 120,
+    "mark": [
+     {
+      "actor": "mn_agathe"
+     }
+    ]
+   },
+   "100": {
+    "log": "He was early. It was not even six. Agathe Lindner says that he has never been early in his life, and she ought to know, she never met him.",
+    "xp": 420,
+    "done": true,
+    "do": [
+     "karma_add(5)",
+     "deed('mercy')",
+     "give('coin', 60)"
+    ]
+   },
+   "110": {
+    "log": "I paid out the wages of November 2073, and there was no more queue. At six o'clock Ernst Lindner wiped his feet. Nobody had sent him. He had said six.",
+    "xp": 560,
+    "done": true,
+    "do": [
+     "karma_add(6)",
+     "deed('mercy')",
+     "give('coin', 60)"
+    ]
+   },
+   "120": {
+    "log": "Ernst Lindner is not going to be late any more. I told Agathe. She has taken the cloth off the table.",
+    "xp": 120,
+    "done": true,
+    "do": [
+     "karma_add(-3)"
+    ]
+   },
+   "130": {
+    "log": "I told Agathe Lindner that he would be a little late. She is keeping it warm.",
+    "xp": 80,
+    "done": true
+   }
+  }
+ },
+ "mn_payday": {
+  "name": "Payday",
+  "cat": "side",
+  "giver": "Kuno Prill",
+  "loc": "meridian_quarter",
+  "pay": "240 tokens",
+  "desc": "Every evening at five the Hollows of the Meridian Quarter queue at a yellow van that has been leaning on a lamp post since 2073. The wages are still in it.",
+  "stages": {
+   "10": {
+    "log": "Kuno Prill of Deck Zero wants the cash box out of the yellow van on the avenue: four hundred wage packets with a silver ten in each. The van is locked. There is a board of keys in the lost property office in Personnel, behind the plaza. From five until half past seven the Hollows stand in front of it, and I would have to push in. The money is theirs, by the way. Prill said so himself.",
+    "obj": "Open the yellow cash van on Meridian Allee",
+    "mark": [
+     {
+      "prop": "mn_van"
+     },
+     {
+      "prop": "mn_keyboard"
+     }
+    ]
+   },
+   "20": {
+    "log": "I have the cash box. Four hundred brown envelopes, in alphabetical order, with thanks. Kuno Prill is waiting for it at his desk. And at five o'clock three dozen other people will be waiting for it at the van.",
+    "obj": "Take the wages to Kuno Prill, or pay them out at the van after five o'clock",
+    "xp": 80,
+    "mark": [
+     {
+      "actor": "mn_prill"
+     },
+     {
+      "prop": "mn_van"
+     }
+    ]
+   },
+   "100": {
+    "log": "I sold four hundred wage packets to Kuno Prill. At five o'clock they queued, and at half past seven they went home.",
+    "xp": 200,
+    "done": true,
+    "do": [
+     "only(flag('mn_more'), \"give('coin', 300)\", \"give('coin', 240)\")",
+     "karma_add(-2)",
+     "rep_add('scrap_kings', 3)"
+    ]
+   },
+   "110": {
+    "log": "Ahlers, Behrens, Lindner, Zoll. I read out the names, and they came, one after the other, and said thank you. It took an hour and ten minutes. They don't queue any more. They go home at ten past five.",
+    "xp": 480,
+    "done": true,
+    "do": [
+     "karma_add(6)",
+     "deed('honour')"
+    ]
+   }
+  }
+ },
+ "mn_visitor": {
+  "name": "Visitors Will Be Called",
+  "cat": "side",
+  "giver": "Tick",
+  "loc": "meridian_quarter",
+  "pay": "an exercise book",
+  "desc": "In front of the Beacon stands a Hollow in a peaked cap who takes visitors by the elbow and asks them to wait. Mila has been waiting for eleven days.",
+  "stages": {
+   "10": {
+    "log": "A boy called Tick counts the minutes on Deck Zero. Eleven days ago his sister Mila went too near the Beacon Tower, and the Commissionaire took her by the elbow and sat her on a bench. Whenever she gets up he brings her back.",
+    "obj": "Talk to Mila on the bench in front of the Beacon Tower",
+    "mark": [
+     {
+      "actor": "mn_mila"
+     }
+    ]
+   },
+   "20": {
+    "log": "Mila has a visitor's slip with IN on it, and no OUT. The Commissionaire is not cruel, he is employed. A visitor with a stamped slip may go; staff may go at five; and if somebody whistles for a taxi, he has to leave his post and stand at the kerb. The stamps were kept in Personnel. Prill has something in a drawer. Or I go for him, which Ewald Wachs did, with one arm less to show for it.",
+    "obj": "Get Mila past the Commissionaire: a stamp, a staff badge after five, a whistle, or by force",
+    "xp": 60,
+    "mark": [
+     {
+      "actor": "mn_commissionaire"
+     },
+     {
+      "prop": "mn_stampdesk"
+     },
+     {
+      "actor": "mn_prill"
+     }
+    ]
+   },
+   "100": {
+    "log": "IN, OUT. The Commissionaire touched his cap. Mila walked as far as the lamp post and then she ran.",
+    "xp": 380,
+    "done": true,
+    "do": [
+     "karma_add(4)",
+     "deed('mercy')",
+     "give('mn_minutes', 1)",
+     "set_flag('mn_mila_free')"
+    ]
+   },
+   "105": {
+    "log": "I showed the Commissionaire the staff badge of a man with a moustache, and he wished Mila a good night. It was after five.",
+    "xp": 400,
+    "done": true,
+    "do": [
+     "karma_add(4)",
+     "deed('mercy')",
+     "give('mn_minutes', 1)",
+     "set_flag('mn_mila_free')"
+    ]
+   },
+   "110": {
+    "log": "I whistled for a taxi. The Commissionaire is standing at the kerb with one hand up. Mila is back on Deck Zero. There are not going to be any taxis.",
+    "xp": 360,
+    "done": true,
+    "do": [
+     "karma_add(3)",
+     "deed('mercy')",
+     "give('mn_minutes', 1)",
+     "set_flag('mn_mila_free')"
+    ]
+   },
+   "120": {
+    "log": "The Commissionaire is dead. Mila stepped over the chain. She said that he had given her his newspaper.",
+    "xp": 320,
+    "done": true,
+    "do": [
+     "karma_add(1)",
+     "give('mn_minutes', 1)",
+     "set_flag('mn_mila_free')"
+    ]
+   },
+   "130": {
+    "log": "Mila is dead. Tick saw it. It was the twelfth minute.",
+    "xp": 0,
+    "done": true,
+    "do": [
+     "karma_add(-4)"
+    ]
+   }
+  }
+ }
+}
