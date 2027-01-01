@@ -136,6 +136,8 @@ func _t_windows() -> void:
 	ok(Inv.category(G.make_item("pack_day")) == "armor", "listed under ARMOUR")
 	w._select(G.player["eq"]["back"])
 	ok(w._action_btns.has("UNEQUIP"), "it can be taken off")
+	gs.close_window()
+	_t_load(gs.map)
 	G.add_companion("mara_voss")
 	var m: Dictionary = G.state["companions"][0]
 	var cap := Rules.carry_cap(m)
@@ -147,3 +149,31 @@ func _t_windows() -> void:
 	gs.window.take_off("back")
 	ok(is_equal_approx(Rules.carry_cap(m), cap) and G.count_item(m, "pack_day") == 1, "and takes it off")
 	gs.close_window()
+
+func _t_load(m: MapView) -> void:
+	print("too much load")
+	var p: Dictionary = G.player
+	var px = m.ext["pathing"]
+	var hx: Vector2i = m.player.hex
+	var full: float = px.pace(m.player, hx)
+	ok(Rules.load_pace(p) == 1.0, "within the limit nothing changes")
+	G.add_item(p, G.make_item("scrap_metal", 1))
+	var kg := float(DB.item("scrap_metal")["weight"])
+	var room := Rules.carry_cap(p) - Rules.inv_weight(p)
+	G.add_item(p, G.make_item("scrap_metal", int(ceil(room / kg)) + 1))
+	var some: float = px.pace(m.player, hx)
+	ok(some < full * 0.78 and some > full * 0.6, "just above it one is slower (%.2f instead of %.2f)" % [some, full])
+	m.combat.active = true
+	ok(px.pace(m.player, hx) >= some / 0.75 - 0.01, "not in a fight")
+	m.combat.active = false
+	G.add_item(p, G.make_item("pack_expedition"))
+	G.equip(p, _find(p, "pack_expedition"))
+	ok(is_equal_approx(px.pace(m.player, hx), full), "a bigger pack helps")
+	G.add_item(p, G.make_item("scrap_metal", int(400.0 / kg)))
+	ok(is_equal_approx(Rules.load_pace(p), 0.45) and px.pace(m.player, hx) > 0.0, "with far too much one still moves")
+	var t0 := Time.get_ticks_usec()
+	for i in 200: px.pace(m.player, hx)
+	var us := (Time.get_ticks_usec() - t0) / 200.0
+	ok(us < 1500.0, "costs %.0f microseconds a frame" % us)
+	G.remove_item(p, "scrap_metal", 100000)
+	ok(is_equal_approx(px.pace(m.player, hx), full), "put down, one runs again")

@@ -1224,3 +1224,6 @@ game (`player.pack0`), also to saves from before. The figure itself does not cha
 Loot: `pool_packs` (lockers, crates, dead civilians, caches), `pool_packs_mil`, `pool_packs_trade` (shops) in
 `data/loot/backpacks.json`; the general stores in Kreuzweg, Halden and at the Last Litre always have one. Icons:
 `tools/art_backpacks.py`, in the look of the pack on the man's back. Test: `tests/t_backpacks.gd`.
+
+**Too much load:** `Rules.load_pace` slows the player on foot (`pathing.gd`, `pace()`): 75% of the speed just above the limit, down
+to 45% from half as much again. Not in a fight, where steps cost the same action points. On the world map it is 60% (`Travel.walk_kmh`).

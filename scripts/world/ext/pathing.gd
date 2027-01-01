@@ -60,6 +60,7 @@ var _nprops := -1
 var _doors: Array = []                 # runtime props that are doors
 var _at_target := false
 var _now := 0.0
+var _heavy := false                     # the player carries too much
 var _flip := false                     # this move uses the other gait (Shift+click)
 var _hold := false                     # left button held after a ground click: keep following the cursor
 var _hold_t := 0.0
@@ -396,15 +397,24 @@ func _swap(a, o, nb: Vector2i) -> void:
 		_displaced[o] = _now + 2.5
 
 func pace(a, nb: Vector2i) -> float:
-	## Speed factor of the step onto `nb`: floor, and for the player outside combat the gait.
+	## Speed factor of the step onto `nb`: floor, and for the player outside combat the gait and the load.
 	var m := map
 	var k := 1.0
 	if m != null and m.inside(nb):
 		k = 1.0 / _mv[nb.y * m.w + nb.x]
 		if k < 1.0 and Rules.has_flag(a.c, "sure_footed"): k = 1.0
 	if m != null and m.in_combat: return clampf(k, 0.5, 1.2)
+	if m != null and a == m.player: k *= _load()
 	if a == m.player and not a.sneaking and walking(): k *= WALK_K
 	return clampf(k, 0.35, 1.3)
+
+func _load() -> float:
+	## Too much in the pack slows the player down (Rules.load_pace); said once when it begins and once when it is over.
+	var k := Rules.load_pace(G.player)
+	if (k < 1.0) != _heavy:
+		_heavy = k < 1.0
+		G.say("You are carrying more than you can. Every step is slow until you put something down." if _heavy else "The load is bearable again.", "bad" if _heavy else "")
+	return k
 
 func walking() -> bool:
 	return bool(G.player.get("walk", false)) != _flip

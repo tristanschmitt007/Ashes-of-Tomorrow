@@ -151,6 +151,11 @@ static func has_tag(c: Dictionary, tag: String) -> bool:
 static func carry_cap(c: Dictionary) -> float:
 	return (25.0 + 10.0 * attr(c, "STR") + mod(c, "carry")) * (1.0 + mod(c, "carry_pct") / 100.0)
 
+static func load_pace(c: Dictionary) -> float:
+	## Speed factor of the load on foot: 1 up to what one can carry, 0.75 just above it, 0.45 from half as much again.
+	var over := inv_weight(c) / maxf(1.0, carry_cap(c)) - 1.0
+	return 1.0 if over <= 0.0001 else lerpf(0.75, 0.45, clampf(over / 0.5, 0.0, 1.0))
+
 static func sequence(c: Dictionary) -> int:
 	return 2 * attr(c, "PER") + int(mod(c, "sequence"))
 
