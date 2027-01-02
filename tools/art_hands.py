@@ -1,6 +1,6 @@
 """Weapons as they are held: one picture set per hand model, laid over a figure's hand by the game (scripts/world/actor.gd).
 
-usage: python art_hands.py [--src DIR] [--test] [id ...]        (no id: all)
+usage: python art_hands.py [--src DIR] [--test] [--close] [id ...]        (no id: all; --close: two big pictures)
 
 A figure's sheet does not contain its weapon. tools/art_tripo_chars.py --hands writes, for every frame of every figure,
 where the hand is, which way it points and whether the body hides it (assets/chars/hands.json); this tool renders each
@@ -16,7 +16,7 @@ MODELS: id -> (source, length in metres, hold, where the hand grips, tile size i
            melee swung, stands up out of the fist           fist  on the right hand, along it (glove, knuckles)
            palm  lies in the closed hand (grenades)
            melee2 swung or thrust with both hands (spear, sledgehammer, fire axe): carried like a long gun
-  grip     (a, b[, c]): where the middle of the closed fist is: a from the rear end (0) to the tip (1), b above (+) or
+  grip     'origin' (a builder that has put it there), or (a, b[, c]): where the middle of the closed fist is: a from the rear end (0) to the tip (1), b above (+) or
            below (-) the middle, c to the left (+) or right (-) of it, all in lengths
 The left hand holds a long gun FORE ahead of the grip and FZ above it (tools/art_tripo_chars.py klong). SUP says where the
 middle of what it holds is on the model, in metres above the grip; without an entry it is read from a slice of the model.
@@ -60,8 +60,8 @@ MODELS = {
     'smg':         ('26_sturmgewehr_gruen',             (0, 1, 0),        0.62,  'gun2',  (0.3, -0.037),   72),
     'rifle':       ('26_sturmgewehr_gruen',             (0, 1, 0),        0.92,  'gun2',  (0.3, -0.037),   96),
     'rifle_star':  ('25_sturmgewehr_stern',             (0, 1, 0),        0.92,  'gun2',  (0.295, -0.027),   96),
-    'hunting':     ('27_scharfschuetze_holz',           (0, 1, 0),        1.12,  'gun2',  (0.236, -0.012),  112),
-    'sniper':      ('28_scharfschuetze_gelb',           (0, 1, 0),        1.18,  'gun2',  (0.244, -0.049),  120),
+    'hunting':     ('27_scharfschuetze_holz',           (0, 1, 0),        1.12,  'gun2',  (0.236, -0.012),  124),
+    'sniper':      ('28_scharfschuetze_gelb',           (0, 1, 0),        1.18,  'gun2',  (0.244, -0.049),  128),
     'shotgun':     ('eigen_02_pumpflinte',              (0, 1, 0),        0.98,  'gun2',  (0.305, 0.003),  104),
     'crossbow':    ('eigen_03_armbrust',                (-1, 0, 0),       0.82,  'gun2',  (0.26, -0.027),   96),
     'flamer':      ('eigen_04_flammenwerfer',           (0, -1, 0),       0.80,  'gun2',  (0.137, -0.026),  128),
@@ -69,8 +69,8 @@ MODELS = {
     'laser':       ('eigen_06_lasergewehr',             (0, -1, 0),       0.95,  'gun2',  (0.333, -0.075),  104),
     'coil':        ('eigen_07_spulengewehr',            (0, 1, 0),        1.05,  'gun2',  (0.212, -0.002),  120),
     'launcher':    ('eigen_19_raketenwerfer',           (0, 1, 0),        1.10,  'gun2',  (0.342, -0.053),   128),
-    'mg':          ('eigen_18_maschinengewehr',         (0, -1, 0),       1.20,  'gun2',  (0.028, 0.105, 0.038),  136),
-    'arc':         ('eigen_20_lichtbogenwerfer',        (0, 1, 0),        0.90,  'gun2',  (0.087, -0.053),  112),
+    'mg':          ('eigen_18_maschinengewehr',         (0, -1, 0),       1.20,  'gun2',  (0.028, 0.105, 0.038),  172),
+    'arc':         ('eigen_20_lichtbogenwerfer',        (0, 1, 0),        0.90,  'gun2',  (0.087, -0.053),  120),
     'chainblade':  ('eigen_08_kettenklinge',            (1, 0, 0),        0.85,  'melee', (0.08, 0.013),    120),
     'power_fist':  ('eigen_09_powerfaust',              (1, 0, 0),        0.42,  'fist',  (0.70, 0.0),     64),
     'mace':        ('eigen_10_zahnradkeule',            (0, -1, 1),       0.80,  'melee', (0.17, 0.01),    112),
@@ -115,7 +115,7 @@ MODELS = {
     'headset':     ('make:headset',                     None,             0.168, 'head',  (0.161, -0.404, -0.016), 56),
     # what the bosses leave behind
     'boss_hook':   ('make:hook',                        None,             1.18,  'melee2',(0.16, 0.0),    152),
-    'boss_right':  ('make:right',                       None,             1.30,  'gun2',  (0.2405, -0.0547), 140),
+    'boss_right':  ('make:right',                       None,             1.36,  'gun2',  'origin',         156),
     'boss_jaw':    ('make:jaw',                         None,             0.86,  'melee', (0.12, 0.0),    120),
     'boss_gavel':  ('make:gavel',                       None,             0.46,  'melee', (0.16, 0.0),     72),
 }
@@ -204,26 +204,8 @@ def make_hook():
     tube('hook', P, lambda t: .030 + .020 * math.sin(min(1, t * 1.15) * math.pi) - .024 * max(0, t - .82) / .18, st, .78, 14)
     tube('latch', [(.90, 0, .045), (.95, 0, .0), (.985, 0, -.055)], lambda t: .009, BRIGHT(), 1.6, 8)
 def make_right():
-    """South Seven's left gun, cut down so that a person can lift it: a cooled barrel, a belt box, and the priority road sign of its crossroads for a shield. Built to size, the grip at the origin."""
-    gun = worn('gunmetal', (.050, .054, .052), .50, .55, (.13, .10, .075), .56, 13.0); ol = worn('olive', (.075, .082, .045), .72, .1, (.10, .065, .04), .55, 11.0); br = BRIGHT(); belt = worn('belting', (.05, .04, .032), .9, 0, (.03, .025, .02), .5, 20.0); brass = worn('brass', (.34, .22, .07), .40, .6, (.14, .09, .04), .6, 30.0)
-    yel = worn('signyellow', (.70, .43, .02), .45, 0, (.16, .075, .035), .58, 8.0); whi = worn('signwhite', (.62, .61, .56), .45, 0, (.20, .11, .06), .57, 8.0); blk = mat('signedge', (.018, .018, .018), .6)
-    box('receiver', (.36, .075, .105), (.07, 0, .060), ol); box('cover', (.25, .066, .022), (.055, 0, .122), gun); box('rear', (.03, .083, .115), (-.115, 0, .060), gun); [cyl('bolt', .007, .086, (-.06 + .07 * i, 0, .030 + .055 * (i % 2)), br, axis='Y', verts=6) for i in range(5)]
-    box('grip', (.040, .032, .115), (0, 0, -.030), belt, rot=(0, .28, 0)); tube('guard', [(.020, 0, -.004), (.030, 0, -.050), (.062, 0, -.056), (.085, 0, -.005)], lambda t: .0055, gun, 1.5, 8)
-    box('stockbar', (.19, .022, .026), (-.215, 0, .072), gun); box('stockbar2', (.17, .020, .020), (-.205, 0, .018), gun); box('butt', (.030, .048, .135), (-.315, 0, .040), belt)
-    cyl('sleeve', .043, .17, (.325, 0, .060), ol, verts=20); [cyl('slot', .0445, .010, (.27 + .030 * i, 0, .060), gun, verts=20) for i in range(5)]; box('hand', (.11, .040, .030), (.315, 0, .012), belt)
-    cyl('barrel', .0215, .58, (.70, 0, .060), gun, verts=18); [cyl('fin', .031, .009, (.52 + .024 * i, 0, .060), gun, verts=18) for i in range(9)]; cyl('gas', .011, .36, (.62, 0, .100), gun, verts=12); box('gasblock', (.03, .030, .060), (.80, 0, .078), gun)
-    cyl('brake', .033, .105, (.985, 0, .060), br, verts=18); [box('port', (.014, .072, .022), (.955 + .030 * i, 0, .060), blk) for i in range(3)]; cyl('bore', .0135, .012, (1.036, 0, .060), blk, verts=14)
-    # the sign: a square on its point, bolted across the sleeve
-    q = math.radians(45)
-    for nm, a, x, m_, t_ in (('back', .305, .436, gun, .006), ('edge', .305, .441, blk, .004), ('white', .292, .445, whi, .005), ('yellow', .205, .449, yel, .005)):
-        bpy.ops.mesh.primitive_cube_add(size=1, location=(x, 0, .075), rotation=(q, 0, 0)); o = bpy.context.active_object; o.name = nm; o.scale = (t_, a, a); o.data.materials.append(m_)
-        bv = o.modifiers.new('b', 'BEVEL'); bv.width = .004; bv.segments = 2
-    for y, z in ((0, .145), (0, -.070), (.108, .075), (-.108, .075)): cyl('nut', .010, .014, (.456, y, .075 + z if y == 0 else z), br, verts=6)
-    cyl('hole', .037, .016, (.450, 0, .060), blk, verts=20); box('bracket', (.09, .016, .020), (.395, 0, .112), gun); box('bracket2', (.09, .016, .020), (.395, 0, .006), gun)
-    # the belt box under the left side and the belt that climbs out of it
-    box('ammo', (.155, .085, .135), (.120, .082, -.012), ol); box('lid', (.163, .092, .012), (.120, .082, .060), gun); box('stripe', (.157, .087, .018), (.120, .082, -.040), yel)
-    for i in range(8): a = math.radians(12 + 22 * i); cyl('round', .0085, .078, (.115, .060 + .034 * math.cos(a), .072 + .040 * math.sin(a)), brass, verts=10)
-    box('sight', (.016, .010, .040), (.16, 0, .150), gun); tube('carry', [(.155, 0, .130), (.165, 0, .185), (.255, 0, .190), (.285, 0, .105)], lambda t: .0095, gun, 1.0, 10)
+    """South Seven's left gun (tools/art_guns.py)"""
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import art_guns; art_guns.right()
 def make_jaw():
     """the lower jaw of an old crocodile, both halves, bound where they meet; the grip is its own hide and a length of its own chain"""
     bone = worn('bone', (.36, .30, .20), .75, 0, (.13, .085, .045), .53, 7.0); tooth = worn('tooth', (.52, .47, .34), .45, 0, (.24, .17, .08), .60, 14.0); hide = worn('hide', (.055, .07, .035), .9, 0, (.03, .035, .02), .5, 30.0); iron = worn('chain', (.14, .09, .06), .6, .6, amount=.5)
@@ -332,6 +314,7 @@ def build(hid):
     Mr = Matrix((fwd, side, upv))                                          # world -> canonical
     Q = P @ np.array(Mr).T
     lo, hi = Q.min(axis=0), Q.max(axis=0); L0 = hi[0] - lo[0]; k = length / L0
+    if grip == 'origin': grip = (-lo[0] / L0, -(lo[2] + hi[2]) / 2 / L0, -(lo[1] + hi[1]) / 2 / L0)      # built round the fist
     g = Vector((lo[0] + grip[0] * L0, (lo[1] + hi[1]) / 2 + (grip[2] if len(grip) > 2 else 0.0) * L0, (lo[2] + hi[2]) / 2 + grip[1] * L0))
     root = bpy.data.objects.new('root', None); bpy.context.scene.collection.objects.link(root)
     tilt = 0.0
@@ -424,9 +407,9 @@ def render(hid):
     with open(mp + '.lock', 'w') as lk:
         fcntl.flock(lk, fcntl.LOCK_EX)
         man = json.load(open(mp)) if os.path.exists(mp) else {}
-        man[hid] = {'tile': tile, 's': ss, 'yaws': ny, 'pitches': npi, 'hold': hold, 'tip': round(tip_d, 3), 'bore': round(bore, 3), 'length': length}
+        man[hid] = {'tile': tile, 's': ss, 'yaws': ny, 'pitches': npi, 'hold': hold, 'tip': round(float(tip_d), 3), 'bore': round(float(bore), 3), 'length': length}
         if dz is not None: man[hid]['dz'] = dz
-        json.dump(man, open(mp, 'w'), indent=1, sort_keys=True)
+        t = json.dumps(man, indent=1, sort_keys=True); open(mp, 'w').write(t)          # first the text, then the file: an error must not cut it off
     print('done', hid, flush=True)
 
 def icon(hid, name):
@@ -434,14 +417,21 @@ def icon(hid, name):
     from PIL import ImageFilter
     root, tip_d, bore = build(hid); sc = scene(300, 2); S = 128; head = MODELS[hid][3] == 'head'
     sc.camera.data.ortho_scale = MODELS[hid][2] * (3.2 if head else 1.5); sc.cycles.samples = 64
-    root.matrix_world = Matrix.Translation((0, 0, 0)) @ sc.camera.rotation_euler.to_matrix().to_4x4() @ Matrix.Rotation(math.radians(48), 4, 'Z') @ Matrix.Rotation(math.radians(-62), 4, 'X') @ Matrix.Translation((-MODELS[hid][2] * (.5 - MODELS[hid][4][0]), 0, 0))
-    if hid == 'boss_right': root.matrix_world = Matrix.Rotation(math.radians(-8), 4, 'Z') @ Matrix.Rotation(math.radians(-4), 4, 'Y')      # so that one sees the face of the road sign
+    root.matrix_world = Matrix.Translation((0, 0, 0)) @ sc.camera.rotation_euler.to_matrix().to_4x4() @ Matrix.Rotation(math.radians(48), 4, 'Z') @ Matrix.Rotation(math.radians(-62), 4, 'X') @ Matrix.Translation((-(tip_d - MODELS[hid][2] / 2), 0, 0))
+    if hid == 'boss_right': root.matrix_world = Matrix.Rotation(math.radians(232), 4, 'Z') @ Matrix.Rotation(math.radians(4), 4, 'Y') @ Matrix.Translation((-(tip_d - MODELS[hid][2] / 2), 0, 0))      ; sc.view_settings.exposure = .75      # its left side: the belt and the road sign
     if head: c = sc.camera.matrix_world.translation; root.matrix_world = Matrix.Rotation(math.atan2(c.y, c.x) + .62, 4, 'Z')       # a cap looks at you, a little past you
     sc.render.filepath = '/tmp/hand_icon_%s.png' % hid; bpy.ops.render.render(write_still=True); im = Image.open(sc.render.filepath).convert('RGBA'); im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox())
     k = (S - 14) / max(im.size); im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 60, 2)); at = ((S - im.width) // 2, (S - im.height) // 2); a = Image.new('L', (S, S), 0); a.paste(im.getchannel('A'), at)
     out = Image.new('RGBA', (S, S), (0, 0, 0, 0)); sh = Image.new('RGBA', (S, S), (0, 0, 0, 0)); sh.putalpha(a.filter(ImageFilter.GaussianBlur(4)).point(lambda v: int(v * .55))); out.alpha_composite(sh, (2, 3))
     co = Image.new('RGBA', (S, S), (10, 12, 10, 0)); co.putalpha(a.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(.8)).point(lambda v: int(v * .8))); out.alpha_composite(co); out.alpha_composite(im, at); out.save(os.path.join(ROOT, 'assets', 'ui', 'icons', name + '.png')); print('icon', name)
 
+def close(hid):
+    """two big pictures to look at while modelling: /tmp/hand_close_<id>.jpg, its right and its left side"""
+    root, tip_d, bore = build(hid); L = MODELS[hid][2]; sc = scene(500, 3); sc.camera.data.ortho_scale = L * 1.12; sc.render.resolution_y = 800; out = Image.new('RGB', (1500, 1600), (70, 64, 58))
+    for i, yaw in enumerate((38, 218)):
+        root.matrix_world = Matrix.Rotation(math.radians(yaw), 4, 'Z') @ Matrix.Translation((-(tip_d - L / 2), 0, 0)); sc.render.filepath = '/tmp/hand_close.png'; bpy.ops.render.render(write_still=True); im = Image.open('/tmp/hand_close.png').convert('RGBA'); out.paste(im, (0, 800 * i), im)
+    out.save('/tmp/hand_close_%s.jpg' % hid, quality=90)
+if opt('--close'): [close(h) for h in ids]; raise SystemExit
 if opt('--icon'): icon(ids[0], opt('--icon')); raise SystemExit
 for hid in (ids or list(MODELS)):
     if hid not in MODELS: raise SystemExit('unknown hand model %s' % hid)
