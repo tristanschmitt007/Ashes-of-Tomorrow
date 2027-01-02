@@ -100,7 +100,9 @@ static func prepare(loc_id: String) -> String:
 	## Returns the id of a map that can be entered for this location, "" if there is none.
 	if loc_def(loc_id).is_empty(): return ""
 	var hm := hand_map(loc_id)
-	if hm != "": return hm
+	if hm != "":
+		_settled_before(loc_id, hm)
+		return hm
 	if not can_enter(loc_id): return ""
 	var mid := map_id(loc_id)
 	var maps: Dictionary = G.state["maps"]
@@ -111,6 +113,21 @@ static func prepare(loc_id: String) -> String:
 	maps[mid]["def"] = def
 	if levels(loc_id) > 0: ensure_level(loc_id, 1)
 	return mid
+
+static func _settled_before(loc_id: String, hm: String) -> void:
+	## A place that was generated when this save was made and has a map of its own now: a boss who was killed there then does
+	## not stand here again (the flag gone_<id> keeps an actor off its map).
+	var tpl := boss_of(loc_id)
+	if tpl == "": return
+	for mid in G.state["maps"]:
+		if not String(mid).begins_with("s_") or loc_of(mid) != loc_id: continue
+		var old: Dictionary = G.state["maps"][mid].get("actors", {})
+		for aid in old:
+			var c = old[aid].get("c")
+			if not (String(aid).ends_with("_boss") or (c is Dictionary and String(c.get("tpl", "")) == tpl)): continue
+			if not old[aid].get("removed", false) and not (c is Dictionary and int(c.get("hp", 1)) <= 0): continue
+			for a in DB.map(hm).get("actors", []):
+				if String(a.get("tpl", "")) == tpl: G.set_flag("gone_" + String(a["id"]))
 
 static func ensure_level(loc_id: String, n: int) -> String:
 	## Makes sure underground level n exists; returns its map id ("" when the location has no such level).
@@ -275,10 +292,27 @@ static func _region_enemies(region_id: String, danger: int, theme: String) -> Ar
 			out.append(tpl)
 	return out
 
+static func hand_level(loc_id: String, n: int) -> String:
+	## Id of the hand-made map that is underground level n of a generated place ("" = generated too), data/sites.json "hand_levels".
+	var mid := String(DB.sites.get("hand_levels", {}).get(loc_id, {}).get(str(n), ""))
+	return mid if mid != "" and DB.has_map(mid) else ""
+
+static func _level_by_hand(mid: String, spec: Dictionary) -> Dictionary:
+	## The hand-made level under the id it has in this place; its stair up leads to the level above.
+	var def: Dictionary = DB.map(mid).duplicate(true)
+	for p in def["props"]:
+		if String(p.get("to", "")).begins_with("map:s_"): p["to"] = "map:%s:%s" % [spec["up"]["map"], spec["up"]["spawn"]]
+	def["hand"] = mid
+	def["gen"] = {}                                   # no rooms of a generator in it: nothing is added at random (DungeonEvents), but its checks still run
+	for a in def["actors"]:
+		if String(a.get("tpl", "")) == String(spec["boss"]) and spec["boss"] != "": def["gen"]["boss"] = {"actor": a["id"], "x": a["x"], "y": a["y"], "tpl": a["tpl"]}
+	return def
+
 static func build_level(loc_id: String, n: int) -> Dictionary:
 	var spec := level_spec(loc_id, n)
 	var def := {}
-	if ResourceLoader.exists(DUNGEN):
+	if hand_level(loc_id, n) != "": def = _level_by_hand(hand_level(loc_id, n), spec)
+	elif ResourceLoader.exists(DUNGEN):
 		var dg = load(DUNGEN)
 		if dg != null and dg.has_method("build"):
 			var r = dg.build(spec.duplicate(true))

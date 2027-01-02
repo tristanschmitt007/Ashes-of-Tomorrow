@@ -150,7 +150,11 @@
     "xp": 1700,
     "helpers": {
      "kill": true
-    }
+    },
+    "do": [
+     "say('A locker on the cab springs open. Inside, sealed since 2073: one set of protective clothing. The label prints itself while you watch. It is your name.', 'info')",
+     "give('u_issued_clothing')"
+    ]
    },
    {
     "id": "stood_down",
@@ -160,7 +164,11 @@
     "xp": 2200,
     "helpers": {
      "kill": true
-    }
+    },
+    "do": [
+     "say('A locker on the cab springs open. Inside, sealed since 2073: one set of protective clothing. The label prints itself while you watch. It is your name.', 'info')",
+     "give('u_issued_clothing')"
+    ]
    }
   ],
   "approach": {
@@ -333,7 +341,9 @@
     "end": "yield",
     "xp": 800,
     "do": [
-     "dismiss_team('boss_court')"
+     "dismiss_team('boss_court')",
+     "say('The Chair is vacant. By motion, and without a vote against, the horsehair is yours.', 'info')",
+     "give('u_chair_wig')"
     ]
    }
   ],
@@ -389,7 +399,6 @@
  "boss_mother": {
   "loc": "mutterschacht",
   "title": "The Cradle",
-  "static": true,
   "music": "boss",
   "intro": "The hum stops. In the silence you understand that it has been going on all your life.",
   "phases": [
@@ -402,7 +411,7 @@
     "id": "roused",
     "name": "Roused",
     "hp": 65,
-    "say": "The Mother Below draws herself in, and the dark around you fills with small quick feet.",
+    "say": "The Mother Below gets her weight over her feet. The dark around you fills with small quick ones.",
     "declare": "brood_call"
    },
    {
@@ -442,7 +451,7 @@
     "status_chance": 70,
     "cd": 2,
     "w": 3,
-    "tell": "A sphincter in the pale wall of her turns toward {target} and swells.",
+    "tell": "Her mouth opens wider than her face. She turns it toward {target}, and something in her throat begins to work.",
     "hit": "Bile bursts across the floor.",
     "miss": "Bile eats a smoking hole in the empty floor.",
     "sfx": "water_splash",
@@ -450,26 +459,55 @@
    },
    {
     "id": "tendril_sweep",
-    "name": "Sweep",
+    "name": "Stamp",
     "kind": "nova",
     "radius": 2,
     "min": 1,
     "dmg": [
-     20,
-     30
+     22,
+     32
     ],
     "dtype": "blunt",
     "status": "knockdown",
-    "status_chance": 50,
+    "status_chance": 60,
     "cd": 3,
     "w": 3,
-    "tell": "The feed lines around her lift off the floor, all together, like a hand about to brush crumbs from a table.",
-    "hit": "The lines sweep the floor around her.",
-    "miss": "The lines sweep empty floor."
+    "shake": 12.0,
+    "tell": "She lifts one leg, slowly, as you would draw a gatepost, and the whole cavern waits for it to come down.",
+    "hit": "Her foot comes down, and the floor jumps.",
+    "miss": "Her foot comes down on empty floor. Dust falls out of the roof.",
+    "sfx": "explosion"
+   },
+   {
+    "id": "rush",
+    "name": "Coming through",
+    "kind": "line",
+    "len": 6,
+    "range": 8,
+    "move": true,
+    "min_range": 3,
+    "dmg": [
+     24,
+     36
+    ],
+    "dtype": "blunt",
+    "status": "knockdown",
+    "status_chance": 60,
+    "cd": 4,
+    "w": 2,
+    "shake": 10.0,
+    "phases": [
+     "roused",
+     "cornered"
+    ],
+    "tell": "She lowers her head, holds her belly with both arms and leans toward {target}. Once she is moving she will not stop for a wall.",
+    "hit": "She comes through like a landslide that has somewhere to be.",
+    "miss": "She goes past, and the draught of her nearly takes you off your feet.",
+    "sfx": "creature_growl"
    },
    {
     "id": "gather",
-    "name": "Feeding",
+    "name": "Drinking",
     "kind": "heal",
     "heal": 10,
     "below": 55,
@@ -477,7 +515,7 @@
     "cd": 5,
     "w": 3,
     "if": "not flag('mb_pumps_off')",
-    "tell": "The pumps labour. She is drawing on the feed lines: hurt her badly now, or she mends.",
+    "tell": "She takes the end of a feed line in her mouth, as a calf would, and swallows. Hurt her badly now, or she mends.",
     "hit": "The Mother Below mends, as dough rises.",
     "fail": "The wound is too fresh. What she drew runs out of her again."
    }
@@ -518,9 +556,13 @@
    {
     "id": "spared",
     "if": "flag('mother_spared')",
-    "say": "The hum comes back, lower. The small things in the dark turn away from you, all at once, and go about their business.",
+    "say": "The hum comes back, lower. She lets herself down where she stands, a hand at a time. The small things in the dark turn away from you and go about their business.",
     "end": "yield",
-    "xp": 2400
+    "xp": 2400,
+    "do": [
+     "say('The small ones come first. They carry something between them, folded, and lay it over your arm.', 'info')",
+     "give('u_swaddling')"
+    ]
    }
   ],
   "approach": {
@@ -704,7 +746,11 @@
     "helpers": {
      "status": "stunned",
      "dur": -1
-    }
+    },
+    "do": [
+     "say('He takes off his coat, folds it along the old creases and holds it out to you. It is the only ceremony left that he remembers.', 'info')",
+     "give('u_stahl_coat')"
+    ]
    }
   ],
   "approach": {
@@ -792,11 +838,10 @@
  },
  "boss_choir": {
   "loc": "kantorei",
-  "title": "Field Registration Unit 4",
-  "static": true,
+  "title": "Forty Thousand, in One Body",
   "music": "boss",
   "dormant": "hour() == 3 and minute() >= 17 and minute() < 34",
-  "intro": "Every loudspeaker in the hall draws breath.",
+  "intro": "Every mouth in the hall draws breath, and most of them are in front of you.",
   "phases": [
    {
     "id": "murmur",
@@ -835,7 +880,7 @@
     "status_chance": 30,
     "cd": 3,
     "w": 3,
-    "tell": "The note begins to climb. Anybody within three paces of the podium will be inside it.",
+    "tell": "All its mouths open, and the note begins to climb. Anybody within three paces will be inside it.",
     "hit": "The crescendo breaks.",
     "miss": "The crescendo breaks over empty seats.",
     "sfx": "radio_voice",
@@ -856,12 +901,60 @@
     "dtype": "psychic",
     "cd": 2,
     "w": 3,
-    "tell": "One voice steps out of the Choir and comes looking for {target}. It sounds like somebody you knew.",
+    "tell": "One head lifts out of the others and finds {target}. It sounds like somebody you knew.",
     "hit": "The voice arrives.",
     "miss": "The voice arrives where nobody is, and is sorry.",
     "sfx": "radio_voice",
     "tell_sfx": "radio_voice",
     "color": "#c8b0ff"
+   },
+   {
+    "id": "downbeat",
+    "name": "Downbeat",
+    "kind": "nova",
+    "radius": 2,
+    "min": 1,
+    "dmg": [
+     22,
+     34
+    ],
+    "dtype": "blunt",
+    "status": "knockdown",
+    "status_chance": 60,
+    "cd": 3,
+    "w": 3,
+    "shake": 12.0,
+    "tell": "The small one at the very top raises both arms, as a conductor does, and a great hand comes off the floor with it.",
+    "hit": "The downbeat.",
+    "miss": "The downbeat, and nobody in that bar.",
+    "sfx": "explosion"
+   },
+   {
+    "id": "procession",
+    "name": "Procession",
+    "kind": "line",
+    "len": 8,
+    "range": 11,
+    "move": true,
+    "min_range": 3,
+    "dmg": [
+     20,
+     32
+    ],
+    "dtype": "blunt",
+    "status": "knockdown",
+    "status_chance": 50,
+    "cd": 4,
+    "w": 2,
+    "shake": 10.0,
+    "phases": [
+     "chorus",
+     "fortissimo"
+    ],
+    "tell": "All its hands find the floor at once and its elbows bend. It is about to come straight at {target}.",
+    "hit": "It goes over the stalls on its hands, row after row.",
+    "miss": "It goes by on its hands, and every face on that side turns to keep looking at you.",
+    "sfx": "creature_growl"
    },
    {
     "id": "choristers",
@@ -873,7 +966,7 @@
     "cd": 4,
     "w": 2,
     "tell": "Row twelve is getting to its feet.",
-    "hit": "Choristers file out of the stalls, smiling.",
+    "hit": "Choristers file out of the stalls, smiling. They would like to be part of it too.",
     "tell_sfx": "radio_voice"
    }
   ],
@@ -909,7 +1002,7 @@
    {
     "id": "mast",
     "if": "flag('kt_mast_down')",
-    "say": "The mast is down. The Choir is suddenly only as big as the hall, and every voice in it knows.",
+    "say": "The mast is down. The Choir is suddenly only as big as its body, and every voice in it knows.",
     "no": [
      "feedback",
      "crescendo"
@@ -919,24 +1012,32 @@
    {
     "id": "signal",
     "if": "flag('kt_time_signal')",
-    "say": "Six pips. The Choir stops in the middle of a word. AWAITING INSTRUCTIONS, says the unit, and waits, as its schedule says it must.",
+    "say": "Six pips. The Choir stops in the middle of a word, one hand in the air. AWAITING INSTRUCTIONS, says the field unit, and what it built waits too, as the schedule says it must.",
     "end": "disable",
     "xp": 1900,
     "helpers": {
      "status": "stunned",
      "dur": -1
-    }
+    },
+    "do": [
+     "say('Something drops out of row twelve and swings on its cord. A headset. It is warm.', 'info')",
+     "give('u_row_twelve')"
+    ]
    },
    {
     "id": "heard",
     "if": "flag('choir_heard')",
-    "say": "The Choir is quiet. It is the quiet of a waiting room in which a number has at last been called.",
+    "say": "The Choir puts its hands flat on the floor and is quiet. It is the quiet of a waiting room in which a number has at last been called.",
     "end": "yield",
     "xp": 2600,
     "helpers": {
      "status": "stunned",
      "dur": -1
-    }
+    },
+    "do": [
+     "say('A woman in row twelve takes off her headset, for the first time, and holds it out to you.', 'info')",
+     "give('u_row_twelve')"
+    ]
    }
   ],
   "approach": {
@@ -1281,11 +1382,11 @@
   "title": "The Surveyor",
   "music": "boss",
   "skip_first": 1,
-  "skip_text": "It writes",
+  "skip_text": "It counts",
   "presence": "hour() == 3",
   "arrive": "Something tall is standing at the end of the trench. It was not there a moment ago, and it has clearly been there for some time.",
-  "leave": "You look away and back. There is only the trench, and three small round marks in the fused earth.",
-  "intro": "The Surveyor does not resist. It makes one more stroke on the slate. Then it looks up.",
+  "leave": "You look away and back. There is only the trench, and two long footprints in the fused earth.",
+  "intro": "The Surveyor does not resist. The thing in its hand ticks once more. Then it turns its head and looks at you.",
   "phases": [
    {
     "id": "survey",
@@ -1297,7 +1398,7 @@
     "name": "Recounting",
     "hp": 50,
     "per_turn": 2,
-    "say": "The Surveyor wipes its slate clean with the side of its hand and begins again, quickly, from one."
+    "say": "The Surveyor presses its thumb to the thing in its hand until the count goes out, and begins again, quickly, from one."
    }
   ],
   "abilities": [
@@ -1317,7 +1418,7 @@
     "status_chance": 50,
     "cd": 2,
     "w": 3,
-    "tell": "The instrument turns on its tripod until it points at {target}. Around your feet the dust stops drifting.",
+    "tell": "It holds the small thing out on the flat of its hand toward {target}. Around your feet the dust stops drifting.",
     "hit": "For one second nothing in that circle moves, including blood.",
     "miss": "A circle of ground holds perfectly still, with nobody in it.",
     "sfx": "clock_stop",
@@ -1338,7 +1439,7 @@
     "pen": 40,
     "cd": 3,
     "w": 2,
-    "tell": "The Surveyor sights along its stylus at {target}, as a man checks whether a wall is true.",
+    "tell": "It puts out one long finger and closes an eye behind it, as a man checks whether a wall is true. {target} is the wall.",
     "hit": "A line is drawn.",
     "miss": "A line is drawn through nothing.",
     "sfx": "shot_energy",
@@ -1362,7 +1463,7 @@
     "phases": [
      "recount"
     ],
-    "tell": "The Surveyor looks at a spot beside {target} and makes a small mark. It has decided to be there.",
+    "tell": "It tilts its head at a spot beside {target}. It has decided to be there.",
     "hit": "It is there.",
     "miss": "It is there, and you are not.",
     "sfx": "clock_stop",
@@ -1374,7 +1475,7 @@
    {
     "id": "traded",
     "if": "flag('surveyor_traded')",
-    "say": "You look down at the thing in your hands. When you look up there is only the trench, and three small round marks in the fused earth.",
+    "say": "You look down at the thing in your hands. When you look up there is only the trench, and two long footprints in the fused earth.",
     "end": "yield",
     "vanish": true
    }
@@ -1580,6 +1681,154 @@
     "hit": "It bursts in a grey cloud.",
     "miss": "The cloud rolls out and settles on nothing.",
     "sfx": "mutate"
+   }
+  ]
+ },
+ "boss_croc": {
+  "loc": "sage_zoo",
+  "title": "Transferred, 2073",
+  "music": "boss",
+  "ext": "croc",
+  "intro": "The water in front of you bulges, without a sound, as if somebody were drawing a cloth over something long.",
+  "phases": [
+   {
+    "id": "below",
+    "name": "In the water",
+    "hp": 100
+   },
+   {
+    "id": "hungry",
+    "name": "Blood in the water",
+    "hp": 65,
+    "say": "There is blood in the lagoon now, and it is its own. It doesn't seem to have met that before."
+   },
+   {
+    "id": "ashore",
+    "name": "Out of the water",
+    "hp": 35,
+    "say": "It has stopped going back. It comes up the bank after you, all five metres of it, off the ground, at a run."
+   }
+  ],
+  "abilities": [
+   {
+    "id": "lunge",
+    "name": "Lunge",
+    "kind": "ext",
+    "ext": "croc",
+    "range": 9,
+    "dmg": [
+     16,
+     26
+    ],
+    "dtype": "normal",
+    "pen": 10,
+    "status": "bleeding",
+    "status_chance": 70,
+    "cd": 1,
+    "w": 3,
+    "ap": 4,
+    "shake": 9.0,
+    "tell": "The eyes go under. A wave as wide as a door starts to run, straight at {target}. Get out of its line.",
+    "hit": "The water opens, and five metres of it come out.",
+    "miss": "The jaws shut on nothing, with the noise of a car door. Now it lies on the bank, and it has to turn round.",
+    "sfx": "creature_growl",
+    "color": "#cfe0d0"
+   },
+   {
+    "id": "roll",
+    "name": "Death roll",
+    "kind": "ext",
+    "ext": "croc",
+    "range": 9,
+    "dmg": [
+     26,
+     38
+    ],
+    "dtype": "normal",
+    "pen": 25,
+    "status": "bleeding",
+    "status_chance": 100,
+    "cd": 0,
+    "w": 9,
+    "ap": 2,
+    "shake": 8.0,
+    "interrupt": 7,
+    "tell": "It has {target}, and it begins to turn over. Hurt it badly now, and it lets go.",
+    "hit": "It turns over, and over, and everything it holds turns with it.",
+    "fail": "It opens its mouth. It may not have known that it could be hurt there.",
+    "miss": "It turns over in the brown water with nothing in its jaws.",
+    "sfx": "water_splash",
+    "color": "#cfe0d0"
+   },
+   {
+    "id": "sweep",
+    "name": "Tail",
+    "kind": "nova",
+    "radius": 2,
+    "min": 1,
+    "dmg": [
+     14,
+     22
+    ],
+    "dtype": "blunt",
+    "status": "knockdown",
+    "status_chance": 55,
+    "cd": 3,
+    "w": 2,
+    "phases": [
+     "ashore"
+    ],
+    "shake": 8.0,
+    "tell": "The tail draws back, slowly, like a gate on a slope.",
+    "hit": "The tail comes round, and the mud comes with it.",
+    "miss": "The tail takes the tops off the reeds.",
+    "sfx": "swing"
+   },
+   {
+    "id": "rush",
+    "name": "At a run",
+    "kind": "line",
+    "len": 7,
+    "range": 9,
+    "move": true,
+    "min_range": 3,
+    "dmg": [
+     18,
+     28
+    ],
+    "dtype": "normal",
+    "pen": 10,
+    "status": "knockdown",
+    "status_chance": 50,
+    "cd": 3,
+    "w": 2,
+    "phases": [
+     "ashore"
+    ],
+    "shake": 8.0,
+    "tell": "It gets up off its belly and looks along its nose at {target}. Nobody ever believes how fast they are on land.",
+    "hit": "It is there before the mud it threw up has come down.",
+    "miss": "It goes past you with its mouth open. You can count them, if you like.",
+    "sfx": "creature_growl"
+   }
+  ],
+  "states": [
+   {
+    "id": "shot_lying",
+    "if": "flag('croc_shot')",
+    "hp_pct": -25,
+    "say": "It doesn't even shut its mouth, at first."
+   },
+   {
+    "id": "freed",
+    "if": "flag('croc_free')",
+    "say": "The iron falls into the mud, in two halves. It doesn't move for so long that you begin to count. Then it puts its chin down on the ground, where you are standing, and breathes out.",
+    "end": "yield",
+    "xp": 900,
+    "do": [
+     "say('Under the collar, on the inside, there is a strap, and on the strap a cap. Somebody used it to check the fit.', 'info')",
+     "give('u_keeper_cap')"
+    ]
    }
   ]
  }

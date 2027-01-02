@@ -161,5 +161,79 @@
     ]
    }
   }
+ },
+ "zoo_lagoon": {
+  "name": "Until Return",
+  "cat": "side",
+  "giver": "Ruben Haas",
+  "loc": "sage_zoo",
+  "pay": "160 tokens",
+  "desc": "Ruben Haas has been fishing in the lagoon of the Sage Zoo all his life. There is something in it that was once on a list.",
+  "stages": {
+   "10": {
+    "log": "Something lives in the lagoon of the Sage Zoo. In November it took a bear off the bank while Ruben Haas was looking at his net. He would like to know what it is, and he would like it to stay between us. The old zoo wrote everything down; the register is in the reptile house.",
+    "obj": "Look in the register in the reptile house",
+    "mark": [
+     {
+      "prop": "zoo_register"
+     }
+    ]
+   },
+   "20": {
+    "log": "It is a Nile crocodile. He is called Bailiff, he hatched in 2019, and in 2073 he was put into the lagoon for a few weeks, with a collar and a chain. He comes out when somebody rings the feeding bell: three short. The head keeper writes that he is a perfect gentleman, and that nobody is to go down there without ringing. The bell stands on the mud, behind the gap in the rocks.",
+    "obj": "Ring the feeding bell on the bank of the lagoon, or deal with him as he comes",
+    "xp": 60,
+    "mark": [
+     {
+      "prop": "zoo_feedbell"
+     }
+    ]
+   },
+   "30": {
+    "log": "I rang, and he came. He lies on the bank and waits for a bucket that is a hundred and twenty-four years late. The collar has grown into his neck.",
+    "obj": "Decide what becomes of Bailiff",
+    "mark": [
+     {
+      "actor": "zoo_bailiff"
+     }
+    ]
+   },
+   "40": {
+    "log": "The thing in the lagoon is dead. It was a crocodile, and it was older than anybody I have ever met.",
+    "obj": "Tell Ruben Haas",
+    "mark": [
+     {
+      "actor": "zoo_ruben"
+     }
+    ]
+   },
+   "50": {
+    "log": "The collar lies in the mud, in two halves. Bailiff put his chin down in front of my boots, and breathed out.",
+    "obj": "Tell Ruben Haas",
+    "mark": [
+     {
+      "actor": "zoo_ruben"
+     }
+    ]
+   },
+   "100": {
+    "log": "I killed the crocodile of the Sage Zoo. The carp are moving up to the near bank now, and Ruben Haas looks at the water.",
+    "xp": 180,
+    "done": true,
+    "do": [
+     "give('coin', 160)",
+     "rep_add('free_cities', 2)"
+    ]
+   },
+   "110": {
+    "log": "Nobody had rung for him since 2073. Now somebody rings every evening. Bailiff lies on the mud by day with his mouth open, and the Haases throw him the heads.",
+    "xp": 340,
+    "done": true,
+    "do": [
+     "give('coin', 160)",
+     "rep_add('free_cities', 5)"
+    ]
+   }
+  }
  }
 }

@@ -28,7 +28,8 @@ var _played := 0                        # player turns the test really played
 const BOSSES := ["boss_foreman", "boss_hollow_king", "boss_mother", "boss_commander", "boss_choir", "boss_glass_walker",
 	"boss_war_walker", "boss_surveyor", "e2_warden", "brute_chief",
 	"hollow_alderman", "glass_walker", "brute_headsman", "spore_shambler"]      # (the last four are ordinary enemies with one announced special)
-const LAIRS := {"kladivo_works": "boss_foreman", "hollow_court": "boss_hollow_king", "mutterschacht": "boss_mother", "fallen_star": "boss_surveyor"}
+const LAIRS := {"kladivo_works": "boss_foreman", "hollow_court": "boss_hollow_king", "mutterschacht": "boss_mother", "fallen_star": "boss_surveyor",
+	"kantorei": "boss_choir", "spiegelgrund": "boss_glass_walker", "s_fort_letzte_wacht_L5": "boss_commander"}      # (the last: a hand-made level under generated ones)
 
 func _arg(name: String, default := "") -> String:
 	for a in OS.get_cmdline_user_args():
@@ -749,24 +750,34 @@ func t_lairs() -> void:
 	for map_id in LAIRS:
 		var tpl: String = LAIRS[map_id]
 		if only != "" and only != tpl: continue
-		if not DB.has_map(map_id):
+		if String(map_id).begins_with("s_"):
+			fresh_player()
+			var S = load("res://scripts/systems/sites.gd")
+			S.prepare(S.loc_of(map_id))
+			for n in S.levels(S.loc_of(map_id)): S.ensure_level(S.loc_of(map_id), n + 1)
+			ok(String(G.state["maps"][map_id]["def"].get("hand", "")) != "", "%s: this level is made by hand" % map_id)
+		elif not DB.has_map(map_id):
 			ok(false, "lair map %s exists" % map_id)
 			continue
 		var t0 := Time.get_ticks_msec()
 		fresh_player()
 		if tpl == "boss_surveyor": G.state["time"] = 3 * 60 + 5
-		await enter(map_id, "from_world")
+		var under := String(map_id).begins_with("s_")
+		await enter(map_id, "from_up" if under else "from_world")
 		ok(bx != null, "%s: boss extension attached" % map_id)
 		var boss: Actor = null
 		for a in bx.bosses():
 			if String(a.c.get("tpl", "")) == tpl: boss = a
 		ok(boss != null, "%s: %s stands in its lair" % [map_id, tpl])
-		ok(m.def.get("spawns", {}).has("from_world") and m.def.get("spawns", {}).has("default"), "%s: has the spawns default and from_world" % map_id)
+		if under:
+			ok(m.props.has("dg_up") and String(m.props["dg_up"]["def"].get("to", "")).begins_with("map:%s_L" % String(map_id).rsplit("_L", true, 1)[0]), "%s: the stair leads to the level above" % map_id)
+			ok(m.props.has(load("res://scripts/systems/bunkers.gd").vault_id("fort_letzte_wacht") + "_prize"), "%s: the strongroom is there" % map_id)
+		else: ok(m.def.get("spawns", {}).has("from_world") and m.def.get("spawns", {}).has("default"), "%s: has the spawns default and from_world" % map_id)
 		var to_world := false
 		for e in m.def.get("exits", []):
 			if String(e.get("to", "")) == "world": to_world = true
-		ok(to_world, "%s: has an exit to the world map" % map_id)
-		ok(DB.locations.has(map_id) and String(DB.bosses[tpl].get("loc", "")) == map_id, "%s: is a location and the lair named by the boss definition" % map_id)
+		if not under: ok(to_world, "%s: has an exit to the world map" % map_id)
+		if not under: ok(DB.locations.has(map_id) and String(DB.bosses[tpl].get("loc", "")) == map_id, "%s: is a location and the lair named by the boss definition" % map_id)
 		if boss == null: continue
 		var path: Array = m.find_path(p.hex, boss.hex, p, 2)
 		ok(not path.is_empty(), "%s: the boss can be reached on foot from the entrance (%d steps)" % [map_id, path.size()])
@@ -796,11 +807,26 @@ func t_lairs() -> void:
 		bx.provoke(boss)
 		await until(func(): return c.active, 5.0)
 		await my_turn()
-		ok(bx.bar_visible(), "%s: bar shown in the lair fight" % map_id)
+		if boss.c.get("boss", false): ok(bx.bar_visible(), "%s: bar shown in the lair fight" % map_id)      # (the Hollow King is an ordinary enemy with a court, he has none)
 		await fight(boss, 45)
 		ok(boss.dead and not c.active, "%s: %s was killed in its lair (hp %d)" % [map_id, tpl, int(boss.c.get("hp", 0))])
 		check_fair(map_id)
 		print("  lair  %-20s rounds %2d  %.1fs" % [map_id, c.round_no, (Time.get_ticks_msec() - t0) / 1000.0])
+
+func t_old_save() -> void:
+	## Places that were generated before they got a map of their own: whoever was killed there stays dead, whoever was not stands there.
+	var S = load("res://scripts/systems/sites.gd")
+	for map_id in ["kantorei", "spiegelgrund"]:
+		for dead in [false, true]:
+			fresh_player()
+			await enter("hollow_court", "from_world")       # (leaving a map writes it into the save)
+			G.state["maps"].erase(map_id)
+			var old := "s_%s" % map_id
+			G.state["maps"][old] = {"visited": true, "actors": {old + "_boss": {"c": {"tpl": LAIRS[map_id], "hp": 0 if dead else 300}, "hex": [5, 5], "face": 1}}}
+			ok(S.prepare(map_id) == map_id, "%s: an old save comes into the new map" % map_id)
+			await enter(map_id, "from_world")
+			ok(bx.bosses().any(func(a): return String(a.c.get("tpl", "")) == LAIRS[map_id]) != dead, "%s: the boss %s" % [map_id, "killed before is not back" if dead else "left alive stands there"])
+			G.state["maps"].erase(old)
 
 # ---------------------------------------------------------------- 4. the data as the world generators see it
 func t_world() -> void:
@@ -822,7 +848,7 @@ func t_world() -> void:
 		var ids := {}
 		for ab in bd.get("abilities", []):
 			ids[String(ab["id"])] = true
-			ok(["area", "line", "nova", "blink", "summon", "heal"].has(String(ab.get("kind", ""))), "%s/%s: known kind" % [tpl, ab["id"]])
+			ok(["area", "line", "nova", "blink", "summon", "heal", "ext"].has(String(ab.get("kind", ""))), "%s/%s: known kind" % [tpl, ab["id"]])
 			ok(ab.has("tell"), "%s/%s: has a warning text" % [tpl, ab["id"]])
 			if String(ab.get("kind", "")) == "summon": ok(DB.actors.has(String(ab.get("tpl", ""))), "%s/%s: helper template exists" % [tpl, ab["id"]])
 			if ab.has("status"): ok(DB.statuses.has(String(ab["status"])), "%s/%s: status exists" % [tpl, ab["id"]])
@@ -854,7 +880,7 @@ func _ready() -> void:
 	main.game = gs
 	var only := _arg("only", "")
 	var t0 := Time.get_ticks_msec()
-	for t in ["world", "fights", "alts", "lairs"]:
+	for t in ["world", "fights", "alts", "lairs", "old_save"]:
 		if only != "" and not only.split(",").has(t): continue
 		print("== ", t)
 		await call("t_" + t)

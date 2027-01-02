@@ -397,16 +397,18 @@ func _swap(a, o, nb: Vector2i) -> void:
 		_displaced[o] = _now + 2.5
 
 func pace(a, nb: Vector2i) -> float:
-	## Speed factor of the step onto `nb`: floor, and for the player outside combat the gait and the load.
+	## Speed factor of the step onto `nb`: floor, and for the player outside combat the gait and the load. What weighs tons
+	## has a "pace" of its own in its actor data (boss_mother, boss_choir): it never breaks into a run.
 	var m := map
 	var k := 1.0
-	if m != null and m.inside(nb):
+	if m != null and m.inside(nb) and not a.has_meta("swims"):
 		k = 1.0 / _mv[nb.y * m.w + nb.x]
 		if k < 1.0 and Rules.has_flag(a.c, "sure_footed"): k = 1.0
-	if m != null and m.in_combat: return clampf(k, 0.5, 1.2)
+	var own := float(DB.actors.get(String(a.c.get("tpl", "")), {}).get("pace", 1.0))
+	if m != null and m.in_combat: return clampf(k, 0.5, 1.2) * own
 	if m != null and a == m.player: k *= _load()
 	if a == m.player and not a.sneaking and walking(): k *= WALK_K
-	return clampf(k, 0.35, 1.3)
+	return clampf(k, 0.35, 1.3) * own
 
 func _load() -> float:
 	## Too much in the pack slows the player down (Rules.load_pace); said once when it begins and once when it is over.
@@ -898,6 +900,7 @@ func unstick() -> int:
 			fixed += 1
 	for a in m.actors:
 		if not is_instance_valid(a) or a.dead or a.moving or a.is_queued_for_deletion(): continue
+		if a.has_meta("swims") or a.c["statuses"].has("held"): continue      # in the water on purpose (ext/croc.gd)
 		var o = m.occ.get(a.hex)
 		var bad: bool = not m.inside(a.hex)
 		if not bad and m.blocked[m.ti(a.hex)] == 1 and _door_at(a.hex) == null: bad = true

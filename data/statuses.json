@@ -2,6 +2,7 @@
  "poisoned": {"name": "Poisoned", "desc": "Losing health every turn.", "dot": 3, "dur": 5, "mods": {"to_hit": -5}},
  "bleeding": {"name": "Bleeding", "desc": "Losing health every turn until bandaged.", "dot": 2, "dur": 6},
  "burning": {"name": "Burning", "desc": "On fire.", "dot": 4, "dur": 3},
+ "held": {"name": "In its jaws", "icon": "crippled", "desc": "It has hold of you. You cannot walk, and every movement costs more. Hurt it badly enough and it lets go.", "dur": 4, "mods": {"ap": -3, "ac": -10}},
  "stunned": {"name": "Stunned", "desc": "Cannot act.", "dur": 1, "skip": true},
  "knockdown": {"name": "Knocked down", "desc": "On the ground: loses the turn and is easy to hit.", "dur": 1, "skip": true},
  "blind": {"name": "Blinded", "desc": "Accuracy and sight severely reduced.", "dur": 4, "mods": {"to_hit": -40, "sight": -10}},

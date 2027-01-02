@@ -1,5 +1,5 @@
 {
- "boss_foreman": {"name": "The Foreman", "sprite": "tp_foreman", "portrait": "foreman", "level": 16, "hp_max": 460, "ap_max": 9, "ac_base": 4, "boss": true,
+ "boss_foreman": {"name": "The Foreman", "sprite": "tp_foreman", "portrait": "foreman", "pace": 0.5, "level": 16, "hp_max": 460, "ap_max": 9, "ac_base": 4, "boss": true,
   "attrs": {"STR": 10, "PER": 8, "END": 10, "CHA": 1, "INT": 6, "AGI": 3, "LCK": 5, "WIL": 10},
   "skills": {"rifles": 78, "unarmed": 80, "melee": 80},
   "natural": {"name": "Rivet gun", "dmg": [11, 19], "ap": 4, "skill": "rifles", "range": 13, "dtype": "normal", "pen": 20, "sfx": "shot_heavy"},
@@ -7,7 +7,7 @@
   "flags": ["mechanical", "fearless", "night_vision", "immune_poisoned", "immune_bleeding", "immune_stunned", "immune_knockdown"],
   "team": "boss_foreman", "morale": 100, "xp": 2200, "tags": ["robot"], "sfx": {"hurt": "hit_metal", "die": "explosion"}, "dialogue": "boss_foreman",
   "inv": [["electronics", [4, 7]], ["scrap_metal", [6, 10]], ["power_cell", [2, 3]], ["bs_estop_key", 1]],
-  "on_death": ["set_flag('foreman_destroyed')", "give_random('hammer_power', 'epic')", "lore('bs_foreman')"],
+  "on_death": ["set_flag('foreman_destroyed')", "only(not flag('foreman_stood_down') and not flag('kw_estop'), \"give('u_foreman_hook')\", \"say('The hook arm breaks under the weight of the cab. It had put its tools down.', 'dim')\")", "lore('bs_foreman')"],
   "barks": ["SHIFT IN PROGRESS.", "STAND CLEAR OF THE POURING FLOOR.", "IDLENESS IS NOTED."],
   "desc": "A crane with opinions. Four jointed legs clamped to the gantry rail, a hook arm that reaches every corner of the pouring floor, and under the cab a loudspeaker and one red lamp that has watched this shift for a hundred and twenty-four years."},
 
@@ -29,7 +29,7 @@
   "flags": ["fearless", "immune_stunned", "immune_knockdown"],
   "team": "boss_court", "morale": 100, "xp": 800, "tags": ["human", "hollow"], "sfx": {"hurt": "hollow_moan", "die": "hollow_moan"}, "dialogue": "boss_hollow_king",
   "inv": [["bs_chair_signet", 1], ["val_medal", 1], ["val_watch", 1]],
-  "on_death": ["set_flag('king_dead')", "set_hostile('boss_court', false)", "give_random('coil_pistol', 'legendary')", "lore('bs_hollow_king')"],
+  "on_death": ["set_flag('king_dead')", "set_hostile('boss_court', false)", "only(not flag('king_adjourned'), \"give('u_point_of_order')\", \"say('The gavel rolls under the Chair and is not there when you look. The meeting was over.', 'dim')\")", "give_random('coil_pistol', 'epic')", "lore('bs_hollow_king')"],
   "barks": ["...the chair recognises...", "...order...", "...is there a seconder..."],
   "desc": "A very tall old man in what was once the best suit in Europe, seated at the head of a drowned chamber. The eyes are open and nobody is behind them. Everything else in the room is arranged around the direction he is facing."},
 
@@ -42,7 +42,7 @@
   "barks": ["...point of order...", "...seconded...", "...the member will resume his seat..."],
   "desc": "A Hollow in the remains of a delegate's suit, an order paper still folded in one hand. It stands when he stands and sits when he sits. It has done so since the sixth of November 2073."},
 
- "boss_mother": {"name": "The Mother Below", "sprite": "tp_mother", "level": 16, "hp_max": 520, "ap_max": 8, "ac_base": 2, "boss": true,
+ "boss_mother": {"name": "The Mother Below", "sprite": "tp_mother", "pace": 0.5, "level": 16, "hp_max": 520, "ap_max": 8, "ac_base": 2, "boss": true,
   "attrs": {"STR": 10, "PER": 7, "END": 10, "CHA": 6, "INT": 6, "AGI": 2, "LCK": 5, "WIL": 9},
   "skills": {"unarmed": 80, "rifles": 74},
   "natural": {"name": "Spat bile", "dmg": [10, 17], "ap": 4, "skill": "rifles", "range": 8, "dtype": "poison", "sfx": "water_splash", "status": "poisoned", "status_chance": 30},
@@ -50,9 +50,20 @@
   "flags": ["fearless", "night_vision", "immune_poisoned", "immune_stunned", "immune_knockdown"],
   "team": "boss_mother", "morale": 100, "xp": 2400, "tags": ["mutant"], "sfx": {"hurt": "creature_growl", "die": "creature_die"}, "dialogue": "boss_mother",
   "inv": [["gland_adrenal", [2, 3]], ["gland_venom", [2, 4]], ["bs_cradle_graft", 2]],
-  "on_death": ["set_flag('mother_dead')", "set_hostile('boss_mother', false)", "karma_add(-10)", "lore('bs_mother')"],
+  "on_death": ["set_flag('mother_dead')", "only(not flag('mother_spared'), \"give('u_cradle_hide')\", \"say('There is nothing here you could take and still look at.', 'dim')\")", "set_hostile('boss_mother', false)", "karma_add(-10)", "lore('bs_mother')"],
   "barks": ["A hum, felt in the teeth rather than heard.", "Something vast shifts, and settles."],
-  "desc": "She fills the end of the cavern the way a root fills a pot. Pale, ribbed, warm as bread. Feed lines as thick as your leg run into her from the old machines. There is no face, but a great many small things in the dark are looking at you on her behalf."},
+  "desc": "Twice your height and wider than that, pale, fold over fold, warm as bread. She stands on two legs like gateposts, and the sockets of old feed lines stick out of her back. Somewhere between the hair and the first chin there is a face. A great many small things in the dark are looking at you on her behalf."},
+
+ "boss_croc": {"name": "Bailiff", "sprite": "tp_croc", "level": 9, "hp_max": 300, "ap_max": 9, "ac_base": 10, "boss": true,
+  "attrs": {"STR": 10, "PER": 7, "END": 10, "CHA": 1, "INT": 3, "AGI": 5, "LCK": 5, "WIL": 8},
+  "skills": {"unarmed": 88},
+  "natural": {"name": "Jaws", "dmg": [14, 24], "ap": 4, "skill": "unarmed", "range": 2, "pen": 10, "sfx": "creature_growl", "status": "bleeding", "status_chance": 35},
+  "mods": {"dr_normal": 30, "dr_blunt": 30, "dr_poison": 60, "dr_cold": 20, "rad_resist": 80},
+  "flags": ["fearless", "night_vision", "immune_stunned", "immune_knockdown"],
+  "team": "boss_croc", "ai": "beast", "morale": 100, "xp": 900, "tags": ["animal", "mutant"], "sfx": {"hurt": "creature_growl", "die": "creature_die"},
+  "inv": [["leather", [3, 5]], ["meat_raw", [4, 6]]],
+  "on_death": ["set_flag('croc_dead')", "only(not flag('croc_free'), \"give('u_croc_jaw')\")", "only(not flag('croc_free'), \"give('u_croc_hide')\")", "set_hostile('boss_croc', false)", "only(flag('croc_shot') or flag('croc_free'), 'karma_add(-8)')", "only(quest('zoo_lagoon') < 100, \"quest_set('zoo_lagoon', 40)\")"],
+  "desc": "Five metres of it, the colour of the bottom. Red knobs have grown out of its back in rows, and round its neck there is an iron collar with a stump of chain that somebody put on it to be careful. It must have been a smaller neck then."},
 
  "boss_broodling": {"name": "Broodling", "sprite": "tp_lurker", "tint": "#e6d8d0", "scale": 0.72, "level": 5, "hp_max": 30, "ap_max": 8, "ac_base": 7,
   "attrs": {"STR": 5, "PER": 6, "END": 5, "CHA": 1, "INT": 2, "AGI": 8, "LCK": 4, "WIL": 4},
@@ -70,7 +81,7 @@
   "flags": ["fearless", "immune_poisoned", "immune_bleeding", "immune_stunned", "immune_knockdown"],
   "team": "boss_line", "morale": 100, "xp": 2600, "tags": ["human", "robot"], "sfx": {"hurt": "hit_metal", "die": "death_m"}, "dialogue": "boss_commander",
   "inv": [["bs_countersign", 1], ["val_medal", 2], ["ammo_9mm", [12, 24]]],
-  "on_death": ["set_flag('commander_dead')", "set_hostile('boss_line', false)", "give_random('rifle_amr', 'legendary')", "lore('bs_commander')"],
+  "on_death": ["set_flag('commander_dead')", "set_hostile('boss_line', false)", "only(not flag('commander_relieved'), \"give('u_until_relieved')\", \"say('The bolt of his rifle is gone. He had already handed it in.', 'dim')\")", "lore('bs_commander')"],
   "barks": ["Report.", "The line holds.", "You are out of uniform."],
   "desc": "An old man in a general's greatcoat, standing very straight, because the frame bolted to his spine allows nothing else. Cables run from the collar into the wall. One eye is his own. The voice comes from a grille at his throat a moment before the lips move."},
 
@@ -84,7 +95,7 @@
   "barks": ["HALT. PASSWORD.", "SECTOR QUIET.", "NOTHING TO REPORT. NOTHING TO REPORT."],
   "desc": "A sentry machine in faded field grey with a unit number stencilled over a much older unit number. It has stood the same watch since before the Directorate had a name."},
 
- "boss_war_walker": {"name": "War Walker", "sprite": "tp_warwalker", "portrait": "secbot", "level": 14, "hp_max": 300, "ap_max": 8, "ac_base": 4, "boss": true,
+ "boss_war_walker": {"name": "War Walker", "sprite": "tp_warwalker", "portrait": "secbot", "pace": 0.7, "level": 14, "hp_max": 300, "ap_max": 8, "ac_base": 4, "boss": true,
   "attrs": {"STR": 10, "PER": 7, "END": 10, "CHA": 1, "INT": 3, "AGI": 4, "LCK": 4, "WIL": 10},
   "skills": {"heavy": 76, "unarmed": 72},
   "natural": {"name": "Twin autocannon", "dmg": [12, 20], "ap": 4, "skill": "heavy", "range": 14, "dtype": "normal", "pen": 15, "sfx": "shot_heavy"},
@@ -96,7 +107,7 @@
   "barks": ["TARGET.", "ADVANCING."],
   "desc": "Three metres of walking gun carriage on two reversed legs, built to hold a crossroads against tanks. The paint says SUED 7. Somebody has kept its joints greased for a hundred years, and it is grateful in the only way it knows."},
 
- "boss_choir": {"name": "The Choir", "sprite": "tp_choir", "portrait": "radio", "level": 18, "hp_max": 440, "ap_max": 8, "ac_base": 2, "boss": true,
+ "boss_choir": {"name": "The Choir", "sprite": "tp_choir", "portrait": "radio", "pace": 0.55, "level": 18, "hp_max": 440, "ap_max": 8, "ac_base": 2, "boss": true,
   "attrs": {"STR": 3, "PER": 10, "END": 8, "CHA": 10, "INT": 6, "AGI": 2, "LCK": 6, "WIL": 10},
   "skills": {"energy": 84, "unarmed": 40},
   "natural": {"name": "A held note", "dmg": [11, 18], "ap": 4, "skill": "energy", "range": 10, "dtype": "psychic", "sfx": "radio_voice"},
@@ -104,9 +115,9 @@
   "flags": ["fearless", "night_vision", "immune_poisoned", "immune_bleeding", "immune_stunned", "immune_knockdown", "immune_blind"],
   "team": "boss_choir", "morale": 100, "xp": 2600, "tags": ["mutant"], "sfx": {"hurt": "radio_voice", "die": "radio_voice"}, "dialogue": "boss_choir",
   "inv": [["val_processor", 1], ["junk_radio", 2], ["electronics", [3, 6]]],
-  "on_death": ["set_flag('choir_silenced')", "set_hostile('boss_choir', false)", "rep_add('children_of_ash', -30)", "karma_add(-15)", "give_random('arc_projector', 'legendary')", "lore('bs_choir')"],
+  "on_death": ["set_flag('choir_silenced')", "set_hostile('boss_choir', false)", "rep_add('children_of_ash', -30)", "karma_add(-15)", "only(not flag('choir_heard') and not flag('kt_time_signal'), \"give('u_soloist')\", \"say('The coil goes dark before you can cut it out. It had said what it had to say.', 'dim')\")", "lore('bs_choir')"],
   "barks": ["...are you there, caller...", "...one voice short...", "...please hold..."],
-  "desc": "The field registration unit still stands on the conductor's podium: a trunk of valves and aerials grown over with a hundred years of copper wire, and around it the air itself, thick as a held breath. When it notices you, every loudspeaker in the hall turns very slightly."},
+  "desc": "An audience, in one body. It stands on its hands, as tall as the gallery. Where a head should be there are five, one above the other, and at the very top a small one with both arms raised. Copper wire has grown through all of it, back to the field unit on the podium. Every mouth is open. They breathe in together."},
 
  "boss_chorister": {"name": "Chorister", "sprite": "tp_villager_m", "portrait": "m_villager", "tint": "#c8d4dc", "level": 7, "hp_max": 34, "ap_max": 7, "ac_base": 5,
   "attrs": {"STR": 5, "PER": 5, "END": 5, "CHA": 6, "INT": 1, "AGI": 5, "LCK": 4, "WIL": 1},
@@ -142,13 +153,13 @@
  "boss_surveyor": {"name": "The Surveyor", "sprite": "tp_alien", "portrait": "alien", "level": 20, "hp_max": 260, "ap_max": 10, "ac_base": 10, "boss": true,
   "attrs": {"STR": 6, "PER": 10, "END": 8, "CHA": 5, "INT": 10, "AGI": 8, "LCK": 8, "WIL": 10},
   "skills": {"energy": 95, "unarmed": 70},
-  "natural": {"name": "The instrument", "dmg": [16, 26], "ap": 5, "skill": "energy", "range": 16, "dtype": "energy", "pen": 40, "sfx": "shot_energy"},
+  "natural": {"name": "A small movement of the hand", "dmg": [16, 26], "ap": 5, "skill": "energy", "range": 16, "dtype": "energy", "pen": 40, "sfx": "shot_energy"},
   "mods": {"dr_normal": 30, "dr_energy": 50, "dr_fire": 30, "dr_poison": 85, "dr_psychic": 85, "rad_resist": 100},
   "flags": ["fearless", "night_vision", "immune_poisoned", "immune_stunned", "immune_knockdown", "immune_blind"],
   "team": "boss_surveyor", "morale": 100, "xp": 3000, "tags": ["mutant"], "sfx": {"hurt": "clock_stop", "die": "clock_stop"}, "dialogue": "boss_surveyor",
   "light": {"color": "#9fffd0", "r": 3, "e": 0.5},
   "inv": [["alien_emitter", 1], ["bs_slate", 1]],
   "on_death": ["set_flag('met_surveyor')", "set_flag('surveyor_dead')", "set_hostile('boss_surveyor', false)", "karma_add(-10)"],
-  "barks": ["It does not look up.", "The stylus moves. One more stroke."],
-  "desc": "Tall, and thin in the way of something drawn rather than born. It stands beside a three-legged instrument and makes marks on a slate. It does not look up. You have the strong impression that it has already written you down."}
+  "barks": ["It does not look up.", "The thing in its hand ticks. Once."],
+  "desc": "Grey, and half as tall again as a man, and thin in the way of something drawn rather than born. The head is too big for the neck. The eyes are black all the way through and do not close. It holds something small in one hand. It does not look at you. You have the strong impression that it has already counted you."}
 }

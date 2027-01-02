@@ -11,7 +11,7 @@ GLOW_PALE = dict(color="#ffd8c8", r=5, e=.6, flicker=.08, z=1.0, always=True)
 def build():
     m = level("mutterschacht", "Mutterschacht", 42, 42, "rock", "salt_kingdoms", music="dungeon_deep", amb="cave_drips",
               ambient=[0.20, 0.20, 0.24], dark=14, spawn_face=0,
-              first_enter=[txt("Mutterschacht", "The shaft comes down through salt, then through something that is not salt: a pale crust over the rock, warm to the hand, with roots in it as fine as hair.\n\nBelow the last ladder the old foundry begins. The machines are dead and furred white. But there is a hum in the floor, slow and even, and the air smells of bread.\n\nSmall quick things are moving in the dark ahead. They are keeping pace with you. They have not decided anything yet.")])
+              first_enter=[txt("Mutterschacht", "The shaft comes down through salt, then through something that is not salt: a pale crust over the rock, warm to the hand, with threads in it as fine as hair.\n\nBelow the last ladder the old foundry begins. The machines are dead and furred white. But there is a hum in the floor, slow and even, and the air smells of bread.\n\nSmall quick things are moving in the dark ahead. They are keeping pace with you. They have not decided anything yet.")])
     # ---- caves
     m.blob(21, 37, 3.2, "rock", rough=.2)              # foot of the shaft
     room(m, 19, 38, 23, 40, "rock")
@@ -35,7 +35,7 @@ def build():
     m.container("corpse_bag", 23, 36, items=[["bs_brood_scent", 1], ["water_clean", 2], ["junk_cigarettes", 1]], name="Pilgrim", desc="A Child of Ash, laid out neatly with the hands crossed. No wound. A stoppered flask is tucked into the belt, and a card: FOR THE NEXT ONE. WEAR IT AND SHE WILL NOT MIND YOU.")
     m.prop("lamp_floor", 19, 36, light=dict(LAMP_COLD))
     m.prop("sign_post", 23, 38, name="Foundry plate", text="CRADLE - TISSUE FOUNDRY, PILOT\n\nOutput to date: 0 bodies fit for issue.\nProject assessment: too slow. Recommend Press.\nInstruction: maintain nutrient feed pending decision.\n\nThe decision is not recorded.")
-    m.trigger("mb_tunnel", 20, 29, 3, 2, [say("The tunnel opens into a cavern the size of a church. She fills the far end of it the way a root fills a pot.", "quest")])
+    m.trigger("mb_tunnel", 20, 29, 3, 2, [say("The tunnel opens into a cavern the size of a church. Somebody stands at the far end of it, drinking, with her back to you. What you took for the cavern wall was her back.", "quest")])
     # ---- the Cradle
     m.actor("boss_mother", 21, 9, id="mb_mother", face=4)
     for i, (x, y) in enumerate(((16, 14), (26, 14), (14, 19), (28, 19))):

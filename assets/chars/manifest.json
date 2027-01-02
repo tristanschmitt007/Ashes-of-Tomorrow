@@ -1770,5 +1770,79 @@
   "s": 3,
   "first": 78,
   "n": 37
+ },
+ "tp_croc": {
+  "frame": 430,
+  "anchor": [
+   215,
+   267
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2,
+  "cut": 19,
+  "run": [
+   26,
+   6
+  ],
+  "stride": [
+   0.83,
+   1.41
+  ],
+  "listen": [
+   32,
+   6
+  ]
+ },
+ "tp_croc_b": {
+  "frame": 430,
+  "anchor": [
+   215,
+   267
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2,
+  "first": 19,
+  "n": 19
+ },
+ "tp_croc_u": {
+  "frame": 430,
+  "anchor": [
+   215,
+   267
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2,
+  "cut": 19,
+  "run": [
+   26,
+   6
+  ],
+  "stride": [
+   0.0,
+   0.0
+  ]
+ },
+ "tp_croc_u_b": {
+  "frame": 430,
+  "anchor": [
+   215,
+   267
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2,
+  "first": 19,
+  "n": 13
  }
 }

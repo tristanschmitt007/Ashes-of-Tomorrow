@@ -1094,7 +1094,7 @@ def check_maps(db, exprs):
             why = why_blocked(int(a["x"]), int(a["y"]))
             if why.startswith("on the solid prop"):
                 warn("maps", f, who, "actor at %s,%s stands %s (the engine moves it to a free tile nearby)" % (a["x"], a["y"], why))
-            elif why:
+            elif why and not (a.get("swims") and why.startswith("on a void")):
                 err("maps", f, who, "actor at %s,%s is %s (the engine moves it to some free tile nearby)" % (a["x"], a["y"], why))
         # exits and triggers
         for n, e in enumerate(A(m.get("exits"))):

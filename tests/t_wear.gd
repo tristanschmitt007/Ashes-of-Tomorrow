@@ -37,6 +37,7 @@ func _actor(m: MapView, id: String) -> Actor:
 	return null
 
 const PLAIN := 47                    # columns of a vest from before the movements by kind of weapon: Actor._plain_col() fills in; not for the two the player walks
+const ARMED := 78                    # columns with every weapon pose, without the sellers' gestures (who wears a vest makes none: Actor.can_gesture())
 const FIGURES := ["tp_player", "tp_player_f"]
 
 func _test_data() -> void:
@@ -86,7 +87,7 @@ func _test_data() -> void:
 		var t := DB.tex("wear/%s.png" % sid)
 		var cols := int(Hands.track(fig).get("cols", 0))
 		var rc: Array = e.get("rects", [])
-		var good := vests.has(parts[0]) and cols > 0 and t != null and (int(e.get("cols", 0)) == cols or int(e.get("cols", 0)) == PLAIN and not FIGURES.has(fig)) and rc.size() == 8 * int(e.get("cols", 0)) * 6
+		var good := vests.has(parts[0]) and cols > 0 and t != null and (int(e.get("cols", 0)) == cols or [PLAIN, ARMED].has(int(e.get("cols", 0))) and not FIGURES.has(fig)) and rc.size() == 8 * int(e.get("cols", 0)) * 6
 		if good:
 			var k := float(t.get_width()) / float(e["size"][0])      # 1, or 0.5 with texture detail "low"
 			var seen := 0

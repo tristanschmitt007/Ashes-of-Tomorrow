@@ -170,6 +170,7 @@ Three limits stand over everything below:
 1. Done: sewers and cellars under other towns than Eisenheim (Bastion Halden has its own; Dreistrom, Hradek, Salzthron, Dijkfort Zeven, Kingsyard).
 2. Done: beaches with wrecks where the land on the world map meets the sea.
 3. By hand: Talsperre Kaltwasser (done), Platform Nordstern (done).
+   Done since: sellers behind their counters; four former bosses as ordinary enemies; every boss with a lair made by hand and with loot of its own; the crocodile in the zoo. In the works: new figures for The Choir, The Mother Below and The Surveyor.
 4. A huge shopping centre whose people never left: big departments, each a small realm, raiders who roam through it, quests.
 5. A home of one's own.
 6. A livelier world: patrols that walk, factions that fight over places, and places that look different after what the player decided.

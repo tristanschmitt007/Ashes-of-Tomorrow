@@ -91,7 +91,7 @@ func kit_check() -> void:
 	ok(z != null and z.gates.size() == 8, "eight gates on rails (%d)" % (z.gates.size() if z != null else 0))
 	stand(Vector2i(145, 216))
 	for a in m.actors:
-		if a != m.player and a.id != "zoo_director" and not a.c.get("inside", false): reach(a.id)
+		if a != m.player and a.id != "zoo_director" and not a.has_meta("swims") and not a.c.get("inside", false): reach(a.id)
 	for id in ["zoo_guidebox", "zoo_yoursign", "zoo_tank_savanna_tank", "zoo_mara_elephant"]:
 		if ok(m.props.has(id), "there is " + id): reach(id)
 	ok(m.actor_by_id("zoo_irmgard") == null or m.actor_by_id("zoo_irmgard").c.get("inside", false), "nobody sees Irmgard by day")

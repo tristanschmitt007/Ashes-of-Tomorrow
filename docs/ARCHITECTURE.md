@@ -1313,3 +1313,27 @@ the Brute Headsman (`brute_headsman`, leads Brute camps, the wasteland) and the 
   screen and no boss music (`BossExt.is_lesser`). Never combine it with `"boss": true` in the actor; `t_boss` checks that.
 - `boss_hollow_king` (the figure in the chair, with its conversation) and `boss_glass_walker` of the Mirror Field stay where they are, in the strength of a strong single enemy. Old saves and rumours find them.
 - Entries under `"always"` of a loot table may give a range, `["mushroom_glow", [1, 2]]`, like the rolled ones.
+
+## 47. The bosses: lairs, loot and the crocodile
+
+**Lairs made by hand.** Every boss has a room of its own now, built for its fight. Maps: `tools/maps/hollow_court.py` (session chamber with the Chair), `kantorei.py` (concert hall of The Choir), `spiegelgrund.py`
+(the Mirror Field), `fort_hq.py` (General Stahl's operations level), `kladivo_works.py`, `mutterschacht.py`, `fallen_star.py`. Pieces: `tools/art_lairs.py` (ids `bo_...`, sizes in `SINGLE` of `tools/kit.py`, light in `tools/kit_glow.py`).
+
+- High halls: `hall(m, x0, y0, nx, ny, kind, order_n, order_w, corner)` in `hollow_court.py` sets seven-metre walls in lengths of four metres on the two back sides (`k` concert hall, `c` chamber; the letters choose the piece).
+- `enclose(m, solid=90)` in `kladivo_works.py` turns a gap of up to 90 tiles between rooms into masonry. Without it such a gap is a black hole in the floor.
+- `fixture(..., piece="bo_...")` places a fixture of `data/bosses.json` with another picture. A hand-made lair must place them all: `t_boss --only=lairs` checks that they can be reached.
+- **A hand-made level under generated ones:** `data/sites.json` `"hand_levels": {"fort_letzte_wacht": {"5": "fort_hq"}}`. `Sites.build_level()` gives the map the id of the level and ties its stair (`to: "map:s_..."`) to the level above;
+  `Bunkers.fit()` digs the strongroom as always. A level that is already stored in a save stays as it was.
+- A place that was generated when a save was made and has a map of its own now: `Sites._settled_before()` keeps a boss off it who was killed there.
+
+**Loot.** `data/items/boss_loot.json`: one or two things for every boss that exist only once, also for the peaceful endings (`"do"` of a state). Models `tools/art_hands.py`, icons `tools/art_boss_items.py`; what is worn on the head or as a stiff vest
+is listed in `data/wear.json`.
+
+**A boss led by an extension.** `"ext": "<map extension>"` in `data/bosses.json`, for the boss (`prepare`, `turn`, `soak`) or for one ability of kind `ext` (`usable`, `aim`, `before`, `after`, `cut_short`). `"pace"` in the actor: how fast it walks
+(a colossus of several tons never runs).
+
+**The crocodile of the zoo** (`scripts/world/ext/croc.gd`, `boss_croc`) lives in the water (`set_meta("swims", tiles)`), shows two eyes, drags somebody in (status `held`), rolls, comes ashore. The bell on the mud is the other way. Test: `t_croc`, parts `CROC=lurk,fight,hunt,bell,wrong`.
+Sheets: `tp_croc` on land, `tp_croc_u` with everything below the surface left out (`--water idle=1.12,walk=1.02,...`: metres of the model that are under water, by movement).
+
+**Drawing a big creature** (`tools/art_tripo_chars.py`): a `.blend` may be given instead of a `.glb`; `--cut 19` puts the columns from 19 on into `<id>_b.webp` (manifest `"cut"`), because WebP ends at 16383 px; `--foot .62` says where in the frame the ground is;
+`--fit` prints the frame it needs; `--resume` keeps every finished column in `/tmp/tripo_keep_<id>_<column>.png`, so that a long job can be started again.

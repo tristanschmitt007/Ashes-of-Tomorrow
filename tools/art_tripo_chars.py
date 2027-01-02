@@ -9,6 +9,10 @@ animal by the height of its back instead of its full height (antlers and a raise
 --pose <kind>: a four-legged creature whose model has no clips worth using (a walk alone, or none): every frame is posed
 by tools/pose_beast.py from the rest pose. The sheet is that of --beast, with "listen": [32, 6] (looking about) at its end.
 --part 0/3 draws every third column into /tmp, so that three can run side by side; --join 3 puts them together.
+--resume: every finished column is kept in /tmp/tripo_keep_<id>_<column>.png and not drawn again when the same call is repeated.
+--cut 19: a creature so large that 38 columns in high resolution do not fit into one picture: those from column 19 on go into
+<id>_b (manifest "cut" and, for that sheet, "first" and "n"; scripts/world/actor.gd).
+--water idle=.6,walk=.55,..: in the water. The figure is sunk so deep (metres, for each clip) and what is below the surface is not drawn.
 --death: only the five dying columns anew, in a sheet that exists: the body lies on the ground and nothing of it is cut
 off. They may sit elsewhere in their frames than the others; the manifest says how far ("die": [dx, dy]).
 """
@@ -32,14 +36,17 @@ HOVER = float(opt('--hover', 0))           # metres above ground (drones)
 STYLE = opt('--style', 'beast')            # beast | machine : flavour of the synthesised attack / death
 FINE = '--extra' in args or '--wear' in args      # people: the camera comes close to them, so they are drawn at three times their size
 SS = int(opt('--ss', 3 if FINE else 2)); DS = 2      # DS: scale of the depth sheets, which only have to know what lies in front
-HD = 1 if (opt('--sd', False) or FRAME * SS * 26 > 16000) else SS      # sheet resolution: 2 = high resolution (manifest "s"), saved as WebP
+CUT = int(opt('--cut', 0))
+WATER = {k_: float(v_) for k_, v_ in (e_.split('=') for e_ in str(opt('--water')).split(','))} if opt('--water', None) else {}
+HD = 1 if (opt('--sd', False) or FRAME * SS * (CUT or 26) > 16000 + 383 * bool(CUT)) else SS      # sheet resolution: 2 = high resolution (manifest "s"), saved as WebP
 PX = 67.882
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 OUT = str(opt('--out', os.path.join(ROOT, 'assets', 'chars')))
-ANCH = (FRAME // 2, int(round(FRAME * 112 / 144)))
+ANCH = (FRAME // 2, int(round(FRAME * float(opt('--foot', 112 / 144)))))      # --foot .62: where the ground is in the frame, for something long and low
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.gltf(filepath=glb)
+if glb.endswith('.blend'): bpy.ops.wm.open_mainfile(filepath=glb)      # a prepared model: fewer triangles, added pieces, an empty skeleton for --pose
+else: bpy.ops.import_scene.gltf(filepath=glb)
 for o in list(bpy.data.objects):
     if o.type == 'MESH' and o.parent is None and o.name.startswith('Icosphere'):
         bpy.data.objects.remove(o)
@@ -63,7 +70,7 @@ arm.parent = pivot; arm.scale = (S, S, S); arm.rotation_mode = 'XYZ'
 
 # materials: make them matte and slightly gritty
 for mat in bpy.data.materials:
-    if mat.use_nodes:
+    if mat.use_nodes and not mat.name.startswith('keep_'):       # (added pieces keep what they are: a wet eye, iron, a light)
         for n in mat.node_tree.nodes:
             if n.type == 'BSDF_PRINCIPLED':
                 n.inputs['Roughness'].default_value = 0.85
@@ -130,7 +137,7 @@ NCOL = 26
 if BEAST:
     # The clips are made on the spot, so the animal is placed once, by the box of its standing pose: a lunge or a fall keeps its travel.
     NCOL += 6 + (6 if 'graze' in acts or 'listen' in acts else 0)
-    HD = 1 if (opt('--sd', False) or FRAME * SS * NCOL > 16384) else SS
+    HD = 1 if (opt('--sd', False) or FRAME * SS * (max(CUT, NCOL - CUT) if CUT else NCOL) > 16383) else SS
     lo, hi = set_clip('idle'); sc.frame_set(int(lo)); bpy.context.view_layer.update()
     dg = bpy.context.evaluated_depsgraph_get(); pts = []
     for m in meshes:
@@ -157,6 +164,7 @@ def pose(clip, f, yaw_k, extra=None):
         PB.apply(clip, f); arm.location = (-BC.x, -BC.y, -BC.z); arm.rotation_euler = (0, 0, 0); arm.scale = (S, S, S)
         pivot.rotation_euler = (0, 0, 0)
         if PB.ground: arm.location.z -= lowest()               # it lies on what is lowest of it
+        if WATER: arm.location.z -= WATER.get(clip, 0.0)
         pivot.rotation_euler = (0, 0, -math.radians(yaw_k * 45) + math.radians(YAW))
         return
     if BEAST:
@@ -1252,11 +1260,17 @@ if POSE:
     gm = bpy.data.materials.new('contact'); gm.use_nodes = True; gn = gm.node_tree.nodes; gn.clear()
     ao = gn.new('ShaderNodeAmbientOcclusion'); ao.inputs['Distance'].default_value = .17; ao.samples = 12; em = gn.new('ShaderNodeEmission'); go = gn.new('ShaderNodeOutputMaterial')
     gm.node_tree.links.new(ao.outputs['AO'], em.inputs['Color']); gm.node_tree.links.new(em.outputs['Emission'], go.inputs['Surface']); GROUND.data.materials.append(gm)
+    if WATER:
+        bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 0, .002)); SURF = bpy.context.object; sm = bpy.data.materials.new('surface'); sm.use_nodes = True; sn_ = sm.node_tree.nodes; sn_.clear()
+        sm.node_tree.links.new(sn_.new('ShaderNodeHoldout').outputs[0], sn_.new('ShaderNodeOutputMaterial').inputs['Surface']); SURF.data.materials.append(sm)
+        for v_ in ('diffuse', 'glossy', 'transmission', 'shadow'): setattr(SURF, 'visible_' + v_, False)
     def contact():
         for m in meshes: m.visible_camera = False
+        if WATER: SURF.hide_render = True
         GROUND.hide_render = False; keep = sc.cycles.samples, sc.cycles.use_denoising, sc.render.resolution_percentage; sc.cycles.samples = 24; sc.cycles.use_denoising = False; sc.render.resolution_percentage = keep[2] // 2      # (it is blurred anyway)
         sc.render.filepath = tmp + '.g.png'; bpy.ops.render.render(write_still=True); v = np.asarray(Image.open(tmp + '.g.png').convert('RGB').resize((int(sc.render.resolution_x * keep[2] / 100), int(sc.render.resolution_y * keep[2] / 100)), Image.BICUBIC))[..., 0] / 255.0
         for m in meshes: m.visible_camera = True
+        if WATER: SURF.hide_render = False
         GROUND.hide_render = True; sc.cycles.samples, sc.cycles.use_denoising, sc.render.resolution_percentage = keep
         lin = np.where(v <= .04045, v / 12.92, ((v + .055) / 1.055) ** 2.4); d = np.clip((1 - lin - .05) / .75, 0, 1) ** .85 * .8
         return np.asarray(Image.fromarray((d * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.6 * HD)), float) / 255.0
@@ -1268,20 +1282,40 @@ def render():
         q[..., :3] = a[..., :3] * (a[..., 3] / np.maximum(o, 1e-5))[..., None]; im = Image.fromarray((np.clip(q, 0, 1) * 255 + .5).astype(np.uint8))
     return im if HD == SS else im.resize((FRAME, FRAME), Image.LANCZOS)
 
-dirs = range(8)
+if opt('--fit', False):
+    # how much of the frame every pose needs, seen from all eight sides; nothing is drawn
+    worst = np.array([1e9] * 4); where = [None] * 4; by = {}
+    for c, (clip, f, extra) in enumerate(plan):
+        pose(clip, f, 0, extra); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); pts = []
+        for m in meshes:
+            ev = m.evaluated_get(dg); me = ev.to_mesh(); co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co)
+            M = np.array(ev.matrix_world); pts.append(co.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]); ev.to_mesh_clear()
+        V_ = np.concatenate(pts)
+        for k in range(8):
+            a = -math.radians(45 * k); W_ = V_ @ np.array([[math.cos(a), -math.sin(a), 0], [math.sin(a), math.cos(a), 0], [0, 0, 1]]).T
+            x = ANCH[0] + W_ @ np.array(right) * PX; y = ANCH[1] - W_ @ np.array(up) * PX
+            for i, v in enumerate((x.min(), FRAME - x.max(), y.min(), FRAME - y.max())):
+                by.setdefault(clip, [1e9] * 4)[i] = min(by.setdefault(clip, [1e9] * 4)[i], v)
+                if v < worst[i]: worst[i] = v; where[i] = '%s %.2f dir %d' % (clip, f, k)
+    print('fit by clip (left right top bottom):', {c: [int(v) for v in b] for c, b in by.items()})
+    print('fit: room left %.0f (%s), right %.0f (%s), top %.0f (%s), bottom %.0f (%s)' % tuple(v for p_ in zip(worst, where) for v in p_)); sys.exit(0)
+dirs = range(int(opt('--dirs', 8)))      # --dirs 2 with --test: a quick look
 cols = range(NCOL)
 if TEST:
     cols = [0, 6, 13, 17, 24] + ([27, NCOL - 3] if BEAST else [])
-F2 = FRAME * HD; PART = opt('--part', None); JOIN = int(opt('--join', 0))
+F2 = FRAME * HD; PART = opt('--part', None); JOIN = int(opt('--join', 0)); RESUME = '--resume' in sys.argv
 CS = [int(v) for v in str(opt('--cols', '')).split('-') if v]; CS = list(range(CS[0], CS[1] + 1)) if CS else []      # --cols 4-11: only these again; the join takes the rest from the parts of the last whole run
 if PART: cols = (CS or list(range(NCOL)))[int(PART.split('/')[0])::int(PART.split('/')[1])]; tmp = '/tmp/tripo_%s_%s.png' % (out_id, PART.split('/')[0])
 if JOIN: cols = []
 sheet = Image.new('RGBA', (F2 * max(1, len(list(cols))), F2 * 8), (0, 0, 0, 0))
 for ci, c in enumerate(cols):
     clip, f, extra = plan[c]
+    keep_ = '/tmp/tripo_keep_%s_%02d.png' % (out_id, c)      # --resume: a column that is already drawn is not drawn again (big figures take hours)
+    if RESUME and os.path.exists(keep_): sheet.paste(Image.open(keep_), (ci * F2, 0)); continue
     for k in dirs:
         pose(clip, f, k, extra)
         sheet.paste(render(), (ci * F2, k * F2))
+    if RESUME: sheet.crop((ci * F2, 0, (ci + 1) * F2, F2 * 8)).save(keep_ + '.tmp', 'PNG', compress_level=1); os.replace(keep_ + '.tmp', keep_)
     print('col', c, flush=True)
 if PART: sheet.save('/tmp/tripo_%s_%s_%s.png' % ('cols' if CS else 'part', out_id, PART.split('/')[0])); print('part', PART); sys.exit(0)
 if JOIN:
@@ -1300,13 +1334,17 @@ else:
     for ext in ('.png', '.png.import', '.webp'):
         try: os.remove(os.path.join(OUT, out_id + ext))
         except OSError: pass
-    if HD > 1 or PB: sheet.save(os.path.join(OUT, out_id + '.webp'), 'WEBP', quality=92, method=4, alpha_quality=100)
+    if CUT:
+        sheet.crop((0, 0, CUT * F2, F2 * 8)).save(os.path.join(OUT, out_id + '.webp'), 'WEBP', quality=90, method=4, alpha_quality=100)
+        sheet.crop((CUT * F2, 0, NCOL * F2, F2 * 8)).save(os.path.join(OUT, out_id + '_b.webp'), 'WEBP', quality=90, method=4, alpha_quality=100)
+    elif HD > 1 or PB: sheet.save(os.path.join(OUT, out_id + '.webp'), 'WEBP', quality=92, method=4, alpha_quality=100)
     else: sheet.save(os.path.join(OUT, out_id + '.png'))
     mp = os.path.join(OUT, 'manifest.json')
     with open(mp + '.lock', 'w') as lk:
         fcntl.flock(lk, fcntl.LOCK_EX); man = json.load(open(mp))
         man[out_id] = {'frame': FRAME, 'anchor': list(ANCH), 'layer': 'body', 'bare_head': False, 'flash': False, 'tripo': True}
         if HD > 1: man[out_id]['s'] = HD
+        if CUT: man[out_id + '_b'] = dict(man[out_id], first=CUT, n=NCOL - CUT); man[out_id]['cut'] = CUT
         if BEAST:
             man[out_id]['run'] = [26, 6]
             if POSE: man[out_id]['stride'] = [round(v * S, 2) for v in _pb.stride(POSE)]       # metres in one round of the legs, walking and running

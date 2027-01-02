@@ -54,6 +54,39 @@
   "tip": 0.765,
   "yaws": 24
  },
+ "boss_gavel": {
+  "bore": 0.0,
+  "dz": 0.466,
+  "hold": "melee",
+  "length": 0.46,
+  "pitches": 7,
+  "s": 4,
+  "tile": 72,
+  "tip": 0.386,
+  "yaws": 24
+ },
+ "boss_hook": {
+  "bore": 0.0,
+  "dz": 1.16,
+  "hold": "melee2",
+  "length": 1.18,
+  "pitches": 7,
+  "s": 3,
+  "tile": 152,
+  "tip": 0.991,
+  "yaws": 24
+ },
+ "boss_jaw": {
+  "bore": 0.0,
+  "dz": 0.888,
+  "hold": "melee",
+  "length": 0.86,
+  "pitches": 7,
+  "s": 3,
+  "tile": 120,
+  "tip": 0.757,
+  "yaws": 24
+ },
  "bottle": {
   "bore": 0.0,
   "dz": 0.209,
@@ -84,6 +117,16 @@
   "s": 2,
   "tile": 48,
   "tip": 0.119,
+  "yaws": 36
+ },
+ "cap_keeper": {
+  "bore": 0.113,
+  "hold": "head",
+  "length": 0.272,
+  "pitches": 13,
+  "s": 2,
+  "tile": 56,
+  "tip": 0.158,
   "yaws": 36
  },
  "chainblade": {
@@ -227,6 +270,16 @@
   "tile": 128,
   "tip": 0.817,
   "yaws": 24
+ },
+ "headset": {
+  "bore": 0.068,
+  "hold": "head",
+  "length": 0.168,
+  "pitches": 13,
+  "s": 2,
+  "tile": 56,
+  "tip": 0.141,
+  "yaws": 36
  },
  "helm_bucket": {
   "bore": 0.108,
@@ -602,6 +655,16 @@
   "tile": 160,
   "tip": 1.044,
   "yaws": 24
+ },
+ "wig": {
+  "bore": 0.025,
+  "hold": "head",
+  "length": 0.21,
+  "pitches": 13,
+  "s": 2,
+  "tile": 72,
+  "tip": 0.091,
+  "yaws": 36
  },
  "wrench": {
   "bore": 0.013,

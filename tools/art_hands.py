@@ -45,7 +45,7 @@ def fine(hid):
     if MODELS[hid][3] == 'head': return SS
     return 4 if MODELS[hid][5] <= 72 else 3
 GRID = {'head': (36, 13)}               # what is worn on the head turns with it in finer steps: 36 headings x 13 pitches
-TONE = {'helm_goggles': 0.80, 'hood': 0.78}     # how much of its brightness a pale model keeps beside the dark figures
+TONE = {'helm_goggles': 0.80, 'hood': 0.78, 'boss_jaw': 0.80}     # how much of its brightness a pale model keeps beside the dark figures
 
 MODELS = {
     # id            source                              tip in the file   length  hold     grip            tile
@@ -110,6 +110,13 @@ MODELS = {
     'hood':        ('20_helm_weiss',                    (1, 0, 0),        0.310, 'head',  (0.44, -0.41),   56),
     'helm_bucket': ('make:bucket',                      None,             0.252, 'head',  (0.50, -0.43),   56),
     'cap':         ('make:cap',                         None,             0.225, 'head',  (0.47, -0.62),   48),
+    'cap_keeper':  ('make:keeper',                      None,             0.272, 'head',  (0.419, -0.415), 56),
+    'wig':         ('make:wig',                         None,             0.210, 'head',  (0.569, -0.119), 72),
+    'headset':     ('make:headset',                     None,             0.168, 'head',  (0.161, -0.404, -0.016), 56),
+    # what the bosses leave behind
+    'boss_hook':   ('make:hook',                        None,             1.18,  'melee2',(0.16, 0.0),    152),
+    'boss_jaw':    ('make:jaw',                         None,             0.86,  'melee', (0.12, 0.0),    120),
+    'boss_gavel':  ('make:gavel',                       None,             0.46,  'melee', (0.16, 0.0),     72),
 }
 
 # ---------------------------------------------------------------- builders: forward +X, up +Z, in metres, any origin
@@ -165,6 +172,85 @@ def make_cap():
     bm.to_mesh(o.data); bm.free()
     bpy.ops.mesh.primitive_torus_add(major_radius=0.104, minor_radius=0.017, major_segments=24, minor_segments=8, location=(0, 0, 0.006))
     t = bpy.context.active_object; t.scale = (1.04, 0.94, 1.0); t.data.materials.append(mat('cuff', (0.06, 0.07, 0.095), 1.0))
+
+def worn(name, col, rough=.7, metal=0.0, wear=(.10, .055, .03), amount=.52, scale=9.0):
+    """paint or bone that has been used: a second colour comes through in patches"""
+    m = mat(name, col, rough, metal); t = m.node_tree; b = t.nodes['Principled BSDF']
+    co = t.nodes.new('ShaderNodeTexCoord'); n = t.nodes.new('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = scale; n.inputs['Detail'].default_value = 7; n.inputs['Roughness'].default_value = .68
+    r = t.nodes.new('ShaderNodeMapRange'); r.inputs['From Min'].default_value = amount; r.inputs['From Max'].default_value = amount + .09; x = t.nodes.new('ShaderNodeMix'); x.data_type = 'RGBA'
+    A, B = [i for i in x.inputs if i.type == 'RGBA'][:2]; O = [o for o in x.outputs if o.type == 'RGBA'][0]
+    A.default_value = (*col, 1); B.default_value = (*wear, 1); t.links.new(co.outputs['Object'], n.inputs['Vector']); t.links.new(n.outputs[0], r.inputs['Value']); t.links.new(r.outputs[0], x.inputs[0]); t.links.new(O, b.inputs['Base Color'])
+    return m
+def tube(name, P, r, m, flat=1.0, n=12):
+    """a bent bar through the points P, its thickness r(t) with t from 0 to 1, flattened across"""
+    V = []; F = []; k = len(P); P = [Vector(p) for p in P]
+    for i, p in enumerate(P):
+        d = (P[min(k - 1, i + 1)] - P[max(0, i - 1)]).normalized(); y = Vector((0, 1, 0)); u = d.cross(y).normalized(); q = r(i / (k - 1))
+        V += [p + u * q * math.cos(2 * math.pi * j / n) + y * q * flat * math.sin(2 * math.pi * j / n) for j in range(n)]
+    for i in range(k - 1): F += [(i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n, (i + 1) * n + j) for j in range(n)]
+    F += [tuple(range(n)), tuple(range((k - 1) * n, k * n))]
+    me = bpy.data.meshes.new(name); me.from_pydata(V, [], F); me.materials.append(m); me.shade_smooth(); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); return o
+def make_hook():
+    """the Foreman's own: a length of his crane arm, the cable block, the hook; a strap of belting where one has to hold it"""
+    yel = worn('crane', (.42, .25, .03), .62, .3, amount=.50); blk = worn('stripe', (.03, .03, .03), .7, .2, amount=.56); st = worn('iron', (.13, .125, .12), .5, .7, amount=.55); belt = mat('belting', (.045, .035, .028), .95)
+    box('strut', (.66, .050, .050), (.33, 0, 0), yel)
+    for i in range(5): box('s%d' % i, (.045, .052, .052), (.33 + .068 * i, 0, 0), blk)
+    for y in (-.030, .030): cyl('rod', .009, .60, (.33, y, .030), st)
+    cyl('belt', .036, .20, (.16, 0, 0), belt); [cyl('b%d' % i, .039, .012, (.075 + .034 * i, 0, 0), belt) for i in range(6)]; cyl('cap', .034, .03, (-.005, 0, 0), st)
+    box('block', (.13, .085, .115), (.70, 0, 0), yel); cyl('sheave', .066, .05, (.70, 0, .012), st, axis='Y', verts=20); cyl('axle', .018, .10, (.70, 0, .012), BRIGHT(), axis='Y')
+    cyl('swivel', .034, .06, (.79, 0, 0), st); cyl('nut', .046, .028, (.815, 0, 0), BRIGHT(), verts=6)
+    R = .125; P = [(.82, 0, 0), (.86, 0, .01)] + [(.985 - R * math.cos(a), 0, R * math.sin(a)) for a in [math.radians(q) for q in range(18, 235, 12)]]
+    tube('hook', P, lambda t: .030 + .020 * math.sin(min(1, t * 1.15) * math.pi) - .024 * max(0, t - .82) / .18, st, .78, 14)
+    tube('latch', [(.90, 0, .045), (.95, 0, .0), (.985, 0, -.055)], lambda t: .009, BRIGHT(), 1.6, 8)
+def make_jaw():
+    """the lower jaw of an old crocodile, both halves, bound where they meet; the grip is its own hide and a length of its own chain"""
+    bone = worn('bone', (.36, .30, .20), .75, 0, (.13, .085, .045), .53, 7.0); tooth = worn('tooth', (.52, .47, .34), .45, 0, (.24, .17, .08), .60, 14.0); hide = worn('hide', (.055, .07, .035), .9, 0, (.03, .035, .02), .5, 30.0); iron = worn('chain', (.14, .09, .06), .6, .6, amount=.5)
+    Y = lambda t: .062 * (1 - t) ** .8 + .012; Z = lambda t: .030 * math.sin(t * 3.0) - .01
+    for s in (-1, 1):
+        tube('ramus', [(.10 + .70 * t, s * Y(t), Z(t)) for t in [i / 16 for i in range(17)]], lambda t: .030 - .010 * t + .008 * math.sin(t * math.pi), bone, .62, 12)
+        for i in range(11):
+            t = .24 + .072 * i; x, y, z = .10 + .70 * t, s * Y(t), Z(t) + .020; h = .040 + .030 * ((i * 7) % 3 == 0) + .022 * (i in (8, 9))
+            tube('tooth', [(x, y, z), (x - .006, y + s * .006, z + h * .6), (x - .022, y + s * .004, z + h)], lambda q: .0125 * (1 - q) ** .7 + .0008, tooth, .9, 8)
+        box('hinge', (.07, .020, .060), (.115, s * .070, .022), bone, rot=(0, .5, 0))
+    cyl('grip', .026, .21, (.065, 0, 0), hide); [cyl('w%d' % i, .029, .010, (-.02 + .030 * i, 0, 0), hide) for i in range(6)]; box('bind', (.05, .15, .045), (.165, 0, 0), hide)
+    for i in range(7):
+        bpy.ops.mesh.primitive_torus_add(major_radius=.016, minor_radius=.0048, major_segments=14, minor_segments=6, location=(.180 + .004 * (i % 2), .052 * math.cos(i * .9 + .4), .040 * math.sin(i * .9 + .4)), rotation=(i * .9, (i % 2) * 1.4, .5)); bpy.context.active_object.data.materials.append(iron)
+def make_gavel():
+    """the chairman's: walnut and brass, heavier than it needed to be"""
+    wal = worn('walnut', (.085, .038, .018), .38, 0, (.035, .018, .01), .5, 16.0); br = worn('brass', (.20, .13, .04), .5, .45, (.08, .055, .025), .54, 12.0)
+    tube('haft', [(0, 0, 0), (.05, 0, 0), (.12, 0, 0), (.24, 0, 0), (.34, 0, 0), (.39, 0, 0)], lambda t: .016 + .005 * math.sin(t * 6.3 + .5), wal, 1.0, 14); cyl('pommel', .021, .018, (.0, 0, 0), br, verts=18)
+    cyl('head', .046, .13, (.415, 0, 0), wal, axis='Z', verts=26)
+    for z in (-.068, .068): cyl('face', .049, .014, (.415, 0, z), br, axis='Z', verts=26)
+    for z in (-.034, .034): cyl('ring', .0485, .008, (.415, 0, z), br, axis='Z', verts=26)
+    cyl('plate', .0475, .030, (.415, 0, 0), br, axis='Z', verts=26)
+
+def make_keeper():
+    """the head keeper's cap: bottle green, a cracked peak, the zoo's brass badge"""
+    cl = worn('cloth', (.030, .052, .036), .95, 0, (.060, .058, .040), .56, 16.0); pk = worn('peak', (.018, .016, .015), .32, 0, (.06, .05, .04), .60, 20.0); br = worn('brass', (.28, .18, .05), .42, .6, (.09, .06, .03), .58, 30.0)
+    cyl('band', .107, .046, (0, 0, .006), cl, axis='Z', verts=30); cyl('crown', .110, .038, (.004, 0, .046), cl, axis='Z', r2=.137, verts=30); cyl('top', .137, .022, (.006, 0, .075), cl, axis='Z', r2=.118, verts=30)
+    cyl('cord', .1085, .009, (.001, 0, .024), br, axis='Z', verts=30); cyl('badge', .019, .010, (.116, 0, .050), br, axis='X', verts=14)
+    V = []; n = 13
+    for r in (0, 1):
+        for i in range(n): a = math.radians(-74 + 148 * i / (n - 1)); q = .105 + r * .062 * max(0, math.cos(a)) ** .6; V.append((q * math.cos(a), q * math.sin(a) * .98, -.006 - r * .030 * math.cos(a)))
+    F = [(i, i + 1, n + i + 1, n + i) for i in range(n - 1)]; me = bpy.data.meshes.new('peak'); me.from_pydata(V, [], F); me.materials.append(pk); me.shade_smooth(); o = bpy.data.objects.new('peak', me); bpy.context.scene.collection.objects.link(o)
+    s = o.modifiers.new('s', 'SOLIDIFY'); s.thickness = .004; bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.object.modifier_apply(modifier='s')
+def make_wig():
+    """the full horsehair of the Chair: rolls in rows, two tails behind, a hundred and twenty-four years of dust"""
+    hair = worn('horsehair', (.33, .29, .22), .95, 0, (.15, .12, .08), .50, 22.0)
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=14, radius=.112, location=(-.006, 0, -.012)); o = bpy.context.active_object; o.scale = (1.02, .95, .96); o.data.materials.append(hair)
+    bpy.ops.object.transform_apply(scale=True); bm = bmesh.new(); bm.from_mesh(o.data); bmesh.ops.bisect_plane(bm, geom=bm.verts[:] + bm.edges[:] + bm.faces[:], plane_co=(.03, 0, .010), plane_no=(.55, 0, -1), clear_outer=True); bm.to_mesh(o.data); bm.free()
+    for row in range(5):                                                       # rolls that lie along the head, from the brow to the nape
+        for s in (-1, 1):
+            for k in range(3):
+                y = s * (.100 + .010 * row * (row < 3)); cyl('roll', .0165, .050, (.050 - .052 * k, y, .028 - .032 * row), hair, verts=12); cyl('end', .009, .054, (.050 - .052 * k, y, .028 - .032 * row), mat('dark', (.05, .04, .03), 1.0), verts=10)
+    for row in range(6): cyl('back', .0165, .15 - .008 * abs(row - 2), (-.108 - .006 * (row in (1, 2, 3)), 0, .030 - .030 * row), hair, axis='Y', verts=12)
+    for s in (-1, 1): tube('tail', [(-.110, s * .030, -.14), (-.122, s * .034, -.19), (-.112, s * .032, -.24)], lambda t: .015 - .006 * t, hair, 1.0, 10)
+def make_headset():
+    """an operator's set out of the Kantorei, row twelve: two cups, a sprung band, a microphone that is not connected to anything"""
+    bk = worn('bakelite', (.022, .020, .020), .35, 0, (.08, .06, .04), .58, 16.0); st = worn('band', (.16, .155, .15), .45, .7, amount=.58); pad = mat('pad', (.05, .035, .028), .95)
+    tube('band', [(0, .104 * math.cos(a), -.062 + .172 * math.sin(a)) for a in [math.radians(q) for q in range(0, 181, 10)]], lambda t: .0085, st, 1.9, 8)
+    for s in (-1, 1): cyl('pad', .040, .018, (.004, s * .098, -.072), pad, axis='Y', verts=22); cyl('cup', .036, .026, (.004, s * .117, -.072), bk, axis='Y', verts=22); cyl('ring', .038, .006, (.004, s * .110, -.072), st, axis='Y', verts=22); cyl('hub', .012, .008, (.004, s * .132, -.072), st, axis='Y', verts=14)
+    tube('boom', [(.010, .126, -.086), (.060, .122, -.118), (.112, .085, -.142), (.132, .040, -.146)], lambda t: .0052, st, 1.0, 8); cyl('mic', .015, .030, (.134, .026, -.146), bk, axis='Y', verts=14); cyl('lamp', .0055, .008, (.004, .138, -.050), mat('lamp', (.9, .25, .05), .4, 0, (1.0, .30, .05)), axis='Y', verts=10)
 
 # ---------------------------------------------------------------- scene
 def scene(tile, ss=SS):
@@ -321,6 +407,19 @@ def render(hid):
         json.dump(man, open(mp, 'w'), indent=1, sort_keys=True)
     print('done', hid, flush=True)
 
+def icon(hid, name):
+    """the same model as a picture for the bag: assets/ui/icons/<name>.png, 128 px with the dark contour of the others (tools/art_tripo_icons.py)"""
+    from PIL import ImageFilter
+    root, tip_d, bore = build(hid); sc = scene(300, 2); S = 128; head = MODELS[hid][3] == 'head'
+    sc.camera.data.ortho_scale = MODELS[hid][2] * (3.2 if head else 1.5); sc.cycles.samples = 64
+    root.matrix_world = Matrix.Translation((0, 0, 0)) @ sc.camera.rotation_euler.to_matrix().to_4x4() @ Matrix.Rotation(math.radians(48), 4, 'Z') @ Matrix.Rotation(math.radians(-62), 4, 'X') @ Matrix.Translation((-MODELS[hid][2] * (.5 - MODELS[hid][4][0]), 0, 0))
+    if head: c = sc.camera.matrix_world.translation; root.matrix_world = Matrix.Rotation(math.atan2(c.y, c.x) + .62, 4, 'Z')       # a cap looks at you, a little past you
+    sc.render.filepath = '/tmp/hand_icon_%s.png' % hid; bpy.ops.render.render(write_still=True); im = Image.open(sc.render.filepath).convert('RGBA'); im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox())
+    k = (S - 14) / max(im.size); im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 60, 2)); at = ((S - im.width) // 2, (S - im.height) // 2); a = Image.new('L', (S, S), 0); a.paste(im.getchannel('A'), at)
+    out = Image.new('RGBA', (S, S), (0, 0, 0, 0)); sh = Image.new('RGBA', (S, S), (0, 0, 0, 0)); sh.putalpha(a.filter(ImageFilter.GaussianBlur(4)).point(lambda v: int(v * .55))); out.alpha_composite(sh, (2, 3))
+    co = Image.new('RGBA', (S, S), (10, 12, 10, 0)); co.putalpha(a.filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(.8)).point(lambda v: int(v * .8))); out.alpha_composite(co); out.alpha_composite(im, at); out.save(os.path.join(ROOT, 'assets', 'ui', 'icons', name + '.png')); print('icon', name)
+
+if opt('--icon'): icon(ids[0], opt('--icon')); raise SystemExit
 for hid in (ids or list(MODELS)):
     if hid not in MODELS: raise SystemExit('unknown hand model %s' % hid)
     render(hid)

@@ -16,7 +16,7 @@ Z = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../
 
 W, H, CX, CZ = 290, 290, 145, 110
 def say(t, kind="info"): return "say('%s', '%s')" % (t.replace("'", "\\'"), kind)
-m = Map("sage_zoo", "Sage Zoo", W, H, floor="grass_dry", music="settlement", amb="town_day", region="rhine_republics", water_look="pond", wildlife=False, zoo=[CX, CZ],
+m = Map("sage_zoo", "Sage Zoo", W, H, floor="grass_dry", music="settlement", amb="town_day", region="rhine_republics", water_look="pond", wildlife=False, zoo=[CX, CZ], croc={"feed": [176, 165]},
         weather=["clear", "overcast", "overcast", "rain", "fog", "clear"], spawn_face=6, border_force={"n": "trees", "w": "trees"}, on_enter=["shells()", "zoo()"],
         first_enter=["show_text('Sage Zoo', 'The ticket office is still there. Somebody has painted over the prices: VISITORS FREE. BE INSIDE BY EIGHT.\\n\\nBehind the gate the paths run as straight as on the day when they were laid. There are eight big enclosures with iron bars, and there is washing on the bars, and smoke, and a smell of fried onions. The people are in the cages.\\n\\nOn the paths there is nobody at all, only droppings. They are quite large.')",
                      "discover('sage_zoo')"])
@@ -169,7 +169,7 @@ for x in (7, 9): put(k, "bench", x, -8, solid=False); put(k, "bench", x, -5, sol
 
 for z in (-8, -5): put(k, "specimen_tank", -17, z, name="Empty terrarium", desc="MONITOR. In it, seven pairs of children's boots, by size.")
 for x in (-14, -12, -10, -8): put(k, "bench", x - (x % 4 == 2), -1 if x % 4 else -2, view=True, solid=False, name="Public bench", desc="For whoever wants to listen to the council. It is mostly the same four.") if x in (-14, -10) else None
-put(k, "rg_drawers", -7, 6, name="Register", desc="Born, died, moved into the palm house."); put(k, "f_table_drawer", -4, 4, name="Dr. Falk's desk"); put(k, "chair", -5, 4, solid=False); put(k, "shelf", -13, 8, name="Dressings") if False else None
+put(k, "rg_drawers", -7, 6, id="zoo_register", name="Register", dialogue="zoo_register", desc="Born, died, moved into the palm house."); put(k, "f_table_drawer", -4, 4, name="Dr. Falk's desk"); put(k, "chair", -5, 4, solid=False); put(k, "shelf", -13, 8, name="Dressings") if False else None
 for x, z in ((-16, -19), (-3, -9), (15, -19), (1, -18), (2, 8), (15, 8)): put(k, "g_fern", x, z, solid=False, name="Fern", desc="It was here before anybody. The warm pipe suits it.")
 for x, z in ((15, -8), (15, -5)): put(k, "f_lockers_blue", x, z, name="Lockers", desc="The staff lockers of 2049, in the middle of the floor now, as a wall for somebody's corner.", lint=False)
 put(k, "f_table_trestle", 4, -7, 1, name="Mending table", desc="Forty socks, and a wooden egg."); put(k, "bench", 3, -5, solid=False); put(k, "f_wardrobe", 3, -19, name="Coats, for everybody"); put(k, "f_wardrobe", 5, -19, name="Coats, for everybody")
@@ -210,6 +210,19 @@ put(k, "sandbags", -6, 9) if False else None; put(k, "w_ammo_box", -11, 3, name=
 # ---------------------------------------------------------------- lagoon: the fisher
 k = "lagoon"
 put(k, "tent", -19, 22, name="The Haases' tent", desc="Two bedrolls, one rod."); put(k, "w_barrel_stove", -16, 24, name="Smoker", desc="Carp, both heads."); put(k, "f_table_trestle", -13, 26, 1, name="Gutting table"); put(k, "barrel", -10, 27, name="Live carp"); put(k, "w_lantern", -15, 27, name="Lamp"); put(k, "z_bank_x", 3, 28, solid=False, name="Bench")
+# behind the gap in the rocks: a bank of mud, and a bell. What lives in the water comes out here (ext/croc.gd)
+LX, LZ = PLOT[k]; BANK = set()
+for z in range(6, 26):
+    for x in range(-18, 14):
+        e = ((x + 3) / 11.5) ** 2 + ((z - 16.5) / (7.6 if z < 17 else 9)) ** 2 + .16 * math.sin(x * .9 + z * .5) * math.cos(z * .8 - x * .3)
+        if e < 1 and m.fl[LZ + z][LX + x] == "water": m.fl[LZ + z][LX + x] = "mud"; BANK.add((x, z))
+for z in range(22, 29):
+    for x in range(-5, 0): m.fl[LZ + z][LX + x] = "mud" if z < 25 else "dirt"
+put(k, "dr_bell_x", -9, 17, id="zoo_feedbell", name="Feeding bell", dialogue="zoo_feedbell", desc="A brass bell on an upright slab of concrete. The rope rotted away long ago; the clapper still swings.")
+put(k, "bone_pile", 3, 17, name="Bones", desc="A bear, by the skull. Everything has been bitten through once, and then left tidily in one place.")
+put(k, "log_fallen", -13, 13, name="Driftwood", desc="Smooth on top. Something has lain on it, often.")
+for x, z in ((-14, 11), (-12, 9), (6, 12), (7, 15), (5, 10)): put(k, "dm_reed_" + "abc"[(x + z) % 3], x, z, solid=False, lint=False, name="Reeds")
+put(k, "sign_post", 1, 26, id="zoo_bailiff_sign", name="A new sign", solid=False, **{"if": "flag('croc_free')"}, text="BAILIFF\nCrocodylus niloticus. One male, hatched 2019.\n\nEats heads. Bites. Is a perfect gentleman if you ring.\n\nIn another hand, below, and very large: DO NOT RING FOR FUN.")
 
 # ---------------------------------------------------------------- outside: the square, the car park, the road, the two camps
 m.prop("g_terminal", 137, 216, id="zoo_guidebox", name="Audio guide", dialogue="zoo_guidebox", desc="A green box on a post. PRESS THE NUMBER OF THE ANIMAL.")
@@ -240,7 +253,7 @@ A("zoo_ottilie", "bison", 0, 18, 6); A("zoo_wilma", "bison", -11, -14, 6); A("zo
 A("zoo_hedwig", "savanna", 1, -13, 2); A("zoo_guest1", "savanna", -8, -13, 6); A("zoo_guest2", "savanna", 0, 15, 2)
 GONE = {"if": "quest('zoo_gates') != 110"}
 A("zoo_theo", "savanna", -6, 4, 2, **GONE); A("zoo_irmgard", "savanna", 15, -10, 3, **{"if": "quest('zoo_gates') < 110"})
-A("zoo_ansgar", "sky_cage", 0, -5, 2); A("zoo_brother1", "bears", -11, -1, 6); A("zoo_brother2", "bears", 6, 7, 2); A("zoo_ruben", "lagoon", 1, 25, 6)
+A("zoo_ansgar", "sky_cage", 0, -5, 2); A("zoo_brother1", "bears", -11, -1, 6); A("zoo_brother2", "bears", 6, 7, 2); A("zoo_ruben", "lagoon", 2, 26, 6); A("boss_croc", "lagoon", 2, -2, 2, id="zoo_bailiff", swims=True)
 for i, (x, z) in enumerate(((-3, 0), (3, 0), (-3, 2), (3, 2)), 1): A("zoo_pupil%d" % i, "sky_cage", x, z, 6)
 FOLK = [("mara", -16, -5), ("mara", 17, -5), ("reptiles", 10, -3), ("mara", -6, -16), ("palm_hall", -9, -8), ("mara", 1, 15), ("reptiles", 0, 16), ("mara", -5, 14)]
 for i, (k, x, z) in enumerate(FOLK, 1): A("zoo_folk%d" % i, k, x, z, 2, wander=2)

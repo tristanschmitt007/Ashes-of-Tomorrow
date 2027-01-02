@@ -127,12 +127,12 @@
   "desc": "The core is warm now, and gives off a light you can see with your eyes shut. One of one. Somebody at the receiving station has been waiting for this for a hundred and twenty-four years."
  },
  "bs_slate": {
-  "name": "The Surveyor's Slate",
+  "name": "The Surveyor's Tally",
   "type": "misc",
   "icon": "misc",
   "weight": 0.6,
   "value": 5,
-  "desc": "A tablet of something that is not stone. One face is covered in strokes in fives, column after column, far too many. The last group has four. You do not like to think about whose turn the fifth is.",
+  "desc": "A thing the size of a matchbox, of a metal that is never warm. Its face is covered in strokes in fives, column after column, far too many, and they move up to make room. The last group has four. You do not like to think about whose turn the fifth is.",
   "text": "Strokes in fives. You begin to count them, and stop, because the count does not stay the same."
  }
 }

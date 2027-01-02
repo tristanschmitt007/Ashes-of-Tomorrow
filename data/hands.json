@@ -1,6 +1,11 @@
 {
  "_doc": "What a figure holds in its hand (scripts/systems/hands.gd). items: item id -> hand model of assets/hands; class: fallback by the weapon's sprite class; use: hand model shown while an item of that type is used; use_items: the same for single items. Fists and gloves show nothing; brass knuckles sit on the fist.",
  "items": {
+  "u_foreman_hook": "boss_hook",
+  "u_point_of_order": "boss_gavel",
+  "u_croc_jaw": "boss_jaw",
+  "u_until_relieved": "sniper",
+  "u_soloist": "arc",
   "alien_emitter": "arc",
   "arc_pistol": "ball_pistol",
   "arc_projector": "arc",

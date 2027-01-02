@@ -347,6 +347,8 @@ func spend(a: Actor, n: int) -> bool:
 # ---------------------------------------------------------------- player actions
 func player_move(hx: Vector2i) -> void:
 	var p := map.player
+	if p.c["statuses"].has("held"):
+		G.say("It has you. You aren't going anywhere until it lets go.", "bad"); return
 	var path := map.find_path(p.hex, hx, p)
 	if path.is_empty(): return
 	var cost := Rules.move_cost(p.c)
@@ -388,6 +390,7 @@ func _walk(a: Actor, path: Array, spd := 5.5) -> void:
 
 func _ai_move(a: Actor, path: Array, spd := 5.5) -> int:
 	## Walk along the path and pay action points for the hexes actually covered. Returns that number.
+	if a.c["statuses"].has("held"): return 0        # in somebody's jaws (ext/croc.gd)
 	var from := a.hex
 	var px = map.ext.get("pathing")                 # A14: terrain costs; never walk further than the action points pay for
 	if px != null and is_instance_valid(a): path = path.slice(0, px.afford(a, path))

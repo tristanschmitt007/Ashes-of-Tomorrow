@@ -759,7 +759,10 @@ var _ges_front := 0.0
 var _over: Node2D                       # what of the figure reaches over the counter in front of it: drawn a second time, over the counter
 var _over_s: Sprite2D
 
-func can_gesture() -> bool: return not cols_of("lean").is_empty()
+func can_gesture() -> bool:
+	## Not in a stiff vest whose sheet lacks these poses: it would stand still while the figure leans out of it.
+	var c0 := cols_of("lean")
+	return not c0.is_empty() and (_vest == null or int(_vest_inf.get("cols", 0)) > int(c0[0]))
 
 func gesture(id: String, edge := 0.0, front := 0.0, held := "") -> bool:
 	## Something a figure does with its hands while it stands, until the next one ("" ends it). edge, front: how far ahead of it, in

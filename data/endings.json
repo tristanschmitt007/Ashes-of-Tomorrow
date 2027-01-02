@@ -201,7 +201,7 @@
    {"if": "quest('comp_ada') > 0", "text": "Ada Flint stayed for the end and left before the speeches. She took nothing that was not hers. She made a point of telling people so."}]},
 
   {"id": "surveyor", "title": "", "slides": [
-   {"if": "flag('met_surveyor')", "text": "In the burnt corner of the map, at the dead hour, a tall thin figure made one more stroke on its slate, at the end of a column of fives. Then it folded its tripod."}]},
+   {"if": "flag('met_surveyor')", "text": "In the burnt corner of the map, at the dead hour, something in the hand of a tall thin figure ticked once more, at the end of a column of fives. Then it closed its hand."}]},
 
   {"id": "you", "title": "{name}", "slides": [
    {"ending": ["echo"], "text": ""},

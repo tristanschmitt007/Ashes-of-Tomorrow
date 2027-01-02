@@ -2884,6 +2884,14 @@
    "hub": {
     "text": [
      {
+      "if": "quest('zoo_lagoon') == 110",
+      "text": "The rod leans against the rock. Ruben Haas is throwing heads into the lagoon, one at a time, as you would feed ducks. \"Left side,\" he says. \"He likes it if it lands on the left.\""
+     },
+     {
+      "if": "quest('zoo_lagoon') == 100",
+      "text": "\"They've moved up,\" says Ruben. \"The carp. They used to keep to the far side, all of them, and I thought that was how carp are.\""
+     },
+     {
       "if": "(hour() >= 20 or hour() < 5)",
       "text": "\"They come and drink on the other side,\" says Ruben quietly. \"If you don't put a light on, they don't mind. It's the same water.\""
      },
@@ -2907,6 +2915,30 @@
       "once": true
      },
      {
+      "text": "What did it look like, the bubble?",
+      "to": "ask",
+      "any": true,
+      "if": "quest('zoo_lagoon') == 0 and flag('zoo_bubble')"
+     },
+     {
+      "text": "About your hippopotamus.",
+      "to": "news",
+      "any": true,
+      "if": "quest('zoo_lagoon') >= 10 and quest('zoo_lagoon') < 40"
+     },
+     {
+      "text": "It's dead. It was a crocodile.",
+      "to": "dead",
+      "any": true,
+      "if": "quest('zoo_lagoon') == 40"
+     },
+     {
+      "text": "It was the collar. It's off.",
+      "to": "free",
+      "any": true,
+      "if": "quest('zoo_lagoon') == 50"
+     },
+     {
       "text": "Good catch.",
       "to": "end",
       "any": true
@@ -2917,10 +2949,90 @@
     "text": "He thinks about how much you can bear. \"There was a hippopotamus,\" says Ruben. \"On the list, from before. Nobody ever let it out; it wasn't *in*, they said, when they looked.\" He draws the line in a little way. \"They get to be fifty or so. So it can't be.\"\n\nOut in the middle of the lagoon a bubble comes up, about as big as a plate.",
     "options": [
      {
+      "text": "Do you want me to find out?",
+      "to": "ask",
+      "any": true
+     },
+     {
       "text": "[Look at the water for a bit.]",
       "to": "end",
       "any": true
      }
+    ],
+    "do": [
+     "set_flag('zoo_bubble')"
+    ]
+   },
+   "ask": {
+    "text": "Ruben looks round for his wife before he answers. \"There were three bears,\" he says. \"The brothers will tell you two, but there was a third. In November it came down here to drink, where the rocks are low. I was mending the net. I looked down at the net, and I looked up.\"\n\nHe shows you with his hands how big the ring in the water was.\n\n\"They'll have written it down, the old people. They wrote everything down. Magda's lot keep the register, in the reptile house. Only don't say that I asked. They'd shut the lagoon, and then what do we eat?\"",
+    "options": [
+     {
+      "text": "I'll look in the register.",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "Who goes down to the water here?",
+      "to": "who",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('zoo_lagoon', 10)"
+    ]
+   },
+   "who": {
+    "text": "\"Nobody.\" He thinks. \"I used to. There's a flat place behind the rocks there, mud, very good for the net.\" He draws in the line, and looks at the hook for some time. \"I don't *not* go because of that. I've got a bad knee.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "news": {
+    "text": [
+     {
+      "if": "quest('zoo_lagoon') >= 20",
+      "text": "You tell him what is on the card. He nods for a long time.\n\n\"During the works,\" says Ruben. \"Till return.\" He looks at the water. \"A hundred and twenty-four years. And nobody's rung.\" Then he says, lower: \"The bell's still there, you know. On the mud. I hung my coat on it.\""
+     },
+     {
+      "text": "\"In the register,\" says Ruben. \"In the reptile house. If it was in here they'll have written it down. They wrote down the *ducks*.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "dead": {
+    "text": "He takes his cap off, and doesn't seem to know where to put it. \"Well,\" says Ruben. \"Well. Then that was him, and not the winters.\" He counts tokens out of a tobacco tin, and after that he goes on holding the tin. \"He never took one of us, you know. In all that time. I keep thinking he could count.\"",
+    "options": [
+     {
+      "text": "[Take the tokens.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('zoo_lagoon', 100)"
+    ]
+   },
+   "free": {
+    "text": "\"You rang it,\" says Ruben Haas. \"I heard it. Three short. I thought, that's supper, and my feet had already got up.\" He wipes his eyes with the back of the hand that hasn't got a fish in it. \"My great-grandmother used to say it to us when we wouldn't come in. *The Bailiff's waiting.* We thought that was a man.\"\n\nHe gives you the tin with the tokens, and the tin as well.",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "quest_set('zoo_lagoon', 110)"
     ]
    }
   }
@@ -2935,7 +3047,19 @@
   ],
   "nodes": {
    "hub": {
-    "text": "She guts the carp so fast that it looks as if it were being undressed. \"On the sign it says we mate for life,\" says Petra Haas. \"I said to the child, write *so far*.\"",
+    "text": [
+     {
+      "if": "quest('zoo_lagoon') == 110",
+      "text": "\"Heads to the left,\" says Petra Haas, and a head flies over her shoulder without her looking. Behind the rocks something shuts. \"He's had eleven today. I said to Ruben, now we're three.\""
+     },
+     {
+      "if": "quest('zoo_lagoon') == 100",
+      "text": "\"He sits there and looks at it,\" says Petra. \"The water. I said, be glad. He says he is.\""
+     },
+     {
+      "text": "She guts the carp so fast that it looks as if it were being undressed. \"On the sign it says we mate for life,\" says Petra Haas. \"I said to the child, write *so far*.\""
+     }
+    ],
     "options": [
      {
       "text": "[Nod.]",
@@ -3176,6 +3300,317 @@
       "to": "end",
       "any": true
      }
+    ]
+   }
+  }
+ },
+ "zoo_register": {
+  "name": "Register",
+  "portrait": "",
+  "start": [
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "Born, died, moved into the palm house: that is the front drawer. The drawers behind it are older, and there the handwriting is better. LOANS. DEATHS, BIRDS. TRANSFERS 2070 TO 2073.",
+    "options": [
+     {
+      "text": "[Look under TRANSFERS 2073.]",
+      "to": "card",
+      "any": true,
+      "if": "not flag('croc_card')"
+     },
+     {
+      "text": "[Read the card again.]",
+      "to": "card",
+      "any": true,
+      "if": "flag('croc_card')"
+     },
+     {
+      "text": "[Shut the drawer.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "card": {
+    "text": "The last card but two. It has been typed, and somebody has added to it with a pencil.\n\n*NILE CROCODILE, \"BAILIFF\". M. Hatched 2019. 5.1 m. From: BASIN HOUSE. To: LAGOON, during the works. Until: return. CHAIN AND COLLAR, for the public's peace of mind.*\n\n*Feeding bell: three short. He comes out and lies down and waits for his bucket. He is a perfect gentleman if you ring. Do NOT go down there without ringing. H. Lindqvist, Head Keeper.*\n\nThere is a line for the date of the return. It is empty.",
+    "options": [
+     {
+      "text": "[Put it back where it was.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('croc_card')",
+     "only(quest('zoo_lagoon') < 20, \"quest_set('zoo_lagoon', 20)\")"
+    ]
+   }
+  }
+ },
+ "zoo_feedbell": {
+  "name": "Feeding bell",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('croc_dead')",
+    "to": "late"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": [
+     {
+      "if": "flag('croc_free')",
+      "text": "A brass bell on an upright slab of concrete. Somebody has polished it. That will have been Ruben."
+     },
+     {
+      "text": "A brass bell on an upright slab of concrete. The rope rotted away long ago, the clapper still swings. The mud around it is quite smooth, as if something heavy had been drawn over it, many times, and always the same way."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Ring it. Three short.]",
+      "to": "three",
+      "any": true,
+      "if": "flag('croc_card')"
+     },
+     {
+      "text": "[Ring it once, to hear what it sounds like.]",
+      "to": "once",
+      "any": true,
+      "if": "not flag('croc_free')"
+     },
+     {
+      "text": "[Leave it alone.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "once": {
+    "text": "It has a small, clean note. It goes out over the water, and comes back.\n\nIn the middle of the lagoon the leaves begin to move out of somebody's way, and then they stop, as if that somebody had thought of something.",
+    "options": [
+     {
+      "text": "[Take your hand off it.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "sfx('zoo_bell')"
+    ]
+   },
+   "three": {
+    "text": "Three short. Nobody has rung that since the autumn of 2073.\n\nFor as long as it takes to breathe out nothing happens. Then the eyes come up, in the middle, and they don't go under again. They come straight towards you, not fast.",
+    "options": [
+     {
+      "text": "[Stand still.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "sfx('zoo_bell')",
+     "set_flag('croc_fed')",
+     "set_flag('croc_fed_at', state.get('time', 0))",
+     "only(quest('zoo_lagoon') < 30, \"quest_set('zoo_lagoon', 30)\")"
+    ]
+   },
+   "late": {
+    "text": "You touch it, and it hums a little. There's nobody now who would come.",
+    "options": [
+     {
+      "text": "[Leave it alone.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "zoo_croc": {
+  "name": "Bailiff",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('croc_free')",
+    "to": "free"
+   },
+   {
+    "to": "hub"
+   }
+  ],
+  "nodes": {
+   "hub": {
+    "text": "It lies on the mud with its chin down and its mouth open, five metres of it, and waits for its bucket. The inside of the mouth is the yellow of old piano keys.\n\nRound the neck there is an iron collar. It was made for half of this neck. The hide has grown up over it on both sides, and where the lock is, something weeps. It watches your hands.",
+    "options": [
+     {
+      "text": "[Give it meat.]",
+      "to": "meat",
+      "any": true,
+      "if": "has_item('meat_raw') and not flag('croc_meat')"
+     },
+     {
+      "text": "[Kneel down beside the jaws, and work on the lock.]",
+      "to": "open",
+      "any": true,
+      "skill": [
+       "engineering",
+       55
+      ],
+      "fail": "slip",
+      "if": "not flag('croc_meat')"
+     },
+     {
+      "text": "[Kneel down beside the jaws, and work on the lock. It has eaten, and it is thinking about that.]",
+      "to": "open",
+      "any": true,
+      "skill": [
+       "engineering",
+       35
+      ],
+      "fail": "slip",
+      "if": "flag('croc_meat')"
+     },
+     {
+      "text": "[Lay your hand on its neck first, and leave it there, until it breathes out.]",
+      "to": "open",
+      "any": true,
+      "skill": [
+       "animals",
+       45
+      ],
+      "fail": "slip"
+     },
+     {
+      "text": "[Take the collar in both hands and bend it open.]",
+      "to": "open",
+      "any": true,
+      "attr": [
+       "STR",
+       9
+      ]
+     },
+     {
+      "text": "[Put the muzzle behind its eye.]",
+      "to": "shoot",
+      "any": true
+     },
+     {
+      "text": "[Step back, slowly.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "meat": {
+    "text": "You throw it, underarm. The jaws shut. You feel it in the ground. After that it lies as it lay before, only that one of its feet has moved a little nearer to your boot, and stays there.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ],
+    "do": [
+     "take('meat_raw', 1)",
+     "set_flag('croc_meat')"
+    ]
+   },
+   "open": {
+    "text": "It is a good lock. It hasn't moved since a man called Lindqvist turned the key in it and said that it was only for a few weeks. You lie with your cheek against its neck to get at the thing, and hear the heart: one beat, and then nothing for so long that you look up.\n\nThen it gives.",
+    "options": [
+     {
+      "text": "[Get up. Slowly.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('croc_free')",
+     "only(quest('zoo_lagoon') < 50, \"quest_set('zoo_lagoon', 50)\")",
+     "karma_add(6)",
+     "deed('mercy')"
+    ]
+   },
+   "slip": {
+    "text": "The iron turns in the flesh. It isn't angry, you see that quite clearly. It shuts its mouth, as anybody would, and your sleeve was in it.",
+    "options": [
+     {
+      "text": "[Get away!]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "hurt(14)",
+     "set_flag('croc_fed', false)",
+     "start_combat('boss_croc')"
+    ]
+   },
+   "shoot": {
+    "text": "It looks at the thing in your hand, and then past it, for the bucket.",
+    "options": [
+     {
+      "text": "[Pull the trigger.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('croc_shot')",
+       "karma_add(-6)",
+       "set_flag('croc_fed', false)",
+       "start_combat('boss_croc')"
+      ]
+     },
+     {
+      "text": "[Lower it.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "free": {
+    "text": [
+     {
+      "if": "(hour() >= 19 or hour() < 8)",
+      "text": "The eyes look at you over the water, a hand apart. They shut, one after the other, and open again."
+     },
+     {
+      "text": "It lies in the sun with its mouth open. Where the collar was there is a pale ring round its neck, quite smooth, like a place on a wall where a picture used to hang. A wagtail is walking about on its back."
+     }
+    ],
+    "options": [
+     {
+      "text": "[Sit with it for a while.]",
+      "to": "sit",
+      "any": true,
+      "once": true
+     },
+     {
+      "text": "[Leave it in the sun.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "sit": {
+    "text": "You sit down on the mud, not too near. Neither of you has to be anywhere. After half an hour it breathes in.",
+    "options": [
+     {
+      "text": "[Get up.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "add_time(0.5)"
     ]
    }
   }

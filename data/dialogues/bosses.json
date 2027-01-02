@@ -400,7 +400,7 @@
   "nodes": {
    "hum": {
     "speaker": "",
-    "text": "There are no words. There is the hum, which you feel in your back teeth, and a slow attention, like being looked at by a hillside.\n\nSmall pale things have stopped moving in the dark on both sides of you. They are waiting to be told what you are.",
+    "text": "There are no words. There is the hum, which you feel in your back teeth, and a slow attention, like being looked at by a hillside. She stands at the feed line with the end of it in her fists. Between the hair and the jaw there is a very small, very tired face.\n\nSmall pale things have stopped moving in the dark on both sides of you. They are waiting to be told what you are.",
     "options": [
      {
       "text": "[Choir Link] Stop thinking in words, and listen.",
@@ -588,7 +588,7 @@
    },
    "peace": {
     "speaker": "",
-    "text": "The hum is low and even. A broodling looks at you, yawns enormously, and goes back to sleep against her side.",
+    "text": "The hum is low and even. A broodling looks at you, yawns enormously, and goes back to sleep in the crook of her arm.",
     "options": [
      {
       "text": "[Leave.]",
@@ -868,7 +868,7 @@
   "nodes": {
    "tuning": {
     "speaker": "THE CHOIR",
-    "text": "The loudspeakers speak one at a time, each in a different voice, each finishing the last one's sentence.\n\n\"Good evening.\" \"Are you\" \"from the office?\" \"We have been\" \"holding.\" \"We do not mind\" \"holding.\"\n\nIn the stalls, rows of clean, patient people look straight ahead. There is one empty seat in row twelve, and every one of them is aware of it.",
+    "text": "It is standing on its hands in front of the podium. The mouths speak one at a time, each in a different voice, each finishing the last one's sentence.\n\n\"Good evening.\" \"Are you\" \"from the office?\" \"We have been\" \"holding.\" \"We do not mind\" \"holding.\"\n\nIn the stalls, rows of clean, patient people look straight ahead. There is one empty seat in row twelve, and every one of them is aware of it.",
     "options": [
      {
       "text": "[Choir Link] Answer on the band they are speaking on.",
@@ -900,7 +900,7 @@
       "any": true
      },
      {
-      "text": "[Attack the field unit.]",
+      "text": "[Attack it.]",
       "to": "end",
       "any": true,
       "do": [
@@ -911,7 +911,7 @@
    },
    "deaf": {
     "speaker": "THE CHOIR",
-    "text": "\"Please take\" \"a seat.\" \"Somebody will\" \"be with you\" \"shortly.\"\n\nThey cannot hear a voice in the air. They were never air. Whatever speaks to them has to speak on the band they went out on.",
+    "text": "\"Please take\" \"a seat.\" \"Somebody will\" \"be with you\" \"shortly.\"\n\nThey cannot hear a voice in the air. The ears are only for show. Whatever speaks to them has to speak on the band they went out on.",
     "options": [
      {
       "text": "[Think again.]",
@@ -922,7 +922,7 @@
    },
    "petition": {
     "speaker": "THE CHOIR",
-    "text": "For the first time, all the voices say one thing together, very quietly, the way a congregation says amen.\n\n\"We were registered. We were not stored. There was no room. We have been very good.\"\n\n\"We do not ask for bodies any more. We ask for a shelf.\"\n\nOn the podium the field unit chatters and prints a strip as long as your arm.",
+    "text": "For the first time, all the voices say one thing together, very quietly, the way a congregation says amen.\n\n\"We were registered. We were not stored. There was no room. We have been very good.\"\n\n\"We asked for a body. The unit made us one, out of what was sitting here. It is not comfortable. There is always somebody awake.\"\n\n\"We do not ask for bodies any more. We ask for a shelf.\"\n\nOn the podium the field unit chatters and prints a strip as long as your arm.",
     "options": [
      {
       "text": "I will take it to the office that keeps the lists.",
@@ -942,7 +942,7 @@
    },
    "heard": {
     "speaker": "THE CHOIR",
-    "text": "\"Thank you for\" \"calling.\" \"We will\" \"hold.\"\n\nAnd they do. The hall is quiet. In row twelve somebody you take for a chorister turns his head, looks at you with something that is very nearly a person, and turns it back.",
+    "text": "\"Thank you for\" \"calling.\" \"We will\" \"hold.\"\n\nAnd they do. It lets itself down on its elbows, and then on its faces, carefully, so as not to wake anybody. The hall is quiet. In row twelve somebody you take for a chorister turns his head, looks at you with something that is very nearly a person, and turns it back.",
     "options": [
      {
       "text": "[Fold the strip into your coat.]",
@@ -957,7 +957,7 @@
    },
    "dumb": {
     "speaker": "THE CHOIR",
-    "text": "You hum. You are a quarter-tone flat and proud of it.\n\nForty thousand people wince. Something vast leans down to look into you, the way you might look into a cupboard, and finds one shelf with a boot on it.\n\n\"There is not\" \"room.\" \"So sorry.\" \"Do go through.\"",
+    "text": "You hum. You are a quarter-tone flat and proud of it.\n\nForty thousand people wince. Five heads lean down to look into you, the way you might look into a cupboard, and finds one shelf with a boot on it.\n\n\"There is not\" \"room.\" \"So sorry.\" \"Do go through.\"",
     "options": [
      {
       "text": "[Go through, humming.]",
@@ -983,7 +983,7 @@
    },
    "paused": {
     "speaker": "",
-    "text": "The tape reels on the field unit are not turning. A lamp says AWAITING INSTRUCTIONS. In the stalls the choristers sit with their hands on their knees like people waiting for a train.",
+    "text": "The tape reels on the field unit are not turning. A lamp says AWAITING INSTRUCTIONS. The great thing on its hands has stopped with one of them in the air. In the stalls the choristers sit with their hands on their knees like people waiting for a train.",
     "options": [
      {
       "text": "[Leave.]",
@@ -1157,7 +1157,7 @@
   "nodes": {
    "first": {
     "speaker": "",
-    "text": "It does not look up. The stylus makes one more stroke.\n\nYou say something. You are not sure afterwards what. It answers once, without turning, and the voice it uses is your own.\n\n\"Your absence has been noted.\"\n\nThen it goes back to the slate.",
+    "text": "It is half as tall again as a man, and the head is too big for the neck. It does not look up. The small thing in its hand ticks.\n\nYou say something. You are not sure afterwards what. It answers once, without turning, and the voice it uses is your own.\n\n\"Your absence has been noted.\"\n\nThen it goes back to what it is holding.",
     "options": [
      {
       "text": "[Hold out your death certificate.]",
@@ -1166,7 +1166,7 @@
       "if": "has_item('death_certificate')"
      },
      {
-      "text": "[Look at the slate.]",
+      "text": "[Look at the thing in its hand.]",
       "to": "slate",
       "any": true
      },
@@ -1190,7 +1190,7 @@
    },
    "again": {
     "speaker": "",
-    "text": "It does not answer a second time. The instrument on its three legs points at nothing you can see, a little below the horizon.",
+    "text": "It does not answer a second time. It is looking at nothing you can see, a little below the horizon, and its eyes do not close.",
     "options": [
      {
       "text": "[Hold out your death certificate.]",
@@ -1199,7 +1199,7 @@
       "if": "has_item('death_certificate')"
      },
      {
-      "text": "[Look at the slate.]",
+      "text": "[Look at the thing in its hand.]",
       "to": "slate",
       "any": true
      },
@@ -1220,7 +1220,7 @@
    },
    "slate": {
     "speaker": "",
-    "text": "Strokes, in fives, the fifth across the four. Column after column, both faces, cut very small. Far too many.\n\nThe newest group has four strokes.\n\nYou find that you are counting, and that the count does not stay the same, and you stop.",
+    "text": "It is no bigger than a matchbox, and it has no screen; the marks are in the metal. Strokes, in fives, the fifth across the four. They move up to make room. Column after column, very small. Far too many.\n\nThe newest group has four strokes.\n\nYou find that you are counting, and that the count does not stay the same, and you stop.",
     "options": [
      {
       "text": "[Hold out your death certificate.]",
@@ -1245,7 +1245,7 @@
    },
    "trade": {
     "speaker": "",
-    "text": "It takes the certificate. It reads it, as far as you can tell, with interest: name, date, 03:17, cause. It makes no stroke. It puts the paper away somewhere in itself, the way you would file a thing that had finally come in.\n\nThen it lifts the instrument off its tripod and holds it out to you, handle first.\n\nIt is very cold, and it is not heavy enough.",
+    "text": "It takes the certificate. It reads it, as far as you can tell, with interest: name, date, 03:17, cause. The thing in its hand does not tick. It puts the paper away somewhere in itself, the way you would file a thing that had finally come in.\n\nThen it reaches behind itself, into nothing, as you would into a cupboard, and holds something out to you, handle first.\n\nIt is very cold, and it is not heavy enough.",
     "options": [
      {
       "text": "[Take it.]",

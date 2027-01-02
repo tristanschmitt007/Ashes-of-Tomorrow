@@ -265,7 +265,7 @@ class Map:
         for e in self.exits:
             if not any((i, j) in seen for j in range(e["y"], e["y"] + e["h"]) for i in range(e["x"], e["x"] + e["w"])): print("  ! exit unreachable:", e); ok = False
         for a in self.actors:
-            if (a["x"], a["y"]) not in seen: print("  ! actor unreachable or blocked:", a["tpl"], a["x"], a["y"]); ok = False
+            if (a["x"], a["y"]) not in seen and not a.get("swims"): print("  ! actor unreachable or blocked:", a["tpl"], a["x"], a["y"]); ok = False
         for p in self.props:
             if any(k in p for k in ("use", "dialogue", "container", "door", "to", "text")):
                 sw, sh = self.size(p["prop"], p.get("r", 0)) if "prop" in p else (1, 1)

@@ -9,6 +9,7 @@ Image.MAX_IMAGE_PIXELS = None
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); RAW = sys.argv[1]
 only = sys.argv[sys.argv.index('--only') + 1].split(',') if '--only' in sys.argv else None
 FOX = '--fox' in sys.argv; PANE, HALO = ((.66, .95, .60), (.42, 1, .50)) if FOX else ((.96, .70, .38), (1, .62, .28))
+PANE0, HALO0 = PANE, HALO; OTHER = {('bo_cradle', 'bo_mainswitch'): ((1, .30, .18), (1, .14, .07)), ('bo_medplant',): ((.66, .95, .60), (.42, 1, .50)), ('bo_ladle', 'bo_moulds'): ((1, .55, .16), (1, .36, .08))}      # a warning lamp, a pilot lamp, steel
 FILES = {'props': os.path.join(ROOT, 'assets/props/manifest.json'), 'roofs': os.path.join(ROOT, 'assets/roofs/manifest.json')}
 MAN = {k: json.load(open(f, encoding='utf-8')) for k, f in FILES.items()}
 for f in sorted(glob.glob(os.path.join(RAW, '*_glow.png'))):
@@ -20,6 +21,7 @@ for f in sorted(glob.glob(os.path.join(RAW, '*_glow.png'))):
         c = [k for k in MAN['roofs'] if k.rsplit('_', 1)[0] == n.replace('_shell', '')]
         if len(c) != 1: print('  ! nothing in the game is called', n); continue
         todo = [('roofs', c[0])]
+    PANE, HALO = next((c for k, c in OTHER.items() if n.startswith(k)), (PANE0, HALO0))
     for cat, name in todo:
         day = Image.open(os.path.join(ROOT, 'assets', cat, name + '.webp')).convert('RGBA'); me = MAN[cat][name]; s = float(me.get('s', 1)); g = Image.open(f).convert('RGBA')
         A = np.asarray(day.getchannel('A')) > 128; B = np.asarray(g.getchannel('A')) > 128

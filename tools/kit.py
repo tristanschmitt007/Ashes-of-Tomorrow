@@ -175,6 +175,12 @@ MARKET = ['back_' + c for c in ('red', 'blue', 'green', 'rust')] + ['veg', 'fish
 SINGLE.update({'mk_%s_%s' % (n, d): dict(size=(3, 1) if d == 'x' else (1, 3), mid=(0, 0), down=0) for n in MARKET for d in 'xy'})
 SINGLE.update(br_deck_a=dict(size=(6, 6), mid=(0, 0), down=0), br_deck_b=dict(size=(6, 5), mid=(0, 0), down=0), br_drum_x=dict(size=(3, 1), mid=(0, 0), down=0), br_drum_y=dict(size=(1, 3), mid=(0, 0), down=0), kz_dips_x=dict(size=(2, 1), mid=(0, 0), down=0), kz_dips_y=dict(size=(1, 2), mid=(0, 0), down=0))
 SINGLE.update({'br_pier_' + n: (0, 0) for n in 'abc'})
+# the places of the bosses (tools/art_lairs.py): (width along x, depth) of what has an _x and a _y, then what has one picture
+for n, sz in dict(kwall_a=(4, 1), kwall_b=(4, 1), kwall_c=(4, 1), cwall_a=(4, 1), cwall_b=(4, 1), cwall_c=(4, 1), chair=(3, 2), bench_fa=(3, 1), bench_fb=(3, 1), bench_ba=(3, 1), bench_bb=(3, 1), table=(4, 2), rail=(2, 1), riser=(4, 2), piano=(2, 4), pane_a=(2, 1), pane_b=(2, 1), pane_c=(3, 1), pane_d=(2, 1),
+                  shadow_a=(2, 2), shadow_b=(2, 2), shadow_c=(2, 2), helio=(1, 1), maptable=(5, 3), mapwall_a=(4, 1), mapwall_b=(4, 1), cradle=(2, 1), chairs=(4, 1), medplant=(3, 1), mainswitch=(2, 1), forms=(2, 1), ladle=(3, 2), moulds=(4, 1), unfinished=(3, 3), coats=(4, 1)).items():
+    m_ = {'piano': (0, .25), 'unfinished': (-.08, .45)}.get(n, (0, 0)); SINGLE['bo_%s_x' % n] = dict(size=sz, mid=m_, down=0); SINGLE['bo_%s_y' % n] = dict(size=sz[::-1], mid=m_[::-1], down=0)
+SINGLE.update({'bo_' + n: dict(size=sz, mid=(0, 0), down=0) for n, sz in dict(column_k=(1, 1), column_c=(1, 1), candelabra=(1, 1), chandelier=(3, 3), stalls_a=(3, 1), stalls_b=(3, 1), stalls_c=(3, 1), organ=(10, 2), console=(2, 2), podium=(1, 1), drums=(2, 2), player_a=(1, 1), player_b=(1, 1), player_c=(1, 1), harp=(1, 1),
+                                                                       splash_a=(3, 3), splash_b=(2, 2), lectern=(1, 1), flag=(1, 1), footlights=(4, 1)).items()})
 SINGLE.update({'fl_%s_%s' % (n, d): dict(size=(4, 1) if d == 'x' else (1, 4), mid=(0, 0), down=0) for n in ('bare', 'seed', 'turnip', 'potato') for d in 'xy'}); SINGLE['fl_scarecrow'] = (0, 0)
 SINGLE.update(hd_list=dict(size=(3, 1), mid=(0, 0), down=0), **{'hd_%s_%d' % (n, i): dict(size=(3, 1), mid=(0, 0), down=0) for n in ('stall', 'table') for i in range(1, 9)})
 for d in 'xy':

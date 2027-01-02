@@ -2,6 +2,9 @@
  "_doc": "Helmets, masks and stiff body armour that are seen on a figure (scripts/systems/hands.gd, scripts/world/actor.gd). head: item id -> head model of assets/hands (hold 'head', laid on the head of any figure). body: item id -> vest; a figure shows it if assets/wear has the sheet <vest>__<figure> (tools/art_tripo_chars.py --wear renders the vest on that figure). What a companion wears when he or she joins is part of the figure and is not laid over it again. Jackets, coats and whole suits are not layers: they would need figures of their own.",
  "head": {
   "helmet": "helm_pot",
+  "u_keeper_cap": "cap_keeper",
+  "u_chair_wig": "wig",
+  "u_row_twelve": "headset",
   "du_shift_lamp": "helm_pot",
   "helmet_combat": "helm_goggles",
   "helmet_visor": "helm_visor",
@@ -30,6 +33,8 @@
   "diver_cuirass": "vest_diver",
   "leather_reinforced": "vest_leather",
   "hide_armor": "vest_leather",
+  "u_cradle_hide": "vest_leather",
+  "u_croc_hide": "vest_leather",
   "tire_armor": "vest_leather",
   "metal_armor": "vest_plate",
   "metal_armor_heavy": "vest_plate",

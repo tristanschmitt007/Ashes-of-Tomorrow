@@ -11,6 +11,8 @@ extends Node
 ##   fixtures   [prop definitions placed beside the boss when the map does not have a prop with that id]
 ##   also: loc (location id of its lair, read by the site generators), title, intro, music, static (cannot move),
 ##   lesser true: an ordinary enemy that only borrows the announced specials (no bar, no boss music, no introduction),
+##   ext: the map extension that leads it (ext/croc.gd): prepare, turn and soak for the boss; usable, aim, before, after and
+##        cut_short for abilities with "ext": the same name,
 ##   leash "die" (helpers fall with it), skip_first / skip_text (it does not answer the first blow), arrive / leave texts.
 ## Rule of the house: nothing a boss does beyond its plain attack lands without a warning. An ability is
 ## announced on the boss's turn (log line, floating text, marked hexes on the ground) and happens at the
@@ -120,7 +122,7 @@ func danger_hexes() -> Dictionary:
 	return out
 
 func _hurts(p: Dictionary) -> bool:
-	return ["area", "line", "nova", "blink", "hazard"].has(String(p["ab"].get("kind", "area")))
+	return ["area", "line", "nova", "blink", "hazard", "ext"].has(String(p["ab"].get("kind", "area")))
 
 func _map_info(a) -> Dictionary:
 	var all: Dictionary = map.def.get("boss", {}) if map.def.get("boss") is Dictionary else {}
@@ -217,7 +219,13 @@ func _dmg(att, tgt, dmg: int, res: Dictionary, weapon: Dictionary) -> int:
 		if g.has("say") and not _guard_said.has(key) and att != null and att != tgt:
 			_guard_said[key] = true
 			G.say(_fmt(String(g["say"]), tgt), "quest")
+	var lead = _lead(boss_def(tgt))
+	if lead != null: dmg = lead.soak(tgt, dmg, dt, att)
 	return dmg
+
+func _lead(what: Dictionary):
+	## The map extension named in a boss or an ability ("ext"), or null.
+	return map.ext.get(String(what["ext"])) if what.has("ext") else null
 
 # ---------------------------------------------------------------- phases, mods, states
 func _apply_mods(a) -> void:
@@ -377,6 +385,10 @@ func _brain(c: Combat, a: Actor, tok: int) -> bool:
 		return true
 	# 2. the arena
 	_declare_hazards(a)
+	var lead = _lead(bd)
+	if lead != null:
+		await lead.prepare(c, a, tok)
+		if c._stale(a, tok): return true
 	# 3. announce what comes next
 	var rooted := false
 	var told := 0
@@ -396,6 +408,7 @@ func _brain(c: Combat, a: Actor, tok: int) -> bool:
 	if bd.get("static", false):
 		await _static_turn(c, a, tok)
 		return true
+	if lead != null: return await lead.turn(c, a, tok)
 	return false                                      # the stock AI spends the rest of the action points (move, attack)
 
 func _static_turn(c: Combat, a: Actor, tok: int) -> void:
@@ -426,7 +439,10 @@ func _usable(a, ab: Dictionary) -> bool:
 	if ab.has("if") and not G.eval(ab["if"]): return false
 	for p in pending(a):
 		if String(p["ab"].get("id", "")) == id: return false
+	var lead = _lead(ab)
+	if lead != null and not lead.usable(a, ab): return false
 	var kind := String(ab.get("kind", "area"))
+	if lead != null and kind == "ext": return true
 	match kind:
 		"summon":
 			return _summons(a) < _summon_cap(a, ab)
@@ -512,6 +528,11 @@ func _declare(a, ab: Dictionary, free := false) -> bool:
 			if hexes.is_empty(): return false
 		"heal":
 			hexes = []
+		"ext":
+			var aimed: Dictionary = _lead(ab).aim(a, ab)
+			tgt = aimed.get("tgt")
+			at = aimed.get("at", at)
+			hexes = aimed.get("hexes", [])
 	if hexes.is_empty() and kind != "heal": return false
 	if not free: a.c["ap"] = maxi(0, int(a.c.get("ap", 0)) - int(ab.get("ap", 2)))
 	st["cd"][String(ab.get("id", ""))] = int(st["turn"]) + int(ab.get("cd", 2))
@@ -583,6 +604,13 @@ func _resolve(a, p: Dictionary) -> void:
 	var kind := String(ab.get("kind", "area"))
 	var victims: Array = []
 	if a.dead or not is_instance_valid(a): return
+	var lead = _lead(ab)
+	if lead != null:
+		if lead.cut_short(a, p):
+			G.say(_fmt(String(ab.get("fail", "{boss} is hurt too badly to finish what it began.")), a), "good")
+			await lead.after(a, p, [])
+			return
+		await lead.before(a, p)
 	match kind:
 		"summon":
 			var made := 0
@@ -632,6 +660,7 @@ func _resolve(a, p: Dictionary) -> void:
 				G.say(String(ab.get("miss", "It hits nothing but the floor.")), "dim")
 	resolved.emit(a, ab, victims)
 	_refresh_bar()
+	if lead != null: await lead.after(a, p, victims)
 	await get_tree().create_timer(0.3).timeout
 
 func _foes(a, o) -> bool:

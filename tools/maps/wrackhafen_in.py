@@ -37,7 +37,7 @@ def atlas():
           "wh_gesche": m.stall("cloth", 8, 17, "red", "y", name="Coats", desc="Out of the wardrobes of the Saint Elmo. In some of the pockets there are still theatre tickets."), "wh_momke": m.stall("lamps", 8, 23, "green", "y", name="Lamps and wicks")}
     fronts = [q for v in st.values() for q in v["front"][::2]]
     P("crate", 15, 10, name="Toasters"); P("w_crate_wood", 11, 10, name="Toasters"); P("w_barrel_stove", 22, 10, name="Smoker", desc="Under the NO SMOKING."); P("crate", 30, 10); P("crate", 31, 10); P("handcart_sacks", 14, 27, name="Sea salt"); P("barrel", 36, 18, name="Brine"); P("barrel", 37, 19, name="Brine"); P("sack_pile", 42, 22, name="Salt"); P("sack_pile", 42, 23, name="Salt")
-    for x, y in ((16, 15), (28, 15), (38, 23), (15, 23)): P("lamp_floor", x, y, name="Market lamp", light=OIL, desc="A cargo lamp on a boat's stanchion.")
+    for x, y in ((16, 15), (28, 15), (38, 23), (15, 23)): P("w_pole_lamp", x, y, name="Market lamp", light=dict(OIL, z=4.2), desc="A cargo lamp on a boat's derrick.")
     for x, y in ((14, 14), (26, 14), (38, 13), (20, 22), (32, 22), (10, 22), (24, 29), (40, 27)): m.light(x, y, **{k: v for k, v in HANG.items() if k != "z"}, z=4.5)
     m.container("crate", 41, 11, loot="wh_crate", name="Drawn and not fetched", desc="A name on a slip. He drowned on the Thursday before.", use=THEFT); m.container("w_trunk_duffel", 42, 12, loot="wh_crate", name="Box 12, the rest", use=THEFT); m.container("crate", 8, 29, loot="wh_crate", name="A box", use=THEFT)
     # the council: a table in the market, where everybody can listen
@@ -45,6 +45,9 @@ def atlas():
     for x in (26, 27, 28, 29): P("chair", x, 19, solid=False, name="Chair", desc="Twelve tokens. Don't buy it. Everybody does."); P("chair", x, 21, solid=False, name="Chair", desc="Twelve tokens.")
     P("notice_board", 31, 17, name="The lots", desc="SUNDAY, AFTER THE BELL: BOXES 399 TO 402. ONE BOX A FAMILY. NO EXCHANGES. THE SHOES WERE NOT OUR FAULT."); P("banner_freecities", 25, 17, name="Flag of the Free Cities", desc="Two years behind with the dues. They hang it up all the same. It was in a box.")
     for x, y in ((18, 27), (30, 27)): P("bench", x, y, name="Bench", lint=False, desc="Out of the lifeboat.")
+    # in the middle, where the two ways of the market cross: her anchor, and who has time
+    P("wh_hook", 19, 18, name="The anchor of the Atlas", desc="They got it in through the side, in the second winter, with forty people and a song. It was to hold her, they said. She has been lying quite still since 2073.")
+    for x, y in ((18, 21), (21, 21)): P("bench", x, y, lint=False, name="Bench", desc="Out of the lifeboat. THIRTY PERSONS, it says on the back.")
     P("fire_barrel", 20, 28, name="Fire barrel"); P("ladder_up", 43, 8, name="Ladder to the bulwark", desc="Up there one can read things out, and be heard in the whole town. It is not often done.")
     # the harbour office
     P("f_desk_metal", 54, 8, name="Swantje Petersen's desk", desc="Three telephones. None of them has a wire. They stop people from sitting on the edge."); P("chair", 54, 10, solid=False, id="wh_chair", name="The chair", desc="It costs twelve tokens. It's a fair price."); P("chair", 55, 10, solid=False, name="The other chair")
