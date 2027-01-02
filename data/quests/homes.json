@@ -1,0 +1,110 @@
+{
+ "hm_roof": {
+  "name": "A Roof with a View",
+  "cat": "side",
+  "giver": "Minna Pfeil",
+  "loc": "stellwerk_nord",
+  "pay": "a house",
+  "desc": "Signal Box North has one tenant in a goods van and four men at the wall who call themselves the Rail Tax.",
+  "stages": {
+   "10": {
+    "log": "Four men who call themselves the Rail Tax stand at the wall of Signal Box North. They want the house. Minna Pfeil, signalwoman, sits in a goods van with a rifle and pea soup and does not hand it over. One could pay them, talk to them, frighten them, or do it the short way. Or one could talk to the old woman instead. That would be the cheapest way, and the worst.",
+    "obj": "Get rid of the Rail Tax, one way or another.",
+    "mark": [
+     {
+      "actor": "hm_ott",
+      "on": "stellwerk_nord"
+     }
+    ]
+   },
+   "20": {
+    "log": "The Rail Tax has gone. The wall looks bigger without them.",
+    "obj": "Speak to Minna Pfeil in front of her van.",
+    "mark": [
+     {
+      "actor": "hm_minna",
+      "on": "stellwerk_nord"
+     }
+    ],
+    "xp": 120
+   },
+   "100": {
+    "log": "I am the tenth in the house book of Signal Box North. I have a key as long as my hand, lockers with a button in them, and a neighbour who watches four roads. Whatever I want to build, the book on the desk upstairs knows what it takes. What others want to take away from me, they will come and tell me themselves.",
+    "xp": 260,
+    "done": true
+   },
+   "110": {
+    "log": "The house is mine. It was not even difficult. On the nail in the goods van hangs a piece of paper with two times of day on it. Nobody pulls the arm now, so nobody will warn me either, unless I pay somebody to look down the road.",
+    "xp": 90,
+    "done": true
+   }
+  }
+ },
+ "hm_317": {
+  "name": "Seventeen Past Three",
+  "cat": "side",
+  "giver": "Minna Pfeil",
+  "loc": "stellwerk_nord",
+  "desc": "Every night at 3:17 a bell rings in the lever room of Signal Box North. Seven beats, a pause, seven beats. The page with that code has been torn out of the book.",
+  "stages": {
+   "10": {
+    "log": "In the lever room of Signal Box North a bell rings every night at seventeen minutes past three. Seven, pause, seven. The page that says what it means was torn out before anybody alive could read it. I want to hear it for myself.",
+    "obj": "Be at the levers upstairs at three in the morning, or wait there for it.",
+    "mark": [
+     {
+      "prop": "hm_levers",
+      "on": "stellwerk_up"
+     }
+    ]
+   },
+   "20": {
+    "log": "It rang. The wire of the fifth bell does not go to the poles, but down through the floor and into the ground. Somebody had it buried.",
+    "obj": "Ask Minna about a buried line, and find out where it ends.",
+    "mark": [
+     {
+      "actor": "hm_minna",
+      "on": "stellwerk_nord",
+      "if": "not flag('hm_told_bell')"
+     },
+     {
+      "map": "brenner_shelter",
+      "prop": "br_hatch",
+      "if": "flag('hm_told_bell')"
+     }
+    ],
+    "xp": 120
+   },
+   "30": {
+    "log": "At the other end of the wire is a shelter. The air was enough for two, not for four. So Klaus and Hedda Brenner took their children to the signal box in the night of 14 March 2074, at seventeen minutes past three, went back, and set a clock. Seven, pause, seven: all well. It has gone on saying so for a hundred and twenty-three years.",
+    "obj": "Ring back from the lever room, or stop the clock in the shelter. Then tell Minna.",
+    "mark": [
+     {
+      "actor": "hm_minna",
+      "on": "stellwerk_nord"
+     }
+    ],
+    "xp": 260
+   },
+   "100": {
+    "log": "I answered. Seven, pause, seven. It was a hundred and twenty-three years late, but it was the right code. Minna sleeps in the box again, in the kitchen, not under the bell.",
+    "xp": 320,
+    "done": true
+   },
+   "105": {
+    "log": "I answered. Seven, pause, seven. There was nobody I could have told, so I wrote it into the house book. Somebody will read it. That is what the book is for.",
+    "xp": 300,
+    "done": true
+   },
+   "115": {
+    "log": "I stopped the clock. Nobody rings any more at seventeen minutes past three, and nobody is there any more who would notice.",
+    "xp": 240,
+    "done": true
+   },
+   "110": {
+    "log": "I stopped the clock. Nobody rings any more at seventeen minutes past three. Minna says that it is sensible. She says that it is very quiet.",
+    "xp": 260,
+    "done": true
+   }
+  }
+ }
+}

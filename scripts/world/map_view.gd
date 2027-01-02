@@ -206,12 +206,14 @@ func _a39_prefetch(saved: Dictionary) -> void:
 	for c in G.party(): want["chars/%s.png" % String(c.get("sprite", "m_villager"))] = true
 	for f in want.keys():
 		if String(f).begins_with("chars/") and DB.manifests["chars"].get(String(f).get_file().get_basename(), {}).has("cut"): want[String(f).get_basename() + "_b.png"] = true
+		if String(f).begins_with("chars/"):
+			for i in range(1, int(DB.manifests["chars"].get(String(f).get_file().get_basename(), {}).get("atlas", 1))): want["%s_p%d.png" % [String(f).get_basename(), i]] = true
 	DB.tex_begin(want.keys())
 	if is_inside_tree(): get_tree().create_timer(1.0).timeout.connect(DB.tex_trim)      # once more when the map before this one is really gone
 
 ## Map extensions: every script res://scripts/world/ext/<name>.gd (extends Node) is added as a child named <name>
 ## after the map is built and gets attach(map) called. Order as listed. A missing file is skipped.
-const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer", "sky", "daily", "blood", "longroad", "tide", "critters", "small", "croc", "tiny", "lit", "height", "wehr", "afloat", "voices", "beacon", "dam", "rig", "lurk", "trade", "patrol", "display", "tannoy", "halls"]      # caravans first: no grass grows through a trader's cart
+const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer", "sky", "daily", "blood", "longroad", "tide", "critters", "small", "croc", "tiny", "lit", "height", "wehr", "afloat", "voices", "beacon", "dam", "rig", "lurk", "trade", "patrol", "display", "tannoy", "halls", "home"]      # caravans first: no grass grows through a trader's cart
 var ext := {}
 func _load_ext() -> void:
 	for n in EXT:
@@ -465,7 +467,7 @@ func _build_walls() -> void:
 			s.position = w2s(x + 0.5, y + 0.5)
 			_set_spr(s, "walls", fn)
 			stream.put(s, x, y, Rect2(s.position - Vector2(60, 200), Vector2(120, 240)), false)
-			walls[Vector2i(x, y)] = {"s": s, "full": fn, "low": ln, "low_on": false}
+			walls[Vector2i(x, y)] = {"s": s, "full": fn, "low": ln, "low_on": false, "mask": mask, "mat": mat}
 			blocked[y * w + x] = 1
 			opaque[y * w + x] = 1
 	for t: Vector2i in walls:                  # a wall two tiles thick is closed on top, full or cut down
@@ -485,10 +487,38 @@ func _cap_low(t: Vector2i) -> void:
 	if c == null: return
 	var low := false
 	for o in [Vector2i.ZERO, Vector2i(-1, 0), Vector2i(0, -1), Vector2i(-1, -1)]: low = low or walls[t + o]["low_on"]
+	c["s"].visible = not low or walls[t]["low_on"]      # cut down behind a wall that stays up: that wall hides it
 	if low == c["low_on"]: return
 	c["low_on"] = low
 	_set_spr(c["s"], "walls", c["low"] if low else c["full"])
 	c["s"].scale = Vector2.ONE
+
+func _trim(t: Vector2i) -> void:
+	## Masonry several tiles thick that is cut down in part: what stays up ends in a straight face, without the stumps that would have
+	## reached into the tiles now gone (they stood there like battlements).
+	var wd = walls.get(t)
+	if wd == null: return
+	if wd.has("foot"): wd["foot"].visible = false
+	if wd["low_on"]: return
+	var thick := false
+	for o in [Vector2i.ZERO, Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)]: thick = thick or _wall_caps.has(t + o)
+	if not thick: return
+	var mask := int(wd["mask"])
+	for i in 4:
+		var q = walls.get(t + [Vector2i(0, -1), Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0)][i])
+		if q != null and q["low_on"]: mask &= ~(1 << i)
+	var nm: String = wd["full"] if mask == int(wd["mask"]) else "%s_%d_full" % [wd["mat"], mask]
+	if DB.manifests["walls"].has(nm): _set_spr(wd["s"], "walls", nm)
+	if mask == int(wd["mask"]): return
+	if not wd.has("foot"):                     # down below it goes on into its neighbours as before
+		var f := Sprite2D.new()
+		f.centered = false
+		f.show_behind_parent = true
+		_set_spr(f, "walls", wd["low"])
+		f.scale = Vector2.ONE
+		(wd["s"] as Sprite2D).add_child(f)
+		wd["foot"] = f
+	wd["foot"].visible = true
 
 func _set_spr(s: Sprite2D, cat: String, nm: String) -> void:
 	## Texture, anchor and resolution scale of a single sprite from a manifest entry.
@@ -812,7 +842,7 @@ func free_hex_near(hx: Vector2i, min_d := 0) -> Vector2i:
 		if seen.size() > 600: break
 	return hx
 
-const POCKET := 90
+const POCKET := 420                     # (behind the fallen bridge of Kreuzweg there are 131)
 func _pocket(from: Vector2i) -> Dictionary:
 	## The tiles one can walk to from here, when they are few and lead nowhere: no door, no exit, no spawn, nothing to go through.
 	## Empty when this is a part of the map proper.
@@ -1164,6 +1194,7 @@ func _update_cutaway() -> void:
 		if _room.is_empty(): _find_rooms()
 		if inside(pt) and _room[ti(pt)] >= 0: _mine = _room[ti(pt)]
 	var changed := false
+	var edge := {}                            # walls beside one that changed
 	var near := {}                            # walls that may have to change: those down now, and those of the room or around the player
 	for t in _low_walls: near[t] = true
 	var zr := Rect2i()
@@ -1190,6 +1221,8 @@ func _update_cutaway() -> void:
 			_set_spr(wd["s"], "walls", nm)
 			if not _wall_caps.is_empty():
 				for o in [Vector2i.ZERO, Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)]: _cap_low(t + o)
+				for o in [Vector2i.ZERO, Vector2i(1, 0), Vector2i(0, 1), Vector2i(-1, 0), Vector2i(0, -1)]: edge[t + o] = true
+	for t in edge: _trim(t)
 	if changed and not _hung.is_empty(): _hangs()
 	for p in _doors:
 		if p["node"] and is_instance_valid(p["node"]):

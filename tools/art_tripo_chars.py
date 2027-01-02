@@ -9,6 +9,7 @@ animal by the height of its back instead of its full height (antlers and a raise
 --pose <kind>: a four-legged creature whose model has no clips worth using (a walk alone, or none): every frame is posed
 by tools/pose_beast.py from the rest pose. The sheet is that of --beast, with "listen": [32, 6] (looking about) at its end.
 --part 0/3 draws every third column into /tmp, so that three can run side by side; --join 3 puts them together.
+--atlas [--scale 2.5] [--frames walk=16,..]: big creatures: more pictures for every movement, each cut to the figure and packed (see there); always resumable.
 --resume: every finished column is kept in /tmp/tripo_keep_<id>_<column>.png and not drawn again when the same call is repeated.
 --cut 19: a creature so large that 38 columns in high resolution do not fit into one picture: those from column 19 on go into
 <id>_b (manifest "cut" and, for that sheet, "first" and "n"; scripts/world/actor.gd).
@@ -213,7 +214,16 @@ has = lambda c: c in acts
 def span(clip, ts, part=1.0):
     lo, hi = set_clip(clip)
     return [(clip, lo + (hi - lo) * part * t, None) for t in ts]
-if BEAST:
+FRAMES = {'idle': 12, 'walk': 16, 'attack': 10, 'hit': 4, 'die': 10, 'run': 12, 'listen': 12, 'sp1': 10, 'sp2': 10}      # --atlas: how many pictures each movement gets
+ATLAS = bool(opt('--atlas', False)); first = {}
+if ATLAS:
+    FRAMES.update({k_: int(v_) for k_, v_ in (e_.split('=') for e_ in str(opt('--frames')).split(','))} if opt('--frames', None) else {})
+    for c_, n_ in FRAMES.items():
+        if not has(c_) or not n_: continue
+        first[c_] = [len(plan), n_]; cyc = {'walk': .5, 'run': .5}.get(c_, 1.0)                   # (walk and run hold two rounds)
+        plan += span(c_, [(i / n_ * cyc) if c_ in ('idle', 'walk', 'run') else ((i + 1) / n_ if c_ == 'die' else (i + .5) / n_) for i in range(n_)])
+    NCOL = len(plan)
+elif BEAST:
     plan += span('idle', (0, .25, .5, .75))
     plan += span('walk', [i / 8 for i in range(8)], 0.5)            # the clip holds two cycles
     if has('attack'):
@@ -301,7 +311,7 @@ else:
             arm.location.z = -hz() * 0.72 * p
         return f
     for p in (0.25, 0.5, 0.75, 0.95, 1.0): plan.append(('walk', a + (b - a) * (0.1 + 0.2 * p), roll(p)))
-assert len(plan) == NCOL, len(plan)
+assert ATLAS or len(plan) == NCOL, len(plan)
 
 # ---------------------------------------------------------------- hands, head and chest (--hands) and the extra poses (--extra)
 # A weapon is not painted into a figure's sheet: the game lays a picture of it over the hand (assets/hands/, made by
@@ -1264,23 +1274,23 @@ if POSE:
         bpy.ops.mesh.primitive_plane_add(size=60, location=(0, 0, .002)); SURF = bpy.context.object; sm = bpy.data.materials.new('surface'); sm.use_nodes = True; sn_ = sm.node_tree.nodes; sn_.clear()
         sm.node_tree.links.new(sn_.new('ShaderNodeHoldout').outputs[0], sn_.new('ShaderNodeOutputMaterial').inputs['Surface']); SURF.data.materials.append(sm)
         for v_ in ('diffuse', 'glossy', 'transmission', 'shadow'): setattr(SURF, 'visible_' + v_, False)
-    def contact():
+    def contact(size=None):
         for m in meshes: m.visible_camera = False
         if WATER: SURF.hide_render = True
         GROUND.hide_render = False; keep = sc.cycles.samples, sc.cycles.use_denoising, sc.render.resolution_percentage; sc.cycles.samples = 24; sc.cycles.use_denoising = False; sc.render.resolution_percentage = keep[2] // 2      # (it is blurred anyway)
-        sc.render.filepath = tmp + '.g.png'; bpy.ops.render.render(write_still=True); v = np.asarray(Image.open(tmp + '.g.png').convert('RGB').resize((int(sc.render.resolution_x * keep[2] / 100), int(sc.render.resolution_y * keep[2] / 100)), Image.BICUBIC))[..., 0] / 255.0
+        sc.render.filepath = tmp + '.g.png'; bpy.ops.render.render(write_still=True); v = np.asarray(Image.open(tmp + '.g.png').convert('RGB').resize(size or (int(sc.render.resolution_x * keep[2] / 100), int(sc.render.resolution_y * keep[2] / 100)), Image.BICUBIC))[..., 0] / 255.0
         for m in meshes: m.visible_camera = True
         if WATER: SURF.hide_render = False
         GROUND.hide_render = True; sc.cycles.samples, sc.cycles.use_denoising, sc.render.resolution_percentage = keep
         lin = np.where(v <= .04045, v / 12.92, ((v + .055) / 1.055) ** 2.4); d = np.clip((1 - lin - .05) / .75, 0, 1) ** .85 * .8
         return np.asarray(Image.fromarray((d * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(1.6 * HD)), float) / 255.0
-def render():
+def render(w_=0, h_=0):
     sc.render.filepath = tmp; bpy.ops.render.render(write_still=True)
     im = Image.open(tmp).convert('RGBA')
     if POSE:
-        a = np.asarray(im).astype(np.float32) / 255; d = contact(); o = a[..., 3] + d * (1 - a[..., 3]); q = np.zeros_like(a); q[..., 3] = o
+        a = np.asarray(im).astype(np.float32) / 255; d = contact(im.size); o = a[..., 3] + d * (1 - a[..., 3]); q = np.zeros_like(a); q[..., 3] = o
         q[..., :3] = a[..., :3] * (a[..., 3] / np.maximum(o, 1e-5))[..., None]; im = Image.fromarray((np.clip(q, 0, 1) * 255 + .5).astype(np.uint8))
-    return im if HD == SS else im.resize((FRAME, FRAME), Image.LANCZOS)
+    return im if HD == SS or ATLAS else im.resize((FRAME, FRAME), Image.LANCZOS)
 
 if opt('--fit', False):
     # how much of the frame every pose needs, seen from all eight sides; nothing is drawn
@@ -1303,6 +1313,72 @@ dirs = range(int(opt('--dirs', 8)))      # --dirs 2 with --test: a quick look
 cols = range(NCOL)
 if TEST:
     cols = [0, 6, 13, 17, 24] + ([27, NCOL - 3] if BEAST else [])
+if ATLAS:
+    # --atlas: every picture is cut to the figure, and the pictures are packed into pages (<id>.webp, <id>_p1.webp ...). <id>_a.json says where each
+    # one lies and where it belongs in the frame: seven numbers for every column of every direction: page, x, y, width, height, offset x, offset y.
+    import json, fcntl
+    KD = '/tmp/tripo_atlas_%s' % out_id; os.makedirs(KD, exist_ok=True); SC = float(opt('--scale', SS)); F2 = int(round(FRAME * SC)); HD = SC
+    sc.render.resolution_x = sc.render.resolution_y = F2; sc.render.use_border = True; sc.render.use_crop_to_border = True; ex = np.array(right) * PX * SC; ey = np.array(up) * PX * SC
+    if opt('--samples', None): sc.cycles.samples = int(opt('--samples'))
+    sc.cycles.use_denoising = True
+    job = [(c, k) for c in range(NCOL) for k in range(8)]; PART = opt('--part', None)
+    if opt('--only', None): want_ = {int(v) for v in str(opt('--only')).split(',')}; job = [j for j in job if j[0] in want_]
+    if PART: job = job[int(PART.split('/')[0])::int(PART.split('/')[1])]; tmp = '/tmp/tripo_%s_%s.png' % (out_id, PART.split('/')[0])
+    if not opt('--join', None):
+        import time; t0_ = time.time(); n_ = 0
+        for c, k in job:
+            fn = '%s/%03d_%d.png' % (KD, c, k)
+            if os.path.exists(fn): continue
+            pose(plan[c][0], plan[c][1], k, plan[c][2]); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); pts = []
+            for m in meshes:
+                ev = m.evaluated_get(dg); me = ev.to_mesh(); co = np.empty(len(me.vertices) * 3, np.float32); me.vertices.foreach_get('co', co); M = np.array(ev.matrix_world); pts.append(co.reshape(-1, 3) @ M[:3, :3].T + M[:3, 3]); ev.to_mesh_clear()
+            V_ = np.concatenate(pts); V_ = V_[V_[:, 2] > -.02] if WATER else V_; V_ = V_ if len(V_) else np.zeros((1, 3)); x = ANCH[0] * SC + V_ @ ex; y = ANCH[1] * SC - V_ @ ey; g_ = V_[:, 2] < .35; pad = .22 * PX * SC
+            lo_x = min(x.min() - 3, (x[g_].min() - pad) if g_.any() else 1e9); hi_x = max(x.max() + 3, (x[g_].max() + pad) if g_.any() else -1e9); lo_y = min(y.min() - 3, (y[g_].min() - pad * .6) if g_.any() else 1e9); hi_y = max(y.max() + 3, (y[g_].max() + pad * .6) if g_.any() else -1e9)
+            x0, y0, x1, y1 = [int(min(F2, max(0, v))) // 2 * 2 for v in (lo_x, lo_y, hi_x + 2, hi_y + 2)]; r = sc.render
+            r.border_min_x = x0 / F2; r.border_max_x = x1 / F2; r.border_min_y = 1 - y1 / F2; r.border_max_y = 1 - y0 / F2; im = render(x1 - x0, y1 - y0)
+            a_ = np.asarray(im)[..., 3] > 3; ys, xs = np.nonzero(a_.any(axis=1))[0], np.nonzero(a_.any(axis=0))[0]
+            if len(ys) == 0: im = Image.new('RGBA', (2, 2)); bx = (0, 0, 2, 2)
+            else: bx = (int(xs[0]), int(ys[0]), int(xs[-1]) + 1, int(ys[-1]) + 1)
+            im = im.crop(bx); q_ = Image.new('RGBA', im.size); q_.paste(im)
+            from PIL.PngImagePlugin import PngInfo
+            inf = PngInfo(); inf.add_text('at', '%d,%d' % (x0 + bx[0], y0 + bx[1])); q_.save(fn + '.tmp', 'PNG', compress_level=1, pnginfo=inf); os.replace(fn + '.tmp', fn); n_ += 1
+            if n_ % 8 == 0: print('%d of %d, %.1f s each' % (n_, len(job), (time.time() - t0_) / n_), flush=True)
+        print('part', PART, n_, '%.0f s' % (time.time() - t0_)); sys.exit(0)
+    PG = int(opt('--page', 8192)); rec = {}; items = []
+    for c, k in job:
+        im = Image.open('%s/%03d_%d.png' % (KD, c, k)); ox, oy = [int(v) for v in im.text['at'].split(',')]; items.append((im.size[1], im.size[0], c, k, ox, oy))
+    items.sort(reverse=True); pages = []                                 # shelves: the tallest first
+    for h_, w_, c, k, ox, oy in items:
+        for pi, pg in enumerate(pages):
+            sh = next((s_ for s_ in pg if s_[2] + w_ + 4 <= PG and h_ <= s_[1] and h_ > s_[1] * .72), None)
+            if sh is None and (pg[-1][0] + pg[-1][1] + 4 + h_ + 4 <= PG): sh = [pg[-1][0] + pg[-1][1] + 4, h_, 4]; pg.append(sh)
+            if sh: break
+        else: pages.append([[4, h_, 4]]); pi = len(pages) - 1; sh = pages[pi][0]
+        rec[(k, c)] = [pi, sh[2], sh[0], w_, h_, ox, oy]; sh[2] += w_ + 4
+    for ext in ('.png', '.png.import', '.webp', '_b.webp', '_b.webp.import', '_b.png', '_b.png.import'):
+        try: os.remove(os.path.join(OUT, out_id + ext))
+        except OSError: pass
+    Image.MAX_IMAGE_PIXELS = None; area = 0
+    for pi, pg in enumerate(pages):
+        H_ = (pg[-1][0] + pg[-1][1] + 4 + 3) // 4 * 4; W_ = (max(s_[2] for s_ in pg) + 3) // 4 * 4; S_ = Image.new('RGBA', (W_, H_)); area += W_ * H_
+        for (k, c), e_ in rec.items():
+            if e_[0] == pi: S_.paste(Image.open('%s/%03d_%d.png' % (KD, c, k)), (e_[1], e_[2]))
+        S_.save(os.path.join(OUT, out_id + ('_p%d' % pi if pi else '') + '.webp'), 'WEBP', quality=int(opt('--quality', 92)), method=4, alpha_quality=100)
+    with open(os.path.join(OUT, out_id + '_a.json'), 'w') as fh: fh.write('{"cols":%d,"r":[\n' % NCOL + ',\n'.join(','.join(str(v) for c in range(NCOL) for v in rec[(k, c)]) for k in range(8)) + '\n]}\n')
+    mp = os.path.join(OUT, 'manifest.json')
+    with open(mp + '.lock', 'w') as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX); man = json.load(open(mp)); man.pop(out_id + '_b', None)
+        sec = {'idle': (float(opt('--t-idle', 2.4)), True), 'walk': (.73, True), 'attack': (float(opt('--t-attack', .75)), False), 'hit': (.42, False), 'die': (float(opt('--t-die', 1.1)), False), 'run': (.5, True), 'listen': (2.4, True), 'sp1': (float(opt('--t-sp', .95)), False), 'sp2': (float(opt('--t-sp', .95)), False)}; fps = lambda c_: round(first[c_][1] / sec[c_][0], 1)
+        e_ = {'frame': FRAME, 'anchor': list(ANCH), 'layer': 'body', 'bare_head': False, 'flash': False, 'tripo': True, 's': int(SC) if SC == int(SC) else SC, 'atlas': len(pages)}; an = {}
+        for c_, n_ in (('idle', 'idle'), ('walk', 'walk'), ('attack', 'melee'), ('hit', 'hit'), ('die', 'death'), ('sp1', 'sp1'), ('sp2', 'sp2')):
+            if c_ in first: an[n_] = first[c_] + [fps(c_), sec[c_][1]]
+        if 'attack' in first: an['shoot'] = an['melee']; e_['hit_t'] = round(.56 * sec['attack'][0], 2)
+        e_['anims'] = an
+        if 'run' in first: e_['run'] = first['run'] + [fps('run')]
+        if POSE: e_['stride'] = [round(v * S, 2) for v in _pb.stride(POSE)]
+        if 'listen' in first: e_['listen'] = first['listen'] + [fps('listen')]
+        man[out_id] = e_; json.dump(man, open(mp, 'w'), indent=1)
+    print('done', out_id, NCOL, 'columns', len(pages), 'pages', '%.0f MPix' % (area / 1e6)); sys.exit(0)
 F2 = FRAME * HD; PART = opt('--part', None); JOIN = int(opt('--join', 0)); RESUME = '--resume' in sys.argv
 CS = [int(v) for v in str(opt('--cols', '')).split('-') if v]; CS = list(range(CS[0], CS[1] + 1)) if CS else []      # --cols 4-11: only these again; the join takes the rest from the parts of the last whole run
 if PART: cols = (CS or list(range(NCOL)))[int(PART.split('/')[0])::int(PART.split('/')[1])]; tmp = '/tmp/tripo_%s_%s.png' % (out_id, PART.split('/')[0])

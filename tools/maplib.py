@@ -29,7 +29,7 @@ class Map:
         self.props, self.actors, self.zones, self.exits, self.triggers = [], [], [], [], []
         self.spawns = {}
         self.meta = dict(outdoor=True, music="wasteland", amb="wind"); self.meta.update(meta)
-        self._n = 0
+        self._n = 0; self._auto = []
         import zlib
         self.rng = random.Random(zlib.crc32(id.encode()) & 0xffff)      # not hash(id): Python salts string hashes per run, and the same script then scattered a different wood every time
         self.keep = set()            # tiles that scatter() must leave free (roads, door fronts)
@@ -122,7 +122,7 @@ class Map:
     # ---------------- objects
     def _add(self, p):
         self._n += 1
-        p.setdefault("id", "p%d" % self._n)
+        if "id" not in p: p["id"] = "p%d" % self._n; self._auto.append(p)
         self.props.append(p); return p
     def size(self, prop, r=0):
         n = prop + "_r" if r and prop + "_r" in PROPS else prop
@@ -284,7 +284,7 @@ class Map:
                         t = (p["x"] + i, p["y"] + j)
                         if t in seen_t and seen_t[t] is not p and not (p.get("if") and seen_t[t].get("if")): print("  ~ solid props overlap at", t, ":", seen_t[t].get("prop"), "and", p.get("prop"))
                         seen_t[t] = p
-        ids = [p["id"] for p in self.props]
+        ids = [p["id"] for p in self.props if not any(p is q for q in self._auto)]                  # (the others get theirs in _stable_ids)
         if len(ids) != len(set(ids)): print("  ! duplicate prop ids"); ok = False
         return ok
     def _letters(self):
@@ -329,9 +329,10 @@ class Map:
             i = str(p.get("id", ""))
             if auto.match(i): top = max(top, int(i[1:])); pool.setdefault(key(p), []).append(i)
         if not old: return
-        fresh = []
+        fresh = []; given = {p["id"] for p in self.props if not any(p is q for q in self._auto) and auto.match(str(p.get("id", "")))}      # (a thing that was moved can be given its old number by hand)
+        pool = {k: [i for i in v if i not in given] for k, v in pool.items()}
         for p in self.props:
-            if not auto.match(str(p.get("id", ""))): continue
+            if not auto.match(str(p.get("id", ""))) or p["id"] in given and not any(p is q for q in self._auto): continue
             q = pool.get(key(p))
             if q: p["id"] = q.pop(0)
             else: fresh.append(p)

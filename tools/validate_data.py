@@ -1043,7 +1043,7 @@ def check_maps(db, exprs):
             if not (isinstance(p.get("x"), (int, float)) and isinstance(p.get("y"), (int, float))):
                 err("maps", f, who, "prop has no x / y")
                 continue
-            if not inside(int(p["x"]), int(p["y"])):
+            if not inside(int(p["x"]), int(p["y"])) and p.get("solid", True):                       # (scenery nobody can touch, such as the roofs behind a front, may stand outside)
                 err("maps", f, who, "prop at %s,%s is outside the map" % (p["x"], p["y"]))
             if "door" in p:
                 dt = D(p["door"]).get("type", "wood")

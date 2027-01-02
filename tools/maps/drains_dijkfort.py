@@ -54,14 +54,14 @@ def build():
     # ---------------- the sluice
     m.prop("valve_wheel", 61, 29, id="wc_sluice", name="Sluice wheel", dialogue="wc_sluice", desc="Behind it's a gate, and behind the gate's the sea. It's been painted shut. Eleven coats."); m.prop("lever_panel", 60, 29, name="Gauge", desc="OUTSIDE: 2.41. INSIDE: 0. Both needles have been polished."); m.prop("pipe_cluster", 62, 29, solid=True, name="Pipes")
     m.prop("sw_bars", 66, 35, 1, name="Bars"); m.prop("sw_bars", 66, 36, 1, name="Bars"); m.prop("sw_bars", 66, 37, 1, name="Bars"); m.prop("rubble_pile", 54, 46, name="Brick"); m.prop("sandbags", 56, 31, name="Sandbags", desc="For the day when it happens. They're about a metre short."); m.prop("sandbags", 65, 31, name="Sandbags")
-    up(m, 69, 44, "map:s_dijkfort_zeven:from_world", "Stairs to the dyke", "Sixty-one steps. At the forty-first you're level with the sea."); lamps(m, [(54, 28), (68, 29), (54, 41), (66, 46)], light=dict(DEAD, r=6, e=1.05), name="Lamp"); m.zone("wc_sluiceh", 52, 27, 19, 22, name="Sluice chamber", indoor=True); m.door(50, 40, "metal", name="Sluice chamber", lock=30, desc="NOT TO BE OPENED. Somebody's hung a little wooden shoe on the handle, for luck."); m.door(61, 25, "metal", name="Sluice chamber", lock=30, desc="NOT TO BE OPENED.")
+    m.prop("stairs_up", 69, 27, to="map:s_dijkfort_zeven:from_world", name="Stairs to the dyke", desc="Sixty-one steps. At the forty-first you're level with the sea."); m.light(69, 29, **DAY); lamps(m, [(54, 28), (65, 28), (54, 41), (66, 46)], light=dict(DEAD, r=6, e=1.05), name="Lamp"); m.zone("wc_sluiceh", 52, 27, 19, 22, name="Sluice chamber", indoor=True); m.door(50, 40, "metal", name="Sluice chamber", lock=30, desc="NOT TO BE OPENED. Somebody's hung a little wooden shoe on the handle, for luck."); m.door(61, 25, "metal", name="Sluice chamber", lock=30, desc="NOT TO BE OPENED.")
     # ---------------- people
     T = {"if": STAY}
     for i, (x, y, f) in enumerate(((28, 11, 6), (30, 11, 6), (38, 11, 6), (40, 11, 6), (43, 8, 2), (46, 8, 4), (11, 40, 6), (16, 30, 2))): m.actor("wc_t%d" % (i % 4), x, y, id="wc_tr%d" % i, face=f, **T)
     m.actor("wc_hille", 44, 7, id="wc_hille", face=2, **T); m.actor("wc_ruurd", 15, 11, id="wc_ruurd", face=2, **{"if": DRY}); m.actor("wc_guard", 25, 13, id="wc_guard", face=7, **{"if": DRY}); m.actor("wc_guard", 10, 14, id="wc_guard2", face=7, **{"if": DRY})
     m.meta["voices"] = [{"id": "wc_creak", "sfx": "dr_tread", "x": 33, "y": 10, "db": -6, "fall": .7, "reach": 44, "wall": 6, "gap": [0, .05], "if": STAY}, {"id": "wc_beat", "sfx": "dr_beam", "x": 60, "y": 10, "db": -6, "fall": .7, "reach": 44, "wall": 6, "gap": [0, .05], "if": "flag('wc_pump') and not flag('wc_flood')"}]
     masonry(m, skip=((24, 27, 48, 46),)); dirt(m, 30, only=(F2, B))
-    m.spawns = {"default": [9, 8], "ladder": [9, 8], "hall": [34, 20], "engine": [60, 12], "river": [68, 45]}
+    m.spawns = {"default": [9, 8], "ladder": [9, 8], "hall": [34, 20], "engine": [60, 12], "river": [68, 31]}
     return m
 
 if __name__ == "__main__":

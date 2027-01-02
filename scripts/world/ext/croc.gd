@@ -178,7 +178,8 @@ func _look(sprite: String) -> void:
 	if sprite == WET:
 		for ch in beast.get_children():
 			if ch is Node2D and ch.z_index == -1 and not (ch is Sprite2D): ch.visible = false      # no shadow on the water
-	beast._ges = [HOLD_COL, 6, 9.0, true] if sprite == WET and held != null else []
+	var r: Array = DB.manifests["chars"].get(WET, {}).get("run", [])      # the sheet of the water has the dragging where others have their gallop
+	beast._ges = ([int(r[0]), int(r[1]), float(r[2]) if r.size() > 2 else 9.0, true] if r.size() >= 2 else [HOLD_COL, 6, 9.0, true]) if sprite == WET and held != null else []
 
 func _names() -> void:
 	## Nobody knows what it is until it comes out, or until it has read the card.

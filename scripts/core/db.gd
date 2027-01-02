@@ -295,6 +295,7 @@ func _tex_hi(path: String) -> bool:
 	if parts[0] == "flora": return path.get_file() == String(manifests["flora"].get("atlas", {}).get("file", ""))
 	if parts[0] == "lakes": parts[1] = parts[1].trim_suffix("_w").trim_suffix("_t")
 	var e = manifests.get(parts[0], {}).get(parts[1])
+	if e == null and parts[0] == "chars" and parts[1].contains("_p"): e = manifests["chars"].get(parts[1].get_slice("_p", 0))      # a further page of an atlas
 	return e is Dictionary and int(e.get("s0", e.get("s", 1))) >= 2
 
 func _tex_halved(t: Texture2D) -> Texture2D:

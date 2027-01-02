@@ -111,7 +111,7 @@ func out_n(id: String) -> int:
 	return int(o[1]) if o.size() > 1 else 1
 
 func has_tool(item: String) -> bool:
-	if G.count_item(G.player, item) > 0: return true
+	if _count(item) > 0: return true
 	for slot in G.player.get("eq", {}):
 		var it = G.player["eq"][slot]
 		if it is Dictionary and it.get("id", "") == item: return true
@@ -140,7 +140,7 @@ func problems(id: String) -> Array:
 	for t in r.get("tools", []):
 		if not has_tool(t): out.append("Missing tool: %s." % DB.item(t).get("name", t))
 	for e in r["in"]:
-		var lack := int(e[1]) - G.count_item(G.player, e[0])
+		var lack := int(e[1]) - _count(e[0])
 		if lack > 0: out.append("Missing: %d x %s." % [lack, DB.item(e[0]).get("name", e[0])])
 	return out
 
@@ -151,7 +151,7 @@ func max_craftable(id: String) -> int:
 	if not can_craft(id): return 0
 	var n := 9999
 	for e in DB.recipes[id]["in"]:
-		n = mini(n, G.count_item(G.player, e[0]) / maxi(1, int(e[1])))
+		n = mini(n, _count(e[0]) / maxi(1, int(e[1])))
 	return n
 
 func xp_for(id: String) -> int:
@@ -240,8 +240,17 @@ func disassemble(id: String) -> bool:
 	_refresh()
 	return true
 
+## At home the bench and the stove reach into the lockers as well (scripts/systems/homes.gd).
+func _home() -> String:
+	var h: String = G._homes().here()
+	return h if h != "" and G.home() else ""
+func _count(item: String) -> int: return G.count_item(G.player, item) + (G._homes().in_store(_home(), item) if _home() != "" else 0)
+
 func _take_cheapest(item: String, n: int) -> void:
 	## Removes n of an item from the pack. Weapons and armour are single instances: the least valuable ones go first.
+	if _home() != "":
+		n = G._homes().from_store(_home(), item, n)      # what lies in the lockers goes first
+		if n <= 0: return
 	var inst: Array = []
 	for o in G.player["inv"]:
 		if o["id"] == item and o.has("uid"): inst.append(o)
@@ -477,7 +486,7 @@ func _show_detail() -> void:
 		_detail.add_child(dl)
 	_detail.add_child(_section("INGREDIENTS (HAVE / NEED)"))
 	for e in r["in"]:
-		var have := G.count_item(G.player, e[0])
+		var have := _count(e[0])
 		_detail.add_child(_req_row(DB.icon(e[0]), DB.item(e[0]).get("name", e[0]), "%d / %d" % [have, int(e[1])], have >= int(e[1]), UI.item_tooltip({"id": e[0], "n": 1})))
 	if not r.get("tools", []).is_empty():
 		_detail.add_child(_section("TOOLS (NOT USED UP)"))

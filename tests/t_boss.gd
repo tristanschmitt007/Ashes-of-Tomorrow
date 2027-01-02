@@ -361,7 +361,7 @@ func t_fights() -> void:
 		if boss == null: continue
 		var name := String(boss.c["name"])
 		var xp0 := int(G.player["xp"])
-		tune_gun(boss)
+		tune_gun(boss, 45.0 if bx.is_lesser(boss) else 26.0)      # a slow walker needs rounds to reach the player at all
 		ok(not bx.bar_visible(), "%s: no bar before the fight" % tpl)
 		ok(String(boss.c.get("brain", "")) == "boss", "%s: has the boss brain" % tpl)
 		# fixtures of a data-only placement

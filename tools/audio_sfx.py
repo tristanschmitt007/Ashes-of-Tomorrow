@@ -329,6 +329,13 @@ def zoo_bell(r):
     y = Z(6.2); f = 356.
     for i, t in enumerate((.02, .95, 1.9, 2.9)): put(y, modal([f*.5, f, f*1.19, f*1.51, f*2.01, f*2.74, f*3.02, f*4.1], [.35, 1., .55, .4, .5, .3, .2, .12], [2.9, 2.3, 1.9, 1.5, 1.1, .7, .5, .3], 3., r, .0008), t, r.uniform(.8, 1.)); put(y, tick(r, 2600, .04, 700), t, .35)
     return room(lp(y, 6800), r, 2.2, .35, 3000)
+@sfx(-16)
+def hm_bell(r):
+    """the fifth bell of Signal Box North: a brass cup, struck by a small hammer seven times, a breath, and seven times again"""
+    y = Z(6.6); f = 1180.
+    for i in range(14):
+        t = .05 + i*.235 + (1.05 if i > 6 else 0) + r.uniform(-.012, .012); put(y, modal([f, f*2.02, f*2.76, f*4.1, f*5.43], [1., .5, .42, .2, .12], [1.5, .9, .6, .3, .18], 1.7, r, .0006), t, r.uniform(.78, 1.)*(1.25 if i in (6, 13) else 1)); put(y, tick(r, 3900, .02, 900), t, .25); put(y, tick(r, 700, .03, 300), t+.05, .12)
+    return room(lp(y, 9000), r, .9, .22, 3600)
 @sfx(-15)
 def bear_roar(r):
     """a big chest: a rising growl that opens into a roar and breaks off in a huff"""

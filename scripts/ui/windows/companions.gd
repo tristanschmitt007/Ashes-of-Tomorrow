@@ -275,6 +275,7 @@ func _draw_mid() -> void:
 	if _armed: db.add_theme_color_override("font_color", UI.RED)
 	arow.add_child(db)
 	_mid.add_child(arow)
+	_house_row(c, id)
 	_quest_block(m)
 	# --- opinions
 	var ops: Dictionary = m.get("opinions", {})
@@ -286,6 +287,27 @@ func _draw_mid() -> void:
 	if not lines.is_empty():
 		_mid.add_child(_head("HAS SAID ABOUT"))
 		_mid.add_child(UI.rich("\n".join(lines), 15))
+
+## A home of the player's (scripts/systems/homes.gd): whoever has a bed there goes there instead of where they came from.
+func _house_row(c: Dictionary, id: String) -> void:
+	var hl = G._homes()
+	if hl.mine().is_empty(): return
+	var row := UI.hbox(6)
+	var bed: Array = hl.bed_of(id)
+	for h in hl.mine():
+		if not bed.is_empty() and bed[0] == h: row.add_child(UI.label("Has a bed at %s." % hl.def(h)["name"], 15, UI.GREEN_DIM)); continue
+		if not bed.is_empty(): continue
+		var b := UI.button("SEND TO %s" % String(hl.def(h)["name"]).to_upper(), lodge.bind(h), 300, "%s leaves your group and lives there from now on: a bed, a fire, and two hands more when somebody comes to the gate." % String(c.get("name", id)))
+		if hl.free_bed(h) == "": b.disabled = true; b.tooltip_text = "No free bed there. Build one (house book)."
+		row.add_child(b)
+	_mid.add_child(row)
+func lodge(h: String) -> bool:
+	if not _in_party(_sel) or not G._homes().lodge(_sel, h): return false
+	var nm := String(_char(_sel).get("name", ""))
+	G.remove_companion(_sel)
+	_say("%s moves in at %s." % [nm, G._homes().def(h)["name"]])
+	_refresh()
+	return true
 
 func _quest_block(m: Dictionary) -> void:
 	var qid := String(m.get("quest", ""))

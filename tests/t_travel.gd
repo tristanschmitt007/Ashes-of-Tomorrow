@@ -76,6 +76,9 @@ func _units() -> void:
 		var bl := String(DB.bosses[bid].get("loc", "")) if DB.bosses[bid] is Dictionary and bid != "_doc" else ""
 		if bl == "" or not DB.locations.has(bl): continue
 		var ld: Dictionary = DB.locations[bl]
+		if DB.bosses[bid].get("public", false):      # it lives in a place people visit: the world map must not give away that it is there
+			ok(not String(ld.get("desc", "")).to_lower().contains(String(DB.actors[bid]["name"]).to_lower()), "the world map does not speak of %s" % bid)
+			continue
 		ok(ld.get("hidden", false) and not ld.get("known", false), "the lair of %s is hidden" % bid)
 		ok(ld.get("hidden") is bool or String(ld.get("sign", "")).contains("{way}"), "and there is a sign of %s" % bl)
 	var was: Dictionary = G.state["world"].get("known", {}).duplicate()

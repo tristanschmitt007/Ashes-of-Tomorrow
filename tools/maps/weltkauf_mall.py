@@ -89,6 +89,7 @@ V2 = ["wk_w_radio_a", "wk_w_radio_b"]; rear(8, 89, [V2[i % 2] for i in range(4)]
 G2 = ["wk_glass_a", "wk_glass_b"]; rear(120, 90, [G2[i in (3, 9, 10, 15)] for i in range(19)], floor="concrete", lit=False, name="Glasshouse", desc="Green glass, and behind it the real sky. People from the other departments do not like to look at it."); rear(119, 91, [G2[i in (2, 9)] if i not in (5, 6, 7) else "-" for i in range(14)], "y", "concrete", False, name="Glasshouse")
 for y in range(111, 123): m.wl[y][119] = None if 112 <= y <= 121 else m.wl[y][119]
 
+for x in (24, 35): m.block(x, 89, 1, 1, 1); P("wk_corner_s", x, 89, lint=False, solid=False, name="Pier")      # the wall of Radio & Television ends at its way in
 # where two rear walls meet: a pier, so that one does not look through the corner into the dark
 for x, y, k in ((7, 7, "s"), (59, 9, "s"), (118, 7, "s"), (170, 7, "s"), (170, 38, "s"), (58, 89, "s"), (7, 89, "s"), (119, 90, "s"), (84, 57, "l"), (93, 9, "l"), (7, 65, "l")):
     m.wl[y][x] = None; m.fl[y][x] = "concrete"; m.block(x, y, 1, 1, 1); P("wk_corner_" + k, x, y, lint=False, solid=False, name="Pier")
@@ -114,13 +115,16 @@ THEFT = ["add_num('wk_pilfer', 1)", "karma_add(-1)", say("In here everything has
 # ================================================================ HOME & LIVING
 # what the makers called their ranges is what the families are called now
 X, Y = (8, 20, 32, 44), (8, 18, 28, 38, 48)
-def walls(c, r, k, n="", price=None, floor=None):
-    """the two rear walls of a show room; the other two sides are open, as they were for the customers"""
-    x, y = X[c], Y[r]; a, b, d = k
-    for q in range(y + 1, y + 7):
-        for p in range(x + 1, x + 8): m.fl[q][p] = floor or "mall_parquet"
-    for j, (q, v) in enumerate(((0, a), (4, b))): P("wk_part_%s_x" % v, x + q, y, lint=False, zb=-14, name="Show room", desc=n)
-    P("wk_part_%s_y" % d, x, y + 1, lint=False, zb=-14, name="Show room", desc=n)
+def walls(c, r, k, n="", price=None, floor=None, door=False):
+    """A show room of eight by seven metres with all its four walls. k = its paper, then what hangs on the left and the right half of the rear wall and on the side wall: w window, p pictures, s shelf, f sign.
+    The two near walls are as high as a table (the customers looked over them), with a gap of three metres in the southern one; they stand on the outer edge of the last tiles, so the aisles keep their width."""
+    x, y = X[c], Y[r]; a, b, d, e = k; d_ = dict(lint=False, zb=-14, name="Show room", desc=n)
+    for q in range(y, y + 7):
+        for p in range(x, x + 8): m.fl[q][p] = floor or "mall_parquet"
+    P("wk_rw_%s%s_x" % (a, b), x, y, **d_); P("wk_rw_%s%s_x" % (a, d), x + 4, y, **d_); P("wk_rw3_%s_y" % a, x, y, **d_); P("wk_rw_%s%s_y" % (a, e), x, y + 3, **d_)
+    l = dict(lint=False, name="Show room", desc="The wall on the customers' side. It is as high as a table. Nobody who lives here has ever found that strange.")
+    P("wk_lw3_x", x, y + 6, **l); P("wk_lw2_x", x + 6, y + 6, **l); P("wk_lw7_y", x + 7, y, **l)
+    if door: P("wk_lwdoor_x", x + 3, y + 6, lint=False, solid=False, name="Door", desc="A door of their own. It is always ajar, so that everybody can see that it is one."); m.block(x + 3, y + 6, 1, 1, 1); m.block(x + 5, y + 6, 1, 1, 1)
     if price: P("wk_tag_x", x + 7, y + 6, lint=False, name=price[0], desc=price[1])
     return x, y
 def sofa_room(x, y, s="a", lived=True, tv=True):
@@ -139,22 +143,22 @@ def kitchen(x, y):
 def bath(x, y):
     P("wk_bath_x", x + 2, y + 1, lint=False, name="Show bathroom", desc="The tub has never had a pipe. They carry the water here in buckets, on Saturdays, in the order of the price tags."); P("wk_washing_x", x + 2, y + 4, lint=False, name="Washing", desc="Everything a family of seven owns, and every piece has a number in it.")
 LIVED = "They live here. They say good morning to you as you walk through their bedroom."
-x, y = walls(0, 0, "aba", "HANNE. " + LIVED, ("Living room HANNE", "1,299. Then 999. Then 499. Then ASK. The last line is in pencil: not for sale, O. Lind.")); sofa_room(x, y, "a")
-x, y = walls(1, 0, "cbc", "SIGRID. The only show room that was sold with a door. There is a list of families pinned to it, and every name but two is crossed out.", ("Bedroom SIGRID", "A DOOR OF YOUR OWN! 849. Somebody has added: when?")); bed_room(x, y)
-x, y = walls(2, 0, "dbd", "The common kitchen.", ("Kitchen ULLA", "2,199 with oven. They have cooked for two hundred people on it. It was made for showing."), "tiles_clinic"); kitchen(x, y)
-x, y = walls(3, 0, "bab", "TORSTEN. " + LIVED, ("Children's room TORSTEN", "299 each. Four children, three numbers; the smallest one has not been priced yet.")); kids_room(x, y)
-x, y = walls(0, 1, "bcb", "GUNNAR. " + LIVED, ("Bedroom GUNNAR", "599. Mattress sold separately.")); bed_room(x, y)
-x, y = walls(1, 1, "aab", "BENGT. " + LIVED, ("Living room BENGT", "899 incl. rug.")); chat_room(x, y, "b")
-x, y = walls(2, 1, "dad", "The long table. Everybody eats in two sittings.", ("Dining room RUSTIKA", "Seats four. It has been doing so in shifts since 2073.")); P("wk_dining", x + 2, y + 3, lint=False, name="Dining table", desc="The soup of the day is always the soup of the day before."); P("wk_dining", x + 5, y + 3, lint=False, name="Dining table"); P("wk_wallunit_y", x + 1, y + 1, lint=False, name="Wall unit", lit=ALWAYS); lamp(x + 4, y + 3, "#ffc888", 5, .8, .03, 2.2)
-x, y = walls(3, 1, "ccd", "The common bathroom. KNOCK ON THE PARTITION.", ("Bathroom LAGUNE", "1,450. Water not included."), "tiles_clinic"); bath(x, y)
-x, y = walls(0, 2, "aca", "TORSTEN. " + LIVED, ("Living room TORSTEN", "749. Seven people.")); sofa_room(x, y, "b")
-x, y = walls(1, 2, "bab", "The school. One learns to read from price tags.", ("Children's room FIPS", "Reading, adding, subtracting. Nobody here has ever needed to multiply.")); kids_room(x, y)
-x, y = walls(2, 2, "cbc", "BENGT. " + LIVED, ("Bedroom BENGT", "699.")); bed_room(x, y)
-x, y = walls(3, 2, "bba", "A show room as it was: nobody has touched it. They call it the museum and take their shoes off.", ("Living room MODERNA", "DISPLAY MODEL. PLEASE DO NOT SIT. Nobody has.")); chat_room(x, y, "a")
-x, y = walls(0, 3, "cac", "GUNNAR. " + LIVED, ("Living room GUNNAR", "599.")); chat_room(x, y, "a")
-x, y = walls(1, 3, "dcd", "The second kitchen.", ("Kitchen KOMPAKT", "For the small household. Eleven people."), "tiles_clinic"); kitchen(x, y)
-x, y = walls(2, 3, "aab", "The sick room. The Showrooms have no doctor. They have a leaflet.", ("Guest room BESUCH", "For visitors. It says so on the tag, and they take it seriously.")); bed_room(x, y, False); P("wk_mattress_y", x + 1, y + 2, lint=False, name="Mattress"); m.container("locker", x + 7, y + 1, loot="bk_med_t2", name="First-aid cupboard", lock=35)
-x, y = walls(3, 3, "bcb", "The empty one. Somebody died in it in 2188 and they are waiting until nobody remembers who.", ("Bedroom HELGA", "Reduced.")); bed_room(x, y)
+x, y = walls(0, 0, "awpp", "HANNE. " + LIVED, ("Living room HANNE", "1,299. Then 999. Then 499. Then ASK. The last line is in pencil: not for sale, O. Lind.")); sofa_room(x, y, "a")
+x, y = walls(1, 0, "cpsp", "SIGRID. The only show room that was sold with a door. There is a list of families pinned to it, and every name but two is crossed out.", ("Bedroom SIGRID", "A DOOR OF YOUR OWN! 849. Somebody has added: when?"), door=True); bed_room(x, y)
+x, y = walls(2, 0, "dfww", "The common kitchen.", ("Kitchen ULLA", "2,199 with oven. They have cooked for two hundred people on it. It was made for showing."), "tiles_clinic"); kitchen(x, y)
+x, y = walls(3, 0, "bpwp", "TORSTEN. " + LIVED, ("Children's room TORSTEN", "299 each. Four children, three numbers; the smallest one has not been priced yet.")); kids_room(x, y)
+x, y = walls(0, 1, "bswp", "GUNNAR. " + LIVED, ("Bedroom GUNNAR", "599. Mattress sold separately.")); bed_room(x, y)
+x, y = walls(1, 1, "awpw", "BENGT. " + LIVED, ("Living room BENGT", "899 incl. rug.")); chat_room(x, y, "b")
+x, y = walls(2, 1, "dwfp", "The long table. Everybody eats in two sittings.", ("Dining room RUSTIKA", "Seats four. It has been doing so in shifts since 2073.")); P("wk_dining", x + 2, y + 3, lint=False, name="Dining table", desc="The soup of the day is always the soup of the day before."); P("wk_dining", x + 5, y + 3, lint=False, name="Dining table"); P("wk_wallunit_y", x + 1, y + 1, lint=False, name="Wall unit", lit=ALWAYS); lamp(x + 4, y + 3, "#ffc888", 5, .8, .03, 2.2)
+x, y = walls(3, 1, "dfpw", "The common bathroom. KNOCK ON THE PARTITION.", ("Bathroom LAGUNE", "1,450. Water not included."), "tiles_clinic"); bath(x, y)
+x, y = walls(0, 2, "cwsp", "TORSTEN. " + LIVED, ("Living room TORSTEN", "749. Seven people.")); sofa_room(x, y, "b")
+x, y = walls(1, 2, "aswp", "The school. One learns to read from price tags.", ("Children's room FIPS", "Reading, adding, subtracting. Nobody here has ever needed to multiply.")); kids_room(x, y)
+x, y = walls(2, 2, "bpwp", "BENGT. " + LIVED, ("Bedroom BENGT", "699.")); bed_room(x, y)
+x, y = walls(3, 2, "awss", "A show room as it was: nobody has touched it. They call it the museum and take their shoes off.", ("Living room MODERNA", "DISPLAY MODEL. PLEASE DO NOT SIT. Nobody has.")); chat_room(x, y, "a")
+x, y = walls(0, 3, "bwpw", "GUNNAR. " + LIVED, ("Living room GUNNAR", "599.")); chat_room(x, y, "a")
+x, y = walls(1, 3, "dwfw", "The second kitchen.", ("Kitchen KOMPAKT", "For the small household. Eleven people."), "tiles_clinic"); kitchen(x, y)
+x, y = walls(2, 3, "dpwf", "The sick room. The Showrooms have no doctor. They have a leaflet.", ("Guest room BESUCH", "For visitors. It says so on the tag, and they take it seriously.")); bed_room(x, y, False); P("wk_mattress_y", x + 1, y + 2, lint=False, name="Mattress"); m.container("locker", x + 2, y + 1, id="p442", loot="bk_med_t2", name="First-aid cupboard", lock=35)
+x, y = walls(3, 3, "cwpp", "The empty one. Somebody died in it in 2188 and they are waiting until nobody remembers who.", ("Bedroom HELGA", "Reduced.")); bed_room(x, y)
 # the last row: carpets in the west, lamps in the east, and between them the place where one comes in
 x, y = X[0], Y[4]
 for i in range(2): P("wk_carpets_x", x + 1 + 4 * i, y + 1, lint=False, name="Carpets", desc="Rolled up, standing. At night children sleep in them, like pencils in a box.")
@@ -184,14 +188,17 @@ DUMS = "abcdef"
 def dummy(x, y, d=None, **kw):
     if free(x, y): P("wk_dum_%s_%s" % (R.choice(DUMS), d or R.choice("xy")), x, y, lint=False, name="Shop dummy", desc=R.choice(DUMTXT), **kw)
 DUMTXT = ["Smooth, pale, no face. The shoes do not match.", "Smooth, pale, no face. It was looking at the door, you would have said.", "It has a price tag round its neck. The price is a name.", "Somebody has dressed it with care. The top button is done up.", "No face. There are scratches where one would be.", "You have the feeling that the arm was lower."]
-for x, y in ((65, 14), (70, 15), (75, 14), (80, 15), (65, 20), (70, 19), (75, 20), (80, 20), (64, 23), (69, 23), (78, 23)): dummy(x, y)
+# in rank and file, as the decorator left them: one beside each rack, one at the end of each rail. Whoever stands out of line was not put there
+for y in (15, 20):
+    for x in (65, 70, 75, 80): dummy(x, y, "x")
 P("wk_dais", 70, 26, lint=False, name="Turntable", desc="Three ladies in evening dress. It turns a little every night. There is no motor in it.", lit=ALWAYS); lamp(71, 27, "#ffe0c0", 5, .9, .0, 3.4)
 for i, x in enumerate((64, 69, 74, 79)):
     for y in (33, 37, 41):
         if (x, y) != (64, 41): P("wk_racklong_x", x, y, lint=False, name="Rail", desc="A hundred and twenty suits for a hundred and twenty men who had a meeting on the seventh.")
-for x, y in ((67, 33), (72, 34), (78, 34), (68, 37), (73, 38), (78, 37), (72, 41), (77, 42), (82, 41), (82, 36), (81, 30), (66, 29), (76, 30), (63, 27)): dummy(x, y)
-for x in (86, 89, 92):                                     # on both sides of the way in, as if they were waiting for somebody
-    for y in (24, 31): dummy(x, y, "y" if y == 24 else "x")
+for y in (33, 37, 41):
+    for x in (67, 72, 77, 82): dummy(x, y, "x")
+for x in (77, 80, 83, 86, 89, 92):                         # two rows along the way from the gate to the turntable, all with their faces to whoever comes in
+    for y in (24, 31): dummy(x, y, "y")
 P("wk_shoewall_x", 61, 10, lint=False, name="Shoe wall", desc="The right ones."); P("wk_shoewall_x", 66, 10, lint=False, name="Shoe wall", desc="Row four is empty, and the dust on it has footprints."); P("wk_mirror3_x", 72, 10, lint=False, name="Mirror", desc="Three wings. In the middle one there is a patch that fogs up from the inside, about as high as a mouth.")
 P("wk_cabins_y", 60, 14, lint=False, name="Fitting rooms", desc="One curtain is drawn. Under it stand two feet in good shoes. They are not pointing at the mirror.", id="wk_cabin", dialogue="wk_cabin"); P("wk_cabins_y", 60, 19, lint=False, name="Fitting rooms", desc="Four empty ones. Somebody has written a date on the wall of the last, and under it: still here.")
 P("wk_dumheap", 61, 24, lint=False, name="Dummies", desc="Arms, legs, and one that looks up at you.")
@@ -294,7 +301,7 @@ P("wk_shed", 123, 93, lint=False, name="Garden house ELFRIEDE", desc="1,490 with
 for x, y in ((148, 101), (150, 101), (152, 101), (181, 121), (181, 123)): P("wk_gnomes_%s" % ("x" if x < 180 else "y"), x, y, lint=False, name="Garden gnomes", desc="Nobody moves them. They were arranged differently yesterday.")
 for x, y in ((140, 113), (123, 120), (184, 140), (174, 134), (149, 120)): P("wk_gnome_x", x, y, lint=False, name="Garden gnome", desc="It is looking at you. They always look at the path.")
 GREEN = ["bush_fern", "bush_fern", "bush_ivy_mound", "bush_hazel", "overgrowth_ivy_a", "overgrowth_moss_a", "overgrowth_moss_b", "overgrowth_ivy_b", "overgrowth_leaves", "bush_bramble", "w_mushrooms"]
-m.scatter(GREEN, 120, rect=(148, 101, 46, 34), floors=["dirt", "mud"]); m.scatter(GREEN, 40, rect=(121, 122, 22, 23), floors=["dirt", "mud"]); m.scatter(["overgrowth_roots_a", "overgrowth_roots_b"], 10, rect=(155, 108, 16, 14), floors=["dirt", "mud", "concrete"])
+[m.keep.add((x + i, y + j)) for x, y in ((153, 112), (166, 118), (160, 124), (175, 121), (168, 102), (149, 127)) for i in (-1, 0, 1) for j in (-1, 0, 1)]; m.scatter(GREEN, 120, rect=(148, 101, 46, 34), floors=["dirt", "mud"]); m.scatter(GREEN, 40, rect=(121, 122, 22, 23), floors=["dirt", "mud"]); m.scatter(["overgrowth_roots_a", "overgrowth_roots_b"], 10, rect=(155, 108, 16, 14), floors=["dirt", "mud", "concrete"])
 for x, y in ((127, 97), (139, 97)): lamp(x, y, "#ffd9a0", 6, .7, .03, 3.0)
 m.light(163, 116, "#a8ff9a", 7, .45, .06, 2.0); m.light(189, 142, "#d8e8ff", 6, .5, .0, 4.0, **{"if": "not night()"})
 for x, y in ((188, 143), (192, 140), (194, 143)): P("rubble_pile", x, y, name="Fallen glass", solid=False, flat=True)
@@ -370,5 +377,26 @@ m.meta["display"] = {"if": LIT, "hear": 15}
 m.meta["tannoy"] = weltkauf_people.VOICE
 m.meta["patrols"] = weltkauf_people.PATROLS
 m.meta["voices"] = weltkauf_people.VOICES
+# ================================================================ between the halls: bare concrete where the pipes run. Nobody gets in, but the building is one piece, and no black hole yawns between two departments.
+def between():
+    F = [[bool(m.fl[y][x]) or bool(m.wl[y][x]) for x in range(m.w)] for y in range(m.h)]; fill = set()
+    for _ in range(2):                                          # the second time over what the first has filled: then the corners where four halls meet are closed as well
+        new = set()
+        for lines in ([[(x, y) for x in range(m.w)] for y in range(m.h)], [[(x, y) for y in range(m.h)] for x in range(m.w)]):
+            for ln in lines:
+                on = [k for k, (x, y) in enumerate(ln) if F[y][x]]
+                for a, b in zip(on, on[1:]):
+                    if 1 < b - a <= 64: new |= set(ln[a + 1:b])
+        for x, y in new: F[y][x] = True
+        fill |= new
+    for x, y in fill: m.fl[y][x] = "concrete"; m.keep.add((x, y))
+    for y in range(m.h):                                        # closed: one strip after the other
+        row = sorted(x for x, q in fill if q == y)
+        while row:
+            n = 1
+            while n < len(row) and row[n] == row[0] + n: n += 1
+            m.block(row[0], y, n, 1, 1); row = row[n:]
+    return len(fill)
+between()
 if __name__ == "__main__":
     ok = m.validate(); m.save(); print("weltkauf_mall", "OK" if ok else "HAS PROBLEMS", len(m.props), "props", len(m.actors), "actors")

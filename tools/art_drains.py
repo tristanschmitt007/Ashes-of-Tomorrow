@@ -68,13 +68,22 @@ def feast():
     """the table of a wedding in the spring of 2073; nobody has cleared it"""
     for i in range(4): beam('a', 'wood', (-2.9, -.36 + .24 * i, .74), (2.9, -.36 + .24 * i, .74), .23, .05, (.50, .36, .22))
     for x in (-2.3, 0, 2.3): beam('a', 'wood', (x, -.40, 0), (x, .22, .72), .09, .09, OAK); beam('a', 'wood', (x, .40, 0), (x, -.22, .72), .09, .09, OAK)
-    C = (.36, .335, .27); top = [[(-2.95 + .59 * i, z, .772 + R.uniform(0, .006)) for i in range(11)] for z in (-.47, 0, .47)]; hang = [[(-2.95 + .59 * i, .50, .50 - .16 * math.sin(i * 1.9) ** 2 - (.3 if i in (4, 5) else 0)) for i in range(11)]]
-    for a, b in zip(top + hang, (top + hang)[1:]):
-        for i in range(10): face('a', 'plain', [a[i], a[i + 1], b[i + 1], b[i]], tone(C, .22))
+    C = (.36, .335, .27); N = 132; X = [-3.02 + 6.04 * i / N for i in range(N + 1)]; wob = lambda a, b=0.0: noise.noise(Vector((a * 1.1, b, 4.2)))
+    top = [[(x, z, .772 + .004 * noise.noise(Vector((x * 2.2, z * 2.2, 1)))) for x in X] for z in (-.49, -.25, 0, .25, .49)]
+    def drop(x): return .34 + .07 * wob(x) + .030 * wob(x * 5, 3) + .17 * math.exp(-((x + .35) / .42) ** 2) + .09 * math.exp(-((x - 2.1) / .30) ** 2)      # how far it hangs down; somebody has pulled at it twice
+    def fold(x, t): return .50 + (.006 + .050 * t) * math.sin(x * 15 + 2.4 * wob(x * 1.3, 7)) + .020 * t * math.sin(x * 41 + 1.3) + .012
+    hang = [[(x, fold(x, t), .770 - .012 * min(1, t * 9) - drop(x) * t) for x in X] for t in (0, .06, .2, .4, .6, .8, 1)]
+    def stain(x, z): v = noise.noise(Vector((x * 1.4, z * 2.3, 9.1))); return .74 if v > .33 else .88 if v > .20 else 1.0
+    for a, b in list(zip(top, top[1:])) + list(zip(hang, hang[1:])):
+        for i in range(N): mx, mz = (a[i][0] + b[i + 1][0]) / 2, a[i][1] + 1.3 * (.77 - a[i][2]); k = stain(mx, mz) * (1 + .05 * noise.noise(Vector((mx * 7, mz * 7, 2)))); face('a', 'plain', [a[i], a[i + 1], b[i + 1], b[i]], tuple(v * k * w for v, w in zip(C, (1, .97 if k < .9 else 1, .88 if k < .9 else 1))))
+    for s in (-1, 1):                            # the short ends
+        E = [[(s * (3.02 + .018 + (.004 + .03 * t) * math.sin(z * 21)), z, .768 - .012 * min(1, t * 9) - (.27 + .05 * wob(z * 3, s)) * t) for z in [-.49 + 1.0 * j / 24 for j in range(25)]] for t in (0, .06, .3, .6, 1)]
+        for a, b in zip(E, E[1:]):
+            for j in range(24): face('a', 'plain', [a[j], a[j + 1], b[j + 1], b[j]], tone(C, .03))
     for i in range(26):
         x, z = R.uniform(-2.7, 2.7), R.choice((-.30, .30)) + R.uniform(-.08, .08); q = R.random()
         if q < .45: pipe('a', 'steel' if q < .2 else 'plain', [(x, z, .77), (x, z, .93)], .05, (.20, .20, .19) if q < .2 else (.30, .25, .17), 9); q < .2 and torus('a', 'steel', (x + .07, z, .85), .035, .010, (.2, .2, .19), 1, 8, 5)
-        elif q < .75: pipe('a', 'plain', [(x, z, .775), (x, z, .79)], .11, (.42, .40, .35), 12)
+        elif q < .75: pipe('a', 'plain', [(x, z, .775), (x, z, .786 + .0008 * i)], .11, (.42, .40, .35), 12)      # (two at one height would be black)
         else: [pipe('a', 'plain', [(x, z, .77), (x + .02, z, .95), (x + .02, z, 1.05)], [.045, .04, .016], (.03, .07, .03), 9)]
     for x in (-1.7, 0, 1.7): pipe('a', 'plain', [(x, 0, .77), (x, 0, .83)], .07, BRASS, 9); pipe('a', 'plain', [(x, 0, .83), (x, 0, 1.0)], .026, WAX, 7); ball('a', 'glow', (x, 0, 1.03), .020, WAX, 6, 4, (1, 1, 1.8))
     for i in range(70): x = R.uniform(-2.8, 2.8); ball('a', 'plain', (x, .08 * math.sin(x * 4), .79), R.uniform(.02, .05), R.choice(((.10, .075, .035), (.14, .10, .05), (.16, .05, .04))), 5, 3)      # a garland of fir and paper roses

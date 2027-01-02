@@ -4,12 +4,13 @@ extends Node
 ## A boss is an actor whose template id is a key of data/bosses.json (DB.bosses). The definition gives it
 ##   phases     [{id, name, hp (percent at or below which the phase begins), say, mods, per_turn, do, declare}]
 ##   abilities  [{id, name, kind: area|line|nova|blink|summon|heal, ... tell, hit}]   announced one turn ahead
+##              anim: the movement it makes when the blow lands (melee, shoot, or sp1 / sp2 of a figure drawn with them)
 ##   hazards    [{id, name, every, n, radius, dmg, dtype, status, tell, hit}]          the arena itself
 ##   guard      [{if, pct, except: [dtypes], say}]                                     damage it shrugs off (dmg_hooks)
 ##   states     [{id, if, say, hp_pct, no: [abilities], mods, max_summons, helpers, skip, end: yield|disable|kill, vanish, xp, do}]
 ##   approach   {dist, dialogue, if}     aggro {dist, if, say}     dormant: condition     presence: condition
 ##   fixtures   [prop definitions placed beside the boss when the map does not have a prop with that id]
-##   also: loc (location id of its lair, read by the site generators), title, intro, music, static (cannot move),
+##   also: loc (location id of its lair, read by the site generators), public (that place is known to everybody, it is not the boss one goes there for), title, intro, music, static (cannot move),
 ##   lesser true: an ordinary enemy that only borrows the announced specials (no bar, no boss music, no introduction),
 ##   ext: the map extension that leads it (ext/croc.gd): prepare, turn and soak for the boss; usable, aim, before, after and
 ##        cut_short for abilities with "ext": the same name,
@@ -611,6 +612,9 @@ func _resolve(a, p: Dictionary) -> void:
 			await lead.after(a, p, [])
 			return
 		await lead.before(a, p)
+	var blow := _gesture(a, ab)
+	if blow > 0.0: await get_tree().create_timer(blow).timeout
+	if not is_instance_valid(a) or a.dead: return
 	match kind:
 		"summon":
 			var made := 0
@@ -662,6 +666,15 @@ func _resolve(a, p: Dictionary) -> void:
 	_refresh_bar()
 	if lead != null: await lead.after(a, p, victims)
 	await get_tree().create_timer(0.3).timeout
+
+func _gesture(a, ab: Dictionary) -> float:
+	## The movement that goes with a special ("anim" of the ability: one of the figure's own, such as sp1 and sp2 of the big ones, or melee
+	## and shoot, which everybody has). Returns after how many seconds the blow lands.
+	var nm := String(ab.get("anim", ""))
+	if nm == "" or a.c.get("unconscious", false): return 0.0
+	if not a.has_anim(nm): nm = "melee"
+	a.play(nm)
+	return a.anim_time(nm) * 0.56
 
 func _foes(a, o) -> bool:
 	## Is `o` on the other side from boss `a`?

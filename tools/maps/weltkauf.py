@@ -1,6 +1,6 @@
 """Weltkauf from outside: the front with its eight letters, the glasshouse, and the car park for four thousand.
 Run: ~/tools/venv/bin/python tools/maps/weltkauf.py      -> data/maps/weltkauf.json (people, talk, quests: data/*/weltkauf.json; docs/ARCHITECTURE.md section 48)
-Layout: the front stands along y 7-8 from x 3 to x 121: windows and blank panels, the way down to level P at x 12-19, the main entrance at x 36-53, the glasshouse from x 62 on, fallen in at x 110-117. In front of it a pavement (y 9-13) and a drive (y 14-20), then the rows of bays with the footpath to the
+Layout: the front stands along y 7-8 and goes on beyond both edges of the map (roofs, dome and glass roofs behind it: tools/art_weltkauf_d.py, drawn outside the map at y < 0): windows and blank panels, the way down to level P at x 12-19, the main entrance at x 36-53, the glasshouse from x 62 on, fallen in at x 110-117. In front of it a pavement (y 9-13) and a drive (y 14-20), then the rows of bays with the footpath to the
 entrance between them (x 41-48), hedges and trees on the strips between the rows, the road in the south (y 92-98) with the pylon. The Bargain Hunters have their fires in front of the way down to level P."""
 import sys, os, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
@@ -27,10 +27,20 @@ P("wk_entrance_x", 36, 7, id="wk_main", to="map:weltkauf_mall:from_outside", des
 P("wk_entrance_x", 36, 7, id="wk_main_stay", to="map:weltkauf_mall:from_outside", desc="The gap under the middle gate has been closed with a new steel plate. Beside it there is a little door for staff now. It opens by itself, for you, and says good morning.", lit=ALWAYS, **dict(E_, **{"if": "flag('wk_stay')"}))
 P("wk_entrance_x", 36, 7, id="wk_main_open", to="map:weltkauf_mall:from_outside", desc="The gates are up. Warm air comes out, and music, and the smell of soup. It has been waiting for a hundred and twenty-four years to do that.", lit=ALWAYS, **dict(E_, **{"if": "flag('wk_open') and not flag('wk_dark')"})); P("wk_entrance_x", 36, 7, id="wk_main_dark", to="map:weltkauf_mall:from_outside", desc="The gates are up. Inside it is dark, and somebody is calling a name, and somebody else is answering.", **dict(E_, **{"if": DARK}))
 front("wk_fac_c", 54, **dict(F, desc="A lorry drove into it in the first winter. They took the lorry apart, from the inside, and closed the hole with refrigerators."))
-for i in range(15):
-    x = 62 + 4 * i
-    if 110 <= x < 118: continue
-    m.block(x, 7, 4, 2, 1); P("wk_glass_%s_x" % "ab"[i in (2, 5, 9)], x, 8, lint=False, solid=False, name="Glasshouse", desc="Six metres of green glass. Something has laid a leaf against it from the inside, as large as a door.")
+# the glasshouse: bays of eight metres with a gable each, and behind each of them two more of roof
+GH = dict(lint=False, solid=False, name="Glasshouse", desc="Eight metres of green glass to the ridge, and behind it another eight, and another. Something has laid a leaf against it from the inside, as large as a door.")
+for i, x in enumerate(range(62, 142, 8)):
+    if x != 110: x < W and m.block(x, 7, min(8, W - x), 1, 1); P("wk_gh_" + "aababbaaba"[i], x, 0, **GH)
+    for j in (1, 2): P("wk_ghr_" + "abaabbabaabababaabba"[2 * i + j - 1], x, -8 * j, **GH)
+P("wk_gh_hole", 110, 0, lint=False, solid=False, name="Glasshouse", desc="This bay came down in 2110. The ribs are still there. Behind them it is green, and it does not end.")
+# the building itself: it goes on beyond both edges of the map, and behind the front there is a roof one could land on
+for x, n in ((-4, "b"), (-12, "a"), (-20, "b")): P("wk_fac_%s_x" % n, x, 8, lint=False, solid=False, **F)
+m.block(0, 7, 4, 2, 1); ROOF = dict(lint=False, solid=False, lift=9.72, zb=-700, name="The roof", desc="Eighteen hectares of roofing felt. There were plans for a heliport.")
+for j, row in enumerate(("aebacacbae", "ccdcacccdc", "abfeabaefb")):
+    for i, c in enumerate(row): P("wk_roof_" + c, -18 + 8 * i, -1 - 8 * j, **dict(ROOF, **({"lit": {"from": 17, "to": 8}, "if": LIT} if c in "cd" else {}))); c in "cd" and P("wk_roof_" + c, -18 + 8 * i, -1 - 8 * j, **dict(ROOF, **{"if": DARK}))
+for q in (LIT, DARK): P("wk_dome", 42, -10, lint=False, solid=False, lift=9.72, zb=-400, name="The dome", desc="Glass over the rotunda. Under it there is a fir tree, and it is lit.", **dict({"if": q}, **({"lit": {"from": 17, "to": 8}} if q == LIT else {})))
+for j in range(3): P("wk_flank_y", 62, -1 - 8 * j, lint=False, solid=False, zb=-200, name="The side", desc="Ten metres of concrete.")
+m.meta["border"] = {"closed": {}, "rects": [[-24, -24, W + 48, 32]]}      # no tree grows where the building stands
 m.block(110, 7, 8, 1, 1); m.exit(110, 8, 8, 1, to="map:weltkauf_mall:from_garden", label="In through the broken glass"); m.fill(109, 8, 10, 6, "mud")
 for x, y in ((110, 9), (115, 10), (117, 9)): P("rubble_pile", x, y, name="Fallen glass", solid=False, flat=True, desc="Panes, putty, and a dog's collar.")
 m.scatter(["bush_ivy_mound", "bush_fern", "overgrowth_ivy_a", "overgrowth_roots_a", "bush_bramble"], 12, rect=(106, 9, 15, 7), floors=["mud", "concrete", "asphalt"])

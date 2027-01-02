@@ -1,0 +1,274 @@
+{
+ "hm_minna": {
+  "name": "Minna Pfeil",
+  "sprite": "tp_villager_f",
+  "tint": "#a8a8b4",
+  "portrait": "f_old",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 8,
+   "END": 5,
+   "CHA": 5,
+   "INT": 7,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 7
+  },
+  "skills": {
+   "persuasion": 45,
+   "engineering": 55,
+   "rifles": 35
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "hm_minna",
+  "desc": "Sixty-one, a railwayman's coat with one button that is not brass. She is the ninth signalwoman of a line on which nothing has run since before her grandmother.",
+  "barks": [
+   {
+    "if": "home_alarm()",
+    "text": "The arm's up. I don't put it up for fun."
+   },
+   {
+    "if": "not flag('hm_ott_done')",
+    "text": "Four of them. I count them every hour. It doesn't get less."
+   },
+   {
+    "if": "home()",
+    "text": "You left the lamp on. I left it on as well. It looked nice."
+   },
+   "Line clear. As ever.",
+   "Nine hundred and four days without a visitor. Then you."
+  ]
+ },
+ "hm_ott": {
+  "name": "Ott of the Rail Tax",
+  "sprite": "tp_raider",
+  "tint": "#b0a088",
+  "portrait": "m_raider",
+  "level": 4,
+  "hp_max": 42,
+  "attrs": {
+   "STR": 7,
+   "PER": 5,
+   "END": 6,
+   "CHA": 6,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "pistols": 52,
+   "melee": 45,
+   "unarmed": 40
+  },
+  "eq": {
+   "weapon": "pistol_9mm",
+   "armor": "leather_armor"
+  },
+  "inv": [
+   [
+    "ammo_9mm",
+    12
+   ],
+   [
+    "coin",
+    [
+     14,
+     30
+    ]
+   ],
+   [
+    "bandage",
+    1
+   ]
+  ],
+  "team": "hm_tax",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "hm_ott",
+  "xp": 130,
+  "desc": "He wears a conductor's cap and a belt with a ticket punch on it. Beside the punch hangs a pistol. Most people look at the pistol.",
+  "barks": [
+   "Tickets, please. That's a joke. Not the paying.",
+   "She comes out or we go in. I've got time."
+  ]
+ },
+ "hm_tax_a": {
+  "name": "Rail Tax Man",
+  "sprite": "tp_raider",
+  "tint": "#a89c90",
+  "portrait": "m_raider",
+  "level": 3,
+  "attrs": {
+   "STR": 6,
+   "PER": 5,
+   "END": 6,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 48,
+   "unarmed": 45,
+   "pistols": 35
+  },
+  "eq": {
+   "weapon": "crowbar",
+   "armor": "jacket"
+  },
+  "inv": [
+   [
+    "coin",
+    [
+     3,
+     9
+    ]
+   ]
+  ],
+  "team": "hm_tax",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "xp": 70,
+  "dialogue": "hm_taxman",
+  "desc": "He has been told to look dangerous, and is thinking about his feet.",
+  "barks": [
+   "Ask the chief.",
+   "My feet are wet."
+  ]
+ },
+ "hm_tax_b": {
+  "name": "Rail Tax Man",
+  "sprite": "tp_raider",
+  "tint": "#98a094",
+  "portrait": "m_raider",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 40,
+   "unarmed": 38,
+   "pistols": 42
+  },
+  "eq": {
+   "weapon": "pistol_9mm",
+   "armor": "jacket"
+  },
+  "inv": [
+   [
+    "ammo_9mm",
+    6
+   ],
+   [
+    "coin",
+    [
+     2,
+     7
+    ]
+   ]
+  ],
+  "team": "hm_tax",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "xp": 60,
+  "dialogue": "hm_taxman",
+  "desc": "Young, and wearing somebody else's boots.",
+  "barks": [
+   "He said it'd be one day.",
+   "There's soup in that van. You can smell it."
+  ]
+ },
+ "hm_guard": {
+  "name": "Gate Guard",
+  "sprite": "tp_soldier",
+  "tint": "#b0a890",
+  "portrait": "m_soldier",
+  "level": 4,
+  "attrs": {
+   "STR": 6,
+   "PER": 7,
+   "END": 6,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 6,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 60,
+   "pistols": 50,
+   "melee": 40,
+   "unarmed": 40
+  },
+  "eq": {
+   "weapon": "rifle_hunting",
+   "armor": "leather_armor"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    15
+   ],
+   [
+    "bandage",
+    1
+   ]
+  ],
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "hm_guard",
+  "desc": "Twelve tokens a day, dry boots, and a gate. It is the best job the guard has had.",
+  "barks": [
+   {
+    "if": "home_alarm()",
+    "text": "Arm's up. I've seen it. I've *cleaned* it, even."
+   },
+   "All quiet.",
+   "Dry boots. I keep saying it. Dry *boots*.",
+   "Is there soup?"
+  ]
+ }
+}

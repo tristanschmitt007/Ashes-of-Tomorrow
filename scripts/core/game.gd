@@ -622,6 +622,7 @@ func pass_time(minutes: int, resting := false) -> void:
 				if left - minutes <= 0: c["statuses"].erase(s)
 				else: c["statuses"][s] = left - minutes
 	if resting: Mut.on_rest()      # A08: Spare Heart and Bone Bloom charges come back with rest
+	if state.get("homes") is Dictionary and not (state["homes"] as Dictionary).is_empty(): _homes().tick()
 	time_passed.emit(minutes)      # A10: the radiation stages (200 / 400 / 600 / 800 rads) are kept by sv_tick and sv_rad
 	changed.emit()
 
@@ -1480,3 +1481,43 @@ func only(cond: bool, effect: String, otherwise := "") -> void:
 	## An effect with a condition of its own: only(quest('a') < 20, "quest_set('a', 20)"). (An Expression knows no "if ... else".)
 	var what := effect if cond else otherwise
 	if what != "": run(what)
+
+# ---------------------------------------------------------------- a home of one's own (scripts/systems/homes.gd, docs section 49)
+## All of these mean the home whose map one is on; `id` names another one (data/homes.json).
+func _homes(): return load("res://scripts/systems/homes.gd")
+func home(what := "own", id := "") -> bool: return _homes().has(id if id != "" else _homes().here(), what)      ## does it stand ("own" = is the place the player's)
+func home_own(id: String, how := "") -> void: _homes().own(id, how)
+func home_raid(how: String) -> void:                       ## the conversation at the gate is over: fight | paid | scared (scripts/world/ext/home.gd)
+	if mapview != null and (mapview.ext as Dictionary).has("home"): mapview.ext["home"].decide.call_deferred(how)
+func hm_off() -> void:                                      ## Signal Box North: the Rail Tax leaves
+	set_flag("hm_ott_done")
+	if mapview != null and (mapview.ext as Dictionary).has("home"): mapview.ext["home"].tax_leaves.call_deferred()
+func hm_minna_off() -> void:
+	if mapview != null and (mapview.ext as Dictionary).has("home"): mapview.ext["home"].minna_leaves.call_deferred()
+func home_price() -> int:                                   ## what a raid wants for going away again
+	var h: String = _homes().here()
+	return 0 if h == "" or not home() else 15 * maxi(2, (_homes().state(h)["raid"].get("party", []) as Array).size()) + 5 * level()
+func home_force() -> int: return _homes().defence(_homes().here()) if home() else 0
+func home_alarm() -> bool: return _homes().alarm(_homes().here())
+func home_trophy(k: String) -> bool: return _homes().trophy(_homes().here(), k)
+func home_store() -> void:
+	var h: String = _homes().here()
+	if not home(): say("Empty, except for a uniform button. They are not yours to fill." if h == "sbn" else "Four hooks, two coats. It is not yours to fill.", "dim")
+	else: request.emit("loot", {"name": "Lockers", "inv": _homes().store(h)})
+func home_book() -> void:
+	if home(): window("home")
+	elif _homes().here() == "sbn" and flag("hm_ott_done") and (flag("dead_hm_minna") or flag("hm_minna_gone")):
+		home_own("sbn", "taken")
+		quest_set("hm_roof", 110)
+	else: say("It is not your house. Not yet.", "dim")
+func home_craft() -> void:
+	if home("bench"): craft_at("workbench")
+	else: _home_not()
+func home_cook() -> void:
+	if home("stove"): craft_at("cooking")
+	else: _home_not()
+func _home_not() -> void: say("It wants some work first. The house book knows what." if home() else "It is not your house. Not yet.", "dim")
+func home_water() -> void: _homes().water(_homes().here())
+func home_garden() -> void: _homes().garden(_homes().here())
+func home_sleep() -> void:
+	if home("bed"): rest_at("bed")

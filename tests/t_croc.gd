@@ -53,9 +53,7 @@ func lurk_check() -> void:
 	for t in [Vector2i(150, 150), Vector2i(200, 150), Vector2i(176, 118)]: ok(x.spot_for(t).x < 0, "through the rocks it gets nobody (%s)" % str(t))
 	ok(not m.find_path(Vector2i(177, 190), BANK, m.player).is_empty(), "one can walk down to the bank")
 	stand(BANK)
-	for i in 400:
-		if cb.active: break
-		x.tick(0.2); await get_tree().process_frame
+	await until(func(): return cb.active, 90.0)      # in seconds of the game: it has to swim there, and a fast computer has 400 frames in no time
 	ok(G.flag("croc_seen"), "one sees the eyes")
 	ok(cb.active and b.hostile_now, "who stays on the mud has a fight")
 	await my_go()

@@ -153,6 +153,8 @@ static func map_name(mid: String) -> String:
 
 static func home_of(c: Dictionary) -> Dictionary:
 	## Where a dismissed companion goes: {"map", "hex": [x, y], "name"}.
+	var hm: Dictionary = G._homes().place_of(String(c.get("id", "")))      # lives in a home of the player's (docs section 49)
+	if not hm.is_empty(): return hm
 	var m := meta(String(c.get("id", "")))
 	var h = m.get("home")
 	if h is Array and h.size() >= 3 and DB.has_map(String(h[0])):

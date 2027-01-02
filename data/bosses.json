@@ -51,7 +51,8 @@
     "hit": "The hook comes down like a dropped lorry.",
     "miss": "The hook buries itself in empty floor.",
     "sfx": "door_blast",
-    "tell_sfx": "robot_servo"
+    "tell_sfx": "robot_servo",
+    "anim": "melee"
    },
    {
     "id": "slag_pour",
@@ -75,7 +76,8 @@
     "tell": "A ladle tips on its trunnions. Slag will run down the channel toward {target}.",
     "hit": "White slag pours across the floor.",
     "miss": "The slag runs out and darkens, hissing.",
-    "color": "#ffb050"
+    "color": "#ffb050",
+    "anim": "melee"
    },
    {
     "id": "shift_change",
@@ -434,7 +436,8 @@
     "w": 2,
     "tell": "A note too low to hear goes out through the rock. Her young are coming.",
     "hit": "Broodlings pour out of the feed tunnels.",
-    "sfx": "creature_growl"
+    "sfx": "creature_growl",
+    "anim": "sp2"
    },
    {
     "id": "acid_spit",
@@ -455,7 +458,8 @@
     "hit": "Bile bursts across the floor.",
     "miss": "Bile eats a smoking hole in the empty floor.",
     "sfx": "water_splash",
-    "color": "#b0ff60"
+    "color": "#b0ff60",
+    "anim": "sp2"
    },
    {
     "id": "tendril_sweep",
@@ -476,7 +480,8 @@
     "tell": "She lifts one leg, slowly, as you would draw a gatepost, and the whole cavern waits for it to come down.",
     "hit": "Her foot comes down, and the floor jumps.",
     "miss": "Her foot comes down on empty floor. Dust falls out of the roof.",
-    "sfx": "explosion"
+    "sfx": "explosion",
+    "anim": "sp1"
    },
    {
     "id": "rush",
@@ -503,7 +508,8 @@
     "tell": "She lowers her head, holds her belly with both arms and leans toward {target}. Once she is moving she will not stop for a wall.",
     "hit": "She comes through like a landslide that has somewhere to be.",
     "miss": "She goes past, and the draught of her nearly takes you off your feet.",
-    "sfx": "creature_growl"
+    "sfx": "creature_growl",
+    "anim": "melee"
    },
    {
     "id": "gather",
@@ -517,7 +523,8 @@
     "if": "not flag('mb_pumps_off')",
     "tell": "She takes the end of a feed line in her mouth, as a calf would, and swallows. Hurt her badly now, or she mends.",
     "hit": "The Mother Below mends, as dough rises.",
-    "fail": "The wound is too fresh. What she drew runs out of her again."
+    "fail": "The wound is too fresh. What she drew runs out of her again.",
+    "anim": "sp2"
    }
   ],
   "hazards": [
@@ -885,7 +892,8 @@
     "miss": "The crescendo breaks over empty seats.",
     "sfx": "radio_voice",
     "tell_sfx": "radio_voice",
-    "color": "#c8b0ff"
+    "color": "#c8b0ff",
+    "anim": "sp1"
    },
    {
     "id": "solo",
@@ -906,7 +914,8 @@
     "miss": "The voice arrives where nobody is, and is sorry.",
     "sfx": "radio_voice",
     "tell_sfx": "radio_voice",
-    "color": "#c8b0ff"
+    "color": "#c8b0ff",
+    "anim": "sp1"
    },
    {
     "id": "downbeat",
@@ -927,7 +936,8 @@
     "tell": "The small one at the very top raises both arms, as a conductor does, and a great hand comes off the floor with it.",
     "hit": "The downbeat.",
     "miss": "The downbeat, and nobody in that bar.",
-    "sfx": "explosion"
+    "sfx": "explosion",
+    "anim": "sp2"
    },
    {
     "id": "procession",
@@ -954,7 +964,8 @@
     "tell": "All its hands find the floor at once and its elbows bend. It is about to come straight at {target}.",
     "hit": "It goes over the stalls on its hands, row after row.",
     "miss": "It goes by on its hands, and every face on that side turns to keep looking at you.",
-    "sfx": "creature_growl"
+    "sfx": "creature_growl",
+    "anim": "melee"
    },
    {
     "id": "choristers",
@@ -967,7 +978,8 @@
     "w": 2,
     "tell": "Row twelve is getting to its feet.",
     "hit": "Choristers file out of the stalls, smiling. They would like to be part of it too.",
-    "tell_sfx": "radio_voice"
+    "tell_sfx": "radio_voice",
+    "anim": "sp1"
    }
   ],
   "hazards": [
@@ -1135,7 +1147,8 @@
     "miss": "It crosses the glass and stands, puzzled, where nobody is.",
     "sfx": "shot_energy",
     "tell_sfx": "spark",
-    "color": "#bfe8ff"
+    "color": "#bfe8ff",
+    "anim": "melee"
    },
    {
     "id": "reflections",
@@ -1174,7 +1187,8 @@
     "tell": "The air around the Glass Walker begins to ring like a rubbed wineglass.",
     "hit": "The sand around it flashes to glass.",
     "miss": "The sand around it flashes to glass under nobody.",
-    "color": "#ffffff"
+    "color": "#ffffff",
+    "anim": "melee"
    }
   ],
   "guard": [
@@ -1330,7 +1344,8 @@
     "tell": "Both autocannon swing onto {target} and the feed belts begin to run.",
     "hit": "The barrage walks across the ground.",
     "miss": "The barrage chews up empty ground.",
-    "sfx": "shot_heavy"
+    "sfx": "shot_heavy",
+    "anim": "shoot"
    },
    {
     "id": "stomp",
@@ -1349,7 +1364,8 @@
     "w": 3,
     "tell": "One great foot lifts and hangs.",
     "hit": "The foot comes down.",
-    "miss": "The foot comes down on nobody."
+    "miss": "The foot comes down on nobody.",
+    "anim": "melee"
    },
    {
     "id": "charge",
@@ -1373,7 +1389,8 @@
     ],
     "tell": "The War Walker lowers its hull and sights along it at {target}. It is going to run.",
     "hit": "Three tonnes of gun carriage arrive at a run.",
-    "miss": "It thunders past and has to turn."
+    "miss": "It thunders past and has to turn.",
+    "anim": "melee"
    }
   ]
  },
@@ -1423,7 +1440,8 @@
     "miss": "A circle of ground holds perfectly still, with nobody in it.",
     "sfx": "clock_stop",
     "tell_sfx": "clock_stop",
-    "color": "#9fffd0"
+    "color": "#9fffd0",
+    "anim": "sp1"
    },
    {
     "id": "plumb",
@@ -1444,7 +1462,8 @@
     "miss": "A line is drawn through nothing.",
     "sfx": "shot_energy",
     "tell_sfx": "clock_stop",
-    "color": "#9fffd0"
+    "color": "#9fffd0",
+    "anim": "sp2"
    },
    {
     "id": "step",
@@ -1468,7 +1487,8 @@
     "miss": "It is there, and you are not.",
     "sfx": "clock_stop",
     "tell_sfx": "clock_stop",
-    "color": "#9fffd0"
+    "color": "#9fffd0",
+    "anim": "sp1"
    }
   ],
   "states": [
@@ -1514,7 +1534,8 @@
     "cd": 3,
     "tell": "The Warden draws one long arm back, level with your ribs.",
     "hit": "The arm sweeps round.",
-    "miss": "The arm sweeps through empty air."
+    "miss": "The arm sweeps through empty air.",
+    "anim": "melee"
    }
   ]
  },
@@ -1551,7 +1572,8 @@
     "cd": 3,
     "tell": "The Chief heaves the weapon up over {target} with both hands and holds it there, grinning.",
     "hit": "The blow comes down.",
-    "miss": "The blow splits the ground."
+    "miss": "The blow splits the ground.",
+    "anim": "melee"
    }
   ]
  },
@@ -1583,7 +1605,8 @@
     "tell": "The Alderman raises both hands for silence. Stand back from him.",
     "hit": "Both hands come down.",
     "miss": "Both hands come down on nobody, and he seems satisfied with the quiet.",
-    "sfx": "door_blast"
+    "sfx": "door_blast",
+    "anim": "melee"
    }
   ]
  },
@@ -1618,7 +1641,8 @@
     "miss": "It crosses the glass and stands, puzzled, where nobody is.",
     "sfx": "shot_energy",
     "tell_sfx": "spark",
-    "color": "#bfe8ff"
+    "color": "#bfe8ff",
+    "anim": "melee"
    }
   ]
  },
@@ -1648,7 +1672,8 @@
     "cd": 3,
     "tell": "The Headsman heaves the cleaver up over {target} with both hands and takes a breath.",
     "hit": "The blow comes down.",
-    "miss": "The blow splits the ground."
+    "miss": "The blow splits the ground.",
+    "anim": "melee"
    }
   ]
  },
@@ -1680,12 +1705,14 @@
     "tell": "The Spore Shambler stops and swells like a puffball about to be trodden on.",
     "hit": "It bursts in a grey cloud.",
     "miss": "The cloud rolls out and settles on nothing.",
-    "sfx": "mutate"
+    "sfx": "mutate",
+    "anim": "melee"
    }
   ]
  },
  "boss_croc": {
   "loc": "sage_zoo",
+  "public": true,
   "title": "Transferred, 2073",
   "music": "boss",
   "ext": "croc",
@@ -1758,7 +1785,8 @@
     "fail": "It opens its mouth. It may not have known that it could be hurt there.",
     "miss": "It turns over in the brown water with nothing in its jaws.",
     "sfx": "water_splash",
-    "color": "#cfe0d0"
+    "color": "#cfe0d0",
+    "anim": "sp2"
    },
    {
     "id": "sweep",
@@ -1782,7 +1810,8 @@
     "tell": "The tail draws back, slowly, like a gate on a slope.",
     "hit": "The tail comes round, and the mud comes with it.",
     "miss": "The tail takes the tops off the reeds.",
-    "sfx": "swing"
+    "sfx": "swing",
+    "anim": "sp1"
    },
    {
     "id": "rush",
@@ -1809,7 +1838,8 @@
     "tell": "It gets up off its belly and looks along its nose at {target}. Nobody ever believes how fast they are on land.",
     "hit": "It is there before the mud it threw up has come down.",
     "miss": "It goes past you with its mouth open. You can count them, if you like.",
-    "sfx": "creature_growl"
+    "sfx": "creature_growl",
+    "anim": "melee"
    }
   ],
   "states": [

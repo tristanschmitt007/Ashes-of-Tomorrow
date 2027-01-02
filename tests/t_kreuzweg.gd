@@ -292,6 +292,13 @@ func test_map() -> void:
 	for name in def["spawns"]:
 		var sp: Array = def["spawns"][name]
 		ok(not m.is_blocked(Vector2i(int(sp[0]), int(sp[1]))), "spawn is free: " + str(name))
+	# a game saved where the bridge lies now, or in what it cuts off behind it, goes on in the town
+	for at in [Vector2i(33, 5), Vector2i(34, 4), Vector2i(38, 4), Vector2i(36, 12)]:
+		m.player.hex = at
+		await gs.enter_map(MAP, "_saved")
+		m = gs.map
+		var d: Array = def["spawns"]["default"]
+		ok(not m.find_path(m.player.hex, Vector2i(int(d[0]), int(d[1])), m.player, 1).is_empty(), "a game saved at %s goes on at %s and is not shut in" % [str(at), str(m.player.hex)])
 	# the gate trigger hails a stranger coming up the west road
 	m.player.teleport(Vector2i(4, 32))
 	m._check_triggers()

@@ -1,0 +1,1449 @@
+{
+ "hm_ott": {
+  "name": "Ott of the Rail Tax",
+  "portrait": "m_raider",
+  "start": [
+   {
+    "if": "flag('hm_deal')",
+    "to": "deal_wait"
+   },
+   {
+    "if": "flag('hm_met_ott')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "The one in the conductor's cap lifts two fingers to it.\n\n\"Morning. Rail Tax. We collect for the line.\" He lets you look at the rails for a while. Grass stands between them. \"The line has costs. You wouldn't believe what it costs, a line like that, if nothing runs on it. The old woman in the van owes for nineteen years. And because she doesn't pay, we take the house.\"\n\n\"It's all quite legal. I've got a punch.\"",
+    "do": [
+     "set_flag('hm_met_ott')",
+     "quest_set('hm_roof', 10)"
+    ],
+    "options": [
+     {
+      "text": "Show me the order with which you collect.",
+      "to": "order",
+      "skill": [
+       "persuasion",
+       45
+      ],
+      "fail": "order_no"
+     },
+     {
+      "text": "Forty-one stations, and forty of them are crossed out. Which one sent you?",
+      "to": "station",
+      "attr": [
+       "INT",
+       7
+      ]
+     },
+     {
+      "text": "What does she owe?",
+      "to": "sum"
+     },
+     {
+      "text": "You have until I've counted to ten.",
+      "to": "scare",
+      "skill": [
+       "intimidation",
+       50
+      ],
+      "fail": "scare_no"
+     },
+     {
+      "text": "I only came to look.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "chance(50)",
+      "text": "\"You again. Have you got money, or an opinion?\""
+     },
+     "\"She's still in there. So are we. Out here, I mean.\" He punches a hole into a leaf and looks through it."
+    ],
+    "options": [
+     {
+      "text": "What does she owe?",
+      "to": "sum"
+     },
+     {
+      "text": "Show me the order with which you collect.",
+      "to": "order",
+      "skill": [
+       "persuasion",
+       45
+      ],
+      "fail": "order_no",
+      "once": true
+     },
+     {
+      "text": "Forty-one stations, and forty of them are crossed out. Which one sent you?",
+      "to": "station",
+      "attr": [
+       "INT",
+       7
+      ],
+      "once": true
+     },
+     {
+      "text": "Go. Now.",
+      "to": "scare",
+      "skill": [
+       "intimidation",
+       50
+      ],
+      "fail": "scare_no"
+     },
+     {
+      "text": "Why don't you simply break the door of the van down?",
+      "to": "van"
+     },
+     {
+      "text": "What if somebody else talked her out of there for you?",
+      "to": "offer"
+     },
+     {
+      "text": "Later.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "van": {
+    "text": "He lowers his voice, and for a moment there is no joke in it.\n\n\"She said, if I touch the van, she'll pull number eleven.\" He looks up at the glass room. \"I asked what number eleven does. She said: *exactly*.\"\n\n\"Nobody's pulled it. Nobody here wants to be the one who finds out.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "sum": {
+    "text": "\"Nineteen years at, say, whatever you've got on you. I'm not a monster. A hundred and twenty tokens, and the Rail Tax considers the matter closed for this year.\"\n\n\"*This* year,\" says one of the men, helpfully. Ott closes his eyes for a moment.",
+    "options": [
+     {
+      "text": "Here. And you put a hole into the receipt.",
+      "to": "paid",
+      "cost": 120
+     },
+     {
+      "text": "Eighty. And you tell your men it was a hundred and twenty.",
+      "to": "paid_less",
+      "skill": [
+       "trading",
+       45
+      ],
+      "fail": "sum_no",
+      "cost": 80
+     },
+     {
+      "text": "Not a token.",
+      "to": "hub"
+     }
+    ]
+   },
+   "sum_no": {
+    "text": "\"They can count,\" he says, with regret. \"I didn't know that either when I took them on.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "paid": {
+    "text": "He counts it twice, puts it away, and punches a neat hole into a beech leaf. He hands it to you with both hands.\n\n\"Keep that. If the Rail Tax comes again, you show it. It won't help, but it's the proper way.\"\n\nThen he whistles, and the four of them go off down the road, in step for about six metres.",
+    "options": [
+     {
+      "text": "[Watch them go.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('hm_ott_done')",
+       "set_flag('hm_paid')",
+       "hm_off()"
+      ]
+     }
+    ]
+   },
+   "paid_less": {
+    "text": "He looks at the coins, and at his men, and back at you. Something like respect passes over his face and doesn't stay.\n\n\"A hundred and twenty!\" he says, very loudly. \"All of it! Well! Then we'll be off!\"",
+    "options": [
+     {
+      "text": "[Watch them go.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('hm_ott_done')",
+       "set_flag('hm_paid')",
+       "hm_off()"
+      ]
+     }
+    ]
+   },
+   "order_no": {
+    "text": "\"Here,\" says Ott, and shows you the pistol. \"It's rather short, but it's clearly written.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "order": {
+    "text": "He actually looks for it. He goes through four pockets. Then he looks at his men, who have begun to look at *him*.\n\n\"There was one,\" he says. \"My father had one. It had a stamp.\"\n\n\"So you have been collecting for your father,\" you say, \"for a line he didn't own, with a punch.\" It is the young one in the wrong boots who laughs first. After that there is not much left to say.",
+    "options": [
+     {
+      "text": "[Let them go.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('hm_ott_done')",
+       "set_flag('hm_talked')",
+       "xp(120)",
+       "karma_add(2)",
+       "hm_off()"
+      ]
+     }
+    ]
+   },
+   "station": {
+    "text": "\"Which...\" He takes off the cap and turns it round. Inside, in faded gold: OBER-NEUDORF.\n\n\"That one is crossed out as well,\" you say. \"In 2131. You are collecting for a station with a tree in it.\"\n\nHe puts the cap back on, and it seems to have become heavier. \"There were always trains when he told it,\" he says, to nobody. Then he waves to the others to come.",
+    "options": [
+     {
+      "text": "[Let them go.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('hm_ott_done')",
+       "set_flag('hm_talked')",
+       "xp(140)",
+       "karma_add(2)",
+       "hm_off()"
+      ]
+     }
+    ]
+   },
+   "scare": {
+    "text": "You count. You do it slowly, and you look at the young one in the wrong boots while you do it.\n\nAt four he goes. At six the two others notice that he has gone. At seven Ott says, \"We have a *quota*, you know,\" in quite a small voice, and at eight you are alone with the wall.",
+    "options": [
+     {
+      "text": "Nine. Ten.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('hm_ott_done')",
+       "set_flag('hm_talked')",
+       "xp(120)",
+       "hm_off()"
+      ]
+     }
+    ]
+   },
+   "scare_no": {
+    "text": "\"Ten,\" says Ott. \"I can count as well. And now?\"",
+    "options": [
+     {
+      "text": "Now we do it differently.",
+      "to": "end",
+      "do": [
+       "set_hostile('hm_tax')",
+       "start_combat('hm_tax')"
+      ]
+     },
+     {
+      "text": "Now I've got to ten. That was all I'd planned.",
+      "to": "hub"
+     }
+    ]
+   },
+   "offer": {
+    "text": "He thinks about it, with his whole face.\n\n\"If the old woman goes, and goes by herself... then there'd be no debt, would there? And no number eleven.\" He taps the punch. \"The house is no use to us. Who wants to *live* at a railway? We'd take what's in her trunk, and you'd have your four walls. Nobody would have been hurt.\" He hears himself. \"Much.\"",
+    "options": [
+     {
+      "text": "I'll talk to her.",
+      "to": "deal"
+     },
+     {
+      "text": "No. I was only curious how low it goes.",
+      "to": "hub"
+     }
+    ]
+   },
+   "deal": {
+    "text": "\"Good man. Woman. Whatever it says on the ticket.\" He sits down on the ledge. \"We'll wait here. It's all we've done so far.\"",
+    "do": [
+     "set_flag('hm_deal')"
+    ],
+    "options": [
+     {
+      "text": "[Go to the van.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "deal_wait": {
+    "text": "\"Well? Is she packing?\"",
+    "options": [
+     {
+      "text": "She's gone. The van is empty.",
+      "to": "deal_done",
+      "if": "flag('hm_minna_gone')"
+     },
+     {
+      "text": "Not yet.",
+      "to": "end"
+     },
+     {
+      "text": "I've changed my mind. You go.",
+      "to": "hub",
+      "do": [
+       "set_flag('hm_deal', false)"
+      ]
+     }
+    ]
+   },
+   "deal_done": {
+    "text": "They carry the trunk away between two of them. It does not seem to be heavy. Ott stays behind for a moment and looks at the van, where the curtain is still hanging.\n\n\"My mother had a curtain like that,\" he says, and then, quickly, \"Right. House is yours. The Rail Tax wishes you a pleasant stay.\"",
+    "options": [
+     {
+      "text": "[Go inside.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('hm_ott_done')",
+       "hm_off()",
+       "home_own('sbn', 'evicted')",
+       "quest_set('hm_roof', 110)"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "hm_taxman": {
+  "name": "Rail Tax Man",
+  "portrait": "m_raider",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": [
+     {
+      "if": "chance(33)",
+      "text": "\"Ask the chief,\" he says. \"He does the talking. I do the standing.\""
+     },
+     {
+      "if": "chance(50)",
+      "text": "\"He said there'd be a stove in it for us,\" says the man, and looks at the smoke over the van."
+     },
+     "\"Is it true that somebody lived up there the whole time? *Nineteen years?* And never went away?\" He shakes his head. \"I wouldn't have minded.\""
+    ],
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hm_minna": {
+  "name": "Minna Pfeil",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "flag('hm_ott_done') and not home() and not flag('hm_offered')",
+    "to": "offer"
+   },
+   {
+    "if": "flag('hm_ott_done') and not home()",
+    "to": "offer2"
+   },
+   {
+    "if": "home_alarm()",
+    "to": "alarm"
+   },
+   {
+    "if": "quest('hm_317') == 30",
+    "to": "found"
+   },
+   {
+    "if": "home()",
+    "to": "home"
+   },
+   {
+    "if": "flag('hm_deal') and not flag('hm_ott_done')",
+    "to": "evict"
+   },
+   {
+    "if": "flag('hm_met_minna')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "The curtain moves, and behind it is the muzzle of a rifle, and behind that an eye.\n\n\"If you're the fifth, then the other four have been too quiet about you.\" The rifle goes up. \"No. You looked at the signal first. They never look at the signal.\"\n\nShe has soup on. She has had soup on for nineteen years, in this van, because up in the glass room one sees too far to eat.",
+    "do": [
+     "set_flag('hm_met_minna')",
+     "quest_set('hm_roof', 10)"
+    ],
+    "options": [
+     {
+      "text": "What do they want from you?",
+      "to": "want"
+     },
+     {
+      "text": "What are you doing here?",
+      "to": "what"
+     },
+     {
+      "text": "What does number eleven do?",
+      "to": "eleven",
+      "if": "flag('hm_met_ott')"
+     },
+     {
+      "text": "I'll leave you to your soup.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "chance(50)",
+      "text": "\"They're still there,\" says Minna Pfeil. She says it about the men as other people say it about the weather."
+     },
+     "\"Sit. It's pea. It's always pea.\""
+    ],
+    "options": [
+     {
+      "text": "What do they want from you?",
+      "to": "want"
+     },
+     {
+      "text": "What are you doing here?",
+      "to": "what"
+     },
+     {
+      "text": "What does number eleven do?",
+      "to": "eleven",
+      "if": "flag('hm_met_ott')"
+     },
+     {
+      "text": "I'll see what can be done.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "want": {
+    "text": "\"The house. They call it a tax. They have a cap.\" She blows on the spoon. \"I'd have let them in if they'd wanted to *stay*. A house needs somebody who stays. They want what's in it, and then they want the door.\"\n\n\"I can't shoot four. I worked it out. I can shoot one and a half.\"",
+    "options": [
+     {
+      "text": "And if somebody sent them away?",
+      "to": "ifaway"
+     },
+     {
+      "text": "What are you doing here?",
+      "to": "what"
+     },
+     {
+      "text": "I'll see what can be done.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ifaway": {
+    "text": "\"Then there'd be a house with four rooms and a roof, and one woman who sleeps in a goods van because of the quiet.\" She looks at you over the spoon for rather a long time. \"I'm sixty-one. The stairs have forty-one steps, one for every station. Somebody thought that was amusing.\"\n\n\"Send them away, and then we'll talk about the stairs.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "what": {
+    "text": "\"Keeping the line clear.\" She nods at the arm outside. \"Every day at six, arm down: line clear. Every evening, arm up. My mother did it, and the woman before her. In the book it says that somebody has to, until somebody comes who says that nobody has to any more. Nobody's come.\"\n\nShe shrugs. \"It's four roads. I see who's on them. I pull the arm, and in Kreuzweg and in Eisenheim they can see it with a good glass. It's not *nothing*.\"",
+    "options": [
+     {
+      "text": "Seventeen minutes past three. It's on every post.",
+      "to": "chalk"
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "chalk": {
+    "text": "\"That's the scavengers. They sleep here sometimes. They hear the bell.\" She doesn't look at the clock. \"Don't ask me now. Ask me when I've got a door again that I can shut.\"",
+    "do": [
+     "set_flag('hm_chalk')"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "eleven": {
+    "text": "\"Nothing,\" says Minna Pfeil. \"The wire's been gone since my mother's day.\"\n\nShe stirs. \"You won't tell them.\"",
+    "options": [
+     {
+      "text": "Not a word.",
+      "to": "hub"
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "evict": {
+    "text": "She looks at you, and then past you, at the four by the wall, who are looking over here. She puts the lid on the pot.\n\n\"Ah,\" she says. \"They've sent you.\"",
+    "options": [
+     {
+      "text": "It's better if you go. Today.",
+      "to": "go1"
+     },
+     {
+      "text": "They wanted to. I've thought better of it.",
+      "to": "hub",
+      "do": [
+       "set_flag('hm_deal', false)"
+      ]
+     }
+    ]
+   },
+   "go1": {
+    "text": "\"Is it.\" She takes the coat from the nail. She takes her time with the buttons, the brass ones and the other one.\n\n\"Six o'clock, arm down. Six in the evening, arm up,\" she says. \"You won't do it. But I've said it, and then it's been handed over.\"",
+    "options": [
+     {
+      "text": "[Say nothing.]",
+      "to": "end",
+      "do": [
+       "set_flag('hm_minna_gone')",
+       "karma_add(-12)",
+       "deed('cruelty')",
+       "hm_minna_off()"
+      ]
+     },
+     {
+      "text": "Wait. Stay. I'll speak to them.",
+      "to": "hub",
+      "do": [
+       "set_flag('hm_deal', false)"
+      ]
+     }
+    ]
+   },
+   "offer": {
+    "text": "She stands outside. It is the first time you see that she is rather small.\n\n\"One forgets how big a wall is without anybody leaning on it.\" She holds out something wrapped in an oil rag. It is a key, as long as a hand. \"Number one. There's a house book upstairs, on the desk. Everybody who has lived here stands in it. I'm the ninth. I'd like there to be a tenth while I can still see who it is.\"\n\n\"You build what you need. The tools are there. I'll stay in the van, I'll watch the line, and if anybody comes up the road who shouldn't, the arm goes up.\"",
+    "do": [
+     "set_flag('hm_offered')"
+    ],
+    "options": [
+     {
+      "text": "Then put me down as the tenth.",
+      "to": "yours"
+     },
+     {
+      "text": "I don't stay anywhere for long.",
+      "to": "long"
+     },
+     {
+      "text": "I have to think about it.",
+      "to": "end"
+     }
+    ]
+   },
+   "offer2": {
+    "text": "\"The key is still here,\" says Minna. \"I've oiled it. For something to do.\"",
+    "options": [
+     {
+      "text": "Then put me down as the tenth.",
+      "to": "yours"
+     },
+     {
+      "text": "Not yet.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "long": {
+    "text": "\"Neither did number four. Forty-six years.\" She doesn't take the key back.",
+    "options": [
+     {
+      "text": "Then put me down as the tenth.",
+      "to": "yours"
+     },
+     {
+      "text": "I have to think about it.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "yours": {
+    "text": "She nods, once, as one nods when a train is on time.\n\n\"The lockers are empty, except for a button. Number eight left it, and nobody knows to what. There's a stake in the ground wherever something could stand.\" She is already on the way back to her pot. \"And take your boots off on the stairs.\"",
+    "options": [
+     {
+      "text": "[Take the key.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "home_own('sbn', 'given')",
+       "quest_set('hm_roof', 100)",
+       "karma_add(5)"
+      ]
+     }
+    ]
+   },
+   "home": {
+    "text": [
+     {
+      "if": "chance(33)",
+      "text": "\"Line clear,\" says Minna Pfeil. \"Two carts in the morning, one fox. The fox had right of way.\""
+     },
+     {
+      "if": "chance(50)",
+      "text": "\"Somebody in Eisenheim has a light on that wasn't there last week. I've written it down.\""
+     },
+     "\"Boots,\" says Minna, without looking up."
+    ],
+    "options": [
+     {
+      "text": "What about the bell at seventeen minutes past three?",
+      "to": "bell",
+      "if": "quest('hm_317') == 0"
+     },
+     {
+      "text": "I've heard it. Seven, pause, seven.",
+      "to": "heard",
+      "if": "quest('hm_317') == 20 and not flag('hm_told_bell')"
+     },
+     {
+      "text": "How do we stand here if somebody comes?",
+      "to": "stand"
+     },
+     {
+      "text": "Who were the other eight?",
+      "to": "eight"
+     },
+     {
+      "text": "Line clear.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "stand": {
+    "text": "\"Ask the book, it does the sum for you. I can tell you what the sum doesn't say.\" She counts it off on the spoon. \"They come up the road, never over the fields, because they've got a cart for the lockers. They come at the gate first and talk, because talking is cheaper. And they come when nobody's at home, if they've got any sense. So be at home.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "home",
+      "any": true
+     }
+    ]
+   },
+   "eight": {
+    "text": "\"One was the real one. He had the cap and the pension. On the sixth of November he wrote: *last train 2:50, line clear,* and at six in the morning he wrote it again. He knew there wouldn't be one. I think he didn't know what else to write.\"\n\n\"Two was a child. She stood at the door one night in March with her brother and a bear, and never said where from. One took them in, and she stayed for sixty-one years. Three couldn't read; he drew the trains. Four is the long one. Five, six. Seven put the arm down before he left. Eight was my mother.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "home",
+      "any": true
+     }
+    ]
+   },
+   "alarm": {
+    "text": "She has the rifle across her knees and a saucepan on her head, and dares you with one look to say something about it.\n\n\"On the road. I can count them from up there, but I can't count them *less*. Is your door shut?\"",
+    "options": [
+     {
+      "text": "Stay in the van.",
+      "to": "end"
+     },
+     {
+      "text": "How do we stand?",
+      "to": "stand"
+     },
+     {
+      "text": "[Go to the gate.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "bell": {
+    "text": "She puts the spoon down. So that is what it looks like when she does.\n\n\"You've a door now, so you can have that as well. There are five bells up there, one for every line. Four are dead. The fifth rings every night at seventeen minutes past three. Seven beats, a pause, seven beats. It's a code. There is a book of codes on the shelf. *That page has been torn out.* It was already gone in number three's day.\"\n\n\"I used to sleep in the box. Then I worked out that I'd rather hear it from a distance.\"",
+    "options": [
+     {
+      "text": "Who rings it?",
+      "to": "who"
+     },
+     {
+      "text": "I'll listen to it.",
+      "to": "listen"
+     }
+    ]
+   },
+   "who": {
+    "text": "\"Somebody at the other end of a wire,\" says Minna Pfeil. \"That's how a bell works.\"",
+    "options": [
+     {
+      "text": "I'll listen to it.",
+      "to": "listen"
+     }
+    ]
+   },
+   "listen": {
+    "text": "\"Three o'clock, upstairs, by the levers. Take a blanket. And if you feel like answering it...\" She thinks. \"Number three wanted to answer it. In the book there is a drawing of it. I don't understand the drawing.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('hm_317', 10)"
+      ]
+     }
+    ]
+   },
+   "heard": {
+    "text": "\"So it does ring for somebody who's just arrived. I'd wondered whether it was me.\"\n\nYou tell her about the fifth wire, and that it does not go to the poles, but down through the floor. She gets up and fetches a plan that is so old that it has to be unfolded like a wing.\n\n\"Here. Not railway. The railway doesn't *bury*. That's a private line. The inspector had it put in himself in the summer of '73, and had to sign for the copper. *Brenner, K., District Inspector.* Twenty kilometres south-east, where there's a spoil heap. People laughed. They said he was having a wine cellar built.\"",
+    "do": [
+     "set_flag('hm_told_bell')"
+    ],
+    "options": [
+     {
+      "text": "I'll go and see what's at the other end.",
+      "to": "end",
+      "do": [
+       "quest_set('hm_317', 20)",
+       "discover('brenner_shelter')"
+      ]
+     }
+    ]
+   },
+   "found": {
+    "text": "You tell her. It does not take long. She listens with her hands in her lap.\n\n\"So it means *all well*,\" she says finally. Then she gets up, goes upstairs, all forty-one steps, and comes back with a house book so old that the cover comes off. She opens it at March 2074, and turns the pages, and turns them faster. Always the same hand, first a child's, then a woman's, then an old woman's. Every night for sixty-one years. *3:17. All well.*\n\n\"Number two,\" says Minna. \"*She* tore the page out. She knew what it meant. She only didn't want anybody to say it out loud.\" And after a while: \"Did you answer?\"",
+    "options": [
+     {
+      "text": "Yes. Seven, pause, seven.",
+      "to": "found_yes",
+      "if": "flag('hm_answered')"
+     },
+     {
+      "text": "No. I stopped the clock.",
+      "to": "found_off",
+      "if": "flag('hm_clock_off')"
+     },
+     {
+      "text": "Not yet.",
+      "to": "end",
+      "if": "not flag('hm_answered') and not flag('hm_clock_off')"
+     }
+    ]
+   },
+   "found_yes": {
+    "text": "\"Good,\" says Minna Pfeil. She looks at the glass room. \"Then tonight I'll sleep in the box again. In the kitchen, mind. Not under that bell.\"\n\nAnd after a while: \"Six o'clock, and the arm goes down, and somebody rings that all is well. It's nearly a railway.\"",
+    "options": [
+     {
+      "text": "[Sit with her for a while.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('hm_317', 100)",
+       "karma_add(3)"
+      ]
+     }
+    ]
+   },
+   "found_off": {
+    "text": "She nods. She nods for quite a long time.\n\n\"That's sensible,\" she says. \"One could sleep now.\" And then, when you are already at the door of the van: \"I'll wake up at seventeen minutes past three, you know. Because of the quiet.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('hm_317', 110)"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "hm_van": {
+  "name": "Goods van",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "flag('hm_minna_gone')",
+    "to": "empty"
+   },
+   {
+    "to": "knock"
+   }
+  ],
+  "nodes": {
+   "knock": {
+    "text": "NORD 7 31 04. Somebody has put a curtain up, and a shoe scraper, and a bell push that is not connected to anything.\n\nIt smells of peas.",
+    "options": [
+     {
+      "text": "[Knock.]",
+      "to": "knocked"
+     },
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "knocked": {
+    "text": "\"It's *open*,\" says a voice from the yard. \"It's a goods van.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "empty": {
+    "text": "The pot is still standing there, scoured. On the nail where the coat was there is a piece of paper: SIX O'CLOCK DOWN. SIX IN THE EVENING UP.",
+    "options": [
+     {
+      "text": "[Shut the door.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hm_levers": {
+  "name": "Twelve levers",
+  "portrait": "computer",
+  "start": [
+   {
+    "if": "quest('hm_317') == 10 and hour() == 3",
+    "to": "ring"
+   },
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "look": {
+    "text": "Twelve levers, and the handle of every one polished by palms. Nine of them move and do nothing. Three still have a wire.\n\nOver them hang five bells under five little clocks. Four of the clocks have stopped, at four different times. The fifth one goes.",
+    "options": [
+     {
+      "text": "[Pull number three: the arm outside.]",
+      "to": "arm"
+     },
+     {
+      "text": "[Pull number eleven.]",
+      "to": "eleven"
+     },
+     {
+      "text": "[Wait for seventeen minutes past three.]",
+      "to": "wait",
+      "if": "quest('hm_317') == 10"
+     },
+     {
+      "text": "[Look at the fifth bell.]",
+      "to": "fifth"
+     },
+     {
+      "text": "[Ring the fifth line: seven, pause, seven.]",
+      "to": "answer",
+      "if": "quest('hm_317') == 30 and not flag('hm_answered') and not flag('hm_clock_off')"
+     },
+     {
+      "text": "[Leave them.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "arm": {
+    "text": "Outside something creaks, drops, and bangs against a stop. Four roads can see now that the line is clear.\n\nYou pull it back. It seems to belong to somebody else.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "look",
+      "any": true
+     }
+    ]
+   },
+   "eleven": {
+    "text": "It comes all the way over, smooth as a drawer. You wait.\n\nNothing. Nothing at all. It is quite a long way back.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "look",
+      "any": true
+     }
+    ]
+   },
+   "fifth": {
+    "text": "A brass bell, as big as a cup. The other four have a label with the name of a line. This one has a label on which nothing is written. Somebody has cut it to size, punched two holes into it, screwed it on straight, and then not written anything on it.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "look",
+      "any": true
+     }
+    ]
+   },
+   "wait": {
+    "text": "You put the blanket round your shoulders and watch the dark being dark.",
+    "options": [
+     {
+      "text": "[Stay awake.]",
+      "to": "ring",
+      "do": [
+       "wait_until(3)",
+       "pass_time(17)"
+      ]
+     },
+     {
+      "text": "[Not tonight.]",
+      "to": "look"
+     }
+    ]
+   },
+   "ring": {
+    "text": "The hand of the fifth clock moves on by one minute. It makes a noise like somebody swallowing.\n\nThen the bell rings. Seven beats, not fast. Somebody takes care over them. A pause, as long as a breath. Seven beats.\n\nAfter that it is so quiet that you hear the wire. It does not go up to the poles, like the others. It runs down behind the board, through the floor, and into the ground.",
+    "do": [
+     "sfx('hm_bell')"
+    ],
+    "options": [
+     {
+      "text": "[Ring back. One beat.]",
+      "to": "back"
+     },
+     {
+      "text": "[Keep your hand away from it.]",
+      "to": "end",
+      "do": [
+       "quest_set('hm_317', 20)"
+      ]
+     }
+    ]
+   },
+   "answer": {
+    "text": "You put a finger on the key of the fifth line. It is not difficult. Seven beats. A breath. Seven beats.\n\nTwenty kilometres away, in a room that smells of floor wax, something small and made of brass says to nobody that all is well.\n\nYou take the pencil from the string and look for the page. In the column there is room for one line.",
+    "do": [
+     "sfx('hm_bell')",
+     "set_flag('hm_answered')",
+     "only(flag('hm_minna_gone') or flag('dead_hm_minna'), \"quest_set('hm_317', 105)\", \"\")"
+    ],
+    "options": [
+     {
+      "text": "3:17. All well.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "back": {
+    "text": "One beat: *attention.* It is the only code you are sure about.\n\nNothing comes back. The hand of the clock moves on. It is eighteen minutes past three, and you have the clear feeling of having knocked on a door behind which somebody is holding their breath.",
+    "options": [
+     {
+      "text": "[Wait for the morning.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('hm_317', 20)",
+       "set_flag('hm_rang_back')"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "br_table": {
+  "name": "A table for four",
+  "portrait": "computer",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": "Four plates, four cups, four folded napkins with a name stitched on each.\n\nTwo of the plates have a fine grey net of scratches. The other two are as new, and there is no dust on them, and there should be.",
+    "options": [
+     {
+      "text": "[Look at the napkins.]",
+      "to": "b"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "b": {
+    "text": "KLAUS. HEDDA. JONAS. LENE.\n\nThe one of LENE has been embroidered with a bear. Somebody started to unpick it, and stopped after the left ear.",
+    "options": [
+     {
+      "text": "[Put it back as it was.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "br_calend": {
+  "name": "Calendar",
+  "portrait": "computer",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": "A little machine with a claw tears off a page every midnight. The pages have run out long ago. It still does it, and tears off nothing, very carefully.\n\nThe last page that is left is the cardboard. On it is written, in pencil: LENE 18. JONAS 21. THEN WE CAN TELL THEM.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "br_kids": {
+  "name": "Two exercise books",
+  "portrait": "computer",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": "JONAS BRENNER, CLASS 3b. Sums. In the margin of the last page: *Papa says the filter is for two and he can do sums as well as I can.*\n\nThe other one is mostly bears.",
+    "options": [
+     {
+      "text": "[Turn to the last bear.]",
+      "to": "b"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "b": {
+    "text": "A bear stands at a big window, with a lot of levers. It is night. At the other edge of the page are a very small house and a very small bell, and a line joins them that has been drawn so hard that it has gone through the paper.\n\nUnder it, in a grown-up's hand: *Seven times, then once breathe, then seven times. Then you know that we are well. Every night. Promise.*",
+    "options": [
+     {
+      "text": "[Close the book.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "br_bed": {
+  "name": "The big bed",
+  "portrait": "computer",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": "You do not lift the blanket. It is smooth, and somebody took trouble over it.\n\nOn the one bedside table lie a pair of glasses. On the other one stands an alarm clock, set to ten minutes past three. They wanted to be awake for it.",
+    "options": [
+     {
+      "text": "[Go out quietly.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "br_clock": {
+  "name": "The clock",
+  "portrait": "computer",
+  "start": [
+   {
+    "if": "flag('hm_clock_off')",
+    "to": "off"
+   },
+   {
+    "if": "quest('hm_317') >= 30",
+    "to": "again"
+   },
+   {
+    "to": "look"
+   }
+  ],
+  "nodes": {
+   "look": {
+    "text": "It has been taken out of a signal box and carried down a ladder in pieces. Beside the case stands a brass drum with fourteen pins. Once a night it turns, and lifts a hammer fourteen times, and a wire carries that twenty kilometres through the ground.\n\nThe hand that lets the drum go is set to seventeen minutes past three. A letter is pinned to the case, in an envelope. FOR WHOEVER ASKS.",
+    "options": [
+     {
+      "text": "[Read the letter.]",
+      "to": "letter"
+     },
+     {
+      "text": "[Leave it pinned there.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "letter": {
+    "text": "*Two filters were delivered instead of four. I have been through the sum every night since November, and it is a very easy sum.*\n\n*Tonight we took the children to Ewald in the signal box. He has air like everybody and potatoes, and he did not ask anything. It was seventeen minutes past three when he shut the door. Lene did not cry. She asked how she would know that we are well. So I said the first thing that came into my head.*\n\n*The clock will go for as long as the brook runs. I do not know for how long we will.*\n\n*She is six. She will work it out one day. I hope that by then she will have got used to hearing it.*\n\n*K. Brenner, 14 March 2074*",
+    "do": [
+     "quest_set('hm_317', 30)"
+    ],
+    "options": [
+     {
+      "text": "[Put it back into the envelope.]",
+      "to": "again",
+      "any": true
+     }
+    ]
+   },
+   "again": {
+    "text": "The pendulum goes. It has a very even, rather loud step, like somebody who wants you to know that they are still up.",
+    "options": [
+     {
+      "text": "[Read the letter again.]",
+      "to": "letter2"
+     },
+     {
+      "text": "[Stop the pendulum.]",
+      "to": "stop",
+      "if": "quest('hm_317') == 30 and not flag('hm_answered')"
+     },
+     {
+      "text": "[Let it run.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "letter2": {
+    "text": "*...She asked how she would know that we are well. So I said the first thing that came into my head.*",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "again",
+      "any": true
+     }
+    ]
+   },
+   "stop": {
+    "text": "You lay two fingers on the disc. It pushes against them, once, twice, not very hard.\n\nThen it is quiet. It is a great deal quieter than you had thought.",
+    "options": [
+     {
+      "text": "[Take your hand away.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('hm_clock_off')",
+       "only(flag('hm_minna_gone') or flag('dead_hm_minna'), \"quest_set('hm_317', 115)\", \"\")"
+      ]
+     },
+     {
+      "text": "[Give it a push.]",
+      "to": "again"
+     }
+    ]
+   },
+   "off": {
+    "text": "It has stopped at the time at which you stopped it. You know which one that was, without looking.",
+    "options": [
+     {
+      "text": "[Leave it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "br_book": {
+  "name": "Shelter log",
+  "portrait": "computer",
+  "start": [
+   {
+    "if": "home()",
+    "to": "mine"
+   },
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": "K. BRENNER, DISTRICT INSPECTOR. Water, air, accumulators, day by day, in a hand like print. After the eighth of May 2077 a different hand goes on for four weeks. It makes no mistakes either.\n\nOn the last page that has been written on it says:\n\n*The water is good. The door closes from the inside. If somebody needs it, take it, and please keep the floor waxed.*",
+    "options": [
+     {
+      "text": "[Write your name under it.]",
+      "to": "take",
+      "if": "quest('hm_317') >= 30"
+     },
+     {
+      "text": "[Close the book.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "take": {
+    "text": "There is a pen. It even writes, after a hundred and twenty years and a bit of spit.\n\n{name}. You consider whether to put something after it, in brackets, and leave the brackets empty.",
+    "options": [
+     {
+      "text": "[Blot it.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "home_own('brs', 'found')",
+       "karma_add(2)"
+      ]
+     }
+    ]
+   },
+   "mine": {
+    "text": "Your name stands under theirs. The ink has hardly changed colour.",
+    "options": [
+     {
+      "text": "[Open the pages for plans and stores.]",
+      "to": "end",
+      "do": [
+       "home_book()"
+      ]
+     },
+     {
+      "text": "[Close it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hm_guard": {
+  "name": "Gate Guard",
+  "portrait": "m_soldier",
+  "start": [
+   {
+    "if": "home_alarm()",
+    "to": "al"
+   },
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "al": {
+    "text": "\"Arm's up. I go behind the third sleeper from the left, and you stay out of the line from there to the road. That's all the tactics there is.\"",
+    "options": [
+     {
+      "text": "Good.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "a": {
+    "text": [
+     {
+      "if": "chance(33)",
+      "text": "\"Nothing. One fox. Minna says it has right of way.\""
+     },
+     {
+      "if": "chance(50)",
+      "text": "\"Twelve a day, and the wages come out of a *locker*. I've worked for lords who were less punctual.\""
+     },
+     "\"Dry boots, chief. I tell everybody. They don't believe me.\""
+    ],
+    "options": [
+     {
+      "text": "Where did you serve before?",
+      "to": "b"
+     },
+     {
+      "text": "Carry on.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "b": {
+    "text": "\"Here and there. Mostly in front of other people's doors.\" The guard looks at the barrier with something like tenderness. \"This one goes up and down. You've no idea what that does for a person.\"",
+    "options": [
+     {
+      "text": "Carry on.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "hm_raid": {
+  "name": "At the gate",
+  "portrait": "m_raider",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": [
+     {
+      "if": "chance(33)",
+      "text": "The one in front stops at a distance from which one still needs to shout a little.\n\n\"Nice place! We've been admiring it from the road. Here's how it is: you've got lockers, and we've got a cart. Nobody needs to be *unfriendly*.\""
+     },
+     {
+      "if": "chance(50)",
+      "text": "\"Evening. We're collecting for the needy.\" The one in front points at the others, one after the other. \"That's them.\""
+     },
+     "\"You'll be the owner. Good. It's always so sad when there's nobody at home to say goodbye.\""
+    ],
+    "options": [
+     {
+      "text": "How much to turn that cart round?",
+      "to": "price"
+     },
+     {
+      "text": "Count the windows. Then count yourselves.",
+      "to": "scared",
+      "skill": [
+       "intimidation",
+       55
+      ],
+      "fail": "no",
+      "if": "home_force() < 9"
+     },
+     {
+      "text": "Count the rifles. Then count yourselves.",
+      "to": "scared",
+      "skill": [
+       "intimidation",
+       35
+      ],
+      "fail": "no",
+      "if": "home_force() >= 9"
+     },
+     {
+      "text": "The last ones who came for the lockers are under the flat wagon. The beans are doing very well.",
+      "to": "scared",
+      "skill": [
+       "persuasion",
+       55
+      ],
+      "fail": "no"
+     },
+     {
+      "text": "Get off my land.",
+      "to": "end",
+      "do": [
+       "home_raid('fight')"
+      ]
+     }
+    ]
+   },
+   "price": {
+    "text": "\"See? A businessman.\" He names a sum. It is exactly as much as it hurts.",
+    "options": [
+     {
+      "text": "Take it and go.",
+      "to": "end",
+      "if": "money() >= home_price()",
+      "do": [
+       "pay(home_price())",
+       "home_raid('paid')"
+      ]
+     },
+     {
+      "text": "I haven't got that much.",
+      "to": "no",
+      "if": "money() < home_price()"
+     },
+     {
+      "text": "I've thought about it. No.",
+      "to": "end",
+      "do": [
+       "home_raid('fight')"
+      ]
+     }
+    ]
+   },
+   "scared": {
+    "text": "He does it. One can see his lips move. Behind him somebody says, quite low, \"I told you they weren't *farmers*.\"\n\nThe cart is turned round with a good deal of dignity. It has one squeaking wheel, and one hears it for a long time.",
+    "options": [
+     {
+      "text": "[Watch until they are gone.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "home_raid('scared')"
+      ]
+     }
+    ]
+   },
+   "no": {
+    "text": "\"No,\" he says, almost kindly. \"I don't think so.\" And he puts his hand to his belt.",
+    "options": [
+     {
+      "text": "[Get ready.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "home_raid('fight')"
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

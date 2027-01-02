@@ -133,6 +133,12 @@ for d in 'xy':
     SINGLE['gw_post_' + d] = dict(size=q(1, 2), mid=q(.5, 1), down=0); SINGLE['gw_table_' + d] = dict(size=q(8, 2), mid=(0, 0), down=0); SINGLE['gw_jars_' + d] = dict(size=q(3, 1), mid=(0, 0), down=0)
 SINGLE.update(gw_briar_c=dict(size=(2, 2), mid=(1, 1), down=0), gw_briar_d=dict(size=(3, 3), mid=(1.5, 1.5), down=0), gw_kiln=dict(size=(5, 5), mid=(0, 0), down=0), gw_winch=dict(size=(3, 2), mid=(.2, 0), down=0, fade=(5, 8.5)), gw_lift=dict(size=(1, 1), mid=(0, 0), down=0, fade=(5, 8.5)),
               gw_walk=dict(size=(12, 1), mid=(0, 0), down=0), gw_oath=dict(size=(2, 1), mid=(0, 0), down=0), gw_gel=dict(size=(2, 1), mid=(.2, -.2), down=0), gw_sign=dict(size=(2, 1), mid=(0, 0), down=0), gw_hive=(0, 0), gw_lamp=(0, 0), gw_caps_a=(0, 0), gw_caps_b=(0, 0))
+# ---- a home of one's own (tools/art_homes.py): Signal Box North with its dead rails, what one builds there, and the shelter of the family Brenner
+SINGLE.update({'br_clock_x': dict(size=(2, 1), mid=(0, 0), down=0), 'br_clock_y': dict(size=(1, 2), mid=(0, 0), down=0)})
+if 'hm_box' in PLANS: K['hm_box_s'] = dict(name='Signal Box North', raw='hm_box_s', plan='hm_box', turn=False, flat=[('offen', 0)], parts=['front'], base=['front'], outside=lambda n: False, seed=(0, 0), door=(-1, 4), fix={}, side='s')
+SINGLE.update({'hm_%s_%s' % (n, d): dict(size=sz if d == 'x' else sz[::-1], mid=(0, 0), down=0) for n, sz in dict({'tr_' + k: (1, 1) for k in ('foreman', 'mother', 'stahl', 'choir', 'alien', 'walker', 'croc')}, track_a=(6, 3), track_b=(6, 3), buffer=(2, 3), van=(8, 3), flat=(8, 3), gard=(8, 3),
+    gate_up=(5, 1), gate_dn=(5, 1), pal=(4, 1), tools=(3, 1), levers=(4, 1), desk=(2, 1), win_a=(4, 1), win_b=(4, 1), troph=(4, 1), grow=(3, 1), tank=(3, 2), calend=(1, 1)).items() for d in 'xy'})
+SINGLE.update(hm_crane=dict(size=(3, 2), mid=(.8, .5), down=0), hm_sema_a=(0, 0), hm_sema_b=(0, 0), hm_watch=dict(size=(3, 3), mid=(0, 0), down=0), hm_shed=dict(size=(4, 3), mid=(0, 0), down=0), hm_peg=(0, 0), hm_chalk=(0, 0))
 # ---- Drijfmarkt's own pieces (tools/art_drijfmarkt.py)
 for d in 'xy':
     q = lambda w, h: (w, h) if d == 'x' else (h, w)
@@ -189,6 +195,10 @@ for n, sz in dict({'arc_' + c: (4, 1) for c in 'abcdef'}, **{'gate_' + c: (12, 1
     m_ = {'fac_': (0, -.5), 'gara': (0, -.5), 'dire': (0, .1), 'entr': (0, -1.0), 'pylo': (0, -.45), 'stud': (0, .3)}.get(n[:4], (0, 0)); SINGLE['wk_%s_x' % n] = dict(size=sz, mid=m_, down=0); SINGLE['wk_%s_y' % n] = dict(size=sz[::-1], mid=m_[::-1], down=0)
 SINGLE.update({'wk_' + n: dict(size=sz, mid=(0, 0), down=0) for n, sz in dict({'totem_' + k: (1, 1) for k in ('food', 'home', 'toys', 'style', 'radio', 'garden')}, **{'deck_' + c: (1, 1) for c in 'abcd'}, pillar=(1, 1), fountain=(6, 6), xmas=(3, 3), info=(4, 4), planter=(3, 3), palm=(1, 1), kiosk=(3, 3), clock=(1, 1), horn=(1, 1), bin=(1, 1), tins=(1, 1), nest=(5, 5), baskets=(1, 1), table_low=(2, 1), dining=(2, 2), rug_a=(3, 3), lamps=(2, 2), dumheap=(2, 2),
                                                                         dais=(3, 3), rackround=(2, 2), castle=(6, 6), ballpit=(5, 5), trunk=(3, 3), shed=(4, 3), cash=(2, 2), corner_s=(1, 1), corner_l=(1, 1)).items()})
+# the Weltkauf as a building (tools/art_weltkauf_d.py): roofs reach half a metre further to the front than their tiles; the flank stands on the near side of them
+SINGLE.update({'wk_roof_' + c: dict(size=(8, 8), mid=(0, -.5), down=.3) for c in 'abcdef'}); SINGLE.update({'wk_gh_' + c: dict(size=(8, 8), mid=(0, 0), down=0) for c in ('a', 'b', 'hole')}); SINGLE.update({'wk_ghr_' + c: dict(size=(8, 8), mid=(0, 0), down=0) for c in 'ab'})
+SINGLE.update(wk_dome=dict(size=(13, 13), mid=(0, 0), down=.3), wk_flank_x=dict(size=(8, 1), mid=(0, 0), down=0), wk_flank_y=dict(size=(1, 8), mid=(0, -.5), down=0))
+for n, w in dict({'rw_' + a + b: 4 for a in 'abcd' for b in 'wpsf'}, **{'rw3_' + a: 3 for a in 'abcd'}, lw2=2, lw3=3, lw7=7, lwdoor=3).items(): SINGLE['wk_%s_x' % n] = dict(size=(w, 1), mid=(0, 0), down=0); SINGLE['wk_%s_y' % n] = dict(size=(1, w), mid=(0, 0), down=0)
 SINGLE.update({'fl_%s_%s' % (n, d): dict(size=(4, 1) if d == 'x' else (1, 4), mid=(0, 0), down=0) for n in ('bare', 'seed', 'turnip', 'potato') for d in 'xy'}); SINGLE['fl_scarecrow'] = (0, 0)
 SINGLE.update(hd_list=dict(size=(3, 1), mid=(0, 0), down=0), **{'hd_%s_%d' % (n, i): dict(size=(3, 1), mid=(0, 0), down=0) for n in ('stall', 'table') for i in range(1, 9)})
 for d in 'xy':

@@ -1,0 +1,55 @@
+{
+ "_doc": "A home of one's own (scripts/systems/homes.gd, docs/ARCHITECTURE.md section 49). cost: [[item, n], ...] (coin = ration tokens), taken from the lockers first and then from the pack; h: hours of work; def: what it adds to the defence; needs: other builds that must stand first. beds: where a companion who lives here stands and sleeps.",
+ "sbn": {
+  "name": "Signal Box North", "map": "stellwerk_nord", "maps": ["stellwerk_nord", "stellwerk_up"], "loc": "stellwerk_nord", "base": 2, "raid_at": [31, 56], "gate": [31, 44], "keeper": "Minna Pfeil", "keeper_if": "not flag('hm_minna_gone')",
+  "beds": {"bunk1": [26, 18], "bunk2": [26, 20], "bunk3": [26, 22]}, 
+  "days": {
+   "bunk1": [[6.5, "stroll", 24, 36, 3], [12, "stroll", 31, 42, 2], [13, "stroll", 26, 36, 4], [19, "fire", 31, 39], [22.4, "sleep", 25, 17]],
+   "bunk2": [[7, "stroll", 42, 30, 4], [12.5, "stroll", 33, 41, 2], [14, "stroll", 44, 37, 4], [19.5, "fire", 31, 39], [22.9, "sleep", 25, 19]],
+   "bunk3": [[8, "stroll", 31, 42, 3], [10, "stroll", 21, 31, 4], [18.5, "fire", 31, 39], [23.4, "sleep", 25, 21]]
+  },
+  "builds": {
+   "bunk1": {"name": "First bed downstairs", "h": 3, "cost": [["wood", 6], ["cloth", 4], ["scrap_metal", 2]], "desc": "A companion can live here instead of going back to where they came from."},
+   "bunk2": {"name": "Second bed downstairs", "h": 3, "cost": [["wood", 6], ["cloth", 4], ["scrap_metal", 2]], "needs": ["bunk1"], "desc": "Room for a second one."},
+   "bunk3": {"name": "Third bed downstairs", "h": 3, "cost": [["wood", 6], ["cloth", 4], ["scrap_metal", 2]], "needs": ["bunk2"], "desc": "Room for a third one. They will argue about the window."},
+   "bed": {"name": "Your own bed", "h": 3, "cost": [["wood", 6], ["cloth", 5]], "desc": "Upstairs, under the glass. A proper night's sleep, and nobody asks for a coin in the morning."},
+   "stove": {"name": "Stove", "h": 4, "cost": [["scrap_metal", 10], ["steel_plate", 1]], "desc": "Cook whatever can be cooked, with what lies in the lockers."},
+   "bench": {"name": "Workbench", "h": 5, "cost": [["wood", 10], ["scrap_metal", 8], ["gears", 2]], "desc": "Everything a workbench can do, and it takes its parts out of the lockers by itself."},
+   "water": {"name": "Water crane", "h": 6, "cost": [["scrap_metal", 12], ["gears", 3], ["duct_tape", 1]], "desc": "The big tank under the yard is full, and has been since 2073. Four bottles of clean water a day."},
+   "garden": {"name": "Garden", "h": 8, "cost": [["wood", 12], ["chem_fertilizer", 2], ["rope", 1]], "needs": ["water"], "desc": "Five beds on the flat wagon. Something to eat every second day."},
+   "power": {"name": "Generator and lamps", "h": 6, "cost": [["wire", 8], ["electronics", 2], ["fuel_can", 1], ["gears", 2]], "def": 1, "desc": "Light in the yard, in the house, and in the eyes of whoever comes at night."},
+   "fence": {"name": "Palisade", "h": 14, "cost": [["wood", 30], ["wire", 8], ["scrap_metal", 10]], "def": 4, "desc": "Sleepers, on end, all the way round. Whoever wants to come in comes in at the barrier."},
+   "watch": {"name": "Watch platform", "h": 9, "cost": [["wood", 18], ["scrap_metal", 6], ["rope", 1]], "def": 3, "desc": "From up there one sees them half a day earlier."},
+   "guard1": {"name": "Hire a guard", "h": 0, "cost": [["coin", 60]], "wage": 12, "def": 3, "desc": "Twelve tokens a day, out of the lockers. No tokens in the lockers, no guard at the gate."},
+   "guard2": {"name": "Hire a second guard", "h": 0, "cost": [["coin", 60]], "wage": 12, "def": 3, "needs": ["guard1"], "desc": "So that the first one can sleep. Twelve tokens a day."},
+   "wall": {"name": "Board for trophies", "h": 2, "cost": [["wood", 6], ["adhesive", 1]], "desc": "Brass plates for what one has brought home. It hangs itself up there."}
+  },
+  "order": ["bed", "bunk1", "bunk2", "bunk3", "bench", "stove", "water", "garden", "power", "fence", "watch", "guard1", "guard2", "wall"],
+  "crop": [["kraut", 2], ["soup", 1], ["ns_onions", 1], ["herb_woundwort", 1]],
+  "trophies": {"foreman": ["dead_kw_foreman"], "mother": ["dead_mb_mother"], "stahl": ["dead_lw_commander"], "choir": ["dead_kt_choir"], "alien": ["dead_fs_surveyor"], "walker": ["dead_ww_walker"], "croc": ["dead_zoo_bailiff"]}
+ },
+ "brs": {
+  "name": "The Brenner Shelter", "map": "brenner_in", "maps": ["brenner_shelter", "brenner_in"], "loc": "brenner_shelter", "base": 9, "quiet": "Nobody knows that it is here. CAUTION: CESSPIT, says the sign, and so far that has been enough.", "gate": [5, 13], "raid_at": [5, 13],
+  "beds": {"bunk1": [24, 16], "bunk2": [28, 16]},
+  "days": {
+   "bunk1": [[7, "stroll", 26, 14, 3], [12, "seat", 13, 13], [13, "stroll", 31, 14, 3], [19, "seat", 15, 13], [22.5, "sleep", 24, 16]],
+   "bunk2": [[7.5, "stroll", 31, 14, 3], [12.5, "seat", 14, 12], [13.5, "stroll", 17, 13, 3], [19.5, "seat", 14, 14], [23, "sleep", 28, 16]]
+  },
+  "builds": {
+   "bed": {"name": "Your own bed", "h": 3, "cost": [["wood", 6], ["cloth", 5]], "desc": "In the warm corner. One sleeps well here; nobody has come to this door for a hundred and twenty years."},
+   "bunk1": {"name": "First bed in the store", "h": 3, "cost": [["wood", 6], ["cloth", 4], ["scrap_metal", 2]], "desc": "Where the tins used to be. A companion can live here."},
+   "bunk2": {"name": "Second bed in the store", "h": 3, "cost": [["wood", 6], ["cloth", 4], ["scrap_metal", 2]], "needs": ["bunk1"], "desc": "Then that is full. The two beds in the children's room stay as they are."},
+   "stove": {"name": "Cooker", "h": 2, "cost": [["wire", 3], ["electronics", 1]], "desc": "Two rings. It only wants new wires."},
+   "bench": {"name": "Workbench", "h": 2, "cost": [["scrap_metal", 4], ["gears", 1]], "desc": "Small, but everything is in the right place."},
+   "water": {"name": "Filter for the tank", "h": 3, "cost": [["cloth", 4], ["charcoal", 2], ["scrap_metal", 3]], "desc": "The hill brings the water, the filter makes something to drink out of it. Four bottles a day."},
+   "grow": {"name": "Plant bench", "h": 5, "cost": [["electronics", 2], ["wire", 4], ["chem_fertilizer", 1]], "needs": ["water"], "desc": "Lettuce under violet tubes. Something to eat every second day."}
+  },
+  "order": ["bed", "bench", "stove", "water", "grow", "bunk1", "bunk2"],
+  "crop": [["herb_woundwort", 1], ["ns_onions", 1], ["kraut", 1]]
+ },
+ "raids": {
+  "first": [5, 7], "every": [6, 10], "warn_h": 20, "warn_watch_h": 34,
+  "kinds": [["raider_scav", 1], ["raider_gunner", 2], ["raider_bruiser", 3], ["raider_sniper", 3], ["raider_boss", 6]],
+  "names": ["the Rail Tax", "a gang from the Spoil Heaps", "people with a cart and no scruples", "the Nine Hooks", "somebody who has heard about the lockers"]
+ }
+}

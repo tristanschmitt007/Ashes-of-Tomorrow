@@ -123,7 +123,7 @@ func setup(m, chr: Dictionary, h: Vector2i, placement: Dictionary = {}) -> void:
 	position = MapView.hex_pos(h)
 	dead = int(c.get("hp", 1)) <= 0
 	_build()
-	if dead: _set_frame(25)
+	if dead: _set_frame(corpse_col())
 
 func _build() -> void:
 	for ch in get_children():
@@ -139,6 +139,13 @@ func _build() -> void:
 		pass
 	var man: Dictionary = DB.manifests["chars"].get(sprite_id, {"frame": 144, "anchor": [72, 112]})
 	_frame = int(man.get("frame", 144))
+	_anims = ANIMS
+	_hit_t = float(man.get("hit_t", HIT_T))
+	_atlas = {}
+	_pages = []
+	if man.has("anims"):                                # a figure with movements of its own length (tools/art_tripo_chars.py --atlas)
+		_anims = ANIMS.duplicate()
+		for k in man["anims"]: _anims[k] = [int(man["anims"][k][0]), int(man["anims"][k][1]), float(man["anims"][k][2]), bool(man["anims"][k][3])]
 	_run = man.get("run", [])
 	_graze = man.get("graze", [])
 	_stride = man.get("stride", [])
@@ -182,6 +189,13 @@ func _build() -> void:
 	_sfirst = 0
 	_sn = maxi(1, int(round(_body.texture.get_width() / (_frame * float(_body.get_meta("k", 1.0))))))
 	_own = _sn
+	if man.has("atlas"):
+		_atlas = atlas_of(sprite_id)
+		_own = int(_atlas.get("cols", 0))
+		_sn = _own
+		_pages = [_btex]
+		for i in range(1, int(man["atlas"])): _pages.append(DB.tex("chars/%s_p%d.png" % [sprite_id, i]))
+		_pq = float(_body.get_meta("k", 1.0)) / float(man.get("s0", man.get("s", 1)))
 	# a creature too large for one picture file: the columns from "cut" on are in <id>_b
 	if man.has("cut"): _more.append([int(man["cut"]), int(DB.manifests["chars"].get(sprite_id + "_b", {}).get("n", 0)), sprite_id + "_b", null])
 	if not _trk.is_empty():
@@ -258,6 +272,37 @@ func _mk(sheet: String, anchor: Vector2) -> Sprite2D:
 	add_child(s)
 	_layers.append(s)
 	return s
+
+static var _atlases: Dictionary = {}
+
+static func atlas_of(sprite_id: String) -> Dictionary:
+	## Where the pictures of a figure lie whose frames are cut to what is in them and packed into pages (<id>.webp, <id>_p1.webp, ..):
+	## "r" has seven numbers for every picture, [page, x, y, w, h, offset x, offset y], in the order facing * cols + column.
+	if not _atlases.has(sprite_id):
+		var d = JSON.parse_string(FileAccess.get_file_as_string("res://assets/chars/%s_a.json" % sprite_id))
+		_atlases[sprite_id] = {"cols": int(d["cols"]), "r": PackedInt32Array(d["r"])} if d is Dictionary else {"cols": 1, "r": PackedInt32Array()}
+	return _atlases[sprite_id]
+
+func has_anim(nm: String) -> bool:
+	return _anims.has(nm)
+
+func anim_time(nm: String) -> float:
+	## How many seconds a movement takes from its first picture to its last.
+	return float(_anims[nm][1]) / float(_anims[nm][2])
+
+func corpse_col() -> int:
+	## The column in which it lies dead on the ground.
+	return int(_anims["death"][0]) + int(_anims["death"][1]) - 1
+
+func _cell(col: int) -> void:
+	## Shows one picture of an atlas.
+	var r: PackedInt32Array = _atlas["r"]
+	var i := (facing * int(_atlas["cols"]) + clampi(col, 0, int(_atlas["cols"]) - 1)) * 7
+	if i + 7 > r.size(): return
+	var pg = _pages[clampi(r[i], 0, _pages.size() - 1)]
+	if pg != null and _body.texture != pg: _body.texture = pg
+	_body.region_rect = Rect2(r[i + 1] * _pq, r[i + 2] * _pq, r[i + 3] * _pq, r[i + 4] * _pq)
+	_body.offset = -_anchor * float(_body.get_meta("k", 1.0)) + Vector2(r[i + 5], r[i + 6]) * _pq
 
 static var _pales: Dictionary = {}
 
@@ -696,7 +741,7 @@ func strike(w: Dictionary) -> float:
 	var mv := _mv
 	if _hand_id == "" and plain == "melee" and String(w.get("skill", "")) == "unarmed" and not cols_of("stab").is_empty(): mv = "stab"      # a bare fist or a glove: a straight punch
 	play(plain)
-	if mv == "" or String(MOVES[mv][2]) != plain: return HIT_T
+	if mv == "" or String(MOVES[mv][2]) != plain: return _hit_t
 	_play_cols(cols_of(mv), MOVES[mv][0], float(MOVES[mv][1]))
 	return float(MOVES[mv][3])
 
@@ -837,6 +882,11 @@ func muzzle() -> Vector2:
 	return Vector2(0, -_frame * 0.42) + dirv * 30.0
 
 var _cur_frame := 0
+var _anims: Dictionary = ANIMS          # the movements of this figure: its own where the manifest has "anims"
+var _hit_t := HIT_T                     # when its blow lands (manifest "hit_t")
+var _atlas: Dictionary = {}             # see atlas_of(); empty for a figure on an even grid
+var _pages: Array = []
+var _pq := 1.0                          # half with the low texture option
 var _run: Array = []                    # manifest "run": [first column, frames] of a gallop, used when the actor moves fast
 var _graze: Array = []                  # manifest "graze": [first column, frames]
 var _listen: Array = []                 # manifest "listen": [first column, frames]: now and then it raises its head and looks about
@@ -854,6 +904,7 @@ func _set_frame(col: int) -> void:
 	var x := col >= _own
 	var bc := 0 if x else col              # layers and figures without extra poses stand still meanwhile
 	for s in _layers:
+		if s == _body and not _atlas.is_empty(): _cell(col); continue
 		var k: float = s.get_meta("k", 1.0)
 		s.region_rect = Rect2(bc * _frame * k, facing * _frame * k, _frame * k, _frame * k)
 	if _body != null:
@@ -878,7 +929,7 @@ func _set_frame(col: int) -> void:
 						first = int(e[0])
 						_sheet = String(e[2])
 						_sfirst = first
-		if want != null and _body.texture != want:
+		if want != null and _atlas.is_empty() and _body.texture != want:
 			_body.texture = want
 			_sn = maxi(1, int(round(want.get_width() / (_frame * float(_body.get_meta("k", 1.0))))))
 		if first >= 0:
@@ -896,7 +947,7 @@ func play(anim: String, on_done := Callable(), plan: Array = []) -> void:
 	if _plan.size() > 0: show_hand(String(_plan[-1][1]))      # a movement that is cut short still ends with the right thing in the hand
 	_anim = anim; _t = 0.0
 	_ov = []
-	_lock = not ANIMS[anim][3]
+	_lock = not _anims[anim][3]
 	_on_done = on_done
 	_plan = plan
 	if anim == "death": show_hand("")
@@ -929,7 +980,7 @@ func _process(dt: float) -> void:
 		_rest_tick(dt)
 		if bark_t > 0: bark_t -= dt
 		return
-	var a: Array = ANIMS[_anim]
+	var a: Array = _anims[_anim]
 	var aw: Array = aim_cols() if (aim_pose and _hand_id != "" and (_anim == "idle" or _anim == "walk")) else []
 	if not _ges.is_empty() and _anim == "idle" and not moving and not aim_pose: a = _ges
 	elif not _ov.is_empty() and _lock: a = _ov
@@ -937,17 +988,18 @@ func _process(dt: float) -> void:
 	elif _two and _anim == "idle": a = [_hidle[0], _hidle[1], a[2], true]
 	elif _two and _anim == "walk": a = [_hwalk[0], _hwalk[1], a[2], true]
 	elif _two and _anim == "hit" and String(_hand_inf.get("hold", "")) == "gun2" and not cols_of("hit2").is_empty(): a = [cols_of("hit2")[0], a[1], a[2], false]
-	if _anim == "walk" and moving and _run.size() == 2 and speed * pace >= RUN_FROM: a = [_run[0], _run[1], 12.0, true]
+	if _anim == "walk" and moving and _run.size() >= 2 and speed * pace >= RUN_FROM: a = [int(_run[0]), int(_run[1]), float(_run[2]) if _run.size() > 2 else 12.0, true]
 	elif _anim == "graze" and _graze.size() == 2: a = [_graze[0], _graze[1], 1.5, true]
-	elif _listen.size() == 2 and not (map != null and map.in_combat):
+	elif _listen.size() >= 2 and not (map != null and map.in_combat):
 		if _anim != "idle": _ear = maxf(_ear, 3.0)
 		else:
 			var was := _ear
 			_ear -= dt
 			if _ear <= 0.0:
 				if was > 0.0: _t = 0.0
-				if _ear < -float(_listen[1]) / EAR_FPS: _ear = randf_range(5.0, 13.0); _t = 0.0
-				else: a = [_listen[0], _listen[1], EAR_FPS, true]
+				var ef := float(_listen[2]) if _listen.size() > 2 else EAR_FPS
+				if _ear < -float(_listen[1]) / ef: _ear = randf_range(5.0, 13.0); _t = 0.0
+				else: a = [int(_listen[0]), int(_listen[1]), ef, true]
 	if _anim == "walk" and moving:
 		# the legs keep time with the ground covered: slower when walking or sneaking, quicker when running
 		if _stride.size() == 2:
@@ -961,7 +1013,7 @@ func _process(dt: float) -> void:
 	if a[3]:
 		fi = posmod(fi, int(a[1]))
 		if _anim == "walk" and moving and fi != _walk_fi:
-			if fi % 4 == 0: footfall.emit()
+			if fi % maxi(1, int(a[1]) / 2) == 0: footfall.emit()
 			_walk_fi = fi
 	elif fi >= int(a[1]):
 		fi = int(a[1]) - 1
