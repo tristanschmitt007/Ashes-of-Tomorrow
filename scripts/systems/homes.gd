@@ -166,6 +166,8 @@ static func defence(id: String) -> int:
 	for b in state(id).get("up", {}):
 		if has(id, b): n += int(def(id)["builds"].get(b, {}).get("def", 0))
 	for c in residents(id): n += 2 + int(c.get("level", 1)) / 2
+	for a in def(id).get("allies", []):                        # who stands at the gate for reasons of their own: [condition, how much, ...]
+		if G.eval(String(a[0])): n += int(a[1])
 	return n
 static func threat_of(party: Array) -> int:
 	var n := 0

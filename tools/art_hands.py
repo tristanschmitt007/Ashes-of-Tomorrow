@@ -115,6 +115,7 @@ MODELS = {
     'headset':     ('make:headset',                     None,             0.168, 'head',  (0.161, -0.404, -0.016), 56),
     # what the bosses leave behind
     'boss_hook':   ('make:hook',                        None,             1.18,  'melee2',(0.16, 0.0),    152),
+    'boss_right':  ('make:right',                       None,             1.30,  'gun2',  (0.2405, -0.0547), 140),
     'boss_jaw':    ('make:jaw',                         None,             0.86,  'melee', (0.12, 0.0),    120),
     'boss_gavel':  ('make:gavel',                       None,             0.46,  'melee', (0.16, 0.0),     72),
 }
@@ -202,6 +203,27 @@ def make_hook():
     R = .125; P = [(.82, 0, 0), (.86, 0, .01)] + [(.985 - R * math.cos(a), 0, R * math.sin(a)) for a in [math.radians(q) for q in range(18, 235, 12)]]
     tube('hook', P, lambda t: .030 + .020 * math.sin(min(1, t * 1.15) * math.pi) - .024 * max(0, t - .82) / .18, st, .78, 14)
     tube('latch', [(.90, 0, .045), (.95, 0, .0), (.985, 0, -.055)], lambda t: .009, BRIGHT(), 1.6, 8)
+def make_right():
+    """South Seven's left gun, cut down so that a person can lift it: a cooled barrel, a belt box, and the priority road sign of its crossroads for a shield. Built to size, the grip at the origin."""
+    gun = worn('gunmetal', (.050, .054, .052), .50, .55, (.13, .10, .075), .56, 13.0); ol = worn('olive', (.075, .082, .045), .72, .1, (.10, .065, .04), .55, 11.0); br = BRIGHT(); belt = worn('belting', (.05, .04, .032), .9, 0, (.03, .025, .02), .5, 20.0); brass = worn('brass', (.34, .22, .07), .40, .6, (.14, .09, .04), .6, 30.0)
+    yel = worn('signyellow', (.70, .43, .02), .45, 0, (.16, .075, .035), .58, 8.0); whi = worn('signwhite', (.62, .61, .56), .45, 0, (.20, .11, .06), .57, 8.0); blk = mat('signedge', (.018, .018, .018), .6)
+    box('receiver', (.36, .075, .105), (.07, 0, .060), ol); box('cover', (.25, .066, .022), (.055, 0, .122), gun); box('rear', (.03, .083, .115), (-.115, 0, .060), gun); [cyl('bolt', .007, .086, (-.06 + .07 * i, 0, .030 + .055 * (i % 2)), br, axis='Y', verts=6) for i in range(5)]
+    box('grip', (.040, .032, .115), (0, 0, -.030), belt, rot=(0, .28, 0)); tube('guard', [(.020, 0, -.004), (.030, 0, -.050), (.062, 0, -.056), (.085, 0, -.005)], lambda t: .0055, gun, 1.5, 8)
+    box('stockbar', (.19, .022, .026), (-.215, 0, .072), gun); box('stockbar2', (.17, .020, .020), (-.205, 0, .018), gun); box('butt', (.030, .048, .135), (-.315, 0, .040), belt)
+    cyl('sleeve', .043, .17, (.325, 0, .060), ol, verts=20); [cyl('slot', .0445, .010, (.27 + .030 * i, 0, .060), gun, verts=20) for i in range(5)]; box('hand', (.11, .040, .030), (.315, 0, .012), belt)
+    cyl('barrel', .0215, .58, (.70, 0, .060), gun, verts=18); [cyl('fin', .031, .009, (.52 + .024 * i, 0, .060), gun, verts=18) for i in range(9)]; cyl('gas', .011, .36, (.62, 0, .100), gun, verts=12); box('gasblock', (.03, .030, .060), (.80, 0, .078), gun)
+    cyl('brake', .033, .105, (.985, 0, .060), br, verts=18); [box('port', (.014, .072, .022), (.955 + .030 * i, 0, .060), blk) for i in range(3)]; cyl('bore', .0135, .012, (1.036, 0, .060), blk, verts=14)
+    # the sign: a square on its point, bolted across the sleeve
+    q = math.radians(45)
+    for nm, a, x, m_, t_ in (('back', .305, .436, gun, .006), ('edge', .305, .441, blk, .004), ('white', .292, .445, whi, .005), ('yellow', .205, .449, yel, .005)):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(x, 0, .075), rotation=(q, 0, 0)); o = bpy.context.active_object; o.name = nm; o.scale = (t_, a, a); o.data.materials.append(m_)
+        bv = o.modifiers.new('b', 'BEVEL'); bv.width = .004; bv.segments = 2
+    for y, z in ((0, .145), (0, -.070), (.108, .075), (-.108, .075)): cyl('nut', .010, .014, (.456, y, .075 + z if y == 0 else z), br, verts=6)
+    cyl('hole', .037, .016, (.450, 0, .060), blk, verts=20); box('bracket', (.09, .016, .020), (.395, 0, .112), gun); box('bracket2', (.09, .016, .020), (.395, 0, .006), gun)
+    # the belt box under the left side and the belt that climbs out of it
+    box('ammo', (.155, .085, .135), (.120, .082, -.012), ol); box('lid', (.163, .092, .012), (.120, .082, .060), gun); box('stripe', (.157, .087, .018), (.120, .082, -.040), yel)
+    for i in range(8): a = math.radians(12 + 22 * i); cyl('round', .0085, .078, (.115, .060 + .034 * math.cos(a), .072 + .040 * math.sin(a)), brass, verts=10)
+    box('sight', (.016, .010, .040), (.16, 0, .150), gun); tube('carry', [(.155, 0, .130), (.165, 0, .185), (.255, 0, .190), (.285, 0, .105)], lambda t: .0095, gun, 1.0, 10)
 def make_jaw():
     """the lower jaw of an old crocodile, both halves, bound where they meet; the grip is its own hide and a length of its own chain"""
     bone = worn('bone', (.36, .30, .20), .75, 0, (.13, .085, .045), .53, 7.0); tooth = worn('tooth', (.52, .47, .34), .45, 0, (.24, .17, .08), .60, 14.0); hide = worn('hide', (.055, .07, .035), .9, 0, (.03, .035, .02), .5, 30.0); iron = worn('chain', (.14, .09, .06), .6, .6, amount=.5)
@@ -274,7 +296,7 @@ def scene(tile, ss=SS):
     return sc
 
 FORE = 0.31; FZ = 0.035
-SUP = {'coil': 0.085, 'lmg': 0.07, 'mg': FZ, 'arc': 0.03, 'rifle_star': 0.022, 'laser': 0.018, 'flamer': 0.07, 'launcher': None}
+SUP = {'coil': 0.085, 'lmg': 0.07, 'mg': FZ, 'arc': 0.03, 'rifle_star': 0.022, 'laser': 0.018, 'flamer': 0.07, 'boss_right': FZ, 'launcher': None}
 
 # The stock of a few models is longer than the way from a figure's hand to its shoulder: what lies more than 5 cm behind the
 # grip is pushed together by this factor.
@@ -413,6 +435,7 @@ def icon(hid, name):
     root, tip_d, bore = build(hid); sc = scene(300, 2); S = 128; head = MODELS[hid][3] == 'head'
     sc.camera.data.ortho_scale = MODELS[hid][2] * (3.2 if head else 1.5); sc.cycles.samples = 64
     root.matrix_world = Matrix.Translation((0, 0, 0)) @ sc.camera.rotation_euler.to_matrix().to_4x4() @ Matrix.Rotation(math.radians(48), 4, 'Z') @ Matrix.Rotation(math.radians(-62), 4, 'X') @ Matrix.Translation((-MODELS[hid][2] * (.5 - MODELS[hid][4][0]), 0, 0))
+    if hid == 'boss_right': root.matrix_world = Matrix.Rotation(math.radians(-8), 4, 'Z') @ Matrix.Rotation(math.radians(-4), 4, 'Y')      # so that one sees the face of the road sign
     if head: c = sc.camera.matrix_world.translation; root.matrix_world = Matrix.Rotation(math.atan2(c.y, c.x) + .62, 4, 'Z')       # a cap looks at you, a little past you
     sc.render.filepath = '/tmp/hand_icon_%s.png' % hid; bpy.ops.render.render(write_still=True); im = Image.open(sc.render.filepath).convert('RGBA'); im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox())
     k = (S - 14) / max(im.size); im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 60, 2)); at = ((S - im.width) // 2, (S - im.height) // 2); a = Image.new('L', (S, S), 0); a.paste(im.getchannel('A'), at)

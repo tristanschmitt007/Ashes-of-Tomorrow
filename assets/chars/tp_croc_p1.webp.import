@@ -2,8 +2,8 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b83vgjbymdchl"
-path.bptc="res://.godot/imported/tp_croc_b.webp-fbf4ca6f085cd416105ad304aa6ed59c.bptc.ctex"
+uid="uid://decu74wyu1nr3"
+path.bptc="res://.godot/imported/tp_croc_p1.webp-da4609432ebc989a9ed54e1e06318d05.bptc.ctex"
 metadata={
 "imported_formats": ["s3tc_bptc"],
 "vram_texture": true
@@ -11,8 +11,8 @@ metadata={
 
 [deps]
 
-source_file="res://assets/chars/tp_croc_b.webp"
-dest_files=["res://.godot/imported/tp_croc_b.webp-fbf4ca6f085cd416105ad304aa6ed59c.bptc.ctex"]
+source_file="res://assets/chars/tp_croc_p1.webp"
+dest_files=["res://.godot/imported/tp_croc_p1.webp-da4609432ebc989a9ed54e1e06318d05.bptc.ctex"]
 
 [params]
 

@@ -33,7 +33,7 @@ SPECIAL = {"end", "barter", ""}
 DLG_KEYS = {"name", "portrait", "start", "nodes", "barks", "shared", "about"}
 NODE_KEYS = {"text", "speaker", "portrait", "do", "goto", "options"}
 OPT_KEYS = {"text", "dumb_text", "to", "if", "once", "skill", "attr", "cost", "tag", "dumb", "any", "do", "fail", "fail_do"}
-PLACEHOLDERS = {"name", "bg", "rumour", "region", "Region", "place", "faction", "Faction", "about", "hazard", "rule", "daytime"}
+PLACEHOLDERS = {"name", "time", "hours", "bg", "rumour", "region", "Region", "place", "faction", "Faction", "about", "hazard", "rule", "daytime"}
 # never in this universe (docs/BRIEF.md); "caps" only as a word of its own
 FOREIGN = [r"vault[- ]tec", r"pip[- ]?boy", r"\bbrahmin", r"deathclaw", r"radscorpion", r"\bnuka\b", r"brotherhood of steel",
            r"super mutant", r"\borcs?\b", r"\bzombies?\b", r"bottle ?caps?\b", r"\bstimpa(c|k)", r"\bghouls?\b"]

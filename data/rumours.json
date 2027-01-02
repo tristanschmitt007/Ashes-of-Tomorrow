@@ -314,6 +314,7 @@
     {"id": "ro_demeter", "loc": "saatgutbunker_demeter", "text": "Saatgutbunker Demeter holds seed of every crop the old world grew. Clean. Unchanged. The Roots would kill to plant it. Other people would kill so that nobody does."},
     {"id": "ro_hopfen", "loc": "hopfenturm", "text": "Go up the Hopfenturm. From the top the rows run dead straight to every horizon. Then remember that nobody alive planted one tree of it, and come down again."},
     {"id": "ro_kolleg", "loc": "agrarkolleg_rotenfels", "text": "The red strain was grafted at the old college at Rotenfels. The trial plots have had a century to mark their own work. They have passed themselves, with distinction."},
+    {"id": "ro_seven", "loc": "sued_seven", "text": "South-east of Apfelhain there is a crossroads that every road goes round. Nobody can say why, they only say do not cut the corner. An old woman lives on the edge of it and keeps something oiled. My cousin asked her what. She asked him what the weather was like."},
     {"id": "ro_cellar", "loc": "root_cellar", "text": "Under the oldest tree in the valley the roots broke into the storage cellars and kept going. A maze. The wasps nest where the roots drink."}]
   },
   "ash_plains": {

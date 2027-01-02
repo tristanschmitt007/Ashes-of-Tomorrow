@@ -1,0 +1,35 @@
+{
+ "ss_armband": {
+  "name": "Yellow Armband",
+  "type": "quest",
+  "icon": "cloth",
+  "weight": 0,
+  "value": 0,
+  "desc": "A strip of yellow cloth, mended so often that it is mostly mending. The War Walker at South Seven does not shoot at the yellow. It waits until the yellow stands in front of it, and then it asks."
+ },
+ "ss_grease_tin": {
+  "name": "Anstett's Grease",
+  "type": "quest",
+  "icon": "fuel_can",
+  "weight": 0.6,
+  "value": 0,
+  "desc": "Beeswax, tallow, and something out of an old drum. Ankle, knee, hip, from the bottom to the top."
+ },
+ "ss_sand_tin": {
+  "name": "Harke's Grease",
+  "type": "quest",
+  "icon": "fuel_can",
+  "weight": 0.7,
+  "value": 0,
+  "desc": "It looks just like the other one. It crunches a little if you turn the lid."
+ },
+ "ss_relief_card": {
+  "name": "Relief Card, South 7",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0,
+  "value": 0,
+  "desc": "A stiff yellow card with a punched edge, never used. To be shown to the unit at the end of its watch.",
+  "text": "SOUTHERN LINE - POST SÜD 7\n\nRELIEF CARD\nValid for one watch.\n\nThe bearer relieves the unit. The unit will hand in its weapon.\n\nWatch begins: 11 Oct 2073, 0600\nWatch ends: 1800\n\n(on the back, in pencil)\nI could have done it any day. But then it would have asked me what now, and I didn't know. A."
+ }
+}

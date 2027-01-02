@@ -1307,13 +1307,14 @@
   "lesser": true
  },
  "boss_war_walker": {
-  "title": "SUED 7",
+  "loc": "sued_seven",
+  "title": "SÜD 7",
   "music": "boss",
-  "intro": "Two reversed knees unfold. SUED 7 has held this crossroads since 2073 and sees no reason to stop.",
+  "intro": "SOUTH SEVEN: \"HALT.\" It has said the word so often that there is hardly anything left of it. Belts run up out of the ground.",
   "phases": [
    {
     "id": "advance",
-    "name": "Advance",
+    "name": "Holding the crossroads",
     "hp": 100
    },
    {
@@ -1388,9 +1389,97 @@
      "overheat"
     ],
     "tell": "The War Walker lowers its hull and sights along it at {target}. It is going to run.",
-    "hit": "Three tonnes of gun carriage arrive at a run.",
+    "hit": "Eleven tonnes arrive at a run.",
     "miss": "It thunders past and has to turn.",
     "anim": "melee"
+   }
+  ],
+  "states": [
+   {
+    "id": "belt",
+    "if": "flag('ss_belt')",
+    "say": "The belts run dry. Under the plinth a chain jerks at something and can't shift it. Both guns go on turning for a moment, with nothing in them.",
+    "no": [
+     "barrage"
+    ],
+    "skip": 1
+   },
+   {
+    "id": "power",
+    "if": "flag('ss_power_off')",
+    "say": "The ring round the plinth goes dark. It notices at the eleventh step, where there has always been something for it.",
+    "hp_pct": -20
+   },
+   {
+    "id": "sand",
+    "if": "flag('ss_sand')",
+    "say": "There is sand in its knees. You can hear it. It doesn't run any more, and it puts its feet down very carefully.",
+    "no": [
+     "stomp",
+     "charge"
+    ],
+    "hp_pct": -10
+   },
+   {
+    "id": "relieved",
+    "if": "flag('ss_relieved')",
+    "say": "SOUTH SEVEN: RELIEVED. NO LOSSES.",
+    "end": "yield",
+    "xp": 2400,
+    "do": [
+     "say('The gun in the grass is still warm. On the shield, in yellow and white, is the sign that used to stand at this crossroads: right of way.', 'info')",
+     "give('u_right_of_way')",
+     "give('ammo_762', 50)",
+     "only(quest('ss_watch') > 0, \"quest_advance('ss_watch', 100)\")"
+    ]
+   },
+   {
+    "id": "off",
+    "if": "flag('ss_off')",
+    "say": "Somewhere under the meadow a fan runs down. You only notice now that it was there.",
+    "end": "disable",
+    "xp": 1600,
+    "do": [
+     "only(not flag('ss_relieved'), \"give('u_right_of_way')\")",
+     "only(not flag('ss_relieved'), \"quest_advance('ss_watch', 110)\")"
+    ]
+   }
+  ],
+  "warn": {
+   "dist": 33,
+   "if": "not flag('ss_pass') and not flag('ss_relieved') and not flag('ss_off') and not has_item('ss_armband')",
+   "say": "In the middle of the meadow something stops walking and turns its head. A loudspeaker clicks: \"HALT. WORD.\" In front of you lies a row of white stones."
+  },
+  "approach": {
+   "dist": 5,
+   "dialogue": "boss_war_walker",
+   "if": "not flag('ss_off')"
+  },
+  "aggro": {
+   "dist": 24,
+   "if": "not flag('ss_pass') and not flag('ss_relieved') and not flag('ss_off') and not has_item('ss_armband')",
+   "sneak": true,
+   "stealth": 45,
+   "say": "SOUTH SEVEN: \"WORD NOT GIVEN.\" It doesn't sound angry. It sounds like somebody reading out a number."
+  },
+  "fixtures": [
+   {
+    "id": "ss_hoist",
+    "prop": "sd_hoist_x",
+    "name": "Ammunition hoist",
+    "desc": "An iron hatch in the ground, open. Belts come up in it on trays, full, and go down empty. Whoever put something into that chain would save a great many people a great deal.",
+    "once": true,
+    "used_text": "The chain has jammed. The trays hang at an angle.",
+    "near": 6,
+    "far": 12,
+    "req": "skill('engineering') >= 35 or has_item('crowbar') or has_item('tool_kit') or attr('STR') >= 8",
+    "req_fail": "The chain runs fast and under power. With a crowbar, a tool kit, a strong arm or some idea of hoists one could jam it.",
+    "use": [
+     "say('You ram the iron in between chain and wheel. It screams, and bends, and holds.', 'good')",
+     "sfx('hit_metal')",
+     "set_flag('ss_belt')",
+     "xp(80)"
+    ]
    }
   ]
  },

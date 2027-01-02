@@ -1,0 +1,381 @@
+{
+ "ss_theres": {
+  "name": "Theres Anstett",
+  "sprite": "tp_villager_f",
+  "tint": "#a8a4a0",
+  "portrait": "f_old",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 8,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 3,
+   "LCK": 5,
+   "WIL": 8
+  },
+  "skills": {
+   "engineering": 62,
+   "persuasion": 40,
+   "unarmed": 15
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "ss_theres",
+  "desc": "Eighty-one. There is grease in the lines of her hands that has not come out since she was six. She sits on the left side of the bench.",
+  "barks": [
+   {
+    "if": "flag('ss_relieved')",
+    "text": "Good morning, South Seven. It's half past nine."
+   },
+   {
+    "if": "(flag('dead_ww_walker') or flag('ss_off'))",
+    "text": "I still wake up at the eleventh step."
+   },
+   {
+    "if": "quest('ss_sunday') == 0",
+    "text": "The left knee. Can't you hear it? The *left* one."
+   },
+   "Eleven steps, a pause. It's in a good mood today.",
+   "Mind the white ones."
+  ]
+ },
+ "ss_korbin": {
+  "name": "Korbin Anstett",
+  "sprite": "tp_villager_m",
+  "tint": "#b8b098",
+  "portrait": "",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 8,
+   "AGI": 7,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "engineering": 40,
+   "unarmed": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "ss_korbin",
+  "desc": "Fifteen, all elbows. He has drawn the thing in the meadow from every side from which one can see it. That is three.",
+  "barks": [
+   {
+    "if": "flag('ss_relieved')",
+    "text": "It said my name! Well. It said *OPERATOR*. But it looked at me."
+   },
+   {
+    "if": "(flag('dead_ww_walker') or flag('ss_off'))",
+    "text": "It's so quiet I can hear the bees *think*."
+   },
+   "A hundred and eighty degrees in four seconds. I've timed it.",
+   "I know what's under the lid. I only haven't seen it."
+  ]
+ },
+ "ss_harke": {
+  "name": "Gernot Harke",
+  "sprite": "tp_raider",
+  "tint": "#b0a890",
+  "portrait": "m_merchant",
+  "level": 5,
+  "hp_max": 52,
+  "attrs": {
+   "STR": 7,
+   "PER": 5,
+   "END": 6,
+   "CHA": 6,
+   "INT": 6,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "pistols": 48,
+   "melee": 50,
+   "engineering": 55,
+   "trading": 55
+  },
+  "eq": {
+   "weapon": "crowbar",
+   "armor": "leather_armor"
+  },
+  "inv": [
+   [
+    "coin",
+    [
+     20,
+     45
+    ]
+   ],
+   [
+    "scrap_metal",
+    [
+     2,
+     5
+    ]
+   ]
+  ],
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "ss_harke",
+  "desc": "He wears a welder's leather apron and a pencil behind each ear. He has worked out everything there is to work out about it from here.",
+  "barks": [
+   {
+    "if": "flag('dead_ww_walker') or flag('ss_off') and not flag('ss_relieved')",
+    "text": "Eleven tonnes! *Eleven!* And forty tanks for afters."
+   },
+   {
+    "if": "flag('ss_relieved')",
+    "text": "I can't cut up something that says good morning to me."
+   },
+   "Chrome steel. They don't make it any more. They don't make *anything* any more.",
+   "I'm not in a hurry. It isn't, either."
+  ]
+ },
+ "ss_scrapper": {
+  "name": "Scrapper",
+  "sprite": "tp_villager_m",
+  "tint": "#98928a",
+  "portrait": "m_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 7,
+   "PER": 5,
+   "END": 6,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 42,
+   "unarmed": 40
+  },
+  "eq": {
+   "weapon": "crowbar",
+   "armor": "jacket"
+  },
+  "inv": [
+   [
+    "coin",
+    [
+     3,
+     9
+    ]
+   ],
+   [
+    "scrap_metal",
+    1
+   ]
+  ],
+  "team": "neutral",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "ss_scrapper",
+  "desc": "He has cleaned his torch so often that the writing has come off.",
+  "barks": [
+   {
+    "if": "(flag('dead_ww_walker') or flag('ss_off'))",
+    "text": "I keep looking over my shoulder. Habit."
+   },
+   "There used to be four of us.",
+   "You go. We'll hold your coat.",
+   "I've counted the stones. Forty-three. There's one missing."
+  ]
+ },
+ "ss_cook": {
+  "name": "Ludmilla",
+  "sprite": "tp_villager_f",
+  "tint": "#c8a888",
+  "portrait": "f_merchant",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 7,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "trading": 50,
+   "unarmed": 25
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "ss_cook",
+  "voice": "merchant",
+  "barter": {
+   "stock": "ss_stock",
+   "money": 220,
+   "markup": 1.25,
+   "buys": [
+    "food",
+    "medicine",
+    "misc",
+    "junk"
+   ],
+   "restock_days": 3
+  },
+  "desc": "She came with one pot, looked at the crossroads, and unpacked.",
+  "barks": [
+   "Soup! It doesn't shoot, and neither does he!",
+   "Queue on the right. He *likes* a queue."
+  ]
+ },
+ "ss_traveller": {
+  "name": "Traveller",
+  "sprite": "tp_villager_m",
+  "tint": "#a8a898",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 25,
+   "rifles": 30
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "ss_traveller",
+  "desc": "On the way from one side to the other. It is as simple as that now.",
+  "barks": [
+   "Four days round by the river. Now it's an hour.",
+   "It asked me about the weather. Out of *politeness*."
+  ]
+ },
+ "ss_walker_calm": {
+  "name": "South Seven",
+  "sprite": "tp_warwalker",
+  "portrait": "secbot",
+  "pace": 0.7,
+  "level": 14,
+  "hp_max": 300,
+  "ap_max": 8,
+  "ac_base": 4,
+  "attrs": {
+   "STR": 10,
+   "PER": 7,
+   "END": 10,
+   "CHA": 1,
+   "INT": 3,
+   "AGI": 4,
+   "LCK": 4,
+   "WIL": 10
+  },
+  "skills": {
+   "heavy": 76,
+   "unarmed": 72
+  },
+  "natural": {
+   "name": "Right-hand autocannon",
+   "dmg": [
+    12,
+    20
+   ],
+   "ap": 4,
+   "skill": "heavy",
+   "range": 14,
+   "dtype": "normal",
+   "pen": 15,
+   "sfx": "shot_heavy"
+  },
+  "mods": {
+   "dt_normal": 5,
+   "dr_normal": 40,
+   "dr_fire": 40,
+   "dr_poison": 85,
+   "dr_energy": 20,
+   "taken_pct_electric": 40
+  },
+  "flags": [
+   "mechanical",
+   "fearless",
+   "night_vision",
+   "immune_poisoned",
+   "immune_bleeding",
+   "immune_stunned",
+   "immune_knockdown"
+  ],
+  "team": "neutral",
+  "ai": "guard",
+  "morale": 100,
+  "xp": 300,
+  "tags": [
+   "robot"
+  ],
+  "sfx": {
+   "hurt": "hit_metal",
+   "die": "explosion"
+  },
+  "dialogue": "ss_walker_calm",
+  "desc": "Three metres of gun carriage with one gun. On the other side, where the second one was, somebody has hung a flower basket.",
+  "barks": [
+   "GOOD MORNING.",
+   "NOTHING TO REPORT.",
+   {
+    "if": "sky() == 'rain'",
+    "text": "RAIN."
+   },
+   "HOLDING."
+  ]
+ }
+}

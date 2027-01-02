@@ -1376,3 +1376,16 @@ Two places can become the player's: Signal Box North (`sbn`: maps `stellwerk_nor
 - **Quests:** `hm_roof` (100 given, 110 taken from the old woman), `hm_317` (100 and 105 answered, 110 and 115 stopped; 105 and 115 when nobody is left to tell). Flags `hm_ott_done`, `hm_minna_gone`, `hm_answered`, `hm_clock_off`.
 - **Maps** `tools/maps/stellwerk.py`, `tools/maps/brenner.py`; pieces `tools/art_homes.py` (own work; ids `hm_...`, `br_clock`). `Homes.complete(id)` builds everything at once, for pictures: `--pre="_homes().complete('sbn')"`.
 - **Test:** `t_home`; one part alone: `HOME_T=words|tax|build|people|raid|bell|saved`.
+
+## 50. South Seven: a boss that can be relieved
+
+The War Walker's place (`sued_seven`, Red Orchard) and the post underneath it (`sued_post`). It fires at whoever does not give the word, and the word is whatever the weather is.
+
+- **Files:** `tools/maps/sued.py` (both maps), `data/{actors,dialogues,quests,items,lore,loot}/sued.json`, the fight `boss_war_walker` in `data/bosses.json`, the gun `u_right_of_way` in `data/items/boss_loot.json` (model `boss_right` in `tools/art_hands.py`). Pieces `tools/art_sued.py` (own work; ids `sd_...`).
+- **`sky()`** (`game.gd`): the weather in one plain word (clear, overcast, fog, rain, snow, dust) for conditions in dialogues and barks. Every answer about the weather stands in the dialogue twice, once for when it is true and once for when it is not.
+- **`warn`** in a boss entry: `{dist, if, say}`, said once (flag `boss_warned_<id>`), stops the player's feet. It has to be farther out than `aggro`.
+- **Ways in:** the word (to its face or on the telephone by the road), Theres's armband (`ss_armband`), the drain in the south (crowbar), sneaking, or force. **What weakens it:** the jammed ammunition hoist (`ss_belt`: no barrage), the dark ring (`ss_power_off`), sand in the joints (`ss_sand`: no stomp, no charge).
+- **Ends** (flags): `ss_relieved` (card from the safe, General Stahl's countersign, Stahl relieved, the sergeant's own words, or a good argument), `ss_off` (the red ring under the hull), `dead_ww_walker`. All of them leave the gun. `ss_day` is the day it happened: two days later the crossroads have changed (`OPEN`: a kitchen and travellers; `CUT`: Harke's men and cut plate).
+- **Afterwards** it stays (`ss_stay`), goes to Theres (`ss_theres_home`) or to the player's own gate (`ss_home`): `"allies": [[condition, defence, name]]` in `data/homes.json` counts for `Homes.defence`, and the actor `ss_seven_home` (team neutral, `ai: guard`) fights when they come.
+- **Quests:** `ss_sunday` (100 served, 105 relieved, 110 gone), `ss_watch` (100 relieved, 110 not), `ss_iron` (100 paid, 110 the tanks instead).
+- **Test:** `t_sued`; one part alone: `SUED=words|line|word|below|ends|jobs|home|saved`.

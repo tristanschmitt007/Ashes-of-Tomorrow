@@ -8,7 +8,8 @@ extends Node
 ##   hazards    [{id, name, every, n, radius, dmg, dtype, status, tell, hit}]          the arena itself
 ##   guard      [{if, pct, except: [dtypes], say}]                                     damage it shrugs off (dmg_hooks)
 ##   states     [{id, if, say, hp_pct, no: [abilities], mods, max_summons, helpers, skip, end: yield|disable|kill, vanish, xp, do}]
-##   approach   {dist, dialogue, if}     aggro {dist, if, say}     dormant: condition     presence: condition
+##   warn       {dist, if, say}           once: what one hears before the line behind which it opens fire (aggro)
+##   approach   {dist, dialogue, if}     aggro {dist, if, say, sneak, stealth}     dormant: condition     presence: condition
 ##   fixtures   [prop definitions placed beside the boss when the map does not have a prop with that id]
 ##   also: loc (location id of its lair, read by the site generators), public (that place is known to everybody, it is not the boss one goes there for), title, intro, music, static (cannot move),
 ##   lesser true: an ordinary enemy that only borrows the announced specials (no bar, no boss music, no introduction),
@@ -783,6 +784,14 @@ func watch() -> void:
 		if bd.has("dormant") and G.eval(bd["dormant"]): continue
 		var d := MapView.hex_dist(a.hex, map.player.hex)
 		var seen: bool = map.los(a.hex, map.player.hex)
+		if bd.get("warn") is Dictionary:                     # once, before the line is reached behind which it opens fire
+			var wn: Dictionary = bd["warn"]
+			var wkey: String = "boss_warned_" + String(a.id)
+			if d <= int(wn.get("dist", 30)) and seen and not G.flag(wkey) and G.eval(wn.get("if", "true")):
+				G.set_flag(wkey)
+				G.say(_fmt(String(wn["say"]), a), "warn")
+				if map.player.moving: map.player.stop()
+				a.face_hex(map.player.hex)
 		if bd.get("aggro") is Dictionary:
 			var ag: Dictionary = bd["aggro"]
 			if d <= int(ag.get("dist", 4)) and seen and G.eval(ag.get("if", "true")) and not (map.player.sneaking and ag.get("sneak", false) and G.skill("stealth") >= int(ag.get("stealth", 60))):

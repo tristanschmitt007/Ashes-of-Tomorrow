@@ -1,0 +1,143 @@
+{
+ "ss_sunday": {
+  "name": "Sunday Service",
+  "cat": "side",
+  "giver": "Theres Anstett",
+  "loc": "sued_seven",
+  "pay": "honey",
+  "desc": "Every Sunday for a hundred and twenty-four years somebody called Anstett has greased the joints of the War Walker at South Seven. Theres Anstett has done it for fifty of them, and now it is the hip.",
+  "stages": {
+   "10": {
+    "log": "Theres Anstett can't walk up to South Seven any more. I have got the tin and the yellow armband. With the yellow it lets one come up to it. Then it says *report*, and one tells it what it's like out, and doesn't lie. Then ankle, knee, hip, from the bottom to the top.",
+    "obj": "Walk up to the War Walker with the armband, answer it, and grease its joints.",
+    "mark": [
+     {
+      "actor": "ww_walker",
+      "on": "sued_seven"
+     }
+    ]
+   },
+   "20": {
+    "log": "It lifted its foot for me like a horse. On the inside of the leg are the names of everybody who has done this before.",
+    "obj": "Tell Theres that the left knee has stopped squeaking.",
+    "mark": [
+     {
+      "actor": "ss_theres",
+      "on": "sued_seven"
+     }
+    ],
+    "xp": 260
+   },
+   "100": {
+    "log": "The left knee has stopped. One hears it as far as the bench. I've got two jars of honey, and an armband that is mostly mending, in case I should be passing on a Sunday.",
+    "xp": 240,
+    "done": true
+   },
+   "105": {
+    "log": "There won't be any more Sunday service. It doesn't need to be kept walking now so that it can ask. It gets greased all the same. But now it's because of the knee.",
+    "xp": 240,
+    "done": true
+   },
+   "110": {
+    "log": "There won't be any more Sunday service. Theres still has the tin. She doesn't know what to do with it from ten to half past, and I didn't either.",
+    "xp": 60,
+    "done": true
+   }
+  }
+ },
+ "ss_watch": {
+  "name": "The Length of the Watch",
+  "cat": "side",
+  "giver": "Korbin Anstett",
+  "loc": "sued_seven",
+  "desc": "Martin Anstett had walked up to South Seven four hundred times. Then one morning in the fog it shot him, and nobody knows what was different. Under the crossroads there is a post, and in the post there is a book.",
+  "stages": {
+   "10": {
+    "log": "Korbin wants to know why South Seven shot his father. The men who sat underneath it in 2073 wrote everything down. There's an inspection cover in the grass, south of the field telephone, just on this side of the stones. The pipe under it goes to the post. So does the steel door in the middle of the meadow, but to get to that one has to get past *it*.",
+    "obj": "Find the duty log in the post under the crossroads.",
+    "mark": [
+     {
+      "prop": "ss_log",
+      "on": "sued_post"
+     },
+     {
+      "prop": "ss_drain",
+      "on": "sued_seven"
+     }
+    ]
+   },
+   "20": {
+    "log": "The supply column had the new code word, and the War Walker had the old one, and that was the end of the column. So Sergeant Ammann told it a word that nobody can get wrong who looks up: the word is whatever the weather is. Then he put up signs, and the signs burnt. The Anstetts have been answering correctly for generations without knowing it. Except for once. Martin called out *sunshine*, and it was fog.\n\nThere is a card in the safe of the duty officer. It is for the relief.",
+    "obj": "Tell the Anstetts what the book says. Or go up and relieve the War Walker.",
+    "mark": [
+     {
+      "actor": "ss_korbin",
+      "on": "sued_seven",
+      "if": "not flag('ss_told_korbin')"
+     },
+     {
+      "actor": "ss_theres",
+      "on": "sued_seven",
+      "if": "not flag('ss_told_theres')"
+     },
+     {
+      "actor": "ww_walker",
+      "on": "sued_seven"
+     }
+    ],
+    "xp": 260
+   },
+   "30": {
+    "log": "I've told them. It doesn't make it smaller, but the sum comes out. What is left is the thing itself. It has been waiting for six in the evening since October 2073. Somebody ought to tell it that it's six.",
+    "obj": "Relieve the War Walker: a card from the safe below, an officer's word, or a very good argument.",
+    "mark": [
+     {
+      "actor": "ww_walker",
+      "on": "sued_seven"
+     }
+    ],
+    "xp": 120
+   },
+   "100": {
+    "log": "South Seven has been relieved, without losses. Its watch was to last for twelve hours, and it lasted for a hundred and twenty-four years. It made one step onto the grass and looked at its foot.",
+    "xp": 420,
+    "done": true
+   },
+   "110": {
+    "log": "South Seven doesn't ask anybody any more. The watch is over. It wasn't relieved. It was ended.",
+    "xp": 160,
+    "done": true
+   }
+  }
+ },
+ "ss_iron": {
+  "name": "Eleven Tonnes",
+  "cat": "side",
+  "giver": "Gernot Harke",
+  "loc": "sued_seven",
+  "pay": "400 tokens",
+  "desc": "Gernot Harke, scrap and clearances, has been sitting in front of the white stones for three weeks. He wants to make ploughs out of the War Walker. It only has to stop first.",
+  "stages": {
+   "10": {
+    "log": "Harke pays four hundred on the day on which the War Walker stops: dead or switched off, he doesn't mind which. Electricity doesn't agree with it. Its belts come up out of the ground on a hoist, its power comes out of the plate it walks round. And there's always the tin with the sand in it.",
+    "obj": "See to it that the War Walker stops for good.",
+    "mark": [
+     {
+      "actor": "ww_walker",
+      "on": "sued_seven"
+     }
+    ]
+   },
+   "100": {
+    "log": "Harke has paid. He starts with the tanks and does the War Walker last. He says it's because of the order of work.",
+    "xp": 260,
+    "done": true
+   },
+   "110": {
+    "log": "Harke can't cut up something that asks him what the weather's like. He takes the forty tanks instead. They don't say anything, and it's enough for every plough between here and Immenhof.",
+    "xp": 260,
+    "done": true
+   }
+  }
+ }
+}

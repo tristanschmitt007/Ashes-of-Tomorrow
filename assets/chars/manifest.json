@@ -1817,43 +1817,82 @@
   "n": 37
  },
  "tp_croc": {
-  "frame": 430,
+  "frame": 450,
   "anchor": [
-   215,
-   267
+   225,
+   279
   ],
   "layer": "body",
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2,
-  "cut": 19,
+  "s": 2.5,
+  "atlas": 3,
+  "hit_t": 0.42,
+  "anims": {
+   "idle": [
+    0,
+    12,
+    5.0,
+    true
+   ],
+   "walk": [
+    12,
+    16,
+    21.9,
+    true
+   ],
+   "melee": [
+    28,
+    10,
+    13.3,
+    false
+   ],
+   "hit": [
+    38,
+    4,
+    9.5,
+    false
+   ],
+   "death": [
+    42,
+    10,
+    9.1,
+    false
+   ],
+   "sp1": [
+    76,
+    10,
+    10.5,
+    false
+   ],
+   "sp2": [
+    86,
+    10,
+    10.5,
+    false
+   ],
+   "shoot": [
+    28,
+    10,
+    13.3,
+    false
+   ]
+  },
   "run": [
-   26,
-   6
+   52,
+   12,
+   24.0
   ],
   "stride": [
-   0.83,
-   1.41
+   0.82,
+   1.42
   ],
   "listen": [
-   32,
-   6
+   64,
+   12,
+   5.0
   ]
- },
- "tp_croc_b": {
-  "frame": 430,
-  "anchor": [
-   215,
-   267
-  ],
-  "layer": "body",
-  "bare_head": false,
-  "flash": false,
-  "tripo": true,
-  "s": 2,
-  "first": 19,
-  "n": 19
  },
  "tp_croc_u": {
   "frame": 430,

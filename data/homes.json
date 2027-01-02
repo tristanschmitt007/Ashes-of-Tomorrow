@@ -2,6 +2,7 @@
  "_doc": "A home of one's own (scripts/systems/homes.gd, docs/ARCHITECTURE.md section 49). cost: [[item, n], ...] (coin = ration tokens), taken from the lockers first and then from the pack; h: hours of work; def: what it adds to the defence; needs: other builds that must stand first. beds: where a companion who lives here stands and sleeps.",
  "sbn": {
   "name": "Signal Box North", "map": "stellwerk_nord", "maps": ["stellwerk_nord", "stellwerk_up"], "loc": "stellwerk_nord", "base": 2, "raid_at": [31, 56], "gate": [31, 44], "keeper": "Minna Pfeil", "keeper_if": "not flag('hm_minna_gone')",
+  "allies": [["flag('ss_home') and not flag('dead_ss_seven_home')", 9, "South Seven"]],
   "beds": {"bunk1": [26, 18], "bunk2": [26, 20], "bunk3": [26, 22]}, 
   "days": {
    "bunk1": [[6.5, "stroll", 24, 36, 3], [12, "stroll", 31, 42, 2], [13, "stroll", 26, 36, 4], [19, "fire", 31, 39], [22.4, "sleep", 25, 17]],

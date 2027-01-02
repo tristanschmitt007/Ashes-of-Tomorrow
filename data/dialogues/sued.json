@@ -1,0 +1,2385 @@
+{
+ "boss_war_walker": {
+  "name": "War Walker",
+  "portrait": "secbot",
+  "start": [
+   {
+    "if": "flag('ss_off')",
+    "to": "still"
+   },
+   {
+    "if": "flag('ss_relieved')",
+    "to": "free"
+   },
+   {
+    "if": "flag('ss_word_ok')",
+    "to": "hub"
+   },
+   {
+    "if": "flag('ss_wrong')",
+    "to": "again"
+   },
+   {
+    "to": "report"
+   }
+  ],
+  "nodes": {
+   "report": {
+    "speaker": "SÜD 7",
+    "text": "Eleven steps, and the twelfth doesn't come. It has stopped. It turns on the hip, a hundred and eighty degrees in four seconds, and then both barrels look at the button that holds your coat together.\n\nIts joints shine with grease. Somebody has painted over the rust, and the paint goes neatly round the number.\n\nA loudspeaker clicks. The voice is that of a young man with a cold. It was recorded once, in October 2073.\n\n\"SOUTH SEVEN. REPORT.\"",
+    "options": [
+     {
+      "text": "\"Clear.\"",
+      "to": "pass",
+      "if": "sky() == 'clear'"
+     },
+     {
+      "text": "\"Clear.\"",
+      "to": "wrong",
+      "if": "sky() != 'clear'"
+     },
+     {
+      "text": "\"Overcast.\"",
+      "to": "pass",
+      "if": "sky() == 'overcast'"
+     },
+     {
+      "text": "\"Overcast.\"",
+      "to": "wrong",
+      "if": "sky() != 'overcast'"
+     },
+     {
+      "text": "\"Fog.\"",
+      "to": "pass",
+      "if": "sky() == 'fog'"
+     },
+     {
+      "text": "\"Fog.\"",
+      "to": "wrong",
+      "if": "sky() != 'fog'"
+     },
+     {
+      "text": "\"Rain.\"",
+      "to": "pass",
+      "if": "sky() == 'rain'"
+     },
+     {
+      "text": "\"Rain.\"",
+      "to": "wrong",
+      "if": "sky() != 'rain'"
+     },
+     {
+      "text": "\"Snow.\"",
+      "to": "pass",
+      "if": "sky() == 'snow'"
+     },
+     {
+      "text": "\"Snow.\"",
+      "to": "wrong",
+      "if": "sky() != 'snow'"
+     },
+     {
+      "text": "\"Ash and dust.\"",
+      "to": "pass",
+      "if": "sky() == 'dust'"
+     },
+     {
+      "text": "\"Ash and dust.\"",
+      "to": "wrong",
+      "if": "sky() != 'dust'"
+     },
+     {
+      "text": "\"Report *what?*\"",
+      "to": "what"
+     },
+     {
+      "text": "[Say nothing, and walk backwards.]",
+      "to": "quiet"
+     },
+     {
+      "text": "[Attack it.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "start_combat('sued7')"
+      ]
+     }
+    ]
+   },
+   "what": {
+    "speaker": "SÜD 7",
+    "text": "\"REPORT.\"\n\nIt says it exactly as it said it before, with the same cold. Inside the hull something heavy is being moved from where it was kept to where it is used.",
+    "options": [
+     {
+      "text": "\"Clear.\"",
+      "to": "pass",
+      "if": "sky() == 'clear'"
+     },
+     {
+      "text": "\"Clear.\"",
+      "to": "wrong",
+      "if": "sky() != 'clear'"
+     },
+     {
+      "text": "\"Overcast.\"",
+      "to": "pass",
+      "if": "sky() == 'overcast'"
+     },
+     {
+      "text": "\"Overcast.\"",
+      "to": "wrong",
+      "if": "sky() != 'overcast'"
+     },
+     {
+      "text": "\"Fog.\"",
+      "to": "pass",
+      "if": "sky() == 'fog'"
+     },
+     {
+      "text": "\"Fog.\"",
+      "to": "wrong",
+      "if": "sky() != 'fog'"
+     },
+     {
+      "text": "\"Rain.\"",
+      "to": "pass",
+      "if": "sky() == 'rain'"
+     },
+     {
+      "text": "\"Rain.\"",
+      "to": "wrong",
+      "if": "sky() != 'rain'"
+     },
+     {
+      "text": "\"Snow.\"",
+      "to": "pass",
+      "if": "sky() == 'snow'"
+     },
+     {
+      "text": "\"Snow.\"",
+      "to": "wrong",
+      "if": "sky() != 'snow'"
+     },
+     {
+      "text": "\"Ash and dust.\"",
+      "to": "pass",
+      "if": "sky() == 'dust'"
+     },
+     {
+      "text": "\"Ash and dust.\"",
+      "to": "wrong",
+      "if": "sky() != 'dust'"
+     },
+     {
+      "text": "[Say nothing, and walk backwards.]",
+      "to": "quiet"
+     },
+     {
+      "text": "[Attack it.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "start_combat('sued7')"
+      ]
+     }
+    ]
+   },
+   "quiet": {
+    "speaker": "SÜD 7",
+    "text": "It lets you. It looks after you, for every step of the way, and when you are far enough away it goes on with the twelfth.",
+    "options": [
+     {
+      "text": "[Don't run.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "wrong": {
+    "speaker": "SÜD 7",
+    "text": "The barrels come up by the width of a hand. A belt jerks forward by one cartridge, and you hear it snap in.\n\n\"REPEAT.\"",
+    "do": [
+     "set_flag('ss_wrong')"
+    ],
+    "options": [
+     {
+      "text": "\"Clear.\"",
+      "to": "pass",
+      "if": "sky() == 'clear'"
+     },
+     {
+      "text": "\"Clear.\"",
+      "to": "shot",
+      "if": "sky() != 'clear'"
+     },
+     {
+      "text": "\"Overcast.\"",
+      "to": "pass",
+      "if": "sky() == 'overcast'"
+     },
+     {
+      "text": "\"Overcast.\"",
+      "to": "shot",
+      "if": "sky() != 'overcast'"
+     },
+     {
+      "text": "\"Fog.\"",
+      "to": "pass",
+      "if": "sky() == 'fog'"
+     },
+     {
+      "text": "\"Fog.\"",
+      "to": "shot",
+      "if": "sky() != 'fog'"
+     },
+     {
+      "text": "\"Rain.\"",
+      "to": "pass",
+      "if": "sky() == 'rain'"
+     },
+     {
+      "text": "\"Rain.\"",
+      "to": "shot",
+      "if": "sky() != 'rain'"
+     },
+     {
+      "text": "\"Snow.\"",
+      "to": "pass",
+      "if": "sky() == 'snow'"
+     },
+     {
+      "text": "\"Snow.\"",
+      "to": "shot",
+      "if": "sky() != 'snow'"
+     },
+     {
+      "text": "\"Ash and dust.\"",
+      "to": "pass",
+      "if": "sky() == 'dust'"
+     },
+     {
+      "text": "\"Ash and dust.\"",
+      "to": "shot",
+      "if": "sky() != 'dust'"
+     },
+     {
+      "text": "[Say nothing, and walk backwards.]",
+      "to": "quiet"
+     },
+     {
+      "text": "[Attack it.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "start_combat('sued7')"
+      ]
+     }
+    ]
+   },
+   "again": {
+    "speaker": "SÜD 7",
+    "text": "\"REPEAT,\" it says, as if you had never been away. It has not put the cartridge back.",
+    "options": [
+     {
+      "text": "\"Clear.\"",
+      "to": "pass",
+      "if": "sky() == 'clear'"
+     },
+     {
+      "text": "\"Clear.\"",
+      "to": "shot",
+      "if": "sky() != 'clear'"
+     },
+     {
+      "text": "\"Overcast.\"",
+      "to": "pass",
+      "if": "sky() == 'overcast'"
+     },
+     {
+      "text": "\"Overcast.\"",
+      "to": "shot",
+      "if": "sky() != 'overcast'"
+     },
+     {
+      "text": "\"Fog.\"",
+      "to": "pass",
+      "if": "sky() == 'fog'"
+     },
+     {
+      "text": "\"Fog.\"",
+      "to": "shot",
+      "if": "sky() != 'fog'"
+     },
+     {
+      "text": "\"Rain.\"",
+      "to": "pass",
+      "if": "sky() == 'rain'"
+     },
+     {
+      "text": "\"Rain.\"",
+      "to": "shot",
+      "if": "sky() != 'rain'"
+     },
+     {
+      "text": "\"Snow.\"",
+      "to": "pass",
+      "if": "sky() == 'snow'"
+     },
+     {
+      "text": "\"Snow.\"",
+      "to": "shot",
+      "if": "sky() != 'snow'"
+     },
+     {
+      "text": "\"Ash and dust.\"",
+      "to": "pass",
+      "if": "sky() == 'dust'"
+     },
+     {
+      "text": "\"Ash and dust.\"",
+      "to": "shot",
+      "if": "sky() != 'dust'"
+     },
+     {
+      "text": "[Say nothing, and walk backwards.]",
+      "to": "quiet"
+     },
+     {
+      "text": "[Attack it.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "start_combat('sued7')"
+      ]
+     }
+    ]
+   },
+   "shot": {
+    "speaker": "SÜD 7",
+    "text": "There is a little pause. You will think later that there was something like regret in it. But it was probably only the tape.\n\n\"NEGATIVE.\"",
+    "options": [
+     {
+      "text": "[Get down!]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('ss_wrong', false)",
+       "start_combat('sued7')"
+      ]
+     }
+    ]
+   },
+   "pass": {
+    "speaker": "SÜD 7",
+    "text": "It stands quite still. Then both barrels go down, with a noise like somebody putting down two heavy suitcases.\n\n\"CORRECT. PASS, FRIEND.\"\n\nAnd a moment later, as if there were a little more on the tape and nobody had ever let it play to the end: \"THANK YOU. OUT.\"",
+    "do": [
+     "set_flag('ss_word_ok')",
+     "set_flag('ss_pass')",
+     "set_flag('ss_wrong', false)",
+     "xp(250)"
+    ],
+    "options": [
+     {
+      "text": "[Breathe.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "speaker": "SÜD 7",
+    "text": [
+     {
+      "if": "chance(33)",
+      "text": "\"SOUTH SEVEN. NOTHING TO REPORT.\""
+     },
+     {
+      "if": "chance(50)",
+      "text": "It has turned the hull so that you stand in its shade. That may be chance.\n\n\"SOUTH SEVEN. HOLDING.\""
+     },
+     "A bee is sitting on the left barrel. It moves the gun very slowly until the bee has the sun.\n\n\"SOUTH SEVEN.\""
+    ],
+    "options": [
+     {
+      "text": "What are your orders?",
+      "to": "orders"
+     },
+     {
+      "text": "How long have you been standing here?",
+      "to": "since"
+     },
+     {
+      "text": "The cars back there. Those were people.",
+      "to": "people"
+     },
+     {
+      "text": "Where is Sergeant Ammann?",
+      "to": "sergeant",
+      "if": "flag('ss_word_known')"
+     },
+     {
+      "text": "[Grease its joints, from the bottom to the top.]",
+      "to": "grease",
+      "if": "has_item('ss_grease_tin')"
+     },
+     {
+      "text": "[Grease its joints, with what is in Harke's tin.]",
+      "to": "sand",
+      "if": "has_item('ss_sand_tin')"
+     },
+     {
+      "text": "[There is a flap under the hull, with a red ring behind it. Pull the ring.]",
+      "to": "hatch",
+      "skill": [
+       "engineering",
+       60
+      ],
+      "fail": "hatch_no"
+     },
+     {
+      "text": "South Seven. You are relieved.",
+      "to": "relief"
+     },
+     {
+      "text": "[Step back.]",
+      "to": "end",
+      "any": true
+     },
+     {
+      "text": "[Attack it.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "start_combat('sued7')"
+      ]
+     }
+    ]
+   },
+   "orders": {
+    "speaker": "SÜD 7",
+    "text": "\"HOLD THE CROSSROADS. NOBODY PASSES UNTIL RELIEVED.\"\n\n\"Nobody?\"\n\n\"NOBODY WITHOUT THE WORD.\" A relay thinks about it. \"THE WORD IS ASKED TWICE. SO THAT IT IS FAIR.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "since": {
+    "speaker": "SÜD 7",
+    "text": "\"SINCE 11 OCTOBER 2073, 0600 HOURS. RELIEF AT 1800 HOURS.\"\n\n\"On which day?\"\n\n\"1800 HOURS,\" says the War Walker.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "people": {
+    "speaker": "SÜD 7",
+    "text": "It is quiet for so long that the grasshoppers begin again.\n\n\"VEHICLES: SIXTY-ONE. PERSONS: NOT COUNTED. THE WORD WAS ASKED. THE WORD WAS ASKED TWICE.\"\n\nAnd then something that is not on the tape. It has been put together out of pieces of other sentences, and the pieces don't quite fit. \"THIS POST. DID NOT. WANT.\" Click. \"REPORT.\"",
+    "options": [
+     {
+      "text": "It's clear. Go on.",
+      "to": "hub",
+      "if": "sky() == 'clear'"
+     },
+     {
+      "text": "[Tell it what the weather is like.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "sergeant": {
+    "speaker": "SÜD 7",
+    "text": "\"SERGEANT AMMANN IS ON WATCH.\" The head, if it is a head, goes down a little and looks at the ground between its feet. \"SERGEANT AMMANN WENT BELOW ON 4 MARCH 2101. HE HAS NOT REPORTED.\"",
+    "options": [
+     {
+      "text": "He's dead. He has been dead for a long time.",
+      "to": "sergeant2"
+     },
+     {
+      "text": "[Say nothing.]",
+      "to": "hub"
+     }
+    ]
+   },
+   "sergeant2": {
+    "speaker": "SÜD 7",
+    "text": "\"THEN HE IS EXCUSED,\" says the War Walker.\n\nIt does not take its eyes off the ground for eleven seconds. You count them. It is a good number, for it.",
+    "do": [
+     "set_flag('ss_told_sgt')",
+     "karma_add(1)"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "grease": {
+    "speaker": "SÜD 7",
+    "text": "It knows what the tin is. It lifts one foot, like a horse, and holds it there. Ankle, knee, hip; then the other one. The left knee has been waiting for four Sundays and lets you know.\n\nOn the inside of the thigh, where nobody would look, there are names, scratched in with a nail, each under the one before. KURT. ROLF. WILHELM. GRETE. MARTIN. Under it is room.\n\n\"THANK YOU. OUT.\"",
+    "do": [
+     "take('ss_grease_tin')",
+     "set_flag('ss_greased')",
+     "set_flag('ss_sand', false)",
+     "quest_advance('ss_sunday', 20)",
+     "karma_add(2)"
+    ],
+    "options": [
+     {
+      "text": "[Scratch your name under them.]",
+      "to": "named",
+      "once": true
+     },
+     {
+      "text": "[Wipe your hands.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "named": {
+    "speaker": "SÜD 7",
+    "text": "{name}. It is harder than it looks. The steel is very good.\n\nIt holds quite still for you, as one holds still at the doctor's.",
+    "do": [
+     "set_flag('ss_named')"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "sand": {
+    "speaker": "SÜD 7",
+    "text": "It knows what a tin is. It lifts one foot, like a horse, and holds it there for you.\n\nOne can hear it at once, if one knows what one is listening for. It is the sound of a tooth on a stone. It tries the foot, and puts it down, and picks up the other one.\n\n\"THANK YOU,\" says the War Walker.",
+    "do": [
+     "take('ss_sand_tin')",
+     "set_flag('ss_sand')",
+     "karma_add(-8)"
+    ],
+    "options": [
+     {
+      "text": "[Don't say anything.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hatch": {
+    "speaker": "SÜD 7",
+    "text": "You have your shoulder under its belly and your arm in up to the armpit. Two wires, a pin, and then the ring. RELEASE ONLY ON RELIEF, it says beside it.\n\n\"SOUTH SEVEN,\" it says above you. \"PLEASE. REPORT.\"",
+    "options": [
+     {
+      "text": "[Pull.]",
+      "to": "hatch2"
+     },
+     {
+      "text": "[Take your arm out again.]",
+      "to": "hub"
+     }
+    ]
+   },
+   "hatch2": {
+    "speaker": "SÜD 7",
+    "text": "It folds up slowly, from the top to the bottom, in the way in which it was built to be loaded onto a lorry. The feet last. It takes care not to stand on you.\n\nAfter that it is a large piece of iron in a meadow.",
+    "do": [
+     "set_flag('ss_off')",
+     "add_num('ss_day', day() - num('ss_day'))"
+    ],
+    "options": [
+     {
+      "text": "[Listen.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hatch_no": {
+    "speaker": "SÜD 7",
+    "text": "There are two wires before the ring, and you find the second one with your sleeve.\n\nIt steps back, so that it can see you better. \"TAMPERING,\" says the young man with the cold. He sounds really disappointed.",
+    "options": [
+     {
+      "text": "[Get down!]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "start_combat('sued7')"
+      ]
+     }
+    ]
+   },
+   "relief": {
+    "speaker": "SÜD 7",
+    "text": "Everything about it that has been moving a little stops moving.\n\n\"RELIEF. BY WHOM? IN WRITING, OR BY WORD OF AN OFFICER.\"",
+    "options": [
+     {
+      "text": "[Hold up the relief card from the duty officer's safe.]",
+      "to": "relieved",
+      "if": "has_item('ss_relief_card')"
+     },
+     {
+      "text": "[Hold up General Stahl's countersign.]",
+      "to": "relieved",
+      "if": "has_item('bs_countersign')"
+     },
+     {
+      "text": "General Stahl has been relieved. So is everybody under him.",
+      "to": "relieved",
+      "if": "flag('commander_relieved')"
+     },
+     {
+      "text": "Sergeant Ammann wrote it down: *if somebody comes who asks it how it is, then let it go.* So. How are you?",
+      "to": "how",
+      "if": "flag('ss_word_known')",
+      "skill": [
+       "persuasion",
+       45
+      ],
+      "fail": "relief_no"
+     },
+     {
+      "text": "There is no Southern Line any more. There isn't anybody left who could send somebody. I'm what came. You are relieved.",
+      "to": "relieved",
+      "skill": [
+       "persuasion",
+       70
+      ],
+      "fail": "relief_no"
+     },
+     {
+      "text": "Not yet, then.",
+      "to": "hub"
+     }
+    ]
+   },
+   "relief_no": {
+    "speaker": "SÜD 7",
+    "text": "\"NEGATIVE,\" it says, after it has thought about it for longer than you had expected. \"THAT IS AN OPINION.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "how": {
+    "speaker": "SÜD 7",
+    "text": "You hear the tape run. It runs forwards, and then back, and then forwards again. It is looking for something on it, and it is not there.\n\n\"LEFT KNEE,\" it says at last, in pieces. \"OTHERWISE. NOTHING. TO REPORT.\" And then: \"SINCE 11 OCTOBER 2073.\"",
+    "options": [
+     {
+      "text": "Then that's enough now.",
+      "to": "relieved",
+      "any": true
+     }
+    ]
+   },
+   "relieved": {
+    "speaker": "SÜD 7",
+    "text": "For a while nothing at all happens. Then small lamps go out on the hull, one after the other. You had taken them for rivets.\n\n\"RELIEVED. {hours} HOURS. NO LOSSES.\" A bolt as thick as your arm turns, and the left gun comes off, and it lays it down in the grass in front of you with the grip towards you, as one hands in a weapon.\n\nIt makes one step. It is the twelfth. It stands next to the plinth, in the grass, and looks at its foot.\n\n\"SOUTH SEVEN AWAITS ORDERS.\"",
+    "do": [
+     "only(has_item('ss_relief_card'), \"take('ss_relief_card')\")",
+     "set_flag('ss_relieved')",
+     "set_flag('ss_pass')",
+     "add_num('ss_day', day() - num('ss_day'))",
+     "karma_add(6)"
+    ],
+    "options": [
+     {
+      "text": "[Think about it. You are an officer now.]",
+      "to": "free",
+      "any": true
+     }
+    ]
+   },
+   "free": {
+    "speaker": "SÜD 7",
+    "text": [
+     {
+      "if": "not flag('ss_stay')",
+      "text": "\"SOUTH SEVEN AWAITS ORDERS.\"\n\nIt says it very straight. One has the feeling that it would like to be told something with an end to it."
+     },
+     {
+      "if": "sky() == 'fog'",
+      "text": "\"GOOD MORNING. FOG. VISIBILITY FORTY METRES. I HAVE PUT A LAMP ON.\""
+     },
+     "\"GOOD MORNING. NINE PERSONS PASSED. ONE WAVED.\""
+    ],
+    "options": [
+     {
+      "text": "Stay here, and let people through. Look after them.",
+      "to": "stay",
+      "if": "not flag('ss_stay')"
+     },
+     {
+      "text": "Go over to Theres. She can't walk all the way up here any more.",
+      "to": "theres",
+      "if": "not flag('dead_ss_theres')"
+     },
+     {
+      "text": "Go to Signal Box North and stand at my gate.",
+      "to": "gate",
+      "if": "home('own', 'sbn')"
+     },
+     {
+      "text": "You can switch yourself off now. It's over.",
+      "to": "off"
+     },
+     {
+      "text": "How's the knee?",
+      "to": "knee"
+     },
+     {
+      "text": "[Nod to it.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "knee": {
+    "speaker": "SÜD 7",
+    "text": "\"BETTER,\" says South Seven. It is a new word. It is quite careful with it.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "free",
+      "any": true
+     }
+    ]
+   },
+   "stay": {
+    "speaker": "SÜD 7",
+    "text": "\"HOLD THE CROSSROADS,\" it repeats. \"EVERYBODY PASSES.\"\n\nIt tries the sentence out a second time, more quietly. Then it goes back to the plinth. It walks straight across it, and not round.",
+    "do": [
+     "set_flag('ss_stay')",
+     "karma_add(2)"
+    ],
+    "options": [
+     {
+      "text": "[Leave it to its work.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "theres": {
+    "speaker": "SÜD 7",
+    "text": "\"OPERATOR ANSTETT,\" says South Seven. \"NOT SEEN FOR FOUR SUNDAYS.\" It has known that the whole time.\n\nIt walks beside you, along the path on which they have always come to it. At the white stones it stops, and waits, and you have to tell it: *go on.* The bees fly round it in an arc.\n\nTheres Anstett has stood up. She has one hand on the back of the bench and the other one flat on her apron. \"Well,\" she says. \"Look at the state of your feet.\"",
+    "options": [
+     {
+      "text": "[Leave the two of them alone.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('ss_theres_home')",
+       "xp(150)",
+       "karma_add(4)",
+       "goto_map('sued_seven', 'house')"
+      ]
+     }
+    ]
+   },
+   "gate": {
+    "speaker": "SÜD 7",
+    "text": "You draw it a map, in the gravel, with a stick. It looks at it for four seconds.\n\n\"GRID NORTH BY NORTH-WEST. NINETEEN HOURS ON FOOT. THERE IS A RIVER.\" Pause. \"THERE WILL BE A FORD.\"\n\nThen it goes. It crosses the white stones without looking down, and a flock of starlings goes up in front of it. It will be there before you.",
+    "options": [
+     {
+      "text": "[Watch until one can't see it any more.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "set_flag('ss_home')",
+       "xp(100)",
+       "pass_time(30)",
+       "goto_map('sued_seven', 'house')"
+      ]
+     }
+    ]
+   },
+   "off": {
+    "speaker": "SÜD 7",
+    "text": "\"CONFIRM,\" says South Seven. And then, before you have confirmed anything: \"THANK YOU.\"",
+    "options": [
+     {
+      "text": "Confirmed.",
+      "to": "off2"
+     },
+     {
+      "text": "No. Wait.",
+      "to": "free"
+     }
+    ]
+   },
+   "off2": {
+    "speaker": "SÜD 7",
+    "text": "It looks for a place. It takes the one where the grass is highest. It folds up slowly, from the top to the bottom, and the feet last.\n\nThere is one lamp left that you had not noticed. It burns for a while longer, as one leaves a light on in the hall.",
+    "do": [
+     "set_flag('ss_off')"
+    ],
+    "options": [
+     {
+      "text": "[Stay until it goes out.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "still": {
+    "speaker": "SÜD 7",
+    "text": [
+     {
+      "if": "chance(50)",
+      "text": "A large piece of iron in a meadow. Something has begun to build a nest in the left shoulder."
+     },
+     "You knock on the hull. It sounds full."
+    ],
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "ss_walker_calm": {
+  "name": "South Seven",
+  "portrait": "secbot",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "speaker": "SÜD 7",
+    "text": [
+     {
+      "if": "chance(34)",
+      "text": "\"GOOD MORNING. NOTHING TO REPORT.\" It seems to enjoy that there is nothing."
+     },
+     {
+      "if": "sky() == 'rain'",
+      "text": "\"RAIN,\" says South Seven. \"THERE IS ROOM UNDER THE HULL FOR TWO.\""
+     },
+     "It lifts a foot, looks where the cat is, and puts it down somewhere else.\n\n\"HOLDING.\""
+    ],
+    "options": [
+     {
+      "text": "What's the weather like?",
+      "to": "b"
+     },
+     {
+      "text": "How's the knee?",
+      "to": "c"
+     },
+     {
+      "text": "Carry on, South Seven.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "b": {
+    "speaker": "SÜD 7",
+    "text": [
+     {
+      "if": "sky() == 'clear'",
+      "text": "\"CLEAR,\" it says at once. \"CORRECT,\" it adds, a little later. It is a joke, and it is its first one."
+     },
+     {
+      "if": "sky() == 'overcast'",
+      "text": "\"OVERCAST. IT WILL HOLD.\""
+     },
+     {
+      "if": "sky() == 'fog'",
+      "text": "\"FOG.\" A long pause. \"PLEASE BE CAREFUL.\""
+     },
+     "\"WET ON TOP. DRY UNDERNEATH,\" says South Seven, and means itself."
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "a",
+      "any": true
+     }
+    ]
+   },
+   "c": {
+    "speaker": "SÜD 7",
+    "text": "\"GREASED ON SUNDAY. BETTER.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "a",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "ss_phone": {
+  "name": "Field Telephone",
+  "portrait": "radio",
+  "start": [
+   {
+    "if": "flag('ss_relieved') and not flag('ss_off') and not flag('dead_ww_walker')",
+    "to": "after"
+   },
+   {
+    "if": "(flag('dead_ww_walker') or flag('ss_off'))",
+    "to": "dead"
+   },
+   {
+    "if": "flag('ss_pass')",
+    "to": "friend"
+   },
+   {
+    "if": "flag('ss_phone_shut')",
+    "to": "shut2"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "You lift the receiver. It is warm from the sun. There is a crackle in it, and then somebody breathing. It is not somebody. It is a fan.\n\nOut in the meadow it has stopped walking and has turned its hull towards you.\n\n\"SOUTH SEVEN,\" says a young man with a cold, in your ear. \"REPORT.\"",
+    "options": [
+     {
+      "text": "\"Clear.\"",
+      "to": "ok",
+      "if": "sky() == 'clear'"
+     },
+     {
+      "text": "\"Clear.\"",
+      "to": "no",
+      "if": "sky() != 'clear'"
+     },
+     {
+      "text": "\"Overcast.\"",
+      "to": "ok",
+      "if": "sky() == 'overcast'"
+     },
+     {
+      "text": "\"Overcast.\"",
+      "to": "no",
+      "if": "sky() != 'overcast'"
+     },
+     {
+      "text": "\"Fog.\"",
+      "to": "ok",
+      "if": "sky() == 'fog'"
+     },
+     {
+      "text": "\"Fog.\"",
+      "to": "no",
+      "if": "sky() != 'fog'"
+     },
+     {
+      "text": "\"Rain.\"",
+      "to": "ok",
+      "if": "sky() == 'rain'"
+     },
+     {
+      "text": "\"Rain.\"",
+      "to": "no",
+      "if": "sky() != 'rain'"
+     },
+     {
+      "text": "\"Snow.\"",
+      "to": "ok",
+      "if": "sky() == 'snow'"
+     },
+     {
+      "text": "\"Snow.\"",
+      "to": "no",
+      "if": "sky() != 'snow'"
+     },
+     {
+      "text": "\"Ash and dust.\"",
+      "to": "ok",
+      "if": "sky() == 'dust'"
+     },
+     {
+      "text": "\"Ash and dust.\"",
+      "to": "no",
+      "if": "sky() != 'dust'"
+     },
+     {
+      "text": "[Hang up. Quickly.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "no": {
+    "text": "\"REPEAT,\" says the receiver. And from over there, a moment later and a good deal larger, you hear a cartridge snap in.",
+    "options": [
+     {
+      "text": "\"Clear.\"",
+      "to": "ok",
+      "if": "sky() == 'clear'"
+     },
+     {
+      "text": "\"Clear.\"",
+      "to": "shut",
+      "if": "sky() != 'clear'"
+     },
+     {
+      "text": "\"Overcast.\"",
+      "to": "ok",
+      "if": "sky() == 'overcast'"
+     },
+     {
+      "text": "\"Overcast.\"",
+      "to": "shut",
+      "if": "sky() != 'overcast'"
+     },
+     {
+      "text": "\"Fog.\"",
+      "to": "ok",
+      "if": "sky() == 'fog'"
+     },
+     {
+      "text": "\"Fog.\"",
+      "to": "shut",
+      "if": "sky() != 'fog'"
+     },
+     {
+      "text": "\"Rain.\"",
+      "to": "ok",
+      "if": "sky() == 'rain'"
+     },
+     {
+      "text": "\"Rain.\"",
+      "to": "shut",
+      "if": "sky() != 'rain'"
+     },
+     {
+      "text": "\"Snow.\"",
+      "to": "ok",
+      "if": "sky() == 'snow'"
+     },
+     {
+      "text": "\"Snow.\"",
+      "to": "shut",
+      "if": "sky() != 'snow'"
+     },
+     {
+      "text": "\"Ash and dust.\"",
+      "to": "ok",
+      "if": "sky() == 'dust'"
+     },
+     {
+      "text": "\"Ash and dust.\"",
+      "to": "shut",
+      "if": "sky() != 'dust'"
+     },
+     {
+      "text": "[Hang up.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "shut": {
+    "text": "\"NEGATIVE. THIS LINE IS CLOSED.\"\n\nClick. It is probably the politest thing that anybody has ever been told at this crossroads.",
+    "do": [
+     "set_flag('ss_phone_shut')"
+    ],
+    "options": [
+     {
+      "text": "[Hang up.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "shut2": {
+    "text": "Nothing. Not even the fan. It is offended, or it has a rule for that.",
+    "options": [
+     {
+      "text": "[Hang up.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "ok": {
+    "text": "\"CORRECT,\" says the receiver. \"PASS, FRIEND.\"\n\nOut there both barrels go down. One sees it first and hears it afterwards, like somebody putting down two heavy suitcases.\n\n\"THANK YOU. OUT.\"",
+    "do": [
+     "set_flag('ss_word_ok')",
+     "set_flag('ss_pass')",
+     "set_flag('ss_wrong', false)",
+     "xp(250)"
+    ],
+    "options": [
+     {
+      "text": "[Hang up, and look at the white stones.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "friend": {
+    "text": "\"SOUTH SEVEN. NOTHING TO REPORT. PASS, FRIEND.\"",
+    "options": [
+     {
+      "text": "[Hang up.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after": {
+    "text": "It rings for a while. Then there is a click.\n\n\"SOUTH SEVEN. THIS IS A FREE LINE.\" One hears that it is thinking about what one says next. \"HOW. IS. THE WEATHER?\"",
+    "options": [
+     {
+      "text": "[Tell it.]",
+      "to": "after2",
+      "any": true
+     },
+     {
+      "text": "[Hang up.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "after2": {
+    "text": "\"THANK YOU,\" says South Seven. It stands two hundred metres away from you, in the same weather, and looks up.",
+    "options": [
+     {
+      "text": "[Hang up.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "dead": {
+    "text": "You hear the sea in it. It is only your own blood, of course.",
+    "options": [
+     {
+      "text": "[Hang up.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "ss_theres": {
+  "name": "Theres Anstett",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "flag('dead_ww_walker') and not flag('ss_t_dead')",
+    "to": "dead"
+   },
+   {
+    "if": "flag('dead_ww_walker')",
+    "to": "dead2"
+   },
+   {
+    "if": "flag('ss_theres_home')",
+    "to": "home"
+   },
+   {
+    "if": "flag('ss_off') and not flag('ss_t_off')",
+    "to": "off"
+   },
+   {
+    "if": "flag('ss_off')",
+    "to": "off2"
+   },
+   {
+    "if": "flag('ss_relieved') and not flag('ss_t_rel')",
+    "to": "rel"
+   },
+   {
+    "if": "flag('ss_relieved')",
+    "to": "rel2"
+   },
+   {
+    "if": "quest('ss_sunday') == 20",
+    "to": "served"
+   },
+   {
+    "if": "flag('ss_met_theres')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Sit down. On the left, the wood's used to it.\" She doesn't take her eyes off the meadow. \"You've stopped in front of the white ones. Good. Most people look at the tanks first and then at their feet, and then it's too late for the feet.\"\n\nOut there something is walking in a circle. Eleven steps, a pause. Eleven steps.\n\n\"Anstett,\" says the old woman. \"We're the ones who oil it.\"",
+    "do": [
+     "set_flag('ss_met_theres')"
+    ],
+    "options": [
+     {
+      "text": "What *is* that?",
+      "to": "what"
+     },
+     {
+      "text": "You *oil* it?",
+      "to": "oil"
+     },
+     {
+      "text": "Who painted the stones?",
+      "to": "stones"
+     },
+     {
+      "text": "I'll stay on this side.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "chance(33)",
+      "text": "\"Eleven, and a pause,\" says Theres Anstett. \"You see? It's in no hurry.\""
+     },
+     {
+      "if": "chance(50)",
+      "text": "\"My grandmother used to say: others have the sea.\" She nods at the meadow. \"We've got that.\""
+     },
+     "\"Listen. The left one. Like a door in a house where somebody's been ill.\""
+    ],
+    "options": [
+     {
+      "text": "What is that out there?",
+      "to": "what"
+     },
+     {
+      "text": "You oil it?",
+      "to": "oil"
+     },
+     {
+      "text": "How does one get past it?",
+      "to": "past"
+     },
+     {
+      "text": "The men with the cart say it's eleven tonnes of steel.",
+      "to": "harke"
+     },
+     {
+      "text": "I could do it for you, on Sunday.",
+      "to": "serve",
+      "if": "quest('ss_sunday') == 0"
+     },
+     {
+      "text": "What do I do again?",
+      "to": "serve2",
+      "if": "quest('ss_sunday') == 10"
+     },
+     {
+      "text": "I've read the book under the crossroads. It's the weather. The weather *is* the word.",
+      "to": "word",
+      "if": "flag('ss_word_known') and not flag('ss_told_theres')"
+     },
+     {
+      "text": "What would you want to happen to it?",
+      "to": "want",
+      "if": "flag('ss_told_theres') or quest_done('ss_sunday')"
+     },
+     {
+      "text": "I'll let you listen.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "what": {
+    "text": "\"South Seven. There were twelve of them once, along the whole line. My grandfather sat in the hole underneath, in seventy-three, with four others. They were twenty. Somebody rang up and told them: nobody gets across. And after that nobody rang up any more.\"\n\nShe smooths her apron. \"It doesn't *mean* it. It's been told. That's a great difference, and it's no help at all.\"",
+    "options": [
+     {
+      "text": "And the cars?",
+      "to": "cars"
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "cars": {
+    "text": "\"The first weeks. They came out of the cities, and it's a good road. Grandfather heard it from below. He says one could hear it ask.\"\n\nShe looks at her hands. \"They went up at night and put signs there. On the fourth night they painted the stones. It's the only thing in my family that anybody ever finished.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "stones": {
+    "text": "\"Every spring, from this side. Forty-four. My grandfather started, because signs burn and people can't read, and everybody understands *a line*.\" She thinks. \"Nobody's ever painted the back of them. I'd like to see that once. What they look like from behind.\"",
+    "options": [
+     {
+      "text": "What is that out there?",
+      "to": "what"
+     },
+     {
+      "text": "You *oil* it?",
+      "to": "oil"
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "oil": {
+    "text": "\"Every Sunday, from ten to half past. Ankle, knee, hip, and the other side. If it seizes up it doesn't stop, you know. It only stops *walking*.\" She lets that stand for a moment. \"Then it can't come over and ask any more. Then it just shoots from where it is.\"\n\n\"Six of us did it. I've done it for fifty years. My sister for twelve. My son...\" She brushes something off her skirt that isn't there. \"My son for nine.\"",
+    "options": [
+     {
+      "text": "What happened to your son?",
+      "to": "martin"
+     },
+     {
+      "text": "And it lets you?",
+      "to": "past"
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "martin": {
+    "text": "\"Fog,\" says Theres Anstett. \"Eight years ago. He had the armband on, and the tin in his hand, and he'd done it four hundred times.\"\n\n\"I've thought about it every Sunday. He did *nothing* wrong.\" It isn't a complaint. It is a sum that doesn't come out.",
+    "do": [
+     "set_flag('ss_martin')"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "past": {
+    "text": "\"With the armband. It knows the yellow. It doesn't shoot at the yellow, it waits until the yellow stands in front of it. Then it asks, and one answers, and it says thank you.\"\n\n\"It asks what?\"\n\n\"Well. What one asks.\" She seems to find the question a bit odd. \"*Report.* And then one tells it what it's like out. One's polite. It can't look up, it's got no neck.\"",
+    "options": [
+     {
+      "text": "And without the armband?",
+      "to": "without"
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "without": {
+    "text": "\"At night, on your stomach, if you've nothing to lose. Or you ring it up first.\" She points with her chin at the box on the post. \"My grandfather put that in so he could say he'd be late for dinner. It doesn't like it if one rings off.\"\n\n\"And there's a lid behind it, for the drain. That's not for you. That's not for *Korbin* either. He thinks I don't know.\"",
+    "do": [
+     "set_flag('ss_knows_drain')"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "harke": {
+    "text": "\"Herr Harke is a very polite man. He's offered me a tenth. I asked, a tenth of what, and he said, of the peace and quiet.\" She snorts. \"He's been there three weeks. There were four of them. The fourth one wanted to see whether it's true.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "serve": {
+    "text": "For the first time she looks at you and not at the meadow. She does it thoroughly.\n\n\"It's the hip. Four Sundays. I've got as far as the stones. Korbin would, he's been on at me about it since he could walk, and I say no, and he thinks I don't trust *him*.\"\n\nShe goes into the house. It takes a while. She comes back with a tin, and a strip of yellow cloth that has been mended so often that it's mostly mending.\n\n\"Ankle, knee, hip. From the bottom to the top. And don't *lie* to it. My grandmother always said that. Not even to be nice.\"",
+    "options": [
+     {
+      "text": "I won't.",
+      "to": "end",
+      "do": [
+       "quest_set('ss_sunday', 10)",
+       "give('ss_grease_tin')",
+       "give('ss_armband')"
+      ]
+     },
+     {
+      "text": "I've thought better of it.",
+      "to": "hub"
+     }
+    ]
+   },
+   "serve2": {
+    "text": "\"You put on the yellow. You go up to it, along the trodden path, and you don't run. It asks, and you tell it what it's like out, and you wait for the thank you. *Then* the tin. Ankle, knee, hip.\" She holds up a finger. \"And the truth. Always.\"",
+    "options": [
+     {
+      "text": "And if I've lost the tin?",
+      "to": "tin",
+      "if": "not has_item('ss_grease_tin') and not flag('ss_greased')"
+     },
+     {
+      "text": "Right.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "tin": {
+    "text": "\"One's got a second tin,\" says Theres Anstett, \"when one's had a son.\"",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('ss_grease_tin')",
+       "only(not has_item('ss_armband'), \"give('ss_armband')\")"
+      ]
+     }
+    ]
+   },
+   "served": {
+    "text": "She has heard it. She has been sitting there the whole time with her head on one side.\n\n\"The left one,\" she says. \"It's stopped.\" She gets out a handkerchief, and looks at it, and puts it away again unused. \"Fifty years I've been saying that it's only a machine. And then it doesn't squeak, and one...\"\n\nShe pushes a jar across the bench to you. \"Keep the yellow. You might be passing on a Sunday.\"",
+    "options": [
+     {
+      "text": "There are names in there. On the inside of the leg.",
+      "to": "names"
+     },
+     {
+      "text": "[Take the honey.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('ss_sunday', 100)",
+       "give('gw_honey', 2)"
+      ]
+     }
+    ]
+   },
+   "names": {
+    "text": "\"Yes. Mine's on the other leg.\" She is a little embarrassed. \"I was *six*. I thought it was a horse.\"",
+    "options": [
+     {
+      "text": "[Take the honey.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "quest_set('ss_sunday', 100)",
+       "give('gw_honey', 2)"
+      ]
+     }
+    ]
+   },
+   "word": {
+    "text": "She's quiet for so long that the bees get loud.\n\n\"The weather,\" she says. \"*Always tell it the truth,* my grandmother said. She said that about everything, so nobody noticed.\"\n\nAnd then: \"It was Korbin's birthday. His seventh. Martin had promised him sun. And it was fog, one couldn't see one's own shoes, and the boy was standing here by the fence. And he walks up to it, and it says *report*, and he calls out...\" She has to begin again. \"He'll have called it out *loudly*. So that the boy could hear it.\"",
+    "do": [
+     "set_flag('ss_told_theres')",
+     "xp(120)",
+     "karma_add(2)",
+     "quest_advance('ss_watch', 30)"
+    ],
+    "options": [
+     {
+      "text": "It asked him twice.",
+      "to": "word2"
+     },
+     {
+      "text": "[Stay sitting with her.]",
+      "to": "word3"
+     }
+    ]
+   },
+   "word2": {
+    "text": "\"It always asks twice,\" says Theres Anstett. \"And he'll have laughed.\"\n\nThe bench is worn on the left side only. You see now that it was never one person who sat there.",
+    "options": [
+     {
+      "text": "[Stay sitting with her.]",
+      "to": "word3",
+      "any": true
+     }
+    ]
+   },
+   "word3": {
+    "text": "Eleven steps, a pause.\n\n\"So it didn't do anything wrong either,\" she says after a good while. You can hear that the sum has come out. It doesn't make it smaller. But it comes out.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "want": {
+    "text": "\"That somebody tells it.\" She doesn't have to think about it. \"*You can stop now.* Somebody must be allowed to. Somebody with a stamp, or whatever it needs. It's been waiting for six in the evening since seventy-three.\"\n\nShe puts her hands in her lap, one on top of the other, like tools. \"Nobody's ever told me, either.\"",
+    "options": [
+     {
+      "text": "Then I'm telling you.",
+      "to": "want2"
+     },
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "want2": {
+    "text": "\"You're a nice person,\" says Theres Anstett. \"First *it*.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "dead": {
+    "text": "\"It was very loud,\" says Theres Anstett. \"And then it wasn't.\"\n\nShe has the tin on her lap. \"It's Sunday on Sunday. I've been sitting here working out what one does then, from ten to half past.\" She doesn't look at you. She isn't angry. It would be easier if she were.\n\n\"It had to be, I suppose. Everybody says so. You'll have had your reasons, and there are people who can go across now.\" She unscrews the lid, and screws it on again. \"Did it ask you?\"",
+    "do": [
+     "set_flag('ss_t_dead')",
+     "quest_advance('ss_sunday', 110)"
+    ],
+    "options": [
+     {
+      "text": "Twice.",
+      "to": "dead3"
+     },
+     {
+      "text": "[Say nothing.]",
+      "to": "dead3"
+     }
+    ]
+   },
+   "dead3": {
+    "text": "\"Yes,\" says the old woman. \"It was always very fair.\"",
+    "options": [
+     {
+      "text": "[Leave her.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "dead2": {
+    "text": [
+     {
+      "if": "chance(50)",
+      "text": "\"They cut from seven in the morning,\" says Theres Anstett. \"One gets used to it. One gets used to everything, that's the trouble.\""
+     },
+     "She has moved to the right-hand side of the bench. From there one sees the road."
+    ],
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "off": {
+    "text": "\"It's lain down,\" says Theres Anstett. \"I saw it. I thought, now it's got something. And then I thought, no. Now it's *finished*.\"\n\nShe blows her nose. \"Will they cut it up?\"\n\n\"Probably.\"\n\n\"Then somebody ought to go over with a tin once more, before they do. Just so that it's clean.\" She stands up, hip or no hip. It takes her most of the afternoon.",
+    "do": [
+     "set_flag('ss_t_off')",
+     "quest_advance('ss_sunday', 110)"
+    ],
+    "options": [
+     {
+      "text": "[Carry the tin for her.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "off2": {
+    "text": [
+     {
+      "if": "chance(50)",
+      "text": "\"I still get up at six for it,\" says Theres. \"Then I'm up, and it isn't, and I make coffee for one.\""
+     },
+     "\"Quiet, isn't it?\" she says. \"I can't say that I like it. I can't say that I don't.\""
+    ],
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "rel": {
+    "text": "She has got up. She is holding on to the fence with both hands.\n\n\"It walked on the *grass*,\" says Theres Anstett. \"Twelve steps. I counted it twice.\" The tears run down her face, and she takes no notice of them at all, as one takes no notice of rain when there's something to see. \"What did you *say* to it?\"",
+    "do": [
+     "set_flag('ss_t_rel')",
+     "quest_advance('ss_sunday', 105)"
+    ],
+    "options": [
+     {
+      "text": "That it's enough now.",
+      "to": "rel3"
+     },
+     {
+      "text": "It was what the sergeant wanted.",
+      "to": "rel3"
+     }
+    ]
+   },
+   "rel3": {
+    "text": "\"Yes,\" she says. \"That's how one says it.\"\n\nShe lets go of the fence, one hand after the other, and looks round as if somebody had put the house there overnight. \"What does one do on a *Sunday?*\"",
+    "options": [
+     {
+      "text": "[Leave her to find out.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "rel2": {
+    "text": [
+     {
+      "if": "chance(50)",
+      "text": "\"A woman has come who sells *soup*,\" says Theres. \"On the crossroads. I had a plate. I sat with my back to it. Me!\""
+     },
+     "\"I've seen them from behind,\" says Theres Anstett. \"The stones. They're quite ordinary.\""
+    ],
+    "options": [
+     {
+      "text": "It could come to you, you know. You'd only have to ask it.",
+      "to": "rel4",
+      "if": "not flag('ss_off') and not flag('ss_home')"
+     },
+     {
+      "text": "I'm glad.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "rel4": {
+    "text": "\"Oh no,\" she says. \"One can't just... it's got things to *do*.\" And after a moment, to the meadow: \"There'd be room by the hives.\"",
+    "options": [
+     {
+      "text": "I'll ask it.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "home": {
+    "text": [
+     {
+      "if": "chance(33)",
+      "text": "\"It stands by the hives at night,\" says Theres. \"They've started to build in the left shoulder. It won't let anybody take it out.\""
+     },
+     {
+      "if": "chance(50)",
+      "text": "\"It asks me every morning what it's like out, and I tell it, and it says *correct*. I've got a *relationship*. At eighty-one.\""
+     },
+     "\"Korbin is teaching it to fetch the washing in. It does it with two fingers it hasn't got.\""
+    ],
+    "options": [
+     {
+      "text": "Good morning, Theres.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "ss_korbin": {
+  "name": "Korbin Anstett",
+  "portrait": "",
+  "start": [
+   {
+    "if": "flag('dead_ww_walker')",
+    "to": "dead"
+   },
+   {
+    "if": "flag('ss_theres_home')",
+    "to": "home"
+   },
+   {
+    "if": "flag('ss_off')",
+    "to": "off"
+   },
+   {
+    "if": "flag('ss_relieved')",
+    "to": "rel"
+   },
+   {
+    "if": "flag('ss_word_known') and not flag('ss_told_korbin')",
+    "to": "word"
+   },
+   {
+    "if": "flag('ss_met_korbin')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "He turns the sheet of paper over before you can see it. Then he sees that you've seen it, and turns it back.\n\nIt's good. Every bolt is where it belongs, and there are arrows. Where the back would be there is a large question mark.\n\n\"Are you going over?\" he says. \"You look like somebody who's going over.\"",
+    "do": [
+     "set_flag('ss_met_korbin')"
+    ],
+    "options": [
+     {
+      "text": "What's the question mark?",
+      "to": "mark"
+     },
+     {
+      "text": "What do you want to know about it?",
+      "to": "why"
+     },
+     {
+      "text": "I'm only looking.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "chance(50)",
+      "text": "\"Seven seconds for the whole circle if it's in a hurry,\" says Korbin. \"It's never in a hurry.\""
+     },
+     "\"I'd take the *tin*,\" says Korbin, rather too loudly, in the direction of the bench. \"If anybody *let* me.\""
+    ],
+    "options": [
+     {
+      "text": "What do you want to know about it?",
+      "to": "why",
+      "if": "quest('ss_watch') == 0"
+     },
+     {
+      "text": "Where's the lid again?",
+      "to": "lid",
+      "if": "quest('ss_watch') == 10"
+     },
+     {
+      "text": "Has it got a weak point?",
+      "to": "weak"
+     },
+     {
+      "text": "And the men with the cart?",
+      "to": "harke"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "mark": {
+    "text": "\"The back. Nobody's ever seen the back. It always turns.\" He draws on the question mark and makes it a bit fatter. \"*She* has. She says: it's got a back like everybody else.\"",
+    "options": [
+     {
+      "text": "What do you want to know about it?",
+      "to": "why"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "why": {
+    "text": "\"Why it shot my dad.\"\n\nHe says it quite normally. He has practised.\n\n\"Not *because it's a gun*. Everybody says that. It let him up to it four hundred times. Something was different, and nobody knows what, and Gran says *fog*, as if fog could do anything.\" He lowers his voice. \"But the ones who were underneath, they must have known. They wrote everything down. There's a book. Gran's grandfather always talked about a *book*. And there's a lid behind the telephone, and under the lid there's a pipe, and the pipe goes there.\"",
+    "options": [
+     {
+      "text": "And why haven't you gone?",
+      "to": "notgone"
+     },
+     {
+      "text": "I'll look for the book.",
+      "to": "quest"
+     }
+    ]
+   },
+   "notgone": {
+    "text": "\"It's not *forbidden*,\" says Korbin. \"It's worse. She'd sit there on the bench, and she wouldn't say anything.\"",
+    "options": [
+     {
+      "text": "I'll look for the book.",
+      "to": "quest"
+     },
+     {
+      "text": "Listen to your grandmother.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "quest": {
+    "text": "\"Really?\" He rummages in his pocket and gives you something. It's a crowbar that has been sawn down to fit under a jacket. \"For the lid. It's only stuck *once*. I've had it up by a hand.\"\n\n\"And there's something living in the pipe. It doesn't come up. I think it's afraid of it as well.\"",
+    "options": [
+     {
+      "text": "[Take it.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "only(quest('ss_watch') == 0, \"quest_set('ss_watch', 10)\")",
+       "give('crowbar')",
+       "set_flag('ss_knows_drain')"
+      ]
+     }
+    ]
+   },
+   "lid": {
+    "text": "\"Behind the telephone and then to the south, in the grass. It says ROAD DRAINAGE. It's *on this side*. Just.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "weak": {
+    "text": "He looks at you, and then at what you've got on your belt, and one sees him think about it honestly.\n\n\"The right knee has a seal that Gran has to do twice. And it doesn't carry its ammunition with it, not all of it. It comes up out of the ground, on a hoist. And it gets its power from the plate it walks round. That's why it's always *that* circle.\" He rubs something out that was right. \"I'd have liked to ask it, first.\"",
+    "do": [
+     "set_flag('ss_weak_known')"
+    ],
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "harke": {
+    "text": "\"He's shown me how a cutting torch works. He's all right.\" He thinks. \"He asked me where I'd start cutting.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "word": {
+    "text": "\"Did you find it? The book? Was it *there?*\"",
+    "options": [
+     {
+      "text": "It's a password. It asks for the word, and the word is whatever the weather is.",
+      "to": "word2"
+     },
+     {
+      "text": "Later. Talk to your grandmother first.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "word2": {
+    "text": "\"A pass...\" You can watch it go in. He looks up at the sky first, and then at the fence, at a certain place by the fence.\n\n\"He said *sunshine*,\" says Korbin. \"He shouted it. *Sunshine, Korbin!* And it was fog.\"\n\nHe sits down in the grass. \"It asked him. It asked him again, I heard it. And he laughed, and shouted it again. Because he thought...\"\n\n\"Because he was talking to you,\" you say, \"and not to it.\"",
+    "do": [
+     "set_flag('ss_told_korbin')",
+     "xp(120)",
+     "karma_add(2)",
+     "quest_advance('ss_watch', 30)"
+    ],
+    "options": [
+     {
+      "text": "It wasn't your fault.",
+      "to": "word3"
+     },
+     {
+      "text": "[Sit down next to him.]",
+      "to": "word3"
+     }
+    ]
+   },
+   "word3": {
+    "text": "\"No,\" he says after a while. \"I know. It wasn't *anybody's*. That's what's so...\" He tears out a bit of grass and looks at the root. \"Somebody ought to tell it. That it can stop. Is there anything about that in the book?\"",
+    "options": [
+     {
+      "text": "There's a card. It's in the safe down there.",
+      "to": "word4"
+     },
+     {
+      "text": "I'll see.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "word4": {
+    "text": "\"Then *do* it,\" says Korbin.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "rel": {
+    "text": [
+     {
+      "if": "chance(50)",
+      "text": "\"It let me look at the back!\" He holds the drawing under your nose. The question mark has gone. \"There's a *hook* on it. For a lunch box. They built a hook for a lunch box onto it!\""
+     },
+     "\"It calls me OPERATOR. Gran is OPERATOR as well. I asked how it tells us apart, and it said: BY THE WEATHER.\" He shakes his head. \"I think it's got a sense of humour. It's just very *slow*.\""
+    ],
+    "options": [
+     {
+      "text": "Would you look after it?",
+      "to": "rel2",
+      "once": true
+     },
+     {
+      "text": "Keep drawing.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "rel2": {
+    "text": "\"Every Sunday,\" says Korbin. \"Ten to half past.\" He looks over at the bench, and somebody there nods.",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "home": {
+    "text": [
+     {
+      "if": "chance(50)",
+      "text": "\"It's got a *basket* now. Gran says a house has flowers.\""
+     },
+     "\"I'm building it a second left arm. Not a gun. I thought... a hand, maybe.\""
+    ],
+    "options": [
+     {
+      "text": "Do that.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "off": {
+    "text": [
+     {
+      "if": "chance(50)",
+      "text": "\"I looked at the back,\" says Korbin. \"It's got a back like everybody else.\""
+     },
+     "He has started a new sheet. There is only the meadow on it."
+    ],
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "dead": {
+    "text": [
+     {
+      "if": "flag('ss_told_korbin')",
+      "text": "\"You *knew*,\" says Korbin. \"You knew what one has to say to it. You told *me*.\" He folds up the drawing, very small."
+     },
+     "\"Everybody says thank you to you,\" says Korbin. \"I'll say it as well, then. Thank you.\" He doesn't get up."
+    ],
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "ss_harke": {
+  "name": "Gernot Harke",
+  "portrait": "m_merchant",
+  "start": [
+   {
+    "if": "quest_done('ss_iron')",
+    "to": "done"
+   },
+   {
+    "if": "quest('ss_iron') == 10 and (flag('dead_ww_walker') or flag('ss_off') and not flag('ss_relieved'))",
+    "to": "pay"
+   },
+   {
+    "if": "quest('ss_iron') == 10 and flag('ss_relieved')",
+    "to": "tanks"
+   },
+   {
+    "if": "flag('dead_ww_walker') or flag('ss_off') and not flag('ss_relieved')",
+    "to": "free"
+   },
+   {
+    "if": "flag('ss_relieved')",
+    "to": "late"
+   },
+   {
+    "if": "flag('ss_met_harke')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "He is sitting on a crate with a pair of field glasses and a notebook, like a man at the opera.\n\n\"Eleven tonnes,\" he says, without putting down the glasses. \"Chrome-moly, and not a speck of rust on it, because that family *greases* it. And behind that forty tanks at fifty-two tonnes. That's two thousand tonnes of the best steel in the south, and it lies in a meadow and has *flowers* in it.\"\n\n\"Harke. Scrap, dismantling, clearances. Have you got a minute? It's got time as well.\"",
+    "do": [
+     "set_flag('ss_met_harke')"
+    ],
+    "options": [
+     {
+      "text": "You want to cut *that* up?",
+      "to": "cut"
+     },
+     {
+      "text": "There used to be four of you?",
+      "to": "four"
+     },
+     {
+      "text": "No.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "chance(50)",
+      "text": "\"It's turned to the left again,\" says Harke, and makes a stroke. \"It always turns to the left when the wind's from the west. I've got no idea why. But it's in the book now.\""
+     },
+     "\"Well? Have you thought about it? Eleven tonnes, and a clean conscience: it's a *machine*.\""
+    ],
+    "options": [
+     {
+      "text": "What are you paying?",
+      "to": "offer",
+      "if": "quest('ss_iron') == 0"
+     },
+     {
+      "text": "What do you know about it?",
+      "to": "know"
+     },
+     {
+      "text": "There used to be four of you?",
+      "to": "four"
+     },
+     {
+      "text": "About your tin...",
+      "to": "tin",
+      "if": "quest('ss_iron') == 10 and not flag('ss_sand') and not has_item('ss_sand_tin')"
+     },
+     {
+      "text": "Later.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "cut": {
+    "text": "\"Not while it's walking. I'm in dismantling, not in suicide.\" He puts the glasses down. \"It has to stop first. Dead, switched off, I don't mind which. Then I make ploughs out of it. I mean that. There's a village over there that ploughs with a *bedstead*.\"",
+    "options": [
+     {
+      "text": "What are you paying?",
+      "to": "offer"
+     },
+     {
+      "text": "What do you know about it?",
+      "to": "know"
+     },
+     {
+      "text": "I'll think about it.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "four": {
+    "text": "\"Pelle,\" says Harke. \"He said that it was all talk, and that the thing ran out of ammunition in '74.\" He nods in the direction of the stones. \"His boot's still there. The left one. We don't look at it.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "know": {
+    "text": "He opens the notebook. It is full, in very small writing.\n\n\"It opens up at twenty-four paces, give or take. Before that it warns you. Thermal eye, so it sees you at night as well, unless you're really good. Electricity doesn't agree with it. And there's an iron hatch in the ground, in the middle, where its belts come up.\" He turns a page. \"Most days at noon it stands still for a moment, and I thought, there, that's when it reloads. But it's *bees*. It waits for the bees.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "offer": {
+    "text": "\"Four hundred, in coin, on the day it stops. And you can have the gun that comes off it, I don't touch guns.\"\n\nHe looks over at the house, and then not at the house any more, and takes a tin out of the crate. It looks just like the other one.\n\n\"If you should happen to get friendly with the old lady. It's grease. There's just a bit of sand in it. It won't feel anything. It's...\" \"A machine,\" you say. \"Exactly,\" says Harke, and is glad that somebody has said it.",
+    "options": [
+     {
+      "text": "Four hundred. And give me the tin.",
+      "to": "end",
+      "do": [
+       "quest_set('ss_iron', 10)",
+       "give('ss_sand_tin')"
+      ]
+     },
+     {
+      "text": "Four hundred. Keep your tin.",
+      "to": "end",
+      "do": [
+       "quest_set('ss_iron', 10)"
+      ]
+     },
+     {
+      "text": "Not for me.",
+      "to": "hub"
+     }
+    ]
+   },
+   "tin": {
+    "text": "\"Ah. So now you do want it.\" He doesn't sound all that happy about it.",
+    "options": [
+     {
+      "text": "[Take the tin.]",
+      "to": "end",
+      "do": [
+       "give('ss_sand_tin')"
+      ]
+     },
+     {
+      "text": "No. I wanted to hear you say it.",
+      "to": "hub"
+     }
+    ]
+   },
+   "pay": {
+    "text": "He has taken off his cap.\n\n\"I was sure that it'd be a good day,\" says Harke. \"And it *is* a good day.\" He counts out four hundred, and he counts slowly. \"Have you ever seen how clean it is under the hull? Not one drop that doesn't belong there. A hundred and twenty-four years. I've had apprentices who couldn't keep a *shelf* like that.\"\n\n\"Right,\" he says to the others. \"Start with number 114. We'll do that one last.\"",
+    "options": [
+     {
+      "text": "[Take the money.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('coin', 400)",
+       "quest_set('ss_iron', 100)"
+      ]
+     }
+    ]
+   },
+   "tanks": {
+    "text": "\"It came past,\" says Harke. \"On patrol. It stopped here, and it asked me what the weather's like. *Me.*\" He takes the pencil from behind his left ear, looks at it, and puts it behind the right one, where there already is one.\n\n\"I can't do it. It isn't the money. I'd be standing there with the torch, and it'd hold its foot out.\" Then his eyes wander over the meadow, and one can see the businessman come home. \"But the tanks don't say anything. Forty of them. That's enough for every plough between here and Immenhof, for a lifetime. Here: a hundred and fifty. You've cleared the site, if one wants to look at it like that.\"",
+    "options": [
+     {
+      "text": "[Take the money.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('coin', 150)",
+       "quest_set('ss_iron', 110)"
+      ]
+     }
+    ]
+   },
+   "free": {
+    "text": "\"And nobody even had to pay you!\" Harke shakes your hand for rather too long. \"We start tomorrow. If you need steel, or if you ever need a plough, I owe you one. I mean it. I've written it down.\"",
+    "options": [
+     {
+      "text": "[Shake his hand.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "only(not flag('ss_harke_thanks'), \"give('steel_plate', 3)\")",
+       "set_flag('ss_harke_thanks')"
+      ]
+     }
+    ]
+   },
+   "late": {
+    "text": "\"Did you know that it says *good morning?*\" says Harke. \"I've been watching that thing for three weeks, and I've got *sixty pages*, and not once did it occur to me to say good morning.\"",
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "done": {
+    "text": [
+     {
+      "if": "chance(50)",
+      "text": "\"Ploughs,\" says Harke. \"Eleven already. You should see them in Immenhof. They *stroke* them.\""
+     },
+     "\"Two thousand tonnes. And the poppies always come back. I've told the lads: cut round the poppies.\""
+    ],
+    "options": [
+     {
+      "text": "Good business.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "ss_scrapper": {
+  "name": "Scrapper",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "if": "(flag('dead_ww_walker') or flag('ss_off')) or flag('ss_relieved')",
+    "to": "b"
+   },
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": [
+     {
+      "if": "chance(33)",
+      "text": "\"The boss says: patience,\" says the man. \"The boss has got the glasses. I've got the patience.\""
+     },
+     {
+      "if": "chance(50)",
+      "text": "\"You know what's the worst? One gets to *like* it. Every evening at eight it looks at the sunset. Well. It faces west.\""
+     },
+     "\"Pelle owed me six tokens,\" says the man, and looks at the boot behind the stones."
+    ],
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "b": {
+    "text": [
+     {
+      "if": "chance(50)",
+      "text": "\"I walked across,\" says the man. \"Just like that. There and back. My knees were *hopping*.\""
+     },
+     "\"We've buried the boot,\" he says. \"With six tokens in it.\""
+    ],
+    "options": [
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "ss_cook": {
+  "name": "Ludmilla",
+  "portrait": "f_merchant",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": [
+     {
+      "if": "chance(33)",
+      "text": "\"Turnip, barley, and a bone that has seen better days! Mornings he stands on that side, so I've got shade, and in the afternoon he goes round. I haven't told him to.\""
+     },
+     {
+      "if": "chance(50)",
+      "text": "\"Four roads! Do you know what it means, *four roads?* Everybody who wants to go anywhere comes past my pot!\""
+     },
+     "\"Somebody tried it without paying yesterday. He didn't do anything. He only *turned round*. The fellow's paid for the whole week.\""
+    ],
+    "options": [
+     {
+      "text": "What have you got?",
+      "to": "end",
+      "do": [
+       "barter('ss_cook')"
+      ]
+     },
+     {
+      "text": "It smells good.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "ss_traveller": {
+  "name": "Traveller",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": [
+     {
+      "if": "chance(33)",
+      "text": "\"My mother went round by the river all her life. Four days. She'd have liked to see that.\""
+     },
+     {
+      "if": "chance(50)",
+      "text": "\"I've got apples for the White City. They don't know yet that they want any.\""
+     },
+     "\"Is it true that one has to say good morning to it? I've said it *three times*, to be on the safe side.\""
+    ],
+    "options": [
+     {
+      "text": "Safe travels.",
+      "to": "end",
+      "any": true
+     }
+    ]
+   }
+  }
+ }
+}

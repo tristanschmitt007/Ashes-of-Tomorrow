@@ -66,7 +66,7 @@ func run(effects) -> void:
 
 func fmt(text: String) -> String:
 	if text.find("{") < 0: return text
-	return text.replace("{name}", player.get("name", "Wanderer")).replace("{bg}", DB.backgrounds.get(player.get("background", ""), {}).get("name", "drifter")).replace("{time}", "%d:%02d" % [(int(state["time"]) / 60) % 24, int(state["time"]) % 60])
+	return text.replace("{name}", player.get("name", "Wanderer")).replace("{bg}", DB.backgrounds.get(player.get("background", ""), {}).get("name", "drifter")).replace("{hours}", "%02d%02d" % [(int(state["time"]) / 60) % 24, int(state["time"]) % 60]).replace("{time}", "%d:%02d" % [(int(state["time"]) / 60) % 24, int(state["time"]) % 60])
 
 func say(text: String, kind := "info") -> void:
 	logged.emit(fmt(text), kind)
@@ -104,6 +104,9 @@ func companion(id: String) -> bool:
 func companions() -> int: return state["companions"].size()
 func hour() -> int: return int(state["time"] / 60) % 24
 func day() -> int: return int(state["time"] / 1440) + 1
+func sky() -> String:                                        ## the weather in one plain word: clear, overcast, fog, rain, snow, dust
+	var w := String(state.get("weather", "clear"))
+	return {"storm": "rain", "radstorm": "dust", "sandstorm": "dust", "ash": "dust"}.get(w, w)
 func night() -> bool: return hour() >= 21 or hour() < 6
 func rand(n: int) -> int: return randi() % maxi(1, n)
 func chance(pct: float) -> bool: return randf() * 100.0 < pct

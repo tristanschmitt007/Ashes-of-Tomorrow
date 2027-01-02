@@ -4,6 +4,7 @@
   "u_foreman_hook": "boss_hook",
   "u_point_of_order": "boss_gavel",
   "u_croc_jaw": "boss_jaw",
+  "u_right_of_way": "boss_right",
   "u_until_relieved": "sniper",
   "u_soloist": "arc",
   "alien_emitter": "plasma_pistol",

@@ -343,7 +343,8 @@
   {"tpl": "hm_tax_b", "x": 34, "y": 26, "id": "hm_tax_2", "face": 5, "if": "not flag('hm_ott_done')"},
   {"tpl": "hm_tax_b", "x": 28, "y": 26, "id": "hm_tax_3", "face": 7, "if": "not flag('hm_ott_done')"},
   {"tpl": "hm_guard", "x": 30, "y": 42, "id": "hm_guard_1", "face": 2, "if": "home('guard1')"},
-  {"tpl": "hm_guard", "x": 44, "y": 44, "id": "hm_guard_2", "face": 1, "if": "home('guard2')"}
+  {"tpl": "hm_guard", "x": 44, "y": 44, "id": "hm_guard_2", "face": 1, "if": "home('guard2')"},
+  {"tpl": "ss_walker_calm", "x": 36, "y": 47, "id": "ss_seven_home", "face": 1, "if": "flag('ss_home')"}
  ],
  "exits": [
   {"x": 0, "y": 58, "w": 72, "h": 4, "to": "world", "name": "Out into the Basin"},
