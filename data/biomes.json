@@ -314,7 +314,7 @@
   "trees": [["tree_apple_red", 8], ["tree_apple", 4], ["tree_beech_autumn", 2], ["tree_birch_autumn", 2], ["tree_oak_autumn", 1], ["tree_dead_gnarled", 1], ["g_birch", 2], ["g_dead_gnarled", 1]],
   "tree_density": 0.034,
   "tree_rows": true,
-  "bushes": [["bush_rosehip", 4], ["bush_rosehip_autumn", 3], ["bush_bramble", 3], ["bush_sloe_autumn", 2], ["bush_hazel", 1], ["g_bush_berry", 3], ["g_grass", 1]],
+  "bushes": [["bush_rosehip", 4], ["bush_rosehip_autumn", 3], ["bush_bramble", 3], ["bush_sloe_autumn", 2], ["bush_hazel_autumn", 1], ["g_bush_berry", 3], ["g_grass", 1]],
   "bush_density": 0.030,
   "stone": "wald",
   "rocks": [["rk_wald_e", 0.7], ["rk_wald_f", 0.7], ["rk_wald_c", 0.3], ["rk_wald_d", 0.3]],

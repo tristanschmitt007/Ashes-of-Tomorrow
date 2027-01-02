@@ -120,7 +120,7 @@ m.prop("well", 64, 90, name="Fountain", desc="Rain water, leaves, and on the bot
 for x, y in ((58, 90), (72, 90), (58, 95), (72, 95)):
     m.prop("bench", x, y, solid=False, name="Park bench"); m.prop("tree_acacia_autumn", x + 1, y - 2, name="Plane tree")
 for t, x, y in (("tree_oak_autumn", 50, 84), ("tree_beech_autumn", 58, 82), ("tree_oak_autumn", 75, 83), ("tree_birch_autumn", 83, 86), ("tree_beech_autumn", 48, 97), ("tree_birch_autumn", 55, 101), ("tree_oak_autumn", 76, 100), ("tree_beech_autumn", 84, 97), ("tree_acacia_autumn", 62, 100), ("tree_birch_autumn", 70, 84), ("tree_sapling", 53, 88), ("tree_sapling", 80, 89)): m.prop(t, x, y)
-m.scatter(["bush_hazel", "bush_rosehip_autumn", "bush_sloe_autumn", "bush_ivy_mound"], 22, (45, 80, 43, 24)); m.scatter(["grass_tuft", "g_weeds", "bush_fern"], 46, (45, 80, 43, 24))
+m.scatter(["bush_hazel_autumn", "bush_rosehip_autumn", "bush_sloe_autumn", "bush_ivy_mound"], 22, (45, 80, 43, 24)); m.scatter(["grass_tuft", "g_weeds", "bush_fern"], 46, (45, 80, 43, 24))
 m.prop("sign_post", 89, 90, name="Sign", desc="COMPANY PARK. STAFF ONLY. ENJOY RESPONSIBLY.")
 
 # ---------------------------------------------------------------- diner, Personnel, shop, filling station
@@ -178,8 +178,8 @@ m.prop("campfire", 173, 126, id="mn_kfire", name="Raiders' fire"); m.prop("tent"
 m.container("footlocker", 176, 129, loot="crate", lock=35, name="Raiders' chest", desc="A plan of the avenue is glued inside the lid. A yellow square, ringed four times."); m.prop("scrap_pile", 174, 135); m.prop("motorcycle", 169, 135, name="Motorcycle", desc="No wheels. He sits on it in the evenings.")
 
 # ---------------------------------------------------------------- green and rubble
-m.scatter(["rubble_pile", "rock_small", "scrap_pile"], 30, (2, 2, 208, 20)); m.scatter(["tree_dead_broken", "tree_birch_sick", "tree_dead_forked", "tree_birch_autumn"], 26, (2, 2, 208, 22))
-m.scatter(["tree_birch_autumn", "tree_sapling", "tree_dead_forked", "tree_acacia_autumn"], 24, (46, 134, 120, 17)); m.scatter(["bush_bramble", "bush_hazel", "g_weeds", "bush_rosehip_autumn"], 60, (44, 106, 124, 45)); m.scatter(["g_weeds", "grass_tuft"], 80, (44, 106, 124, 45))
+m.scatter(["rubble_pile", "rock_small", "bush_dry"], 30, (2, 2, 208, 20)); m.scatter(["tree_dead_broken", "tree_birch_sick", "tree_dead_forked", "tree_birch_autumn"], 26, (2, 2, 208, 22))
+m.scatter(["tree_birch_autumn", "tree_sapling", "tree_dead_forked", "tree_acacia_autumn"], 24, (46, 134, 120, 17)); m.scatter(["bush_bramble", "bush_hazel_autumn", "g_weeds", "bush_rosehip_autumn"], 60, (44, 106, 124, 45)); m.scatter(["g_weeds", "grass_tuft"], 80, (44, 106, 124, 45))
 m.scatter(["rubble_pile", "rock_small", "bush_bramble", "g_weeds"], 46, (4, 104, 40, 46)); m.scatter(["rubble_pile", "rock_small", "bush_bramble", "g_weeds"], 50, (168, 100, 42, 50)); m.scatter(["tree_birch_sick", "tree_dead_broken"], 10, (4, 104, 40, 46)); m.scatter(["tree_birch_sick", "tree_dead_broken"], 12, (168, 102, 42, 48))
 m.scatter(["rubble_large"], 5, (176, 138, 34, 12)); m.scatter(["bush_dry", "g_weeds", "grass_tuft"], 46, (84, 56, 128, 8)); m.scatter(["g_weeds", "grass_tuft", "bush_ivy_mound"], 20, (12, 80, 28, 24))
 

@@ -1346,6 +1346,18 @@
 "height": 3.18,
 "s": 2
 },
+"bush_hazel_autumn": {
+"anchor": [
+137.0,
+203.0
+],
+"size": [
+1,
+1
+],
+"height": 3.18,
+"s": 2
+},
 "bush_heather": {
 "anchor": [
 34.0,

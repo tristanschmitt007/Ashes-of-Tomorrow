@@ -209,6 +209,7 @@ func _ready() -> void:
 			for a in m.actors:
 				if String(a.c.get("sprite", "")) == tw.split(":")[0]: a.facing = int(tw.split(":")[1])
 	if _arg("hand") != "":                           # --hand=<item id>[,<item id>...]: the player equips these (weapon, helmet, armour)
+		G.player["attrs"]["STR"] = 10                   # strong enough for anything that is shown
 		for id in _arg("hand").split(","):
 			var it := G.make_item(id, 1)
 			G.add_item(G.player, it)

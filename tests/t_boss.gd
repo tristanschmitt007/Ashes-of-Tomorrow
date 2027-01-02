@@ -712,7 +712,7 @@ func t_alts() -> void:
 	ok(G.hour() == 3 and G.minute() == 0 and boss != null, "surveyor: there at 03:00 (wait_until)")
 	if boss != null:
 		ok(not boss.hostile_now, "surveyor: not hostile")
-		ok(talk("boss_surveyor", ["Look at the slate", "Step back"]) == "end" and G.flag("met_surveyor"), "surveyor: answers once")
+		ok(talk("boss_surveyor", ["Look at the thing in its hand", "Step back"]) == "end" and G.flag("met_surveyor"), "surveyor: answers once")
 		var d: Dictionary = DB.dialogues["boss_surveyor"]
 		ok(String(d["nodes"]["first"]["text"]).find("Your absence has been noted.") >= 0, "surveyor: says its one line")
 		ok(talk("boss_surveyor", ["Walk away"]) == "end", "surveyor: does not answer a second time")

@@ -439,6 +439,7 @@
  "tree_spruce": {"name": "Spruce", "see_through": true, "desc": "A spruce. Under its boughs it is always evening."},
  "tree_spruce_sick": {"name": "Rust spruce", "see_through": true, "desc": "A spruce with rust-brown needles that fall when you brush against it."},
  "tree_willow": {"name": "Willow", "see_through": true, "desc": "A willow. Its branches hang down to the wet ground like wet hair."},
+ "bush_hazel_autumn": {"name": "Hazel", "see_through": true, "desc": "A hazel bush in autumn. The nuts are down, and something has been at them."},
  "bush_hazel": {"name": "Hazel", "see_through": true, "desc": "A hazel bush. Straight rods for arrows, nuts in autumn, shelter in between."},
  "bush_bramble": {"name": "Bramble", "see_through": true, "desc": "A bramble thicket. It pays in berries and charges in blood."},
  "bush_juniper": {"name": "Juniper", "see_through": true, "desc": "A juniper, dark and dense. The berries are good against a bad stomach."},
