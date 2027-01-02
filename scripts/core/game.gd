@@ -470,7 +470,9 @@ func roll_loot(table_id: String) -> Array:
 					out.append(make_item(id, int(n), rar))
 				break
 	for e in t.get("always", []):
-		if DB.items.has(e[0]): out.append(make_item(e[0], _scarce(e[0], int(e[1]) if e.size() > 1 else 1)))
+		if not DB.items.has(e[0]): continue
+		var n = e[1] if e.size() > 1 else 1
+		out.append(make_item(e[0], _scarce(e[0], randi_range(int(n[0]), int(n[1])) if n is Array else int(n))))
 	return out
 
 ## Ammunition and the parts to make it are scarce everywhere (containers, drops, shop stock): every bullet should count.

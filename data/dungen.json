@@ -143,7 +143,7 @@
    "rooms": {"barracks": 3, "armoury": 2, "storage": 3, "canteen": 2, "generator": 2, "office": 2, "control": 2, "infirmary": 2, "washroom": 1, "security": 2, "vault": 1, "workshop": 1.5, "cells": 1, "server": 1},
    "litter": ["water_puddle", "blood_stain", "bone_pile"],
    "litter_density": 0.015,
-   "enemies": {"1": ["giant_rat", "hollow_clerk"], "2": ["giant_rat", "hollow_clerk", "hollow_usher"], "3": ["hollow_clerk", "hollow_usher", "secbot_patrol"], "4": ["hollow_usher", "secbot_patrol", "combat_drone"], "5": ["hollow_usher", "secbot_patrol", "combat_drone"]},
+   "enemies": {"1": ["giant_rat", "hollow_clerk"], "2": ["giant_rat", "hollow_clerk", "hollow_usher"], "3": ["hollow_clerk", "hollow_usher", "secbot_patrol"], "4": ["hollow_usher", "secbot_patrol", "combat_drone", "hollow_alderman"], "5": ["hollow_usher", "secbot_patrol", "combat_drone", "hollow_alderman"]},
    "enter": ["The air is dry and does not move. Concrete, poured thick, built to outlast the people it was built for. It has.", "A blast door stands open by the width of a hand. Beyond it the corridor lights come on one by one, as if something were counting you in."],
    "notes": ["STANDING ORDER 4. In the event of loss of contact with the surface, personnel will remain at their posts. Relief will arrive. Somebody has underlined WILL three times, and later, in another pen, crossed it out.", "DUTY ROSTER. The same six names, week after week. Then five. Then three. The last week has one name, written in all seven rows."]
   },
@@ -173,7 +173,7 @@
    "rooms": {"lab": 4, "cryo": 2, "server": 2, "office": 2, "infirmary": 2, "storage": 2, "control": 2, "generator": 1, "washroom": 1, "vault": 1, "security": 1, "canteen": 1},
    "litter": ["water_puddle", "blood_stain"],
    "litter_density": 0.012,
-   "enemies": {"1": ["giant_rat", "hollow_clerk"], "2": ["hollow_clerk", "hollow_usher"], "3": ["hollow_clerk", "hollow_usher", "secbot_patrol"], "4": ["hollow_usher", "secbot_patrol", "combat_drone"], "5": ["secbot_patrol", "combat_drone", "hollow_usher"]},
+   "enemies": {"1": ["giant_rat", "hollow_clerk"], "2": ["hollow_clerk", "hollow_usher"], "3": ["hollow_clerk", "hollow_usher", "secbot_patrol"], "4": ["hollow_usher", "secbot_patrol", "combat_drone"], "5": ["secbot_patrol", "combat_drone", "hollow_usher", "hollow_alderman"]},
    "enter": ["White tiles, and a smell of vinegar and cold metal. A sign asks visitors to wait for an escort. You have waited long enough.", "The lights here are whiter than daylight. Under them everything looks like evidence."],
    "notes": ["SAMPLE LOG. Series nine was stable for eleven days. On the twelfth it asked what day it was. Nobody had taught it to ask.", "REMINDER. Coats are to be left in the airlock. So are wedding rings, since last month. Do not ask why. You saw why."]
   },
@@ -235,7 +235,7 @@
    "rooms": {"platform": 4, "ticket": 2, "depot": 2, "storage": 2, "generator": 1.5, "office": 1.5, "washroom": 1.5, "control": 1.5, "canteen": 1, "workshop": 1, "security": 1, "squat": 1.5},
    "litter": ["water_puddle", "bone_pile", "blood_stain"],
    "litter_density": 0.02,
-   "enemies": {"1": ["giant_rat", "wild_dog"], "2": ["wild_dog", "raider_scav", "raider_gunner"], "3": ["raider_gunner", "raider_bruiser", "raider_sniper"], "4": ["raider_bruiser", "raider_sniper", "tunnel_lurker"], "5": ["tunnel_lurker", "combat_drone", "raider_sniper"]},
+   "enemies": {"1": ["giant_rat", "wild_dog"], "2": ["wild_dog", "raider_scav", "raider_gunner"], "3": ["raider_gunner", "raider_bruiser", "raider_sniper"], "4": ["raider_bruiser", "raider_sniper", "tunnel_lurker", "hollow_alderman"], "5": ["tunnel_lurker", "combat_drone", "raider_sniper", "hollow_alderman"]},
    "enter": ["The stairs go down further than a station should need. At the bottom the tiles spell a name with half its letters gone.", "Wind comes up the tunnel, steady, as if a train were always about to arrive."],
    "notes": ["SERVICE NOTICE. Owing to an incident, trains are not running. Passengers are advised to remain on the platform. Passengers remained.", "LOST PROPERTY. One umbrella. One left glove. One child's satchel, name inside. Uncollected."]
   },
@@ -270,7 +270,7 @@
    "rooms": {"cistern": 3, "pump": 3, "sludge": 2, "storage": 2, "workshop": 1.5, "squat": 2, "nest": 2, "generator": 1, "office": 0.7},
    "litter": ["water_puddle", "sw_sludge_a", "sw_sludge_b", "sw_litter_a", "sw_litter_b", "bone_pile", "blood_stain"],
    "litter_density": 0.035,
-   "enemies": {"1": ["giant_rat"], "2": ["giant_rat", "slag_beetle", "scavenger_desperate"], "3": ["slag_beetle", "mutant_hound", "tunnel_lurker"], "4": ["mutant_hound", "tunnel_lurker", "hollow_usher"], "5": ["tunnel_lurker", "brute_warrior", "mutant_hound"]},
+   "enemies": {"1": ["giant_rat"], "2": ["giant_rat", "slag_beetle", "scavenger_desperate"], "3": ["slag_beetle", "mutant_hound", "tunnel_lurker", "spore_shambler"], "4": ["mutant_hound", "tunnel_lurker", "hollow_usher", "spore_shambler"], "5": ["tunnel_lurker", "brute_warrior", "mutant_hound"]},
    "enter": ["The ladder ends in ankle-deep water and a smell you will be carrying for days.", "Brick vaults, older than the war. The water still knows which way is down."],
    "notes": ["WATER BOARD. Flow readings, twice daily, in a neat column. The last entry is not a number. It says: something is swimming against it."]
   },
@@ -304,7 +304,7 @@
    "rooms": {"tomb": 4, "ossuary": 3, "chapel": 2, "shrine": 2, "embalming": 1.5, "storage": 1, "vault": 1, "cells": 1},
    "litter": ["bone_pile", "bone_pile", "blood_stain", "water_puddle"],
    "litter_density": 0.03,
-   "enemies": {"1": ["giant_rat", "hollow_clerk"], "2": ["giant_rat", "hollow_clerk", "hollow_usher"], "3": ["hollow_usher", "mutant_hound", "hollow_clerk"], "4": ["hollow_usher", "tunnel_lurker", "mutant_hound"], "5": ["tunnel_lurker", "hollow_usher", "brute_shaman"]},
+   "enemies": {"1": ["giant_rat", "hollow_clerk"], "2": ["giant_rat", "hollow_clerk", "hollow_usher"], "3": ["hollow_usher", "mutant_hound", "hollow_clerk"], "4": ["hollow_usher", "tunnel_lurker", "mutant_hound", "hollow_alderman"], "5": ["tunnel_lurker", "hollow_usher", "brute_shaman", "hollow_alderman"]},
    "enter": ["Steps worn hollow in the middle by people carrying something heavy between them.", "It is quiet in the way a room is quiet when everyone in it is holding their breath."],
    "notes": ["BURIAL REGISTER. The handwriting changes every few pages as the sextons change. The last sexton entered his own name, and the date, and left the cause blank."]
   },
@@ -342,7 +342,7 @@
    "rooms": {"cavern": 5, "nest": 3, "grotto": 3, "camp": 1.5, "ore": 1.5},
    "litter": ["bone_pile", "water_puddle", "mushroom_glow"],
    "litter_density": 0.03,
-   "enemies": {"1": ["giant_rat", "slag_beetle"], "2": ["giant_rat", "slag_beetle", "mutant_hound"], "3": ["slag_beetle", "mutant_hound", "tunnel_lurker"], "4": ["tunnel_lurker", "tusker", "slag_beetle"], "5": ["tunnel_lurker", "ash_bear", "tusker"]},
+   "enemies": {"1": ["giant_rat", "slag_beetle"], "2": ["giant_rat", "slag_beetle", "mutant_hound"], "3": ["slag_beetle", "mutant_hound", "tunnel_lurker", "spore_shambler"], "4": ["tunnel_lurker", "tusker", "slag_beetle", "spore_shambler"], "5": ["tunnel_lurker", "ash_bear", "tusker"]},
    "enter": ["Daylight gives out after twenty paces. After forty you stop expecting it back.", "The rock sweats. Somewhere ahead, something large shifts its weight and is still again."],
    "notes": []
   },
@@ -381,7 +381,7 @@
    "rooms": {"gallery": 4, "oreface": 3, "cavern": 2, "foreman": 1.5, "powder": 1.2, "camp": 1, "nest": 1.5, "grotto": 1, "ore": 1},
    "litter": ["bone_pile", "water_puddle"],
    "litter_density": 0.02,
-   "enemies": {"1": ["giant_rat", "slag_beetle"], "2": ["slag_beetle", "raider_scav", "raider_gunner"], "3": ["raider_gunner", "raider_bruiser", "slag_beetle"], "4": ["brute_runt", "brute_warrior", "tunnel_lurker"], "5": ["brute_warrior", "brute_hurler", "brute_shaman", "tunnel_lurker"]},
+   "enemies": {"1": ["giant_rat", "slag_beetle"], "2": ["slag_beetle", "raider_scav", "raider_gunner"], "3": ["raider_gunner", "raider_bruiser", "slag_beetle"], "4": ["brute_runt", "brute_warrior", "tunnel_lurker", "spore_shambler"], "5": ["brute_warrior", "brute_hurler", "brute_shaman", "tunnel_lurker", "brute_headsman"]},
    "enter": ["The cage is gone from the shaft, but the ladder beside it holds. Mostly.", "Timber, coal dust, the ghost of a carbide lamp. Men worked here and counted the hours."],
    "notes": ["SAFETY FIRST. 0 DAYS SINCE LAST ACCIDENT. The zero is painted on. It was never meant to be changed."]
   }

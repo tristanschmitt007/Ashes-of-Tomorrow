@@ -211,7 +211,6 @@
  "boss_hollow_king": {
   "loc": "hollow_court",
   "title": "The Chair",
-  "music": "boss",
   "intro": "The Hollow King rises. With a sound like a tide going out, the whole court rises with him.",
   "phases": [
    {
@@ -230,7 +229,6 @@
     "id": "closed",
     "name": "Closed session",
     "hp": 25,
-    "per_turn": 2,
     "say": "The King steps down from the dais. The session is closed, and you are still in the room."
    }
   ],
@@ -240,8 +238,8 @@
     "name": "Call to order",
     "kind": "summon",
     "tpl": "boss_court_hollow",
-    "n": 2,
-    "max": 4,
+    "n": 1,
+    "max": 2,
     "cd": 4,
     "w": 2,
     "tell": "The King strikes the bench twice. Out in the lobbies, members are being called.",
@@ -255,8 +253,8 @@
     "radius": 2,
     "min": 1,
     "dmg": [
-     18,
-     28
+     10,
+     15
     ],
     "dtype": "blunt",
     "status": "knockdown",
@@ -275,8 +273,8 @@
     "len": 8,
     "range": 10,
     "dmg": [
-     16,
-     26
+     9,
+     14
     ],
     "dtype": "psychic",
     "status": "stunned",
@@ -304,8 +302,8 @@
     "radius": 1,
     "range": 7,
     "dmg": [
-     10,
-     16
+     6,
+     10
     ],
     "dtype": "blunt",
     "phases": [
@@ -321,7 +319,7 @@
     "id": "drained",
     "if": "flag('hc_drained')",
     "say": "The water is gone. The court stands to its shins in a century of silt and cannot keep its feet.",
-    "max_summons": 2,
+    "max_summons": 1,
     "hp_pct": -15,
     "helpers": {
      "status": "crippled_leg",
@@ -333,7 +331,7 @@
     "if": "flag('king_adjourned')",
     "say": "The King sits. The court sits. Then, bench by bench, the members rise, and bow to the Chair, and go out by the doors they came in through in 2073.",
     "end": "yield",
-    "xp": 2400,
+    "xp": 800,
     "do": [
      "dismiss_team('boss_court')"
     ]
@@ -385,7 +383,8 @@
      "xp(60)"
     ]
    }
-  ]
+  ],
+  "lesser": true
  },
  "boss_mother": {
   "loc": "mutterschacht",
@@ -992,7 +991,6 @@
   "loc": "spiegelgrund",
   "title": "Entry 11,401",
   "leash": "die",
-  "music": "boss",
   "intro": "The Glass Walker turns. It has no face, and it is looking at the lamp you are carrying inside your skull.",
   "phases": [
    {
@@ -1011,7 +1009,6 @@
     "id": "white",
     "name": "White",
     "hp": 25,
-    "per_turn": 2,
     "say": "It is too bright to look at now. You fight it by its shadowless feet."
    }
   ],
@@ -1024,8 +1021,8 @@
     "range": 10,
     "move": true,
     "dmg": [
-     20,
-     30
+     11,
+     16
     ],
     "dtype": "energy",
     "status": "blind",
@@ -1044,8 +1041,8 @@
     "name": "Reflections",
     "kind": "summon",
     "tpl": "boss_reflection",
-    "n": 2,
-    "max": 4,
+    "n": 1,
+    "max": 2,
     "cd": 3,
     "w": 2,
     "xp": 15,
@@ -1061,8 +1058,8 @@
     "radius": 2,
     "min": 1,
     "dmg": [
-     16,
-     24
+     9,
+     13
     ],
     "dtype": "fire",
     "status": "burning",
@@ -1082,7 +1079,7 @@
   "guard": [
    {
     "if": "not flag('sg_grid_live')",
-    "pct": 15,
+    "pct": 45,
     "min": 1,
     "except": [
      "electric"
@@ -1102,14 +1099,14 @@
     "if": "flag('sg_mirrors_set')",
     "say": "It stops between the two mirrors. It turns to one, then the other, then the first. It will be doing that when the sun burns out.",
     "end": "disable",
-    "xp": 1900
+    "xp": 650
    },
    {
     "id": "caught",
     "if": "flag('walker_caught')",
     "say": "The light goes into the core as water goes into sand. The heath is dark, and in your hands something is warm.",
     "end": "yield",
-    "xp": 2500,
+    "xp": 850,
     "vanish": true
    },
    {
@@ -1117,7 +1114,7 @@
     "if": "flag('walker_follows')",
     "say": "ACKNOWLEDGED, says a voice with no mouth. The Glass Walker stands down from whatever it was standing to.",
     "end": "yield",
-    "xp": 1500
+    "xp": 550
    }
   ],
   "approach": {
@@ -1191,83 +1188,8 @@
      "xp(80)"
     ]
    }
-  ]
- },
- "boss_spore_shambler": {
-  "title": "Spore shambler",
-  "music": "boss",
-  "intro": "The heap of fungus in the corner stands up. It was a person, once, and it has kept the outline.",
-  "phases": [
-   {
-    "id": "shamble",
-    "name": "Shambling",
-    "hp": 100
-   },
-   {
-    "id": "sporing",
-    "name": "Sporing",
-    "hp": 45,
-    "say": "The Spore Shambler splits along old seams. Grey smoke that is not smoke pours out of it.",
-    "declare": "spore_cloud"
-   }
   ],
-  "abilities": [
-   {
-    "id": "spore_cloud",
-    "name": "Spore cloud",
-    "kind": "nova",
-    "radius": 2,
-    "min": 1,
-    "dmg": [
-     8,
-     14
-    ],
-    "dtype": "poison",
-    "status": "poisoned",
-    "status_chance": 80,
-    "cd": 2,
-    "w": 3,
-    "tell": "The Spore Shambler stops and swells like a puffball about to be trodden on.",
-    "hit": "It bursts in a grey cloud.",
-    "miss": "The cloud rolls out and settles on nothing.",
-    "sfx": "mutate"
-   },
-   {
-    "id": "slam",
-    "name": "Overhead slam",
-    "kind": "area",
-    "radius": 1,
-    "range": 3,
-    "dmg": [
-     14,
-     22
-    ],
-    "dtype": "blunt",
-    "status": "knockdown",
-    "status_chance": 40,
-    "cd": 3,
-    "w": 2,
-    "tell": "It lifts both fists over {target}, slowly, as if it had all day.",
-    "hit": "Both fists come down.",
-    "miss": "Both fists sink into the floor."
-   },
-   {
-    "id": "rot",
-    "name": "Rooting",
-    "kind": "heal",
-    "heal": 10,
-    "below": 40,
-    "interrupt": 6,
-    "cd": 5,
-    "w": 2,
-    "phases": [
-     "sporing"
-    ],
-    "tell": "It sinks pale threads into the damp floor. Hurt it now, or it knits.",
-    "hit": "The Spore Shambler knits.",
-    "fail": "The threads tear out again."
-   }
-  ]
+  "lesser": true
  },
  "boss_war_walker": {
   "title": "SUED 7",
@@ -1529,6 +1451,135 @@
     "tell": "The Chief heaves the weapon up over {target} with both hands and holds it there, grinning.",
     "hit": "The blow comes down.",
     "miss": "The blow splits the ground."
+   }
+  ]
+ },
+ "hollow_alderman": {
+  "lesser": true,
+  "phases": [
+   {
+    "id": "session",
+    "name": "In session",
+    "hp": 100
+   }
+  ],
+  "abilities": [
+   {
+    "id": "silence",
+    "name": "Silence",
+    "kind": "nova",
+    "radius": 1,
+    "min": 1,
+    "dmg": [
+     6,
+     10
+    ],
+    "dtype": "blunt",
+    "status": "knockdown",
+    "status_chance": 35,
+    "cd": 3,
+    "w": 2,
+    "tell": "The Alderman raises both hands for silence. Stand back from him.",
+    "hit": "Both hands come down.",
+    "miss": "Both hands come down on nobody, and he seems satisfied with the quiet.",
+    "sfx": "door_blast"
+   }
+  ]
+ },
+ "glass_walker": {
+  "lesser": true,
+  "phases": [
+   {
+    "id": "steady",
+    "name": "Standing light",
+    "hp": 100
+   }
+  ],
+  "abilities": [
+   {
+    "id": "flash",
+    "name": "Transit",
+    "kind": "line",
+    "len": 6,
+    "range": 8,
+    "move": true,
+    "dmg": [
+     10,
+     16
+    ],
+    "dtype": "energy",
+    "status": "blind",
+    "status_chance": 35,
+    "cd": 3,
+    "w": 2,
+    "tell": "The Glass Walker leans toward {target}. The glass between you begins to shine: it means to cross.",
+    "hit": "It crosses the glass as light crosses a room.",
+    "miss": "It crosses the glass and stands, puzzled, where nobody is.",
+    "sfx": "shot_energy",
+    "tell_sfx": "spark",
+    "color": "#bfe8ff"
+   }
+  ]
+ },
+ "brute_headsman": {
+  "lesser": true,
+  "phases": [
+   {
+    "id": "work",
+    "name": "At work",
+    "hp": 100
+   }
+  ],
+  "abilities": [
+   {
+    "id": "overhead",
+    "name": "Overhead blow",
+    "kind": "area",
+    "radius": 1,
+    "range": 2,
+    "dmg": [
+     11,
+     18
+    ],
+    "dtype": "blunt",
+    "status": "knockdown",
+    "status_chance": 35,
+    "cd": 3,
+    "tell": "The Headsman heaves the cleaver up over {target} with both hands and takes a breath.",
+    "hit": "The blow comes down.",
+    "miss": "The blow splits the ground."
+   }
+  ]
+ },
+ "spore_shambler": {
+  "lesser": true,
+  "phases": [
+   {
+    "id": "shamble",
+    "name": "Shambling",
+    "hp": 100
+   }
+  ],
+  "abilities": [
+   {
+    "id": "spore_cloud",
+    "name": "Spore cloud",
+    "kind": "nova",
+    "radius": 1,
+    "min": 1,
+    "dmg": [
+     5,
+     9
+    ],
+    "dtype": "poison",
+    "status": "poisoned",
+    "status_chance": 60,
+    "cd": 3,
+    "w": 3,
+    "tell": "The Spore Shambler stops and swells like a puffball about to be trodden on.",
+    "hit": "It bursts in a grey cloud.",
+    "miss": "The cloud rolls out and settles on nothing.",
+    "sfx": "mutate"
    }
   ]
  }

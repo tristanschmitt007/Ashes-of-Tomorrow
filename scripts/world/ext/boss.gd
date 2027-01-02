@@ -10,6 +10,7 @@ extends Node
 ##   approach   {dist, dialogue, if}     aggro {dist, if, say}     dormant: condition     presence: condition
 ##   fixtures   [prop definitions placed beside the boss when the map does not have a prop with that id]
 ##   also: loc (location id of its lair, read by the site generators), title, intro, music, static (cannot move),
+##   lesser true: an ordinary enemy that only borrows the announced specials (no bar, no boss music, no introduction),
 ##   leash "die" (helpers fall with it), skip_first / skip_text (it does not answer the first blow), arrive / leave texts.
 ## Rule of the house: nothing a boss does beyond its plain attack lands without a warning. An ability is
 ## announced on the boss's turn (log line, floating text, marked hexes on the ground) and happens at the
@@ -76,6 +77,10 @@ func _exit_tree() -> void:
 # ---------------------------------------------------------------- lookups
 func is_boss(a) -> bool:
 	return a != null and is_instance_valid(a) and DB.bosses.has(String(a.c.get("tpl", "")))
+
+func is_lesser(a) -> bool:
+	## An ordinary enemy of the world that has one of the announced specials: no bar, no music of its own.
+	return bool(boss_def(a).get("lesser", false))
 
 func boss_def(a) -> Dictionary:
 	return DB.bosses.get(String(a.c.get("tpl", "")), {})
@@ -147,12 +152,12 @@ func _on_started() -> void:
 			st["intro"] = true
 			if bd.has("skip_first"): st["skip"] = int(st.get("skip", 0)) + int(bd["skip_first"])   # it does not answer the first blow
 			if bd.has("intro"): G.say(_fmt(String(bd["intro"]), a), "quest")
-		Audio.music(String(bd.get("music", "boss")), 0.6)
+		if not is_lesser(a): Audio.music(String(bd.get("music", "boss")), 0.6)
 	_refresh_bar()
 
 func _on_turn(a) -> void:
 	_adopt(a)                                         # summoned and late arrivals get their brain here
-	if is_boss(a) and a.hostile_now and not a.dead and cb.active:
+	if is_boss(a) and not is_lesser(a) and a.hostile_now and not a.dead and cb.active:
 		Audio.music(String(boss_def(a).get("music", "boss")), 0.6)
 	_refresh_bar()
 

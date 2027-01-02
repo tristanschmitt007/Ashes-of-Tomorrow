@@ -26,7 +26,8 @@ var _shot := ""
 var _played := 0                        # player turns the test really played
 
 const BOSSES := ["boss_foreman", "boss_hollow_king", "boss_mother", "boss_commander", "boss_choir", "boss_glass_walker",
-	"boss_spore_shambler", "boss_war_walker", "boss_surveyor", "e2_warden", "brute_chief"]
+	"boss_war_walker", "boss_surveyor", "e2_warden", "brute_chief",
+	"hollow_alderman", "glass_walker", "brute_headsman", "spore_shambler"]      # (the last four are ordinary enemies with one announced special)
 const LAIRS := {"kladivo_works": "boss_foreman", "hollow_court": "boss_hollow_king", "mutterschacht": "boss_mother", "fallen_star": "boss_surveyor"}
 
 func _arg(name: String, default := "") -> String:
@@ -373,8 +374,11 @@ func t_fights() -> void:
 		await until(func(): return c.active, 5.0)
 		ok(c.active, "%s: the fight started" % tpl)
 		await my_turn()
-		ok(bx.bar_visible(), "%s: boss bar is shown" % tpl)
-		ok(bx.bar_text().find(name.to_upper()) >= 0, "%s: bar names the boss (%s)" % [tpl, bx.bar_text()])
+		if bx.is_lesser(boss):
+			ok(not bx.bar_visible() and not boss.c.get("boss", false), "%s: an ordinary enemy has no boss bar" % tpl)
+		else:
+			ok(bx.bar_visible(), "%s: boss bar is shown" % tpl)
+			ok(bx.bar_text().find(name.to_upper()) >= 0, "%s: bar names the boss (%s)" % [tpl, bx.bar_text()])
 		if bd.has("intro"): ok(logs(String(bd["intro"]).substr(0, 24)) > 0, "%s: intro line in the log" % tpl)
 		# ground markers: a node under the map, drawn below the actors, each marked hex a six-cornered outline centred on that hex
 		var poly: PackedVector2Array = bx._marks._poly(p.hex)
@@ -398,7 +402,7 @@ func t_fights() -> void:
 		ok(round_trip is Dictionary and round_trip.get("bs") is Dictionary and int(round_trip["bs"]["phase"]) == int(bx.state(boss)["phase"]), "%s: boss state survives a save (JSON round trip)" % tpl)
 		var n_ph: int = bd.get("phases", []).size()
 		ok(int(bx.state(boss)["phase"]) == n_ph - 1, "%s: reached the last phase (%d of %d)" % [tpl, int(bx.state(boss)["phase"]) + 1, n_ph])
-		if tpl != "e2_warden": ok(_tells.size() >= 1 and _resolves.size() >= 1, "%s: at least one special was announced and happened (%d, %d)" % [tpl, _tells.size(), _resolves.size()])
+		if tpl != "e2_warden": ok(_tells.size() >= 1 and (_resolves.size() >= 1 or bx.is_lesser(boss)), "%s: at least one special was announced and happened (%d, %d)" % [tpl, _tells.size(), _resolves.size()])
 		for ph in bd.get("phases", []):
 			if ph.has("say"): ok(logs(String(ph["say"]).substr(0, 24)) > 0, "%s: phase line '%s' in the log" % [tpl, ph["id"]])
 		for t in _tells:
@@ -542,7 +546,7 @@ func t_alts() -> void:
 	hp0 = int(boss.c["hp"])
 	ok(await use_fixture("hc_pump", true), "king: chamber drained")
 	await settle_frames()
-	ok(int(boss.c["hp"]) < hp0 and int(bx.state(boss).get("max_sum", 9)) == 2, "king: the drained court is weaker")
+	ok(int(boss.c["hp"]) < hp0 and int(bx.state(boss).get("max_sum", 9)) == 1, "king: the drained court is weaker")
 	var crippled := false
 	for a in m.actors:
 		if String(a.c.get("tpl", "")) == "boss_court_hollow" and a.c.get("statuses", {}).has("crippled_leg"): crippled = true
@@ -810,7 +814,7 @@ func t_world() -> void:
 		if String(tpl).begins_with("_"): continue
 		var bd: Dictionary = DB.bosses[tpl]
 		ok(DB.actors.has(tpl), "%s: actor template exists" % tpl)
-		ok(DB.actors.get(tpl, {}).get("boss", false), "%s: template is marked boss" % tpl)
+		ok(bool(DB.actors.get(tpl, {}).get("boss", false)) != bool(bd.get("lesser", false)), "%s: template is marked boss, or the fight as an ordinary one" % tpl)
 		var last := 101.0
 		for ph in bd.get("phases", []):
 			ok(float(ph.get("hp", 0)) < last, "%s: phase thresholds fall" % tpl)

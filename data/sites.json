@@ -116,7 +116,7 @@
  },
  "crews": {
   "raiders": {"kind": "hostile", "actors": [["raider_scav", [2, 3]], ["raider_gunner", [1, 2]], ["raider_bruiser", [0, 1]]], "boss": "raider_boss", "boss_at": 3, "extra_at": 4, "extra": ["raider_sniper", 1]},
-  "brutes": {"kind": "hostile", "actors": [["brute_runt", [1, 2]], ["brute_warrior", [1, 2]], ["brute_hurler", [0, 1]]], "boss": "brute_chief", "boss_at": 4},
+  "brutes": {"kind": "hostile", "actors": [["brute_runt", [1, 2]], ["brute_warrior", [1, 2]], ["brute_hurler", [0, 1]]], "boss": "brute_headsman", "boss_at": 4},
   "runners": {"kind": "neutral", "actors": [["traveller_runner", [3, 4]], ["caravan_trader", 1]], "dialogue": "generic_scrapper", "trade": "generic_merchant"},
   "sect": {"kind": "neutral", "actors": [["pilgrim_ash", [3, 4]], ["pilgrim_warden", [1, 2]]], "dialogue": "generic_preacher"},
   "deserters": {"kind": "neutral", "actors": [["traveller_trooper", [3, 4]], ["scavenger_armed", 1]], "dialogue": "generic_soldier"},

@@ -66,6 +66,7 @@ Three limits stand over everything below:
 | Puzzles | Done | power routing, valves, keypads, a terminal game, pressure plates, flooding and gas |
 | Traps and dungeon events | Done | |
 | Bosses | Partial | eleven are defined with phases and announced attacks; four have hand-made lairs, the others are placed by the generators. Their lairs carry no mark on the world map until one stands before them (rumours name a direction, a sign is seen from afar). To do: fitting rooms for Stahl, the Choir and the Glass Walker; new figures for the Choir, the Surveyor and the Mother; Hollow King, Glass Walker, Brute Chief and Shambler become ordinary enemies. Ground markers of boss attacks were never looked at in a picture |
+| Former bosses as normal enemies | Done | Hollow Alderman, Glass Walker, Brute Headsman and Spore Shambler in their own country, alone or in small groups, each with one weaker announced blow, no bar and no boss music; the King of the Hollow Court and the walker of the Mirror Field are strong single enemies now (`t_boss`). Open: groups of them in the two lairs |
 | Alternative routes for different builds | Partial | locks, hacking, talking and sneaking exist everywhere; routes that need a jump or a dive exist only where a generator happens to place them |
 | Patrols | Open | the generator writes patrol waypoints, nothing walks them |
 

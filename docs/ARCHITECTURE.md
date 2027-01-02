@@ -1302,3 +1302,14 @@ People who sell stand behind something and do something. Nobody stands stiffly b
 - A sprite that is only a further sheet (`"first"` in the manifest) is no figure: the validator refuses actors that use one.
 - `tests/shot.gd`: `--ges="<actor>:<gesture>[:<column>[:<hand model>]]"` freezes a movement. `t_trade` tests one stall through and then every `sell` entry of every town.
 - `maplib` has 26 letters for floors. A map that needs more leaves out the common ones nobody walks on there (`Map._letters`).
+
+## 46. Lesser bosses: an announced blow for a normal enemy
+
+Four who used to be bosses walk the world now: the Hollow Alderman (`hollow_alderman`, dead cities, the queue and the delegation), the Glass Walker (`glass_walker`, only on the Glass Heath, in twos and threes after dark),
+the Brute Headsman (`brute_headsman`, leads Brute camps, the wasteland) and the Spore Shambler (`spore_shambler`, damp overgrown country). Level 5 to 7, health and damage like any other enemy of that level, loot from
+`data/loot/camps.json`, encounters in `data/encounters/core.json`, places in `data/dungen.json`.
+
+- **`"lesser": true`** in `data/bosses.json` gives a normal template one phase with one weak special: it is announced on the ground like a boss's blow and can be stepped out of, but there is no bar, no name across the
+  screen and no boss music (`BossExt.is_lesser`). Never combine it with `"boss": true` in the actor; `t_boss` checks that.
+- `boss_hollow_king` (the figure in the chair, with its conversation) and `boss_glass_walker` of the Mirror Field stay where they are, in the strength of a strong single enemy. Old saves and rumours find them.
+- Entries under `"always"` of a loot table may give a range, `["mushroom_glow", [1, 2]]`, like the rolled ones.
