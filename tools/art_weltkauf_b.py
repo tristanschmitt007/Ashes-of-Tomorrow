@@ -245,11 +245,28 @@ def hausmeister():
 piece('wk_haus', hausmeister, BOTH, LIT)
 
 # ---------------------------------------------------------------- the garden centre: glass, and what has grown through it
+LEAVES = ((.085, .150, .040), (.060, .115, .032), (.110, .170, .045), (.045, .090, .030), (.150, .175, .050), (.075, .135, .050))
+def leaf(q, a, u, l, c=None, wide=.36, droop=.5):
+    """one leaf with a rib: q where it is fixed, a the way it points, u how steeply it rises, l its length. Heart-shaped, folded along the rib, the tip hangs"""
+    c = tone(c or R.choice(LEAVES), .22); ca, sa = math.cos(a), math.sin(a); n = 6; X = []; x = z = 0.0; e = u
+    for i in range(n + 1): X.append((x, z, e)); x += l / n * math.cos(e); z += l / n * math.sin(e); e -= droop * (.35 + .9 * i / n) * 2.2 / n
+    W = [0, .78, 1.0, .93, .70, .38, 0]; tw = R.uniform(-.25, .25); at = lambda i, s, up=0.0: (q[0] + X[i][0] * ca - s * W[i] * wide * l * sa, q[1] + X[i][0] * sa + s * W[i] * wide * l * ca, q[2] + X[i][1] + (abs(s) * .30 + s * tw - s * s * .16) * W[i] * wide * l + up)
+    for i in range(n):
+        for s in (-1, 1):
+            k = .90 + .16 * (i % 2) + (.06 if s > 0 else -.04); d = tuple(v * k for v in c); face('a', 'plain', [at(i, 0), at(i + 1, 0), at(i + 1, .55 * s), at(i, .55 * s)], d); e_ = tuple(v * k * .86 for v in c) if R.random() > .07 else tone((.24, .17, .06), .2); face('a', 'plain', [at(i, .55 * s), at(i + 1, .55 * s), at(i + 1, s), at(i, s)], e_)
+    pipe('a', 'plain', [at(i, 0, .003) for i in range(n)], [.016 * l, .012 * l, .010 * l, .008 * l, .006 * l, .003 * l], tuple(min(.5, v * 1.9) for v in c), 4)
+def stem(P, r, c=(.15, .125, .075), ribs=7, seed=0.0, moss=.0):
+    """a stem with bark: ridges that wind round it, knots, and moss on the side away from the light"""
+    n = len(P) - 1; r = r if isinstance(r, (list, tuple)) else [r] * (n + 1)
+    def f(u, v):
+        t = min(n - 1e-6, v * n); i = int(t); w = t - i; p = Vector(P[i]).lerp(Vector(P[i + 1]), w); q = (Vector(P[i + 1]) - Vector(P[i])).normalized(); s = q.cross(Vector((0.0, 1.0, .02))).normalized(); o = s.cross(q); a = 6.2832 * u; h = v * n * .5
+        k = (r[i] + (r[i + 1] - r[i]) * w) * (1 + .11 * abs(math.sin(a * ribs * .5 + h * 1.3 + seed)) + .07 * math.sin(a * 3 + h * 5 + seed * 2) + .05 * math.sin(a * 13 + h * 9 + seed)); return tuple(p + (s * math.cos(a) + o * math.sin(a)) * k)
+    grid('a', 'wood', f, 30, max(6, n * 4), c, .22)
 def vine(P, r, c=LEAFD, leaves=14, s=.14):
+    """a shoot with its leaves; they stand on short stalks"""
     pipe('a', 'plain', P, r, c, 7)
     for _ in range(leaves):
-        i = R.randrange(len(P) - 1); t = R.random(); q = [P[i][k] + (P[i + 1][k] - P[i][k]) * t for k in range(3)]; a, u = R.uniform(0, 6.28), R.uniform(-.5, .4); d = (math.cos(a) * math.cos(u), math.sin(a) * math.cos(u), math.sin(u)); w = s * R.uniform(.6, 1.3); n = (-math.sin(a), math.cos(a), 0)
-        face('a', 'plain', [tuple(q), tuple(q[k] + d[k] * w * .5 + n[k] * w * .35 for k in range(3)), tuple(q[k] + d[k] * w + (-.03 if k == 2 else 0) for k in range(3)), tuple(q[k] + d[k] * w * .5 - n[k] * w * .35 for k in range(3))], tone(LEAF, .4))
+        i = R.randrange(len(P) - 1); t = R.random(); q = [P[i][k] + (P[i + 1][k] - P[i][k]) * t for k in range(3)]; a, u = R.uniform(0, 6.28), R.uniform(.0, .8); l = .3 * s; e = (q[0] + l * math.cos(a), q[1] + l * math.sin(a), q[2] + l * .5); pipe('a', 'plain', [tuple(q), e], .006 + .01 * s, c, 4); leaf(e, a, u - .35, s * R.uniform(.7, 1.25), droop=R.uniform(.35, .8))
 def glasshouse(v):
     """the rear wall of the glasshouse, six metres and a half high, and the start of its roof"""
     def b():
@@ -269,11 +286,20 @@ def glasshouse(v):
     return b
 for v in 'ab': piece('wk_glass_' + v, glasshouse(v), BOTH)
 def trunk():
-    """what was sold as a balcony plant in 2073: it went through the roof about 2110"""
+    """what was sold as a balcony plant in 2073: five stems that wind round each other, roots that have lifted the floor, leaves as long as an arm. It went through the roof about 2110"""
+    B = ((.155, .130, .080), (.125, .110, .065), (.170, .140, .085), (.120, .115, .060), (.145, .120, .075))
     for i in range(5):
-        a = i * 1.2566; P = [(1.5 * math.cos(a), 1.5 * math.sin(a), .0), (.8 * math.cos(a + .3), .8 * math.sin(a + .3), .35), (.38 * math.cos(a + .8), .38 * math.sin(a + .8), 1.4), (.30 * math.cos(a + 1.9), .30 * math.sin(a + 1.9), 2.8), (.26 * math.cos(a + 3.0), .26 * math.sin(a + 3.0), 4.3), (.30 * math.cos(a + 4.0), .30 * math.sin(a + 4.0), 5.8), (.5 * math.cos(a + 4.6), .5 * math.sin(a + 4.6), 7.0)]; Q = [tuple(P[k][j] + (P[k + 1][j] - P[k][j]) * t / 4 for j in range(3)) for k in range(6) for t in range(4)] + [P[-1]]; vine(Q, [.07 + .20 * (1 - abs(k / 24 - .25)) for k in range(25)], (.085, .11, .045), 40, .5)
-    for i in range(14): a, h = R.uniform(0, 6.28), R.uniform(1.5, 6.5); l = R.uniform(.9, 1.9); P = [(.3 * math.cos(a), .3 * math.sin(a), h), (l * .6 * math.cos(a), l * .6 * math.sin(a), h + .25), (l * math.cos(a + .2), l * math.sin(a + .2), h - .2), (l * 1.05 * math.cos(a + .3), l * 1.05 * math.sin(a + .3), h - .9)]; vine(P, [.06, .04, .03, .015], LEAFD, 26, .42)
-    for _ in range(7): a, h = R.uniform(0, 6.28), R.uniform(1.6, 4.5); ball((.75 * math.cos(a), .75 * math.sin(a), h), .15, MEAT, 10, 8, (1, 1, 1.5))
+        a = i * 1.2566; P = [(.8 * math.cos(a + .25), .8 * math.sin(a + .25), .10), (.60 * math.cos(a + .45), .60 * math.sin(a + .45), .42), (.40 * math.cos(a + .8), .40 * math.sin(a + .8), 1.4), (.31 * math.cos(a + 1.9), .31 * math.sin(a + 1.9), 2.8), (.27 * math.cos(a + 3.0), .27 * math.sin(a + 3.0), 4.3), (.31 * math.cos(a + 4.0), .31 * math.sin(a + 4.0), 5.7), (.62 * math.cos(a + 4.6), .62 * math.sin(a + 4.6), 6.9 + .2 * (i % 3)), (1.1 * math.cos(a + 4.9), 1.1 * math.sin(a + 4.9), 7.5 + .25 * (i % 3))]
+        sm = lambda k, t, j: .5 * (2 * P[k][j] + (P[k + 1][j] - P[max(0, k - 1)][j]) * t + (2 * P[max(0, k - 1)][j] - 5 * P[k][j] + 4 * P[k + 1][j] - P[min(7, k + 2)][j]) * t * t + (-P[max(0, k - 1)][j] + 3 * P[k][j] - 3 * P[k + 1][j] + P[min(7, k + 2)][j]) * t ** 3)
+        Q = [tuple(sm(k, t / 5, j) for j in range(3)) for k in range(7) for t in range(5)] + [P[-1]]; n = len(Q); stem(Q, [(.07 + .19 * max(0.0, 1 - abs(k / (n - 1) - .22)) ** 1.3) * (1 if k < n - 9 else ((n - 1 - k) / 9) ** .6 + .06) for k in range(n)], B[i], 7 + i % 3, i * 1.7)
+        for d, l in ((-.30, 1.5), (.22, 1.9), (.62, 1.25)): b = a + d; stem([(.72 * math.cos(b), .72 * math.sin(b), .30), (.95 * math.cos(b + .05), .95 * math.sin(b + .05), .15), (.6 * l * math.cos(b + .1) + .3 * math.cos(b), .6 * l * math.sin(b + .1) + .3 * math.sin(b), .07), (l * math.cos(b + .22), l * math.sin(b + .22), .02), (l * 1.15 * math.cos(b + .34), l * 1.15 * math.sin(b + .34), -.03)], [.15, .11, .075, .045, .015], B[(i + 1) % 5], 5, i + d)
+        for _ in range(9): k = R.randrange(n - 12, n - 1); leaf(Q[k], R.uniform(0, 6.28), R.uniform(-.1, .9), R.uniform(.55, .95), droop=R.uniform(.5, .9))
+        for _ in range(26): k = R.randrange(6, n - 4); b = R.uniform(0, 6.28); leaf((Q[k][0] + .16 * math.cos(b), Q[k][1] + .16 * math.sin(b), Q[k][2]), b, R.uniform(-.2, .8), R.uniform(.28, .62), droop=R.uniform(.4, .9))
+    for i in range(17):
+        a, h = i * 2.4 + R.uniform(-.3, .3), 1.5 + 5.0 * i / 17 + R.uniform(-.2, .2); l = R.uniform(.9, 1.9) * (1.1 - .3 * i / 17); P = [(.3 * math.cos(a), .3 * math.sin(a), h), (l * .35 * math.cos(a), l * .35 * math.sin(a), h + .22), (l * .7 * math.cos(a + .08), l * .7 * math.sin(a + .08), h + .20), (l * math.cos(a + .2), l * math.sin(a + .2), h - .2), (l * 1.08 * math.cos(a + .3), l * 1.08 * math.sin(a + .3), h - .75), (l * 1.05 * math.cos(a + .34), l * 1.05 * math.sin(a + .34), h - 1.15)]; vine(P, [.055, .045, .035, .026, .018, .008], (.085, .095, .045), 30, .44)
+    for _ in range(7):
+        a, h = R.uniform(0, 6.28), R.uniform(1.6, 4.5); x, z = .78 * math.cos(a), .78 * math.sin(a); pipe('a', 'plain', [(.3 * math.cos(a), .3 * math.sin(a), h + .45), (x * .8, z * .8, h + .46), (x, z, h + .2)], [.03, .022, .02], LEAFD, 6)
+        grid('a', 'plain', lambda u, v: (x + (.15 * max(0.0, math.sin(3.14 * v)) ** .8 * (1 + .09 * abs(math.sin(u * 6.2832 * 3)))) * math.cos(6.2832 * u), z + (.15 * max(0.0, math.sin(3.14 * v)) ** .8 * (1 + .09 * abs(math.sin(u * 6.2832 * 3)))) * math.sin(6.2832 * u), h + .22 - .46 * v), 24, 12, MEAT, .22); [leaf((x, z, h + .21), a + 1.256 * j, -.3, .16, LEAFD) for j in range(5)]
 piece('wk_trunk', trunk)
 def snapplant(k):
     """one of the plants Florian feeds: closed (a), open (b), fed (c)"""

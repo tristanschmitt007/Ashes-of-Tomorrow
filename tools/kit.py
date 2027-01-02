@@ -139,6 +139,10 @@ if 'hm_box' in PLANS: K['hm_box_s'] = dict(name='Signal Box North', raw='hm_box_
 SINGLE.update({'hm_%s_%s' % (n, d): dict(size=sz if d == 'x' else sz[::-1], mid=(0, 0), down=0) for n, sz in dict({'tr_' + k: (1, 1) for k in ('foreman', 'mother', 'stahl', 'choir', 'alien', 'walker', 'croc')}, track_a=(6, 3), track_b=(6, 3), buffer=(2, 3), van=(8, 3), flat=(8, 3), gard=(8, 3),
     gate_up=(5, 1), gate_dn=(5, 1), pal=(4, 1), tools=(3, 1), levers=(4, 1), desk=(2, 1), win_a=(4, 1), win_b=(4, 1), troph=(4, 1), grow=(3, 1), tank=(3, 2), calend=(1, 1)).items() for d in 'xy'})
 SINGLE.update(hm_crane=dict(size=(3, 2), mid=(.8, .5), down=0), hm_sema_a=(0, 0), hm_sema_b=(0, 0), hm_watch=dict(size=(3, 3), mid=(0, 0), down=0), hm_shed=dict(size=(4, 3), mid=(0, 0), down=0), hm_peg=(0, 0), hm_chalk=(0, 0))
+# ---- South Seven (tools/art_sued.py): _x drives towards +x, _b_ the other way
+SINGLE.update({'sd_%s%s_%s' % (n, b, d): dict(size=sz if d == 'x' else sz[::-1], mid=(0, 0), down=0) for n, sz in dict(tank_a=(7, 4), tank_b=(7, 4), tank_c=(7, 4), carrier=(7, 3)).items() for b in ('', '_b') for d in 'xy'})
+SINGLE.update({'sd_%s_%s' % (n, d): dict(size=sz if d == 'x' else sz[::-1], mid=(0, 0), down=0) for n, sz in dict(hoist=(3, 2), stones=(3, 1), phone=(1, 1), sign=(4, 1)).items() for d in 'xy'})
+SINGLE.update(sd_plinth=dict(size=(12, 12), mid=(0, 0), down=0), sd_brass_a=dict(size=(3, 2), mid=(0, 0), down=0), sd_brass_b=dict(size=(2, 1), mid=(0, 0), down=0), sd_grease=dict(size=(2, 2), mid=(.2, .2), down=0))
 # ---- Drijfmarkt's own pieces (tools/art_drijfmarkt.py)
 for d in 'xy':
     q = lambda w, h: (w, h) if d == 'x' else (h, w)

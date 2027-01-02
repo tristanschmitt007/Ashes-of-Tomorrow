@@ -145,7 +145,9 @@ func _build() -> void:
 	_pages = []
 	if man.has("anims"):                                # a figure with movements of its own length (tools/art_tripo_chars.py --atlas)
 		_anims = ANIMS.duplicate()
-		for k in man["anims"]: _anims[k] = [int(man["anims"][k][0]), int(man["anims"][k][1]), float(man["anims"][k][2]), bool(man["anims"][k][3])]
+		for k in man["anims"]:                          # the first entry may be a list of columns here too
+			var mk: Array = man["anims"][k]
+			_anims[k] = [mk[0] if mk[0] is Array else int(mk[0]), int(mk[1]), float(mk[2]), bool(mk[3])]
 	_run = man.get("run", [])
 	_graze = man.get("graze", [])
 	_stride = man.get("stride", [])

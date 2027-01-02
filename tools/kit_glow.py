@@ -1,7 +1,7 @@
 """Windows with a lamp behind them: takes the renders "<name>_glow" of tools/art_kit.py (job key "glow": only the light the panes give) and
 puts them into the game as a second picture of a ship (assets/props/<name>_glow.webp) or a house (assets/roofs/<roof>_glow.webp). The
 manifest entry of the thing gets "glow": [numbers of the 24 px strips with light in them]. scripts/world/ext/lit.gd shows them at night.
-usage: python -I tools/kit_glow.py <raw dir> [--only a,b] [--fox]      (--fox: no lamp but foxfire in a jar, as in Gruenwehr: pale green)"""
+usage: python -I tools/kit_glow.py <raw dir> [--only a,b] [--fox] [--dark]      (--dark: paint the lenses of --only unlit in the day picture; --fox: no lamp but foxfire in a jar, as in Gruenwehr: pale green)"""
 import sys, os, json, glob, re
 import numpy as np
 from PIL import Image, ImageFilter
@@ -9,6 +9,13 @@ Image.MAX_IMAGE_PIXELS = None
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); RAW = sys.argv[1]
 only = sys.argv[sys.argv.index('--only') + 1].split(',') if '--only' in sys.argv else None
 FOX = '--fox' in sys.argv; PANE, HALO = ((.66, .95, .60), (.42, 1, .50)) if FOX else ((.96, .70, .38), (1, .62, .28))
+if '--dark' in sys.argv:                                     # a lamp that is off by day: its lens in the day picture becomes unlit glass (needs the glow picture in the game)
+    for n in only:
+        p = os.path.join(ROOT, 'assets/props', n + '.webp'); day = Image.open(p).convert('RGBA'); g = Image.open(p[:-5] + '_glow.webp').convert('L'); m = g.point(lambda v: 255 if v > 90 else 0).filter(ImageFilter.MaxFilter(5)).filter(ImageFilter.GaussianBlur(.8)); b = m.getbbox()
+        d = np.asarray(day, np.float32).copy(); Y, X = np.mgrid[0:d.shape[0], 0:d.shape[1]]; u, v = (X - b[0]) / (b[2] - b[0]), (Y - b[1]) / (b[3] - b[1]); r = np.hypot(u - .5, v - .5) * 2
+        glass = np.stack([(44 + 26 * (1 - v) + 10 * np.cos(r * 20)) * k for k in (.86, .95, 1.0)], -1) + (np.exp(-((u - .34) / .10) ** 2 - ((v - .34) / .16) ** 2) * 90)[..., None]; w = np.asarray(m, np.float32)[..., None] / 255
+        d[..., :3] = d[..., :3] * (1 - w) + glass * w; Image.fromarray(d.clip(0, 255).astype('uint8')).save(p, quality=92, method=6); print('  unlit by day:', n, b)
+    sys.exit()
 PANE0, HALO0 = PANE, HALO; OTHER = {('bo_cradle', 'bo_mainswitch'): ((1, .30, .18), (1, .14, .07)), ('bo_medplant',): ((.66, .95, .60), (.42, 1, .50)), ('bo_ladle', 'bo_moulds'): ((1, .55, .16), (1, .36, .08))}      # a warning lamp, a pilot lamp, steel
 FILES = {'props': os.path.join(ROOT, 'assets/props/manifest.json'), 'roofs': os.path.join(ROOT, 'assets/roofs/manifest.json')}
 MAN = {k: json.load(open(f, encoding='utf-8')) for k, f in FILES.items()}

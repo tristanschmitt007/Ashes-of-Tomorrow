@@ -153,13 +153,13 @@
  "boss_surveyor": {"name": "The Surveyor", "sprite": "tp_alien", "portrait": "alien", "level": 20, "hp_max": 260, "ap_max": 10, "ac_base": 10, "boss": true,
   "attrs": {"STR": 6, "PER": 10, "END": 8, "CHA": 5, "INT": 10, "AGI": 8, "LCK": 8, "WIL": 10},
   "skills": {"energy": 95, "unarmed": 70},
-  "natural": {"name": "A small movement of the hand", "dmg": [16, 26], "ap": 5, "skill": "energy", "range": 16, "dtype": "energy", "pen": 40, "sfx": "shot_energy"},
+  "natural": {"name": "Stillness Emitter", "dmg": [16, 26], "ap": 5, "skill": "energy", "range": 16, "dtype": "energy", "pen": 40, "sfx": "shot_energy"},
   "mods": {"dr_normal": 30, "dr_energy": 50, "dr_fire": 30, "dr_poison": 85, "dr_psychic": 85, "rad_resist": 100},
   "flags": ["fearless", "night_vision", "immune_poisoned", "immune_stunned", "immune_knockdown", "immune_blind"],
   "team": "boss_surveyor", "morale": 100, "xp": 3000, "tags": ["mutant"], "sfx": {"hurt": "clock_stop", "die": "clock_stop"}, "dialogue": "boss_surveyor",
   "light": {"color": "#9fffd0", "r": 3, "e": 0.5},
   "inv": [["alien_emitter", 1], ["bs_slate", 1]],
   "on_death": ["set_flag('met_surveyor')", "set_flag('surveyor_dead')", "set_hostile('boss_surveyor', false)", "karma_add(-10)"],
-  "barks": ["It does not look up.", "The thing in its hand ticks. Once."],
-  "desc": "Grey, and half as tall again as a man, and thin in the way of something drawn rather than born. The head is too big for the neck. The eyes are black all the way through and do not close. It holds something small in one hand. It does not look at you. You have the strong impression that it has already counted you."}
+  "barks": ["It does not look up.", "The small thing in its left hand ticks. Once."],
+  "desc": "Grey, and half as tall again as a man, and thin in the way of something drawn rather than born. The head is too big for the neck. The eyes are black all the way through and do not close. It holds something small in its left hand. In its right hand it holds a plasma pistol of the kind that used to hang in every good shop window, and it holds it as one holds a word one has learned. It does not look at you. You have the strong impression that it has already counted you."}
 }

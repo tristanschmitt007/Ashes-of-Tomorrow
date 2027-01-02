@@ -1157,7 +1157,7 @@
   "nodes": {
    "first": {
     "speaker": "",
-    "text": "It is half as tall again as a man, and the head is too big for the neck. It does not look up. The small thing in its hand ticks.\n\nYou say something. You are not sure afterwards what. It answers once, without turning, and the voice it uses is your own.\n\n\"Your absence has been noted.\"\n\nThen it goes back to what it is holding.",
+    "text": "It is half as tall again as a man, and the head is too big for the neck. It does not look up. The small thing in its left hand ticks. The thing in its right hand is a pistol, and not one of theirs: one of ours.\n\nYou say something. You are not sure afterwards what. It answers once, without turning, and the voice it uses is your own.\n\n\"Your absence has been noted.\"\n\nThen it goes back to what it is holding.",
     "options": [
      {
       "text": "[Hold out your death certificate.]",
@@ -1166,7 +1166,7 @@
       "if": "has_item('death_certificate')"
      },
      {
-      "text": "[Look at the thing in its hand.]",
+      "text": "[Look at the small thing in its left hand.]",
       "to": "slate",
       "any": true
      },
@@ -1199,7 +1199,7 @@
       "if": "has_item('death_certificate')"
      },
      {
-      "text": "[Look at the thing in its hand.]",
+      "text": "[Look at the small thing in its left hand.]",
       "to": "slate",
       "any": true
      },
@@ -1245,7 +1245,7 @@
    },
    "trade": {
     "speaker": "",
-    "text": "It takes the certificate. It reads it, as far as you can tell, with interest: name, date, 03:17, cause. The thing in its hand does not tick. It puts the paper away somewhere in itself, the way you would file a thing that had finally come in.\n\nThen it reaches behind itself, into nothing, as you would into a cupboard, and holds something out to you, handle first.\n\nIt is very cold, and it is not heavy enough.",
+    "text": "It takes the certificate. It reads it, as far as you can tell, with interest: name, date, 03:17, cause. The small thing does not tick. It puts the paper away somewhere in itself, the way you would file a thing that had finally come in.\n\nThen it reaches behind itself, into nothing, as you would into a cupboard, and holds something out to you, handle first: a pistol, like its own.\n\nIt is very cold, and it is not heavy enough.",
     "options": [
      {
       "text": "[Take it.]",

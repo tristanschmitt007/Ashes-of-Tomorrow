@@ -14,7 +14,7 @@ for f in ("alpine_rock", "snow", "moss", "forest_floor", "sand_wet", "farmland")
 W, H = 150, 104
 def say(t, kind="info"): return "say('%s', '%s')" % (t.replace("'", "\\'"), kind)
 m = Map("kaltwasser_foot", "Kaltwasser, under the wall", W, H, floor="grass_dry", music="settlement", amb="weir", region="alpine_vaults", biome="mountains",
-        weather=["overcast", "clear", "fog", "overcast", "rain", "clear"], spawn_face=2, border_force={"n": "alp", "w": "alp"}, border_gap={"n": [8, 150]}, on_enter=["shells()"],
+        weather=["overcast", "clear", "fog", "overcast", "rain", "clear"], spawn_face=2, border_force={"n": "alp", "w": "alp"}, border_gap={"n": [8, 120]}, on_enter=["shells()"],
         first_enter=["show_text('Under the wall', 'It takes you a while to find the top of it.\\n\\nFrom up there it was a road. From down here it is the end of the world, and it is wet, and behind it there is a lake. One can hear it: a long way up, white water is coming down the second gate, and the ground trembles with it, very slightly, like the skin of an animal asleep.\\n\\nThere are three houses. Somebody is baking bread.')", "set_flag('kw_foot')", "xp(30)"])
 m.rng = R = random.Random(20810314)
 THEFT = ["add_num('kw_pilfer', 1)", "karma_add(-1)", say("They are guests here, and so are you. One doesn't.", "dim")]
@@ -32,6 +32,12 @@ m.fill(14, 8, 126, 2, "concrete_cracked"); m.fill(0, 0, W, 8, "concrete")
 for x in range(W):
     for y in range(8): m.block(x, y) if y == 7 else None
 m.meta["blocks"] = [b for b in m.meta.get("blocks", []) if b[1] != 7] + [[0, 0, W, 8, 1]]
+# the right bank: where the wall ends the mountain goes on, with scree in front of it
+m.fill(136, 0, W - 136, 10, "alpine_rock"); R2 = random.Random(77)
+for x in range(136, W):
+    for y in range(0, 10):
+        if R2.random() < .22: m.fl[y][x] = "snow" if R2.random() < .6 else "gravel"
+for x, y, k in ((136, 7, "rk_alp_a"), (138, 4, "rk_alp_b"), (141, 7, "rk_alp_e"), (143, 3, "tree_spruce_black"), (139, 1, "tree_spruce"), (145, 6, "rk_alp_c"), (147, 2, "tree_spruce_black"), (148, 8, "rk_alp_f"), (136, 2, "tree_dead_conifer"), (141, 1, "rk_alp_d")): m.prop(k, x, y, lint=False, name="Scree" if k[:2] == "rk" else None) if k[:2] == "rk" else m.prop(k, x, y, lint=False)
 def edge(x0, x1, y0, y1):                                   # the walls of the basin
     for y in range(y0, y1):
         for x in (x0, x1): m.fl[y][x] = "concrete"

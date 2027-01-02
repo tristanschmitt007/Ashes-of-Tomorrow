@@ -389,6 +389,7 @@ func t_fights() -> void:
 		ok(bx._marks.get_parent() == m and bx._marks.visible and bx._marks.z_index < 0, "%s: marker layer lies on the map under the actors" % tpl)
 		var hp_guard := [0, 0]
 		await fight(boss, 45, func(r):
+			if bx.is_lesser(boss) and _tells.is_empty() and r < 25: boss.c["hp"] = Rules.max_hp(boss.c)      # a slow walker may fall before it has come near enough for its special: it gets the time
 			if guard_flag != "":
 				if r == 1: hp_guard[0] = int(boss.c["hp"])
 				if r == 3:
@@ -713,7 +714,7 @@ func t_alts() -> void:
 	ok(G.hour() == 3 and G.minute() == 0 and boss != null, "surveyor: there at 03:00 (wait_until)")
 	if boss != null:
 		ok(not boss.hostile_now, "surveyor: not hostile")
-		ok(talk("boss_surveyor", ["Look at the thing in its hand", "Step back"]) == "end" and G.flag("met_surveyor"), "surveyor: answers once")
+		ok(talk("boss_surveyor", ["Look at the small thing in its left hand", "Step back"]) == "end" and G.flag("met_surveyor"), "surveyor: answers once")
 		var d: Dictionary = DB.dialogues["boss_surveyor"]
 		ok(String(d["nodes"]["first"]["text"]).find("Your absence has been noted.") >= 0, "surveyor: says its one line")
 		ok(talk("boss_surveyor", ["Walk away"]) == "end", "surveyor: does not answer a second time")

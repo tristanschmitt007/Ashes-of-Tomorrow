@@ -289,9 +289,12 @@ class Rig:
                 a, b = to[e.vertices[0]], to[e.vertices[1]]
                 if a != b: near[a].add(b); near[b].add(a)
             best = np.full(len(W), 9.0); who = np.full(len(W), -1); S = {}; P = list(parts)
+            put = {g.index for g in m.vertex_groups if g.name.startswith("on_")}; loose = np.zeros(len(W), bool)      # a thing in a hand is no part of the arm: the way along the skin does not begin on it
+            for v in m.data.vertices if put else ():
+                if any(g.group in put and g.weight > 0 for g in v.groups): loose[to[v.index]] = True
             for k, n in enumerate(P):
                 J = np.array(parts[n]); seg = np.linalg.norm(np.diff(J, axis=0), axis=1); cum = np.concatenate(([0], np.cumsum(seg))); far = np.full(len(W), 9.0); far[:] = np.inf
-                tip = int(np.argmin(np.linalg.norm(W - J[-1], axis=1))); far[tip] = 0; q = [(0.0, tip)]; reach = cum[-1] * (1.04 if n in tight else 1.35)      # tight: a hose or an apron that is sewn to the body: no further along the surface than its own length
+                tip = int(np.argmin(np.linalg.norm(W - J[-1], axis=1) + loose * 9)); far[tip] = 0; q = [(0.0, tip)]; reach = cum[-1] * (1.04 if n in tight else 1.35)      # tight: a hose or an apron that is sewn to the body: no further along the surface than its own length
                 while q:
                     d, i = heapq.heappop(q)
                     if d > far[i] or d > reach: continue
@@ -683,39 +686,50 @@ def choir():
                              (.56, plus(stand, dz=-.115, pitch=3, head=14, h2=16, h3=16, cr=18, to=26, wl=-36, wr=-36, sac=10, fla=34, **wide)), (.68, plus(stand, dz=-.080, pitch=1, head=-2, h2=-5, h3=-5, cr=-6, to=-8, wl=10, wr=10, sac=-6, fla=2, **wide)), (.84, plus(stand, dz=-.050, head=6, h2=4, h3=4)), (1, stand)], t)
     return dict(idle=idle, listen=listen, walk=walk, run=run, attack=attack, hit=hit, die=die, sp1=sp1, sp2=sp2, rest=lambda t: {})
 def surveyor():
-    """long slow steps without a sound, the hands held up before the breast; the head turns first and the body follows"""
-    hold = dict(als=-6, ars=-6, alu=-22, aru=-22, ale=-66, are=-72, ali=24, ari=30, alh=-10, arh=-4)      # forearms raised, hands before the body
-    stand = dict(dz=-.014, neck=3, head=-6, hl=dict(x=.016, yaw=6), hr=dict(x=-.016, yaw=-6), **hold)
-    def idle(t): return plus(stand, dz=-.014 - .003 * sn(t), bend=1.2 * sn(t, .1), headr=3.5 * sn(t, .2), heady=4 * sn(t, .45), neck=3 + 1.5 * sn(t, .2), ale=-66 + 5 * sn(t, .3), are=-72 - 4 * sn(t, .15), alh=-10 + 12 * sn(t, .5), arh=-4 + 10 * sn(t, .8), alt=8 * sn(2 * t, .1))
+    """it lopes: the weight falls from one long leg onto the other, hips, back, neck and head follow one after the other like a whip drawn slowly through water. The left hand swings free, the right one carries the thing with the three claws"""
+    arm = dict(als=4, alu=-17, ale=-20, ali=6, alh=6, ars=10, aru=-12, are=-46, ari=8, arh=-16)                # left: hanging, a little bent; right: the thing at the hip, its claws forwards and down
+    stand = dict(dz=-.026, dy=-.008, roll=-1.5, bend=5, bendy=-3, neck=9, head=-13, hl=dict(x=.028, yaw=7), hr=dict(x=-.030, y=-.006, yaw=-9), **arm)
+    def idle(t):
+        # the weight goes over to the other leg and comes back; the free hand plays; the head hangs over to one side and slowly rights itself
+        return plus(stand, dz=-.026 - .006 * sn(t, .1), dy=-.008 - .010 * sn(t, .05), roll=-1.5 - 2.2 * sn(t, .05), yaw=2.5 * sn(t, .2), bend=5 + 2.4 * sn(t, .2), bendy=-3 - 4 * sn(t, .25), neck=9 + 3 * sn(t, .32), necky=4 * sn(t, .35), head=-13 - 3 * sn(t, .4), heady=7 * sn(t, .42), headr=8 * sn(t, .2),
+                    als=4 + 4 * sn(t, .35), alu=-17 - 2 * sn(t, .1), ale=-24 + 9 * sn(t, .45), alh=8 + 18 * sn(t, .6), alt=14 * sn(2 * t, .1), ars=10 + 3 * sn(t, .3), are=-46 + 5 * sn(t, .42), arh=-16 - 5 * sn(t, .55))
     def listen(t):
-        q = lambda y, r, n=0.0, **kw: plus(stand, necky=y * .35, heady=y, headr=r, bendy=y * .2, neck=3 + n, **kw)
-        return keys([(0, idle(0)), (.17, q(26, 12)), (.38, q(34, 24, 8, are=-88)), (.55, q(0, 30, 14, are=-94)), (.75, q(-32, -20, 4)), (1, idle(0))], t)
-    def step(t, duty, A, lift, lean, **kw):
-        t = t * 2 % 1.0; o = dict(dz=-.036 + .010 * math.cos(4 * math.pi * t), dy=-.008 * sn(t, .30), pitch=lean, roll=1.5 * sn(t, .30), yaw=5 * sn(t, .25), bendy=-9 * sn(t, .25), bend=2, neck=6 + 2 * sn(2 * t), head=-11 - lean * .6, necky=3 * sn(t, .25), **hold); o.update(kw)
-        o["als"] = -6 - 9 * sn(t, .25); o["ars"] = -6 + 7 * sn(t, .25); o["alh"] = -10 + 8 * sn(2 * t, .3); o["arh"] = -4 + 8 * sn(2 * t, .7)
-        for f, ph in (("hl", 0), ("hr", .5)): o[f] = gait(ph + t, duty, A, lift, heel=40, hang=28, mid=.01)
+        q = lambda y, r, n=0.0, **kw: plus(stand, bendy=-3 + y * .30, necky=y * .35, heady=y * .9, headr=r, neck=9 + n, **kw)
+        return keys([(0, idle(0)), (.17, q(24, 14, -3, ale=-40, alh=20)), (.38, q(38, 30, 8, dz=-.034, als=-14, ale=-62, alh=-16, alt=10)), (.55, q(4, 36, 16, dz=-.045, bend=10, als=-24, ale=-76, alh=12)), (.75, q(-36, -24, 2, ars=-4, are=-60, yaw=-5)), (1, idle(0))], t)
+    def step(t, duty, A, lift, lean, k, **kw):
+        t = t * 2 % 1.0; s = lambda ph, n=1: sn(n * t, ph)                                                # k: how much everything swings
+        o = dict(dz=-.050 + .017 * math.cos(4 * math.pi * (t - .05)), dx=.008 * s(.1, 2), dy=-.017 * s(.27), pitch=lean * .5 + 1.5 * s(.15, 2), roll=3.6 * k * s(.30), yaw=8.5 * k * s(.25),
+                 bend=5 + lean * .6 + 3.0 * s(.20, 2), bendy=-15 * k * s(.21), twist=-3.5 * k * s(.24), neck=11 + 4.0 * s(.08, 2), necky=3.5 * k * s(.12), head=-16 - lean * .8 - 4.0 * s(.98, 2), heady=4.5 * k * s(.12), headr=-4.5 * k * s(.20), **arm)
+        # the free arm: shoulder first, then the elbow, then the hand, each later than the one before; the other one carries weight and moves half as far
+        o["als"] = 7 - 25 * k * s(.25); o["alu"] = -15 + 3 * s(.1, 2); o["ale"] = -24 - 17 * k * s(.14); o["ali"] = 6 + 5 * k * s(.2); o["alh"] = 8 + 20 * k * s(.02); o["alt"] = 8 * k * s(.1)
+        o["ars"] = 9 + 12 * k * s(.22); o["aru"] = -12 + 2 * s(.6, 2); o["are"] = -46 + 8 * k * s(.12); o["arh"] = -15 - 7 * k * s(.03); o.update(kw)
+        for f, ph in (("hl", 0), ("hr", .5)): o[f] = gait(ph + t, duty, A, lift, heel=46, hang=36, mid=.012)
         return o
-    def walk(t): return step(t, .58, .125, .060, 2.0)
-    def run(t): return step(t, .46, .165, .110, 9.0, ale=-84, are=-84)
-    # one long arm comes up, the fingers open, and whoever stands in front of it is measured
-    wind = plus(stand, dx=-.02, dz=-.03, yaw=-10, bendy=-10, heady=14, headr=8, ars=-4, aru=-10, are=-112, arf=-20, ale=-72, hr=dict(x=-.05, yaw=-20))
-    aim = plus(stand, dx=.02, dz=-.03, yaw=10, bendy=10, heady=-14, neck=8, head=-10, ars=-74, aru=-24, are=-14, ari=10, arh=-8, als=10, ale=-50, hl=dict(x=.07), hr=dict(x=-.05, yaw=-20, heel=10))
-    shot = plus(aim, dx=.016, dz=-.026, bend=-5, neck=0, head=-12, ars=-86, are=-10, arh=-30)
-    away = plus(stand, dx=.01, dz=-.02, ars=-40, are=-54, heady=-8, hl=dict(x=.05), hr=dict(x=-.03))
-    def attack(t): return keys([(0, stand), (.22, wind), (.44, aim), (.56, shot), (.70, plus(aim, arh=-14, headr=8)), (.86, away), (1, stand)], t)
-    hurt = plus(stand, dx=-.035, dz=-.03, pitch=-6, bend=-12, bendy=-14, neck=-8, head=-6, heady=-22, headr=-16, als=-40, alu=20, ale=-60, ars=-30, aru=14, are=-50, hl=dict(x=.03), hr=dict(x=-.07, yaw=-16))
+    def walk(t): return step(t, .56, .162, .080, 3.0, 1.0)
+    def run(t):
+        o = step(t, .42, .200, .140, 15.0, 1.25); u = t * 2 % 1.0
+        return plus(o, dz=-.058 + .026 * math.cos(4 * math.pi * (u - .12)), als=34 - 20 * sn(u, .25), ale=-20 - 12 * sn(u, .12), alu=-4, ars=-22 + 9 * sn(u, .22), are=-36 + 6 * sn(u, .1), arh=-16)
+    # the shot: it folds up like a heron, the thing drawn back beside the head; the long arm goes out, the head lies down along it; the kick runs through the whole body to the other hand
+    wind = plus(stand, dx=-.045, dz=-.060, pitch=-2, roll=3, yaw=-20, bend=7, bendy=-20, neck=4, head=-6, heady=28, headr=10, ars=26, aru=8, are=-118, ari=-4, arh=10, als=-44, alu=-14, ale=-30, alh=-20, hl=dict(x=.035), hr=dict(x=-.055, yaw=-24))
+    aim = plus(stand, dx=.035, dz=-.052, pitch=3, yaw=14, bend=7, bendy=16, neck=12, necky=-8, head=-10, heady=-16, headr=-16, ars=-63, aru=4, are=-25, ari=-19, arh=-9, als=34, alu=6, ale=-46, alh=24, hl=dict(x=.085), hr=dict(x=-.060, yaw=-22, heel=14))
+    shot = plus(aim, dx=.006, dz=-.040, pitch=-3, bend=-5, bendy=8, neck=2, head=-16, headr=-8, ars=-70, aru=-1, are=-18, ari=-14, arh=-10, als=48, ale=-64, alh=-10)
+    back = plus(aim, dx=.024, dz=-.058, bend=9, neck=14, head=-12, headr=-22, ars=-58, aru=4, are=-30, ari=-19, arh=-4, als=22, ale=-34, alh=34)
+    away = plus(stand, dx=.016, dz=-.034, yaw=4, bendy=2, heady=-8, headr=-6, ars=-11, aru=-18, are=-42, ari=-4, arh=-10, als=12, ale=-30, alh=14, hl=dict(x=.060), hr=dict(x=-.040))
+    def attack(t): return keys([(0, stand), (.24, wind), (.45, aim), (.56, shot), (.70, back), (.86, away), (1, stand)], t)
+    hurt = plus(stand, dx=-.050, dz=-.045, pitch=-8, roll=6, yaw=10, bend=-13, bendy=-18, neck=-12, head=-8, heady=-26, headr=-22, als=-52, alu=26, ale=-64, alh=-24, ars=-20, aru=18, are=-58, arh=12, hl=dict(x=.045), hr=dict(x=-.080, yaw=-18, heel=12))
     def hit(t): return keys([(0, stand), (.35, hurt), (1, stand)], t)
-    # the knees fold, it sits back on its heels, and then the long body goes over backwards
-    k1 = plus(stand, ground=1, dz=-.17, dx=-.02, pitch=6, bend=14, neck=16, head=12, als=-6, alu=0, ale=-30, ars=-10, aru=0, are=-30, hl=dict(x=.03, heel=20), hr=dict(x=-.02, heel=34))
+    # the knees fold, it sits back on its heels, and then the long body goes over backwards; the hand does not let go
+    k1 = plus(stand, ground=1, dz=-.17, dx=-.02, pitch=6, roll=5, bend=14, bendy=8, neck=16, head=12, headr=14, als=-6, alu=0, ale=-30, alh=20, ars=-10, aru=0, are=-30, arh=6, hl=dict(x=.03, heel=20), hr=dict(x=-.02, heel=34))
     k2 = plus(stand, ground=1, dz=-.30, dx=-.07, pitch=-24, bend=-6, bendy=10, neck=-14, head=-12, heady=14, als=30, alu=18, ale=-26, ars=26, aru=24, are=-24, hl=dict(x=.03, y=.03, heel=12), hr=dict(x=-.01, y=-.03, heel=30))
-    last = dict(ground=1, dx=.10, pitch=-88, yaw=6, roll=4, bend=-3, bendy=8, neck=-10, head=4, heady=30, headr=14, als=30, alu=34, ale=-20, ali=10, alh=-14, ars=14, aru=44, are=-24, ari=22, arh=-20, hl=dict(x=.06, y=.05, z=.11, heel=24, b=1), hr=dict(x=.02, y=-.045, z=.02, heel=30, b=1))
+    last = dict(ground=1, dx=.10, pitch=-88, yaw=6, roll=4, bend=-3, bendy=8, neck=-10, head=4, heady=30, headr=14, als=30, alu=34, ale=-20, ali=10, alh=-14, ars=47, aru=45, are=19, ari=49, arh=31, art=6, hl=dict(x=.06, y=.05, z=.11, heel=24, b=1), hr=dict(x=.02, y=-.045, z=.02, heel=30, b=1))
     def die(t): return keys([(0, hurt), (.2, k1), (.4, k2), (.62, plus(last, pitch=-76, heady=10, alu=20)), (.8, plus(last, pitch=-85)), (1, last)], t)
-    # sp1: both arms rise, the fingers open, and everything holds its breath; sp2: one arm straight up, and then it drops like a plumb line
+    # sp1: it holds the thing upright before its face, the other hand opens over it, and everything holds its breath; sp2: the long arm straight up, and then it drops like a plumb line
     def sp1(t):
-        q = 1.0 if .35 < t < .80 else 0.0; up = plus(stand, dz=.006, bend=-5, neck=-4, head=-14, als=-58, ars=-58, alu=34, aru=34, ale=-34, are=-34, ali=0, ari=0, alh=-34, arh=-34, hl=dict(x=.016, heel=14), hr=dict(x=-.016, heel=14))
-        return plus(keys([(0, stand), (.20, plus(stand, dz=-.045, bend=7, neck=12, head=12, ale=-96, are=-96, alu=-26, aru=-26)), (.42, up), (.74, plus(up, neck=2, head=-10, alh=-20, arh=-20)), (1, stand)], t), headr=8 * q * sn(3 * t), alt=14 * q * sn(3 * t, .2), art=14 * q * sn(3 * t, .6))
-    def sp2(t): return keys([(0, stand), (.24, plus(stand, dz=-.006, bend=-6, neck=-8, head=-16, heady=-8, ars=-150, aru=6, are=-16, ari=0, arh=-20, als=-4, ale=-80, hr=dict(x=-.03))), (.40, plus(stand, dz=.004, bend=-8, neck=-10, head=-18, heady=-8, ars=-166, aru=8, are=-6, ari=0, arh=-34, ale=-84, hr=dict(x=-.03, heel=12))),
-                             (.54, plus(stand, dx=.03, dz=-.050, pitch=5, bend=16, neck=10, head=-4, heady=-4, ars=-52, aru=-10, are=-4, ari=0, arh=10, als=16, ale=-40, hl=dict(x=.07), hr=dict(x=-.06, heel=20))), (.72, plus(stand, dx=.024, dz=-.044, pitch=4, bend=13, neck=10, head=-8, ars=-46, aru=-10, are=-8, ari=0, arh=-6, als=12, ale=-46, hl=dict(x=.07), hr=dict(x=-.06, heel=18))), (1, stand)], t)
+        q = 1.0 if .35 < t < .80 else 0.0; up = plus(stand, dz=.004, pitch=-2, bend=-7, neck=-6, head=-12, als=-72, alu=18, ale=-44, ali=14, alh=-40, ars=-52, aru=-18, are=-92, ari=14, arh=-24, hl=dict(x=.020, heel=16), hr=dict(x=-.022, heel=16))
+        return plus(keys([(0, stand), (.20, plus(stand, dz=-.070, pitch=3, bend=12, neck=16, head=10, als=-20, ale=-84, alu=-24, ars=8, are=-84, aru=-18)), (.42, up), (.74, plus(up, neck=2, head=-8, alh=-20, arh=-14, dz=-.006)), (1, stand)], t), headr=9 * q * sn(3 * t), alt=16 * q * sn(3 * t, .2), alh=8 * q * sn(5 * t), bendy=4 * q * sn(2 * t, .2))
+    def sp2(t): return keys([(0, stand), (.24, plus(stand, dz=-.010, roll=-4, bend=-7, bendy=-10, neck=-8, head=-16, heady=-10, ars=-146, aru=4, are=-20, ari=0, arh=-14, als=-10, ale=-60, alh=-20, hr=dict(x=-.03))), (.40, plus(stand, dz=.006, roll=-5, bend=-10, bendy=-12, neck=-12, head=-18, heady=-10, headr=10, ars=-164, aru=6, are=-10, ari=0, arh=-16, als=6, ale=-70, alh=10, hr=dict(x=-.03, heel=14))),
+                             (.54, plus(stand, dx=.045, dz=-.075, pitch=6, yaw=10, bend=18, bendy=14, neck=12, head=-14, headr=-12, ars=-71, aru=1, are=-23, ari=-15, arh=-7, als=36, alu=4, ale=-40, alh=26, hl=dict(x=.095), hr=dict(x=-.065, heel=24))),
+                             (.72, plus(stand, dx=.034, dz=-.060, pitch=4, yaw=8, bend=14, bendy=10, neck=12, head=-16, headr=-16, ars=-69, aru=-7, are=-24, ari=-12, arh=-18, als=26, alu=0, ale=-52, alh=6, hl=dict(x=.090), hr=dict(x=-.062, heel=20))), (1, stand)], t)
     return dict(idle=idle, listen=listen, walk=walk, run=run, attack=attack, hit=hit, die=die, sp1=sp1, sp2=sp2, rest=lambda t: {})
 def mother():
     """half a ton on two legs like gateposts: the whole of her goes over each foot, and what hangs on her (belly, apron, hoses) arrives a moment later"""

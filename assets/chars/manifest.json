@@ -651,7 +651,23 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2
+  "s": 2,
+  "anims": {
+   "melee": [
+    [
+     12,
+     13,
+     13,
+     19,
+     21,
+     21
+    ],
+    6,
+    11.0,
+    false
+   ]
+  },
+  "hit_t": 0.38
  },
  "tp_secbot": {
   "frame": 212,
@@ -747,7 +763,23 @@
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2
+  "s": 2,
+  "anims": {
+   "melee": [
+    [
+     12,
+     13,
+     13,
+     19,
+     21,
+     21
+    ],
+    6,
+    11.0,
+    false
+   ]
+  },
+  "hit_t": 0.38
  },
  "tp_commander": {
   "frame": 180,
@@ -1897,15 +1929,69 @@
   "s": 3
  },
  "tp_snapper": {
-  "frame": 284,
+  "frame": 260,
   "anchor": [
-   142,
-   206
+   130,
+   192
   ],
   "layer": "body",
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2
+  "s": 3,
+  "atlas": 2,
+  "hit_t": 0.42,
+  "anims": {
+   "idle": [
+    0,
+    16,
+    6.7,
+    true
+   ],
+   "walk": [
+    16,
+    1,
+    1.4,
+    true
+   ],
+   "melee": [
+    17,
+    12,
+    16.0,
+    false
+   ],
+   "hit": [
+    29,
+    4,
+    9.5,
+    false
+   ],
+   "death": [
+    33,
+    10,
+    9.1,
+    false
+   ],
+   "shoot": [
+    17,
+    12,
+    16.0,
+    false
+   ]
+  },
+  "run": [
+   43,
+   1,
+   2.0
+  ],
+  "stride": [
+   0.0,
+   0.0
+  ],
+  "listen": [
+   44,
+   16,
+   6.7
+  ]
  }
 }

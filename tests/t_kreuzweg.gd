@@ -57,6 +57,16 @@ func new_game(d: Dictionary, pts: Dictionary = {}, coins := 0) -> void:
 	gs.close_window()
 	m = gs.map
 
+func lamps() -> void:
+	## Street lamps: a bright edge and a haze under the shade as long as their light burns (ext/lit.gd, "shine" in the props manifest).
+	for h in [[12, 0, 0], [23, 15, 99]]:
+		G.state["time"] = (int(G.state["time"]) / 1440 * 24 + h[0]) * 60
+		await reenter()
+		m.set_weather("clear")
+		for i in 5: await get_tree().process_frame
+		var n: int = m.ext["lit"].lamps_on()
+		ok(n >= h[1] and n <= h[2], "%d o'clock: %d street lamps shine" % [h[0], n])
+
 func reenter() -> void:
 	await gs.enter_map(MAP, "default")
 	gs.close_window()
@@ -566,6 +576,7 @@ func _ready() -> void:
 	test_data()
 	test_scripts()
 	await test_map()
+	await lamps()
 	await scenario_talker()
 	await scenario_soldier()
 	await scenario_fool()

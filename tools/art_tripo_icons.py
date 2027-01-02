@@ -21,7 +21,7 @@ MAP = {  # model prefix -> [item ids]; the first id names the icon
  'eigen_13': ['pistol_makeshift', 'pistol_flare', 'nail_driver', 'smg_makeshift'], 'eigen_14': ['shotgun_sawn', 'shotgun_pipe', 'shotgun_double'],
  'eigen_15': ['knife', 'shiv', 'knife_combat', 'knife_throwing', 'u_nest_tooth'], 'eigen_16': ['machete', 'cleaver', 'sword_scrap', 'blade_mono'],
  'eigen_17': ['laser_pistol', 'laser_cutter', 'coil_pistol', 'u_footnote'], 'eigen_18': ['machinegun', 'rivet_gun', 'minigun'],
- 'eigen_19': ['launcher', 'launcher_grenade'], 'eigen_20': ['arc_projector', 'plasma_caster', 'alien_emitter'],
+ 'eigen_19': ['launcher', 'launcher_grenade'], 'eigen_20': ['arc_projector', 'plasma_caster'],
  'eigen_21': ['axe_fire'], 'eigen_22': ['pipe', 'club_nail', 'rebar'], 'eigen_23': ['shock_baton', 'baton'],
  'eigen_24': ['sledgehammer', 'hammer_power', 'u_registrar_stamp', 'u_grudge'], 'eigen_25': ['spear', 'spear_boar', 'u_thornmother'],
  'eigen_26': ['knuckles', 'knuckles_spiked', 'claw_glove', 'shock_glove', 'u_handshake'], 'eigen_27': ['molotov'], 'eigen_28': ['dynamite'],

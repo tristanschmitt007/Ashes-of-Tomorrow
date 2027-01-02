@@ -1403,7 +1403,7 @@
   "presence": "hour() == 3",
   "arrive": "Something tall is standing at the end of the trench. It was not there a moment ago, and it has clearly been there for some time.",
   "leave": "You look away and back. There is only the trench, and two long footprints in the fused earth.",
-  "intro": "The Surveyor does not resist. The thing in its hand ticks once more. Then it turns its head and looks at you.",
+  "intro": "The Surveyor does not resist. The small thing in its left hand ticks once more. Then it turns its head and looks at you, and the pistol in its right hand lights up from within.",
   "phases": [
    {
     "id": "survey",
@@ -1415,7 +1415,7 @@
     "name": "Recounting",
     "hp": 50,
     "per_turn": 2,
-    "say": "The Surveyor presses its thumb to the thing in its hand until the count goes out, and begins again, quickly, from one."
+    "say": "The Surveyor presses its thumb to the small thing in its left hand until the count goes out, and begins again, quickly, from one."
    }
   ],
   "abilities": [
@@ -1435,7 +1435,7 @@
     "status_chance": 50,
     "cd": 2,
     "w": 3,
-    "tell": "It holds the small thing out on the flat of its hand toward {target}. Around your feet the dust stops drifting.",
+    "tell": "It holds the pistol upright before its face and opens its other hand over the muzzle. Around {target} the dust stops drifting.",
     "hit": "For one second nothing in that circle moves, including blood.",
     "miss": "A circle of ground holds perfectly still, with nobody in it.",
     "sfx": "clock_stop",
@@ -1457,7 +1457,7 @@
     "pen": 40,
     "cd": 3,
     "w": 2,
-    "tell": "It puts out one long finger and closes an eye behind it, as a man checks whether a wall is true. {target} is the wall.",
+    "tell": "The long arm goes straight up, pistol to the sky, and hangs there like a plumb line held the wrong way round. Then it looks for what is not true, and finds {target}.",
     "hit": "A line is drawn.",
     "miss": "A line is drawn through nothing.",
     "sfx": "shot_energy",
