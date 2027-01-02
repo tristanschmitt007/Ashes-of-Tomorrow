@@ -411,7 +411,11 @@ func target(a) -> Dictionary:
 			if e.size() > 5: out["how"] = String(e[5])
 		"sell":
 			out["hex"] = Vector2i(x, y); out["face"] = int(e[4]) if e.size() > 4 else s["face"]
-			out["spots"] = [Vector2i(x, y)] + ((e[5] as Array).map(func(q): return Vector2i(int(q[0]), int(q[1]))) if e.size() > 5 else [])
+			out["spots"] = [Vector2i(x, y)]
+			for q in (e[5] if e.size() > 5 else []):        # the rows lie a quarter to one side: a place that would come out beside the counter does not count
+				var at := Vector2i(int(q[0]), int(q[1]))
+				var off := MapView.hex_center(at) - Vector2(x + 0.5, y + 0.5)
+				if absf(off.x if int(out["face"]) % 4 == 2 else off.y) <= 1.05: out["spots"].append(at)
 			if s["state"] == "sell" and (out["spots"] as Array).has((s["spot"] as Dictionary).get("hex")): out["hex"] = s["spot"]["hex"]      # (wherever behind the counter it is just now)
 		"browse":
 			var stops: Array = e[2]

@@ -238,7 +238,11 @@ func test_engine() -> void:
 	var wall: Sprite2D = m.walls[Vector2i(4, 12)]["s"]
 	ok(not e.is_open("rh_diner") and not wall.visible and wilma != null and not wilma.visible, "outside the diner: shell closed, wall and landlady hidden")
 	ok(m.props.has("rh_jukebox") and not m.props["rh_jukebox"]["node"].visible, "outside the diner: the jukebox is hidden")
-	ok(m.actor_by_id("rh_tessen").visible and m.actor_by_id("rh_lotte").visible, "the attendant under the canopy and the girl at the shop porch can be seen from outside")
+	ok(m.actor_by_id("rh_tessen").visible, "the attendant under the canopy can be seen from outside")
+	await stand(Vector2i(30, 22))                  # (the yard in front of her counter: the shop opens from there, zone key "peek")
+	ok(m.actor_by_id("rh_lotte").visible and e.is_open("rh_shop_shell"), "the girl behind the shop counter can be seen from the yard in front of it")
+	await stand(Vector2i(13, 17))
+	ok(not e.is_open("rh_shop_shell"), "and the shop is shut again from the diner")
 	await stand(Vector2i(11, 17))
 	ok(e.is_open("rh_diner") and wall.visible and wilma.visible and m.props["rh_jukebox"]["node"].visible, "on the diner steps: shell open, interior and landlady shown")
 	ok(not e.is_open("rh_station") and not e.is_open("rh_garage"), "the other shells stay closed")

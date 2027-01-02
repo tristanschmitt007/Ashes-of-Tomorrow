@@ -92,6 +92,10 @@ func _stall() -> void:
 	# (the player stands far from the stall but within sight)
 	_put(m.player, Vector2i(24, 16))
 	var seen := await _slow([s, b], 150.0)
+	# (what they do next is left to chance: look on a little when something has not come up yet)
+	for i in 6:
+		if ["lean", "sort", "wipe", "talk", "give"].all(func(g): return seen["t_sell"].has(g)) and ["look", "take", "talk"].all(func(g): return seen["t_buy"].has(g)): break
+		await _slow([s, b], 40.0, seen)
 	print("    ", seen)
 	for g in ["lean", "sort", "wipe", "talk", "give"]: ok(int(seen["t_sell"].get(g, 0)) > 0, "the seller: " + g)
 	for g in ["look", "take", "talk"]: ok(int(seen["t_buy"].get(g, 0)) > 0, "the customer: " + g)
@@ -130,9 +134,8 @@ func _stall() -> void:
 	s.gesture("")
 	ok(s.carried() == "", "and put down again")
 
-func _slow(who: Array, secs: float) -> Dictionary:
+func _slow(who: Array, secs: float, seen := {}) -> Dictionary:
 	## The same with the timers of a deal (they run in real time, so the clock is put forward).
-	var seen := {}
 	Engine.time_scale = 20.0
 	for i in int(secs / 1.0):
 		_run(who, 1.0, seen)
