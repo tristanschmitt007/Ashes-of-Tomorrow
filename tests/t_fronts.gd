@@ -242,6 +242,10 @@ func saved() -> void:
 	ok(not m.actors.any(func(a): return String(a.id).begins_with("op_") and not crew().has(a)), "nobody twice")
 	G.state["sim"].erase("fronts"); Fronts.tick(); ok(Fronts.ids().all(func(i): return Fronts.owner(i) != ""), "an old position gets the line as it was at the beginning")
 	if G.has_method("delete_save"): G.delete_save("t_fronts")
+	# whoever saved at the lock before the river was there stands on dry land now, and gets away
+	for at in [Vector2i(16, 32), Vector2i(29, 36), Vector2i(14, 22), Vector2i(20, 50)]:
+		await post_at("op_lock"); G.state["pos"] = [at.x, at.y]; await gs.enter_map("op_lock", "_saved"); m = gs.map; await wait(0.3)
+		ok(not m.is_blocked(m.player.hex) and not m.find_path(m.player.hex, Vector2i(38, 30), m.player, 1).is_empty(), "an old position in the river (%s) ends on the bank, and there is a way on (%s)" % [at, m.player.hex])
 
 func _ready() -> void:
 	await get_tree().process_frame

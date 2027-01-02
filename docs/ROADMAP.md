@@ -185,7 +185,7 @@ Three limits stand over everything below:
 11. Animations for eating, drinking and healing; a new story cutscene at the first start (the plan is shown first); wading, and a new creature of the shallows (a preview first).
 12. Cleverer fights: enemies who flank and give up, levels of aggression, roles in the group, noise, surroundings, weak points, arenas that change, nightmare; death by difficulty.
 13. A bounty board in every town, legendary animals, treasure maps.
-14. The reactor at Isental, the glacier cave with the Ice Walker, the vault of the last family: `docs/PLANNED_AREAS.md`.
+14. The reactor at Isental, the glacier cave with the Ice Walker, the vault of the last family, the prison island with the Director: `docs/PLANNED_AREAS.md`.
 
 ## What comes next, in this order
 

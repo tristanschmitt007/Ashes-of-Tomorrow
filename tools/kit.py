@@ -146,6 +146,10 @@ SINGLE.update(sd_plinth=dict(size=(12, 12), mid=(0, 0), down=0), sd_brass_a=dict
 # ---- the ten outposts (tools/art_outposts.py)
 SINGLE.update({'op_%s_%s' % (n, d): dict(size=(w, h) if d == 'x' else (h, w), mid=(0, c) if d == 'x' else (c, 0), down=0) for n, (w, h, c) in dict(span=(14, 1, 0), booth=(3, 3, .1), bus=(11, 3, 0), logs=(5, 4, .2), planks=(4, 2, .1), saw=(7, 3, .5), frame=(3, 2, .15),
     silo=(13, 5, .1), lock_shut=(12, 2, 0), lock_open=(8, 7, -.3), windlass=(1, 1, .1)).items() for d in 'xy'})
+SINGLE.update({'op_lock_%s_%s' % (n, d): dict(SINGLE['op_lock_%s_%s' % (n, d)], down=2.05) for n in ('shut', 'open') for d in 'xy'})
+SINGLE.update({'op_%s_%s' % (n, d): dict(size=(w, h) if d == 'x' else (h, w), mid=(0, c) if d == 'x' else (c, 0), down=q) for n, (w, h, c, q) in dict(quay=(4, 1, -.5, 2.1), quayl=(4, 1, -.5, 2.1), cap=(4, 1, .5, .3), bank=(6, 1, -.5, 2.2), bankb=(6, 1, -.5, 2.2), lip=(6, 1, .5, 0),
+    store=(4, 2, 0, 0), work=(3, 1, .1, 0), genset=(2, 2, 0, 0), block=(3, 1, 0, 0)).items() for d in 'xy'})
+SINGLE.update(op_weir_low=dict(size=(12, 1), mid=(0, -.5), down=2.0), op_weir_top=dict(size=(12, 1), mid=(0, -.5), down=.6), op_foot_a=dict(size=(12, 2), mid=(0, 0), down=1.9), op_foot_b=dict(size=(6, 2), mid=(0, 0), down=.5), op_rail_a=dict(size=(12, 1), mid=(0, 0), down=.3), op_rail_b=dict(size=(6, 1), mid=(0, 0), down=.3))
 SINGLE.update({'op_jack_%d' % k: dict(size=(7, 2), mid=(0, .2), down=0) for k in range(8)})
 SINGLE.update(op_leg=dict(size=(2, 2), mid=(0, .5), down=0), op_mast=dict(size=(3, 3), mid=(0, .1), down=0), op_steeple=dict(size=(3, 3), mid=(0, 0), down=0), op_turntable=dict(size=(14, 14), mid=(0, 0), down=0), op_pole=(0, 0))
 # ---- Drijfmarkt's own pieces (tools/art_drijfmarkt.py)

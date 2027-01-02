@@ -41,4 +41,20 @@ Chosen by Tristan on 2 January 2027 ("2 und 6 sind super"). A whole convoy is fr
 
 Chosen the same day. They have been living in luxury under the ground for more than a hundred years and invite the player to dinner. The main course is the player.
 
+# 4. The prison island: the Director
+
+Chosen by Tristan on 2 January 2027 ("ja die gefängniss insel aber das gefängniss soll riesig werden und mehrere questreihen haben und einen coolen boss"; to the proposal below: "gefällt mir"). The small island below The Sunken Lowlands on the world map (region `sunken_lowlands`); so far it is only drawn on the map. Place in the order: after the reactor, the glacier cave and the vault.
+
+**What it is.** A huge prison. The descendants of the prisoners have founded a kingdom of their own in it.
+- **Places:** a harbour, a large yard, three cell blocks, the old guards' wing, and right at the bottom flooded isolation cells. A different gang rules in each cell block.
+
+**Three lines of quests**
+1. **The throne**: three gangs fight for power. The player helps one of them, makes peace between them, or becomes king.
+2. **The breakout**: a prisoner says they are innocent and wants to escape with the player. Whether that is true one has to find out.
+3. **The treasure**: smugglers have buried their loot on the island. The player looks for the pieces of the map and digs it up.
+
+**The boss: the Director.** Ran the prison before the war and is still alive, shut into a heavy suit of armour. In the fight the Director runs the whole building: locks doors, looks for the player with searchlights, and has the alarm open the cells. Whoever cuts the power beforehand takes all of that away.
+
+No dinosaurs (that was the other idea for the island; also not chosen: the ghost island with a lighthouse that is only there at night).
+
 (Offered and not chosen: the storyteller in the Maerchenwald, the carousel man, the bell woman on the bell excavator, the drowned priest.)

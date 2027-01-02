@@ -142,7 +142,6 @@
  ],
  "props": [
   {"prop": "op_saw_x", "x": 28, "y": 23, "lint": false, "id": "op_saw", "name": "The saw", "desc": "Oak, iron, and a blade with sixty-two teeth. Two are missing. They are in the trunk, and that is why everybody stopped."},
-  {"prop": "w_generator", "x": 25, "y": 24, "lint": false, "name": "Engine", "desc": "A tractor gave it, and hasn't been seen since.", "id": "p2"},
   {"prop": "op_logs_x", "x": 18, "y": 19, "lint": false, "name": "Trunks", "desc": "Spruce. Cut before the sides had agreed on whose spruce it was.", "id": "p3"},
   {"prop": "op_logs_x", "x": 18, "y": 24, "lint": false, "name": "Trunks", "desc": "Moss on the north side, and a wren on the south side.", "id": "p4"},
   {"prop": "op_logs_x", "x": 38, "y": 16, "lint": false, "name": "Trunks", "desc": "Spruce, thirty metres, in three pieces.", "id": "p5"},
@@ -171,8 +170,8 @@
   {"prop": "bench", "x": 20, "y": 31, "lint": false, "solid": false, "name": "Bench", "id": "p28"},
   {"prop": "bench", "x": 20, "y": 35, "lint": false, "solid": false, "name": "Bench", "id": "p29"},
   {"prop": "tent", "x": 15, "y": 31, "lint": false, "name": "Tent", "desc": "The hut has three bunks.", "id": "p30"},
-  {"prop": "w_toolbox", "x": 36, "y": 23, "solid": false, "container": {"loot": "toolbox"}, "lint": false, "name": "Toolbox", "desc": "FINGERS: 9. Underneath, in another hand: 8.", "op_goods": true, "id": "p31"},
-  {"prop": "crate", "x": 36, "y": 12, "container": {"loot": "crate"}, "lint": false, "name": "Crate", "desc": "Nails, and tins that look like nails.", "op_goods": true, "id": "p32"},
+  {"prop": "op_work_x", "x": 30, "y": 20, "container": {"loot": "toolbox"}, "lint": false, "name": "Workbench", "desc": "Files, a vice, spare teeth. On the board somebody has written FINGERS: 9. Underneath, in another hand: 8.", "op_goods": true, "id": "p31"},
+  {"prop": "op_store_y", "x": 36, "y": 8, "container": {"loot": "crate"}, "lint": false, "name": "Stores", "desc": "Nails, and tins that look like nails.", "op_goods": true, "id": "p32"},
   {"prop": "sandbags", "x": 29, "y": 39, "lint": false, "name": "Sandbags", "desc": "Sandbags. They have been filled, emptied, and filled again, and by now half of it is moss.", "id": "p33"},
   {"prop": "sandbags", "x": 36, "y": 39, "lint": false, "name": "Sandbags", "desc": "Sandbags. They have been filled, emptied, and filled again, and by now half of it is moss.", "id": "p34"},
   {"prop": "sandbags", "x": 38, "y": 39, "lint": false, "name": "Sandbags", "desc": "Sandbags. They have been filled, emptied, and filled again, and by now half of it is moss.", "id": "p35"},

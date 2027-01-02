@@ -172,7 +172,15 @@ def load_all():
                     if not isinstance(arr, list):
                         warn("json", rel(p), "%s.%s" % (mid, k), "not a list: db.gd ignores it")
                         continue
-                    if k not in ("actors", "props", "triggers", "zones", "exits", "hazards"):
+                    if k == "hide":
+                        known = {str(D(x).get("id")) for kk in ("props", "actors") for x in A(db.maps[mid].get(kk))}
+                        for h in arr:
+                            for i in A(D(h).get("ids")):
+                                if i not in known:
+                                    err("maps", rel(p), "%s.hide" % mid, "'%s' is no prop and nobody on this map" % i)
+                        db.hides = getattr(db, "hides", []) + [(rel(p), mid, str(D(h).get("if", ""))) for h in arr]
+                        continue
+                    if k not in ("actors", "props", "triggers", "zones", "exits", "hazards", "patrols", "voices"):
                         warn("maps", rel(p), "%s.%s" % (mid, k), "unusual key for map_adds (expected actors, props, triggers, zones)")
                     db.maps[mid][k] = A(db.maps[mid].get(k)) + arr
                 if rel(p) not in db.map_adds.setdefault(mid, []):
@@ -828,6 +836,14 @@ def check_quests(db, exprs):
     for file, ident, where, _kind, text in exprs:
         cs, _e = calls(text)
         for name, args in cs:
+            if name == "since" and args:                # since('<quest>', stage) or since('<flag>'): days since it ended, or since it was set
+                q = lit(args[0])
+                st = num(args[1]) if len(args) > 1 else None
+                if q in db.quests and st is not None and str(int(st)) not in D(db.quests[q].get("stages")):
+                    err("quests", file, ident, "%s: since('%s', %d): the quest has no stage %d" % (where, q, st, st))
+                elif q not in db.quests and st is not None:
+                    err("quests", file, ident, "%s: since('%s', %d): unknown quest" % (where, q, st))
+                continue
             if name not in ("quest_set", "quest", "quest_done") or not args:
                 continue
             q = lit(args[0])
@@ -1749,6 +1765,8 @@ def check_scripts(db, exprs):
             elif name in ("set_flag", "add_num"):
                 set_flags.add(v)
             elif name in ("flag", "num"):
+                read_flags.setdefault(v, (file, ident, where))
+            elif name == "since" and v not in db.quests:
                 read_flags.setdefault(v, (file, ident, where))
     for fl, (file, ident, where) in sorted(read_flags.items()):
         if fl in set_flags or fl.startswith(ENGINE_FLAG_PREFIXES) or ('"%s"' % fl) in code:

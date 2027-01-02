@@ -212,17 +212,143 @@ def bus():
     rbox(-L + .0, -W, H, L - .0, W, H + .20, (.46, .42, .32), .09); box('a', 'steel', -3.5, -.5, H + .2, -2.2, .5, H + .42, GALV); [box('a', 'plain', -1.5 + 1.1 * i, -.6, H + .2, -.6 + 1.1 * i, .6, H + .38 + .1 * (i % 2), tone((.16, .14, .10), .3)) for i in range(4)]; label('READING ROOM', -.0 + .28, W + .02, 3.0, .30, GREENB, 'plain', 'Barlow', .006); label('47', 4.55, W + .02, 1.18, .30, GREENB, 'plain', 'Barlow', .006)
     leaves(260, -5.4, -1.2, -3.0, 1.2, H + .2, .12, LEAF, .1); leaves(150, -5.5, W - .02, -4.0, W + .12, .4, .12, LEAF, 2.6); grass(320, -5.4, W + .05, 5.4, W + .6, .5)
 # ---------------------------------------------------------------- the lock
+UPW, LOW = -.45, -1.75                 # where the water stands above the lock, and below it
+def hid(x, edge, d=.8165): return -d * max(0.0, edge - x)      # how deep one can see beside a bank at `edge`: what lies lower there is behind it
 def lockgate(open_):
-    """one pair of gates across six metres of water, with the walk on top; the long beams are what one pushes"""
+    """one pair of gates across six metres of water, three metres deep, with the walk on top; the long beams are what one pushes"""
     def build():
         for s in (-1, 1):
-            hinge = Vector((s * 3.2, 0, 0)); a = math.radians(18 if not open_ else 84); d = Vector((-s * math.cos(a), -math.sin(a), 0)); L = 3.36; e = hinge + d * L
-            for h in (-.25, .15, .55, .95): beam('a', 'wood', hinge + Vector((0, 0, h)), e + Vector((0, 0, h)), .24, .30, tone((.115, .085, .055), .2))
-            n = 14; o = Vector((d.y, -d.x, 0)) * (-.15 if s > 0 else .15); [beam('a', 'wood', hinge + d * L * (i + .5) / n + o + Vector((0, 0, -.35)), hinge + d * L * (i + .5) / n + o + Vector((0, 0, 1.10)), L / n - .012, .06, tone((.10, .085, .05), .3), up=(d.y, -d.x, 0)) for i in range(n)]
-            [beam('a', 'steel', p + Vector((0, 0, -.35)), p + Vector((0, 0, 1.18)), .30, .30, IRON) for p in (hinge, e)]; beam('a', 'wood', hinge - d * 3.0 + Vector((0, 0, 1.30)), e + Vector((0, 0, 1.22)), .30, .30, tone((.50, .47, .40), .1)); beam('a', 'plain', hinge - d * 3.0 + Vector((0, 0, 1.30)), hinge - d * 2.3 + Vector((0, 0, 1.30)), .315, .315, (.40, .05, .03))
-            [beam('a', 'wood', hinge + d * L * (i + .5) / 13 - o * 2.6 + Vector((0, 0, 1.05)), hinge + d * L * (i + .5) / 13 + o * .2 + Vector((0, 0, 1.05)), L / 13 - .02, .05, tone(TIMB, .25)) for i in range(13)]; R0 = [hinge + d * L * t - o * 2.6 for t in (0, .5, 1)]; [pipe('a', 'steel', [p + Vector((0, 0, 1.05)), p + Vector((0, 0, 2.0))], .022, IRON, 6) for p in R0]; pipe('a', 'steel', [p + Vector((0, 0, 2.0)) for p in R0], .022, IRON, 6)
-            m = hinge + d * L * .55 + o; beam('a', 'steel', m + Vector((0, 0, .1)), m + Vector((0, 0, 1.75)), .07, .05, GALV)
+            hinge = Vector((s * 3.2, 0, 0)); a = math.radians(18 if not open_ else 84); d = Vector((-s * math.cos(a), -math.sin(a), 0)); L = 3.36; e = hinge + d * L; bot = -1.95 if not (open_ and s > 0) else -.05
+            deep = lambda q: max(bot, hid(q.x, 3.02)) if s > 0 else bot
+            o = Vector((d.y, -d.x, 0)) * (-.15 if s > 0 else .15); wet = lambda h, c: tuple(v * (1.0 if h > -.4 else .62) * (1 if i != 1 else 1.0 if h > -.4 else 1.25) for i, v in enumerate(c))
+            for h in (-1.75, -1.15, -.55, .05, .55, .98):
+                t0 = next((t / 40 for t in range(41) if deep(hinge + d * L * t / 40) <= h + .05), None)
+                if t0 is not None: beam('a', 'wood', hinge + d * L * t0 + Vector((0, 0, h)), e + Vector((0, 0, h)), .26, .24, tone(wet(h, (.115, .085, .055)), .2))
+            n = 15
+            for i in range(n):
+                c = hinge + d * L * (i + .5) / n + o; lo = deep(c)
+                for h0, h1 in ((lo, min(-.45, 1.1)), (max(lo, -.45), 1.10)):
+                    if h1 - h0 > .04: beam('a', 'wood', c + Vector((0, 0, h0)), c + Vector((0, 0, h1)), .06, L / n - .014, tone(wet(h0, (.105, .088, .052)), .3), up=(d.x, d.y, 0))
+            for h in (-1.45, -.15, .80):                                                     # iron straps across the boards, with their bolts
+                t0 = next((t / 40 for t in range(41) if deep(hinge + d * L * t / 40) <= h), None)
+                if t0 is not None: beam('a', 'steel', hinge + d * L * t0 + o * 1.25 + Vector((0, 0, h)), e + o * 1.25 + Vector((0, 0, h)), .03, .12, IRON); bolts(tuple(hinge + d * L * (t0 + .03) + o * 1.5 + Vector((0, 0, h))), tuple(e + o * 1.5 + Vector((0, 0, h))), 7, .03, IRON)
+            [beam('a', 'steel', q + Vector((0, 0, max(bot, deep(q)))), q + Vector((0, 0, 1.18)), .30, .30, IRON) for q in (hinge, e)]
+            beam('a', 'wood', hinge - d * 3.0 + Vector((0, 0, 1.30)), e + Vector((0, 0, 1.22)), .30, .30, tone((.50, .47, .40), .1)); q = hinge - d * 3.0 + Vector((0, 0, 1.30)); beam('a', 'plain', q + d * .02, q + d * .62, .33, .33, (.36, .055, .035))
+            [beam('a', 'wood', hinge + d * L * (i + .5) / 13 - o * 2.6 + Vector((0, 0, 1.05)), hinge + d * L * (i + .5) / 13 + o * .2 + Vector((0, 0, 1.05)), L / 13 - .02, .05, tone(TIMB, .25)) for i in range(13)]; R0 = [hinge + d * L * t - o * 2.6 for t in (0, .33, .66, 1)]
+            [pipe('a', 'steel', [q + Vector((0, 0, 1.05)), q + Vector((0, 0, 2.0))], .020, GALV, 6) for q in R0]; [pipe('a', 'steel', [R0[0] + Vector((0, 0, h)), R0[-1] + Vector((0, 0, h))], .016, GALV, 6) for h in (1.55, 2.0)]
+            m = hinge + d * L * .62 + o * 1.3                                                  # the sluice in the leaf: a frame, a board in it, and the rack that lifts it
+            if not (open_ and s > 0): [beam('a', 'steel', m + d * k + Vector((0, 0, -1.55)), m + d * k + Vector((0, 0, -.62)), .07, .06, IRON, up=(d.x, d.y, 0)) for k in (-.42, .42)]; beam('a', 'steel', m - d * .46 + Vector((0, 0, -.62)), m + d * .46 + Vector((0, 0, -.62)), .07, .08, IRON); beam('a', 'plain', m - d * .38 + Vector((0, 0, -1.02)), m + d * .38 + Vector((0, 0, -1.02)), .03, .66, (.012, .014, .012))
+            beam('a', 'steel', m + Vector((0, 0, max(-.6, bot))), m + Vector((0, 0, 1.75)), .07, .05, GALV)
+            if not (open_ and s > 0): [leaves(26, *(lambda c: (c.x - .2, c.y - .02, c.x + .2, c.y + .10))(hinge + d * L * t + o * 1.2), h, .09, (.05, .085, .03), .3) for t, h in ((.45, -.55), (.60, -.5), (.78, -.9), (.92, -.52), (.97, -1.5)) if deep(hinge + d * L * t) < h]
     return build
+# ---- the river round it: what one sees of its sides. Faces look to +z (_x) or +x (_y); the edge of the land lies at z = 0
+def blocks(x0, x1, h0, h1, z=0.0, rows=5, dark=-1.15, col=STONE):
+    """a wall of large stones, wet and green where the water has stood"""
+    box('a', 'plain', x0 + .03, z - .30, h0, x1 - .03, z - .05, h1, (.045, .042, .034)); rh = (h1 - h0) / rows
+    for r in range(rows):
+        a = h0 + rh * r; x = x0
+        while x < x1 - .02:
+            e = min(x1, x + R.uniform(.55, 1.05)); e = x1 if x1 - e < .3 else e; f = (1.0 if a > dark else .62) * R.uniform(.82, 1.12); g = 1.16 if a < dark + .5 else 1.0
+            box('a', 'plain', x + .012, z - .25, a + .012, e - .012, z + R.uniform(-.02, .025), a + rh - .012, (col[0] * f, col[1] * f * g, col[2] * f), .08); x = e
+    for _ in range(int((x1 - x0) * 5)): x = R.uniform(x0 + .1, x1 - .1); h = h0 + rh * R.randint(1, rows - 1); leaves(9, x - .14, z, x + .14, z + .06, h - .03, .07, (.055, .085, .028), .16)
+def caps(x0, x1, sign=-1, h=.06):
+    """the stones along the top: long, flat, hollowed by two hundred years of ropes"""
+    x = x0
+    while x < x1 - .02:
+        e = min(x1, x + R.uniform(.85, 1.35)); e = x1 if x1 - e < .45 else e; f = R.uniform(.86, 1.10); z0, z1 = (-.62, .03) if sign < 0 else (-.03, .62); box('a', 'plain', x + .012, z0 + R.uniform(-.02, .03), -.24, e - .012, z1 + R.uniform(-.015, .015), h + R.uniform(-.012, .012), tuple(c * f for c in (.33, .305, .262)), .06)
+        if R.random() < .4: beam('a', 'steel', (e - .12, (z0 + z1) / 2, h + .004), (e + .12, (z0 + z1) / 2, h + .004), .05, .02, RUST)
+        x = e
+    grass(int((x1 - x0) * 9), x0, *((-.72, x1, -.56) if sign < 0 else (.56, x1, .72)), .22)
+def quay(): blocks(-2, 2, -2.05, -.20); caps(-2, 2); pipe('a', 'steel', [(1.05, .03, -.52), (1.05, .10, -.58), (1.05, .10, -.76), (1.05, .04, -.82)], .022, RUST, 6); grass(0, 0, 0, 0, 0)
+def quayl():
+    """the same with a ladder let into it"""
+    blocks(-2, 2, -2.05, -.20); caps(-2, 2); box('a', 'plain', -.42, -.02, -2.05, .42, .03, -.10, (.05, .048, .04)); [beam('a', 'steel', (x, .07, -2.0), (x, .07, .30), .05, .05, RUST) for x in (-.24, .24)]; [pipe('a', 'steel', [(-.24, .07, -1.85 + .29 * i), (.24, .07, -1.85 + .29 * i)], .016, RUST, 6) for i in range(7)]
+def cap(): caps(-2, 2, 1)
+def turf(n, x0, z0, x1, z1, h=0.0, l=.4, hang=0.0, col=(.115, .165, .045)):
+    """blades on a given height; those with `hang` lean over the edge"""
+    for _ in range(n):
+        x, z = R.uniform(x0, x1), R.uniform(z0, z1); a = R.uniform(0, 6.28); q = l * R.uniform(.45, 1.25); e = R.uniform(.05, .45) * q; dx, dz = math.cos(a), math.sin(a); w = .013; c = tone(col, .35); g = hang * R.uniform(.2, 1.0) * q; top = q * (1 - .9 * hang * R.random())
+        face('a', 'plain', [(x - dz * w, z + dx * w, h), (x + dz * w, z - dx * w, h), (x + dx * e * .4 + dz * w * .7, z + dz * e * .4 + g * .5 - dx * w * .7, h + top * .7), (x + dx * e, z + dz * e + g, h + top)], c)
+def bank():
+    """a bank that the river has cut: a lip of turf, earth with roots in it, stones where the water is. Six metres"""
+    k = R.uniform(0, 9); edge = lambda x: .10 * math.sin(x * 1.1 + k) + .07 * math.sin(x * 2.9 + 2 * k); W = lambda t: 1 - abs(t)
+    def at(u, v): x = -3 + 6 * u; e = edge(x) * math.sin(math.pi * u); n = .05 * math.sin(x * 7 + v * 9) + .04 * math.sin(x * 13 - v * 17); return (x, e + (-.06 if v < .12 else .02) + .62 * v ** 1.5 + n * (.3 + v), .02 - 2.1 * v)
+    grid('a', 'plain', at, 60, 22, (.085, .066, .042), .16)
+    for _ in range(46): x = R.uniform(-2.9, 2.9); v = R.uniform(.5, .98); p = at((x + 3) / 6, v); r = R.uniform(.09, .24); ball((p[0], p[1] + .05, p[2]), r, tone((.19, .175, .145) if v < .8 else (.10, .105, .08), .25), 16, 10, (1.2, .8, .7))
+    for _ in range(30): x = R.uniform(-2.9, 2.9); p = at((x + 3) / 6, .06); q = R.uniform(.2, .6); pipe('a', 'plain', [(p[0], p[1] + .04, -.05), (p[0] + R.uniform(-.1, .1), p[1] + .12, -.05 - q * .6), (p[0] + R.uniform(-.2, .2), p[1] + .14, -.05 - q)], [.012, .009, .004], (.10, .075, .045), 4)
+    for i in range(24): x = -2.95 + 5.9 * (i + .5) / 24; e = edge(x) * math.sin(math.pi * (x + 3) / 6); turf(34, x - .14, e - .16, x + .14, e + .05, 0.0, .34, .9); turf(20, x - .14, e - .42, x + .14, e - .10, 0.0, .40, .0)
+    for x in (-2.1, .4, 2.3): p = at((x + 3) / 6, .60); turf(40, x - .3, p[1] + .02, x + .3, p[1] + .22, p[2] + .05, .75, .1, (.10, .13, .045))
+def lip():
+    """the bank on the near side: nothing but its edge can be seen"""
+    for i in range(24): x = -2.95 + 5.9 * (i + .5) / 24; turf(36, x - .14, -.05, x + .14, .32, 0.0, .36, 0.0); turf(14, x - .14, -.10, x + .14, .05, 0.0, .24, 0.0)
+def weir_low():
+    """the weir, as far as it is under water: a sill of stone, and a floor of planks the river slides down. Twelve metres, its right end behind the pier"""
+    box('a', 'plain', -6, -.55, -.9, 6, .02, -.56, (.13, .12, .10)); n = 40
+    for i in range(n):
+        x = -6 + 12 * (i + .5) / n; lo = hid(x + .15, 6.0); t = min(1.0, max(0.0, (-.56 - lo) / 1.35)) if lo < -.56 else 0.0
+        if t > .02: beam('a', 'wood', (x, 0, -.56), (x, 2.2 * t, -.56 - 1.35 * t), 12 / n - .012, .08, tone((.055, .050, .034), .25))
+def weir_top():
+    """the weir above the water: posts, a beam, the needles that are let down when it is dry, and a walk for whoever does that"""
+    for i in range(9):
+        x = -5.7 + 1.43 * i; beam('a', 'wood', (x, -.18, -.50), (x, -.18, 1.16), .17, .20, tone((.13, .10, .065), .2), up=(0, 1, 0)); beam('a', 'wood', (x, -1.05, -.44), (x, -.24, .85), .12, .12, tone((.12, .095, .06), .2)); ball((x, -.06, -.46), .13, (.40, .43, .42), 8, 5, (1.3, 1, .5))
+    beam('a', 'wood', (-6, -.18, 1.22), (6, -.18, 1.22), .22, .16, tone((.16, .125, .08), .1)); [beam('a', 'wood', (-6 + 12 * (i + .5) / 42, -.92, 1.14), (-6 + 12 * (i + .5) / 42, -.30, 1.14), .25, .045, tone(TIMB, .28)) for i in range(42)]
+    [pipe('a', 'steel', [(x, -.90, 1.1), (x, -.90, 2.05)], .020, GALV, 6) for x in (-5.9, -3.9, -1.9, .1, 2.1, 4.1, 5.9)]; [pipe('a', 'steel', [(-5.9, -.90, h), (5.9, -.90, h)], .016, GALV, 6) for h in (1.6, 2.05)]
+    for i in (1, 2, 5): x0 = -5.7 + 1.43 * i; [beam('a', 'wood', (x0 + .16 + .16 * k, -.02, -.42), (x0 + .16 + .16 * k, -.12, 1.42 + R.uniform(-.06, .08)), .14, .07, tone((.125, .105, .065), .3), up=(0, 1, 0)) for k in range(8)]                      # needles: boards stood on end, side by side
+    [beam('a', 'wood', (4.0 + .15 * k, -.52 - .04 * k, 1.20 + .05 * (k % 2)), (5.9 + .05 * k, -.56 - .03 * k, 1.20 + .05 * (k % 2)), .13, .05, tone(TIMB, .3)) for k in range(4)]
+def foot(L):
+    """a footbridge, two metres wide: planks on two beams, on trestles that stand in the river. Its deck lies as high as the land"""
+    def build():
+        n = int(L / .22); [beam('a', 'wood', (-L / 2 + L * (i + .5) / n, -1.02 + R.uniform(-.03, .03), .03), (-L / 2 + L * (i + .5) / n, 1.02 + R.uniform(-.03, .03), .03), L / n - .016, .06, tone(TIMB if i % 9 else (.34, .26, .16), .26)) for i in range(n)]
+        for a, b in [(-L / 2 + 1.5 * i, min(L / 2 - .25, -L / 2 + 1.5 * (i + 1))) for i in range(int(L / 1.5 + .99))]: beam('a', 'wood', (a, .86, -.17), (b, .86, -.17), .16, .32, tone((.13, .10, .062), .15))
+        for x in [q for q in (-3.0, 0.0, 3.0) if abs(q) < L / 2 - 1] if L > 8 else []:
+            beam('a', 'wood', (x, -1.1, -.42), (x, 1.2, -.42), .20, .20, tone((.12, .092, .058), .15)); [beam('a', 'wood', (x, z, LOW - .05), (x, z, -.36), .20, .20, tone((.095, .078, .048), .2), up=(1, 0, 0)) for z in (-.8, .95)]; beam('a', 'wood', (x, -.8, LOW + .15), (x, .95, -.55), .09, .12, tone((.10, .08, .05), .2)); beam('a', 'plain', (x - .0, .95, LOW), (x, .95, LOW + .45), .215, .215, (.05, .062, .026), up=(1, 0, 0))
+        if L < 8: pipe('a', 'steel', [(-L / 2 - .5, 0, .035), (-L / 2 - .5, 0, .07)], .75, IRON, 24); pipe('a', 'steel', [(-L / 2 - .5, 0, .07), (-L / 2 - .5, 0, .11)], .16, GALV, 12)      # this one turns: a ring of iron in the stone
+    return build
+def rail(L):
+    """its railing: posts, a hand rail, a rope below it"""
+    def build():
+        n = int(L / 2); X = [-L / 2 + .12 + (L - .24) * i / n for i in range(n + 1)]; [beam('a', 'wood', (x, 0, -.25), (x, 0, 1.02), .09, .09, tone((.16, .125, .08), .2), up=(1, 0, 0)) for x in X]; beam('a', 'wood', (-L / 2, 0, 1.03), (L / 2, 0, 1.03), .10, .07, tone((.20, .155, .10), .1))
+        for a, b in zip(X, X[1:]): pipe('a', 'plain', [(a + (b - a) * t / 8, .05, .55 - .07 * math.sin(math.pi * t / 8)) for t in range(9)], .018, (.24, .20, .13), 6)
+    return build
+# ---- what goes together: stores under a roof, somewhere to work, an engine that is connected to something. Nothing of this kind lies about on its own
+def store():
+    """stores: a floor of planks, a wall at the back, a roof of tin; crates, sacks and cans in rows. Four metres by two"""
+    [beam('a', 'wood', (-1.95 + .26 * i, -.85, .09), (-1.95 + .26 * i, .80, .09), .24, .05, tone(TIMB, .25)) for i in range(16)]; [beam('a', 'wood', (-2.0, z, .04), (2.0, z, .04), .10, .08, OAK) for z in (-.7, 0, .7)]
+    [beam('a', 'wood', (x, z, 0), (x, z, 2.30 if z < 0 else 1.98), .11, .11, tone(OAK, .15), up=(1, 0, 0)) for x in (-1.92, 0, 1.92) for z in ((-.88, .74) if x else (-.88,))]; [beam('a', 'wood', (-1.98, -.94, .30 + .19 * i), (1.98, -.94, .30 + .19 * i), .03, .17, tone(TIMB, .3)) for i in range(10)]
+    [beam('a', 'wood', (x, -1.05, 2.36), (x, .92, 2.02), .08, .10, OAK) for x in (-1.9, 0, 1.9)]; W = .62
+    for i in range(7): x = -2.08 + W * i * .97; c = tone((.20, .135, .09) if i % 3 == 1 else (.25, .25, .24), .2); [face('a', 'steel', [(x + W * j / 8, -1.10, 2.43 + .02 * (j % 2)), (x + W * (j + 1) / 8, -1.10, 2.43 + .02 * ((j + 1) % 2)), (x + W * (j + 1) / 8, .98, 2.07 + .02 * ((j + 1) % 2)), (x + W * j / 8, .98, 2.07 + .02 * (j % 2))], tone(c, .05)) for j in range(8)]
+    [box('a', 'plain', x, z, 2.24 - z * .17, x + .22, z + .16, 2.36 - z * .17, tone(STONED, .2)) for x, z in ((-1.5, .2), (.6, -.5), (1.5, .45))]
+    crate('a', -1.45, .22, .78, .12); crate('a', -.62, .26, .70, .12); crate('a', -1.36, .18, .56, .90, None, .2); crate('a', -.60, -.45, .74, .12)
+    for r, (n, x0) in enumerate(((3, .18), (2, .42))): [pipe('a', 'plain', [(x0 + .46 * i, .58 - .05 * r, .24 + .22 * r), (x0 + .46 * i, .45 - .05 * r, .25 + .22 * r), (x0 + .46 * i, .10, .26 + .22 * r), (x0 + .46 * i, -.08, .24 + .22 * r)], [.07, .18, .19, .08], tone((.33, .28, .19), .14), 10) for i in range(n)]
+    for i, c in enumerate(((.10, .13, .07), (.30, .05, .03), (.10, .13, .07))): x = 1.34 + .0 * i; z = .52 - .30 * i; box('a', 'paint', x, z - .10, .12, x + .40, z + .10, .62, c); [beam('a', 'steel', (x + .05 + .15 * j, z, .66), (x + .15 + .15 * j, z, .66), .04, .03, tuple(v * .7 for v in c)) for j in range(2)]; pipe('a', 'steel', [(x + .34, z, .60), (x + .40, z, .70)], .035, IRON, 8)
+    grass(70, -2.0, .84, 2.0, 1.0, .3)
+def work():
+    """a place to work at: a bench of planks, a vice, a board with the outline of every tool, and the red box where it belongs. Three metres by one"""
+    [beam('a', 'wood', (-1.35, -.34 + .17 * i, .88), (1.35, -.34 + .17 * i, .88), .16, .07, tone(TIMB, .2)) for i in range(5)]; [beam('a', 'wood', (x, z, 0), (x, z, .86), .11, .11, OAK, up=(1, 0, 0)) for x in (-1.22, 1.22) for z in (-.30, .30)]; beam('a', 'wood', (-1.3, .34, .76), (1.3, .34, .76), .05, .16, OAK); [beam('a', 'wood', (-1.25, -.25 + .2 * i, .26), (1.25, -.25 + .2 * i, .26), .18, .04, tone(TIMB, .25)) for i in range(3)]
+    [beam('a', 'wood', (x, -.44, 0), (x, -.44, 2.02), .09, .09, OAK, up=(1, 0, 0)) for x in (-1.3, 1.3)]; [beam('a', 'wood', (-1.38, -.40, 1.16 + .19 * i), (1.38, -.40, 1.16 + .19 * i), .03, .18, tone((.20, .165, .11), .2)) for i in range(5)]
+    Z = -.36; beam('a', 'wood', (-1.1, Z, 1.30), (-1.1, Z, 1.72), .05, .04, (.30, .2, .1)); box('a', 'steel', -1.24, Z - .03, 1.70, -.96, Z + .05, 1.80, IRON); plate([(-.78, Z, 1.72), (-.78, Z, 1.54), (-.20, Z, 1.66), (-.20, Z, 1.74)], GALV); box('a', 'wood', -.94, Z - .01, 1.52, -.78, Z + .03, 1.76, (.28, .16, .07))
+    [pipe('a', 'steel', [(.02 + .13 * i, Z, 1.78), (.02 + .13 * i, Z, 1.48 + .03 * i)], .017, GALV, 6) for i in range(5)]; [torus('a', 'steel', (.02 + .13 * i, Z + .01, 1.80), .035, .012, GALV, 1, 10, 6) for i in range(5)]; torus('a', 'plain', (1.0, Z + .03, 1.58), .17, .035, (.03, .03, .03), 1, 18, 8)
+    box('a', 'paint', -1.28, .10, .92, -.98, .40, 1.00, (.06, .11, .14)); box('a', 'paint', -1.26, .30, 1.0, -1.00, .38, 1.16, (.06, .11, .14)); box('a', 'paint', -1.26, .14, 1.0, -1.00, .20, 1.16, (.06, .11, .14)); pipe('a', 'steel', [(-1.13, .38, 1.04), (-1.13, .56, 1.04)], .018, GALV, 6); pipe('a', 'steel', [(-1.27, .55, 1.04), (-.99, .55, 1.04)], .012, GALV, 6)
+    x, z = .48, .02; box('a', 'paint', x, z - .13, .92, x + .56, z + .16, 1.10, (.36, .035, .025)); box('a', 'plain', x + .03, z - .10, 1.10, x + .53, z + .13, 1.105, (.02, .018, .016)); face('a', 'paint', [(x, z - .13, 1.10), (x + .56, z - .13, 1.10), (x + .56, z - .28, 1.32), (x, z - .28, 1.32)], (.33, .035, .025)); [pipe('a', 'steel', [(x + .08 + .09 * i, z - .05, 1.115), (x + .14 + .09 * i, z + .10, 1.12)], .014, GALV, 6) for i in range(5)]
+    pipe('a', 'steel', [(-.35, .12, .92), (-.35, .12, 1.08), (-.35, .12, 1.10), (-.35, .12, 1.18)], [.075, .075, .02, .008], (.30, .22, .05), 10); beam('a', 'wood', (-.10, .18, .94), (.30, .26, .94), .05, .03, (.34, .22, .11)); pipe('a', 'steel', [(.75, .05, .29), (.75, .05, .56)], [.13, .16], GALV, 12); crate('a', -.6, .02, .42, .28)
+    grass(60, -1.4, .42, 1.4, .6, .3)
+def genset():
+    """an engine with a dynamo, on sleepers, under a roof of its own: cans, a switch on a post, and a cable that goes somewhere. Two metres by two"""
+    [beam('a', 'wood', (-.85, z, .09), (.85, z, .09), .20, .18, tone(OAK, .15)) for z in (-.42, .30)]; G = (.085, .125, .060); box('a', 'paint', -.72, -.40, .20, .10, .26, .74, G); box('a', 'paint', -.62, -.30, .74, .02, .16, .92, tone(G, .1)); [pipe('a', 'steel', [(-.52 + .20 * i, -.07, .92), (-.52 + .20 * i, -.07, 1.02)], .06, IRON, 8) for i in range(3)]
+    box('a', 'steel', -.84, -.36, .24, -.73, .22, .96, IRON); [beam('a', 'steel', (-.85, -.32 + .07 * i, .28), (-.85, -.32 + .07 * i, .92), .02, .02, GALV) for i in range(8)]; pipe('a', 'paint', [(.14, -.07, .47), (.16, -.07, .47), (.74, -.07, .47), (.80, -.07, .47)], [.18, .25, .25, .14], (.25, .15, .035), 20); [pipe('a', 'steel', [(.24 + .12 * i, -.07, .47), (.27 + .12 * i, -.07, .47)], .265, (.20, .12, .03), 20) for i in range(4)]
+    pipe('a', 'steel', [(-.3, -.30, .80), (-.3, -.52, .88), (-.3, -.56, 1.2), (-.3, -.56, 2.25), (-.22, -.56, 2.34)], .045, RUST, 8); torus('a', 'steel', (-.55, .30, .50), .17, .025, IRON, 1, 18, 6); torus('a', 'steel', (-.10, .30, .44), .09, .02, IRON, 1, 14, 6); beam('a', 'plain', (-.55, .33, .67), (-.10, .33, .53), .03, .02, (.03, .03, .03)); beam('a', 'plain', (-.55, .33, .33), (-.10, .33, .35), .03, .02, (.03, .03, .03)); [holed((-.6 + .13 * i, .262, .60), (0, 1, 0), .014) for i in range(4)]
+    [beam('a', 'wood', (x, z, 0), (x, z, 2.0 if z < 0 else 1.72), .09, .09, OAK, up=(1, 0, 0)) for x in (-1.0, 1.0) for z in (-.80, .72)]; [beam('a', 'wood', (x, -.95, 2.06), (x, .86, 1.74), .07, .09, OAK) for x in (-1.0, 1.0)]
+    for i in range(4): x = -1.14 + .57 * i; c = tone((.24, .24, .23) if i != 2 else (.20, .12, .08), .15); [face('a', 'steel', [(x + .57 * j / 8, -1.0, 2.13 + .018 * (j % 2)), (x + .57 * (j + 1) / 8, -1.0, 2.13 + .018 * ((j + 1) % 2)), (x + .57 * (j + 1) / 8, .55, 1.855 + .018 * ((j + 1) % 2)), (x + .57 * j / 8, .55, 1.855 + .018 * (j % 2))], tone(c, .05)) for j in range(8)]
+    box('a', 'steel', .88, .74, .95, 1.12, .84, 1.30, (.16, .165, .16)); box('a', 'plain', .95, .84, 1.08, 1.05, .88, 1.20, (.36, .04, .03)); pipe('a', 'plain', [(.60, .12, .40), (.80, .34, .10), (.98, .62, .05), (1.0, .79, .3), (1.0, .79, .95)], .020, (.02, .02, .02), 6); pipe('a', 'plain', [(1.06, .80, .95), (1.07, .82, .4), (1.10, .90, .06), (1.16, 1.0, .03)], .022, (.02, .02, .02), 6)
+    for i, c in enumerate(((.10, .13, .07), (.30, .05, .03))): x = -.92 + .44 * i; box('a', 'paint', x, .56, 0, x + .36, .74, .46, c); beam('a', 'steel', (x + .06, .65, .50), (x + .26, .65, .50), .04, .03, tuple(v * .7 for v in c)); pipe('a', 'steel', [(x + .30, .65, .44), (x + .36, .65, .54)], .03, IRON, 8)
+    grass(50, -1.0, .8, 1.0, 1.0, .28)
+def block():
+    """a block of concrete that keeps two lanes apart; the stripes were yellow"""
+    P = [(.30, 0), (.30, .10), (.13, .36), (.09, .84), (-.09, .84), (-.13, .36), (-.30, .10), (-.30, 0)]; c = (.34, .33, .30)
+    for (a, h), (b, k) in zip(P, P[1:]): face('a', 'plain', [(-1.48, a, h), (1.48, a, h), (1.48, b, k), (-1.48, b, k)], tone(c, .05))
+    [face('a', 'plain', [(x, a, h) for a, h in P], tone(c, .1)) for x in (-1.48, 1.48)]
+    for i in range(6): x = -1.40 + .48 * i; face('a', 'plain', [(x, .132, .38), (x + .22, .132, .38), (x + .34, .094, .80), (x + .12, .094, .80)], (.42, .28, .03) if i % 2 == 0 else (.05, .05, .045))
+    [pipe('a', 'steel', [(x, -.08, .84), (x, -.08, .92), (x, .08, .92), (x, .08, .84)], .018, RUST, 6) for x in (-.9, .9)]; leaves(50, -1.4, .2, 1.4, .34, .02, .08, (.06, .09, .03), .2); grass(60, -1.5, .30, 1.5, .42, .3)
 def windlass():
     """the winding gear beside a gate: rack, wheels, and a handle that has broken more than one thumb"""
     box('a', 'plain', -.55, -.45, 0, .55, .45, .25, CONC); [beam('a', 'steel', (-.35, s * .22, .2), (-.18, s * .22, 1.25), .10, .07, (.055, .10, .14)) for s in (-1, 1)]; [beam('a', 'steel', (.35, s * .22, .2), (.10, s * .22, 1.25), .10, .07, (.055, .10, .14)) for s in (-1, 1)]; [beam('a', 'steel', (-.25, s * .22, 1.2), (.2, s * .22, 1.2), .08, .08, (.055, .10, .14)) for s in (-1, 1)]
@@ -239,3 +365,5 @@ piece('op_leg', leg); piece('op_span', span, BOTH); piece('op_booth', booth, BOT
 for _n in range(8): piece('op_jack_%d' % _n, jack(_n))
 piece('op_logs', logs, BOTH); piece('op_planks', planks_, BOTH); piece('op_saw', saw, BOTH); piece('op_frame', frame, BOTH); piece('op_mast', mast); piece('op_silo', silo, BOTH); piece('op_steeple', steeple); piece('op_turntable', turntable); piece('op_bus', bus, BOTH)
 piece('op_lock_shut', lockgate(False), BOTH); piece('op_lock_open', lockgate(True), BOTH); piece('op_windlass', windlass, BOTH); piece('op_pole', pole)
+for _n, _f in dict(quay=quay, quayl=quayl, cap=cap, bank=bank, lip=lip, store=store, work=work, genset=genset, block=block).items(): piece('op_' + _n, _f, BOTH)
+piece('op_bankb', bank, BOTH); piece('op_weir_low', weir_low); piece('op_weir_top', weir_top); piece('op_foot_a', foot(12)); piece('op_foot_b', foot(6.3)); piece('op_rail_a', rail(12)); piece('op_rail_b', rail(6.3))
