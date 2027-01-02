@@ -166,7 +166,7 @@
     "desc": "A steel case behind the tent, sweating in the sun. Meltwater runs from one corner. It is locked, and somebody packs it with ice twice a day."
    },
    {
-    "prop": "shelf",
+    "prop": "kz_dips_x",
     "x": 23,
     "y": 16,
     "id": "mq_rack",

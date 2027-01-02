@@ -61,7 +61,7 @@
  },
  "rustpit": {
   "rp_krall": [[0.5, "sleep", 37, 12], [7, "post"]],
-  "rp_bunk_gunner": [[6, "post"], [22, "sleep", 23, 13]],
+  "rp_bunk_gunner": [[6, "post"], [22, "sleep", 24, 11]],
   "rp_elster": [[0, "sell", 23, 35, 2, [[22, 35], [24, 35]]]]
  },
  "bastion_halden": {

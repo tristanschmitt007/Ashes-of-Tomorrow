@@ -36,6 +36,8 @@ m.road([(0, 46), (4, 58), (24, 63)], "asphalt", 3, keep=False)   # a slip road g
 m.patches("concrete_cracked", 16, 1, 2.2, only=["asphalt"])
 m.patches("gravel", 8, 1, 1.8, only=["asphalt"])
 
+m.fill(38, 35, 6, 10, "cobble"); m.fill(55, 27, 5, 3, "gravel")      # under the market
+
 # ---------------------------------------------------------------- the wall: crash barriers, scrap and concrete
 m.wall(7, 7, 62, 7, "scrap"); m.wall(7, 56, 62, 56, "scrap"); m.wall(7, 7, 7, 56, "scrap"); m.wall(62, 7, 62, 56, "scrap")
 m.wall(7, 27, 7, 37, "concrete"); m.wall(62, 27, 62, 37, "concrete"); m.wall(30, 56, 40, 56, "concrete"); m.wall(30, 7, 40, 7, "concrete")
@@ -43,12 +45,16 @@ for y in (31, 32, 33): m.gap(7, y); m.gap(62, y)       # west and east gate
 for x in (34, 35, 36): m.gap(x, 56)                    # south gate
 m.prop("gate_big_open_r", 7, 31, solid=False, name="West gate", desc="Two leaves of welded crash barrier on truck hinges. They close at dusk for wagons, never quite for people.")
 m.prop("gate_big_open_r", 62, 31, solid=False, name="East gate", desc="The Dreistrom road starts here. Three weeks by wagon, if the Salt Kingdoms are in a good mood.")
-# overpass pillars
-for x, y in ((31, 10), (38, 10), (31, 15), (38, 15), (31, 23), (38, 23)): m.wall(x, y, x + 1, y + 1, "concrete")
-m.prop("rubble_large", 33, 8); m.prop("rubble_large", 35, 12); m.prop("rubble_large", 33, 16); m.prop("rubble_pile", 36, 9); m.prop("rubble_pile", 34, 14)
-m.prop("rubble_pile", 37, 18); m.prop("rubble_large", 34, 2); m.prop("rubble_large", 36, 4); m.prop("tank_trap", 33, 20); m.prop("tank_trap", 37, 20)
-m.prop("t_car", 33, 5, name="Wreck", desc="It went over the edge with the bridge. The driver's door is still locked.")
-m.container("footlocker", 36, 15, items=[["tool_kit", 1], ["duct_tape", 2], ["ammo_9mm", [6, 14]]], loot="junk", lock=30, name="Buried toolbox",
+# the overpass: one pier stands, the rest came down (pieces of tools/art_crossing.py)
+OVER = dict(lint=False, solid=True)
+m.prop("br_deck_a", 32, 8, name="Fallen overpass", desc="The other motorway. It came down in the second winter, in one night, and has been the north wall's best neighbour since: nobody brings a wagon over it.", **OVER)
+m.prop("br_pier_a", 34, 16, name="Bridge pier", desc="The only pier that still stands. It holds up two metres of road that lead from nothing to nothing. Pigeons have the lease.", **OVER)
+m.prop("br_drum_x", 36, 16, name="Broken pier", desc="A length of column, thick as a wine cask for giants. The reinforcing was cut off it long ago by somebody with patience and a hacksaw.", **OVER)
+m.prop("br_deck_b", 32, 0, name="Fallen overpass", desc="Forty metres of this used to be in the air. The white line still knows where it was going.", **OVER)
+m.prop("br_pier_b", 34, 5, name="Bridge pier", desc="Snapped off at head height. The bars stick out of it like straw out of a doll.", **OVER)
+m.prop("rubble_large", 38, 9); m.prop("rubble_pile", 31, 17); m.prop("tank_trap", 33, 20); m.prop("tank_trap", 37, 20)
+m.prop("t_car_r", 39, 2, name="Wreck", desc="It went over the edge with the bridge. The driver's door is still locked.")
+m.container("footlocker", 36, 14, items=[["tool_kit", 1], ["duct_tape", 2], ["ammo_9mm", [6, 14]]], loot="junk", lock=30, name="Buried toolbox",
             desc="A road crew's toolbox, half under the fallen deck.")
 m.prop("sign_post", 36, 21, name="Sign", desc="DANGER. FALLING CONCRETE. Underneath, in chalk: 'it already fell, Otto'.")
 

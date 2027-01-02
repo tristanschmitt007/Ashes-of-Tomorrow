@@ -44,7 +44,7 @@ func _lineup(m: MapView, spec: String) -> void:
 func _film(m: MapView, f: PackedStringArray) -> void:
 	## Writes one numbered picture a frame next to --out. The steps are: when, which of the actors with that sprite (p = the player), what.
 	m.paused = false
-	var who: Array = m.actors.filter(func(a): return String(a.c.get("sprite", "")) == f[2])
+	var who: Array = m.actors.filter(func(a): return f[2].split(",").has(String(a.c.get("sprite", ""))))      # one sprite or several, with commas
 	who.sort_custom(func(a, b): return Vector2(a.hex - m.player.hex).length() < Vector2(b.hex - m.player.hex).length())      # the nearest is number 0
 	var steps: Array = []
 	for e in _arg("steps").split(";", false): steps.append(e.strip_edges().split(" ", false))
@@ -192,6 +192,16 @@ func _ready() -> void:
 		m.def["ambient"] = [float(_arg("bright")), float(_arg("bright")), float(_arg("bright"))]
 		m._update_ambient(true)
 	if _arg("zoom") != "": m.cam.zoom = Vector2.ONE * float(_arg("zoom"))
+	if _arg("roofs") == "0":                         # --roofs=0: every house open, to look at a whole town with its rooms
+		for z in m.zones:
+			if z["roof"]: z["roof"].visible = false
+		if m.ext.has("shells"):
+			var sh = m.ext["shells"]
+			sh.set_process(false)
+			for s in sh._sh:
+				sh._show(s, true)
+				s["a"] = 0.0
+				sh._alpha(s)
 	if _arg("keep", "0") == "0": gs.close_window()
 	if _arg("do") != "": G.run(_arg("do").split(";"))
 	if _arg("turn") != "":                           # --turn=<sprite>:<face>;...  everybody with that figure looks that way
