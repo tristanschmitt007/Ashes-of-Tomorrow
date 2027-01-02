@@ -150,7 +150,7 @@
   "light": {"color": "#9fd0ff", "r": 3, "e": 0.7},
   "desc": "A pane of standing glass has kept a little of the light that passed it. It walks as the Walker walks, half a second late, and breaks as glass breaks."},
 
- "boss_surveyor": {"name": "The Surveyor", "sprite": "tp_alien", "portrait": "alien", "level": 20, "hp_max": 260, "ap_max": 10, "ac_base": 10, "boss": true,
+ "boss_surveyor": {"name": "The Surveyor", "sprite": "tp_surveyor", "portrait": "alien", "level": 20, "hp_max": 260, "ap_max": 10, "ac_base": 10, "boss": true,
   "attrs": {"STR": 6, "PER": 10, "END": 8, "CHA": 5, "INT": 10, "AGI": 8, "LCK": 8, "WIL": 10},
   "skills": {"energy": 95, "unarmed": 70},
   "natural": {"name": "Stillness Emitter", "dmg": [16, 26], "ap": 5, "skill": "energy", "range": 16, "dtype": "energy", "pen": 40, "sfx": "shot_energy"},
