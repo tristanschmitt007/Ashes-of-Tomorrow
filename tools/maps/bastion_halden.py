@@ -179,10 +179,14 @@ for x, y in ((33, 66), (71, 70), (95, 69), (112, 65), (139, 68), (170, 70), (54,
 m.prop("truck_wreck", 15, 59, name="Lorry", desc="Out of the way, washed, on blocks. The licence plate has been kept up to date.")
 
 # ---------------------------------------------------------------- allotments
+CROP = {"turnip": ("Turnips", "A numbered tag on every tenth one."), "potato": ("Potatoes", "Earthed up with a ruler. The ruler is stuck in the end of the row."), "seed": ("Seedlings", "Sown on the date in the ORDER. They came up on a date of their own."), "bare": ("Ploughed earth", "Harvested, counted, carried to the Issue Hall.")}
+BEDS = (("turnip", "turnip", "bare", "seed"), ("potato", "potato", "potato", "seed"), ("turnip", "potato", "turnip", "potato"), ("bare", "bare", "seed", "seed"), ("turnip", "turnip", "turnip", "bare"))
 for i, x in enumerate((9, 21, 33, 45, 57)):
     m.fill(x, 78, 9, 6, "farmland"); m.yard(x - 1, 77, 11, 8, gaps=[(x + 4, 84)])
-    m.scatter(["g_weeds", "grass_tuft"], 5, (x, 78, 9, 6)); m.prop("w_crate_wood", x + 8, 83) if i % 2 else m.prop("barrel", x, 78, name="Rain barrel")
-m.prop("sign_post", 31, 76, name="Sign", desc="ALLOTMENTS 1 TO 5. WHAT GROWS HERE HAS BEEN COUNTED."); m.prop("w_well", 69, 79, name="Street well", desc="The rope is new. The cup is on a chain. The chain has a number.")
+    for k, y in enumerate((79, 80, 81, 82)):
+        for x1 in (x, x + 4): r = BEDS[i][k]; m.prop("fl_%s_x" % r, x1, y, name=CROP[r][0], desc=CROP[r][1], flat=True, solid=False, lint=False)
+    m.prop("w_crate_wood", x + 8, 83) if i % 2 else m.prop("barrel", x, 78, name="Rain barrel")
+m.prop("fl_scarecrow", 41, 78, name="Scarecrow", desc="It wears a number, like everybody.", lint=False); m.prop("sign_post", 31, 76, name="Sign", desc="ALLOTMENTS 1 TO 5. WHAT GROWS HERE HAS BEEN COUNTED."); m.prop("w_well", 69, 79, name="Street well", desc="The rope is new. The cup is on a chain. The chain has a number.")
 
 # ---------------------------------------------------------------- the numbered houses
 ROOM = {   # column and row in the ground plan of data/kit.json (python: json.load(open("data/kit.json"))["k_alder_s"]["plan"])
@@ -245,10 +249,21 @@ m.fill(177, 118, 8, 4, "mud"); m.fill(178, 119, 3, 2, "gravel")
 m.prop("sw_outlet", 178, 119, id="hd_culvert", name="Storm culvert", dialogue="hd_culvert", desc="A pipe as high as your chest, under the wall. The grille has been sawn through and hung back on wire, very neatly.")
 m.prop("g_reeds", 181, 121, solid=False); m.prop("g_reeds", 180, 118, solid=False); m.prop("g_reeds", 183, 119, solid=False)
 
+# ---------------------------------------------------------------- the salvage yard behind the water tower: all metal is brought here, weighed, sorted and pressed
+m.fill(155, 10, 18, 17, "gravel"); m.yard(154, 9, 20, 19, prop="fence_chain", gaps=[(x, 27) for x in range(161, 166)], name="Salvage yard", desc="Wire, two metres high. It keeps the metal in.")
+for car, x, y, n, t2 in (("w_wreck_sedan_r", 156, 10, "Sedan", "Four doors, no glass. Chalked on the bonnet: 640 KG, SEATS TO BUNKS."), ("w_wreck_wagon_red_r", 159, 10, "Estate car", "Chalked on the roof: 710 KG, GLASS FIRST."), ("t_car_r", 162, 10, "Family car", "Chalked on the door: 590 KG. Under it, smaller: and one doll, returned."), ("car_wreck_r", 165, 10, "Burnt-out car", "Chalked on what is left: 310 KG."), ("w_wreck_flipped", 168, 10, "Overturned car", "It came in like this. Turning it over is on the list.")): m.prop(car, x, y, name=n, desc=t2, lint=False)
+m.prop("sign_post", 157, 17, name="Sign", desc="IRON."); m.prop("sign_post", 157, 22, name="Sign", desc="COPPER. WEIGHED TWICE.")
+for x, y in ((155, 17), (156, 18), (155, 19), (156, 20)): m.prop("scrap_pile_r", x, y, name="Iron heap", desc="Sorted by weight, then by rust.", lint=False)
+for x, y in ((155, 22), (156, 23), (155, 24)): m.prop("scrap_pile_r", x, y, name="Copper heap", desc="Wire, kettles, a church bell in pieces. Somebody is posted here at night.", lint=False)
+m.prop("machine_press_r", 172, 18, name="Baling press", desc="A car goes in. What comes out fits under a bed."); m.prop("workbench_r", 172, 21, name="Stripping bench"); m.prop("w_toolbox", 172, 24, name="Tool box", container=dict(loot="junk"), use=THEFT)
+for x, y in ((170, 11), (171, 11), (172, 11), (172, 12), (172, 13)): m.prop("crate_large", x, y, name="Sorted parts", desc="Stencilled: TO THE WORKS, WITH RECEIPT.", lint=False)
+m.prop("f_desk_metal", 158, 26, name="Weigh table", desc="Every find gets a line in the book. Every line gets a signature. Nobody has asked for one back yet."); m.prop("hd_scales_x", 160, 26, name="Scales", desc="Sealed with lead by the Census Office."); m.prop("w_floodlight", 156, 26, name="Yard light"); m.prop("w_floodlight", 171, 16, name="Yard light")
+m.prop("sign_post", 160, 29, name="Sign", desc="SALVAGE YARD. ALL METAL BELONGS TO THE LINE. FINDERS WILL BE THANKED BY NAME.")
+
 # ---------------------------------------------------------------- green and rubble
 [m.prop(t, x, y) for t, x, y in (("tree_dead", 29, 86), ("tree_dead_b", 71, 89), ("tree_birch_autumn", 8, 101), ("tree_birch_autumn", 30, 113), ("tree_dead", 72, 113))]; [m.prop(t, x, y) for t, x, y in (("tree_birch_autumn", 11, 109), ("tree_oak_autumn", 31, 110), ("tree_birch_autumn", 51, 109), ("tree_oak_autumn", 71, 110))]; m.scatter(["bush_dry", "bush_rosehip_autumn", "g_bush_round"], 40, (8, 86, 66, 48))
 m.scatter(["tree_dead", "tree_dead_b", "tree_pine_sick"], 26, (180, 104, 24, 40)); m.scatter(["tree_dead", "tree_pine_sick"], 16, (180, 4, 24, 54)); m.scatter(["rock_small", "rubble_pile", "bush_dry"], 40, (178, 4, 27, 140))
-m.scatter(["rubble_pile", "rock_small", "scrap_pile"], 26, (8, 8, 160, 20)); m.scatter(["bush_dry", "g_weeds", "grass_tuft"], 60, (8, 12, 164, 46)); m.scatter(["bush_dry", "grass_tuft", "g_weeds"], 60, (86, 76, 88, 60))
+m.scatter(["rubble_pile", "rock_small", "bush_dry"], 26, (8, 8, 140, 20)); m.scatter(["bush_dry", "g_weeds", "grass_tuft"], 60, (8, 12, 164, 46)); m.scatter(["bush_dry", "grass_tuft", "g_weeds"], 60, (86, 76, 88, 60))
 
 # ---------------------------------------------------------------- people
 def A(tpl, x, y, face=2, id=None, **kw): return m.actor(tpl, x, y, id=id or tpl, face=face, **kw)
@@ -263,6 +278,8 @@ FOLK = [("hd_townsman", (20, 40), 0), ("hd_townswoman", (28, 40), 0), ("hd_towns
         ("hd_townsman", (19, 45), 0), ("hd_townswoman", (20, 45), 0), ("hd_townsman", (22, 45), 0), ("hd_townswoman", (23, 43), 0)]; assert len(FOLK) == 26      # 1-4 sell, 19 sits by the fire, 20 and 21 wait, 22 sorts coats, 23-26 queue
 for i, (tp, (x, y), wd) in enumerate(FOLK, 1): A(tp, x, y, 4 if i > 22 else 2, "hd_folk%d" % i, **({"wander": wd} if wd else {}))
 A("hd_townswoman", 16, 44, 0, "hd_issue_clerk", name="Issue clerk")
+m.props[:] = [p for p in m.props if not (p.get("prop") in ("bush_dry", "g_weeds", "grass_tuft", "rock_small", "rubble_pile") and 154 <= p["x"] < 174 and 9 <= p["y"] < 28)]          # nothing grows in the yard
+A("hd_townsman", 171, 21, 0, "hd_salvager", name="Salvage man"); A("hd_townswoman", 158, 25, 2, "hd_weigher", name="Weigh clerk")
 A("hd_walburga", 190, 87, 1, **{"if": "not flag('hd_walburga_in')"}); A("hd_pim", 186, 100, 0)
 for i, (tp, x, y) in enumerate((("hd_outman", 193, 86), ("hd_outwoman", 189, 90), ("hd_outman", 197, 90), ("hd_outwoman", 184, 83), ("hd_outman", 194, 94), ("hd_outwoman", 200, 88)), 1): A(tp, x, y, 2, "hd_out%d" % i, wander=2)
 
@@ -291,6 +308,8 @@ STOPS = [[x + k, 42, 6] for x in (19, 23, 27, 35, 39, 47, 51) for k in (0, 2)]  
 for n, a, b in (("hd_folk8", 7.5, 11.5), ("hd_folk9", 14, 18), ("hd_folk11", 8, 11.5), ("hd_folk13", 13, 17), ("hd_folk15", 9, 11.5), ("hd_folk16", 15, 19), ("hd_folk12", 12.5, 15), ("hd_folk17", 9.5, 13.5), ("hd_folk18", 15.5, 19.5)):
     e = DAYS[n]; back = [q for q in e if q[0] <= b][-1][1:]; DAYS[n] = sorted([q for q in e if not a <= q[0] <= b] + [[a, "browse", STOPS[sum(map(ord, n)) % 5:] + STOPS[:sum(map(ord, n)) % 5]], [b, *back]], key=lambda q: q[0])
 for i in range(1, 7): DAYS["hd_out%d" % i] = [[6.5, "post"], [round(18.5 + i * .1, 2), "fire", 191, 88], [21.8, "sleep", 191, 88]]
+DAYS["hd_salvager"] = [[6.2, "work", 171, 21, 0], [11, "work", 171, 18, 0], [13, "work", 171, 22, 0], [19, "stroll", 132, 72, 4], [22, "lie", 47, 16, 2]]; DAYS["hd_weigher"] = [[6.6, "post"], [18.8, "stroll", 120, 72, 4], [21.8, "lie", 40, 16, 2]]
+DAYS["hd_folk9"][0] = [6.8, "work", 38, 83, 6]; DAYS["hd_folk10"][0] = [6, "work", 27, 83, 6]                    # two who hoe the allotments
 DAYS["hd_walburga"] = [[6, "post"], [22.5, "sleep", 191, 88]]
 maplib.daily("bastion_halden", DAYS)
 
