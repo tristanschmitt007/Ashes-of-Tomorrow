@@ -204,6 +204,8 @@ func _a39_prefetch(saved: Dictionary) -> void:
 		if sa.has(String(ad.get("id", ""))) or G.flag("gone_" + String(ad.get("id", ""))) or (ad.has("if") and not G.eval(ad["if"])): continue
 		want["chars/%s.png" % String(DB.actors.get(String(ad.get("tpl", "")), {}).get("sprite", "m_villager"))] = true
 	for c in G.party(): want["chars/%s.png" % String(c.get("sprite", "m_villager"))] = true
+	for f in want.keys():
+		if String(f).begins_with("chars/") and DB.manifests["chars"].get(String(f).get_file().get_basename(), {}).has("cut"): want[String(f).get_basename() + "_b.png"] = true
 	DB.tex_begin(want.keys())
 	if is_inside_tree(): get_tree().create_timer(1.0).timeout.connect(DB.tex_trim)      # once more when the map before this one is really gone
 

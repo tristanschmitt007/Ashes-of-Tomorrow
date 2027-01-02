@@ -264,11 +264,39 @@ func _test_game() -> void:
 	var guard := _actor(m, "rh_collector")
 	ok(guard != null and guard.cols_of("walk_aim2").is_empty() and not guard.cols_of("shoot1").is_empty(), "a raider has the movements, but not the walk with the gun up, which only the player needs")
 
+func _test_creatures() -> void:
+	## A creature's gallop and its looking about lie behind the 26 columns that every figure has: each column must show a picture of its own.
+	var n := 0
+	for sp in DB.manifests["chars"]:
+		var man: Dictionary = DB.manifests["chars"][sp]
+		if not (man.has("run") or man.has("listen") or man.has("graze")): continue
+		var a := Actor.new()
+		add_child(a)
+		a.c = {"id": "x", "sprite": sp}
+		a.rebuild()
+		var seen := {}
+		var bad := 0
+		var cs: Array = range(26)
+		for k in ["run", "listen", "graze"]:
+			for i in (int(man[k][1]) if man.has(k) else 0): cs.append(int(man[k][0]) + i)
+		for col in cs:
+			a._set_frame(col)
+			var r: Rect2 = a._body.region_rect
+			var key := "%s %s" % [a._sheet, r]
+			if seen.has(key) or r.end.x > a._body.texture.get_width() + 1.0 or r.end.y > a._body.texture.get_height() + 1.0: bad += 1
+			seen[key] = true
+		ok(bad == 0, "%s: all %d pictures of its movements are shown (%d not)" % [sp, cs.size(), bad])
+		n += 1
+		a.queue_free()
+		await get_tree().process_frame
+	ok(n >= 11, "creatures looked at: %d" % n)
+
 func _ready() -> void:
 	await get_tree().process_frame
 	G.reset()
 	G.state["player"] = G.new_player({"name": "Kessler", "background": "watchman", "tags": ["pistols", "medicine", "persuasion"]})
 	_test_data()
+	await _test_creatures()
 	await _test_game()
 	if fails == 0: print("MOVES OK")
 	else: print("MOVES FAILED: ", fails)

@@ -80,6 +80,7 @@ var _sn := 26
 var _held_key: Array = []
 var _anchor := Vector2(72, 112)
 var _two := false                      # what is in the hand is carried with both hands (hand model "hold": "gun2" or "melee2")
+var _own := 26                          # columns of the figure's own sheet: a creature has its gallop and its looking about there, behind the 26 that all have
 var _more: Array = []                  # further sheets of poses (<id>_y, _z, _w): [first column, columns, name, texture or null]
 var _mv := ""                          # the movement of MOVES the thing in the hand is used with, "" = the plain one
 var _ov: Array = []                    # the frames of that movement while it plays: [columns, frames, frames a second, false]
@@ -180,6 +181,9 @@ func _build() -> void:
 	_sheet = sprite_id
 	_sfirst = 0
 	_sn = maxi(1, int(round(_body.texture.get_width() / (_frame * float(_body.get_meta("k", 1.0))))))
+	_own = _sn
+	# a creature too large for one picture file: the columns from "cut" on are in <id>_b
+	if man.has("cut"): _more.append([int(man["cut"]), int(DB.manifests["chars"].get(sprite_id + "_b", {}).get("n", 0)), sprite_id + "_b", null])
 	if not _trk.is_empty():
 		_xname = (sprite_id + "_x") if DB.manifests["chars"].has(sprite_id + "_x") else ""
 		var an2: Dictionary = _trk.get("anims", {})
@@ -844,7 +848,7 @@ var _stride: Array = []                 # metres covered in one round of the leg
 const WALK_REF := 3.25                  # hexes per second at which the walk cycle plays at its drawn speed
 func _set_frame(col: int) -> void:
 	_cur_frame = col
-	var x := col >= XCOL
+	var x := col >= _own
 	var bc := 0 if x else col              # layers and figures without extra poses stand still meanwhile
 	for s in _layers:
 		var k: float = s.get_meta("k", 1.0)
@@ -855,7 +859,7 @@ func _set_frame(col: int) -> void:
 		var first := -1
 		_sheet = String(c.get("sprite", "m_villager"))
 		_sfirst = 0
-		if x and col < XCOL + XN:
+		if x and _xname != "" and col < XCOL + XN:
 			if _xtex == null and _xname != "": _xtex = DB.tex("chars/%s.png" % _xname)
 			if _xtex != null:
 				want = _xtex

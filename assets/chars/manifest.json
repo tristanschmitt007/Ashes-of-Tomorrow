@@ -1742,5 +1742,33 @@
   "s": 3,
   "first": 78,
   "n": 37
+ },
+ "tp_cultist_s": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 78,
+  "n": 37
+ },
+ "tp_mara_s": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 78,
+  "n": 37
  }
 }
