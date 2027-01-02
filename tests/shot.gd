@@ -60,6 +60,7 @@ func _film(m: MapView, f: PackedStringArray) -> void:
 			match q[2]:
 				"listen": a._ear = 0.001
 				"play": a.play(q[3])
+				"strike": a.strike(DB.item(q[3]))      # the shot itself, with what the hands do after it
 				"face": a.facing = int(q[3])
 				"at": a.face_hex(m.player.hex if q[3] == "p" else who[int(q[3])].hex)
 				"die": a.die()

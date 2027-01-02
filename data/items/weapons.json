@@ -29,7 +29,7 @@
    "weapon": {"skill": "rifles", "dmg": [8, 16], "ap": 5, "range": 18, "ammo": "ammo_rifle", "mag": 1, "acc": -6, "sfx": "shot_rifle", "sprite": "w_rifle"}},
  "crossbow": {"name": "Scrap Crossbow", "type": "weapon", "icon": "t_crossbow", "weight": 3.2, "value": 160, "desc": "Leaf-spring limbs and a brake-cable string. Silent, patient and cheap to feed.",
    "weapon": {"skill": "rifles", "dmg": [9, 18], "ap": 5, "range": 16, "ammo": "ammo_bolt", "mag": 1, "crit": 8, "mods": {"sneak_dmg_pct": 30}, "sfx": "swing", "sprite": "w_rifle"}},
- "rifle_lever": {"name": "Lever-Action Carbine", "type": "weapon", "icon": "rifle_hunting", "weight": 3.0, "value": 380, "desc": "Somebody's grandfather imported it for the romance. It has outlived the romance and the grandfather.",
+ "rifle_lever": {"name": "Sundown Repeater", "type": "weapon", "icon": "rifle_lever", "weight": 3.0, "value": 380, "desc": "Somebody's grandfather imported it for the romance. It has outlived the romance and the grandfather. The sun on the frame is going down, or coming up. It never says which.",
    "weapon": {"skill": "rifles", "dmg": [9, 17], "ap": 4, "range": 22, "ammo": "ammo_357", "mag": 7, "sfx": "shot_rifle", "sprite": "w_rifle"}},
  "rifle_carbine": {"name": "Militia Carbine", "type": "weapon", "icon": "t_rifle_carbine", "weight": 3.1, "value": 480, "rarity": "uncommon", "desc": "Semi-automatic, parkerised, handed out by the crate in the last weeks. Most were never fired.",
    "weapon": {"skill": "rifles", "dmg": [9, 16], "ap": 4, "range": 24, "ammo": "ammo_556", "mag": 15, "pen": 10, "sfx": "shot_rifle", "sprite": "w_rifle"}},

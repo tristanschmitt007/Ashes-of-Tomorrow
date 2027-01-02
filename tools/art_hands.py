@@ -116,6 +116,11 @@ MODELS = {
     # what the bosses leave behind
     'boss_hook':   ('make:hook',                        None,             1.18,  'melee2',(0.16, 0.0),    152),
     'boss_right':  ('make:right',                       None,             1.36,  'gun2',  'origin',         156),
+    # the lever-action rifle and its rare sister, each once more with the lever down (data/hands.json "cycle")
+    'lever':       ('make:lever',                       None,             1.06,  'gun2',  'origin',         120),
+    'lever_open':  ('make:lever_open',                  None,             1.06,  'gun2',  'origin',         120),
+    'lever_rare':  ('make:lever_rare',                  None,             1.06,  'gun2',  'origin',         120),
+    'lever_rare_open': ('make:lever_rare_open',         None,             1.06,  'gun2',  'origin',         120),
     'boss_jaw':    ('make:jaw',                         None,             0.86,  'melee', (0.12, 0.0),    120),
     'boss_gavel':  ('make:gavel',                       None,             0.46,  'melee', (0.16, 0.0),     72),
 }
@@ -206,6 +211,12 @@ def make_hook():
 def make_right():
     """South Seven's left gun (tools/art_guns.py)"""
     sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import art_guns; art_guns.right()
+def _lever(fine, open_):
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import art_guns; art_guns.sundown(os.path.join(SRC, 'unterhebel_sundown_godot.glb'), fine, open_)
+def make_lever(): _lever(False, False)
+def make_lever_open(): _lever(False, True)
+def make_lever_rare(): _lever(True, False)
+def make_lever_rare_open(): _lever(True, True)
 def make_jaw():
     """the lower jaw of an old crocodile, both halves, bound where they meet; the grip is its own hide and a length of its own chain"""
     bone = worn('bone', (.36, .30, .20), .75, 0, (.13, .085, .045), .53, 7.0); tooth = worn('tooth', (.52, .47, .34), .45, 0, (.24, .17, .08), .60, 14.0); hide = worn('hide', (.055, .07, .035), .9, 0, (.03, .035, .02), .5, 30.0); iron = worn('chain', (.14, .09, .06), .6, .6, amount=.5)
@@ -419,6 +430,7 @@ def icon(hid, name):
     sc.camera.data.ortho_scale = MODELS[hid][2] * (3.2 if head else 1.5); sc.cycles.samples = 64
     root.matrix_world = Matrix.Translation((0, 0, 0)) @ sc.camera.rotation_euler.to_matrix().to_4x4() @ Matrix.Rotation(math.radians(48), 4, 'Z') @ Matrix.Rotation(math.radians(-62), 4, 'X') @ Matrix.Translation((-(tip_d - MODELS[hid][2] / 2), 0, 0))
     if hid == 'boss_right': root.matrix_world = Matrix.Rotation(math.radians(232), 4, 'Z') @ Matrix.Rotation(math.radians(4), 4, 'Y') @ Matrix.Translation((-(tip_d - MODELS[hid][2] / 2), 0, 0))      ; sc.view_settings.exposure = .75      # its left side: the belt and the road sign
+    if hid.startswith('lever'): sc.view_settings.exposure = .8
     if head: c = sc.camera.matrix_world.translation; root.matrix_world = Matrix.Rotation(math.atan2(c.y, c.x) + .62, 4, 'Z')       # a cap looks at you, a little past you
     sc.render.filepath = '/tmp/hand_icon_%s.png' % hid; bpy.ops.render.render(write_still=True); im = Image.open(sc.render.filepath).convert('RGBA'); im = im.crop(im.getchannel('A').point(lambda v: 255 if v > 24 else 0).getbbox())
     k = (S - 14) / max(im.size); im = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS).filter(ImageFilter.UnsharpMask(1.2, 60, 2)); at = ((S - im.width) // 2, (S - im.height) // 2); a = Image.new('L', (S, S), 0); a.paste(im.getchannel('A'), at)
@@ -429,7 +441,7 @@ def close(hid):
     """two big pictures to look at while modelling: /tmp/hand_close_<id>.jpg, its right and its left side"""
     root, tip_d, bore = build(hid); L = MODELS[hid][2]; sc = scene(500, 3); sc.camera.data.ortho_scale = L * 1.12; sc.render.resolution_y = 800; out = Image.new('RGB', (1500, 1600), (70, 64, 58))
     for i, yaw in enumerate((38, 218)):
-        root.matrix_world = Matrix.Rotation(math.radians(yaw), 4, 'Z') @ Matrix.Translation((-(tip_d - L / 2), 0, 0)); sc.render.filepath = '/tmp/hand_close.png'; bpy.ops.render.render(write_still=True); im = Image.open('/tmp/hand_close.png').convert('RGBA'); out.paste(im, (0, 800 * i), im)
+        root.matrix_world = Matrix.Rotation(math.radians(yaw), 4, 'Z') @ Matrix.Translation((-(tip_d - L / 2), 0, 0)); sc.render.filepath = '/tmp/hand_close_%s.png' % hid; bpy.ops.render.render(write_still=True); im = Image.open('/tmp/hand_close_%s.png' % hid).convert('RGBA'); out.paste(im, (0, 800 * i), im)
     out.save('/tmp/hand_close_%s.jpg' % hid, quality=90)
 if opt('--close'): [close(h) for h in ids]; raise SystemExit
 if opt('--icon'): icon(ids[0], opt('--icon')); raise SystemExit

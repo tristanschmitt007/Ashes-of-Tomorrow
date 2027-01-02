@@ -168,7 +168,7 @@ All weapons of `data/items/core.json` and `data/items/weapons.json`, sorted by t
 | `smg_9mm` | Kessel Submachine Gun | pistols | 5-10 | 5 | 14 | 9mm (30) | 3.8 | burst 3 |
 | `smg_45` | Trench Sweeper | pistols | 7-12 | 5 | 14 | 45 (24) | 4.8 | burst 3, pen 5 |
 | `rifle_carbine` | Militia Carbine | rifles | 9-16 | 4 | 24 | 556 (15) | 3.1 | pen 10 |
-| `rifle_lever` | Lever-Action Carbine | rifles | 9-17 | 4 | 22 | 357 (7) | 3.2 |  |
+| `rifle_lever` | Sundown Repeater | rifles | 9-17 | 4 | 22 | 357 (7) | 3.2 |  |
 | `shotgun_pump` | Pump Shotgun | rifles | 14-26 | 5 | 10 | shells (5) | 4.0 | knockdown 8%, close |
 | `claw_glove` | Hound-Claw Gauntlet | unarmed | 7-14 | 3 | 1 | - | 3.5 | crit +6, bleeding 35% |
 
@@ -298,7 +298,7 @@ tables, and with them shops, never contain one.
 | `r_rifle_22` | ★ Rat Tax | Varmint Rifle | 2 | 6-14 (5-11) | First Blood | PER +1 |
 | `r_rifle_pipe` | ★ Plumber's Mate | Pipe Rifle | 1 | 10-20 (8-16) | Twin Shot | INT +1 |
 | `r_crossbow` | ★ Quiet Neighbour | Scrap Crossbow | 2 | 11-23 (9-18) | First Blood | AGI +1 |
-| `r_rifle_lever` | ★ Seven Good Reasons | Lever-Action Carbine | 3 | 11-21 (9-17) | Rapid Fire | CHA +2 |
+| `r_rifle_lever` | ★ Seven Good Reasons | Sundown Repeater | 3 | 11-21 (9-17) | Rapid Fire | CHA +2 |
 | `r_rifle_carbine` | ★ Standing Order | Militia Carbine | 3 | 11-20 (9-16) | Last Stand | END +2 |
 | `r_rifle_assault` | ★ Border Weather | Grenzwacht Assault Rifle | 4 | 9-15 (7-12) | Rapid Fire | PER +2 |
 | `r_rifle_battle` | ★ Cornerstone | Bastion Battle Rifle | 4 | 16-30 (13-24) | Sentinel | STR +2 |
@@ -362,7 +362,7 @@ tables, and with them shops, never contain one.
 |---|---|---|
 | `ammo_22` | .22 rounds | Sparrow pistol, Varmint Rifle, Ten Ducks |
 | `ammo_9mm` (core) | 9mm rounds | service and pipe pistols, Whisper, Stutter Pistol, Pipe Rattler, Kessel SMG, Last Patrol |
-| `ammo_357` | .357 rounds | both revolvers, Lever-Action Carbine |
+| `ammo_357` | .357 rounds | both revolvers, Sundown Repeater |
 | `ammo_45` | .45 rounds | Halden sidearm, Trench Sweeper |
 | `ammo_556` | 5.56 rounds | Militia Carbine, Grenzwacht rifle, Light Support Gun |
 | `ammo_rifle` (core) | .308 rounds | Hunting, Pipe, Battle and Marksman's rifles, 03:17 |

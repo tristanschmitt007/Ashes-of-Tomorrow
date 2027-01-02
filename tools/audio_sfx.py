@@ -103,6 +103,14 @@ def ui_close(r): return room(put(put(Z(.32), whoosh(r, .2, 1100, 350), 0, 1.), l
 def shot_pistol(r): return gun(r, 1.1, 1., 260, 75, .22, .7)
 @sfx(-12)
 def shot_rifle(r): return gun(r, 1.5, 1.2, 230, 60, .3, 1.1, 3.2, 8000)
+@sfx(-12)
+def shot_lever(r):
+    """a revolver round out of a carbine, then the lever: down (ticks, the bolt comes back, the case rings away), up (the bolt shuts)"""
+    y = np.pad(gun(r, 1.35, 1.1, 245, 68, .27, .95, 3.0, 7600, False), (0, secs(.35)))
+    for i in range(5): put(y, tick(r, 1500+90*i, .02, 520), .315+.014*i, .10)
+    put(y, latch(r, 820, .09), .385, .20); put(y, clank(r, 2600, .16, .5, 6), .50, .035); put(y, clank(r, 2900, .12, .5, 6), .58, .022)
+    for i in range(4): put(y, tick(r, 1300-70*i, .02, 480), .545+.013*i, .09)
+    return put(y, latch(r, 560, .13), .60, .26)
 @sfx(-11.5)
 def shot_shotgun(r): y = gun(r, .9, 1.7, 170, 42, .42, 1.1, 3.4, 5200, False); y = np.pad(y, (0, secs(.1))); put(y, latch(r, 620, .1), .62, .16); return put(y, latch(r, 480, .14), .78, .18)
 @sfx(-14)

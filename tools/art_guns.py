@@ -183,3 +183,55 @@ def right():
     # ---- the sling
     turned('eye', [(-.004, .0095), (.004, .0095)], steel, (-.290, .024, -.030), 'Y', 14); turned('eye', [(-.004, .0095), (.004, .0095)], steel, (.586, .022, .030), 'Y', 14)
     pipe('sling', [(-.290, .028, -.034), (-.240, .032, -.105), (-.130, .030, -.158), (.020, .026, -.176), (.180, .026, -.172), (.340, .028, -.140), (.480, .028, -.070), (.586, .026, .024)], .0145, leather, 10, .20); block('buckle', .300, .328, .008, .046, -.158, -.140, steel, .003, rot=('Y', -14, (.314, .026, -.149)))
+
+# ---------------------------------------------------------------- Sundown, the lever-action rifle
+def used(m, tint=(1, 1, 1), grey=0.0, edge=None, grime=(.016, .011, .007), dirt=.8, rough=0.0, edge_rough=.25, rmin=.0022, chips=.60, scale=20.0):
+    """Ages a material that came with a model: its picture times the colours of the corners, darkened (tint) and greyed, dirt in the corners, and along
+    the edges what lies under it (edge)."""
+    t = m.node_tree; L = t.links.new; N = t.nodes.new; b = next(n for n in t.nodes if n.type == 'BSDF_PRINCIPLED'); c = b.inputs['Base Color']; co = N('ShaderNodeTexCoord')
+    def mix(f, A, B, kind='MIX'):
+        x = N('ShaderNodeMix'); x.data_type = 'RGBA'; x.blend_type = kind; ins = [i for i in x.inputs if i.type == 'RGBA'][:2]
+        if isinstance(f, (int, float)): x.inputs[0].default_value = f
+        else: L(f, x.inputs[0])
+        for i, v in zip(ins, (A, B)):
+            if isinstance(v, tuple): i.default_value = (*v[:3], 1)
+            else: L(v, i)
+        return [o for o in x.outputs if o.type == 'RGBA'][0]
+    def ramp(src, a, z):
+        r = N('ShaderNodeMapRange'); r.inputs['From Min'].default_value = a; r.inputs['From Max'].default_value = z; L(src, r.inputs['Value']); return r.outputs[0]
+    def noise(s):
+        n = N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value = s; n.inputs['Detail'].default_value = 6; n.inputs['Roughness'].default_value = .7; L(co.outputs['Object'], n.inputs['Vector']); return n.outputs[0]
+    col = c.links[0].from_socket if c.links else tuple(c.default_value)      # (the importer has already put the picture and the colours of the corners together)
+    col = mix(1.0, col, tint, 'MULTIPLY'); h = N('ShaderNodeHueSaturation'); h.inputs['Saturation'].default_value = 1 - grey; L(col, h.inputs['Color']); col = h.outputs[0]
+    col = mix(ramp(noise(scale * .5), .35, .68), mix(1.0, col, (.66, .66, .66), 'MULTIPLY'), col)
+    if edge:
+        bv = N('ShaderNodeBevel'); bv.samples = 6; bv.inputs['Radius'].default_value = rmin; ge = N('ShaderNodeNewGeometry'); d = N('ShaderNodeVectorMath'); d.operation = 'DOT_PRODUCT'; L(bv.outputs[0], d.inputs[0]); L(ge.outputs['Normal'], d.inputs[1])
+        q = N('ShaderNodeMath'); q.operation = 'MULTIPLY'; L(ramp(d.outputs['Value'], .998, .95), q.inputs[0]); L(ramp(noise(scale * 2.2), .38, .52), q.inputs[1]); q2 = N('ShaderNodeMath'); q2.operation = 'MAXIMUM'; L(q.outputs[0], q2.inputs[0]); L(ramp(noise(scale), chips + .03, chips + .06), q2.inputs[1])
+        col = mix(q2.outputs[0], col, edge)
+    ao = N('ShaderNodeAmbientOcclusion'); ao.samples = 6; ao.inputs['Distance'].default_value = .030; g = N('ShaderNodeMath'); g.operation = 'MULTIPLY'; g.inputs[1].default_value = dirt; L(ramp(ao.outputs['AO'], .82, .30), g.inputs[0]); col = mix(g.outputs[0], col, grime)
+    L(col, c)
+    if rough and not b.inputs['Roughness'].links: b.inputs['Roughness'].default_value = min(1.0, b.inputs['Roughness'].default_value + rough)
+def sundown(glb, fine=False, open_=False):
+    """The western rifle Tristan had made ("Sundown"): walnut with chequering, saddle leather, a brass frame with a sun on it, an octagon barrel. Here it gets
+    a hundred years of use. open_: lever down, bolt back, hammer cocked (the middle of the model's own animation).
+    fine: "Seven Good Reasons": older, darker wood, a silvered frame, and a bright magazine tube on which somebody has cut a list, and has gone on cutting after line seven."""
+    bpy.ops.import_scene.gltf(filepath=glb); O = bpy.data.objects
+    for o in list(O): o.animation_data_clear(); o.rotation_mode = 'QUATERNION'; o.rotation_quaternion = (1, 0, 0, 0)
+    O['Slide'].location = (-.101, 0, .009); O['Spur'].location = (-.166, 0, -.01531); O['Lever'].location = (-.091, 0, -.044)
+    if open_: O['Slide'].location.x = -.132; O['Lever'].rotation_quaternion = (.817, 0, -.577, 0); O['Spur'].rotation_quaternion = (.976, 0, -.220, 0)
+    grip = Vector((-.2150, 0, -.0400))                                 # the middle of the fist round the wrist of the stock
+    for o in list(O): o.location -= grip
+    pale = (.40, .39, .37); M = bpy.data.materials
+    used(M['Walnut'], (.66, .53, .44) if not fine else (.34, .27, .25), .12, (.19, .10, .050), rmin=.004, chips=.62, scale=10); used(M['Leather'], (.72, .64, .58), .10, (.20, .11, .06), rmin=.003, rough=.05)
+    used(M['Bronze'], (.88, .78, .46) if not fine else (.80, .80, .82), .02 if not fine else .92, (.66, .49, .20) if not fine else (.60, .59, .56), chips=.63); used(M['Bluing'], (.60, .62, .68), .25, pale, chips=.59)
+    for k in ('Edge', 'Bright', 'Patina', 'Oil'): used(M[k], (.72, .72, .74), .2, pale)
+    if not fine: return
+    shine = stuff('tube', (.36, .355, .34), .26, .92, (.52, .51, .48), chips=.60, scale=22, tone=.2, dirt=.5, rmin=.0020); cut = stuff('cut', (.020, .012, .006), .75, .2, None, dirt=.2)
+    T, R = -.0269 - grip.z, .0108; turned('tube', [(.271, R - .0006), (.272, R), (.457, R), (.458, R - .0006)], shine, (-grip.x, 0, T), n=30)
+    for s in (-1, 1):                                                  # a stroke for the number, then the words: seven neat ones, three more in a worse hand
+        for i in range(10):
+            x = .2785 + .0178 * i - grip.x; tidy = i < 7
+            block('no', x, x + .0012, s * R - .0003, s * R + .0004, T - .0058, T + .0058, cut, 0, rot=None if tidy else ('Y', 10 * (-1) ** i, Vector((x, 0, T))))
+            for k in range(3 if tidy else 2):
+                z = T + .0045 - .0045 * k + (0 if tidy else .0012 * (-1) ** i); w = .0118 - .0011 * ((i * 3 + k * 5) % 4); y = math.sqrt(max(0, R ** 2 - (z - T) ** 2))
+                block('word', x + .0028, x + .0028 + w, s * y - .0004, s * y + .0005, z - .0007, z + .0007, cut, 0, rot=None if tidy else ('Y', (6, -8, 5)[i % 3], Vector((x + .008, 0, z))))

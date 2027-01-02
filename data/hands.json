@@ -84,7 +84,8 @@
   "rifle_battle": "rifle_star",
   "rifle_carbine": "rifle",
   "rifle_hunting": "hunting",
-  "rifle_lever": "hunting",
+  "rifle_lever": "lever",
+  "r_rifle_lever": "lever_rare",
   "rifle_pipe": "hunting",
   "rifle_sniper": "sniper",
   "rivet_gun": "lmg",
@@ -160,6 +161,8 @@
   "hunting": "shells",
   "laser_pistol": "quick",
   "launcher": "slow",
+  "lever": "shells",
+  "lever_rare": "shells",
   "lmg": "slow",
   "mg": "slow",
   "pistol": "quick",
@@ -170,5 +173,10 @@
   "shotgun": "shells",
   "shotgun_sawn": "shells",
   "smg": "quick"
+ },
+ "cycle": {
+  "_doc": "hand model -> the same gun with its lever or slide open, shown for a moment after each shot (Actor.strike).",
+  "lever": "lever_open",
+  "lever_rare": "lever_rare_open"
  }
 }

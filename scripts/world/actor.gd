@@ -744,6 +744,10 @@ func strike(w: Dictionary) -> float:
 	if _hand_id == "" and plain == "melee" and String(w.get("skill", "")) == "unarmed" and not cols_of("stab").is_empty(): mv = "stab"      # a bare fist or a glove: a straight punch
 	play(plain)
 	if mv == "" or String(MOVES[mv][2]) != plain:
+		var open := Hands.cycle(_hand_id) if plain == "shoot" else ""
+		if open != "":                                         # a lever-action rifle: down with the lever, a case flies, up again
+			_play_cols(ANIMS["shoot"], [0, 1, 2, 2, 2, 0, 0], float(ANIMS["shoot"][2]))
+			_plan = [[3, open], [5, _hand_id]]
 		return _hit_t
 	_play_cols(cols_of(mv), MOVES[mv][0], float(MOVES[mv][1]))
 	return float(MOVES[mv][3])

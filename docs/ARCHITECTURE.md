@@ -471,6 +471,7 @@ such a column shows its plain standing or walking frame (`Actor._plain_col`).
 |---|---|---|
 | the movement of an attack | `"moves"`: model -> `stab`, `thrust`, `swing2`, `hip`, `shoulder`, `shoot1`, or `-` for the plain one. Not named: a model held like a pistol (`gun1`) is fired with one hand (`shoot1`), a fist or knuckles punch (`stab`) | `Actor.strike()` starts the plain `melee` or `shoot` and then swaps its frames for the movement's (`Actor.MOVES`: frame order, frames a second, the plain movement it stands for). Bare fists and gloves punch with `stab` too. A figure without the frames (animals, Brutes, the commander, old sheets) plays the plain movement |
 | reloading | `"reload"`: model -> `shells` (one round after the other), `quick` (a magazine), `slow` (a belt, a rocket, a bolt) | `Actor.reload_move()`: the same three poses in another rhythm (`Actor.RELOADS`) |
+| a lever | `"cycle"`: model -> the same model with its lever open | `Actor.strike()`: after the shot the hand takes the lever down and up again; for a tenth of a second the open model is in the hand (`lever` / `lever_open`, the Sundown Repeater and Seven Good Reasons, sound `shot_lever`) |
 | both hands on a long melee weapon | hold `melee2` (spear, sledgehammer, fire axe) | carried in the poses `idle3`, `walk3` with the track `melee2`, which is the `melee` track elsewhere |
 
 The frames are in further sheets, loaded when first shown like `<figure>_x`: `<figure>_y` (17 columns from column 47:

@@ -448,6 +448,50 @@
   "tip": 0.724,
   "yaws": 24
  },
+ "lever": {
+  "bore": -0.025,
+  "dz": 0.885,
+  "hold": "gun2",
+  "length": 1.06,
+  "pitches": 7,
+  "s": 3,
+  "tile": 120,
+  "tip": 0.753,
+  "yaws": 24
+ },
+ "lever_open": {
+  "bore": -0.053,
+  "dz": 0.885,
+  "hold": "gun2",
+  "length": 1.06,
+  "pitches": 7,
+  "s": 3,
+  "tile": 120,
+  "tip": 0.753,
+  "yaws": 24
+ },
+ "lever_rare": {
+  "bore": -0.025,
+  "dz": 0.885,
+  "hold": "gun2",
+  "length": 1.06,
+  "pitches": 7,
+  "s": 3,
+  "tile": 120,
+  "tip": 0.753,
+  "yaws": 24
+ },
+ "lever_rare_open": {
+  "bore": -0.053,
+  "dz": 0.885,
+  "hold": "gun2",
+  "length": 1.06,
+  "pitches": 7,
+  "s": 3,
+  "tile": 120,
+  "tip": 0.753,
+  "yaws": 24
+ },
  "lmg": {
   "bore": -0.051,
   "dz": 0.901,

@@ -85,6 +85,12 @@ static func reload_kind(hid: String) -> String:
 	_load()
 	return String(_map.get("reload", {}).get(hid, ""))
 
+static func cycle(hid: String) -> String:
+	## The picture a hand model shows for a moment after each shot: the same gun with its lever down. "" = nothing is worked.
+	_load()
+	var o := String(_map.get("cycle", {}).get(hid, ""))
+	return o if o != "" and not info(o).is_empty() else ""
+
 static func tip(hid: String, tile: int) -> Vector2:
 	## From the grip to the muzzle or point, in px, for the picture "tile" of a hand model (the camera of the figures).
 	var inf := info(hid)
