@@ -6,7 +6,7 @@ jobs: [{"out": name, "show": ["boden", ..] (layer names, [] = everything), "s": 
         "clips": [[x0, z0, x1, z1, h0, h1], ..] (metres from the origin: only what lies in one of these boxes), "low": metres (nothing above this height is needed),
         "alone": 1 (with clips: what is cut off throws no shadow), "cap": 1 (with clips: cuts are closed),
         "glow": {"glass": [r, g, b, strength, share]} (only the light these materials give, all else dark: a second picture for the night, tools/kit_glow.py),
-        "half": [c, 1 | -1] (with clips: only what lies on this side of x + z = c), "fit": [a, b, length, "x" | "z", line] (with clips), "samples": n}]
+        "yaw": degrees (the whole thing turned about its origin: figures, tools/art_weltkauf_fig.py), "half": [c, 1 | -1] (with clips: only what lies on this side of x + z = c), "fit": [a, b, length, "x" | "z", line] (with clips), "samples": n}]
 "rest" is what happens to the layers not shown: "shadow" = unseen, but they keep casting their shadow, so that the single
 sprites of a ground floor fit together; "gone" = as if they were not there (the roof of an open house).
 Every job writes <out>.png, cropped to what is in it, and <out>.json {anchor: [px, px] (the ORIGIN of the piece, may lie outside
@@ -96,6 +96,10 @@ for J in JOBS:
         if not cut: print('  ! nothing in the boxes of', J['out']); continue
         P = np.concatenate([np.array([v.co[:] for v in q.data.vertices], np.float32).reshape(-1, 3) for q in cut])
     else: P = np.concatenate([CO[o.name] for o in seen])
+    yaw = math.radians(J.get('yaw', 0))
+    if 'yaw' in J:
+        for o in OBJ: o.rotation_euler[2] = yaw
+        P = np.stack([P[:, 0] * math.cos(yaw) - P[:, 1] * math.sin(yaw), P[:, 0] * math.sin(yaw) + P[:, 1] * math.cos(yaw), P[:, 2]], 1)
     if low: P = P[P[:, 2] <= low]
     sx, sy = (P[:, 0] + P[:, 1]) * 48, (P[:, 0] - P[:, 1]) * 24 - P[:, 2] * 58.79
     x0, y0, x1, y1 = math.floor(sx.min()) - 4, math.floor(sy.min()) - 4, math.ceil(sx.max()) + 4, math.ceil(sy.max()) + 4

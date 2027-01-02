@@ -79,6 +79,7 @@ Three limits stand over everything below:
 | Enterable buildings | Done | every building of a generated place has a door and a furnished interior. Wave 4: the sixteen 3D building shells stand in generated villages, towns, farms, camps and ruins and at the roadhouse, mixed with the older roofs; sixteen pieces of 3D furniture furnish them. Each shell was looked at in a screenshot from outside and inside |
 | Beaches along the whole coast | Done | about 220 stretches, two tides a day, wrecks one can climb into, three places with quests (Red Sand Light, Strand Seven, the Blackwater); `t_shore`. Looked at in pictures; nobody has heard the surf |
 | Talsperre Kaltwasser, by hand | Done | the crest with the lake on one side and twenty-five metres of air on the other, the hamlet at its foot, two galleries and the turbine hall inside; 18 people, four quests, four endings that change all three maps; `t_kaltwasser`. Looked at in pictures; nobody has heard the weir or the turbines |
+| The Weltkauf, a shopping centre by hand | Done | seven departments about two arcades, a garage with 155 bays, a strong room, offices, the car park in front; about 70 people who were born there, two bands of robbers who walk through the halls, dummies that move when nobody looks, a voice from the loudspeakers; nine quests, the main one with seven ends that change the place; `t_weltkauf`. Looked at in pictures; nobody has heard the music or the chime |
 | Platform Nordstern, by hand | Done | the leaning rig over its flats, deck, machine deck, living quarters and three legs; on foot at low water or by boat from Wrackhafen; 7 people, three quests, five endings, lurkers and old watch robots; `t_nordstern`. Looked at in pictures; nobody has heard the flame. All figures on it are reused models |
 | Lurkers in other places | Done | lakes, ponds, rivers, bogs, dead harbours, beaches at night, the Kaltwasser lake, one drain and the flooded rooms of bunkers and sewers; four local breeds with fitting colours; about every fourth wild map with water has a den, never in snow, in towns or near people; `t_lurk`. Looked at in pictures |
 | The way round a bay | Done | one click on the world map is enough: the party finds the dry way by itself and the map shows it (`Travel.route`); `t_travel` |
@@ -171,7 +172,7 @@ Three limits stand over everything below:
 2. Done: beaches with wrecks where the land on the world map meets the sea.
 3. By hand: Talsperre Kaltwasser (done), Platform Nordstern (done).
    Done since: sellers behind their counters; four former bosses as ordinary enemies; every boss with a lair made by hand and with loot of its own; the crocodile in the zoo. In the works: new figures for The Choir, The Mother Below and The Surveyor.
-4. A huge shopping centre whose people never left: big departments, each a small realm, raiders who roam through it, quests.
+4. Done: a huge shopping centre whose people never left (the Weltkauf): big departments, each a small realm, raiders who roam through it, quests.
 5. A home of one's own.
 6. A livelier world: patrols that walk, factions that fight over places, and places that look different after what the player decided.
 7. Big events: a horde attacks a town, a radiation storm drives everybody into the bunkers.

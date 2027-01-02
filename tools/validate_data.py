@@ -1467,6 +1467,7 @@ def check_daily(db, exprs):
     need = {"post": 0, "stand": 2, "stroll": 2, "seat": 2, "fire": 2, "sleep": 2, "lie": 2, "work": 2, "guard": 1, "inside": 4, "sell": 3, "browse": 1}
     counters = tuple(D(parse_json(os.path.join(ROOT, "data/stalls.json"))[0]).get("counters", {}))
     ids = {}
+    places = D(parse_json(os.path.join(ROOT, "data/props.json"))[0])
     for mid, people in D(days).items():
         m = db.maps.get(mid)
         if m is None:
@@ -1486,6 +1487,11 @@ def check_daily(db, exprs):
                 fires.append((int(p["x"]), int(p["y"])))
             if "cot" in p:                       # a bunk that is part of a bigger picture
                 at.setdefault((int(p["x"]), int(p["y"])), []).append("bunk")
+            own = D(places.get(prop_sprite(p, man)))             # places to sit or lie that data/props.json gives a big picture: whoever names one of its tiles gets the nearest of them
+            for kind, as_ in (("seats", "bench"), ("cots", "bunk")):
+                if own.get(kind):
+                    for dy in range(int(sz[1])):
+                        for dx in range(int(sz[0])): at.setdefault((int(p["x"]) + dx, int(p["y"]) + dy), []).append(as_)
         ids[mid] = {a.get("id") for a in A(m.get("actors")) if isinstance(a, dict)}
         for aid, own in D(people).items():
             who = "%s.%s" % (mid, aid)

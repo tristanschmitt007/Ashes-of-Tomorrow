@@ -154,6 +154,14 @@ def flare():
     for t in rnd(T, 90): n = secs(r.uniform(.10, .30)); T.add(bp(r.standard_normal(n), 70, 520)*np.hanning(n)**.7, t, r.uniform(.05, .15), r.uniform(-.4, .4), .25)       # it flaps
     for t in rnd(T, 6): n = secs(1.1); T.add(bp(r.standard_normal(n), 50, 260)*adsr(n, .08, r=.9), t, .20, r.uniform(-.3, .3), .5)                                       # a gulp of gas
     return fin(T, -24, rt=1.2, wet=.25, low=34, dark=4200)
-ALL = dict(flare=flare, weir=weir, turbines=turbines, sea=sea, hull=hull, rain_light=rain_light, rain_heavy=rain_heavy, rain_roof=rain_roof, sandstorm=sandstorm, snow_wind=snow_wind, wind=wind, bunker_hum=bunker_hum, cave_drips=cave_drips, town_day=town_day, night=night, geiger_storm=geiger_storm, machinery=machinery, radio_static=radio_static)
+def mall_hum():
+    """the halls of the Weltkauf: ballasts of old tubes, the big fans, and two hundred people who do not want to be heard"""
+    T = Track(54, 2073); r = T.rng; T.layer(T.cloud([(100*k, a, .03) for k, a in [(1, .5), (2, 1), (3, .3), (4, .5), (6, .25), (8, .12), (12, .05)]]), .022*T.lfo(3, .7, 1), .2); T.layer(T.noise(60, 420, .6), .055*T.lfo(4, .7, 1), .3); T.layer(T.noise(700, 2600, .5), .006*T.lfo(5, .5, 1), .5)
+    for i in range(34): T.add(lp(voice(r, r.uniform(90, 230), r.uniform(.4, 1.6), syl=r.uniform(3.2, 4.8)), 1100), r.uniform(0, 54), r.uniform(.006, .018), r.uniform(-.9, .9), 1.5, .25)
+    for t in rnd(T, 7): n = secs(1.6); T.add(np.sin(TAU*np.cumsum(1180+70*smooth_rand(r, n, 7))/SR)*np.clip(smooth_rand(r, n, 11), 0, 1)*adsr(n, .3, r=.6), t, .006, r.uniform(-.8, .8), 1.4)       # a trolley with one bad wheel, somewhere
+    for t in rnd(T, 5): T.add(lp(clank(r, r.uniform(240, 520), 1.1, 1.3, 9), 2200), t, .020, r.uniform(-.9, .9), 1.6)
+    for t in (8.1, 8.22, 8.5, 33.0, 33.06, 47.3): T.add(spk(r), t, .010, .5, .8)
+    return fin(T, -27, rt=4.2, wet=1.1, dark=2600, size=2.2)
+ALL = dict(mall_hum=mall_hum, flare=flare, weir=weir, turbines=turbines, sea=sea, hull=hull, rain_light=rain_light, rain_heavy=rain_heavy, rain_roof=rain_roof, sandstorm=sandstorm, snow_wind=snow_wind, wind=wind, bunker_hum=bunker_hum, cave_drips=cave_drips, town_day=town_day, night=night, geiger_storm=geiger_storm, machinery=machinery, radio_static=radio_static)
 if __name__ == '__main__':
     for k in sys.argv[1:] or ALL: save('amb', k, ALL[k](), 4)

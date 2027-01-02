@@ -1,0 +1,193 @@
+{
+ "wk_key_home": {
+  "name": "Key: HOME",
+  "type": "quest",
+  "icon": "key",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "Small, flat, and warm. Forty-one years round the same neck."
+ },
+ "wk_key_food": {
+  "name": "Key: FOOD",
+  "type": "quest",
+  "icon": "key",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "It lay in a till drawer, next to a tooth and a love letter. There's an inventory number on it."
+ },
+ "wk_key_toys": {
+  "name": "Key: TOYS",
+  "type": "quest",
+  "icon": "key",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "Somebody's put a face on it, in felt pen. It looks worried."
+ },
+ "wk_cold_key": {
+  "name": "Key to the Cold Store",
+  "type": "quest",
+  "icon": "key",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "So cold that it smokes a little. NOT TODAY, says the tag."
+ },
+ "wk_deck_key": {
+  "name": "Ninety's Key",
+  "type": "quest",
+  "icon": "key",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "To the barrier on the ramp. On the tag: BARGAIN."
+ },
+ "wk_vault_card": {
+  "name": "Strongroom Card, E. Kranz",
+  "type": "quest",
+  "icon": "keycard",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "A bank's card in the name of Elfriede Kranz. For emergencies, somebody's written on the back. And under it: birthdays."
+ },
+ "wk_tally": {
+  "name": "The Stock-Taker's List",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0.2,
+  "value": 0,
+  "desc": "A school exercise book, stiff with frost. Strokes, in bundles of five. The last one's only half a stroke."
+ },
+ "wk_tagcoat": {
+  "name": "Blue Coat with a Price on It",
+  "type": "quest",
+  "icon": "coat",
+  "weight": 1.8,
+  "value": 0,
+  "desc": "Wooden buttons. 1 COAT. NOT FOR SALE. A name's been sewn into the lining, in red thread, in the sort of stitches that mothers make: Britta Lind. HELGA."
+ },
+ "wk_door": {
+  "name": "A Door",
+  "type": "quest",
+  "icon": "wood",
+  "weight": 14,
+  "value": 0,
+  "desc": "Oak veneer, one ninety-eight by eighty-one. The handle's still wrapped in tissue paper."
+ },
+ "wk_cake": {
+  "name": "Cake of Grey Ice",
+  "type": "quest",
+  "icon": "misc",
+  "weight": 1,
+  "value": 0,
+  "desc": "Out of a hatbox. SOFT ICE, it says on the one side. It'll keep."
+ },
+ "wk_candles": {
+  "name": "Fourteen Candles",
+  "type": "quest",
+  "icon": "misc",
+  "weight": 0.2,
+  "value": 0,
+  "desc": "Beeswax, rolled over a knee. All of them slightly different."
+ },
+ "wk_ticket44": {
+  "name": "Parking Ticket 0044",
+  "type": "quest",
+  "icon": "document",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "LEVEL P. 06.11.2073, 16:02. KEEP THIS TICKET. DO NOT LEAVE IT IN THE CAR."
+ },
+ "wk_annegret": {
+  "name": "Photograph: Annegret, 7, Drives",
+  "type": "quest",
+  "icon": "photo",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "A girl on the bonnet of a yellow car, squinting into the sun. She's holding a steering wheel made of cardboard."
+ },
+ "wk_tape_sorry": {
+  "name": "Tape: SORRY",
+  "type": "quest",
+  "icon": "holotape",
+  "weight": 0.1,
+  "value": 0,
+  "desc": "SELLE, I. 14.11.2073. The last of S."
+ },
+ "wk_receipt": {
+  "name": "Receipt for 231 Persons",
+  "type": "misc",
+  "icon": "document",
+  "weight": 0.3,
+  "value": 0,
+  "desc": "As long as a room, folded into a brick. Every one of them's on it, with a name. Exchange within fourteen days."
+ },
+ "wk_fruit": {
+  "name": "Trunk Fruit",
+  "type": "med",
+  "icon": "gland",
+  "weight": 0.3,
+  "value": 160,
+  "rarity": "rare",
+  "desc": "It bears one of these a year. Inside it's warm and tastes of rain. Florian doesn't know what it's called. It's good for everything.",
+  "use": {
+   "heal": 70,
+   "food": 25,
+   "water": 25,
+   "sfx": "eat"
+  }
+ },
+ "wk_coat_names": {
+  "name": "The Coat of Eleven Names",
+  "type": "armor",
+  "icon": "coat",
+  "weight": 2.6,
+  "value": 1900,
+  "rarity": "unique",
+  "fixed": true,
+  "desc": "Made from eleven jackets by somebody who remembered whose each of them was. A cowlick's been embroidered inside the collar. Unique: whoever wears it isn't easily seen as long as they stand still, and doesn't freeze.",
+  "armor": {
+   "slot": "armor",
+   "mods": {
+    "ac": 9,
+    "dr_normal": 20,
+    "dt_normal": 2,
+    "dr_cold": 40,
+    "dr_electric": 15,
+    "skill_stealth": 14,
+    "skill_persuasion": 6
+   }
+  }
+ },
+ "wk_pricer": {
+  "name": "Last Price",
+  "type": "weapon",
+  "icon": "t_pistol_makeshift",
+  "weight": 1.9,
+  "value": 1450,
+  "rarity": "unique",
+  "fixed": true,
+  "desc": "The labelling gun of the opening day, in red enamel, converted in some winter by somebody with a grudge. It fires nails through price tags. Unique: what it's marked down stays marked down, and bleeds.",
+  "weapon": {
+   "skill": "pistols",
+   "dmg": [
+    10,
+    18
+   ],
+   "ap": 3,
+   "range": 10,
+   "ammo": "ammo_nail",
+   "mag": 40,
+   "status": "bleeding",
+   "status_chance": 45,
+   "acc": 6,
+   "sfx": "shot_pistol",
+   "sprite": "w_pistol"
+  }
+ },
+ "wk_points": {
+  "name": "Loyalty Points",
+  "type": "misc",
+  "icon": "certificate",
+  "weight": 0.1,
+  "value": 30,
+  "desc": "A full booklet. FIVE HUNDRED POINTS = ONE SET OF TOWELS."
+ }
+}

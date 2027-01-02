@@ -72,5 +72,6 @@
   "danger": 2,
   "groups": 3
  },
- "drijfmarkt": {"w": 256, "h": 236, "danger": 2, "groups": 0}
+ "drijfmarkt": {"w": 256, "h": 236, "danger": 2, "groups": 0},
+ "weltkauf": {"w": 300, "h": 272, "danger": 3, "groups": 4}
 }

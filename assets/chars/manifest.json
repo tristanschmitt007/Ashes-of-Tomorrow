@@ -934,16 +934,29 @@
   }
  },
  "tp_choir": {
-  "frame": 288,
+  "frame": 430,
   "anchor": [
-   144,
-   224
+   215,
+   318
   ],
   "layer": "body",
   "bare_head": false,
   "flash": false,
   "tripo": true,
-  "s": 2
+  "s": 2,
+  "cut": 19,
+  "run": [
+   26,
+   6
+  ],
+  "stride": [
+   1.0,
+   1.51
+  ],
+  "listen": [
+   32,
+   6
+  ]
  },
  "tp_foreman": {
   "frame": 384,
@@ -1844,5 +1857,55 @@
   "s": 2,
   "first": 19,
   "n": 13
+ },
+ "tp_choir_b": {
+  "frame": 430,
+  "anchor": [
+   215,
+   318
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2,
+  "first": 19,
+  "n": 19
+ },
+ "tp_dummy": {
+  "frame": 192,
+  "anchor": [
+   96,
+   142
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3
+ },
+ "tp_dummy_f": {
+  "frame": 192,
+  "anchor": [
+   96,
+   142
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3
+ },
+ "tp_snapper": {
+  "frame": 284,
+  "anchor": [
+   142,
+   206
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 2
  }
 }

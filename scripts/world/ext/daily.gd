@@ -248,6 +248,8 @@ func bench_seats(pr: Dictionary, to := Vector2.INF) -> Array:
 	if pd.has("r") and int(pd["r"]) % 2 == 1 and not kind.ends_with("_r"): kind += "_r"
 	var sz: Vector2i = pr["size"]
 	var mid := Vector2(float(pd["x"]) + sz.x * 0.5, float(pd["y"]) + sz.y * 0.5)
+	var own: Array = DB.props.get(String(pd.get("prop", "")), {}).get("seats", [])      # [[x, y from its middle, looks towards], ..]: sofas, a round bench, the chair behind a till
+	if not own.is_empty(): return own.map(func(q): return {"at": mid + Vector2(float(q[0]), float(q[1])), "face": int(q[2]), "low": false, "by": null})
 	if Facing.is_seat(kind):                 # whoever sits on a chair looks where the chair looks: at the table (scripts/systems/facing.gd)
 		var code := Facing.code_of(map._prop_sprite_name(pd))
 		return [{"at": mid + map.seat_push(pd), "face": {"+x": 0, "+y": 2, "-x": 4, "-y": 6}.get(code, 2), "low": false, "by": null}]
@@ -303,10 +305,11 @@ func _in_bed(x: int, y: int) -> bool:
 static func _is_bed(pd: Dictionary) -> bool:
 	## "cot": [x, y, metres above the floor, feet towards] on a prop = a bed that is part of a bigger picture, as the bunk in the cabin of a houseboat.
 	var kind := String(pd.get("prop", ""))
-	return pd.has("cot") or kind.begins_with("bed") or kind.begins_with("bunk")
+	return pd.has("cot") or DB.props.get(kind, {}).has("cots") or kind.begins_with("bed") or kind.begins_with("bunk")
 
-func _bed_spot(pr: Dictionary, a) -> Dictionary:
-	## The way somebody lies in a bed: the head on the pillow.
+func _bed_spot(pr: Dictionary, a, which := 0) -> Dictionary:
+	## The way somebody lies in a bed: the head on the pillow. data/props.json "cots": [[x, y from its middle, metres above the floor, feet towards], ..]
+	## for a bed in which several people sleep, or one above the other; `which` of them is the fifth entry of a day's line.
 	var sz: Vector2i = pr["size"]
 	var pd: Dictionary = pr["def"]
 	var mid := Vector2(float(pd["x"]) + sz.x * 0.5, float(pd["y"]) + sz.y * 0.5)
@@ -315,6 +318,11 @@ func _bed_spot(pr: Dictionary, a) -> Dictionary:
 		var q: Array = pd["cot"]
 		mid = Vector2(q[0], q[1])
 		spot.merge({"at": mid, "lift": float(q[2]), "face": int(q[3]), "ahead": 40.0}, true)      # (the back of a cabin sorts by the edge of its free floor, and the bunk is behind that)
+	var cots: Array = DB.props.get(String(pd.get("prop", "")), {}).get("cots", [])
+	if not cots.is_empty():
+		var c: Array = cots[posmod(which, cots.size())]
+		mid += Vector2(float(c[0]), float(c[1]))
+		spot.merge({"at": mid, "lift": float(c[2]), "face": int(c[3])}, true)
 	var hx := _stand_hex(mid, a)
 	if hx.x < 0:
 		for d in [Vector2(0, 1), Vector2(1, 0), Vector2(0, -1), Vector2(-1, 0)]:
@@ -450,7 +458,7 @@ func target(a) -> Dictionary:
 			var pr2 := _prop_at(x, y)
 			var kind := String(pr2.get("def", {}).get("prop", ""))
 			if what == "sleep" and _is_bed(pr2.get("def", {})) and a.can_rest():
-				var b := _bed_spot(pr2, a)
+				var b := _bed_spot(pr2, a, int(e[4]) if e.size() > 4 and not (e[4] is Array) else 0)
 				if not b.is_empty():
 					out.merge(b, true)
 					return _dry(a, out)

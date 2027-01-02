@@ -262,6 +262,34 @@ def worldmap():
     for i in range(0, 48, 8): T.add(boom(r, 70, 36, 3, .15), i*bar, .16, 0, .5)
     return T.master(3.4, .7, 3800, 1.2, .0009, air=9000)
 
+def mall():
+    """the Weltkauf: a bossa for buying in, F major, from a tape that has been running since 1 March 2071. Twice in each round the tape drags; the vibraphone plays the ASH motif
+    as if it were a pretty tune (ASHMAJ), and the second time round one hears what it really is. All of it comes from a ceiling loudspeaker into nine hundred metres of hall."""
+    b = 60/92; bar = 4*b; T = Track(40*bar, 2071); r = T.rng
+    V = {'F': [5, 9, 12, 16], 'D7': [2, 6, 12, 15], 'Gm': [-5, 10, 14, 17], 'C7': [0, 10, 14, 16], 'Am': [-3, 7, 12, 16], 'Dm': [2, 9, 12, 17], 'Bb': [-2, 9, 14, 17], 'Bbm': [-2, 8, 13, 17], 'Ab': [-4, 7, 12, 15], 'Db': [1, 8, 12, 17]}      # (root, three voices) above C3
+    A = ['F', 'F', 'D7', 'D7', 'Gm', 'C7', 'F', 'C7']; B = ['Bb', 'Bbm', 'Am', 'Ab', 'Gm', 'C7', 'Am', 'D7']; C = ['Bb', 'Bbm', 'Am', 'Dm', 'Db', 'C7', 'F', 'F']
+    form = A+A+B+A+C; org = lambda f, d: (osc(f, [1, .5, .22, .0, .1], secs(d+.1))*(1+.12*np.sin(TAU*6.1*tt(secs(d+.1)))))*adsr(secs(d+.1), .02, .1, .8, .08)*.5
+    for i, c in enumerate(form):
+        v = V[c]; t = i*bar; root = 48+v[0]; lo = root-12 if root > 45 else root
+        for q, n, d in ((0, lo, 1.4), (1.5, lo+7, .5), (2, lo+7, 1.4), (3.5, lo, .5)): T.add(bassnote(hz(n), d*b, r, .25, 1.05), t+q*b, .15, 0, .12)
+        for q in ((0, 1.5, 3) if i % 2 == 0 else (.5, 2, 3.5)):
+            for j, n in enumerate(v[1:]): T.add(pluck(hz(48+n), .7, r, .32, .85, .3), t+q*b+j*.006+r.normal(0, .004), .075, .4, .3)
+        for q in range(8): T.add(hat(r, .045, 3000, 7500), t+q*b/2, .020 if q % 2 else .012, -.45, .2)
+        for q in ((0, 1.5, 3) if i % 2 == 0 else (1, 2.5)): T.add(tick(r, 1500, .05, 700), t+q*b, .030, -.2, .3)       # a rim click: clave
+        if i >= 8: pad(T, strings, t, bar-.05, [60+n for n in v[1:]], .050 if i < 32 else .07, .6, a=.5, r=.8, bright=.6)
+        if 16 <= i < 24 or i >= 32: [T.add(org(hz(60+n), .28), t+q*b, .022, .15, .3) for n in v[1:] for q in (0, 1.5, 2.5)]
+    vib = lambda f, d: (mbox(f, max(2.2, d*1.6), r)*(1+.28*np.sin(TAU*5.4*tt(secs(max(2.2, d*1.6))))))
+    F4 = midi('F4'); m1, r1 = [0, 7, 9, 4, 2, None, 2, 4, 7, 5, None], [1.5, 2.5, 3, 1, 4, 4, 1.5, 1.5, 1, 6, 6]; m2, r2 = [0, 7, 9, 4, 2, None, 5, 7, 5, 4, 0, None], [1.5, 2.5, 3, 1, 4, 4, 1, 1, 2, 3, 5, 4]
+    line(T, vib, 0, b, F4, m1, r1, .17, -.1, .5); line(T, vib, 8*bar, b, F4, m2, r2, .17, -.1, .5)
+    fl = lambda f, d: osc(f*(1+.006*np.sin(TAU*5.1*tt(secs(d)))*np.clip(tt(secs(d))*3-.5, 0, 1)), [1, .28, .10, .03], secs(d))*adsr(secs(d), .07, r=.12)*.7+bp(r.standard_normal(secs(d)), 1500, 5000)*.03*adsr(secs(d), .05, r=.1)
+    line(T, fl, 16*bar, b, F4, [9, 8, 7, 5, 4, 3, 2, None, 2, 4, 5, 7, 9, 12, None], [3, 1, 3, 1, 3, 1, 3, 1, 1.5, 1.5, 1, 3, 1, 4, 4], .11, .25, .6)
+    line(T, vib, 24*bar, b, F4, [0, 7, 8, 3, 2, None, 2, 3, 7, 5, None], r1, .17, -.1, .5)                                    # the same tune, and now it is the other one
+    line(T, fl, 32*bar, b, F4, [9, 8, 7, 9, 8, 7, 5, 4, 0, None], [3, 1, 4, 3, 1, 4, 4, 4, 6, 2], .11, .25, .6); line(T, vib, 36*bar, b, F4+12, [0, -5, -3, None], [1.5, 2.5, 4, 8], .1, -.4, .7)
+    n = np.arange(T.N); d = np.zeros(T.N)                                                                                    # the tape drags, and hurries afterwards to catch up
+    for at, dep, w in ((14.5*bar, .34, 1.5), (30*bar, .62, 2.6), (38.6*bar, .22, 1.0)): x = (T.t-at)/w; d -= dep*SR*.5*(np.tanh(x)-np.tanh((T.t-at-4*w)/(w*2)))
+    for k in ('dry', 'snd'): setattr(T, k, np.stack([map_coordinates(c, [n+d], order=3, mode='grid-wrap') for c in getattr(T, k)]))
+    return T.master(4.2, .95, 2600, 2.2, .0032, drive=1.3, hiss=-58, air=3600, low=150, lufs=-21)
+
 def ending():
     b = .9; bar = 4*b; T = Track(40*bar, 101); r = T.rng
     T.layer(T.drone(hz('D2'), 7, 1.3, .12), .03*T.env([(0, .5), (70, 1.3), (110, 1), (138, .4)]), .4); T.layer(T.noise(300, 1500, .6), .007*T.lfo(5), .3)
@@ -289,6 +317,6 @@ def ending():
     for k in range(20): T.add(tick(r, 1750 if k % 2 else 1960, .06, 480), 34*bar+k*b, .05*np.sin(np.pi*(k+1)/21), -.4, .4)
     return T.master(4., .75, 4000, 1.3, .0008, air=9500)
 
-ALL = dict(menu=menu, eisenheim=eisenheim, wasteland=wasteland, settlement=settlement, dungeon_bunker=dungeon_bunker, dungeon_deep=dungeon_deep, combat=combat, boss=boss, worldmap=worldmap, ending=ending)
+ALL = dict(mall=mall, menu=menu, eisenheim=eisenheim, wasteland=wasteland, settlement=settlement, dungeon_bunker=dungeon_bunker, dungeon_deep=dungeon_deep, combat=combat, boss=boss, worldmap=worldmap, ending=ending)
 if __name__ == '__main__':
     for k in sys.argv[1:] or ALL: t = time.time(); save('music', k, ALL[k](), 4.5); print('   rendered in %.0fs' % (time.time()-t), flush=True)

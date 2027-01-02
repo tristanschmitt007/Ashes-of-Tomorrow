@@ -1337,3 +1337,22 @@ Sheets: `tp_croc` on land, `tp_croc_u` with everything below the surface left ou
 
 **Drawing a big creature** (`tools/art_tripo_chars.py`): a `.blend` may be given instead of a `.glb`; `--cut 19` puts the columns from 19 on into `<id>_b.webp` (manifest `"cut"`), because WebP ends at 16383 px; `--foot .62` says where in the frame the ground is;
 `--fit` prints the frame it needs; `--resume` keeps every finished column in `/tmp/tripo_keep_<id>_<column>.png`, so that a long job can be started again.
+
+## 48. The Weltkauf: a shopping centre whose people never left
+
+Five hand-made maps of one place (`weltkauf` in `data/locations/world.json`): the car park and the front (`weltkauf`), the mall itself (`weltkauf_mall`, 202 x 150: seven departments about two arcades), level P with 155 bays (`weltkauf_deck`),
+the strong room (`weltkauf_vault`) and the offices (`weltkauf_office`). Generators: `tools/maps/weltkauf.py`, `weltkauf_mall.py`, `weltkauf_deck.py` (also builds the strong room), `weltkauf_office.py`; who lives there, rounds and announcements: `weltkauf_people.py`
+(writes `data/daily.json` for three of the maps). Data: `data/{actors,dialogues,quests,items,loot,lore}/weltkauf.json`.
+
+- **`scripts/world/ext/patrol.gd`**, map key `"patrols"`: groups that really walk a route, stop, call to each other and keep together. In the mall two groups of Bargain Hunters, below it the Valets. Any map may have them; the head of the file explains every key.
+- **`scripts/world/ext/display.gd`**: actors with `"display": true` stand like shop dummies for as long as the player or a companion looks at them, and come nearer when nobody does. Map key `"display"`: `if`, `hear`.
+- **`scripts/world/ext/tannoy.gd`**, map key `"tannoy"`: a voice from loudspeakers (props with `"tannoy": true`), lines with conditions, fixed hours (`at`).
+- **`scripts/world/ext/halls.gd`**: a zone of an indoor map may have its own brightness (`ambient`), daylight through a glass roof (`sky`) and a condition (`amb_if`). Large halls are lit this way, because Godot draws at most sixteen lights on one piece of floor.
+- **`cut_reach`** (map key, normally 11): how many tiles away the front walls are cut low with `cutaway: "all"`. Halls in which one sees sixty tiles need more.
+- **Seats and beds in larger pictures:** `data/props.json` `"seats": [[dx, dy, looks towards], ..]` and `"cots": [[dx, dy, metres above the floor, feet towards], ..]`, counted from the middle of the piece, with `"sat": true`. In `data/daily.json` a seat or bed line names any tile of the piece and gets the nearest place; the fifth entry of a `sleep` line chooses the bed (bunks have two).
+- **Walls that are pictures** (`rear()`, `walls()` in `weltkauf_mall.py`) carry `zb=-14`, otherwise parts of them are drawn over beds that stand against them.
+- **Props with `"if"`** are looked at when a map is entered. An effect that changes them while one stands there ends with `goto_map` to a spawn beside it (`at_grille`, `at_cabin`, `by_hunters`).
+- **States** (flags): `wk_open` (the gates are open; seven people stand outside then), `wk_dark` (main switch), `wk_stay` (the sale is extended), number `wk_rule` (1 Furniture, 2 Food, 3 Toys hold the microphone), `wk_hunters_gone`, `wk_dummies_off`, `wk_lodger_gone`, `wk_lorenz_out`.
+- **Quests:** `wk_last_day` with the ends 100 (bought), 110 (struck off), 120 (extended), 130/131/132 (microphone), 140 (power cut), and `wk_flat`, `wk_tins`, `wk_birthday`, `wk_dummies`, `wk_advert`, `wk_feed`, `wk_komet`, `wk_reduced`.
+- **Floors:** `mall_terrazzo`, `mall_lino`, `mall_carpet`, `mall_parquet`, `mall_play` (`tools/art_mall_floors.py`). **Pieces:** `tools/art_weltkauf.py`, `_b.py`, `_c.py` (own work, no Tripo; ids `wk_...`), figures of the walking dummies and the plants `tools/art_weltkauf_fig.py`, where every frame is a model of its own.
+- **Test:** `t_weltkauf`; one part alone: `WK=words|mall|alive|flat|tins|kids|small|deck|ninety|gates`.

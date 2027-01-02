@@ -1,0 +1,481 @@
+{
+ "wk_last_day": {
+  "name": "The Last Day of the Sale",
+  "cat": "side",
+  "giver": "A loudspeaker",
+  "loc": "weltkauf",
+  "pay": "whatever you think is right",
+  "desc": "Somebody's been announcing the last day of the sale every morning for a hundred and twenty-four years.",
+  "stages": {
+   "10": {
+    "log": "In the Weltkauf it's always 6 November 2073, and it's always ten to eight. A woman's voice says so, every morning. Whoever was born in there can't get past the gates at the entrance. Upstairs there are offices, by the fountain there's an escalator, and in front of it there's a grille with three locks: HOME, FOOD, TOYS. Two are enough. Each head of department has one of the keys. Or it can be done with a wire, Isolde says, because everything in there hangs on a wire.",
+    "obj": "Find out who's speaking",
+    "count": [
+     {
+      "flag": "wk_keys",
+      "n": 2,
+      "text": "Keys to the grille"
+     }
+    ],
+    "mark": [
+     {
+      "actor": "wk_isolde",
+      "on": "weltkauf_mall"
+     },
+     {
+      "prop": "wk_grille",
+      "on": "weltkauf_mall"
+     }
+    ],
+    "xp": 80
+   },
+   "20": {
+    "log": "It's the building. HAUSMEISTER, the caretaker, which does the light and the doors and talks with words that somebody's cut for it out of tapes. It isn't keeping the gates shut out of malice. Director Kessler told it to, on the last evening. He's in a meeting, in the office next door.",
+    "obj": "Look round the director's office",
+    "mark": [
+     {
+      "prop": "wk_desk",
+      "on": "weltkauf_office"
+     },
+     {
+      "prop": "wk_archive",
+      "on": "weltkauf_office"
+     }
+    ],
+    "xp": 120
+   },
+   "30": {
+    "log": "Kessler entered three thousand people into the stock book as goods, because forty lorries had come to fetch them for the war, and one can't conscript a floor lamp. It was meant for one night. He had a pain in his arm, and sat down. The gates open when everything's sold: two hundred and thirty-one persons, one Mark each. Or when somebody strikes them out. Or the microphone goes to somebody from downstairs. Or one leaves everything as it is. There's a main switch in the car park as well.",
+    "obj": "Decide how the sale ends",
+    "mark": [
+     {
+      "prop": "wk_haus",
+      "on": "weltkauf_office"
+     },
+     {
+      "prop": "wk_switch",
+      "on": "weltkauf_deck"
+     }
+    ],
+    "xp": 100
+   },
+   "100": {
+    "log": "You bought two hundred and thirty-one people for one Mark each, and gave them away again to themselves. HAUSMEISTER offered you a bag. Then the gates went up, and the light came in as far as the fountain.",
+    "done": true,
+    "xp": 900
+   },
+   "110": {
+    "log": "You got them out of the book, every one of them, and the caretaker too. Everything has gone, said the voice, and the gates went up. Nobody ran. They only stood there and looked at their shoes in the light.",
+    "done": true,
+    "xp": 900
+   },
+   "120": {
+    "log": "You extended the sale, by popular demand, by a hundred years. It's warm in there, and there's soup. HAUSMEISTER was so happy. The gap under the gate's been repaired.",
+    "done": true,
+    "xp": 500
+   },
+   "130": {
+    "log": "Ottilie Lind has the microphone. The arrows apply to everybody now, and supper's at six. The gates are still shut, but whoever asks her gets crossed out. Nine have asked.",
+    "done": true,
+    "xp": 700
+   },
+   "131": {
+    "log": "Basil Pfennig has the microphone. Everybody's got a number and everybody knows it. Nobody rings back, he says. It only works in the one direction.",
+    "done": true,
+    "xp": 600
+   },
+   "132": {
+    "log": "Fritzi has the microphone. The rocket's free, grown-ups go to bed at eight, and nobody gets a label any more. They cut them all off. The voice got confused, and then quiet.",
+    "done": true,
+    "xp": 700
+   },
+   "140": {
+    "log": "You threw the main switch under the Weltkauf. The gates went up, as the fire regulations say, and HAUSMEISTER went out in the middle of a word. It's dark in there. They find each other by calling.",
+    "done": true,
+    "xp": 700
+   }
+  }
+ },
+ "wk_flat": {
+  "name": "A Room with a Door",
+  "cat": "side",
+  "giver": "Ottilie Lind",
+  "loc": "weltkauf",
+  "pay": "60 coins, a key, and somebody's good night's sleep",
+  "desc": "Eighteen rooms, twenty-three families, and one door.",
+  "stages": {
+   "10": {
+    "log": "In Furniture people live in the show rooms. Only Bedroom SIGRID was sold with a door, and it's been empty for four years, because Ottilie Lind can't decide: Ida Hanne and Moritz Gunnar are engaged and have nowhere to be it. The Torstens are seven, in a children's room. She wants a name from somebody who isn't related to anyone. There's also Bedroom HELGA, which isn't free. She won't say why.",
+    "obj": "Talk to both families and give Ottilie Lind a name, or find another way",
+    "mark": [
+     {
+      "actor": "wk_ida",
+      "on": "weltkauf_mall"
+     },
+     {
+      "actor": "wk_wiebke",
+      "on": "weltkauf_mall"
+     },
+     {
+      "actor": "wk_ottilie",
+      "on": "weltkauf_mall"
+     }
+    ],
+    "xp": 50
+   },
+   "100": {
+    "log": "Ida and Moritz have the room with the door. They sit on both sides of it and take turns knocking.",
+    "done": true,
+    "xp": 260
+   },
+   "110": {
+    "log": "The Torstens have the room with the door. On Thursdays from two till three Wiebke has it to herself. Ida says that she understands. She says it often.",
+    "done": true,
+    "xp": 260
+   },
+   "120": {
+    "log": "The coat at the entrance belonged to Britta Lind, who only wanted to see what the weather was like. Her mother's kept the room shut since 2188 as if it were a person. Now the Torstens live in it, and Ida and Moritz have the one with the door.",
+    "done": true,
+    "xp": 420
+   },
+   "130": {
+    "log": "You carried a door up out of the car park, and Moritz hung it. There are two now. All of Furniture stood in a queue and knocked.",
+    "done": true,
+    "xp": 420
+   }
+  }
+ },
+ "wk_tins": {
+  "name": "Stock Check",
+  "cat": "side",
+  "giver": "Basil Pfennig",
+  "loc": "weltkauf",
+  "pay": "150 coins and a key",
+  "desc": "Sixty-one pallets, or none. Something's sitting in front of them.",
+  "stages": {
+   "10": {
+    "log": "The Tills have four hundred and eleven tins left and nobody's supposed to know. There are said to be pallets in the cold store, but since the winter of '66 something's been living in there. The stock-taker didn't come out again, and neither did Ruprecht's brother. Basil wants to know how many pallets there are, and what it wants. It's afraid of light, and it unscrewed the fuses itself: the box is behind the shelves, by the wall on the left.",
+    "obj": "Get rid of the thing in the cold store, and find out how much is in there",
+    "mark": [
+     {
+      "actor": "wk_lodger",
+      "on": "weltkauf_mall"
+     },
+     {
+      "prop": "wk_fuses",
+      "on": "weltkauf_mall"
+     },
+     {
+      "prop": "wk_tally_body",
+      "on": "weltkauf_mall"
+     }
+    ],
+    "xp": 60
+   },
+   "20": {
+    "log": "It's quiet in the cold store. Now Basil Pfennig needs the number. The stock-taker had a list with him.",
+    "obj": "Bring Basil the stock-taker's list",
+    "mark": [
+     {
+      "prop": "wk_tally_body",
+      "on": "weltkauf_mall"
+     },
+     {
+      "actor": "wk_basil",
+      "on": "weltkauf_mall"
+     }
+    ],
+    "xp": 80
+   },
+   "100": {
+    "log": "Sixty-one pallets, a hundred and forty-four tins on each. Peaches in syrup. Basil pressed the button that's never been pressed in his lifetime, and a light went on over till five: OPEN.",
+    "done": true,
+    "xp": 420
+   },
+   "110": {
+    "log": "Officially there are four hundred and eleven tins. There'll always be four hundred and eleven. Basil fills up at night, and you've got two hundred and fifty coins.",
+    "done": true,
+    "xp": 300
+   },
+   "120": {
+    "log": "A tin costs three coins now. They're buying two, and coming back the next day. That isn't a shop any more, says Basil Pfennig. That's a turnover.",
+    "done": true,
+    "xp": 420
+   }
+  }
+ },
+ "wk_birthday": {
+  "name": "Thirteen and 364 Days",
+  "cat": "side",
+  "giver": "The Under-Fourteens",
+  "loc": "weltkauf",
+  "pay": "a key",
+  "desc": "Tomorrow the Queen of Toys will be fourteen. It's been tomorrow for a while.",
+  "stages": {
+   "10": {
+    "log": "In Toys the children are in charge. Nobody over thirteen may live there. The Queen's been thirteen for remarkably long, and nobody talks about it.",
+    "obj": "Talk to Fritzi about her age",
+    "mark": [
+     {
+      "actor": "wk_fritzi",
+      "on": "weltkauf_mall"
+     }
+    ],
+    "xp": 30
+   },
+   "20": {
+    "log": "Fritzi was born on 7 November, and in the Weltkauf it's always the 6th. Her feet hang over the end of the bed. She can't do it alone: somebody has to do it properly, with a cake and the real number of candles. Isolde at the fountain could do a cake, and Madame Vogel in Fashion has wax. Or the bear would have to change the rule himself, and there's a hollow in him, at the back. At night one would hear him well.",
+    "obj": "Get a cake and fourteen candles, or let the bear speak",
+    "mark": [
+     {
+      "actor": "wk_isolde",
+      "on": "weltkauf_mall"
+     },
+     {
+      "actor": "wk_vogel",
+      "on": "weltkauf_mall"
+     },
+     {
+      "prop": "wk_bear",
+      "on": "weltkauf_mall"
+     }
+    ],
+    "xp": 40
+   },
+   "30": {
+    "log": "A cake of grey ice, and fourteen candles of beeswax.",
+    "obj": "Bring Fritzi her birthday",
+    "mark": [
+     {
+      "actor": "wk_fritzi",
+      "on": "weltkauf_mall"
+     }
+    ],
+    "xp": 40
+   },
+   "100": {
+    "log": "It was the seventh of November. Fritzi blew them all out at the first go, and then she went over the border by herself, with a balloon. Bruno's got the crown. It comes down over his ears.",
+    "done": true,
+    "xp": 380
+   },
+   "110": {
+    "log": "The bear spoke, in the night, in a deep voice. A queen's a queen, and whoever gets too big for the bed gets a bigger bed. It's the first rule that Annegret didn't make. Lene winked.",
+    "done": true,
+    "xp": 380
+   },
+   "120": {
+    "log": "It's the sixth, you said, for as long as she likes. She pinched the candles out with her fingers. You're a very nice grown-up, said Fritzi.",
+    "done": true,
+    "xp": 240
+   }
+  }
+ },
+ "wk_dummies": {
+  "name": "Two Hundred and Six",
+  "cat": "side",
+  "giver": "Madame Vogel",
+  "loc": "weltkauf",
+  "pay": "a coat with a great many names",
+  "desc": "There are always two hundred and six of them. Even when one breaks.",
+  "stages": {
+   "10": {
+    "log": "Six of the dummies in Fashion are machines: The Living Window, autumn 2071. They only move when nobody's looking, and when one's missing they fetch another one from somewhere. Thomas was sixteen. One can break them; they only hold still while one looks at them. Or one finds the box that the man from the firm used to open, behind the fitting rooms.",
+    "obj": "Put an end to the Living Window",
+    "count": [
+     {
+      "flag": "wk_dummies_down",
+      "n": 6,
+      "text": "Living dummies destroyed"
+     }
+    ],
+    "mark": [
+     {
+      "prop": "wk_cabin",
+      "on": "weltkauf_mall"
+     },
+     {
+      "actor": "wk_vogel",
+      "on": "weltkauf_mall"
+     }
+    ],
+    "xp": 60
+   },
+   "100": {
+    "log": "You took all six of them apart. Madame Vogel turned her back to the room for the first time in her life, and nothing happened, for quite a long time.",
+    "done": true,
+    "xp": 420
+   },
+   "110": {
+    "log": "There was a switch. EXHIBITION, EVENING OFF. They've got the evening off now, all six of them, and Madame Vogel says good night to them.",
+    "done": true,
+    "xp": 420
+   }
+  }
+ },
+ "wk_advert": {
+  "name": "The Night Programme",
+  "cat": "side",
+  "giver": "The Viewers",
+  "loc": "weltkauf",
+  "pay": "an open grille, for instance",
+  "desc": "Somebody's been saying good night to one woman for twenty-six years, out of other people's mouths.",
+  "stages": {
+   "10": {
+    "log": "At night the people in the advertisements talk to the Viewers, with words cut from two hundred and six advertisements. Somebody's sitting in the wall, they say. Nobody goes and looks. Behind the last row of seats there's a grey door: NO ADMITTANCE. HIGH VOLTAGE.",
+    "obj": "Find out who's behind the grey door",
+    "mark": [
+     {
+      "prop": "wk_patchdoor",
+      "on": "weltkauf_mall"
+     },
+     {
+      "actor": "wk_testbild",
+      "on": "weltkauf_mall"
+     }
+    ],
+    "xp": 40
+   },
+   "20": {
+    "log": "Lorenz has been sitting at the patch board for twenty-six years, since he quarrelled with his wife about the sound. Every night he says good night to her. He'd like to say something else as well, but the word doesn't occur in any advertisement. She's sitting by herself in front of the screens at the far wall. Perhaps somewhere there's somebody who did once say it into a microphone.",
+    "obj": "Tell Rosa, or bring Lorenz the word",
+    "mark": [
+     {
+      "actor": "wk_rosa",
+      "on": "weltkauf_mall"
+     },
+     {
+      "actor": "wk_lorenz",
+      "on": "weltkauf_mall"
+     }
+    ],
+    "xp": 50
+   },
+   "100": {
+    "log": "It was too loud, said Rosa to a grey door. Then the key turned. It took three goes.",
+    "done": true,
+    "xp": 380
+   },
+   "110": {
+    "log": "You told Rosa that he wants her to stop listening. She's turned her seat round. Behind the wall one can hear that.",
+    "done": true,
+    "xp": 120
+   }
+  }
+ },
+ "wk_feed": {
+  "name": "Something Green for the Kitchen Window",
+  "cat": "side",
+  "giver": "Florian Moos",
+  "loc": "weltkauf",
+  "pay": "something wrapped in a leaf",
+  "desc": "They were a gift with every purchase over twenty Marks.",
+  "stages": {
+   "10": {
+    "log": "In the garden centre the fly traps from 2073 have grown, and they don't eat flies any more. Florian Moos has given them rats, rinds and an arm. With five good pieces of meat they'd sleep for a fortnight, and he could get at the rear beds and plant potatoes, for everybody. Or somebody puts an end to them. Or somebody understands what's really the matter with them.",
+    "obj": "Bring Florian five pieces of meat, or solve it in another way",
+    "count": [
+     {
+      "flag": "wk_snaps_down",
+      "n": 6,
+      "text": "Plants destroyed (or none of them)"
+     }
+    ],
+    "mark": [
+     {
+      "actor": "wk_florian",
+      "on": "weltkauf_mall"
+     }
+    ],
+    "xp": 40
+   },
+   "100": {
+    "log": "They're asleep. Gisela's smiling. In the first of the rear beds something's coming up, in rows.",
+    "done": true,
+    "xp": 320
+   },
+   "110": {
+    "log": "All six are dead, and there'll be potatoes. That's right, said Florian Moos. He asked you to go.",
+    "done": true,
+    "xp": 260
+   }
+  }
+ },
+ "wk_komet": {
+  "name": "Your Lights Are On",
+  "cat": "side",
+  "giver": "Kurbel, Supervisor of Level P",
+  "loc": "weltkauf",
+  "pay": "a card, and a great many salutes",
+  "desc": "The owner of the yellow Komet, number plate DS-KA 44, is asked to come to the underground car park.",
+  "stages": {
+   "10": {
+    "log": "In the car park under the Weltkauf the Valets have been looking after three hundred and ten cars since the evening in 2073. They move each of them by ten centimetres every night. Nobody's ever come back with a ticket. The owner of the yellow Komet had left hers upstairs, on a counter, and stayed down here. The voice still calls her every day.",
+    "obj": "Find the ticket for the yellow Komet",
+    "mark": [
+     {
+      "prop": "wk_info",
+      "on": "weltkauf_mall"
+     },
+     {
+      "actor": "wk_kurbel",
+      "on": "weltkauf_deck"
+     }
+    ],
+    "xp": 50
+   },
+   "20": {
+    "log": "LEVEL P. 0044. 06.11.2073, 16:02. It was in the lost property, in a yellow purse, next to a picture of a girl with a gap in her teeth.",
+    "obj": "Hand in ticket 44 to Kurbel",
+    "mark": [
+     {
+      "actor": "wk_kurbel",
+      "on": "weltkauf_deck"
+     }
+    ],
+    "xp": 50
+   },
+   "100": {
+    "log": "Nineteen Valets pushed the Komet round the corner, to the centimetre, and one of them held the door open. She's still got her seat belt on. There's a doll in cellophane next to her, and a photograph in the glove compartment. It belongs at the information desk.",
+    "done": true,
+    "xp": 420
+   }
+  }
+ },
+ "wk_reduced": {
+  "name": "Reduced to Clear",
+  "cat": "side",
+  "giver": "Ottilie Lind, and the Tills",
+  "loc": "weltkauf",
+  "pay": "360 coins",
+  "desc": "Ninety takes ninety per cent. The other ten are for morale.",
+  "stages": {
+   "10": {
+    "log": "Fourteen Bargain Hunters have been living off the Weltkauf for nine years. They walk their rounds through the arcades and straight through Furniture, and sit at the west end behind the returns desk. The boss is called Ninety and used to be in insurance. Without him they'd have been gone long ago. One can talk to him, they say. He likes that.",
+    "obj": "Make the Bargain Hunters leave, one way or another",
+    "mark": [
+     {
+      "actor": "wk_ninety",
+      "on": "weltkauf_mall"
+     }
+    ],
+    "xp": 60
+   },
+   "20": {
+    "log": "Nobody's walking a round any more.",
+    "obj": "Tell Ottilie Lind",
+    "mark": [
+     {
+      "actor": "wk_ottilie",
+      "on": "weltkauf_mall"
+     }
+    ],
+    "xp": 80
+   },
+   "100": {
+    "log": "It was half past, and nobody came. They stood there for another half an hour, to be on the safe side. Little Jorn asked whether he may run now.",
+    "done": true,
+    "xp": 300
+   }
+  }
+ }
+}

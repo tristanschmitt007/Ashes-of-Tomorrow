@@ -17,7 +17,8 @@ const H := 44
 const FLOORS := ["dirt", "grass_dry", "mud", "ash", "sand", "rubble", "rock", "gravel", "asphalt", "concrete", "concrete_cracked", "tiles_clinic",
 	"tiles_dark", "metal_plate", "metal_grate", "wood_planks", "carpet_red", "cobble", "water", "toxic",
 	"grass_lush", "meadow", "forest_floor", "moss", "swamp_mud", "sand_wet", "salt_flat", "heather_ground", "glass_ground", "alpine_rock", "snow",
-	"orchard_grass", "farmland", "asphalt_overgrown", "leaf_litter", "deck_steel"]      # A15: the biome grounds; any other floor id of data/biomes.json gets a key letter too
+	"orchard_grass", "farmland", "asphalt_overgrown", "leaf_litter", "deck_steel",
+	"mall_terrazzo", "mall_lino", "mall_carpet", "mall_parquet", "mall_play"]      # A15: the biome grounds; any other floor id of data/biomes.json gets a key letter too
 const WALLS := ["concrete", "brick", "scrap", "plaster", "bunker", "wood", "rock"]
 const WALL_CH := "CBSPKWR"
 const FLAT := ["water_puddle", "blood_stain", "crater", "bridge_plank"]

@@ -162,6 +162,9 @@
     "River pirates below the bends. They are cheerful about it, which does not help.",
     "Never dispute a toll with the man collecting it. Dispute it with his council, in writing, and pay him anyway."],
    "rumours": [
+    {"id": "rr_weltkauf", "loc": "weltkauf", "text": "There's a shop between Weinsberg and Dreistrom, as big as a town, and it's shut. It's been shut since the last evening of the old world. But if you lay your ear against the gate there's music, and every morning a woman says that today's the last day of the sale. My cousin swears that she says it *nicely*."},
+    {"id": "rr_weltkauf_hand", "loc": "weltkauf", "if": "not flag('wk_open')", "text": "A man I know sells onions through a gap under a steel gate. They push tins out to him. He's been doing it for seven years. He says that he could pick them out of a crowd by their thumbs."},
+    {"id": "rr_weltkauf_open", "loc": "weltkauf", "if": "flag('wk_open')", "text": "They've come out at the Weltkauf. Two hundred of them. They stood on the car park and looked up, and one of them asked a carter what it cost. He said: what? She said: *all that*."},
     {"id": "rr_zoo", "loc": "sage_zoo", "text": "Two hours from Dreistrom there is a town that lives in cages. By choice. A bell rings at eight, and then everybody is behind bars and whatever has teeth has the run of the paths. They have signs on the doors, like the animals had. Name, habitat, what it eats."},
     {"id": "rr_dreistrom", "loc": "dreistrom", "text": "Dreistrom is where three rivers and every trade road meet. The council sits in a bank vault. They say there is nothing in the world those people would not sell by the square metre."},
     {"id": "rr_zollburg", "loc": "zollburg", "text": "Every keel on the river stops at Zollburg, the castle on the rock in midstream. There are chains across the channel in case a keel is forgetful."},

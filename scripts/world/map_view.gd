@@ -13,12 +13,12 @@ var _doors: Array = []                     # runtime props with a door
 var _low_walls := {}                       # walls cut down right now
 var _wall_caps := {}                       # front tile of four wall tiles in a square -> what lies on top between them (a wall two tiles thick)
 var floor_tones := {}                      # floor -> Vector3: how this map tints its grounds towards each other (Ground.tones)
-const FLOOR_ORDER := ["tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "deck_steel", "metal_grate", "concrete", "concrete_cracked", "asphalt", "asphalt_overgrown", "cobble",
+const FLOOR_ORDER := ["tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "mall_terrazzo", "mall_lino", "mall_carpet", "mall_parquet", "mall_play", "metal_plate", "deck_steel", "metal_grate", "concrete", "concrete_cracked", "asphalt", "asphalt_overgrown", "cobble",
 	"gravel", "rock", "alpine_rock", "glass_ground", "salt_flat", "sand", "sand_wet", "dirt", "farmland", "mud", "swamp_mud", "grass_dry", "heather_ground", "leaf_litter", "forest_floor",
 	"orchard_grass", "grass_lush", "meadow", "moss", "snow", "ash", "rubble", "water", "toxic"]      # A15: biome grounds of tools/art_biome_floors.py (later = bleeds over earlier)
-const HARD := ["tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "deck_steel", "metal_grate"]
+const HARD := ["tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "mall_terrazzo", "mall_lino", "mall_carpet", "mall_parquet", "mall_play", "metal_plate", "deck_steel", "metal_grate"]
 const STEP := {"metal_plate": "metal", "deck_steel": "metal", "metal_grate": "metal", "concrete": "concrete", "concrete_cracked": "concrete", "asphalt": "concrete", "cobble": "concrete",
-	"tiles_clinic": "concrete", "tiles_dark": "concrete", "rock": "concrete", "wood_planks": "wood", "carpet_red": "wood"}
+	"tiles_clinic": "concrete", "tiles_dark": "concrete", "rock": "concrete", "wood_planks": "wood", "carpet_red": "wood", "mall_terrazzo": "concrete", "mall_lino": "concrete", "mall_carpet": "wood", "mall_parquet": "wood", "mall_play": "wood"}
 
 var def: Dictionary = {}
 var id := ""
@@ -211,7 +211,7 @@ func _a39_prefetch(saved: Dictionary) -> void:
 
 ## Map extensions: every script res://scripts/world/ext/<name>.gd (extends Node) is added as a child named <name>
 ## after the map is built and gets attach(map) called. Order as listed. A missing file is skipped.
-const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer", "sky", "daily", "blood", "longroad", "tide", "critters", "small", "croc", "tiny", "lit", "height", "wehr", "afloat", "voices", "beacon", "dam", "rig", "lurk", "trade"]      # caravans first: no grass grows through a trader's cart
+const EXT := ["lakes", "caravans", "flora", "ambient", "pathing", "survival", "puzzles", "events", "companions", "boss", "sitelife", "questmarks", "wildlife", "doorsigns", "flashlight", "freemove", "fire", "sleep", "sewer", "sky", "daily", "blood", "longroad", "tide", "critters", "small", "croc", "tiny", "lit", "height", "wehr", "afloat", "voices", "beacon", "dam", "rig", "lurk", "trade", "patrol", "display", "tannoy", "halls"]      # caravans first: no grass grows through a trader's cart
 var ext := {}
 func _load_ext() -> void:
 	for n in EXT:
@@ -637,7 +637,7 @@ func _add_prop(pd: Dictionary) -> void:
 	if pd.has("hang"): _hung.append(p)
 
 static func _sat_on(kind: String) -> bool:
-	return kind.begins_with("bench") or kind.begins_with("bed") and kind != "bedroll" or kind.begins_with("bunk") or kind == "wh_bollard"
+	return DB.props.get(kind, {}).get("sat", false) or kind.begins_with("bench") or kind.begins_with("bed") and kind != "bedroll" or kind.begins_with("bunk") or kind == "wh_bollard"
 
 func _make_sprite(tex: Texture2D, tl: Vector2, x: int, y: int, sw: int, sh: int, flat := false, zb := 0.0, k := 1.0, far := false, me := {}) -> CanvasItem:
 	## Sprite whose image top-left is at `tl`. Big footprints are cut into vertical strips with their own
@@ -1043,6 +1043,7 @@ func _update_ambient(instant := false) -> void:
 	else:
 		var am = def.get("ambient", [0.3, 0.32, 0.34])
 		col = Color(am[0], am[1], am[2])
+		if ext.has("halls"): col = ext["halls"].shade(col)
 	if ext.has("ambient") and def.get("outdoor", true): col = ext["ambient"].grade(col)      # A15: tint and haze of the biome (data/biomes.json)
 	amb_col = col
 	_modulate.color = col
@@ -1156,6 +1157,7 @@ func _update_cutaway() -> void:
 				G.set_flag("zone_%s_%s" % [id, zd.get("id", "")])
 				G.run(zd["enter"])
 	var all_cut: bool = def.get("cutaway", "zone") == "all"
+	var reach := int(def.get("cut_reach", 11))                 # halls so large that one sees their far wall need more
 	var ps := pt.x + pt.y
 	var man: Dictionary = DB.manifests["walls"]
 	if all_cut:
@@ -1165,7 +1167,7 @@ func _update_cutaway() -> void:
 	var near := {}                            # walls that may have to change: those down now, and those of the room or around the player
 	for t in _low_walls: near[t] = true
 	var zr := Rect2i()
-	if all_cut: zr = Rect2i(pt.x - 11, pt.y - 11, 23, 23)
+	if all_cut: zr = Rect2i(pt.x - reach, pt.y - reach, reach * 2 + 1, reach * 2 + 1)
 	elif zin != null: zr = zin["rect"]
 	for y in range(zr.position.y, zr.end.y):
 		for x in range(zr.position.x, zr.end.x):
@@ -1176,7 +1178,7 @@ func _update_cutaway() -> void:
 		if wd == null: continue
 		var low := false
 		if all_cut:
-			low = (t.x + t.y) > ps and absi(t.x - pt.x) <= 11 and absi(t.y - pt.y) <= 11 and _in_the_way(t)
+			low = (t.x + t.y) > ps and absi(t.x - pt.x) <= reach and absi(t.y - pt.y) <= reach and _in_the_way(t)
 		elif zin != null and (zin["rect"] as Rect2i).has_point(t):
 			low = (t.x + t.y) > ps
 		if low != wd["low_on"]:
@@ -1193,7 +1195,7 @@ func _update_cutaway() -> void:
 		if p["node"] and is_instance_valid(p["node"]):
 			var t := Vector2i(int(p["def"]["x"]), int(p["def"]["y"]))
 			var cut := false
-			if all_cut: cut = (t.x + t.y) > ps and absi(t.x - pt.x) <= 11 and absi(t.y - pt.y) <= 11
+			if all_cut: cut = (t.x + t.y) > ps and absi(t.x - pt.x) <= reach and absi(t.y - pt.y) <= reach
 			elif zin != null and (zin["rect"] as Rect2i).has_point(t): cut = (t.x + t.y) > ps
 			p["node"].modulate.a = 0.35 if cut else 1.0
 

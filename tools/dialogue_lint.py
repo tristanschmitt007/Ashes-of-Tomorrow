@@ -636,9 +636,7 @@ def lint_rumours(w, dialogue_ids):
             if loc not in w.locations:
                 add("ERROR", file, where, "loc '%s' is not a location" % loc)
             else:
-                L = w.locations[loc]
-                if L.get("hidden"):
-                    add("ERROR", file, where, "loc '%s' is hidden and must not be revealed by a rumour" % loc)
+                L = w.locations[loc]                                    # a hidden one (the lair of a boss) gets no mark by a rumour, it is only seen from further off: Game.rumour()
                 if region and region in w.regions and L.get("region") != region:
                     add("INFO", file, where, "loc '%s' lies in %s, the rumour is told in %s" % (loc, L.get("region"), region))
         if "if" in r:

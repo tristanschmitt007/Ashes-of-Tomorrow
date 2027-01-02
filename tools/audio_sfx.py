@@ -547,6 +547,42 @@ def dr_beam(r):
         t = .1+i*2.6; n = secs(.9); u = np.linspace(0, 1, n); put(y, bp(N(r, .9), 700, 5200)*(u**.3)*(1-u)**1.6, t, .22); put(y, lp(sweep(96, 44, .5, .07)*decay(secs(.5), .4), 400), t+.05, 1.1); put(y, clank(r, 210, .22, 1.3, 9), t+1.28, .30); put(y, lp(sweep(80, 40, .4, .06)*decay(secs(.4), .3), 300), t+1.30, .8)
         n = secs(1.5); put(y, bp(N(r, 1.5), 240, 1500)*np.hanning(n), t+.9, .12)
     return room(y, r, 1.6, .3, 2200)[:secs(10.4)]
+# -------- the Weltkauf (scripts/world/ext/tannoy.gd, display.gd)
+@sfx(-17)
+def mall_chime(r):
+    """the chime before an announcement: three struck bars, a loudspeaker, a click, and then somebody breathes in"""
+    y = Z(3.3); put(y, tick(r, 900, .04, 300), .0, .25)
+    for t, f in ((.06, 698.5), (.48, 880.), (.90, 587.3)): put(y, modal([f, f*2.76, f*5.4, f*1.003], [1., .22, .06, .5], [1.5, .5, .2, 1.3], 1.7, r, .002), t, .8)
+    put(y, tick(r, 1100, .03, 350), 2.35, .22); n = secs(.55); put(y, bp(N(r, .55), 700, 3400)*np.linspace(0, 1, n)**2*(1-np.linspace(0, 1, n)**9), 2.5, .10)
+    y = bp(sat(y*1.3, 1.5), 320, 3800, 1)+bp(N(r, 3.3), 900, 3000)*.006; return room(y, r, 2.6, .45, 2600)
+@sfx(-26)
+def dummy_step(r):
+    """a hollow foot of fibreglass is put down, carefully, and a joint turns"""
+    y = Z(.6); put(y, creak(r, .28, 900, 220), .0, .12); put(y, modal([190, 412, 655, 1130], [1., .6, .3, .15], [.10, .07, .05, .03], .22, r, .002), .26, 1.); put(y, tick(r, 1700, .03, 420), .262, .3); return room(lp(y, 3600), r, .9, .3, 2400)
+@sfx(-15)
+def dummy_fall(r):
+    """a shop dummy comes apart: the body, an arm, the head that rolls"""
+    y = Z(1.9); K = lambda f, d=.3: modal([f, f*2.1, f*3.4, f*5.8], [1., .6, .35, .18], [.16, .10, .07, .04], d, r, .001)
+    for t, f, g in ((.02, 150, 1.), (.10, 260, .6), (.24, 210, .5), (.31, 420, .35), (.52, 330, .4), (.60, 300, .25)): put(y, K(f*r.uniform(.95, 1.05)), t, g)
+    for i in range(7): put(y, K(380+18*i, .16), .78+.13*i-.006*i*i, .26*.82**i)
+    return room(sat(y, 1.3), r, .8, .22, 3200)
+@sfx(-15)
+def plant_snap(r):
+    """two leaves as big as doors close on something: a rush of air, a wet clap, teeth that find their places"""
+    y = Z(.9); n = secs(.12); put(y, bp(N(r, .12), 300, 2600)*np.linspace(0, 1, n)**2, .0, .5); put(y, lp(sweep(190, 60, .22, .03)*decay(secs(.22), .16), 900), .11, 1.2); put(y, bp(N(r, .10), 500, 3200)*decay(secs(.10), .06), .11, .8)
+    for t in np.sort(r.uniform(.14, .34, 11)): put(y, tick(r, r.uniform(900, 1900), .03, 420), t, r.uniform(.08, .25))
+    put(y, creak(r, .4, 170, 40), .40, .18); return room(y, r, .6, .18, 3000)
+@sfx(-14)
+def shutter_alarm(r):
+    """the gates at the entrance: two notes, quickly, six times, and then eight metres of steel"""
+    y = Z(5.2)
+    for i in range(12): put(y, osc(1480 if i % 2 else 1175, [1, .4, .3, .1], secs(.15))*adsr(secs(.15), .004, r=.02), .02+i*.16, .30)
+    for i in range(14): put(y, clank(r, 180+6*i, .18, 1.4, 9), 1.15+i*.075, .18+.02*i)
+    put(y, clank(r, 96, 1.9, 1.7, 20), 2.24, 1.4); put(y, lp(sweep(120, 34, .6, .07)*decay(secs(.6), .45), 500), 2.24, 1.4); put(y, clank(r, 140, 1.1, 1.5, 14), 2.42, .5); return room(sat(y, 1.5), r, 3.0, .45, 2600)
+@sfx(-17)
+def cash_ding(r):
+    """a mechanical till: keys, the bell, the drawer"""
+    y = Z(1.3); [put(y, latch(r, 900, .06), .02+.09*i, .35) for i in range(3)]; put(y, clank(r, 300, .18, 1., 9), .32, .6); put(y, modal([2093, 5240, 8300], [1., .3, .1], [.8, .3, .1], .9, r, .0006), .36, .5); put(y, bp(N(r, .18), 400, 2400)*np.hanning(secs(.18)), .44, .3); put(y, clank(r, 210, .2, 1.2, 9), .60, .6); return room(y, r, .6, .15, 4200)
 if __name__ == '__main__':
     import audio_lib as L
     for k in sys.argv[1:] or S:

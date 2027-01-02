@@ -139,8 +139,8 @@ func tex(path: String) -> Texture2D:
 # ---------------------------------------------------------------- ground materials (shaders/floor.gdshader)
 ## Floors whose tile is a built pattern (setts, tiles, boards, plates): the shader must not weave a shifted copy in.
 const FLOOR_GRID := ["asphalt", "asphalt_overgrown", "carpet_red", "cobble", "concrete_cracked", "metal_grate", "metal_plate", "deck_steel", "salt_flat",
-	"tiles_clinic", "tiles_dark", "wood_planks", "water", "toxic", "glass_ground"]
-const FLOOR_FIRM := ["concrete", "concrete_cracked", "asphalt", "asphalt_overgrown", "cobble", "tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "deck_steel", "metal_grate"]
+	"tiles_clinic", "tiles_dark", "wood_planks", "water", "toxic", "glass_ground", "mall_terrazzo", "mall_lino", "mall_carpet", "mall_parquet", "mall_play"]
+const FLOOR_FIRM := ["concrete", "concrete_cracked", "asphalt", "asphalt_overgrown", "cobble", "tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "deck_steel", "metal_grate", "mall_terrazzo", "mall_lino", "mall_carpet", "mall_parquet", "mall_play"]
 var _floor_mats := {}
 var _floor_noise: Texture2D = null
 var _floor_flat: Texture2D = null

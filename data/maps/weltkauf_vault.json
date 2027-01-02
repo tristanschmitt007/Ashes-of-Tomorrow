@@ -1,0 +1,88 @@
+{
+ "id": "weltkauf_vault",
+ "name": "Strong room",
+ "w": 22,
+ "h": 20,
+ "outdoor": false,
+ "music": "dungeon_bunker",
+ "amb": "cave_drips",
+ "region": "rhine_republics",
+ "ambient": [0.4, 0.39, 0.35],
+ "dark": 6,
+ "spawn_face": 5,
+ "flora": false,
+ "cutaway": "all",
+ "weather": ["clear"],
+ "floor_key": {"a": "dirt", "b": "grass_dry", "c": "mud", "d": "ash", "e": "sand", "f": "rubble", "g": "rock", "h": "gravel", "i": "asphalt", "j": "concrete", "k": "concrete_cracked", "l": "tiles_clinic", "m": "tiles_dark", "n": "metal_plate", "o": "metal_grate", "p": "wood_planks", "q": "carpet_red", "r": "cobble", "s": "water", "t": "toxic", "u": "deck_steel"},
+ "floor": [
+  "                      ",
+  "                      ",
+  "                      ",
+  "                      ",
+  "    mmmmmmmmmmmmmm    ",
+  "    mmmmmmmmmmmmmm    ",
+  "    mmmmmmmmmmmmmm    ",
+  "    mmmmmmmmmmmmmm    ",
+  "    mmmmmmmmmmmmmm    ",
+  "    mmmmmmmmmmmmmm    ",
+  "    mmmmmmmmmmmmmm    ",
+  "    mmmmmmmmmmmmmm    ",
+  "    mmmmmmmmmmmmmm    ",
+  "    mmmmmmmmmmmmmm    ",
+  "    mmmmmmmmmmmmmm    ",
+  "    mmmmmmmmmmmmmm    ",
+  "                      ",
+  "                      ",
+  "                      ",
+  "                      "
+ ],
+ "wall_key": {"C": "concrete", "B": "brick", "S": "scrap", "P": "plaster", "K": "bunker", "W": "wood", "R": "rock", "H": "hull", "D": "hulldry"},
+ "walls": [
+  "......................",
+  "......................",
+  "......................",
+  "...CCCCCCCCCCCCCCCC...",
+  "...C..............C...",
+  "...C..............C...",
+  "...C..............C...",
+  "...C..............C...",
+  "...C..............C...",
+  "...C..............C...",
+  "...C..............C...",
+  "...C..............C...",
+  "...C..............C...",
+  "...C..............C...",
+  "...C..............C...",
+  "...C..............C...",
+  "...CCCCCCCCCCCCCCCC...",
+  "......................",
+  "......................",
+  "......................"
+ ],
+ "zones": [
+  
+ ],
+ "props": [
+  {"prop": "wk_boxes_x", "x": 4, "y": 4, "lint": false, "name": "Safe deposit boxes", "desc": "Two hundred doors as big as a hand. Behind some of them there are love letters, and behind one a tooth.", "id": "p1"},
+  {"prop": "wk_boxes_x", "x": 8, "y": 4, "lint": false, "name": "Safe deposit boxes", "desc": "Two hundred doors as big as a hand. Behind some of them there are love letters, and behind one a tooth.", "id": "p2"},
+  {"prop": "wk_boxes_x", "x": 12, "y": 4, "lint": false, "name": "Safe deposit boxes", "desc": "Two hundred doors as big as a hand. Behind some of them there are love letters, and behind one a tooth.", "id": "p3"},
+  {"prop": "wk_boxes_y", "x": 4, "y": 6, "container": {"loot": "wk_vault_box", "lock": 45}, "lint": false, "name": "Safe deposit boxes", "desc": "The lower row. Somebody began on it with a spoon.", "id": "p4"},
+  {"prop": "wk_boxes_y", "x": 4, "y": 10, "container": {"loot": "wk_vault_box", "lock": 45}, "lint": false, "name": "Safe deposit boxes", "desc": "KRANZ, E. Two hundred Marks for a yellow dress, and a lock of hair in tissue paper.", "id": "p5"},
+  {"prop": "wk_cash", "x": 9, "y": 8, "container": {"loot": "wk_vault"}, "lint": false, "name": "The takings of the last day", "desc": "Forty-one thousand Marks in bundles. They are good for lighting a stove. What lies under them is good for more.", "id": "p6"},
+  {"prop": "safe", "x": 17, "y": 5, "container": {"items": [["wk_pricer", 1], ["ammo_nail", 60]], "lock": 60}, "id": "wk_opening", "name": "Opening day", "desc": "On it a brass plate: FOR OUR HUNDREDTH ANNIVERSARY. That was in 2171. Nobody had the key any more."},
+  {"prop": "desk", "x": 13, "y": 11, "name": "Counting table", "desc": "A till roll eleven metres long. It comes out right.", "lint": false, "id": "p8"},
+  {"prop": "chair", "x": 13, "y": 10, "view": true, "solid": false, "face": "s", "lint": false, "id": "p9"},
+  {"prop": "lamp_floor", "x": 16, "y": 12, "light": {"color": "#ffd9a0", "r": 5, "e": 0.9, "flicker": 0.03, "z": 1.5}, "id": "p10"},
+  {"x": 10, "y": 9, "solid": false, "light": {"color": "#ffd890", "r": 8, "e": 0.9, "flicker": 0.02, "z": 2.8, "always": false}, "id": "p11"}
+ ],
+ "actors": [
+  
+ ],
+ "exits": [
+  {"x": 8, "y": 15, "w": 4, "h": 1, "to": "map:weltkauf_deck:from_vault", "label": "Out through the round door"}
+ ],
+ "spawns": {"default": [10, 13]},
+ "triggers": [
+  
+ ]
+}

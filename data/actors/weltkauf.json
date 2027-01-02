@@ -1,0 +1,2443 @@
+{
+ "wk_ottilie": {
+  "name": "Ottilie Lind",
+  "sprite": "tp_villager_f",
+  "tint": "#b8a894",
+  "portrait": "f_old",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 65,
+   "trading": 40
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wk_ottilie",
+  "desc": "Seventy-four, a cardigan with a name badge: HERE TO HELP. She is the eighth manager of Furniture. On the badge the name has been changed seven times; hers is in pencil.",
+  "barks": [
+   {
+    "if": "flag('wk_open')",
+    "text": "There's weather in the bedroom. *Weather.* I've put out a saucer."
+   },
+   {
+    "if": "flag('wk_stay')",
+    "text": "A hundred years. Well. Then we can finally do something about the curtains."
+   },
+   "With the arrows, please.",
+   "One of the Gunnars is snoring in Living Room BENGT. I can hear it from here.",
+   "Twenty-three families. Eighteen rooms. I do the sum every night and it's always the same one.",
+   "Shoes."
+  ]
+ },
+ "wk_wiebke": {
+  "name": "Wiebke Torsten",
+  "sprite": "tp_villager_f",
+  "tint": "#c4a890",
+  "portrait": "f_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wk_wiebke",
+  "desc": "Thirty-six, four children, one apron. The Torstens have been sleeping in a children's room since before they had children.",
+  "barks": [
+   {
+    "if": "quest_done('wk_flat') and num('wk_sigrid') == 2",
+    "text": "I shut the door. Then I opened it, and then I shut it *again*."
+   },
+   "Hanne! Not on the rug!",
+   "Knock on the partition. *Knock.*",
+   "It has a door. Nobody here knows what one does behind a door. I'd like to find out."
+  ]
+ },
+ "wk_jorn": {
+  "name": "Jorn Torsten",
+  "sprite": "tp_villager_m",
+  "tint": "#a8a494",
+  "portrait": "m_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wk_homefolk",
+  "desc": "He carries things. At the moment he is carrying a bedside table and looking for somebody to tell him where to.",
+  "barks": [
+   "With the arrows. Always with the arrows. It's twice as far.",
+   "Seven people. Two beds. One works it out.",
+   "Have you got a screwdriver? A *real* one?"
+  ]
+ },
+ "wk_hkid1": {
+  "name": "Hanne",
+  "sprite": "tp_villager_f",
+  "tint": "#d0b8a0",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wk_homekid",
+  "desc": "Eight. She has a price tag in her collar and can read it: 29.95. She thinks it's her name.",
+  "barks": [
+   "I was born in Bedroom GUNNAR!",
+   "Are you a customer?",
+   "What's *outside* for?"
+  ]
+ },
+ "wk_hkid2": {
+  "name": "Little Jorn",
+  "sprite": "tp_villager_m",
+  "tint": "#b8b49c",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wk_homekid",
+  "desc": "Six. He hasn't been priced yet and is very proud of it.",
+  "barks": [
+   "I'm not for sale yet.",
+   "I can sleep in a carpet!",
+   "The teddy in Toys knows *everything*."
+  ]
+ },
+ "wk_teacher": {
+  "name": "Mister Fips",
+  "sprite": "tp_villager_m",
+  "tint": "#a09888",
+  "portrait": "m_old",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wk_teacher",
+  "desc": "The teacher. He was named after the range. He teaches reading from labels, sums from prices and geography from holiday brochures.",
+  "barks": [
+   {
+    "if": "flag('wk_open')",
+    "text": "I have to throw away the geography."
+   },
+   "Four ninety-nine and four ninety-nine. Anybody? It is a *trick* question.",
+   "What is the capital of Travel? Mallorca. Correct.",
+   "One does not write on the furniture."
+  ]
+ },
+ "wk_ida": {
+  "name": "Ida Hanne",
+  "sprite": "tp_villager_f",
+  "tint": "#d8c0a8",
+  "portrait": "f_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wk_ida",
+  "desc": "Twenty-two, with flour on her elbows. She's been engaged for four years. There's a list.",
+  "barks": [
+   {
+    "if": "quest_done('wk_flat') and num('wk_sigrid') == 1",
+    "text": "We've got a door. We sit on both sides of it and take turns knocking."
+   },
+   "Is somebody listening? Somebody's *always* listening.",
+   "Two and a half metres of partition. One hears everything. *Everything.*"
+  ]
+ },
+ "wk_moritz": {
+  "name": "Moritz Gunnar",
+  "sprite": "tp_villager_m",
+  "tint": "#a8b0a0",
+  "portrait": "m_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wk_moritz",
+  "desc": "Twenty-four, big hands, and a tape measure that he takes out whenever he's embarrassed.",
+  "barks": [
+   {
+    "if": "quest_done('wk_flat') and num('wk_sigrid') == 1",
+    "text": "Two metres by eighty-one. It's an oak veneer. I've measured it *again*."
+   },
+   "One ninety-eight by eighty-one. I only looked.",
+   "I could build walls. Real ones. Nobody wants real ones."
+  ]
+ },
+ "wk_arno": {
+  "name": "Arno Gunnar",
+  "sprite": "tp_villager_m",
+  "tint": "#98a098",
+  "portrait": "m_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wk_homefolk",
+  "desc": "He stands at the corner by the lamps and watches people walk against the arrows. He writes it down. Nobody has asked him to.",
+  "barks": [
+   "That was against the arrow. That's a tin.",
+   "I've got a list. I've got *eleven* lists.",
+   "Customers from the left!"
+  ]
+ },
+ "wk_clara": {
+  "name": "Clara Bengt",
+  "sprite": "tp_villager_f",
+  "tint": "#c8b0b0",
+  "portrait": "f_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wk_homefolk",
+  "desc": "She washes for two hundred people, on Saturdays, in the order of the price tags.",
+  "barks": [
+   "Who's got sock forty-one?",
+   "The Hunters came through again. We stood still. We're very good at it.",
+   "There's a smell in Fashion. Like wax."
+  ]
+ },
+ "wk_consult1": {
+  "name": "Sales Consultant",
+  "sprite": "tp_villager_m",
+  "tint": "#8fa0a4",
+  "portrait": "m_villager",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 55,
+   "rifles": 35,
+   "unarmed": 40
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wk_consult",
+  "desc": "His badge says ASK ME. In his hand there's a curtain rod with a knife on it.",
+  "barks": [
+   "Can I help you? Then go with the arrows.",
+   "Hunters at half past. Behind the lamps, if I were you.",
+   "We're happy to advise you."
+  ],
+  "eq": {
+   "weapon": "pipe"
+  }
+ },
+ "wk_consult2": {
+  "name": "Sales Consultant",
+  "sprite": "tp_villager_f",
+  "tint": "#8fa0a4",
+  "portrait": "f_villager",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 55,
+   "rifles": 35,
+   "unarmed": 40
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wk_consult",
+  "desc": "Her badge says ASK ME. Nobody has asked her anything in nine years except whether the Hunters have gone.",
+  "barks": [
+   "Just looking? Everybody's just looking.",
+   "Shoes off on the rugs.",
+   "They took an armchair last time. An *armchair*."
+  ],
+  "eq": {
+   "weapon": "pipe"
+  }
+ },
+ "wk_basil": {
+  "name": "Basil Pfennig",
+  "sprite": "tp_villager_m",
+  "tint": "#9c9484",
+  "portrait": "m_merchant",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 60,
+   "trading": 80
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wk_basil",
+  "desc": "Head Cashier, fifth generation at till five. Sleeve protectors, a pencil behind each ear, and a face as if he were always adding up.",
+  "barks": [
+   {
+    "if": "flag('wk_open')",
+    "text": "They want to *leave*. Did anybody ask what it costs?"
+   },
+   {
+    "if": "num('wk_rule') == 2",
+    "text": "Order. At last. And an index of it."
+   },
+   "Whoever doesn't know what a thing costs doesn't know what it's worth.",
+   "Next!",
+   "Four hundred and eleven tins. At this hour it was four hundred and twelve.",
+   "Do you have a loyalty card?"
+  ],
+  "barter": {
+   "stock": "wk_food_stock",
+   "money": [
+    120,
+    260
+   ],
+   "markup": 1.3,
+   "restock_days": 3
+  }
+ },
+ "wk_gerda": {
+  "name": "Gerda, Till 4",
+  "sprite": "tp_villager_f",
+  "tint": "#b4a4a0",
+  "portrait": "f_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wk_tillfolk",
+  "desc": "She slides everything over the belt twice, because she likes the sound.",
+  "barks": [
+   "Do you collect points?",
+   "Next, please. There's nobody. *Next*, please.",
+   "That tin rattles. I'm not saying anything.",
+   "My grandmother sat here. It's still her cushion."
+  ]
+ },
+ "wk_ulf": {
+  "name": "Ulf, Till 7",
+  "sprite": "tp_villager_m",
+  "tint": "#a4a89c",
+  "portrait": "m_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wk_tillfolk",
+  "desc": "He can tell by the weight of a tin whether it's peas. He's never been wrong, he says. Nobody opens tins to check.",
+  "barks": [
+   "My grandmother sat here. It's still her cushion.",
+   "That tin rattles. I'm not saying anything.",
+   "Next, please. There's nobody. *Next*, please.",
+   "Do you collect points?"
+  ]
+ },
+ "wk_trude": {
+  "name": "Trude",
+  "sprite": "tp_villager_f",
+  "tint": "#b0b0a0",
+  "portrait": "f_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wk_tillfolk",
+  "desc": "She tidies shelves. She pulls each tin to the front, turns it so that the label would show if it had one, and goes on to the next.",
+  "barks": [
+   "To the front. Always to the front.",
+   "If one looks at a full shelf from the side, it's empty.",
+   "I hear something behind the coolers. It isn't the coolers."
+  ]
+ },
+ "wk_speck": {
+  "name": "Speck",
+  "sprite": "tp_villager_m",
+  "tint": "#b89c84",
+  "portrait": "m_merchant",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wk_speck",
+  "desc": "Fruit and vegetables. He's never seen an apple. He has a picture of one, and he compares.",
+  "barks": [
+   "Fresh! Well. Not old!",
+   "A plum? That's a plum. One doesn't ask *whose* plum.",
+   "Roots, mushrooms, and a special offer that I'm not allowed to talk about."
+  ],
+  "barter": {
+   "stock": "wk_green_stock",
+   "money": [
+    40,
+    90
+   ],
+   "markup": 1.15,
+   "restock_days": 3
+  }
+ },
+ "wk_ruprecht": {
+  "name": "Ruprecht",
+  "sprite": "tp_villager_m",
+  "tint": "#909c94",
+  "portrait": "m_soldier",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 55
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wk_ruprecht",
+  "desc": "He sits in front of the cold store with a fire axe across his knees. He's got a hearing aid, and he's switched it off.",
+  "barks": [
+   {
+    "if": "quest_done('wk_tins')",
+    "text": "It's quiet in there. I keep listening to it."
+   },
+   "Not today.",
+   "Sixty-one pallets. And something that knocks.",
+   "It's warm in the middle. That's what my brother said. Then he went and looked."
+  ],
+  "eq": {
+   "weapon": "axe_fire"
+  }
+ },
+ "wk_tguard1": {
+  "name": "Store Detective",
+  "sprite": "tp_villager_m",
+  "tint": "#84847c",
+  "portrait": "m_villager",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "pistols": 45,
+   "melee": 45
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wk_tillguard",
+  "desc": "A hat, a coat, a newspaper with two holes in it. He's been undercover since he was fourteen.",
+  "barks": [
+   "I'm a perfectly normal customer.",
+   "Nothing to see. I've looked.",
+   "Bag, please."
+  ],
+  "eq": {
+   "weapon": "pistol_9mm"
+  }
+ },
+ "wk_tguard2": {
+  "name": "Store Detective",
+  "sprite": "tp_villager_f",
+  "tint": "#84847c",
+  "portrait": "f_villager",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "pistols": 45,
+   "melee": 45
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wk_tillguard",
+  "desc": "She leans against the pier with her newspaper the wrong way up. Under it is a pistol the right way up.",
+  "barks": [
+   "Hunters come past every quarter of an hour. I make a mark each time.",
+   "Open the coat. Thank you. Close the coat.",
+   "Lovely weather. I've read about it."
+  ],
+  "eq": {
+   "weapon": "pistol_9mm"
+  }
+ },
+ "wk_tkid": {
+  "name": "Nickel",
+  "sprite": "tp_villager_m",
+  "tint": "#b0a890",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wk_tillkid",
+  "desc": "Ten, and already somebody at the Tills: he may count the baskets.",
+  "barks": [
+   "Forty-six baskets!",
+   "I know where the peaches are. I'm *not* telling.",
+   "Uncle Ruprecht's got no uncle any more. I mean no brother."
+  ]
+ },
+ "wk_vogel": {
+  "name": "Madame Vogel",
+  "sprite": "tp_villager_f",
+  "tint": "#70687c",
+  "portrait": "f_merchant",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 55,
+   "engineering": 60
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wk_vogel",
+  "desc": "Nobody knows how old she is, and she doesn't know what day it is. Pins between her lips, a tape round her neck. She never turns her back to the room.",
+  "barks": [
+   {
+    "if": "flag('wk_dark')",
+    "text": "It is so *still*. They have stopped listening."
+   },
+   "Do not look away, darling. Blink one eye, then the other.",
+   "Two hundred and six. This morning there were two hundred and five.",
+   "That one's wearing Thomas. I mean: Thomas's jacket.",
+   "They don't like the lamp. They don't like being *counted*."
+  ]
+ },
+ "wk_jette": {
+  "name": "Jette",
+  "sprite": "tp_villager_f",
+  "tint": "#a894a0",
+  "portrait": "f_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wk_jette",
+  "desc": "The apprentice, sixteen. She walks backwards. She's so used to it that she does it in her sleep.",
+  "barks": [
+   "I go to the toilet *backwards*.",
+   "You have to say their names. It helps. It doesn't help *them*.",
+   "Is there one behind me?"
+  ]
+ },
+ "wk_dummy": {
+  "name": "Shop Dummy",
+  "sprite": "tp_dummy",
+  "portrait": "",
+  "level": 5,
+  "hp_max": 44,
+  "ap_max": 8,
+  "ac_base": 10,
+  "attrs": {
+   "STR": 8,
+   "PER": 6,
+   "END": 7,
+   "CHA": 1,
+   "INT": 2,
+   "AGI": 6,
+   "LCK": 5,
+   "WIL": 8
+  },
+  "skills": {
+   "unarmed": 72,
+   "stealth": 90
+  },
+  "natural": {
+   "name": "Smooth Hands",
+   "dmg": [
+    9,
+    17
+   ],
+   "ap": 4,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "hit_flesh"
+  },
+  "team": "machines",
+  "ai": "beast",
+  "morale": 100,
+  "xp": 150,
+  "tags": [
+   "construct"
+  ],
+  "flags": [
+   "night_vision"
+  ],
+  "mods": {
+   "dr_fire": -25,
+   "dr_normal": 15
+  },
+  "display": true,
+  "sfx": {
+   "hurt": "dummy_step",
+   "die": "dummy_fall"
+  },
+  "loot": "wk_dummy",
+  "barks": [],
+  "on_death": [
+   "add_num('wk_dummies_down', 1)"
+  ],
+  "desc": "No face, no join at the neck, and a good suit. It's standing just as it was standing when you last looked. It *was* standing there when you last looked?"
+ },
+ "wk_fritzi": {
+  "name": "Fritzi",
+  "sprite": "tp_villager_f",
+  "tint": "#c8b470",
+  "portrait": "f_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 50,
+   "melee": 35
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wk_fritzi",
+  "desc": "Queen of Toys. Thirteen years and three hundred and sixty-four days old, and she has been for quite a while. A crown of building bricks, a sheriff's star, and the look of somebody who's had to decide things.",
+  "barks": [
+   {
+    "if": "quest_done('wk_birthday')",
+    "text": "Fourteen. It doesn't *feel* like anything. Does it ever?"
+   },
+   "Whoever's over thirteen pays.",
+   "What did the bear say? The bear said *no*.",
+   "Bruno! Nobody licks the trains!",
+   "It's the sixth of November. It's always the sixth of November."
+  ]
+ },
+ "wk_bruno": {
+  "name": "Bruno",
+  "sprite": "tp_villager_m",
+  "tint": "#a8b49c",
+  "portrait": "",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 35
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wk_bruno",
+  "desc": "Twelve. He guards the border with a hobby horse that has a nail in it, and takes it very seriously.",
+  "barks": [
+   "Stop. Age?",
+   "Something nice goes in the bucket.",
+   "When I'm king I'll abolish spinach. I don't know what it is."
+  ],
+  "eq": {
+   "weapon": "club_nail"
+  }
+ },
+ "wk_mila": {
+  "name": "Mila",
+  "sprite": "tp_villager_f",
+  "tint": "#d0b4a8",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wk_toykid",
+  "desc": "Nine. She writes down who goes in. She can write eleven letters.",
+  "barks": [
+   "You've got to say the password. There isn't one. *Wrong!*",
+   "Grown-ups smell of soup.",
+   "Do you have a tooth you don't need?"
+  ]
+ },
+ "wk_tick": {
+  "name": "Tick",
+  "sprite": "tp_villager_m",
+  "tint": "#b4bca8",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wk_toykid",
+  "desc": "One half of the twins. He's for the train going forwards.",
+  "barks": [
+   "Forwards!",
+   "It *always* stops before the man. Nearly always."
+  ]
+ },
+ "wk_tock": {
+  "name": "Tock",
+  "sprite": "tp_villager_f",
+  "tint": "#c0b4b4",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wk_toykid",
+  "desc": "The other half of the twins. She's for the train going backwards.",
+  "barks": [
+   "Backwards!",
+   "My train's got a time machine. It was your age yesterday."
+  ]
+ },
+ "wk_oskar": {
+  "name": "Oskar",
+  "sprite": "tp_villager_m",
+  "tint": "#a8a8b4",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wk_toykid",
+  "desc": "Ten, and he's been down in the ball pit, on a rope, further than anybody. He came up with a shoe. It was still warm.",
+  "barks": [
+   "There's a floor. Further down there's *another* floor.",
+   "I'm not scared. I only hold the rope because it's lonely.",
+   "The balls move when nobody's in."
+  ]
+ },
+ "wk_lene": {
+  "name": "Lene",
+  "sprite": "tp_villager_f",
+  "tint": "#d4bca0",
+  "portrait": "",
+  "level": 1,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wk_toykid",
+  "desc": "Seven. She is in charge of the rocket, by age.",
+  "barks": [
+   "Youngest first! How young are you?",
+   "Ten, nine, eight, six...",
+   "You may sit on the moon for three minutes. *Then* it's my turn."
+  ]
+ },
+ "wk_testbild": {
+  "name": "Old Testbild",
+  "sprite": "tp_villager_m",
+  "tint": "#8c98a4",
+  "portrait": "m_old",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wk_testbild",
+  "desc": "The speaker of the Viewers, if one may call it that. He hasn't taken his eyes off the screen for eleven years. He talks to you, but he looks at the family with the yoghurt.",
+  "barks": [
+   {
+    "if": "flag('wk_dark')",
+    "text": "It's gone. There's only... there are only *us*. Who are all these people?"
+   },
+   "Shh. This is the good bit.",
+   "The boy's going to laugh. Now. *There.*",
+   "They never finish it. In a hundred and twenty-four years. That's hope, that is."
+  ]
+ },
+ "wk_viewerf": {
+  "name": "Viewer",
+  "sprite": "tp_villager_f",
+  "tint": "#8894a0",
+  "portrait": "f_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wk_viewer",
+  "desc": "Blue light on her face. Her lips move along with the advertisement.",
+  "barks": [
+   "Shh.",
+   "He's talking to us again. Only the words are different.",
+   "I've seen this one.",
+   "You're standing in the picture.",
+   "Strawberry. It was always strawberry.",
+   {
+    "if": "flag('wk_dark')",
+    "text": "Good evening. I think I'm your neighbour."
+   }
+  ]
+ },
+ "wk_viewerm": {
+  "name": "Viewer",
+  "sprite": "tp_villager_m",
+  "tint": "#8894a0",
+  "portrait": "m_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wk_viewer",
+  "desc": "His hand is in an empty bag of crisps. It goes to his mouth and back.",
+  "barks": [
+   {
+    "if": "flag('wk_dark')",
+    "text": "Good evening. I think I'm your neighbour."
+   },
+   "Strawberry. It was always strawberry.",
+   "You're standing in the picture.",
+   "I've seen this one.",
+   "He's talking to us again. Only the words are different.",
+   "Shh."
+  ]
+ },
+ "wk_lorenz": {
+  "name": "Lorenz",
+  "sprite": "tp_scientist",
+  "tint": "#9ca4a8",
+  "portrait": "m_scientist",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "science": 75,
+   "engineering": 70
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wk_lorenz",
+  "desc": "Thin, pale, forty or sixty, with a headset that's grown into his hair. He's lived in the wall for twenty-six years. When he talks, his lips hardly move: he's used to others doing it for him.",
+  "barks": [
+   {
+    "if": "quest_done('wk_advert')",
+    "text": "Testing. One, two. That's... is that what I *sound* like?"
+   },
+   "Row eleven, socket forty. That's the vacuum cleaner.",
+   "Somebody's speaking up there with a dead woman's mouth. I know how that's done. I do it too.",
+   "Not so loud. I hear everything twice."
+  ]
+ },
+ "wk_florian": {
+  "name": "Florian Moos",
+  "sprite": "tp_villager_m",
+  "tint": "#8ca078",
+  "portrait": "m_villager",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "medicine": 45,
+   "survival": 80
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wk_florian",
+  "desc": "Green fingers, five of them. The other sleeve is pinned up with a rose. He talks softly, and not always to you.",
+  "barks": [
+   {
+    "if": "quest_done('wk_feed')",
+    "text": "They've gone off their food. I think they're *thinking*."
+   },
+   {
+    "if": "flag('wk_open')",
+    "text": "I've taken out two panes. They're so curious."
+   },
+   "Not so fast past Gisela. She's had nothing today.",
+   "You're not to run. They like it when somebody runs.",
+   "A little water, a little light, a little leg."
+  ],
+  "barter": {
+   "stock": "wk_plant_stock",
+   "money": [
+    30,
+    70
+   ],
+   "markup": 1.15,
+   "restock_days": 3
+  }
+ },
+ "wk_snapper": {
+  "name": "Dionaea Grandis",
+  "sprite": "tp_snapper",
+  "portrait": "",
+  "level": 5,
+  "hp_max": 60,
+  "ap_max": 8,
+  "ac_base": 4,
+  "attrs": {
+   "STR": 8,
+   "PER": 5,
+   "END": 8,
+   "CHA": 1,
+   "INT": 1,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 9
+  },
+  "skills": {
+   "unarmed": 70
+  },
+  "natural": {
+   "name": "Jaws",
+   "dmg": [
+    10,
+    20
+   ],
+   "ap": 4,
+   "skill": "unarmed",
+   "range": 2,
+   "sfx": "plant_snap",
+   "status": "poisoned",
+   "status_chance": 25
+  },
+  "team": "wk_plants",
+  "ai": "beast",
+  "morale": 100,
+  "xp": 140,
+  "tags": [
+   "plant"
+  ],
+  "mods": {
+   "dr_fire": -60,
+   "ap_move": 99
+  },
+  "sfx": {
+   "hurt": "hedge",
+   "die": "creature_die"
+  },
+  "loot": "wk_snapper",
+  "barks": [],
+  "desc": "Sold in 2073 as a fly catcher for the kitchen window, two Marks ninety-five. It's caught a good deal since then.",
+  "on_death": [
+   "add_num('wk_snaps_down', 1)"
+  ]
+ },
+ "wk_isolde": {
+  "name": "Isolde",
+  "sprite": "tp_villager_f",
+  "tint": "#d0a498",
+  "portrait": "f_merchant",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "trading": 65,
+   "persuasion": 50
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wk_isolde",
+  "desc": "She sells grey ice and hard pretzels at the fountain. She's the only one in here who deals with every department, and so she's the only one who knows anything.",
+  "barks": [
+   {
+    "if": "flag('wk_open')",
+    "text": "Sold out! I've *always* wanted to say that."
+   },
+   "Ice! Grey or dark grey!",
+   "The pretzels are from this year. I'm not saying which end of it.",
+   "One sits well here, if one leaves the third bench to the Hunters."
+  ],
+  "barter": {
+   "stock": "wk_ice_stock",
+   "money": [
+    60,
+    140
+   ],
+   "markup": 1.15,
+   "restock_days": 3
+  }
+ },
+ "wk_stroller": {
+  "name": "Window Shopper",
+  "sprite": "tp_villager_f",
+  "tint": "#b8a8b0",
+  "portrait": "f_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wk_strollers",
+  "desc": "She has an empty bag over her arm and looks into every window as if something in it might have changed.",
+  "barks": [
+   "They say that outside there's a ceiling too. Only higher.",
+   "I walk to the north gate every day and touch it. Then I walk back.",
+   "Have you seen the tree? It's beautiful this year. It's beautiful *every* year.",
+   "Ten to eight. There's still time.",
+   {
+    "if": "flag('wk_open')",
+    "text": "I went out. I came in again. It's so *big*, and nobody's put any prices on it."
+   }
+  ]
+ },
+ "wk_strollerm": {
+  "name": "Window Shopper",
+  "sprite": "tp_villager_m",
+  "tint": "#a8a8a0",
+  "portrait": "m_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wk_strollers",
+  "desc": "A hat, a scarf, gloves. He's been dressed to go out for thirty years.",
+  "barks": [
+   {
+    "if": "flag('wk_open')",
+    "text": "I went out. I came in again. It's so *big*, and nobody's put any prices on it."
+   },
+   "Ten to eight. There's still time.",
+   "Have you seen the tree? It's beautiful this year. It's beautiful *every* year.",
+   "I walk to the north gate every day and touch it. Then I walk back.",
+   "They say that outside there's a ceiling too. Only higher."
+  ]
+ },
+ "wk_gatekeeper": {
+  "name": "Emmerich",
+  "sprite": "tp_villager_m",
+  "tint": "#9c9890",
+  "portrait": "m_old",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wk_gatekeeper",
+  "desc": "He sits at the entrance and watches the gates that ring. He's seen eleven people run at them. He keeps the coats.",
+  "barks": [
+   {
+    "if": "flag('wk_open')",
+    "text": "They walked through. All of them. It didn't ring *once*."
+   },
+   "Not too close with your number in your collar.",
+   "You can go. You're not from here. It doesn't know you.",
+   "It rings, and then it's quick. That's the good thing that one can say about it."
+  ]
+ },
+ "wk_hunter": {
+  "name": "Bargain Hunter",
+  "sprite": "tp_raider",
+  "portrait": "m_raider",
+  "level": 4,
+  "team": "wk_hunters",
+  "morale": 55,
+  "tags": [
+   "human",
+   "raider"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "loot": "raider_common",
+  "tint": "#c0a890",
+  "hp_max": 34,
+  "attrs": {
+   "STR": 5,
+   "PER": 6,
+   "END": 5,
+   "CHA": 3,
+   "INT": 4,
+   "AGI": 6,
+   "LCK": 5,
+   "WIL": 4
+  },
+  "skills": {
+   "pistols": 52,
+   "rifles": 50,
+   "melee": 40,
+   "unarmed": 40
+  },
+  "eq": {
+   "weapon": "smg_9mm"
+  },
+  "inv": [
+   [
+    "ammo_9mm",
+    [
+     12,
+     24
+    ]
+   ],
+   [
+    "coin",
+    [
+     5,
+     18
+    ],
+    70
+   ],
+   [
+    "bandage",
+    1,
+    40
+   ]
+  ],
+  "xp": 110,
+  "barks": [
+   "It's a sale. Everything's a sale.",
+   "Hands where the tags are.",
+   "You don't look like stock.",
+   "Ninety says: per cent."
+  ],
+  "desc": "He's wearing a dressing gown over a bulletproof vest, both with the tags still on. They came in through the car park nine years ago and haven't paid for anything since."
+ },
+ "wk_hunter_b": {
+  "name": "Bargain Hunter",
+  "sprite": "tp_raider",
+  "portrait": "m_raider",
+  "level": 5,
+  "team": "wk_hunters",
+  "morale": 70,
+  "tags": [
+   "human",
+   "raider"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "loot": "raider_common",
+  "tint": "#d8b49c",
+  "scale": 1.1,
+  "hp_max": 48,
+  "ap_max": 8,
+  "attrs": {
+   "STR": 8,
+   "PER": 5,
+   "END": 7,
+   "CHA": 3,
+   "INT": 3,
+   "AGI": 5,
+   "LCK": 4,
+   "WIL": 6
+  },
+  "skills": {
+   "melee": 65,
+   "unarmed": 60,
+   "intimidation": 50
+  },
+  "eq": {
+   "weapon": "axe_fire",
+   "armor": "tire_armor"
+  },
+  "inv": [
+   [
+    "coin",
+    [
+     6,
+     20
+    ],
+    70
+   ],
+   [
+    "bandage",
+    1,
+    40
+   ]
+  ],
+  "xp": 140,
+  "barks": [
+   "Ninety says: per cent.",
+   "You don't look like stock.",
+   "Hands where the tags are.",
+   "It's a sale. Everything's a sale."
+  ],
+  "desc": "On his chest hangs a sign from the meat counter: FRESH. He carries the axe that used to be behind the glass."
+ },
+ "wk_hunter_s": {
+  "name": "Bargain Hunter",
+  "sprite": "tp_raider",
+  "portrait": "m_raider",
+  "level": 4,
+  "team": "wk_hunters",
+  "morale": 55,
+  "tags": [
+   "human",
+   "raider"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "loot": "raider_common",
+  "tint": "#a8b0a0",
+  "scale": 0.97,
+  "hp_max": 32,
+  "attrs": {
+   "STR": 5,
+   "PER": 8,
+   "END": 5,
+   "CHA": 3,
+   "INT": 5,
+   "AGI": 6,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "rifles": 58,
+   "pistols": 45,
+   "melee": 35
+  },
+  "eq": {
+   "weapon": "shotgun_double"
+  },
+  "inv": [
+   [
+    "ammo_shells",
+    [
+     5,
+     10
+    ]
+   ],
+   [
+    "coin",
+    [
+     6,
+     20
+    ],
+    70
+   ],
+   [
+    "stim",
+    1,
+    20
+   ]
+  ],
+  "xp": 130,
+  "barks": [
+   "It's a sale. Everything's a sale.",
+   "Hands where the tags are.",
+   "You don't look like stock.",
+   "Ninety says: per cent."
+  ],
+  "desc": "He's stuck price tags on his shotgun, one for each customer."
+ },
+ "wk_ninety": {
+  "name": "Ninety",
+  "sprite": "tp_raider",
+  "portrait": "m_raider",
+  "level": 7,
+  "team": "wk_returns",
+  "morale": 95,
+  "tags": [
+   "human",
+   "raider"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "loot": "raider_boss",
+  "tint": "#e8b088",
+  "scale": 1.12,
+  "hp_max": 96,
+  "ap_max": 9,
+  "boss": true,
+  "attrs": {
+   "STR": 7,
+   "PER": 7,
+   "END": 8,
+   "CHA": 7,
+   "INT": 6,
+   "AGI": 6,
+   "LCK": 6,
+   "WIL": 7
+  },
+  "skills": {
+   "pistols": 62,
+   "rifles": 66,
+   "melee": 66,
+   "unarmed": 60,
+   "intimidation": 75,
+   "trading": 60,
+   "persuasion": 50
+  },
+  "eq": {
+   "weapon": "shotgun_combat",
+   "armor": "leather_armor"
+  },
+  "inv": [
+   [
+    "ammo_shells",
+    [
+     12,
+     18
+    ]
+   ],
+   [
+    "stim",
+    2
+   ],
+   [
+    "coin",
+    [
+     90,
+     160
+    ]
+   ],
+   [
+    "wk_deck_key",
+    1
+   ]
+  ],
+  "xp": 420,
+  "dialogue": "wk_ninety",
+  "barks": [
+   "Per cent. That's the name. Per cent.",
+   "I don't rob anybody. I *reduce* them.",
+   "Returns! Only with a receipt!"
+  ],
+  "desc": "A fur coat, a captain's cap from the travel agency, and a grin with a gold price in it. He's called Ninety because he takes ninety per cent. He says that the other ten are for morale.",
+  "on_death": [
+   "quest_set('wk_reduced', 20)",
+   "set_hostile('wk_hunters', true)"
+  ]
+ },
+ "wk_lodger": {
+  "name": "The Lodger",
+  "sprite": "tp_lurker",
+  "level": 7,
+  "hp_max": 128,
+  "ap_max": 9,
+  "ac_base": 9,
+  "attrs": {
+   "STR": 7,
+   "PER": 8,
+   "END": 6,
+   "AGI": 9,
+   "INT": 3,
+   "CHA": 1
+  },
+  "skills": {
+   "unarmed": 75,
+   "stealth": 80
+  },
+  "natural": {
+   "name": "Hooked Claws",
+   "dmg": [
+    12,
+    22
+   ],
+   "ap": 4,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "creature_growl",
+   "status": "poisoned",
+   "status_chance": 30
+  },
+  "mods": {
+   "bright_penalty": 10
+  },
+  "flags": [
+   "night_vision"
+  ],
+  "team": "beasts",
+  "ai": "beast",
+  "morale": 100,
+  "xp": 420,
+  "tags": [
+   "animal",
+   "beast",
+   "mutant"
+  ],
+  "sfx": {
+   "hurt": "creature_growl",
+   "die": "creature_die"
+  },
+  "loot": "wk_lodger",
+  "desc": "It came up through the floor drain in the winter of '66, as long as an arm. It doesn't mind the cold. It minds the light, and the door, and you. Behind it lie four eggs, and they're warm.",
+  "tint": "#dfe6ea",
+  "scale": 1.42,
+  "on_death": [
+   "set_flag('wk_lodger_dead')"
+  ]
+ },
+ "wk_lodger_s": {
+  "name": "Frost Lurker",
+  "sprite": "tp_lurker",
+  "level": 5,
+  "hp_max": 46,
+  "ap_max": 9,
+  "ac_base": 9,
+  "attrs": {
+   "STR": 7,
+   "PER": 8,
+   "END": 6,
+   "AGI": 9,
+   "INT": 3,
+   "CHA": 1
+  },
+  "skills": {
+   "unarmed": 75,
+   "stealth": 80
+  },
+  "natural": {
+   "name": "Hooked Claws",
+   "dmg": [
+    8,
+    15
+   ],
+   "ap": 4,
+   "skill": "unarmed",
+   "range": 1,
+   "sfx": "creature_growl",
+   "status": "poisoned",
+   "status_chance": 30
+  },
+  "mods": {
+   "bright_penalty": 10
+  },
+  "flags": [
+   "night_vision"
+  ],
+  "team": "beasts",
+  "ai": "beast",
+  "morale": 65,
+  "xp": 170,
+  "tags": [
+   "animal",
+   "beast",
+   "mutant"
+  ],
+  "sfx": {
+   "hurt": "creature_growl",
+   "die": "creature_die"
+  },
+  "loot": "wl_lurker",
+  "desc": "White as the wall and as cold. It hangs its catch on the hooks. It's learnt that here.",
+  "tint": "#d4dde2",
+  "scale": 1.0
+ },
+ "wk_rosa": {
+  "name": "Rosa",
+  "sprite": "tp_villager_f",
+  "tint": "#a098a8",
+  "portrait": "f_villager",
+  "level": 3,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "unarmed": 20,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wk_rosa",
+  "desc": "She sits by herself in front of the far wall. Her lips don't move along. She's waiting for a word that isn't in the programme.",
+  "barks": [
+   "Ssh. Now he's looking for *sparrow*.",
+   {
+    "if": "flag('wk_lorenz_out')",
+    "text": "It doesn't matter if you can't say it. Say it *tomorrow*."
+   },
+   "Eleven advertisements. For one sentence."
+  ]
+ },
+ "wk_valet_m": {
+  "name": "Valet",
+  "sprite": "tp_villager_m",
+  "tint": "#8c8478",
+  "portrait": "m_raider",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 58,
+   "unarmed": 50
+  },
+  "team": "wk_valets",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wk_valet",
+  "desc": "White gloves, darned at every finger, a cap with a key on it, and the pale eyes of somebody who's never been in the light.",
+  "barks": [
+   "Mind the paintwork.",
+   "C17. Ten centimetres forward. *There*.",
+   "A scratch. That wasn't there yesterday. *Kurbel!*",
+   "One could drive away in that. One would only have to know *where to*.",
+   {
+    "if": "quest('wk_komet') == 100",
+    "text": "She took the corner to the *centimetre*."
+   }
+  ],
+  "eq": {
+   "weapon": "tire_iron"
+  },
+  "hp_max": 38
+ },
+ "wk_valet_f": {
+  "name": "Valet",
+  "sprite": "tp_villager_f",
+  "tint": "#8c8478",
+  "portrait": "f_villager",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 58,
+   "unarmed": 50
+  },
+  "team": "wk_valets",
+  "ai": "guard",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wk_valet",
+  "desc": "White gloves, a cap with a key on it. She walks round each car once before she touches it, and begs its pardon.",
+  "barks": [
+   {
+    "if": "quest('wk_komet') == 100",
+    "text": "She took the corner to the *centimetre*."
+   },
+   "One could drive away in that. One would only have to know *where to*.",
+   "A scratch. That wasn't there yesterday. *Kurbel!*",
+   "C17. Ten centimetres forward. *There*.",
+   "Mind the paintwork."
+  ],
+  "eq": {
+   "weapon": "tire_iron"
+  },
+  "hp_max": 38
+ },
+ "wk_kurbel": {
+  "name": "Kurbel",
+  "sprite": "tp_villager_f",
+  "tint": "#948c80",
+  "portrait": "f_old",
+  "level": 6,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "melee": 60,
+   "engineering": 80,
+   "trading": 55
+  },
+  "team": "wk_valets",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wk_kurbel",
+  "desc": "Sixty or so, small, a peaked cap, a bunch of keys as big as a cabbage. She knows three hundred and ten cars by name and two people by sight.",
+  "barks": [
+   "A1. Ten centimetres. *Gently*.",
+   {
+    "if": "quest('wk_komet') < 100",
+    "text": "They've announced it again. Forty-four. I've got it standing right at the *front*."
+   },
+   "Somebody's been at the seats in C. I can *smell* it.",
+   {
+    "if": "quest('wk_komet') == 100",
+    "text": "Three hundred and nine."
+   }
+  ],
+  "eq": {
+   "weapon": "tire_iron"
+  },
+  "hp_max": 60,
+  "barter": {
+   "stock": "wk_deck_stock",
+   "money": [
+    80,
+    180
+   ],
+   "markup": 1.15,
+   "restock_days": 3
+  }
+ },
+ "wk_joost": {
+  "name": "Joost",
+  "sprite": "tp_villager_m",
+  "tint": "#b0a088",
+  "portrait": "m_merchant",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "trading": 60,
+   "survival": 60
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wk_joost",
+  "desc": "A man with a handcart full of onions and his back to a bollard. He's traded here for seven years and never seen a face.",
+  "barks": [
+   "Onions. Don't shout. *Onions*.",
+   "You can hear music, if you put your ear to it.",
+   "The ones by the fires have counted me. I've counted *them*.",
+   {
+    "if": "flag('wk_open')",
+    "text": "*Trude*. She's called Trude."
+   }
+  ],
+  "barter": {
+   "stock": "wk_onion_stock",
+   "money": [
+    110,
+    220
+   ],
+   "markup": 1.15,
+   "restock_days": 3
+  }
+ },
+ "wk_secretary": {
+  "name": "Servo S-1",
+  "sprite": "tp_secbot",
+  "portrait": "computer",
+  "level": 3,
+  "hp_max": 60,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "robot"
+  ],
+  "flags": [
+   "night_vision"
+  ],
+  "dialogue": "wk_secretary",
+  "sfx": {
+   "hurt": "hit_metal",
+   "die": "explosion"
+  },
+  "desc": "A demonstration model with a string of pearls. It's had the front office since 2071 and has never once been late.",
+  "barks": [
+   "Herr Kessler is in a meeting.",
+   "May I take your coat?",
+   "One moment please. It'll only be another *moment*.",
+   {
+    "if": "flag('wk_open')",
+    "text": "There are *visitors*. I have put out biscuits. I have put out the picture of biscuits."
+   }
+  ]
+ },
+ "wk_hunter_r": {
+  "name": "Bargain Hunter",
+  "sprite": "tp_raider",
+  "portrait": "m_raider",
+  "level": 5,
+  "team": "wk_returns",
+  "morale": 70,
+  "tags": [
+   "human",
+   "raider"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "loot": "raider_common",
+  "tint": "#d8b49c",
+  "scale": 1.1,
+  "hp_max": 48,
+  "ap_max": 8,
+  "attrs": {
+   "STR": 8,
+   "PER": 5,
+   "END": 7,
+   "CHA": 3,
+   "INT": 3,
+   "AGI": 5,
+   "LCK": 4,
+   "WIL": 6
+  },
+  "skills": {
+   "melee": 65,
+   "unarmed": 60,
+   "intimidation": 50
+  },
+  "eq": {
+   "weapon": "axe_fire",
+   "armor": "tire_armor"
+  },
+  "inv": [
+   [
+    "coin",
+    [
+     6,
+     20
+    ],
+    70
+   ],
+   [
+    "bandage",
+    1,
+    40
+   ]
+  ],
+  "xp": 140,
+  "barks": [
+   "To see Ninety? Slowly. Hands where the tags are.",
+   "He's in a good mood. He's *counting*.",
+   "Returns are straight ahead."
+  ],
+  "desc": "On his chest hangs a sign from the meat counter: FRESH. He carries the axe that used to be behind the glass."
+ }
+}

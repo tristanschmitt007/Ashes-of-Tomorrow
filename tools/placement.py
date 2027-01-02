@@ -31,7 +31,7 @@ NATURE = json.load(open(os.path.join(ROOT, 'data/props.json')))            # wha
 SOIL = {"dirt", "grass_dry", "mud", "ash", "sand", "sand_wet", "farmland", "swamp_mud", "heather_ground", "leaf_litter", "forest_floor", "orchard_grass",
         "grass_lush", "meadow", "moss", "snow", "salt_flat", "glass_ground", "rock", "alpine_rock", "rubble"}
 PAVED = {"gravel", "cobble", "asphalt", "concrete", "concrete_cracked"}
-LAID = {"tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "deck_steel", "metal_grate"}
+LAID = {"tiles_clinic", "tiles_dark", "carpet_red", "wood_planks", "metal_plate", "deck_steel", "metal_grate", "mall_terrazzo", "mall_lino", "mall_carpet", "mall_parquet", "mall_play"}
 RULES = ["plant_at_wall", "sign_covered", "sign_crowded", "plant_on_road", "tall_at_path", "lone_bench", "wrong_way", "off_the_wall", "indoors_out", "pumps_bare", "plant_indoors", "chair_lost", "bench_lost", "front_blocked", "desk_bare", "rock_on_road"]
 
 def base(n): return n[:-2] if n.endswith("_r") and n[:-2] in PROPS else n
