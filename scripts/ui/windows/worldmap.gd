@@ -11,6 +11,7 @@ const MAPGEN := "res://scripts/systems/mapgen.gd"
 const Sites = preload("res://scripts/systems/sites.gd")      # A16: every location opens a map
 const Shore = preload("res://scripts/systems/shore.gd")      # a click on the sea leads to the beach
 const LOOK_TEXT := "LOOK AROUND HERE"
+const Fronts = preload("res://scripts/systems/fronts.gd")      # the ten posts between the factions, and whoever marches to one
 const Caravans = preload("res://scripts/systems/caravans.gd")      # travelling traders: carts on the map, meetings on the road, walking with a cart
 const TIME_RATE := 180.0          # game minutes per real second while travelling
 const TIME_CHUNK := 30            # minutes handed to G.pass_time in one go
@@ -128,6 +129,7 @@ func open(gs, arg) -> void:
 	G.logged.connect(_on_log)
 	G.changed.connect(_refresh)
 	Caravans.tick()
+	Fronts.tick()
 	_refresh()
 	if _look == "" and Caravans.escort_id() != "":
 		var cvx = m.ext.get("caravans") if (m != null and m.get("ext") is Dictionary) else null
@@ -340,6 +342,7 @@ func _info_text() -> String:
 		s += _a28_info(id)      # A28: the quest that wants something here
 		var cvt: String = Caravans.town_text(id)
 		if cvt != "": s += UI.col(cvt, UI.GREEN) + "\n"
+		if Fronts.is_post(id): s += UI.col(Fronts.town_text(id), UI.AMBER) + "\n"
 		s += "\n" + G.fmt(String(loc.get("desc", "")))
 		if String(loc.get("map", "")) == "" and not Sites.can_enter(id):
 			s += "\n\n" + UI.col("There is no way into this place.", UI.AMBER)
@@ -455,6 +458,7 @@ func _flush_time() -> void:
 		_min_acc -= whole
 		G.pass_time(whole)
 		Caravans.tick()
+		Fronts.tick()
 
 func _process(dt: float) -> void:
 	_t += dt
@@ -525,6 +529,7 @@ func _advance(dt: float) -> void:
 		_stretch -= Travel.STEP_KM
 		_roll_encounter()
 	if _card == null and encounters_enabled: _hail_caravans()
+	if _card == null and encounters_enabled: _hail_bands()
 
 func _abandon_map() -> void:
 	## The map the party walked away from stays loaded under this window until another one is entered, but it is
@@ -717,6 +722,158 @@ func _draw_caravans(c: Control, view: Rect2) -> void:
 		c.draw_string_outline(fl, lp, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, 4, Color(PAPER.r, PAPER.g, PAPER.b, 0.9))
 		c.draw_string(fl, lp, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, col)
 
+# ---------------------------------------------------------------- the line between the factions (scripts/systems/fronts.gd)
+func _hail_bands() -> void:
+	## people of one side on their way to a post of another: a card, once for each band
+	for b in Fronts.store()["bands"]:
+		if String(b["phase"]) != "march" or b.get("hail", false) or Travel.km(_pos, Fronts.band_pos(b)) > float(Fronts.cfg("meet_km", 5.0)): continue
+		b["hail"] = true
+		show_band(b)
+		return
+
+func show_band(b: Dictionary) -> void:
+	_flush_time()
+	var f := String(b["f"])
+	var foe := Fronts.hates(f)
+	var to := Fronts.post_name(String(b["to"]))
+	var fo := Fronts.force(f)
+	var actors: Array = []
+	var n := int(b["n"])
+	if not Fronts.wild(f) or n >= 4: actors.append([String(fo["captain"]), 1]); n -= 1
+	var per := {}
+	for i in n: per[String(fo["men"][i % 5])] = int(per.get(String(fo["men"][i % 5]), 0)) + 1
+	for t in per: actors.append([t, per[t]])
+	var text := ""
+	if b.get("asked", false): text = "They see you, and somebody at the front lifts a hand and doesn't wave it. It is your people on the way to %s. They have wrapped their rifles in rags, and two of them are arguing in whispers about whether one should have eaten first." % to
+	elif foe: text = "You smell them first, and then you see them: %s, %d of them, strung out along the road. They aren't here on your account. They are on their way to %s. But a road is a road, and you are on it." % [Fronts.fname(f), int(b["n"]), to]
+	else: text = "%d people come along the road, one behind the other, in step without noticing it. They are %s. They don't say where they are going, and then the third one says it: %s. %s sits there at the moment. \"They don't know it yet,\" says the first one." % [int(b["n"]), Fronts.fname(f), to, Fronts.fname(Fronts.owner(String(b["to"]))).left(1).to_upper() + Fronts.fname(Fronts.owner(String(b["to"]))).substr(1)]
+	_enc = {"id": "fr_" + String(b["id"]), "kind": "front", "band": b["id"], "title": "On the way to %s" % to, "text": text, "danger": 3 if foe else 1, "actors": actors, "spotted": false,
+		"head": "PEOPLE WITH GUNS" if foe else "A COLUMN ON THE ROAD", "alarm": foe}
+	_grace = GRACE_KM
+	Audio.sfx("ui_open")
+	_build_card()
+
+func _front_opts() -> Array:
+	var opts: Array = []
+	if _enc.has("clash"):
+		opts.append(["GO CLOSER", _fr_clash, "See who it is, and whose side you are on."])
+		opts.append(["GO ROUND", _enc_pass, "It is not your road."])
+		return opts
+	var b := Fronts.band(String(_enc["band"]))
+	var to := Fronts.post_name(String(b["to"]))
+	if Fronts.hates(String(b["f"])):
+		opts.append(["STOP THEM HERE", _fr_attack, "Whoever does not arrive cannot take %s." % to])
+		opts.append(["LIE DOWN IN THE DITCH  (%d%%)" % int(Travel.sneak_chance(G.player, 3) * 100.0), _fr_ditch, "A stealth check. If it fails they are on you."])
+		return opts
+	opts.append(["WALK WITH THEM TO %s" % to.to_upper(), _fr_with, "%s on foot, with their bread and their water. You arrive together, and you fight on their side." % Travel.fmt_hours(float(maxi(1, int(b["t1"]) - Fronts.now())))])
+	opts.append(["LET THEM GO ON", _enc_pass, ""])
+	opts.append(["STOP THEM HERE", _fr_attack, "They have done nothing to you. It will be remembered."])
+	return opts
+
+func _fr_with() -> void:
+	## the rest of the way in step with them, and then straight into it
+	var b := Fronts.band(String(_enc["band"]))
+	_close_card()
+	if b.is_empty(): _refresh(); return
+	var id := String(b["to"])
+	_travelling = false
+	_way = []
+	b["with"] = true
+	_world["known"][id] = true
+	# they have bread and water with them, and they sleep in turns; so does whoever walks with them
+	while Fronts.now() <= int(b["t1"]):
+		var part := mini(240, int(b["t1"]) - Fronts.now() + 1)
+		G.pass_time(part, posmod(Fronts.now() / 240, 6) == 0)
+		G.player["thirst"] = minf(float(G.player.get("thirst", 0.0)), 35.0)
+		G.player["hunger"] = minf(float(G.player.get("hunger", 0.0)), 35.0)
+		G.player["fatigue"] = minf(float(G.player.get("fatigue", 0.0)), 45.0)
+	_say("They share what is in their tins, and nobody asks how long you have been on their side.", "dim")
+	_pos = Fronts.pos(id)
+	_world["x"] = _pos.x; _world["y"] = _pos.y
+	Fronts.tick()
+	enter_location()
+
+func _fr_ditch() -> void:
+	if randf() < Travel.sneak_chance(G.player, 3): _resolve("They go by so close that you could read what is written on their boots.", "good", 20)
+	else:
+		_say("Somebody stops, and then all of them stop.", "bad")
+		_fr_attack()
+
+func _fr_attack() -> void:
+	var b := Fronts.band(String(_enc["band"]))
+	if b.is_empty(): _close_card(); _refresh(); return
+	if not Fronts.hates(String(b["f"])): Fronts.standing(String(b["f"]), -8)
+	var actors: Array = []
+	for a in _enc["actors"]: actors.append([a[0], a[1], "op_foe"])
+	var mid := _wild_map({"id": _enc["id"], "kind": "hostile", "title": _enc["title"], "text": "", "region": [_region_id()], "weight": 1, "danger": 3, "actors": actors})
+	if mid == "": _resolve("They are gone before you have made up your mind.", "dim", 10); return
+	G.state["hostile"]["op_foe"] = true
+	var def: Dictionary = G.state["maps"][mid]["def"]
+	def["front_band"] = String(b["id"])
+	for ad in def.get("actors", []):
+		if String(ad.get("team", "")) == "op_foe": ad["band"] = String(b["id"])
+	_goto_wild(mid)
+
+func show_clash() -> bool:
+	## two patrols that have run into each other, somewhere near a post they both want
+	var near: Array = Fronts.ids().filter(func(i): return Travel.km(_pos, Fronts.pos(i)) < float(Fronts.cfg("clash_km", 110.0)) and Fronts.owner(i) != "" and not Fronts.wild(Fronts.owner(i)))
+	if near.is_empty(): return false
+	var id: String = near.pick_random()
+	var foes: Array = Fronts.rivals(id).filter(func(f): return not Fronts.wild(f))
+	if foes.is_empty(): return false
+	_flush_time()
+	_enc = {"id": "fr_clash", "kind": "front", "clash": [Fronts.owner(id), foes.pick_random()], "title": "Shots, and then none", "danger": 3, "actors": [], "spotted": false, "head": "ON THE ROAD", "alarm": true,
+		"text": "A shot, and the echo of it. Then a second one from the other side. Then for a long time nothing, and that is worse.\n\nRound the bend people are lying on both sides of the road, and they aren't picking flowers. It is the old thing about %s." % Fronts.post_name(id)}
+	_grace = GRACE_KM
+	Audio.sfx("ui_open")
+	_build_card()
+	return true
+
+func _fr_clash() -> void:
+	var mid := _wild_map({"id": "fr_clash", "kind": "neutral", "title": "A bend in the road", "text": "", "region": [_region_id()], "weight": 1, "danger": 2, "actors": []})
+	if mid == "": _resolve("When you get there, there is only trodden grass.", "dim", 10); return
+	G.state["maps"][mid]["def"]["front_clash"] = {"own": _enc["clash"][0], "foe": _enc["clash"][1], "n": 2 + randi() % 2}
+	_goto_wild(mid)
+
+func _draw_fronts(c: Control, view: Rect2) -> void:
+	## a pennant over every post one knows, in the colours of whoever holds it, and one over every band in sight
+	var sight := Travel.sight_km(G.player, G.night())
+	for id in Fronts.ids():
+		if not _world["known"].has(id): continue
+		var p := _w2s(Fronts.pos(id))
+		if not view.has_point(p): continue
+		var b: Dictionary = Fronts.band_at(id, "siege")
+		if not b.is_empty():
+			c.draw_arc(p, 14.0, 0.0, TAU, 28, Color(1.0, 0.35, 0.25, 0.95), 2.0, true)
+			_pennant(c, p + Vector2(-9, -6), String(b["f"]), true)
+		_pennant(c, p + Vector2(0, -9), Fronts.owner(id), false)
+	for b in Fronts.store()["bands"]:
+		if String(b["phase"]) != "march": continue
+		var wp: Vector2 = Fronts.band_pos(b)
+		if Travel.km(_pos, wp) > sight and not b.get("asked", false) and not b.get("heard", false): continue
+		var p := _w2s(wp)
+		if not view.has_point(p): continue
+		c.draw_circle(p, 3.0, PAPER)
+		c.draw_circle(p, 2.0, Fronts.color(String(b["f"])))
+		_pennant(c, p, String(b["f"]), false)
+		if _zoom < 2.2: continue
+		var fl: Font = UI.f_condb
+		var lp := p + Vector2(15, 2)
+		var nm := "%s, %d" % [Fronts.fname(String(b["f"]), true), int(b["n"])]
+		c.draw_string_outline(fl, lp, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, 4, Color(PAPER.r, PAPER.g, PAPER.b, 0.9))
+		c.draw_string(fl, lp, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 14, INK)
+func _pennant(c: Control, foot: Vector2, f: String, left: bool) -> void:
+	var top := foot + Vector2(0, -19)
+	c.draw_line(foot, top, PAPER, 3.6)
+	c.draw_line(foot, top, Color(0.85, 0.83, 0.72), 1.6)
+	if f == "": return
+	var k := -1.0 if left else 1.0
+	var pts := PackedVector2Array([top, top + Vector2(18 * k, 2), top + Vector2(14 * k, 6), top + Vector2(18 * k, 10), top + Vector2(0, 11)])
+	c.draw_colored_polygon(pts, Fronts.color(f).lightened(0.12))
+	c.draw_line(top + Vector2(3 * k, 5.6), top + Vector2(11 * k, 6), Fronts.mark(f), 3.0)
+	pts.append(top)
+	c.draw_polyline(pts, PAPER, 1.2, true)
+
 # ---------------------------------------------------------------- locations
 func enter_location() -> void:
 	if _look != "": return
@@ -836,6 +993,7 @@ func _roll_encounter() -> void:
 	if not veh.is_empty() and Travel.speed_kmh(G.player, _terrain(), _world, DB.vehicles, rid) > Travel.walk_kmh(G.player, _terrain()) + 0.5:
 		mult = float(veh.get("encounter_mult", 1.0))
 	if randf() >= Travel.encounter_chance(danger, G.hour(), G.skill("survival"), Travel.STEP_KM, mult): return
+	if randf() < float(Fronts.cfg("clash", 0.12)) and show_clash(): return
 	var id := Travel.pick_encounter(DB.encounters, rid, randf(), func(cond): return _truthy(G.eval(cond)), danger + 1)
 	if id == "": return
 	show_encounter(id, randf() < Travel.spot_first_chance(G.player))
@@ -913,6 +1071,8 @@ func _build_card() -> void:
 			opts.append(["MOVE ON", _enc_pass, ""])
 		"caravan":
 			opts = _caravan_opts()
+		"front":
+			opts = _front_opts()
 		_:
 			if has_actors: opts.append(["APPROACH", _enc_enter.bind("approach"), ""])
 			opts.append(["CONTINUE", _enc_event, ""])
@@ -1178,6 +1338,7 @@ func _draw_map() -> void:
 		c.draw_string_outline(fl, lp, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, 4, Color(PAPER.r, PAPER.g, PAPER.b, 0.9))
 		c.draw_string(fl, lp, nm, HORIZONTAL_ALIGNMENT_LEFT, -1, 16, INK)
 	_draw_caravans(c, view)
+	_draw_fronts(c, view)
 	_a28_draw_marks(c, view)      # A28: quest targets
 	# route, sight and the party
 	var pp := _w2s(_pos)

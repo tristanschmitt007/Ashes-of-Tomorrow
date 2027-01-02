@@ -1389,3 +1389,26 @@ The War Walker's place (`sued_seven`, Red Orchard) and the post underneath it (`
 - **Afterwards** it stays (`ss_stay`), goes to Theres (`ss_theres_home`) or to the player's own gate (`ss_home`): `"allies": [[condition, defence, name]]` in `data/homes.json` counts for `Homes.defence`, and the actor `ss_seven_home` (team neutral, `ai: guard`) fights when they come.
 - **Quests:** `ss_sunday` (100 served, 105 relieved, 110 gone), `ss_watch` (100 relieved, 110 not), `ss_iron` (100 paid, 110 the tanks instead).
 - **Test:** `t_sued`; one part alone: `SUED=words|line|word|below|ends|jobs|home|saved`.
+
+## 51. The line: ten posts that change hands
+
+Ten small places (`op_*`) lie between the factions. Every two or three days one side sends people out for the post of another; they march over the world map, arrive, and it is fought out, whether the player is there or not.
+
+- **`data/fronts.json`**: `cfg` (days between two marches, hours of a siege, how fast a post recovers), `forces` (who fights, with which templates, under which colours; `wild` = raiders and Brutes, with whom one cannot side), `posts` (first owner, strength, rivals, why). People: `data/actors/fronts.json`, talk: `data/dialogues/fronts.json`, places: `data/locations/fronts.json`.
+- **`scripts/systems/fronts.gd`**: the rules, without a map. State `G.state["sim"]["fronts"]` (see the head of the file). Nothing runs in the background: `tick()` (called by `G.pass_time` and by the world map) catches up with whatever should have happened by now. `march()`, `decide()`, `taken()`, `beaten()`, `news()` / `tell()` (told by captains, by Long Ear and now and then as a rumour), `supply()`, `attack()`, `use()` (what each place is good for), `fill()` (the placeholders `{op_...}`), `talk` (who is meant in the conversation at hand; not saved).
+- **`scripts/world/ext/front.gd`**: what one sees of it. The garrison are guests of the map, as many as the post has strength; the flag on `op_pole`; crosses for the dead; an attack with the question where the player stands (`op_siege`), fought at either side, talked out of (`parley`), or watched from the ditch. `"front_clash"` on a generated map: two patrols that have met; `"front_band"`: a band the party has stopped on the road. Props with `op_goods` belong to whoever holds the post.
+- **World map** (`worldmap.gd`): pennants in the colours of the holder, a red ring for a siege, bands within sight; cards for a band (`show_band`: walk with them, let them pass, stop them) and for a clash (`show_clash`).
+- **Script functions** (`game.gd`): `op('<question>')` as a condition (`owner`, `str`, `siege`, `fed`, `has`, `target`, `busy`, `held`, `helped`, `hates` ...), effects `op_do('own'|'foe'|'out'|'parley'|'raise', '<faction>')`, `op_supply()`, `op_attack()`, `op_news()`, `op_use('<what>')`, `op_reward()`.
+- **Quest** `op_line` (10 heard of it, 100 five of ten for one side with the player's help).
+- **Maps** `tools/maps/outposts.py` (meta key `front`: where they stand, lie, come from and are buried); pieces `tools/art_outposts.py` and the eight flags `tools/art_flags.py` (own work; ids `op_...`). The pumpjack is eight pictures on top of each other (`_pumpjack`).
+- **Test:** `t_fronts`; one part alone: `OP=days|words|maps|siege|road|saved`, single maps with `OPMAP=op_mill,...`. `days` plays ninety days four times and checks that posts change hands and nobody disappears.
+
+## 52. Rounds: people who walk theirs
+
+Guards, watchmen and robbers walk routes instead of standing where the map put them. One hears them first, then sees them, and at night their lamp.
+
+- **`scripts/world/ext/patrol.gd`** reads the map's `"patrols"` (all keys in its head): who walks, the route, pauses, what they call out and what people answer, `shift` (only those whose day says `"round"` just now), `lamp` (the leader carries a burning lamp after dark, a cone of its own like the player's), `hours` (calls the hour), `halt` (stops for whoever it meets at night, not for somebody who sneaks). Without `route` only lamp and voice are added to a walker of `data/daily.json`. Actors with their own `"patrol": [[x, y], ..]` (the crossings of generated dungeons) walk them too.
+- **Days:** `data/daily.json` knows the entry `"round"`; off duty the same people sit, eat and sleep. Whoever finds no way to any point of the route (behind their own locked front door) is put on it when nobody looks.
+- **By hand:** `data/map_adds/rounds.json` (Kreuzweg with Alwin Krug, Halden with Corporal Pohl's squad, Eisenheim, Wrackhafen, Drijfmarkt, Grünwehr, Kaltwasser, the zoo), people and talk in `data/{actors,dialogues}/rounds.json`. **Generated towns:** `Sites._rounds` adds two watchmen by day and one with a lamp by night; it has dice of its own, so the rest of a place stays what it was.
+- People on their round keep their weapon away until there is a reason (`actor.gd` `carried()`).
+- **Test:** `t_rounds`; one part alone: `RD=words|maps|lamp|wild`, single maps with `ROUNDS=kreuzweg,...`.

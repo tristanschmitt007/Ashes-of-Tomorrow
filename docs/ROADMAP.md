@@ -69,7 +69,8 @@ Three limits stand over everything below:
 | Former bosses as normal enemies | Done | Hollow Alderman, Glass Walker, Brute Headsman and Spore Shambler in their own country, alone or in small groups, each with one weaker announced blow, no bar and no boss music; the King of the Hollow Court and the walker of the Mirror Field are strong single enemies now (`t_boss`). Open: groups of them in the two lairs |
 | South Seven, the War Walker's place | Done | A crossroads in the south that asks for the word, and the word is the weather; the post underneath it; three quests; it can be relieved, switched off, weakened or shot, leaves one unique gun, and may end up at the player's own gate. Test `t_sued` |
 | Alternative routes for different builds | Partial | locks, hacking, talking and sneaking exist everywhere; routes that need a jump or a dive exist only where a generator happens to place them |
-| Patrols | Open | the generator writes patrol waypoints, nothing walks them |
+| Ten posts between the factions | Done | `t_fronts`; they change hands by themselves, the player can take a side, supply, mediate or watch (ARCHITECTURE 51) |
+| Patrols | Done | `t_rounds`; eight hand-made places and every generated town have rounds, night watchmen carry a lamp, generated dungeons walk their waypoints (ARCHITECTURE 52); Rustpit comes with the arena |
 
 ## Phase 5: world expansion
 
@@ -176,11 +177,15 @@ Three limits stand over everything below:
    Done since: sellers behind their counters; four former bosses as ordinary enemies; every boss with a lair made by hand and with loot of its own; the crocodile in the zoo. In the works: new figures for The Choir, The Mother Below and The Surveyor.
 4. Done: a huge shopping centre whose people never left (the Weltkauf): big departments, each a small realm, raiders who roam through it, quests.
 5. Done: a home of one's own (Signal Box North, and the shelter at the other end of its bell wire): building, lockers, companions who live there, raids.
-6. A livelier world: patrols that walk, factions that fight over places, and places that look different after what the player decided.
+6. A livelier world: patrols that walk, factions that fight over places (done: ten posts), and places that look different after what the player decided.
 7. Big events: a horde attacks a town, a radiation storm drives everybody into the bunkers.
 8. More ways to the three seals.
 9. Weapon modding, portable radio, a dog of one's own, arena and gambling, fishing.
 10. More to find on the way: caches, graves, radio calls, tracks.
+11. Animations for eating, drinking and healing; a new story cutscene at the first start (the plan is shown first); wading, and a new creature of the shallows (a preview first).
+12. Cleverer fights: enemies who flank and give up, levels of aggression, roles in the group, noise, surroundings, weak points, arenas that change, nightmare; death by difficulty.
+13. A bounty board in every town, legendary animals, treasure maps.
+14. The reactor at Isental, the glacier cave with the Ice Walker, the vault of the last family: `docs/PLANNED_AREAS.md`.
 
 ## What comes next, in this order
 
@@ -190,4 +195,4 @@ Three limits stand over everything below:
 4. Authored headquarters for the six factions. Done: Bastion Halden (Iron Directorate). Other places made by hand: the
    Meridian Quarter (dead metropolis), the Sage Zoo, Wrackhafen (harbour of wrecks, with a tide) Grünwehr (a town in giant firs behind a hedge that moves)
    and Drijfmarkt (houseboats that lie somewhere else every six days).
-5. Patrols that walk their waypoints; water that can be swum with Gill Lungs.
+5. Water that can be swum with Gill Lungs.

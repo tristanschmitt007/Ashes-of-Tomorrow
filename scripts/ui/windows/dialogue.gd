@@ -96,6 +96,7 @@ static func fmt(text: String) -> String:
 	var t := G.fmt(text)
 	if t.find("{") < 0: return t
 	if t.find("{cv_") >= 0: t = G.car_lib().fill(t, G.npc())      # travelling traders: next stop, pay, wares (scripts/systems/caravans.gd)
+	if t.find("{op_") >= 0: t = G._fronts().fill(t)                  # the posts between the factions (scripts/systems/fronts.gd)
 	var td: Dictionary = G.talk_data()
 	var reg: Dictionary = (td.get("regions", {}) as Dictionary).get(G.here_region(), {}) if td.get("regions") is Dictionary else {}
 	if t.find("{rumour}") >= 0: t = t.replace("{rumour}", G.fmt(String(G.ctx.get("rumour", ""))))
@@ -335,7 +336,7 @@ func _show_options(n: Dictionary, node_id: String) -> void:
 			if G.money() < int(o["cost"]):
 				ok = false
 				tip.append("You carry %d tokens." % G.money())
-		var b := UI.screen_button("%d. %s%s" % [_cur.size() + 1, tag, _line(o, dumb)], _choose.bind(o, idx), 17)
+		var b := UI.screen_button("%d. %s%s" % [_cur.size() + 1, tag, UI.plain(_line(o, dumb))], _choose.bind(o, idx), 17)
 		b.disabled = not ok
 		if tag != "" and ok: b.add_theme_color_override("font_color", C_PASS if passes else C_RISK)
 		if not tip.is_empty(): b.tooltip_text = "\n".join(tip)
@@ -408,12 +409,12 @@ func _render() -> void:
 			"npc":
 				var sp := String(e.get("sp", ""))
 				var s := (UI.col(sp.to_upper() + ":", UI.BRASS.darkened(0.3) if old else UI.BRASS) + " ") if sp != "" else ""
-				out.append(s + (UI.col(String(e["text"]), C_OLD) if old else String(e["text"])))
+				out.append(s + (UI.col(UI.plain(String(e["text"])), C_OLD) if old else UI.stress(String(e["text"]))))
 			"pc":
-				out.append(UI.col("> " + String(e["text"]), UI.GREEN_DIM.darkened(0.2) if old else UI.GREEN_DIM))
+				out.append(UI.col("> " + UI.plain(String(e["text"])), UI.GREEN_DIM.darkened(0.2) if old else UI.GREEN_DIM))
 			_:
 				var col: Color = e.get("col", UI.GREEN_DIM)
-				out.append(UI.col(String(e["text"]), col.darkened(0.35) if old else col))
+				out.append(UI.col(UI.plain(String(e["text"])), col.darkened(0.35) if old else col))
 	_history = "\n\n".join(out)
 	_text.text = _history
 	G.type_out(_text)                        # settings: text speed (types the new lines out)

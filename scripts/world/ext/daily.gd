@@ -10,6 +10,7 @@ extends Node
 ##    A day may depend on what happened: {condition: [...], "": [...]}, the first one that holds is lived.
 ##    sell   stands there behind a counter, facing `more[0]`; `more[1]` = [[x, y], ...]: other places behind it (ext/trade.gd)
 ##    browse goes from stall to stall: x = [[x, y, face], ...]
+##    round  walks with its patrol (the map's "patrols" with "shift": true, ext/patrol.gd does the walking)
 ##    work   stands there facing `more[0]` and works   guard  walks from point to point: x = [[x, y], ...]     bedroll beside that fire
 ##  * Everybody else who lives beside a campfire (raiders, travellers, traders on the road) sits round it in the evening and
 ##    sleeps there from ten to six. Where two or more sleep, one keeps watch; the second takes over at two.
@@ -402,6 +403,10 @@ func target(a) -> Dictionary:
 	var x := int(e[2]) if e.size() > 2 and not (e[2] is Array) else 0
 	var y := int(e[3]) if e.size() > 3 and not (e[3] is Array) else 0
 	var out := {"do": what}
+	if what == "round" or what == "guard":
+		a.set_meta("round", true)                         # (ext/patrol.gd: a lamp, the hour, a word at night)
+		if what == "round": return {}
+	elif a.has_meta("round"): a.remove_meta("round")
 	match what:
 		"free", "home":
 			if what == "free": return {}

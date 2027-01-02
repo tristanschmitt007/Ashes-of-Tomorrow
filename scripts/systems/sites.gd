@@ -522,6 +522,7 @@ class B extends RefCounted:
 	var actors: Array = []
 	var zones: Array = []
 	var triggers: Array = []
+	var patrols: Array = []       # who walks a round (scripts/world/ext/patrol.gd)
 	var spawns := {}
 	var keep := {}                # tiles that stay free of solid things: streets, paths, door fronts
 	var used := {}                # tiles that hold a prop or an actor
@@ -879,6 +880,7 @@ class B extends RefCounted:
 				{"x": 0, "y": 1, "w": 1, "h": h - 2, "to": "world"}, {"x": w - 1, "y": 1, "w": 1, "h": h - 2, "to": "world"}],
 			"spawns": spawns, "triggers": triggers}, true)
 		if triggers.is_empty(): def.erase("triggers")
+		if not patrols.is_empty(): def["patrols"] = patrols
 		if def.get("outdoor", false):                    # for scripts/systems/borders.gd: an edge with a road or a kept yard on it stays a way out
 			var busy := {"n": false, "e": false, "s": false, "w": false}
 			for t in keep:
@@ -1735,6 +1737,9 @@ static func _gen_settlement(loc_id: String, c: Dictionary, town: bool, attempt: 
 	for k in range(1, extra.size()):
 		if DB.sites["people"].has(String(extra[k])) and not keepers.has(String(extra[k])):
 			_person(b, String(extra[k]), Vector2i(cx - 3 + 2 * k, base + 3), st, team, {"wander": 2})
+	var way := [Vector2i(X1 - 4, cy), Vector2i(cx + 4, cy), Vector2i(cx + 5, base + 5), Vector2i(cx - 4, base + 5), Vector2i(cx - 4, cy), Vector2i(X0 + 4, cy), Vector2i(cx, cy + 3), Vector2i(cx, Y1 - 4)]
+	if town: way.append_array([Vector2i(cx, cy), Vector2i(cx + 7, base - 3), Vector2i(X1 - 4, base - 8), Vector2i(X0 + 4, base - 8), Vector2i(cx + 7, base - 8)])
+	_rounds(b, loc_id, st, team, way, homes, Vector2i(cx - 2, base + 9), town)
 
 	b.spawns["default"] = [W - 3, cy]
 	b.prune(Vector2i(W - 3, cy))
@@ -1748,6 +1753,29 @@ static func _tb_at(b: B, id: String, x: int, y: int, role: String, name := "", d
 	var info := _building(b, x, y, {"tb": id, "lay": lay}, String(Buildings.db()[id].get("side", "e")), role, name, door_opts)
 	info["tag"] = role
 	return info
+
+const CALLS := ["Nothing. Same as yesterday.", "My left boot squeaks. Listen.", "Who leaves a gate like that?", "Twice round and then soup.", "I counted the lamps. I always count the lamps.",
+	"If it rains I'm walking under the eaves.", "Did you hear that? No. Neither did I.", "Shutters. Shutters. Cat. Shutters."]
+const NIGHT_CALLS := ["Lights down. Doors shut. Good.", "Somebody snores on this street like a diesel.", "*Quiet.* I said that to myself.", "Only me."]
+const HOURS := ["{hour} o'clock, and nothing on the road.", "{hour} o'clock. All doors shut.", "{hour}. Sleep."]
+const HALTS := ["*The lamp comes up.* Late, aren't you? Go on.", "Ah. You. Mind the step, it's dark.", "Who's there? ... Right. Keep to the lamps.", "Walking or looking? Walking's allowed."]
+static func _rounds(b: B, loc_id: String, st: Dictionary, team: String, way: Array, homes: Array, bench: Vector2i, town: bool) -> void:
+	## The watch: in a town two by day, and everywhere one with a lamp by night, who sits on the bench by the well when it is light.
+	var route: Array = []
+	for t: Vector2i in way:
+		if b.walk(t): route.append([t.x, t.y])
+	if route.size() < 3: return
+	var dice: int = b.rng.state                           # its own throws: the rest of the place stays as it was
+	var at := Vector2i(int(route[0][0]), int(route[0][1]))
+	if town:
+		var ids: Array = []
+		for k in 2:
+			var ad := _person(b, "watch", at - Vector2i(2 * k, 0), st, team, {"id": "%s_round%d" % [loc_id, k], "face": 4, "daily": [[6, "round"], [18, "free"], [21, "home"]], "night": _night(homes, k + 3), "wander": 2})
+			if not ad.is_empty(): ids.append(ad["id"])
+		if not ids.is_empty(): b.patrols.append({"id": loc_id + "_day", "who": ids, "route": route, "shift": true, "pause": [2.0, 7.0], "speed": 1.35, "calls": CALLS})
+	var nw := _person(b, "watch", bench + Vector2i(0, 1), st, team, {"id": loc_id + "_lamp", "name": "Night watchman", "face": 2, "daily": [[6, "seat", bench.x, bench.y], [20, "round"]]})
+	if not nw.is_empty(): b.patrols.append({"id": loc_id + "_night", "who": [nw["id"]], "route": route, "shift": true, "lamp": true, "pause": [3.0, 9.0], "speed": 1.2, "calls": NIGHT_CALLS, "hours": HOURS, "halt": {"say": HALTS}})
+	b.rng.state = dice
 
 static func _night(homes: Array, i: int) -> Array:
 	## Where a resident sleeps: the quiet tile of one of the houses.
@@ -1930,6 +1958,7 @@ static func _gen_farm(loc_id: String, c: Dictionary, attempt: int) -> Dictionary
 	for i in 3: _person(b, "farmer", Vector2i(fr.position.x + 3 + 4 * i, fr.position.y + 3 + i), st, team, {"wander": 3, "night": _night(homes, i)})
 	for i in 3: _person(b, "settler", Vector2i(24 + 5 * i, 22 + 3 * i), st, team, {"wander": 3, "night": _night(homes, i + 1)})
 	_person(b, "scavenger", Vector2i(32, 27), st, team, {"wander": 1})
+	_rounds(b, loc_id, st, team, [Vector2i(X1 - 4, cy), Vector2i(34, cy), Vector2i(34, 25), Vector2i(27, 25), Vector2i(23, 30), Vector2i(36, 31)], homes, Vector2i(25, 29), false)
 	b.spawns["default"] = [W - 3, cy]
 	b.prune(Vector2i(W - 3, cy))
 	return b.to_def(_meta(c, bio, {"spawn_face": 4, "music": "settlement", "amb": "town_day"}))

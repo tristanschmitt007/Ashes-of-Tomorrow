@@ -1,0 +1,26 @@
+{
+ "_doc": "The line between the factions (scripts/systems/fronts.gd, docs/ARCHITECTURE.md section 51). posts: small places that change hands; rivals: who else wants them; from: where that side's people come from (location ids, the nearest counts). forces: who fights, with what people, under which flag.",
+ "cfg": {"first": [0.8, 1.6], "every": [1.8, 3.4], "siege_h": 9, "kmh": 2.8, "grow_h": 72, "alone": 4, "max": 5, "bands": 2, "see_km": 9, "news": 14},
+ "forces": {
+  "directorate": {"name": "the Iron Directorate", "short": "Directorate", "color": "#33435e", "mark": "#d8d2bd", "men": ["op_dir_man", "op_dir_man", "op_dir_gun", "op_dir_man", "op_dir_gun"], "captain": "op_dir_cap", "who": "troopers", "home": ["bastion_halden", "salzthron"]},
+  "free_cities": {"name": "the Free Cities", "short": "Free Cities", "color": "#2f6f60", "mark": "#d0a032", "men": ["op_fc_man", "op_fc_gun", "op_fc_man", "op_fc_man", "op_fc_gun"], "captain": "op_fc_cap", "who": "toll guards", "home": ["dreistrom", "zollburg"]},
+  "children_of_ash": {"name": "the Children of Ash", "short": "Children of Ash", "color": "#73261f", "mark": "#e0662a", "men": ["op_ash_man", "op_ash_man", "op_ash_gun", "op_ash_man", "op_ash_man"], "captain": "op_ash_cap", "who": "wardens", "home": ["aschendom", "glutdorf"]},
+  "archive": {"name": "the Archive", "short": "Archive", "color": "#d8d0b4", "mark": "#2c6e6a", "men": ["op_arc_man", "op_arc_gun", "op_arc_man", "op_arc_gun", "op_arc_man"], "captain": "op_arc_cap", "who": "readers under arms", "home": ["stack_zero"]},
+  "scrap_kings": {"name": "the Scrap Kings", "short": "Scrap Kings", "color": "#a5602a", "mark": "#e8c547", "men": ["op_sk_man", "op_sk_gun", "op_sk_man", "op_sk_man", "op_sk_gun"], "captain": "op_sk_cap", "who": "yard hands", "home": ["kingsyard", "wagenstadt", "smugglers_notch"]},
+  "roots": {"name": "the Roots", "short": "Roots", "color": "#3f7038", "mark": "#d2c07c", "men": ["op_rt_man", "op_rt_gun", "op_rt_man", "op_rt_gun", "op_rt_man"], "captain": "op_rt_cap", "who": "wardens", "home": ["gruenwehr"]},
+  "raiders": {"name": "raiders", "short": "Raiders", "color": "#262220", "mark": "#b8402c", "men": ["raider_gunner", "raider_scav", "raider_bruiser", "raider_gunner", "raider_sniper"], "captain": "raider_boss", "who": "raiders", "wild": true},
+  "brutes": {"name": "Brutes", "short": "Brutes", "color": "#7a6c44", "mark": "#2a1c12", "men": ["brute_runt", "brute_warrior", "brute_runt", "brute_hurler", "brute_warrior"], "captain": "brute_chief", "who": "Brutes", "wild": true}
+ },
+ "posts": {
+  "op_gantry": {"owner": "free_cities", "str": 4, "rivals": ["scrap_kings", "raiders"], "why": "Whoever sits under the gantry counts the axles, and whoever counts the axles gets paid."},
+  "op_pump": {"owner": "directorate", "str": 4, "rivals": ["scrap_kings", "free_cities", "raiders"], "why": "It still pumps. Eleven litres a day, and not one of them is water."},
+  "op_mill": {"owner": "roots", "str": 3, "rivals": ["directorate"], "why": "The one side wants the saw to run. The other side wants it never to run again."},
+  "op_seed": {"owner": "archive", "str": 3, "rivals": ["roots", "children_of_ash", "brutes"], "why": "Four thousand drawers of seed, labelled. Some people would like to read them, and some would like to plant them, and some would like to eat them."},
+  "op_mast": {"owner": "archive", "str": 3, "rivals": ["scrap_kings", "free_cities", "raiders"], "why": "From up here one hears everybody between the lake and the Rhine. That is worth something to people who sell it and to people who keep it."},
+  "op_silo": {"owner": "scrap_kings", "str": 3, "rivals": ["directorate", "free_cities", "raiders"], "why": "Nine hundred tonnes of pre-war barley. It has stopped being food, but you can run an engine on it."},
+  "op_chapel": {"owner": "children_of_ash", "str": 4, "rivals": ["directorate"], "why": "The road to the Cinder Cathedral begins here. So does the road away from it."},
+  "op_shed": {"owner": "scrap_kings", "str": 4, "rivals": ["brutes", "children_of_ash"], "why": "Three locomotives, and parts for one. Everybody has worked out which one."},
+  "op_bus": {"owner": "children_of_ash", "str": 2, "rivals": ["archive"], "why": "A library on wheels that never came back. The one side calls it holdings, and the other side calls it kindling."},
+  "op_lock": {"owner": "free_cities", "str": 3, "rivals": ["raiders", "brutes", "scrap_kings"], "why": "Nothing goes down the river that doesn't go through the lock, and nothing goes through the lock for nothing."}
+ }
+}

@@ -69,7 +69,7 @@ func fmt(text: String) -> String:
 	return text.replace("{name}", player.get("name", "Wanderer")).replace("{bg}", DB.backgrounds.get(player.get("background", ""), {}).get("name", "drifter")).replace("{hours}", "%02d%02d" % [(int(state["time"]) / 60) % 24, int(state["time"]) % 60]).replace("{time}", "%d:%02d" % [(int(state["time"]) / 60) % 24, int(state["time"]) % 60])
 
 func say(text: String, kind := "info") -> void:
-	logged.emit(fmt(text), kind)
+	logged.emit(UI.plain(fmt(text)), kind)
 
 # ---------------------------------------------------------------- script API: queries
 func flag(n: String):
@@ -626,6 +626,7 @@ func pass_time(minutes: int, resting := false) -> void:
 				else: c["statuses"][s] = left - minutes
 	if resting: Mut.on_rest()      # A08: Spare Heart and Bone Bloom charges come back with rest
 	if state.get("homes") is Dictionary and not (state["homes"] as Dictionary).is_empty(): _homes().tick()
+	_fronts().tick()
 	time_passed.emit(minutes)      # A10: the radiation stages (200 / 400 / 600 / 800 rads) are kept by sv_tick and sv_rad
 	changed.emit()
 
@@ -1078,7 +1079,9 @@ func rumour(scope := "") -> String:
 	## Marks its location on the world map (`discover`; a hidden one only becomes easier to find), runs its `do`, files it under notes; the text goes into {rumour}.
 	var pool := _rumour_pool(scope)
 	var text := ""
-	if pool.is_empty():
+	if scope == "" and randf() < 0.3: text = _fronts().tell()            # what has happened between the sides lately
+	if text != "": pass
+	elif pool.is_empty():
 		var none = talk_data().get("none", [])
 		text = String(none[randi() % none.size()]) if (none is Array and not none.is_empty()) else "Nothing you have not heard already."
 	else:
@@ -1487,6 +1490,17 @@ func only(cond: bool, effect: String, otherwise := "") -> void:
 
 # ---------------------------------------------------------------- a home of one's own (scripts/systems/homes.gd, docs section 49)
 ## All of these mean the home whose map one is on; `id` names another one (data/homes.json).
+# --- the posts between the factions (scripts/systems/fronts.gd, scripts/world/ext/front.gd)
+func _fronts(): return load("res://scripts/systems/fronts.gd")
+func op(what := "owner", id := ""): return _fronts().ask(what, id)                   ## "owner" | "str" | "siege" | "fed" | "has" | "target" | "busy" | "news" | "held" ...: of the post one stands in
+func op_news() -> void: _fronts().talk["op_news"] = _fronts().tell()                            ## tells one piece of news, into {op_news}
+func op_supply() -> void: _fronts().supply(_fronts().here())
+func op_attack() -> void: _fronts().attack(_fronts().here())
+func op_use(what: String) -> void: _fronts().use(what)
+func op_reward() -> void: _fronts().reward(_fronts().owner(_fronts().here()))
+func op_thanks() -> void: _fronts().standing(String(_fronts().talk.get("op_own", "")), 4)
+func op_do(what: String, arg := "") -> void:                                         ## what the conversation has decided: own | foe | out | parley | raise
+	if mapview != null and (mapview.ext as Dictionary).has("front"): mapview.ext["front"].act.call_deferred(what, arg)
 func _homes(): return load("res://scripts/systems/homes.gd")
 func home(what := "own", id := "") -> bool: return _homes().has(id if id != "" else _homes().here(), what)      ## does it stand ("own" = is the place the player's)
 func home_own(id: String, how := "") -> void: _homes().own(id, how)

@@ -1464,7 +1464,7 @@ def check_daily(db, exprs):
     f = "data/daily.json"
     days, ok = parse_json(os.path.join(ROOT, f))
     man = manifest("props")
-    need = {"post": 0, "stand": 2, "stroll": 2, "seat": 2, "fire": 2, "sleep": 2, "lie": 2, "work": 2, "guard": 1, "inside": 4, "sell": 3, "browse": 1}
+    need = {"post": 0, "stand": 2, "stroll": 2, "seat": 2, "fire": 2, "sleep": 2, "lie": 2, "work": 2, "guard": 1, "round": 0, "inside": 4, "sell": 3, "browse": 1}
     counters = tuple(D(parse_json(os.path.join(ROOT, "data/stalls.json"))[0]).get("counters", {}))
     ids = {}
     places = D(parse_json(os.path.join(ROOT, "data/props.json"))[0])
@@ -1506,7 +1506,7 @@ def check_daily(db, exprs):
                     if not (0 <= e[0] < 24) or e[0] <= last:
                         err("daily", f, who, "the hours must rise from 0 to 24: %s" % json.dumps(e))
                     last = e[0]
-                    for q in ([] if e[1] == "post" else e[2] if e[1] in ("guard", "browse") else [e[2:4]] + list(A(e[5]) if e[1] == "sell" and len(e) > 5 else [])):
+                    for q in ([] if e[1] in ("post", "round") else e[2] if e[1] in ("guard", "browse") else [e[2:4]] + list(A(e[5]) if e[1] == "sell" and len(e) > 5 else [])):
                         x, y = int(q[0]), int(q[1])
                         if not (0 <= x < w and 0 <= y < h):
                             err("daily", f, who, "%s is outside the map" % json.dumps(e))

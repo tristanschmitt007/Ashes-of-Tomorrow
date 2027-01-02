@@ -543,14 +543,14 @@ var _lamp_inf: Dictionary = {}
 var _lamp_on := false
 
 func carried() -> String:
-	## Hand model of what the figure has in its hand: the player, companions and guards carry their weapon openly.
+	## Hand model of what the figure has in its hand: the player, companions and guards at their post carry their weapon openly.
 	## Everybody else, raiders and other enemies too, takes it out only when they attack or are attacked, that is
 	## when they join a fight, and puts it away when the fight is over.
 	if dead or _trk.is_empty() or c.get("unconscious", false): return ""
 	if _ges_hand != "" and not _ges.is_empty(): return _ges_hand
 	var hid := Hands.of(c)
 	if hid == "": return ""
-	if c.get("team", "") == "player" or (String(c.get("ai", "")) == "guard" and not hostile_now): return hid
+	if c.get("team", "") == "player" or (String(c.get("ai", "")) == "guard" and not hostile_now and not has_meta("round")): return hid
 	if map != null and map.get("combat") != null and map.combat.active and map.combat.order.has(self): return hid
 	return ""
 
@@ -743,7 +743,8 @@ func strike(w: Dictionary) -> float:
 	var mv := _mv
 	if _hand_id == "" and plain == "melee" and String(w.get("skill", "")) == "unarmed" and not cols_of("stab").is_empty(): mv = "stab"      # a bare fist or a glove: a straight punch
 	play(plain)
-	if mv == "" or String(MOVES[mv][2]) != plain: return _hit_t
+	if mv == "" or String(MOVES[mv][2]) != plain:
+		return _hit_t
 	_play_cols(cols_of(mv), MOVES[mv][0], float(MOVES[mv][1]))
 	return float(MOVES[mv][3])
 

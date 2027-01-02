@@ -122,7 +122,7 @@ func _build() -> Theme:
 # ---------------------------------------------------------------- widgets
 func label(text: String, size := 17, color := GREEN, font := "mono") -> Label:
 	var l := Label.new()
-	l.text = text
+	l.text = plain(text)
 	l.add_theme_font_override("font", font_of(font))
 	l.add_theme_font_size_override("font_size", size)
 	l.add_theme_color_override("font_color", color)
@@ -190,6 +190,21 @@ func vbox(sep := 6) -> VBoxContainer:
 func hbox(sep := 8) -> HBoxContainer:
 	var h := HBoxContainer.new(); h.add_theme_constant_override("separation", sep); return h
 
+var _star: RegEx
+func _stars() -> RegEx:
+	if _star == null:
+		_star = RegEx.new()
+		_star.compile("\\*(\\S|\\S[^*\\n]*?\\S)\\*")
+	return _star
+
+func stress(text: String, c := Color("d8ffe2")) -> String:
+	## Writers put a *stressed* word between stars: in rich text it stands out, the stars are not shown.
+	return text if text.find("*") < 0 else _stars().sub(text, "[color=%s]$1[/color]" % hexc(c), true)
+
+func plain(text: String) -> String:
+	## The same for labels and buttons: only the stars go.
+	return text if text.find("*") < 0 else _stars().sub(text, "$1", true)
+
 func rich(text := "", size := 17, fit := true) -> RichTextLabel:
 	var r := RichTextLabel.new()
 	r.bbcode_enabled = true
@@ -197,7 +212,7 @@ func rich(text := "", size := 17, fit := true) -> RichTextLabel:
 	r.scroll_active = not fit
 	r.add_theme_font_size_override("normal_font_size", size)
 	r.add_theme_font_size_override("bold_font_size", size)
-	r.text = text
+	r.text = stress(text)
 	r.mouse_filter = Control.MOUSE_FILTER_PASS
 	return r
 

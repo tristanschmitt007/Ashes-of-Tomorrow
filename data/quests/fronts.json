@@ -1,0 +1,7 @@
+{
+ "op_line": {"name": "Five of Ten", "cat": "side", "giver": "Whoever holds the post", "loc": "op_gantry", "pay": "what they had put aside", "desc": "Ten small places lie between the sides, and everybody wants them. They change hands every few days, with or without you. Whoever has five of them decides what moves between the Rhine and the salt.",
+  "stages": {
+   "10": {"log": "Ten posts, six sides, and nobody has enough. I can bring a garrison what it is short of, go with them when they want the next post, or be there when somebody wants theirs. I can also leave it alone: the flags change without me.", "obj": "Help one side until it holds five of the ten posts, then speak to whoever is in charge at one of its posts (or don't)", "xp": 60},
+   "100": {"log": "Five of ten, and I had a hand in it. They gave me what they had put aside for the day they lost. The other side is already counting its people.", "done": true, "xp": 600}
+  }}
+}

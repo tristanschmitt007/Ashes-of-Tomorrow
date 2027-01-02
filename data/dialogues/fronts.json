@@ -1,0 +1,796 @@
+{
+ "op_captain": {
+  "name": "In charge",
+  "start": [
+   {
+    "if": "fac_standing(op('owner')) <= -1",
+    "to": "cold"
+   },
+   {
+    "to": "hello"
+   }
+  ],
+  "nodes": {
+   "cold": {
+    "text": "\"I know who you are. We've got a list, and it has a drawing.\"\n\nA hand goes to the belt and stays there. \"You may stand on the road. The road isn't ours. Everything else is.\"",
+    "options": [
+     {
+      "text": "[Leave.]",
+      "to": "end"
+     }
+    ]
+   },
+   "hello": {
+    "text": [
+     {
+      "if": "op('owner') == 'directorate'",
+      "text": "\"Name, direction, purpose. No, don't tell me. I'd have to write it down.\" The sergeant looks at the road behind you and is not reassured. \"{op_name}. Held by {op_owner}. Officially by more of us than this.\""
+     },
+     {
+      "if": "op('owner') == 'free_cities'",
+      "text": "\"Welcome to {op_name}, a property of seven cities and the responsibility of one man. I'm the one man.\" He shakes hands and counts his fingers, politely. \"Passing through is free this week. We've lost the tariff.\""
+     },
+     {
+      "if": "op('owner') == 'children_of_ash'",
+      "text": "\"Come closer. It isn't dangerous, it's only warm.\" She holds out the tin with the coal in it, as others hold out a hand. \"This is {op_name}. We were given it to look after. So far it has been the other way round.\""
+     },
+     {
+      "if": "op('owner') == 'archive'",
+      "text": "\"One moment.\" She finishes the line, blots it, and looks up. \"{op_name}. We have inventoried it. There are four hundred and six things here, and you are not on the list, so you must have come in from outside.\""
+     },
+     {
+      "if": "op('owner') == 'scrap_kings'",
+      "text": "\"Ha! A face! And it isn't even running!\" He slaps the nearest wall as others slap a horse. \"{op_name}. Jewel of the Line. We've taken everything off it that wasn't holding it up.\""
+     },
+     {
+      "if": "op('owner') == 'roots'",
+      "text": "He nods towards a place where one may sit without crushing anything. \"This is {op_name}. People kept wanting to *do* something with it. We're here so that nobody does.\""
+     },
+     "\"Yes?\""
+    ],
+    "options": [
+     {
+      "text": "What is this place good for?",
+      "to": "why"
+     },
+     {
+      "text": "How does the line stand?",
+      "to": "line"
+     },
+     {
+      "text": "Any news from the other posts?",
+      "to": "news",
+      "if": "op('news')",
+      "do": [
+       "op_news()"
+      ]
+     },
+     {
+      "text": "Do you need anything?",
+      "to": "need",
+      "if": "not op('fed')"
+     },
+     {
+      "text": "You wanted {op_want}.",
+      "to": "given",
+      "if": "not op('fed') and op('has')",
+      "do": [
+       "op_supply()"
+      ]
+     },
+     {
+      "text": "Which one do you want next?",
+      "to": "next",
+      "if": "op('target') != '' and not op('busy')"
+     },
+     {
+      "text": "Aren't you already on the way somewhere?",
+      "to": "away",
+      "if": "op('busy')"
+     },
+     {
+      "text": "About the line: I've made up my mind.",
+      "to": "quest",
+      "if": "quest_active('op_line') and quest('op_line') < 100 and op('held') >= 5 and op('helped') >= 4"
+     },
+     {
+      "text": "[Leave.]",
+      "to": "end"
+     }
+    ]
+   },
+   "why": {
+    "text": [
+     "\"{op_why}\"\n\nA shrug. \"{op_rival} would like to have it too. They've said so. They said it with a rifle.\""
+    ],
+    "options": [
+     {
+      "text": "And if they come?",
+      "to": "come"
+     },
+     {
+      "text": "[Back.]",
+      "to": "hello"
+     }
+    ]
+   },
+   "come": {
+    "text": [
+     {
+      "if": "op('owner') == 'directorate'",
+      "text": "\"Then we do what it says in the instructions. The instructions are for thirty people.\""
+     },
+     {
+      "if": "op('owner') == 'free_cities'",
+      "text": "\"Then I'll offer them a receipt. And then we'll shoot.\""
+     },
+     {
+      "if": "op('owner') == 'children_of_ash'",
+      "text": "\"Then they will be cold, and tired, and a long way from home. One can begin with that. And then there's the axe.\""
+     },
+     {
+      "if": "op('owner') == 'archive'",
+      "text": "\"There's a shelf on it. I've read all of it. The defenders who won had *soup*.\""
+     },
+     {
+      "if": "op('owner') == 'scrap_kings'",
+      "text": "\"Then they'll find we've sold the front door. Every way in is a surprise, friend. Mostly to us.\""
+     },
+     {
+      "if": "op('owner') == 'roots'",
+      "text": "\"They come along the path, because people do. We aren't on the path.\""
+     },
+     "\"We'll see.\""
+    ],
+    "options": [
+     {
+      "text": "[Back.]",
+      "to": "hello"
+     }
+    ]
+   },
+   "line": {
+    "text": "\"{op_line}\"\n\n\"Last week it was different. It's always different, and it's always ten.\"",
+    "options": [
+     {
+      "text": "What is all this for?",
+      "to": "what"
+     },
+     {
+      "text": "[Back.]",
+      "to": "hello"
+     }
+    ],
+    "do": [
+     "quest_set('op_line', 10)"
+    ]
+   },
+   "what": {
+    "text": [
+     {
+      "if": "op('owner') == 'directorate'",
+      "text": "\"Roads. Whoever has five of the ten decides what moves between the Rhine and the salt. The First Director has a map with ten pins in it. I'm a pin.\""
+     },
+     {
+      "if": "op('owner') == 'free_cities'",
+      "text": "\"Trade. Five posts, and one can send a cart from Dreistrom to the salt and it *arrives*. One could live in a world like that. One could *invoice* in it.\""
+     },
+     {
+      "if": "op('owner') == 'children_of_ash'",
+      "text": "\"People walk past these places. Hungry ones, lost ones. It makes a difference who is standing there with the lamp.\""
+     },
+     {
+      "if": "op('owner') == 'archive'",
+      "text": "\"Every one of these places has something in it that will never be made again. With five of them we could carry it all home before somebody burns it to boil potatoes.\""
+     },
+     {
+      "if": "op('owner') == 'scrap_kings'",
+      "text": "\"Spare parts! A line needs spare parts like a queen needs a hat. Five of these, and the trains run to the lake. *With* a buffet.\""
+     },
+     {
+      "if": "op('owner') == 'roots'",
+      "text": "\"Quiet. When we have five of them, there's a strip from the forest to the lake where nobody digs, saws or pumps. You won't see it. Your grandchildren will.\""
+     },
+     "\"Ask somebody higher up.\""
+    ],
+    "options": [
+     {
+      "text": "And if I helped you?",
+      "to": "side"
+     },
+     {
+      "text": "[Back.]",
+      "to": "hello"
+     }
+    ]
+   },
+   "side": {
+    "text": "\"Then we'd have four people and you. That isn't twice as many. But it's twice as *good* as four people and a letter from headquarters.\"\n\n\"Bring us what we're short of. Be there when we go for the next one. Be *here* when they come for this one. When there are five, come and see me.\"",
+    "options": [
+     {
+      "text": "I'll think about it.",
+      "to": "hello"
+     }
+    ]
+   },
+   "news": {
+    "text": "\"{op_news}\"",
+    "options": [
+     {
+      "text": "And apart from that?",
+      "to": "news",
+      "if": "op('news')",
+      "do": [
+       "op_news()"
+      ]
+     },
+     {
+      "text": "[Back.]",
+      "to": "hello"
+     }
+    ]
+   },
+   "need": {
+    "text": "\"Do we need anything.\" A short laugh, and somebody in the background joins in. \"This week it's {op_want}. We can pay {op_pay} tokens, and when word gets round that there's something here, somebody usually turns up to help us use it.\"",
+    "options": [
+     {
+      "text": "Here you are.",
+      "to": "given",
+      "if": "op('has')",
+      "do": [
+       "op_supply()"
+      ]
+     },
+     {
+      "text": "I'll see what I can find.",
+      "to": "hello"
+     }
+    ]
+   },
+   "given": {
+    "text": [
+     {
+      "if": "op('owner') == 'directorate'",
+      "text": "He counts it, writes it down, and counts it again. \"Received. You've no idea how seldom I get to write *received*.\""
+     },
+     {
+      "if": "op('owner') == 'free_cities'",
+      "text": "\"And here's your receipt. Keep it. In a hundred years it'll be worth more than the goods.\""
+     },
+     {
+      "if": "op('owner') == 'children_of_ash'",
+      "text": "\"Thank you.\" She says it to the things, one after another, and then to you."
+     },
+     {
+      "if": "op('owner') == 'archive'",
+      "text": "\"Four hundred and seven,\" she says, pleased."
+     },
+     {
+      "if": "op('owner') == 'scrap_kings'",
+      "text": "\"Look at that! It's even *new*! No, leave it a moment, I want the others to see it whole.\""
+     },
+     {
+      "if": "op('owner') == 'roots'",
+      "text": "He puts it under a root, where one would never find it. \"Good. Now we can stay a while longer and do nothing.\""
+     },
+     "\"Thanks.\""
+    ],
+    "options": [
+     {
+      "text": "[Back.]",
+      "to": "hello"
+     }
+    ]
+   },
+   "next": {
+    "text": "A finger on a map that has been folded too often. \"{op_target}. {op_target_owner} sits there at the moment, and doesn't look after it.\"",
+    "options": [
+     {
+      "text": "I'll come with you.",
+      "to": "go",
+      "if": "op('str') >= 3",
+      "do": [
+       "op_attack()"
+      ]
+     },
+     {
+      "text": "You haven't got enough people for that.",
+      "to": "few",
+      "if": "op('str') < 3"
+     },
+     {
+      "text": "Leave it. There's enough shooting.",
+      "to": "enough"
+     },
+     {
+      "text": "[Back.]",
+      "to": "hello"
+     }
+    ]
+   },
+   "few": {
+    "text": "\"No,\" says the one in charge, looks round, and counts. It doesn't take long. \"Bring us supplies, and there'll be more of us. Three at the very least. With three one can *surround* somebody, if he's alone.\"",
+    "options": [
+     {
+      "text": "[Back.]",
+      "to": "hello"
+     }
+    ]
+   },
+   "go": {
+    "text": "For a moment nobody says anything. Then three of them stand up at once and look for their boots.\n\n\"We'll lie in front of {op_target} from {op_when}. We'll wait a day for you. Not two. After a day somebody always has to sneeze.\"",
+    "options": [
+     {
+      "text": "I'll be there.",
+      "to": "end"
+     }
+    ],
+    "do": [
+     "quest_set('op_line', 10)"
+    ]
+   },
+   "enough": {
+    "text": "\"That's what my mother says.\" A long look down the road. \"She's got a house with a *door*.\"",
+    "options": [
+     {
+      "text": "[Back.]",
+      "to": "hello"
+     }
+    ]
+   },
+   "away": {
+    "text": "\"Some of us. They're going to {op_target}, they'll be there at {op_when}. That's why it's so quiet here. Don't tell anybody it's quiet here.\"",
+    "options": [
+     {
+      "text": "[Back.]",
+      "to": "hello"
+     }
+    ]
+   },
+   "quest": {
+    "text": [
+     {
+      "if": "op('owner') == 'directorate'",
+      "text": "\"Five.\" He takes the pencil from behind his ear and looks at it as if it had done that. \"I shall report: five. They'll think it's a mistake.\""
+     },
+     {
+      "if": "op('owner') == 'free_cities'",
+      "text": "\"Five! Do you know what that is? That is a *network*. I'm going to write that word in a letter, and I'm going to underline it.\""
+     },
+     {
+      "if": "op('owner') == 'children_of_ash'",
+      "text": "\"Five lamps,\" she says. \"One can walk from one to the next in the dark now. That's all it was ever about.\""
+     },
+     {
+      "if": "op('owner') == 'archive'",
+      "text": "\"Five. Two thousand and thirty things, and not one of them lost.\" She takes off her glasses and cleans them for rather a long time."
+     },
+     {
+      "if": "op('owner') == 'scrap_kings'",
+      "text": "\"Five! The Queen will have a hat made! And you, friend, you get the thing we had put aside for the day we lost.\""
+     },
+     {
+      "if": "op('owner') == 'roots'",
+      "text": "\"Five,\" he says. And then, after some time: \"Did you hear that?\" There is nothing to hear. \"Exactly.\""
+     },
+     "\"Five.\""
+    ],
+    "options": [
+     {
+      "text": "[Take what they give you.]",
+      "to": "end",
+      "do": [
+       "op_reward()"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "op_man": {
+  "name": "On watch",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": [
+     {
+      "if": "fac_standing(op('owner')) <= -1",
+      "text": "\"Don't talk to me. They're looking.\""
+     },
+     {
+      "if": "op('siege') != ''",
+      "text": "\"Not now!\""
+     },
+     {
+      "if": "op('owner') == 'directorate' and chance(50)",
+      "text": "\"Six weeks, they said. I've got a stone here for every week.\" It is a tidy little wall by now."
+     },
+     {
+      "if": "op('owner') == 'directorate'",
+      "text": "\"Talk to the Sergeant. I'm only the strength. He's the report.\""
+     },
+     {
+      "if": "op('owner') == 'free_cities' and chance(50)",
+      "text": "\"We had a fellow here who wanted to change a token. Into *what*, we said.\""
+     },
+     {
+      "if": "op('owner') == 'free_cities'",
+      "text": "\"The Master does the talking. That's why he gets the chair.\""
+     },
+     {
+      "if": "op('owner') == 'children_of_ash' and chance(50)",
+      "text": "\"I used to be a dentist. No, sit down. I don't do it any more.\""
+     },
+     {
+      "if": "op('owner') == 'children_of_ash'",
+      "text": "\"Ask the Keeper. She has the coal. I've only got the feet.\""
+     },
+     {
+      "if": "op('owner') == 'archive' and chance(50)",
+      "text": "\"I've brought eleven books. I thought it'd be for a week. Now I know what happens to Anna, and I know it *four times*.\""
+     },
+     {
+      "if": "op('owner') == 'archive'",
+      "text": "\"Please ask the Reader in Charge. I'm not allowed to have opinions until page ninety.\""
+     },
+     {
+      "if": "op('owner') == 'scrap_kings' and chance(50)",
+      "text": "\"Want to buy a window? It's that one. You'd have to take it with you.\""
+     },
+     {
+      "if": "op('owner') == 'scrap_kings'",
+      "text": "\"Hand's over there. The one with the gold tooth. It isn't his tooth.\""
+     },
+     {
+      "if": "op('owner') == 'roots' and chance(50)",
+      "text": "\"There's a wren in the gun port. We shoot out of the other one.\""
+     },
+     {
+      "if": "op('owner') == 'roots'",
+      "text": "\"The Elder's sitting over there. You've walked past him twice.\""
+     },
+     "\"Nice weather. For somebody.\""
+    ],
+    "options": [
+     {
+      "text": "[Leave.]",
+      "to": "end"
+     }
+    ]
+   }
+  }
+ },
+ "op_siege": {
+  "name": "Before the post",
+  "portrait": "campfire_out",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": [
+     {
+      "if": "op('foe_wild')",
+      "text": "There are people lying in front of {op_name}, and they aren't picking berries. {op_Foe}. One can smell them: smoke, and grease, and somebody else's boots.\n\nInside {op_owner} have seen them too. A shutter closes, very softly. Nobody has fired yet. Everybody is waiting for somebody to cough."
+     },
+     "They are lying in the grass in front of {op_name}: {op_foe}, with their flag rolled up so that it doesn't rustle. Behind the sandbags sit {op_owner}, just as quiet.\n\nBoth sides have seen you. From both sides a hand comes up, flat, and presses the air down: *get down, you idiot*. And then, from both sides, it beckons."
+    ],
+    "options": [
+     {
+      "text": "[Run over to the post. Stand with {op_owner}.]",
+      "to": "end",
+      "any": true,
+      "if": "not op('own_hates')",
+      "do": [
+       "op_do('own')"
+      ]
+     },
+     {
+      "text": "[Crawl over to the attackers. Stand with {op_foe}.]",
+      "to": "end",
+      "if": "not op('foe_hates')",
+      "do": [
+       "op_do('foe')"
+      ]
+     },
+     {
+      "text": "[Stand up, hands in the air, and walk out between them.]",
+      "to": "talked",
+      "skill": [
+       "persuasion",
+       60
+      ],
+      "fail": "laugh",
+      "once": true,
+      "if": "not op('foe_wild')"
+     },
+     {
+      "text": "[Lie down in the ditch and keep your head there.]",
+      "to": "end",
+      "do": [
+       "op_do('out')"
+      ]
+     }
+    ]
+   },
+   "laugh": {
+    "text": "You get as far as \"Listen, all of you\". Then somebody laughs, somebody else says *shoot*, a third says *shoot whom*, and you walk back again with your hands still up. It's a long way.",
+    "options": [
+     {
+      "text": "[Think of something else.]",
+      "to": "a"
+     }
+    ]
+   },
+   "talked": {
+    "text": "It is very quiet in the middle. You can hear a beetle.\n\nYou ask how many they are. You ask how many the others are. You ask who is going to cook tonight, on either side, if it goes the way it usually goes. You talk for as long as it takes to smoke something, and nobody smokes.\n\nThen one of them gets up out of the grass, knocks the dirt off his knees, and says in a tone of great annoyance: \"It's going to rain *anyway*.\"",
+    "options": [
+     {
+      "text": "[Watch them go.]",
+      "to": "end",
+      "do": [
+       "op_do('parley')"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "op_clash": {
+  "name": "On the road",
+  "portrait": "campfire_out",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": "They have met round a bend, and neither of them had reckoned with it. On this side {op_owner}, flat behind a bank of earth. On the other {op_foe}, behind a fallen tree. Between them lie twenty metres of road and a dropped sandwich.\n\nNobody can go forward and nobody can go back. They've been lying here since morning.",
+    "options": [
+     {
+      "text": "[Lie down beside {op_owner}.]",
+      "to": "end",
+      "any": true,
+      "if": "not op('own_hates')",
+      "do": [
+       "op_do('own')"
+      ]
+     },
+     {
+      "text": "[Go round and lie down beside {op_foe}.]",
+      "to": "end",
+      "if": "not op('foe_hates')",
+      "do": [
+       "op_do('foe')"
+      ]
+     },
+     {
+      "text": "[Walk into the middle and pick up the sandwich.]",
+      "to": "talked",
+      "skill": [
+       "persuasion",
+       50
+      ],
+      "fail": "laugh",
+      "once": true
+     },
+     {
+      "text": "[Stay in the ditch. See who is left, and what.]",
+      "to": "end",
+      "do": [
+       "op_do('out')"
+      ]
+     }
+    ]
+   },
+   "laugh": {
+    "text": "Two shots, one from each side, both at the sandwich. You take it as advice.",
+    "options": [
+     {
+      "text": "[Think of something else.]",
+      "to": "a"
+     }
+    ]
+   },
+   "talked": {
+    "text": "You pick it up. You blow the dust off. You break it in two, and you hold one half out to the left and the other half to the right.\n\nFor a long time nothing happens at all. Then somebody says, hoarsely: \"Is that *cheese*?\"",
+    "options": [
+     {
+      "text": "[Let them go home.]",
+      "to": "end",
+      "do": [
+       "op_do('parley')"
+      ]
+     }
+    ]
+   }
+  }
+ },
+ "op_after": {
+  "name": "Afterwards",
+  "portrait": "m_soldier",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": [
+     {
+      "if": "chance(33)",
+      "text": "\"Well.\" A hand that is still shaking, and is being ignored. \"That was {op_foe}. We'll bury them. They'd have done it for us, I think. They'd have complained as much.\"\n\n\"This is yours. We put it together just now. It isn't much, but it's from everybody.\""
+     },
+     {
+      "if": "chance(50)",
+      "text": "\"Are you hit? You should look. One doesn't notice, and then one notices.\"\n\nSomebody goes round with a bottle, somebody else with a hat. The hat comes to you."
+     },
+     "\"I've counted us,\" says the one who is in charge now, \"and there are some. That's better than I thought.\"\n\n\"{op_Owner} won't forget it. I won't, I mean. {op_Owner} will have to be reminded.\""
+    ],
+    "options": [
+     {
+      "text": "[Take the {op_prize} tokens.]",
+      "to": "end",
+      "any": true,
+      "do": [
+       "give('coin', op('prize'))"
+      ]
+     },
+     {
+      "text": "Keep it. Buy yourselves something hot.",
+      "to": "kept",
+      "do": [
+       "karma_add(3)",
+       "op_thanks()"
+      ]
+     }
+    ]
+   },
+   "kept": {
+    "text": "Nobody knows what to say to that, so nobody says anything. But they'll tell it. By tomorrow it will have been a hundred tokens, and by the end of the week a horse.",
+    "options": [
+     {
+      "text": "[Leave.]",
+      "to": "end"
+     }
+    ]
+   }
+  }
+ },
+ "op_watched": {
+  "name": "From the ditch",
+  "portrait": "campfire_out",
+  "start": [
+   {
+    "to": "a"
+   }
+  ],
+  "nodes": {
+   "a": {
+    "text": [
+     {
+      "if": "op('won')",
+      "text": "It takes less time than one thinks. It is loud, and then it is *very* loud, and then somebody is calling for somebody called Ines.\n\nWhen you put your head up, {op_foe} are standing where {op_owner} stood. One of them is sitting on a sandbag and looking at his hands."
+     },
+     "It takes less time than one thinks. It is loud, and then it is *very* loud, and then a door bangs, over and over, until somebody holds it.\n\nWhen you put your head up, {op_owner} are still there. {op_Foe} are still there too, in the grass. They won't be going anywhere."
+    ],
+    "options": [
+     {
+      "text": "[Get up.]",
+      "to": "end"
+     }
+    ]
+   }
+  }
+ },
+ "op_flag": {
+  "name": "The pole",
+  "portrait": "campfire_out",
+  "start": [
+   {
+    "if": "op('owner') == ''",
+    "to": "empty"
+   },
+   {
+    "if": "op('wild')",
+    "to": "wild"
+   },
+   {
+    "to": "held"
+   }
+  ],
+  "nodes": {
+   "held": {
+    "text": "The flag of {op_owner}. It has been mended, and the mending has been mended. The rope is worn shiny at the height of a hand.",
+    "options": [
+     {
+      "text": "[Leave.]",
+      "to": "end"
+     }
+    ]
+   },
+   "wild": {
+    "text": "Something has been nailed to the rope so that it can't be lowered. It is probably meant as a flag. Hands off: somebody is looking.",
+    "options": [
+     {
+      "text": "[Leave.]",
+      "to": "end"
+     }
+    ]
+   },
+   "empty": {
+    "text": "An empty pole, and a rope that knocks against it. In the box at the bottom lie the flags of everybody who has ever been here, folded, one on top of the other. Somebody tidy must have done that, each time.\n\nWhoever sees a flag comes. It usually takes them about four hours.",
+    "options": [
+     {
+      "text": "[Pull up the flag of the Iron Directorate.]",
+      "to": "up",
+      "if": "not op('hates', 'directorate')",
+      "do": [
+       "op_do('raise', 'directorate')"
+      ]
+     },
+     {
+      "text": "[Pull up the flag of the Free Cities.]",
+      "to": "up",
+      "if": "not op('hates', 'free_cities')",
+      "do": [
+       "op_do('raise', 'free_cities')"
+      ]
+     },
+     {
+      "text": "[Pull up the flag of the Children of Ash.]",
+      "to": "up",
+      "if": "not op('hates', 'children_of_ash')",
+      "do": [
+       "op_do('raise', 'children_of_ash')"
+      ]
+     },
+     {
+      "text": "[Pull up the flag of the Archive.]",
+      "to": "up",
+      "if": "not op('hates', 'archive')",
+      "do": [
+       "op_do('raise', 'archive')"
+      ]
+     },
+     {
+      "text": "[Pull up the flag of the Scrap Kings.]",
+      "to": "up",
+      "if": "not op('hates', 'scrap_kings')",
+      "do": [
+       "op_do('raise', 'scrap_kings')"
+      ]
+     },
+     {
+      "text": "[Pull up the flag of the Roots.]",
+      "to": "up",
+      "if": "not op('hates', 'roots')",
+      "do": [
+       "op_do('raise', 'roots')"
+      ]
+     },
+     {
+      "text": "[Leave the pole as it is. It's quiet here now.]",
+      "to": "end"
+     }
+    ]
+   },
+   "up": {
+    "text": "The rope is stiff, and then it runs. It looks larger up there than it did in the box.\n\nYou sit down underneath it and wait. After four hours two people come up the road, slowly, with their guns over their shoulders. One of them is carrying a kettle.",
+    "options": [
+     {
+      "text": "[Hand it over.]",
+      "to": "end"
+     }
+    ]
+   }
+  }
+ }
+}

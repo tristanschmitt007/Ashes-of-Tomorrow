@@ -1,0 +1,1104 @@
+{
+ "op_dir_man": {
+  "name": "Post Trooper",
+  "sprite": "tp_soldier",
+  "tint": "#8d9bb0",
+  "portrait": "m_soldier",
+  "level": 4,
+  "attrs": {
+   "STR": 6,
+   "PER": 7,
+   "END": 6,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 6,
+   "WIL": 6
+  },
+  "skills": {
+   "rifles": 65,
+   "pistols": 55,
+   "melee": 50,
+   "unarmed": 45
+  },
+  "eq": {
+   "weapon": "rifle_hunting",
+   "armor": "fa_dir_greatcoat"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    [
+     8,
+     16
+    ]
+   ],
+   [
+    "coin",
+    [
+     4,
+     10
+    ]
+   ]
+  ],
+  "team": "directorate",
+  "faction": "directorate",
+  "ai": "guard",
+  "morale": 70,
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "xp": 128,
+  "desc": "Posted here for six weeks, four months ago.",
+  "barks": [
+   "Two in, one out. Write it down.",
+   "Keep off the line of fire. That's all of this.",
+   "My relief is late. My relief is always late.",
+   "Halden has walls. I think about them a lot."
+  ]
+ },
+ "op_dir_gun": {
+  "name": "Post Gunner",
+  "sprite": "tp_soldier",
+  "tint": "#7e8ca3",
+  "portrait": "f_soldier",
+  "level": 5,
+  "attrs": {
+   "STR": 6,
+   "PER": 7,
+   "END": 7,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 6,
+   "WIL": 6
+  },
+  "skills": {
+   "rifles": 65,
+   "pistols": 55,
+   "melee": 50,
+   "unarmed": 45
+  },
+  "eq": {
+   "weapon": "smg_9mm",
+   "armor": "fa_dir_greatcoat"
+  },
+  "inv": [
+   [
+    "ammo_9mm",
+    [
+     20,
+     40
+    ]
+   ],
+   [
+    "bandage",
+    1,
+    50
+   ]
+  ],
+  "team": "directorate",
+  "faction": "directorate",
+  "ai": "guard",
+  "morale": 70,
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "xp": 150,
+  "desc": "She has dug her own hole and improved it twice. There is a shelf in it.",
+  "barks": [
+   "I sleep facing the road.",
+   "If you hear one whistle, lie down. If you hear two, it was the kettle.",
+   "Don't touch the sandbags. They're counted."
+  ]
+ },
+ "op_dir_cap": {
+  "name": "Post Sergeant",
+  "sprite": "tp_soldier",
+  "tint": "#a8b2c0",
+  "portrait": "m_soldier",
+  "level": 6,
+  "attrs": {
+   "STR": 7,
+   "PER": 7,
+   "END": 7,
+   "CHA": 6,
+   "INT": 5,
+   "AGI": 6,
+   "WIL": 8
+  },
+  "skills": {
+   "rifles": 75,
+   "pistols": 55,
+   "melee": 50,
+   "unarmed": 45
+  },
+  "eq": {
+   "weapon": "rifle_carbine",
+   "armor": "fa_dir_greatcoat"
+  },
+  "inv": [
+   [
+    "ammo_556",
+    [
+     16,
+     30
+    ]
+   ],
+   [
+    "coin",
+    [
+     15,
+     35
+    ]
+   ],
+   [
+    "medkit",
+    1,
+    40
+   ]
+  ],
+  "team": "directorate",
+  "faction": "directorate",
+  "ai": "guard",
+  "morale": 70,
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "xp": 172,
+  "desc": "A list in one pocket, a pencil behind the ear, and the look of somebody who has asked for eleven people and was sent four.",
+  "barks": [
+   "Report.",
+   "Strength, rations, rounds. In that order.",
+   "I have asked for wire. I have asked for wire in writing."
+  ]
+ },
+ "op_fc_man": {
+  "name": "Toll Guard",
+  "sprite": "tp_soldier",
+  "tint": "#b9a468",
+  "portrait": "m_villager",
+  "level": 4,
+  "attrs": {
+   "STR": 6,
+   "PER": 6,
+   "END": 6,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 6,
+   "WIL": 6
+  },
+  "skills": {
+   "rifles": 65,
+   "pistols": 55,
+   "melee": 50,
+   "unarmed": 45
+  },
+  "eq": {
+   "weapon": "shotgun_double",
+   "armor": "leather_armor"
+  },
+  "inv": [
+   [
+    "ammo_shells",
+    [
+     6,
+     12
+    ]
+   ],
+   [
+    "coin",
+    [
+     6,
+     16
+    ]
+   ]
+  ],
+  "team": "free_cities",
+  "faction": "free_cities",
+  "ai": "guard",
+  "morale": 70,
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "xp": 128,
+  "desc": "Paid by the week, in tokens, with a receipt.",
+  "barks": [
+   "Feet on the road, hands where the receipt is.",
+   "Nobody robs the Cities. We charge.",
+   "We had a cat. The cat got a better offer."
+  ]
+ },
+ "op_fc_gun": {
+  "name": "Toll Rifle",
+  "sprite": "tp_villager_m",
+  "tint": "#c9b27a",
+  "portrait": "f_villager",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 8,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 6,
+   "WIL": 6
+  },
+  "skills": {
+   "rifles": 75,
+   "pistols": 55,
+   "melee": 50,
+   "unarmed": 45
+  },
+  "eq": {
+   "weapon": "rifle_lever",
+   "armor": "jacket"
+  },
+  "inv": [
+   [
+    "ammo_357",
+    [
+     10,
+     20
+    ]
+   ],
+   [
+    "coin",
+    [
+     6,
+     14
+    ]
+   ]
+  ],
+  "team": "free_cities",
+  "faction": "free_cities",
+  "ai": "guard",
+  "morale": 70,
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "xp": 128,
+  "desc": "Hired because she hits what she looks at, and kept because she doesn't look at much.",
+  "barks": [
+   "I can see your buttons from up here.",
+   "Every shot is four tokens. Somebody signs for it.",
+   "Nice hat. Keep it still."
+  ]
+ },
+ "op_fc_cap": {
+  "name": "Toll Master",
+  "sprite": "tp_merchant",
+  "tint": "#d8c48a",
+  "portrait": "m_merchant",
+  "level": 5,
+  "attrs": {
+   "STR": 5,
+   "PER": 7,
+   "END": 5,
+   "CHA": 8,
+   "INT": 7,
+   "AGI": 5,
+   "WIL": 7
+  },
+  "skills": {
+   "rifles": 65,
+   "pistols": 75,
+   "melee": 50,
+   "unarmed": 45,
+   "persuasion": 60
+  },
+  "eq": {
+   "weapon": "pistol_heavy",
+   "armor": "fa_fc_livery"
+  },
+  "inv": [
+   [
+    "ammo_45",
+    [
+     12,
+     24
+    ]
+   ],
+   [
+    "coin",
+    [
+     30,
+     70
+    ]
+   ]
+  ],
+  "team": "free_cities",
+  "faction": "free_cities",
+  "ai": "guard",
+  "morale": 70,
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "xp": 150,
+  "desc": "The seal of seven cities on his chest, and under it a pistol that is not in the accounts.",
+  "barks": [
+   "Everything is in order. I've checked what order means.",
+   "A post is a place where money slows down.",
+   "Seven councils. Seven opinions about blankets."
+  ]
+ },
+ "op_ash_man": {
+  "name": "Ash Warden",
+  "sprite": "tp_cultist",
+  "tint": "#c8b8a8",
+  "portrait": "m_cultist",
+  "level": 4,
+  "attrs": {
+   "STR": 7,
+   "PER": 5,
+   "END": 7,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 6,
+   "WIL": 6
+  },
+  "skills": {
+   "rifles": 65,
+   "pistols": 55,
+   "melee": 70,
+   "unarmed": 45
+  },
+  "eq": {
+   "weapon": "machete",
+   "armor": "fa_ash_habit"
+  },
+  "inv": [
+   [
+    "bandage",
+    1,
+    50
+   ],
+   [
+    "coin",
+    [
+     2,
+     8
+    ]
+   ]
+  ],
+  "team": "children_of_ash",
+  "faction": "children_of_ash",
+  "ai": "guard",
+  "morale": 70,
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "xp": 128,
+  "desc": "Barefoot. The soles are like boards.",
+  "barks": [
+   "The ash keeps no footprints. We do.",
+   "You're cold. It's all right. Everybody is, before.",
+   "He asked me my name from before. I'd have to look it up."
+  ]
+ },
+ "op_ash_gun": {
+  "name": "Ash Watcher",
+  "sprite": "tp_cultist",
+  "tint": "#d8c8b0",
+  "portrait": "f_cultist",
+  "level": 4,
+  "attrs": {
+   "STR": 6,
+   "PER": 7,
+   "END": 6,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 6,
+   "WIL": 6
+  },
+  "skills": {
+   "rifles": 65,
+   "pistols": 55,
+   "melee": 50,
+   "unarmed": 45
+  },
+  "eq": {
+   "weapon": "shotgun_pipe",
+   "armor": "fa_ash_habit"
+  },
+  "inv": [
+   [
+    "ammo_shells",
+    [
+     5,
+     10
+    ]
+   ]
+  ],
+  "team": "children_of_ash",
+  "faction": "children_of_ash",
+  "ai": "guard",
+  "morale": 70,
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "xp": 128,
+  "desc": "She sings while she watches. When she stops, one should look where she is looking.",
+  "barks": [
+   "Hush. Hear it? No. That's good.",
+   "The gun is not holy. The gun is for Thursdays.",
+   "The fire asked me everything. I said I'd think about it."
+  ]
+ },
+ "op_ash_cap": {
+  "name": "Keeper of the Embers",
+  "sprite": "tp_cultist",
+  "tint": "#e0a080",
+  "portrait": "f_cultist",
+  "level": 6,
+  "attrs": {
+   "STR": 7,
+   "PER": 6,
+   "END": 8,
+   "CHA": 7,
+   "INT": 5,
+   "AGI": 5,
+   "WIL": 9
+  },
+  "skills": {
+   "rifles": 65,
+   "pistols": 55,
+   "melee": 80,
+   "unarmed": 45
+  },
+  "eq": {
+   "weapon": "axe_fire",
+   "armor": "fa_ash_habit"
+  },
+  "inv": [
+   [
+    "antirad",
+    2
+   ],
+   [
+    "coin",
+    [
+     8,
+     20
+    ]
+   ]
+  ],
+  "team": "children_of_ash",
+  "faction": "children_of_ash",
+  "ai": "guard",
+  "morale": 70,
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "xp": 172,
+  "desc": "She carries a tin with a live coal in it. She has carried the same one for nine years, she says, in a manner of speaking.",
+  "barks": [
+   "Sit. The coal likes company.",
+   "We were asked to hold a door. Nobody said against whom.",
+   "Blessed are the patient. And the well supplied."
+  ]
+ },
+ "op_arc_man": {
+  "name": "Armed Reader",
+  "sprite": "tp_scientist",
+  "tint": "#d8d8cc",
+  "portrait": "m_scientist",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 7,
+   "END": 5,
+   "CHA": 5,
+   "INT": 8,
+   "AGI": 6,
+   "WIL": 6
+  },
+  "skills": {
+   "rifles": 65,
+   "pistols": 55,
+   "melee": 50,
+   "unarmed": 45,
+   "science": 60
+  },
+  "eq": {
+   "weapon": "pistol_9mm",
+   "armor": "fa_arc_coat"
+  },
+  "inv": [
+   [
+    "ammo_9mm",
+    [
+     10,
+     20
+    ]
+   ],
+   [
+    "electronics",
+    [
+     1,
+     2
+    ]
+   ],
+   [
+    "coin",
+    [
+     8,
+     20
+    ]
+   ]
+  ],
+  "team": "archive",
+  "faction": "archive",
+  "ai": "guard",
+  "morale": 70,
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "xp": 128,
+  "desc": "He volunteered. He had read about it.",
+  "barks": [
+   "I'm in the middle of a chapter.",
+   "Do you know how many accounts of sieges there are? All of them mention the food.",
+   "Please don't lean on that. It's catalogued."
+  ]
+ },
+ "op_arc_gun": {
+  "name": "Archive Lookout",
+  "sprite": "tp_scientist",
+  "tint": "#c8d0c4",
+  "portrait": "f_scientist",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 8,
+   "END": 5,
+   "CHA": 5,
+   "INT": 8,
+   "AGI": 6,
+   "WIL": 6
+  },
+  "skills": {
+   "rifles": 65,
+   "pistols": 55,
+   "melee": 50,
+   "unarmed": 45
+  },
+  "eq": {
+   "weapon": "rifle_22",
+   "armor": "fa_arc_coat"
+  },
+  "inv": [
+   [
+    "ammo_22",
+    [
+     20,
+     40
+    ]
+   ],
+   [
+    "coin",
+    [
+     6,
+     14
+    ]
+   ]
+  ],
+  "team": "archive",
+  "faction": "archive",
+  "ai": "guard",
+  "morale": 70,
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "xp": 128,
+  "desc": "A notebook on her knee: what came down the road, when, and whether it waved.",
+  "barks": [
+   "Fourteen today. Two waved.",
+   "I shoot like I index. Slowly, and nothing gets lost.",
+   "If you were a book, you'd need rebinding."
+  ]
+ },
+ "op_arc_cap": {
+  "name": "Reader in Charge",
+  "sprite": "tp_scientist",
+  "tint": "#e4e0cc",
+  "portrait": "f_old",
+  "level": 6,
+  "attrs": {
+   "STR": 5,
+   "PER": 8,
+   "END": 6,
+   "CHA": 7,
+   "INT": 9,
+   "AGI": 5,
+   "WIL": 8
+  },
+  "skills": {
+   "rifles": 65,
+   "pistols": 75,
+   "melee": 50,
+   "unarmed": 45,
+   "science": 80
+  },
+  "eq": {
+   "weapon": "pistol_silenced",
+   "armor": "fa_arc_coat"
+  },
+  "inv": [
+   [
+    "ammo_9mm",
+    [
+     16,
+     30
+    ]
+   ],
+   [
+    "power_cell",
+    1
+   ],
+   [
+    "coin",
+    [
+     20,
+     45
+    ]
+   ]
+  ],
+  "team": "archive",
+  "faction": "archive",
+  "ai": "guard",
+  "morale": 70,
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "xp": 172,
+  "desc": "She was sent to fetch something and found that it had to be stayed with.",
+  "barks": [
+   "One does not hold a place. One is responsible for it.",
+   "I've written to the Stack about boots.",
+   "Nothing may be lost. It doesn't say by whom."
+  ]
+ },
+ "op_sk_man": {
+  "name": "Line Hand",
+  "sprite": "tp_raider",
+  "tint": "#b89868",
+  "portrait": "m_raider",
+  "level": 4,
+  "attrs": {
+   "STR": 7,
+   "PER": 6,
+   "END": 7,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 6,
+   "WIL": 6
+  },
+  "skills": {
+   "rifles": 65,
+   "pistols": 55,
+   "melee": 65,
+   "unarmed": 45
+  },
+  "eq": {
+   "weapon": "pipe",
+   "armor": "fa_sk_colours"
+  },
+  "inv": [
+   [
+    "scrap_metal",
+    [
+     2,
+     5
+    ]
+   ],
+   [
+    "coin",
+    [
+     3,
+     10
+    ]
+   ]
+  ],
+  "team": "scrap_kings",
+  "faction": "scrap_kings",
+  "ai": "guard",
+  "morale": 70,
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "xp": 128,
+  "desc": "Everything he wears was something else once. Mostly seats.",
+  "barks": [
+   "Touch what you like. Pay for what comes off.",
+   "Queen wants it, Queen gets it, we sit in it.",
+   "It's not ours. It's *between* owners."
+  ]
+ },
+ "op_sk_gun": {
+  "name": "Line Gunner",
+  "sprite": "tp_raider",
+  "tint": "#c8a060",
+  "portrait": "f_raider",
+  "level": 4,
+  "attrs": {
+   "STR": 6,
+   "PER": 6,
+   "END": 6,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 7,
+   "WIL": 6
+  },
+  "skills": {
+   "rifles": 65,
+   "pistols": 55,
+   "melee": 50,
+   "unarmed": 45
+  },
+  "eq": {
+   "weapon": "shotgun_sawn",
+   "armor": "fa_sk_colours"
+  },
+  "inv": [
+   [
+    "ammo_shells",
+    [
+     6,
+     12
+    ]
+   ],
+   [
+    "scrap_metal",
+    [
+     1,
+     4
+    ]
+   ],
+   [
+    "coin",
+    [
+     3,
+     12
+    ]
+   ]
+  ],
+  "team": "scrap_kings",
+  "faction": "scrap_kings",
+  "ai": "guard",
+  "morale": 70,
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "xp": 128,
+  "desc": "She has painted a little crown on the stock for everybody who ran away. There's hardly any stock left.",
+  "barks": [
+   "I've got two shots and a loud voice.",
+   "You're either a customer or a delivery.",
+   "Seven Crowns and one blanket. Do the sum."
+  ]
+ },
+ "op_sk_cap": {
+  "name": "Crown's Hand",
+  "sprite": "tp_raider",
+  "tint": "#e0b050",
+  "portrait": "m_raider",
+  "level": 6,
+  "attrs": {
+   "STR": 7,
+   "PER": 7,
+   "END": 7,
+   "CHA": 7,
+   "INT": 5,
+   "AGI": 7,
+   "WIL": 7
+  },
+  "skills": {
+   "rifles": 65,
+   "pistols": 78,
+   "melee": 50,
+   "unarmed": 45
+  },
+  "eq": {
+   "weapon": "revolver_long",
+   "armor": "fa_sk_colours"
+  },
+  "inv": [
+   [
+    "ammo_357",
+    [
+     12,
+     24
+    ]
+   ],
+   [
+    "gears",
+    [
+     2,
+     4
+    ]
+   ],
+   [
+    "coin",
+    [
+     18,
+     50
+    ]
+   ]
+  ],
+  "team": "scrap_kings",
+  "faction": "scrap_kings",
+  "ai": "guard",
+  "morale": 70,
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "xp": 172,
+  "desc": "The Queen sent him because he talks too much at court. It's been the making of him, and nobody has told her.",
+  "barks": [
+   "Welcome to the Line's newest and least comfortable property.",
+   "I keep books. They're short, and they rhyme.",
+   "If it's bolted down, we've got a man for that."
+  ]
+ },
+ "op_rt_man": {
+  "name": "Roots Warden",
+  "sprite": "tp_villager_m",
+  "tint": "#8fb87a",
+  "portrait": "m_villager",
+  "level": 4,
+  "attrs": {
+   "STR": 6,
+   "PER": 7,
+   "END": 7,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 6,
+   "WIL": 6
+  },
+  "skills": {
+   "rifles": 65,
+   "pistols": 55,
+   "melee": 50,
+   "unarmed": 45,
+   "survival": 75
+  },
+  "eq": {
+   "weapon": "crossbow",
+   "armor": "fa_roots_cloak"
+  },
+  "inv": [
+   [
+    "ammo_bolt",
+    [
+     8,
+     14
+    ]
+   ],
+   [
+    "meat_dried",
+    1
+   ]
+  ],
+  "team": "roots",
+  "faction": "roots",
+  "ai": "guard",
+  "morale": 70,
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "xp": 128,
+  "desc": "One sees his cloak, and then nothing, and then one is standing in front of him.",
+  "barks": [
+   "You walk loud.",
+   "That's moss you're standing on. It was here first.",
+   "The saw starts when we're dead. It's been quiet for three years."
+  ]
+ },
+ "op_rt_gun": {
+  "name": "Roots Hunter",
+  "sprite": "tp_villager_f",
+  "tint": "#a0c088",
+  "portrait": "f_villager",
+  "level": 4,
+  "attrs": {
+   "STR": 5,
+   "PER": 8,
+   "END": 6,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 7,
+   "WIL": 6
+  },
+  "skills": {
+   "rifles": 72,
+   "pistols": 55,
+   "melee": 50,
+   "unarmed": 45,
+   "survival": 80
+  },
+  "eq": {
+   "weapon": "rifle_hunting",
+   "armor": "fa_roots_cloak"
+  },
+  "inv": [
+   [
+    "ammo_rifle",
+    [
+     6,
+     12
+    ]
+   ],
+   [
+    "antidote",
+    1,
+    50
+   ]
+  ],
+  "team": "roots",
+  "faction": "roots",
+  "ai": "guard",
+  "morale": 70,
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "xp": 128,
+  "desc": "She picks burrs out of her sleeve and plants them.",
+  "barks": [
+   "I've had you in sight since the big beech.",
+   "Don't step there. *There.* Thank you.",
+   "We don't hold ground. We let it grow."
+  ]
+ },
+ "op_rt_cap": {
+  "name": "Elder Warden",
+  "sprite": "tp_villager_m",
+  "tint": "#b8c890",
+  "portrait": "m_old",
+  "level": 6,
+  "attrs": {
+   "STR": 6,
+   "PER": 8,
+   "END": 7,
+   "CHA": 6,
+   "INT": 5,
+   "AGI": 6,
+   "WIL": 9
+  },
+  "skills": {
+   "rifles": 78,
+   "pistols": 55,
+   "melee": 50,
+   "unarmed": 45,
+   "survival": 90
+  },
+  "eq": {
+   "weapon": "rifle_lever",
+   "armor": "fa_roots_cloak"
+  },
+  "inv": [
+   [
+    "ammo_357",
+    [
+     12,
+     24
+    ]
+   ],
+   [
+    "herb_woundwort",
+    2
+   ],
+   [
+    "coin",
+    [
+     6,
+     16
+    ]
+   ]
+  ],
+  "team": "roots",
+  "faction": "roots",
+  "ai": "guard",
+  "morale": 70,
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "xp": 172,
+  "desc": "He looks at a tree for a long time before he looks at you, and one understands that it was a comparison.",
+  "barks": [
+   "Sit, if it isn't on anything.",
+   "My grandfather planted that one. He said: *somebody will need it to hide behind*.",
+   "Everything here grows slowly. Me too."
+  ]
+ }
+}

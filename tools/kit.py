@@ -143,6 +143,11 @@ SINGLE.update(hm_crane=dict(size=(3, 2), mid=(.8, .5), down=0), hm_sema_a=(0, 0)
 SINGLE.update({'sd_%s%s_%s' % (n, b, d): dict(size=sz if d == 'x' else sz[::-1], mid=(0, 0), down=0) for n, sz in dict(tank_a=(7, 4), tank_b=(7, 4), tank_c=(7, 4), carrier=(7, 3)).items() for b in ('', '_b') for d in 'xy'})
 SINGLE.update({'sd_%s_%s' % (n, d): dict(size=sz if d == 'x' else sz[::-1], mid=(0, 0), down=0) for n, sz in dict(hoist=(3, 2), stones=(3, 1), phone=(1, 1), sign=(4, 1)).items() for d in 'xy'})
 SINGLE.update(sd_plinth=dict(size=(12, 12), mid=(0, 0), down=0), sd_brass_a=dict(size=(3, 2), mid=(0, 0), down=0), sd_brass_b=dict(size=(2, 1), mid=(0, 0), down=0), sd_grease=dict(size=(2, 2), mid=(.2, .2), down=0))
+# ---- the ten outposts (tools/art_outposts.py)
+SINGLE.update({'op_%s_%s' % (n, d): dict(size=(w, h) if d == 'x' else (h, w), mid=(0, c) if d == 'x' else (c, 0), down=0) for n, (w, h, c) in dict(span=(14, 1, 0), booth=(3, 3, .1), bus=(11, 3, 0), logs=(5, 4, .2), planks=(4, 2, .1), saw=(7, 3, .5), frame=(3, 2, .15),
+    silo=(13, 5, .1), lock_shut=(12, 2, 0), lock_open=(8, 7, -.3), windlass=(1, 1, .1)).items() for d in 'xy'})
+SINGLE.update({'op_jack_%d' % k: dict(size=(7, 2), mid=(0, .2), down=0) for k in range(8)})
+SINGLE.update(op_leg=dict(size=(2, 2), mid=(0, .5), down=0), op_mast=dict(size=(3, 3), mid=(0, .1), down=0), op_steeple=dict(size=(3, 3), mid=(0, 0), down=0), op_turntable=dict(size=(14, 14), mid=(0, 0), down=0), op_pole=(0, 0))
 # ---- Drijfmarkt's own pieces (tools/art_drijfmarkt.py)
 for d in 'xy':
     q = lambda w, h: (w, h) if d == 'x' else (h, w)
