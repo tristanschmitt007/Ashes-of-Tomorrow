@@ -175,6 +175,7 @@ MARKET = ['back_' + c for c in ('red', 'blue', 'green', 'rust')] + ['veg', 'fish
 SINGLE.update({'mk_%s_%s' % (n, d): dict(size=(3, 1) if d == 'x' else (1, 3), mid=(0, 0), down=0) for n in MARKET for d in 'xy'})
 SINGLE.update(br_deck_a=dict(size=(6, 6), mid=(0, 0), down=0), br_deck_b=dict(size=(6, 5), mid=(0, 0), down=0), br_drum_x=dict(size=(3, 1), mid=(0, 0), down=0), br_drum_y=dict(size=(1, 3), mid=(0, 0), down=0), kz_dips_x=dict(size=(2, 1), mid=(0, 0), down=0), kz_dips_y=dict(size=(1, 2), mid=(0, 0), down=0))
 SINGLE.update({'br_pier_' + n: (0, 0) for n in 'abc'})
+SINGLE.update({'fl_%s_%s' % (n, d): dict(size=(4, 1) if d == 'x' else (1, 4), mid=(0, 0), down=0) for n in ('bare', 'seed', 'turnip', 'potato') for d in 'xy'}); SINGLE['fl_scarecrow'] = (0, 0)
 SINGLE.update(hd_list=dict(size=(3, 1), mid=(0, 0), down=0), **{'hd_%s_%d' % (n, i): dict(size=(3, 1), mid=(0, 0), down=0) for n in ('stall', 'table') for i in range(1, 9)})
 for d in 'xy':
     for n, sz in (('issue', (4, 1)), ('scales', (1, 1)), ('rail', (4, 1)), ('wire', (9, 1)), ('blanket_a', (3, 1)), ('blanket_b', (3, 1))): SINGLE['hd_%s_%s' % (n, d)] = dict(size=sz if d == 'x' else sz[::-1], mid=(0, 0), down=0)

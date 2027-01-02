@@ -24,7 +24,7 @@ m.blob(55, 12, 4.5, "ash", .2)                         # the Cinder (chapel corn
 m.fill(43, 38, 18, 9, "gravel")                        # caravan yard
 m.patches("dirt", 6, 1.5, 3, rect=(43, 38, 18, 9))
 m.fill(38, 49, 24, 7, "mud")                           # back alley and the dead strip under the south wall
-m.fill(21, 37, 4, 8, "mud"); m.patches("grass_dry", 4, 1, 2, rect=(21, 37, 4, 8))   # turnip beds
+m.fill(21, 37, 4, 8, "mud")   # turnip beds
 m.road([(9, 19), (61, 19)], "gravel", 2)               # north lane
 m.road([(19, 19), (19, 30)], "gravel", 2)              # inn lane
 m.road([(48, 19), (48, 30)], "gravel", 2)              # toll lane
@@ -149,6 +149,8 @@ m.prop("lamp_post", 49, 17); m.prop("lamp_post", 46, 20); m.prop("lamp_post", 58
 m.prop("water_tank", 47, 10, name="Cistern", desc="Rain off the overpass, filtered through sand and optimism."); m.prop("crate", 46, 14); m.prop("barrel", 51, 20)
 
 # ---------------------------------------------------------------- south-west: homes, gardens, gunsmith, clock shop
+for y, k, n, d in ((37, "potato", 0, 0), (38, "potato", 0, 0), (39, "turnip", 1, 1), (40, "bare", 2, 2), (41, "turnip", 1, 1), (42, "turnip", 1, 1), (43, "seed", 3, 3)):      # tools/art_field.py
+    m.prop("fl_%s_x" % k, 21, y, name=("Potatoes", "Turnips", "Ploughed earth", "Seedlings")[n], desc=("Potato plants, earthed up by hand.", "Kreuzweg turnips. Smaller than the Eisenheim sort, and according to Marta, ruder.", "Turned twice, and turned again. Two years in three it gives nothing back.", "Turnips, as big as a thumbnail. Somebody has counted them: there is a notched stick at the end of the row.")[d], flat=True, solid=False, lint=False)
 m.building("kw_home_d", 10, 37, 6, 7, mat="brick", floor="wood_planks", roof="t_house", name="Dietz quarters", doors=[(15, 41, "wood", {"lock": 25})])
 m.prop("bed", 11, 38); m.prop("bunk", 11, 42); m.prop("table", 13, 40, name="Table", desc="A disassembled rifle on an oilcloth, every part in its place, and a child's wooden horse standing guard over it.")
 m.container("locker", 14, 38, items=[["ammo_rifle", 8], ["bandage", 2], ["coin", [10, 20]]], name="Locker", use=THEFT)

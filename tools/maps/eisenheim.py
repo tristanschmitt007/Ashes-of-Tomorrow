@@ -127,6 +127,14 @@ m.prop("sack_pile", 12, 41); m.prop("crate", 13, 41); m.prop("barrel", 17, 39)
 # the town field in the south-west, fenced against the hounds
 m.yard(10, 43, 18, 8, gaps=[(27, 46), (27, 47)])
 m.prop("tent", 24, 44, name="Field tent", desc="Hoes, a seed drill, a water bottle left in the shade."); m.prop("sack_pile", 23, 47); m.prop("sack_pile", 24, 47); m.prop("crate", 25, 47)
+# what grows there (tools/art_field.py): rows of four metres
+ROWS = {"bare": ("Ploughed earth", "Turned twice, and turned again. Two years in three it gives nothing back."), "seed": ("Seedlings", "Turnips, as big as a thumbnail. Somebody has counted them: there is a notched stick at the end of the row."),
+        "turnip": ("Turnips", "Eisenheim turnips. They taste of iron and keep until spring, which is all anybody asks of them."), "potato": ("Potatoes", "Potato plants, earthed up by hand.")}
+def row(k, x, y): m.prop("fl_%s_x" % k, x, y, name=ROWS[k][0], desc=ROWS[k][1], flat=True, solid=False, lint=False)
+for y, r in ((44, ("bare", "seed", "seed")), (45, ("turnip", "turnip", "bare")), (46, ("turnip",) * 3), (47, ("bare",) * 3), (48, ("seed", "seed", "bare")), (49, ("potato",) * 3)):
+    for i, k in enumerate(r): row(k, 11 + 4 * i, y)
+m.prop("fl_scarecrow", 22, 45, name="Scarecrow", desc="Old Weaver's coat, a respirator from the clinic, and straw. There have been no crows here for sixty years. The children say it is for the hounds.", lint=False)
+row("turnip", 12, 39); row("potato", 12, 40)
 # Lindqvist house: rain barrel and firewood by the wall
 m.prop("barrel", 43, 38); m.prop("crate", 43, 39)
 # Okafor house: the radio mast he built
