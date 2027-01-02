@@ -1280,3 +1280,25 @@ to 45% from half as much again. Not in a fight, where steps cost the same action
 - The cap of a wall two tiles long runs from tile centre to tile centre (`tools/art_env_walls.py`, `CAPM`), with a soft edge at both ends. It used to end at the edge of the tile, and every second joint showed a step.
 - A thin thing that hangs (a blanket on a line) is sorted by its thin side: `tools/kit.py` gives every piece with `blanket` in its name a footprint of .1 m, or a bed behind it is cut in two.
 - Goods on a stall end below the canvas; nothing is painted through the roof (`tools/art_halden_market.py`).
+
+## 45. Sellers
+
+People who sell stand behind something and do something. Nobody stands stiffly beside a stall any more; this holds for every place that is built from now on.
+
+- **Stalls.** A stall is two pictures with a tile between them: the shelf with its canvas, the seller's tile, the counter. `m.stall(goods, x, y, back, along)` in `tools/maplib.py`
+  places both, a lantern and `see_through` on the counter (its posts are higher than 1.9 m and would block the seller's sight), keeps the seller's and the customers' tiles free and returns
+  `{"sell": [...], "front": [...]}` for the day table. `along="x"` faces +y, `"y"` faces +x; a counter that faces away from the camera does not exist. Goods: `veg fish eel cloth junk rope
+  brolly sausage tins lamps herbs tinker bread guns empty`, canvas `red blue green rust` (`tools/art_market.py`; Halden's own in `tools/art_halden_market.py`). `Sites._stall` does the same in generated towns.
+- **Day table** (`data/daily.json`): `[hour, "sell", x, y, face, [[x, y], ...]]` with further places behind the same counter, `[hour, "browse", [[x, y, face], ...]]` from stall to stall. The validator
+  wants a counter of `data/stalls.json` in front of every `sell` tile. Whoever has a shop, keeps to one place and has no entry is treated as a seller too.
+- **`data/stalls.json`** says where the board of a counter begins and ends, measured from the edge of its footprint towards the seller, what is taken up in the hand, and what is called out to passers-by
+  (by actor, by map, or `""`). A counter that is not in it is only a piece of furniture.
+- **`scripts/world/ext/trade.gd`**: leans, sorts, wipes, crosses the arms, goes to the other end of the stall, waves to whoever walks by, turns to the player within 3.4 m, hands something over to a customer.
+  A seller steps right up to the board (`counter_of(...)["step"]`): along x the rows of hexes lie a quarter of a metre off the middle of a tile.
+- **Gestures** are a further sheet `<sprite>_s` (`tools/art_tripo_chars.py --stall --sheet s`), `Actor.gesture(id, edge, front, held)`. A figure without it stands as before.
+- **Hands on a counter.** The seller is drawn behind the counter, so the hands would vanish under the board. `Actor._over_show` draws the figure once more on top, and `shaders/over.gdshader` keeps
+  only what lies beyond the edge of the board, by the depth sheet.
+- **Roofs over a counter.** A zone may have `"peek": [x, y, w, h]`: a place outside from which one looks in. The roof or shell opens there too (the porch counter of the roadhouse's shop).
+- A sprite that is only a further sheet (`"first"` in the manifest) is no figure: the validator refuses actors that use one.
+- `tests/shot.gd`: `--ges="<actor>:<gesture>[:<column>[:<hand model>]]"` freezes a movement. `t_trade` tests one stall through and then every `sell` entry of every town.
+- `maplib` has 26 letters for floors. A map that needs more leaves out the common ones nobody walks on there (`Map._letters`).

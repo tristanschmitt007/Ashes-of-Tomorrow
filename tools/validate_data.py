@@ -610,7 +610,9 @@ def check_assets(db, exprs):
         f = sfile("actors", a)
         sp = d.get("sprite")
         if sp is not None:
-            if sp in chars:
+            if sp in chars and D(chars[sp]).get("first"):
+                err("assets", f, a, "sprite '%s' is a further sheet of somebody (movements only), not a figure" % sp)
+            elif sp in chars:
                 ext = ".png" if os.path.isfile(os.path.join(ROOT, "assets/chars", str(sp) + ".png")) else ".webp"      # high resolution sheets are WebP
                 if not os.path.isfile(os.path.join(ROOT, "assets/chars", str(sp) + ext)):
                     err("assets", f, a, "sprite '%s' is in the manifest but assets/chars/%s.png (or .webp) is missing" % (sp, sp))
@@ -1462,7 +1464,8 @@ def check_daily(db, exprs):
     f = "data/daily.json"
     days, ok = parse_json(os.path.join(ROOT, f))
     man = manifest("props")
-    need = {"post": 0, "stand": 2, "stroll": 2, "seat": 2, "fire": 2, "sleep": 2, "lie": 2, "work": 2, "guard": 1, "inside": 4}
+    need = {"post": 0, "stand": 2, "stroll": 2, "seat": 2, "fire": 2, "sleep": 2, "lie": 2, "work": 2, "guard": 1, "inside": 4, "sell": 3, "browse": 1}
+    counters = tuple(D(parse_json(os.path.join(ROOT, "data/stalls.json"))[0]).get("counters", {}))
     ids = {}
     for mid, people in D(days).items():
         m = db.maps.get(mid)
@@ -1497,7 +1500,7 @@ def check_daily(db, exprs):
                     if not (0 <= e[0] < 24) or e[0] <= last:
                         err("daily", f, who, "the hours must rise from 0 to 24: %s" % json.dumps(e))
                     last = e[0]
-                    for q in ([] if e[1] == "post" else e[2] if e[1] == "guard" else [e[2:4]]):
+                    for q in ([] if e[1] == "post" else e[2] if e[1] in ("guard", "browse") else [e[2:4]] + list(A(e[5]) if e[1] == "sell" and len(e) > 5 else [])):
                         x, y = int(q[0]), int(q[1])
                         if not (0 <= x < w and 0 <= y < h):
                             err("daily", f, who, "%s is outside the map" % json.dumps(e))
@@ -1510,8 +1513,12 @@ def check_daily(db, exprs):
                             err("daily", f, who, "%s: no campfire there" % json.dumps(e))
                         elif e[1] == "sleep" and not near and not any(k.startswith(("bed", "bunk")) for k in here):
                             err("daily", f, who, "%s: no bed and no campfire there (%s)" % (json.dumps(e), ", ".join(here) or "nothing"))
-                        elif e[1] in ("stand", "work", "guard", "stroll", "lie", "inside") and (wall[y][x] or terr[y][x] or (x, y) in pb):
+                        elif e[1] in ("stand", "work", "guard", "stroll", "lie", "inside", "sell", "browse") and (wall[y][x] or terr[y][x] or (x, y) in pb):
                             err("daily", f, who, "%s: that tile is blocked by %s" % (json.dumps(e), pb.get((x, y), "a wall or water")))
+                        elif e[1] == "sell":
+                            dx, dy = ((1, 0), (1, 1), (0, 1), (-1, 1), (-1, 0), (-1, -1), (0, -1), (1, -1))[int(e[4]) % 8]
+                            if not any(k.startswith(counters) for n in (1, 2) for k in at.get((x + dx * n, y + dy * n), [])):
+                                err("daily", f, who, "%s: no counter of data/stalls.json in front of %d, %d" % (json.dumps(e), x, y))
     f = "data/smalltalk.json"
     talks, ok = parse_json(os.path.join(ROOT, f))
     kinds = {"any", "folk", "raider", "soldier", "trader", "pilgrim", "scholar"} | set(db.actors) | {str(D(a).get("team", "")) for a in db.actors.values()}

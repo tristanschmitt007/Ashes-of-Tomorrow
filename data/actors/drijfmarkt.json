@@ -1354,5 +1354,259 @@
    "It isn't moving. *You're* moving."
   ],
   "faction": "heron_folk"
+ },
+ "dm_aagje": {
+  "name": "Aagje Vlot",
+  "sprite": "tp_villager_f",
+  "tint": "#98ac88",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 45,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "dm_aagje",
+  "desc": "Her garden floats. It's the green raft with the cabbages, and when the town moves house it is towed behind like a dog.",
+  "barks": [
+   "Cabbage! Grown on water, and it tastes of it!",
+   "Don't squeeze the white ones. You wouldn't like it either.",
+   "The carrots are short because the raft is thin."
+  ],
+  "barter": {
+   "stock": "dm_aagje_stock",
+   "money": [
+    50,
+    110
+   ],
+   "markup": 1.1,
+   "buys": [
+    "food",
+    "misc"
+   ],
+   "restock_days": 3
+  },
+  "faction": "heron_folk"
+ },
+ "dm_joop": {
+  "name": "Joop Baars",
+  "sprite": "tp_villager_m",
+  "tint": "#8c9ca8",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 45,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "dm_joop",
+  "desc": "He sells everything with fins that isn't an eel, and stands so that he can see Geertje Mol's stall without looking at it.",
+  "barks": [
+   "Fish! With *bones* in it, like a fish should have!",
+   "No eel. I've got my pride.",
+   "Perch. Bream. And one that I've never seen before, half price."
+  ],
+  "barter": {
+   "stock": "dm_joop_stock",
+   "money": [
+    50,
+    110
+   ],
+   "markup": 1.1,
+   "buys": [
+    "food"
+   ],
+   "restock_days": 3
+  },
+  "faction": "heron_folk"
+ },
+ "dm_neeltje": {
+  "name": "Neeltje Kabel",
+  "sprite": "tp_villager_f",
+  "tint": "#a890a0",
+  "portrait": "f_old",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 45,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "dm_neeltje",
+  "desc": "She knits without looking, and looks at you instead. Every boat has its own pattern, and she carries all two hundred in her head.",
+  "barks": [
+   "Arms up. You're a forty-eight.",
+   "That's the Zeven Broers, that one. You can't wear that one.",
+   "Wool! It's warm when it's wet, and it will be wet!"
+  ],
+  "barter": {
+   "stock": "dm_neeltje_stock",
+   "money": [
+    50,
+    110
+   ],
+   "markup": 1.1,
+   "buys": [
+    "material",
+    "armor",
+    "misc"
+   ],
+   "restock_days": 3
+  },
+  "faction": "heron_folk"
+ },
+ "dm_kees": {
+  "name": "Kees Drab",
+  "sprite": "tp_villager_m",
+  "tint": "#a49478",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 45,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "dm_kees",
+  "desc": "Everything on his board has been under water, and so, by the look of it, has he. He fishes with a magnet.",
+  "barks": [
+   "Found it, dried it, no idea what it is!",
+   "Don't shake that one.",
+   "There's a whole village down there. Nobody's claimed it."
+  ],
+  "barter": {
+   "stock": "dm_kees_stock",
+   "money": [
+    40,
+    90
+   ],
+   "markup": 1.0,
+   "buys": [
+    "misc",
+    "material"
+   ],
+   "restock_days": 3
+  },
+  "faction": "heron_folk"
+ },
+ "dm_hanne": {
+  "name": "Hanne Kruim",
+  "sprite": "tp_villager_f",
+  "tint": "#c0ac84",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 45,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "dm_hanne",
+  "desc": "She bakes at three in the morning, and by eight she has the look of somebody for whom it is evening.",
+  "barks": [
+   "Bread! Reed bread, rusks, and yesterday's for the ducks!",
+   "It isn't burnt. It's *dark*.",
+   "Wake me if somebody buys something."
+  ],
+  "barter": {
+   "stock": "dm_hanne_stock",
+   "money": [
+    40,
+    80
+   ],
+   "markup": 1.0,
+   "buys": [
+    "food"
+   ],
+   "restock_days": 3
+  },
+  "faction": "heron_folk"
  }
 }

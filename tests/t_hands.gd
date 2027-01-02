@@ -118,7 +118,7 @@ func _test_data() -> void:
 	for sid in tracks:
 		if int(tracks[sid].get("st", 4)) != 6: continue
 		deep += 1
-		for suf in ["", "_x", "_y", "_z", "_w"]:
+		for suf in ["", "_x", "_y", "_z", "_w", "_s"]:
 			if not DB.manifests["chars"].has(sid + suf): continue
 			var ct := DB.tex("chars/%s%s.png" % [sid, suf])
 			var dt := DB.tex("chars/%s%s_d.png" % [sid, suf])

@@ -13,7 +13,7 @@
  "dark": 5,
  "spawn_face": 6,
  "first_enter": ["show_text('Welcome aboard', 'The carpet has been beaten. The brass has been polished. There are twelve tables in the saloon with a cloth on each, and on each of the cloths are four cups, upside down, so that no dust gets in.\\n\\nYou have sand in your boots, and you are suddenly very much aware of it.\\n\\nA clock is ticking. It is the only thing in Wrackhafen that is in a hurry.')"],
- "floor_key": {"a": "dirt", "b": "grass_dry", "c": "mud", "d": "ash", "e": "sand", "f": "rubble", "g": "rock", "h": "gravel", "i": "asphalt", "j": "concrete", "k": "concrete_cracked", "l": "tiles_clinic", "m": "tiles_dark", "n": "metal_plate", "o": "metal_grate", "p": "wood_planks", "q": "carpet_red", "r": "cobble", "s": "water", "t": "toxic"},
+ "floor_key": {"a": "dirt", "b": "grass_dry", "c": "mud", "d": "ash", "e": "sand", "f": "rubble", "g": "rock", "h": "gravel", "i": "asphalt", "j": "concrete", "k": "concrete_cracked", "l": "tiles_clinic", "m": "tiles_dark", "n": "metal_plate", "o": "metal_grate", "p": "wood_planks", "q": "carpet_red", "r": "cobble", "s": "water", "t": "toxic", "u": "deck_steel"},
  "floor": [
   "                                                                        ",
   "                                                                        ",
@@ -38,7 +38,7 @@
   "                                                                        ",
   "                                                                        "
  ],
- "wall_key": {"C": "concrete", "B": "brick", "S": "scrap", "P": "plaster", "K": "bunker", "W": "wood", "R": "rock"},
+ "wall_key": {"C": "concrete", "B": "brick", "S": "scrap", "P": "plaster", "K": "bunker", "W": "wood", "R": "rock", "H": "hull", "D": "hulldry"},
  "walls": [
   "........................................................................",
   "........................................................................",

@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import maplib
 from maplib import Map, KIT
 for f in ("sand_wet", "swamp_mud", "grass_lush", "moss", "salt_flat"):
-    if f not in maplib.FLOORS and len(maplib.FLOORS) < 26: maplib.FLOORS.append(f)
+    if f not in maplib.FLOORS: maplib.FLOORS.append(f)
 
 W, H = 290, 280
 def say(t, kind="info"): return "say('%s', '%s')" % (t.replace("'", "\\'"), kind)
@@ -179,8 +179,11 @@ for x, y in ((56, 85), (77, 92), (100, 85), (125, 85), (142, 85), (154, 92), (17
 # the square: the screw of the Saint Elmo, the market, the board with the jobs
 put("wh_screw", 126, 94, id="wh_screw", name="The screw of the Saint Elmo", desc="Bronze, four blades, and one of them is short. They burn a candle here for everybody who did not come in with the tide. The names go round the plinth. There is room for more; they measured.", light=dict(color="#ffb060", r=5, e=.7, flicker=.3, z=.5))
 put("bench", 126, 98, name="Bench", desc="A thwart, and the two people who used to row on it have been rubbed into the wood."); put("bench", 130, 94, 1, name="Bench", lint=False); put("notice_board", 130, 84, id="wh_jobs", name="Notice board", use="window('jobs')", desc="WANTED. FOUND. FOUND. FOUND. Nobody in this town has ever put up a LOST.")
-put("wh_stall_fish", 142, 92, id="wh_fishstall", name="Fish stall", desc="Plaice, cod, and something that is sold by the eye."); put("barrel", 145, 93, name="Live eels"); put("crate", 141, 95, name="Ice", desc="Sawdust, mostly.")
-put("wh_stall_junk", 146, 97, name="Stall of found things", desc="One left shoe of every size."); put("market_stall", 142, 100, name="Rope and tar", desc="By the fathom. She measures it with her own arms, so go to the tall sister."); put("market_stall_b", 146, 101, name="Umbrellas", desc="Nine hundred, less the ones in the street."); put("crate", 145, 101); put("handcart", 142, 97, name="Handcart")
+# the market: two stalls along the planks, two along the side, and room between them to walk about in
+STALLS = {"wh_geske": m.stall("fish", 141, 91, "blue", name="Fish stall", desc="Plaice, cod, and something that is sold by the eye."), "wh_fokke": m.stall("junk", 145, 91, "rust", name="Stall of found things", desc="One left shoe of every size."),
+          "wh_trine": m.stall("rope", 139, 96, "green", "y", name="Rope and tar", desc="By the fathom. She measures it with her own arms, so go to the tall sister."), "wh_tine": m.stall("brolly", 139, 100, "red", "y", name="Umbrellas", desc="Nine hundred, less the ones in the street.")}
+FRONTS = [q for v in STALLS.values() for q in v["front"][::2]]
+put("barrel", 144, 92, name="Live eels"); put("crate", 140, 92, name="Ice", desc="Sawdust, mostly."); put("crate", 139, 104); put("handcart", 148, 97, name="Handcart")
 put("water_pump", 125, 101, id="wh_pump", name="Pump", desc="Sweet water, by some miracle and sixty metres of pipe."); put("barrel", 127, 101, name="Rain water"); put("wh_hook", 125, 104, name="The old anchor", desc="Nobody can say which ship. It was here first. They built the town round it, in a way.")
 for x, y in ((143, 94), (147, 99), (140, 98)): m.prop("overgrowth_leaves", x, y, flat=True, solid=False) if False else None
 
@@ -382,7 +385,8 @@ HK = {id: kid for kid, _, _, id, _ in HOUSES}
 SAIL = {"if": "quest('wh_salvage') != 100"}
 A("wh_silke", *front("wh_h2"), 2); A("wh_fiete", 96, 84, 4); A("wh_gerrit", *m.size("wh_bollard") and (133, 171), 2); A("wh_alma", 125, 171, 2)
 A("wh_wiebke", *P("wh_loft", 4, 3), 4, **SAIL); A("wh_jorin", *P("wh_smoke", 5, 8), 4, **SAIL); A("wh_hein", *P("wh_smoke", 5, 5), 2)
-A("wh_onno", 149, 152, 2); A("wh_meta", *P("wh_inn", 5, 2), 2); A("wh_pieter", *P("wh_chandler", 6, 3), 2); A("wh_beeke", *P("wh_doctor", 6, 2), 2); A("wh_geske", 143, 91, 2); A("wh_ruud", 69, 169, 6); A("wh_ulfert", 250, 76, 0)
+A("wh_onno", 149, 152, 2); A("wh_meta", *P("wh_inn", 5, 2), 2); A("wh_pieter", *P("wh_chandler", 6, 3), 2); A("wh_beeke", *P("wh_doctor", 6, 2), 2); A("wh_ruud", 69, 169, 6); A("wh_ulfert", 250, 76, 0)
+for k, v in STALLS.items(): A(k, *v["sell"][:2], v["sell"][2])
 A("wh_watch1", 143, 61, 6); A("wh_watch2", 145, 153, 2); A("wh_watch3", 128, 90, 2)
 for i, (x, y) in enumerate(((120, 88), (141, 103), (102, 91), (170, 93), (74, 154), (84, 152), (180, 120), (130, 100)), 1): A("wh_folk%d" % i, x, y, 2, wander=3)
 A("wh_kid1", 128, 104, 1, wander=5); A("wh_kid2", 130, 105, 3, wander=5)
@@ -402,14 +406,16 @@ DAYS = {"wh_silke": [[5.5, "post"], [12, "seat", *s_("wh_h2", 0)], [13, "post"],
         "wh_jorin": [[2.6, "sleep", *b_("wh_h6", 1)], [7.5, "post"], [18, "seat", *s_("wh_h6", 0)], [19.6, "post"], [22.6, "inside", 127, 195, 127, 190]], "wh_hein": [[6, "post"], [21, "seat", *s_("wh_inn", 0)], [23.5, "sleep", *b_("wh_h7", 0)]],
         "wh_onno": [[5, "post"], [10, "guard", [[151, 160, 2], [152, 190, 2], [152, 222, 2], [150, 234, 2], [152, 190, 6]]], [13, "post"], [20, "seat", *s_("wh_h8", 0)], [22, "sleep", *b_("wh_h8", 0)]],
         "wh_meta": [[7, "post"], [0.5, "sleep", *b_("wh_inn", 2)]][::-1], "wh_pieter": [[7, "post"], [19.5, "seat", *s_("wh_h5", 0)], [22, "sleep", *b_("wh_h5", 0)]], "wh_beeke": [[7, "post"], [20, "seat", *s_("wh_inn", 3)], [22, "post"], [23.2, "sleep", *P("wh_doctor", 4, 1)]],
-        "wh_geske": [[6, "post"], [19, "seat", *s_("wh_h8", 1)], [21.5, "sleep", *b_("wh_h8", 1)]], "wh_ruud": [[6, "seat", 67, 169], [8, "post"], [19, "seat", *s_("wh_inn", 6)], [22.5, "sleep", *b_("wh_h4", 0)]],
+        "wh_geske": [[6, "sell", *STALLS["wh_geske"]["sell"]], [19, "seat", *s_("wh_h8", 1)], [21.5, "sleep", *b_("wh_h8", 1)]], "wh_ruud": [[6, "seat", 67, 169], [8, "post"], [19, "seat", *s_("wh_inn", 6)], [22.5, "sleep", *b_("wh_h4", 0)]],
         "wh_ulfert": [[6, "post"], [12, "seat", 242, 77], [13.5, "post"], [17, "stroll", 244, 66, 6], [20, "seat", *s_("wh_inn", 7)], [22, "inside", 232, 78, 232, 74]],
         "wh_watch1": [[6, "post"], [18, "seat", *s_("wh_h3", 0)], [21, "sleep", *b_("wh_h3", 0)]], "wh_watch2": [[2, "sleep", *b_("wh_h3", 1)], [9, "guard", [[150, 152], [137, 120], [137, 90], [170, 88], [215, 88], [190, 110], [145, 120]]]],
         "wh_watch3": [[6, "sleep", *b_("wh_h3", 2)], [13, "post"], [18, "stand", 143, 61, 6]]}
 FB = [("wh_h7", 1), ("wh_h7", 2), ("wh_h5", 1), ("wh_h5", 2), ("wh_h4", 1), ("wh_h4", 2), ("wh_h8", 2), ("wh_h4", 3)]; PUB = [1, 2, 4, 5, 8, 9]
 for i, (h, n) in enumerate(FB, 1):
-    e = .07 * i; DAYS["wh_folk%d" % i] = [[round(6.3 + e, 2), "post"], [round(12 + e, 2), "stroll", (137, 128, 144, 120)[i % 4], (96, 88, 100, 90)[i % 4], 5], [round(14 + e, 2), "post"], [round(18.5 + e, 2), "seat", *s_("wh_inn", PUB[i % 6])] if i % 4 != 3 else [round(18.5 + e, 2), "seat", 144, 113], [round(21.3 + 2 * e, 2), "sleep", *b_(h, n)]]
+    e = .07 * i; DAYS["wh_folk%d" % i] = [[round(6.3 + e, 2), "post"], [round((12, 11, 9, 12)[i % 4] + e, 2), "browse", FRONTS[i % 8:] + FRONTS[:i % 8]] if i % 4 < 3 else [round(12 + e, 2), "stroll", 120, 90, 5], [round(14 + e, 2), "post"], [round(18.5 + e, 2), "seat", *s_("wh_inn", PUB[i % 6])] if i % 4 != 3 else [round(18.5 + e, 2), "seat", 144, 113], [round(21.3 + 2 * e, 2), "sleep", *b_(h, n)]]
 for i, k in enumerate(("wh_kid1", "wh_kid2")): DAYS[k] = [[7.5, "post"], [13, "stroll", 150, 158 - 4 * i, 5], [16, "stroll", 132 + 4 * i, 92, 6], [20.2, "inside", *front("wh_h5" if i else "wh_h7", 1), *P("wh_h5" if i else "wh_h7", 2, 2)]]
+for i, (k, h, seat) in enumerate((("wh_fokke", 9, 10), ("wh_trine", 7.5, 11), ("wh_tine", 8, 3))):      # the other three: the counter, a seat in the inn, and a mattress
+    DAYS[k] = [[h, "sell", *STALLS[k]["sell"]], [18 + .2 * i, "stroll", 150 - 12 * i, 100 - 6 * i, 4], [21.5 + .2 * i, "inside", *front("wh_h%d" % (4 + i), 1), *P("wh_h%d" % (4 + i), 2, 2)]]
 DAYS["wh_meta"] = [[1, "sleep", *b_("wh_inn", 2)], [7, "post"]]
 # the man who goes out to the Platform Nordstern, his boat, and the bench of a woman who may come back with him
 m.prop("dm_row_b_x", 231, 127, name="The Trude", desc="Nine metres of boat, and four of them are patches. An engine off a lawnmower, a lamp on the stern that isn't lit, and a parcel in newspaper under the thwart.", id="wh_trude", float=.22)

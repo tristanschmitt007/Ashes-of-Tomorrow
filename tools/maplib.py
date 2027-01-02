@@ -142,6 +142,16 @@ class Map:
     def seats(self, *at, prop="chair", **kw):
         """Chairs where somebody sits: seats((x, y), ...). They turn to the table or desk beside them by themselves (scripts/systems/facing.gd)."""
         for x, y in at: self.prop(prop, x, y, **dict(dict(solid=False), **kw))
+    def stall(self, goods, x, y, back="red", along="x", name="Stall", desc="", lamp=True, **kw):
+        """A market stall (tools/art_market.py), 3 tiles wide and 3 deep: shelf and canvas behind, a tile for whoever sells, the counter in front.
+        along="x": it faces +y (x, y = the back left corner), "y": it faces +x. Returns what a day entry wants: {"sell": [x, y, face, [[x, y], ...]]
+        for the seller, "front": [[x, y, face], ...] for those who look at the goods (data/daily.json: "sell", "browse")."""
+        q = (lambda a, b: (x + a, y + b)) if along == "x" else (lambda a, b: (x + b, y + a))
+        self.prop("mk_back_%s_%s" % (back, along), x, y, name=name, desc=desc, lint=False, **{k: v for k, v in kw.items() if k == "if"}); self.prop("mk_%s_%s" % (goods, along), *q(0, 2), name=name, desc=desc, lint=False, see_through=True, lit={}, **kw)
+        if lamp: self.light(*q(1, 1), "#ffc888", 4, .7, .04, 1.9)
+        self.keep.update(q(a, b) for a in range(3) for b in (1, 3))
+        f = 2 if along == "x" else 0
+        return {"sell": [*q(1, 1), f, [list(q(0, 1)), list(q(2, 1))]], "front": [[*q(a, 3), (f + 4) % 8] for a in range(3)]}
     def light(self, x, y, color="#ffc070", r=5, e=1.0, flicker=0.0, z=1.5, always=False, **kw):
         return self._add(dict(x=x, y=y, solid=False, light=dict(color=color, r=r, e=e, flicker=flicker, z=z, always=always), **kw))
     def container(self, prop, x, y, items=None, loot=None, r=0, **kw):
@@ -277,8 +287,14 @@ class Map:
         ids = [p["id"] for p in self.props]
         if len(ids) != len(set(ids)): print("  ! duplicate prop ids"); ok = False
         return ok
+    def _letters(self):
+        """The letter of every floor. There are 26: a floor nobody walks on here makes room, the last of the common ones first."""
+        fs = list(FLOORS)
+        for f in FLOORS[20::-1]:
+            if len(fs) > 26 and not any(f in row for row in self.fl): fs.remove(f)
+        return {f: "abcdefghijklmnopqrstuvwxyz"[i] for i, f in enumerate(fs[:26])}
     def _dict(self):
-        fk = {f: "abcdefghijklmnopqrstuvwxyz"[i] for i, f in enumerate(FLOORS)}; wk = {m: "CBSPKWRHD"[i] for i, m in enumerate(WALLS)}
+        fk = self._letters(); wk = {m: "CBSPKWRHD"[i] for i, m in enumerate(WALLS)}
         d = dict(id=self.id, w=self.w, h=self.h, outdoor=self.meta.get("outdoor", True), floor_key={v: k for k, v in fk.items()}, wall_key={v: k for k, v in wk.items()},
                  floor=["".join(fk.get(f, " ") if f else " " for f in row) for row in self.fl], walls=["".join(wk[m] if m else "." for m in row) for row in self.wl],
                  zones=self.zones, props=self.props, blocks=self.meta.get("blocks", []))
@@ -325,8 +341,7 @@ class Map:
         for p in self.props: p.pop("_sc", None)
         self._stable_ids()
         fk = {}; rows = []
-        letters = "abcdefghijklmnopqrstuvwxyz"
-        for f in FLOORS: fk[f] = letters[FLOORS.index(f)]
+        fk = self._letters()
         for row in self.fl:
             for f in row:
                 if f and f not in fk: raise SystemExit("unknown floor " + f)

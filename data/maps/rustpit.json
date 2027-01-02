@@ -164,7 +164,6 @@
   {"prop": "barrel", "x": 25, "y": 37, "id": "p29"},
   {"prop": "barrel", "x": 36, "y": 37, "id": "p30"},
   {"prop": "sack_pile", "x": 29, "y": 41, "id": "p31"},
-  {"prop": "market_stall", "x": 22, "y": 35, "name": "Elster's counter", "desc": "A car bonnet on two oil drums. Everything on it used to belong to somebody else.", "id": "p32"},
   {"x": 36, "y": 15, "door": {"type": "metal", "open": false}, "name": "Shack door", "id": "p33"},
   {"prop": "desk", "x": 34, "y": 12, "name": "Desk", "desc": "Ledgers. Krall keeps books: who owes, who paid, who is in the ground.", "id": "p34"},
   {"prop": "bed", "x": 37, "y": 12, "id": "p35"},
@@ -441,7 +440,10 @@
   {"prop": "bush_dry", "x": 22, "y": 53, "r": 1, "solid": false, "id": "p310"},
   {"prop": "grass_tuft", "x": 49, "y": 25, "r": 1, "solid": false, "id": "p311"},
   {"prop": "grass_tuft", "x": 36, "y": 53, "r": 1, "solid": false, "id": "p312"},
-  {"prop": "chair", "x": 34, "y": 13, "solid": false, "id": "p313"}
+  {"prop": "chair", "x": 34, "y": 13, "solid": false, "id": "p313"},
+  {"prop": "mk_back_rust_x", "x": 22, "y": 34, "name": "Elster's counter", "desc": "A car bonnet on two oil drums. Everything on it used to belong to somebody else.", "lint": false, "id": "p314"},
+  {"prop": "mk_guns_x", "x": 22, "y": 36, "name": "Elster's counter", "desc": "A car bonnet on two oil drums. Everything on it used to belong to somebody else.", "lint": false, "see_through": true, "lit": {}, "id": "p315"},
+  {"x": 23, "y": 35, "solid": false, "light": {"color": "#ffc888", "r": 4, "e": 0.7, "flicker": 0.04, "z": 1.9, "always": false}, "id": "p316"}
  ],
  "actors": [
   {"tpl": "raider_bruiser", "x": 50, "y": 25, "id": "rp_schrott", "name": "Schrott", "team": "rustpit", "face": 0, "dialogue": "rp_gate"},
@@ -451,7 +453,7 @@
   {"tpl": "raider_scav", "x": 29, "y": 37, "id": "rp_scav1", "team": "rustpit", "wander": 2},
   {"tpl": "raider_scav", "x": 33, "y": 37, "id": "rp_scav2", "team": "rustpit", "wander": 2},
   {"tpl": "raider_scav", "x": 31, "y": 40, "id": "rp_scav3", "team": "rustpit", "wander": 2},
-  {"tpl": "rp_elster", "x": 24, "y": 36, "id": "rp_elster", "team": "rustpit", "face": 1, "dialogue": "rp_elster"},
+  {"tpl": "rp_elster", "x": 23, "y": 35, "id": "rp_elster", "team": "rustpit", "face": 2, "dialogue": "rp_elster"},
   {"tpl": "raider_boss", "x": 36, "y": 13, "id": "rp_krall", "name": "Krall", "team": "rustpit", "face": 2, "dialogue": "rp_krall", "on_death": ["set_flag('rp_krall_dead')", "quest_advance('rp_q_leverage', 90)"]},
   {"tpl": "raider_bruiser", "x": 38, "y": 17, "id": "rp_ox", "name": "Ox", "team": "rustpit", "face": 2},
   {"tpl": "rp_ilse", "x": 43, "y": 19, "id": "rp_ilse", "face": 2, "dialogue": "rp_ilse", "on_death": ["set_flag('rp_ilse_dead')", "karma_add(-15)", "quest_advance('rp_q_cage', 90)"]},

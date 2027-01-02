@@ -67,8 +67,8 @@ m.container("fridge", 35, 38, items=[["vodka", [1, 2]], ["meat_dried", [1, 3]]],
 m.prop("barrel", 25, 37); m.prop("barrel", 36, 37); m.prop("sack_pile", 29, 41)
 m.actor("raider_scav", 29, 37, id="rp_scav1", team=TEAM, wander=2); m.actor("raider_scav", 33, 37, id="rp_scav2", team=TEAM, wander=2)
 m.actor("raider_scav", 31, 40, id="rp_scav3", team=TEAM, wander=2)
-m.prop("market_stall", 22, 35, name="Elster's counter", desc="A car bonnet on two oil drums. Everything on it used to belong to somebody else.")
-m.actor("rp_elster", 24, 36, id="rp_elster", team=TEAM, face=1, dialogue="rp_elster")
+m.stall("guns", 22, 34, "rust", name="Elster's counter", desc="A car bonnet on two oil drums. Everything on it used to belong to somebody else.")
+m.actor("rp_elster", 23, 35, id="rp_elster", team=TEAM, face=2, dialogue="rp_elster")
 # ---------------------------------------------------------------- boss shack
 m.building("rp_shack", 33, 11, 7, 5, mat="scrap", floor="wood_planks", roof="gable_rust", name="Krall's shack",
            doors=[(36, 15, "metal", {"name": "Shack door"})], enter=["say('The shack smells of gun oil and boiled coffee substitute.')"])

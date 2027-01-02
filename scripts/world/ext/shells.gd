@@ -31,7 +31,7 @@ func attach(m) -> void:
 		var id := String(zd.get("roof", ""))
 		var d: Dictionary = Buildings.shell(id)
 		if z["roof"] == null or d.is_empty(): continue
-		var s := {"id": id, "zid": String(zd.get("id", "")), "node": z["roof"], "pos": Vector2i(int(zd["x"]), int(zd["y"])), "tiles": {}, "walls": [], "pids": [], "open": false, "a": 1.0}
+		var s := {"id": id, "zid": String(zd.get("id", "")), "node": z["roof"], "pos": Vector2i(int(zd["x"]), int(zd["y"])), "tiles": {}, "walls": [], "pids": [], "open": false, "a": 1.0, "peek": zd.get("peek", [])}
 		z["roof"] = null                                  # from here on the engine no longer fades it
 		var plan: Array = d["plan"]
 		for y in plan.size():
@@ -103,7 +103,9 @@ func _rekey(node: CanvasItem, d: Dictionary, me: Dictionary) -> void:
 func _wants_open(s: Dictionary) -> bool:
 	if map.player == null: return false
 	var c := String(s["tiles"].get(map.player.hex, "."))
-	return c != "."
+	if c != ".": return true
+	var k: Array = s["peek"]                          # "peek": [x, y, w, h] of the zone: the yard before a counter, from where one looks in
+	return k.size() == 4 and Rect2i(int(k[0]), int(k[1]), int(k[2]), int(k[3])).has_point(map.player.hex)
 
 func _show(s: Dictionary, on: bool) -> void:
 	for w in s["walls"]:

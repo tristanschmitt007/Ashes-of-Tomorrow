@@ -58,7 +58,7 @@
  },
  "sh_comber": {
   "name": "Beachcomber",
-  "sprite": "tp_villager_m_y",
+  "sprite": "tp_villager_m",
   "tint": "#a89a84",
   "portrait": "m_old",
   "level": 3,
@@ -111,7 +111,7 @@
  },
  "sh_hermit": {
   "name": "Somebody",
-  "sprite": "tp_villager_f_y",
+  "sprite": "tp_villager_f",
   "tint": "#a0988c",
   "portrait": "f_old",
   "level": 3,
@@ -236,7 +236,7 @@
  },
  "bw_edda": {
   "name": "Captain Edda Vane",
-  "sprite": "tp_villager_f_z",
+  "sprite": "tp_villager_f",
   "tint": "#8c98a4",
   "portrait": "f_old",
   "level": 6,
@@ -280,7 +280,7 @@
  },
  "bw_farr": {
   "name": "Isko Farr",
-  "sprite": "tp_villager_m_z",
+  "sprite": "tp_villager_m",
   "tint": "#98948a",
   "portrait": "m_old",
   "level": 5,

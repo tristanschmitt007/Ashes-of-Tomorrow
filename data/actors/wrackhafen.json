@@ -1621,5 +1621,402 @@
    "add_num('wh_lurkers_dead', 1)",
    "only(num('wh_lurkers_dead') >= 3 and quest('wh_lurkers') == 10, \"quest_set('wh_lurkers', 20)\")"
   ]
+ },
+ "wh_fokke": {
+  "name": "Fokke Poll",
+  "sprite": "tp_villager_m",
+  "tint": "#a49c84",
+  "portrait": "m_old",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 45,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wh_fokke",
+  "desc": "He walks along the tide line at four in the morning and sells at nine what the sea has put there. He won't sell you anything that has a name in it.",
+  "barks": [
+   "Found it, found it, found it. That one I was given.",
+   "Left shoes! Somebody must have only *that* leg!",
+   "No names. What's got a name in it goes back to the pastor."
+  ],
+  "barter": {
+   "stock": "wh_fokke_stock",
+   "money": [
+    50,
+    100
+   ],
+   "markup": 1.0,
+   "buys": [
+    "misc",
+    "material"
+   ],
+   "restock_days": 3
+  }
+ },
+ "wh_trine": {
+  "name": "Trine Bruhn",
+  "sprite": "tp_villager_f",
+  "tint": "#9c9480",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 45,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wh_trine",
+  "desc": "The tall one of the Bruhn sisters. A fathom of her rope is a fathom and a hand, because she measures it with her own arms.",
+  "barks": [
+   "By the fathom! Stand back, I've got long arms!",
+   "Tar's in the bucket. So was my sleeve.",
+   "My sister's the short one. She'll say I'm the tall one."
+  ],
+  "barter": {
+   "stock": "wh_trine_stock",
+   "money": [
+    50,
+    110
+   ],
+   "markup": 1.1,
+   "buys": [
+    "misc",
+    "material"
+   ],
+   "restock_days": 3
+  }
+ },
+ "wh_tine": {
+  "name": "Tine Bruhn",
+  "sprite": "tp_villager_f",
+  "tint": "#b09c8c",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 45,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wh_tine",
+  "desc": "The short one of the Bruhn sisters. She stands behind her counter on a box, and the box stands on another box.",
+  "barks": [
+   "Umbrellas! It isn't raining *yet*!",
+   "Red, blue, or the one with the ducks!",
+   "Yes, there's a box. Don't look at the box."
+  ],
+  "barter": {
+   "stock": "wh_tine_stock",
+   "money": [
+    40,
+    80
+   ],
+   "markup": 1.0,
+   "buys": [
+    "misc"
+   ],
+   "restock_days": 3
+  }
+ },
+ "wh_hauke": {
+  "name": "Hauke Brandt",
+  "sprite": "tp_villager_m",
+  "tint": "#a88c78",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 45,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wh_hauke",
+  "desc": "Sausages. He says what's in them if you ask, and he would rather you didn't.",
+  "barks": [
+   "Hot! They're hot, and that's the truth!",
+   "No smoking. That's *steam*.",
+   "Meat? There's meat *in* it."
+  ],
+  "barter": {
+   "stock": "wh_hauke_stock",
+   "money": [
+    40,
+    80
+   ],
+   "markup": 1.1,
+   "buys": [
+    "food"
+   ],
+   "restock_days": 3
+  }
+ },
+ "wh_lene": {
+  "name": "Lene Ott",
+  "sprite": "tp_villager_f",
+  "tint": "#a0a48c",
+  "portrait": "f_old",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 45,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wh_lene",
+  "desc": "Her tins came without labels, eleven hundred of them, and she has been selling them by the sound ever since.",
+  "barks": [
+   "Three tokens, or five with a hint!",
+   "Shake it! Go on! What do you hear?",
+   "No refunds on dog food. It's good dog food."
+  ],
+  "barter": {
+   "stock": "wh_lene_stock",
+   "money": [
+    40,
+    80
+   ],
+   "markup": 0.9,
+   "buys": [
+    "food"
+   ],
+   "restock_days": 3
+  }
+ },
+ "wh_folkert": {
+  "name": "Folkert Siems",
+  "sprite": "tp_villager_m",
+  "tint": "#8c98a0",
+  "portrait": "m_old",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 45,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wh_folkert",
+  "desc": "He sells fish so dry that it rings when he puts it down. He's rather like that himself.",
+  "barks": [
+   "Keeps for nine years. I've tried it after ten.",
+   "Soak it. Then soak it again.",
+   "Mind, that one's sharp."
+  ],
+  "barter": {
+   "stock": "wh_folkert_stock",
+   "money": [
+    40,
+    80
+   ],
+   "markup": 1.1,
+   "buys": [
+    "food"
+   ],
+   "restock_days": 3
+  }
+ },
+ "wh_gesche": {
+  "name": "Gesche Mahn",
+  "sprite": "tp_villager_f",
+  "tint": "#a890a8",
+  "portrait": "f_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 45,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_f",
+   "die": "death_f"
+  },
+  "dialogue": "wh_gesche",
+  "desc": "Coats from the wardrobes of a cruise ship. She has read every ticket in every pocket, and she knows how each evening ended.",
+  "barks": [
+   "Evening wear! It's always evening down here!",
+   "That one went to the opera. It's got *manners*.",
+   "Check the pockets. I have."
+  ],
+  "barter": {
+   "stock": "wh_gesche_stock",
+   "money": [
+    50,
+    110
+   ],
+   "markup": 1.1,
+   "buys": [
+    "armor",
+    "material",
+    "misc"
+   ],
+   "restock_days": 3
+  }
+ },
+ "wh_momke": {
+  "name": "Momke Dahl",
+  "sprite": "tp_villager_m",
+  "tint": "#b0a070",
+  "portrait": "m_villager",
+  "level": 2,
+  "attrs": {
+   "STR": 5,
+   "PER": 5,
+   "END": 5,
+   "CHA": 5,
+   "INT": 5,
+   "AGI": 5,
+   "LCK": 5,
+   "WIL": 5
+  },
+  "skills": {
+   "persuasion": 45,
+   "melee": 20
+  },
+  "team": "neutral",
+  "ai": "civilian",
+  "tags": [
+   "human"
+  ],
+  "sfx": {
+   "hurt": "hurt_m",
+   "die": "death_m"
+  },
+  "dialogue": "wh_momke",
+  "desc": "Lamps, wicks and oil. He goes from one end of the hold to the other at dusk, and behind him it gets light.",
+  "barks": [
+   "Trim it! A long wick's a short evening!",
+   "Oil's gone up. Everything's gone up. That's what oil does.",
+   "If it goes blue, go *out*."
+  ],
+  "barter": {
+   "stock": "wh_momke_stock",
+   "money": [
+    50,
+    110
+   ],
+   "markup": 1.1,
+   "buys": [
+    "misc",
+    "material"
+   ],
+   "restock_days": 3
+  }
  }
 }

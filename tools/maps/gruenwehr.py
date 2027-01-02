@@ -15,7 +15,7 @@ import json
 import maplib
 from maplib import Map
 for f in ("grass_lush", "farmland", "meadow", "moss", "forest_floor", "leaf_litter"):
-    if f not in maplib.FLOORS and len(maplib.FLOORS) < 26: maplib.FLOORS.append(f)
+    if f not in maplib.FLOORS: maplib.FLOORS.append(f)
 
 W, H = 188, 176
 def say(t, kind="info"): return "say('%s', '%s')" % (t.replace("'", "\\'"), kind)
@@ -91,7 +91,7 @@ m.prop("gw_lift", 98, 72, id="gw_lift_down", name="The basket", use=["say('You s
 # ---------------------------------------------------------------- Root Square
 m.prop("gw_oath", 88, 77, id="gw_oath", name="The oath-stone", dialogue="gw_oath", desc="Sixty-one notches and a leaf. The moss has been kept out of the letters with a fingernail.")
 for a, b in ((79, 76), (92, 76), (77, 86), (93, 86), (100, 74), (68, 90), (122, 87), (74, 112), (46, 97), (69, 63), (92, 54), (106, 84)): m.prop("gw_lamp", a, b, name="Foxfire lamp", light=dict(GLOW), desc="A glass with glowing mushrooms in it, hung from a young larch that somebody bent over while it was green.")
-m.prop("market_stall", 90, 84, name="Kuno's stall", desc="Needles, salt, lamp glass, a wind-up tortoise. NOTHING WITH AN ENGINE, says a board. The tortoise has been argued about."); m.prop("crate_large", 93, 84, name="Kuno's stock"); m.prop("handcart", 94, 88, name="Kuno's cart", desc="The wheels are wrapped in felt. They ask that of everybody.")
+KUNO = m.stall("tinker", 89, 84, "green", name="Kuno's stall", desc="Needles, salt, lamp glass, a wind-up tortoise. NOTHING WITH AN ENGINE, says a board. The tortoise has been argued about.", lamp=False); m.prop("crate_large", 92, 84, name="Kuno's stock"); m.prop("handcart", 94, 88, name="Kuno's cart", desc="The wheels are wrapped in felt. They ask that of everybody.")
 m.prop("gw_sign", 82, 86, name="Today's leaves", desc="Leaves on a cord: alder, beech, larch. Everybody who walks by looks at it, and nobody says why.", id="gw_sign", dialogue="gw_sign")
 m.prop("well", 76, 78, name="Spring", desc="So cold that it hurts behind the eyes. It has been filtered by a mountain.")
 for a, b, r in ((76, 87, 0), (90, 81, 1)): m.prop("bench", a, b, r, name="Bench", solid=False, view=True)
@@ -136,6 +136,7 @@ UNDER = ["bush_fern", "bush_fern", "g_fern", "g_fern", "bush_hazel", "bush_bramb
 for r, n in (((0, 0, W, 23), 170), ((0, 23, 25, 110), 110), ((143, 23, 45, 110), 170), ((0, 133, W, 43), 300)): m.scatter(TREES, n, rect=r, floors=["forest_floor", "moss", "leaf_litter", "grass_lush"]); m.scatter(UNDER, int(n * .55), rect=r, floors=["forest_floor", "moss", "leaf_litter", "grass_lush"])
 for r in ((28, 26, 112, 10), (28, 120, 112, 10), (28, 36, 10, 84), (130, 36, 10, 84)): m.scatter(["bush_fern", "g_fern", "w_mushrooms", "bush_hazel", "g_sapling_green", "w_stump_fungus", "tree_fir_young"], 26, rect=r, floors=["moss", "forest_floor", "leaf_litter"])
 m.scatter(["tree_beech", "tree_birch_green", "tree_fir_young", "tree_oak", "tree_apple_red", "tree_apple"], 26, rect=(41, 39, 86, 78), floors=["grass_lush", "meadow", "moss"]); m.scatter(["bush_fern", "g_fern", "bush_hazel", "g_bush_berry_green", "w_mushrooms", "g_bush_round_green", "rk_wald_e", "g_sapling_green"], 70, rect=(41, 39, 86, 78), floors=["grass_lush", "meadow", "moss", "leaf_litter"])
+for p in [p for p in m.props if str(p.get("prop", "")).startswith("tree_") and 90 <= p["x"] <= 99 and 86 <= p["y"] <= 95]: m.props.remove(p)      # nothing grows between the path and Kuno's stall
 
 # ---------------------------------------------------------------- outside: Blasius, the charcoal burner, the pits
 m.prop("tent", 150, 133, name="Blasius's shelter", desc="Bark on poles, a bed of ferns, and a very good view of everybody who doesn't know where they are going."); m.prop("gw_lamp", 144, 142, name="Foxfire lamp", light=dict(GLOW)); m.prop("bench", 149, 142, name="Blasius's bench", solid=False, desc="Worn on the one side. On the other side it is as good as new: nobody sits down next to him for long.")
@@ -160,7 +161,7 @@ def day(id, *rows): DAYS["gw_" + id] = [list(r) for r in rows]
 who("blasius", 148, 140, face=0); day("blasius", [5, "stand", 148, 140, 0], [8, "seat", 149, 142], [10, "stand", 148, 140, 0], [17, "seat", 149, 142], [19, "stand", 148, 140, 0])
 who("maren", 100, 66); day("maren", [5.5, "work", 100, 65], [9, "stand", 89, 80, 6], [10.5, "work", 104, 62], [12, "stroll", 86, 82], [13.5, "work", 96, 65], [17, "stand", 57, 101, 4], [21, "sleep", 47, 94])
 who("notburga", 68, 53); day("notburga", [5, "stroll", 69, 53], [6.5, "stand", 69, 57, 6], [9, "seat", 76, 87], [12, "stand", 68, 53, 2], [17, "stand", 69, 57, 6], [20, "sleep", 59, 42])
-who("kuno", 91, 86, face=2); day("kuno", [7, "stand", 91, 86, 2], [19, "stand", 91, 46, 2], [22, "sleep", 89, 43])
+who("kuno", *KUNO["sell"][:2], face=2); day("kuno", [7, "sell", *KUNO["sell"]], [19, "stand", 91, 46, 2], [22, "sleep", 89, 43])
 who("pirmin", 108, 90); day("pirmin", [6, "work", 108, 90], [10, "work", 111, 95], [13, "stand", 99, 105, 2], [14, "work", 105, 90], [18, "stroll", 102, 90], [21, "sleep", 95, 97])
 who("gard1", 62, 102); day("gard1", [6, "work", 62, 102], [12, "stroll", 84, 84], [13.5, "work", 62, 107], [18, "stroll", 58, 96], [21, "sleep", 49, 94])
 who("gard2", 104, 59); day("gard2", [6, "work", 104, 59], [12, "stroll", 82, 82], [13.5, "work", 112, 59], [18, "stroll", 66, 90], [21.3, "sleep", 51, 94])
@@ -177,6 +178,8 @@ for x, y in ((18, 90), (21, 93), (16, 95)): m.actor("gw_wolf", x, y)
 # ---------------------------------------------------------------- ways in and out
 m.spawn("default", 176, 140); m.spawn("from_world", 182, 140); m.exit(W - 1, 138, 1, 5, "world", name="East, out of the forest"); m.spawn("from_fir", 84, 76); m.spawn("lift", 97, 74)
 m.spawns.update({"way0": [87, 134], "inside": [86, 90]})
+for i, (k, h, e) in enumerate((("gw_gard1", 12, 13.5), ("gw_gard2", 12, 13.5), ("gw_gard4", 12, 14), ("gw_maren", 12, 13.5), ("gw_hedda", 12, 14))):      # round noon somebody always looks at what Kuno has brought
+    DAYS[k] = [[r[0], "browse", KUNO["front"][i % 3:] + KUNO["front"][:i % 3]] if r[0] == h else r for r in DAYS[k]]
 maplib.daily("gruenwehr", DAYS)
 m.apart = ["inside", "pa", "pb", "pc", "pd", "pe", "pf"]; m.spawns.update({"pa": [90, 126], "pb": [134, 90], "pc": [134, 50], "pd": [88, 33], "pe": [32, 50], "pf": [32, 90]})      # what the hedge keeps apart on any one day
 m.validate(); m.save()

@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import maplib
 from maplib import Map, KIT
 for f in ("swamp_mud", "grass_lush", "moss", "forest_floor"):
-    if f not in maplib.FLOORS and len(maplib.FLOORS) < 26: maplib.FLOORS.append(f)
+    if f not in maplib.FLOORS: maplib.FLOORS.append(f)
 W, H = 256, 236; STILL = .90; MAP = "drijfmarkt"
 def say(t, kind="info"): return "say('%s', '%s')" % (t.replace("'", "\\'"), kind)
 m = Map(MAP, "Drijfmarkt", W, H, floor="swamp_mud", music="settlement", amb="wind", region="sunken_lowlands", biome="swamp",
@@ -125,7 +125,14 @@ m._add(dict(id="dm_board", x=153, y=17, size=[3, 1], solid=True, name="Board", d
 WA = m.prop("dm_waag", 145, 90, id="dm_waag", name="De Waag", lit={}, mirror=True, desc="The weigh house. An iron beam as long as a boat's keel, two pans of boiler plate, and a row of brass weights that shine as if somebody kissed them every night."); light(147, 99, r=8, z=2.9); light(153, 99, r=8, z=2.9); light(149, 94, r=5, e=.6, z=6.6)
 MA = m.prop("dm_mast", 158, 119, id="dm_mast", name="The Count", lit={}, mirror=.7, desc="A ship's mast with sixty-seven lanterns on it, one for every three boats. It is the first thing of the town one sees from the dyke, and the last. They are lit at dusk by an old woman with a pole, and she says the numbers out loud.")
 for z, e in ((2.6, .9), (5.0, .8), (7.0, .6)): light(159, 120, "#ffbe78", 11, e, .04, z)
-for x, t in ((124, "dm_stall_veg"), (137, "dm_stall_eel"), (141, "wh_stall_fish"), (153, "dm_stall_cloth"), (169, "wh_stall_junk"), (173, "dm_stall_veg")): m.prop(t, x, 117, id="dm_st%d" % x, name="Stall"); light(x + 1, 119, r=4, e=.7, z=1.9)
+STALLS = {}                                                       # who sells what: the goods, where, the canvas
+for n, g, x, c, nm, tx in (("aagje", "veg", 124, "green", "Garden stall", "Cabbages, turnips, beetroot, and carrots that are all exactly nine centimetres long."), ("geertje", "eel", 137, "blue", "Eel stall", "Eels, smoked and in the barrel. The ones in the barrel are still discussing it."),
+                           ("joop", "fish", 141, "blue", "Fish stall", "Perch, bream and roach, side by side and by size. NO EEL, it says on the board, and it is underlined."), ("neeltje", "cloth", 153, "red", "Wool stall", "Jerseys, folded so that one sees the pattern. There's a boat's name on every pile."),
+                           ("kees", "junk", 169, "rust", "Stall of drowned things", "Taps, clocks, a doorbell, half a telephone. Everything is dry, and everything has a tide mark."), ("hanne", "bread", 173, "red", "Bread stall", "Loaves, rolls, and a cloth to keep the gulls off. The gulls know the cloth.")):
+    STALLS[n] = m.stall(g, x, 116, c, name=nm, desc=tx)
+FRONTS = [q for n in ("aagje", "geertje", "joop", "neeltje", "kees", "hanne") for q in STALLS[n]["front"][::2]]
+def selling(h, n): return [h, "sell", *STALLS[n]["sell"]]
+def looking(h, k=0): return [h, "browse", FRONTS[k:] + FRONTS[:k]]
 def lamp(x, y, c="#ffc27a"): m.prop("dm_lamp", x, y, name="Lamp", lit={}, light={"color": c, "r": 7, "e": .95, "flicker": .05, "z": 2.5}, mirror=True)
 for x, y in ((147, 32), (152, 44), (147, 56)): pass
 for x, y in ((151, 34), (148, 48), (151, 62), (121, 75), (145, 75), (173, 75), (120, 95), (179, 84), (179, 104), (120, 104), (142, 103), (157, 103), (142, 88), (157, 88), (184, 99), (198, 99), (218, 99), (236, 99), (110, 99), (88, 99), (70, 99), (52, 99), (151, 128), (151, 146), (148, 162), (151, 172), (151, 190), (155, 205), (144, 205), (144, 213), (137, 167), (118, 167), (84, 167), (66, 167), (154, 167), (172, 167), (190, 167), (210, 167), (232, 167)): lamp(x, y)
@@ -150,7 +157,7 @@ lamp(95, 164)
 m.prop("dm_smoker", 152, 140, id="dm_smoker", name="Eel smoker", lit={}, fire={"z": 2.9, "size": .01, "flame": 0, "sparks": 0, "smoke": 1.0, "dense": True}) if False else None
 SM = m.prop("dm_smoker", 146, 209, id="dm_smoker", name="Eel smoker", lit={}, mirror=True); light(147, 211, "#ff9a4a", 4, .8, .25, .6)
 for x, y, a in ((144, 214, "x"), (149, 214, "x")): m.prop("dm_fykes_" + a, x, y, name="Fykes", desc="Long nets with hoops in them, each smaller than the last. An eel never looks back.", mirror=True)
-m.prop("dm_fykes_y", 155, 207, name="Fykes", mirror=True); m.prop("dm_rain", 176, 120, name="Rain sail", desc="What falls into it is what they drink. There is a saying about people who wash under it."); m.prop("dm_rain", 143, 100, name="Rain sail")
+m.prop("dm_fykes_y", 155, 207, name="Fykes", mirror=True); m.prop("dm_rain", 165, 119, name="Rain sail", desc="What falls into it is what they drink. There is a saying about people who wash under it."); m.prop("dm_rain", 143, 100, name="Rain sail")
 m.prop("wh_pots", 153, 205, name="Eel pots"); m.prop("wh_rack", 145, 205, name="Drying rack")
 # on the water beside the streets
 def water(n, x, y, **kw): m.prop(n, x, y, solid=False, name=kw.pop("name", "Boat"), mirror=0, **kw)
@@ -198,12 +205,12 @@ def day(id, *rows): DAYS["dm_" + id] = [list(r) for r in rows]
 def P(id, a, b): return BOATS[id]["F"](a, b)
 def abed(h, id): return [h, "sleep", *BOATS[id]["bunk"]]
 def at_home(h, id, a=0, b=0): return [h, "stand", *P(id, a, b), 2 if BOATS[id]["kid"][7] == "s" else 0]
-who("jikke", 157, 122, face=6); day("jikke", [5.5, "work", 157, 122, 6], [8, "stroll", 150, 118, 3], [11, "seat", 164, 122], [14, "stroll", 140, 119, 3], [17, "work", 157, 122, 6], [20, "stand", 155, 122, 6], [22.5, *abed(0, "jikke")[1:]])
+who("jikke", 157, 122, face=6); day("jikke", [5.5, "work", 157, 122, 6], [8, "stroll", 150, 121, 3], [11, "seat", 164, 122], [14, "stroll", 140, 121, 3], [17, "work", 157, 122, 6], [20, "stand", 155, 122, 6], [22.5, *abed(0, "jikke")[1:]])
 who("wietske", 72, 165, face=2, **{"if": "not flag('dm_wiet_gone')"})
 DAYS["dm_wietske"] = {"flag('dm_wiet_axe') and quest('dm_lantern') == 40": [abed(4, "n118"), [10, "work", 72, 165, 2], [21.5, "stand", 149, 74, 0]], TOLD_: [abed(0, "n118"), [7, "work", 72, 165, 2], [12, "stroll", 84, 165, 3], [15, "work", 86, 165, 0], [18.5, "stand", 92, 165, 2], [20, "seat", 164, 122], [22.5, *abed(0, "n118")[1:]]], "": [[1.5, *abed(0, "n118")[1:]], [8, "work", 72, 165, 2], [19, *at_home(0, "n118")[1:]], [23, "stand", 149, 74, 0]]}
-who("alida", *P("office", 1, 0), face=0); day("alida", at_home(6, "office", 1), [12, "stroll", 124, 100, 4], [13.5, *at_home(0, "office", 1)[1:]], [18, "stroll", 150, 118, 5], [20, *at_home(0, "office", 1)[1:]], abed(23, "office"))
+who("alida", *P("office", 1, 0), face=0); day("alida", at_home(6, "office", 1), [12, "stroll", 124, 100, 4], [13.5, *at_home(0, "office", 1)[1:]], [18, "stroll", 150, 121, 5], [20, *at_home(0, "office", 1)[1:]], abed(23, "office"))
 who("cornelis", 149, 100, face=6); day("cornelis", [6, "work", 149, 100, 6], [12, "stroll", 149, 101, 3], [13, "work", 149, 100, 6], [19, *at_home(0, "waag")[1:]], [21, "work", 149, 100, 6], [23.9, *abed(0, "waag")[1:]])
-who("geertje", 138, 119, face=6); day("geertje", [5, "stand", 138, 119, 6], [7, "stand", 136, 119, 2], [18, *at_home(0, "geertje")[1:]], abed(21, "geertje"))
+who("geertje", *STALLS["geertje"]["sell"][:2], face=2); day("geertje", selling(5, "geertje"), [18, *at_home(0, "geertje")[1:]], abed(21, "geertje"))
 who("prins", *P("prins", 1, 0), face=2); day("prins", at_home(8, "prins", 1), [19, "stand", *P("inn", 0, 1), 6], [22, *abed(0, "prins")[1:]])
 who("sanne", *P("prins", -1, 1), face=6); day("sanne", at_home(8, "prins", -1, 1), [15, "stroll", 168, 74, 4], [17, *at_home(0, "prins", -1, 1)[1:]], [21, "lie", *P("prins", -3, 1), 0])
 who("bartel", 193, 97, face=4); day("bartel", [5, *abed(0, "bartel")[1:]], [12, "stand", 193, 97, 4], [14, "stroll", 196, 97, 4], [16, "stand", 193, 97, 4], [19.5, "seat", 149, 207], [21, "stand", 152, 211, 2])
@@ -213,23 +220,25 @@ who("klaas", 148, 211, face=6); day("klaas", [6, "work", 148, 211, 6], [12, "sea
 who("marijke", *P("inn", 1, 0), face=2); day("marijke", at_home(6, "inn", 1), [14, "stroll", 134, 74, 3], [15, *at_home(0, "inn", 1)[1:]], [23.9, *abed(0, "inn")[1:]])
 who("ruud", *P("ruud", 1, 0), face=0); day("ruud", at_home(7, "ruud", 1), [22.5, *abed(0, "ruud")[1:]])
 who("hendrik", *P("chapel", 0, 0), face=2); day("hendrik", at_home(6, "chapel"), [12, "stroll", 100, 97, 4], [14, *at_home(0, "chapel")[1:]], [17, "stand", 97, 97, 2], [19, *at_home(0, "chapel")[1:]], [22, *abed(0, "chapel")[1:]])
-who("lieve", 166, 120, face=2); day("lieve", [2, *abed(0, "finch")[1:]], [10.5, "stand", 166, 120, 2], [14, "stroll", 150, 184, 4], [17, "stand", *P("inn", -1, 0), 2], [22, *at_home(0, "finch")[1:]])
-for k, x in (("pim", 128), ("floor", 131)): who(k, x, 120, wander=3); day(k, [7, "stroll", x, 120, 4], [11, "stroll", 149, 140 + (x - 128), 5], [14, "stroll", x + 14, 119, 5], [17.5, "stroll", 150, 158 + (x - 128), 3], [20.5, "lie", *P("floor", -3 if k == "pim" else 0, 1), 6])
+who("lieve", 161, 120, face=2); day("lieve", [2, *abed(0, "finch")[1:]], [10.5, "stand", 161, 120, 2], [14, "stroll", 150, 184, 4], [17, "stand", *P("inn", -1, 0), 2], [22, *at_home(0, "finch")[1:]])
+for k, x in (("pim", 128), ("floor", 131)): who(k, x, 120, wander=3); day(k, [7, "stroll", x, 120, 4], [11, "stroll", 149, 140 + (x - 128), 5], [14, "stroll", x + 14, 121, 5], [17.5, "stroll", 150, 158 + (x - 128), 3], [20.5, "lie", *P("floor", -3 if k == "pim" else 0, 1), 6])
 who("lambert", 155, 12, face=2); day("lambert", [6, "seat", 154, 14], [10, "stand", 150, 18, 2], [11, "seat", 154, 14], [19, "fire", 157, 14], [21.5, "sleep", 157, 14])
 who("ada", 127, 165, face=4); day("ada", [6, "work", 127, 165, 4], [9, "stroll", 132, 165, 4], [11, "work", 127, 165, 4], [17, *at_home(0, "n115")[1:]], abed(21, "n115"))
 who("evert", 106, 165, face=0); day("evert", [6, "stand", 106, 165, 0], [10, "stroll", 114, 165, 4], [13, "stand", 106, 165, 0], [18, *at_home(0, "n116")[1:]], [21.5, *abed(0, "n116")[1:]])
 if True: DAYS["dm_evert"] = {TOLD_: [[6, "stand", 104, 165, 4], [9, "stand", 88, 165, 4], [12, "stroll", 108, 165, 4], [15, "stand", 88, 165, 4], [19, *at_home(0, "n116")[1:]], [21.5, *abed(0, "n116")[1:]]], "": DAYS["dm_evert"]}
 who("watch1", 149, 60); day("watch1", [5, "guard", [[149, 60], [150, 72], [149, 40]]], [20, *abed(0, "n99")[1:]])
-who("watch2", 150, 105); day("watch2", [5, *abed(0, "n97")[1:]], [13, "stroll", 200, 165, 5], [19, "guard", [[150, 73], [122, 73], [121, 100], [124, 119], [152, 119], [177, 119], [178, 76]]])
+who("watch2", 150, 105); day("watch2", [5, *abed(0, "n97")[1:]], [13, "stroll", 200, 165, 5], [19, "guard", [[150, 73], [122, 73], [121, 100], [122, 121], [152, 121], [178, 122], [178, 76]]])
 who("watch3", 150, 130); day("watch3", [5, *abed(0, "n94")[1:]], [13, "stroll", 190, 165, 5], [19, "guard", [[150, 126], [150, 165], [100, 165], [150, 166], [210, 165], [150, 200]]])
-who("folk1", 154, 120, face=2); day("folk1", [7, "stand", 152, 119, 2], [18, "stroll", 220, 97, 4], abed(21, "marijn"))
-who("folk2", 127, 119, face=2); day("folk2", [7, "stand", 127, 119, 2], [18, "stroll", 84, 97, 5], abed(21.5, "ada"))
-who("folk3", 168, 119, face=2); day("folk3", [8, "stand", 168, 119, 2], [18, "stroll", 62, 97, 5], [22, *abed(0, "school")[1:]])
-who("folk4", 150, 145); day("folk4", [6, "stroll", 150, 148, 5], [12, "stroll", 130, 119, 4], [18, *at_home(0, "floor")[1:]], abed(21, "floor"))
+who("folk1", 152, 120, face=2); day("folk1", looking(7, 6), [18, "stroll", 220, 97, 4], abed(21, "marijn"))
+who("folk2", 127, 119, face=2); day("folk2", looking(7), [18, "stroll", 84, 97, 5], abed(21.5, "ada"))
+who("folk3", 168, 119, face=2); day("folk3", looking(8, 9), [18, "stroll", 62, 97, 5], [22, *abed(0, "school")[1:]])
+who("folk4", 150, 145); day("folk4", [6, "stroll", 150, 148, 5], looking(12, 2), [18, *at_home(0, "floor")[1:]], abed(21, "floor"))
 who("folk5", 150, 195); day("folk5", [6, "work", 146, 206, 6], [13, "stroll", 150, 190, 6], [19, "stand", *P("inn", -3, 1), 0], [23, *abed(0, "pier")[1:]])
-who("folk6", 170, 165); day("folk6", [6, "stroll", 170, 165, 6], [12, "stroll", 166, 119, 4], [18, *at_home(0, "n91")[1:]], abed(21, "n91"))
+who("folk6", 170, 165); day("folk6", [6, "stroll", 170, 165, 6], looking(12, 8), [18, *at_home(0, "n91")[1:]], abed(21, "n91"))
 who("folk7", 185, 165); day("folk7", [7, "work", 186, 165, 6], [12, "stroll", 190, 165, 5], [15, "stroll", 205, 97, 6], [19.5, "seat", 147, 122], [21.5, *abed(0, "n94")[1:]])
-who("folk8", 205, 97); day("folk8", [6, "stroll", 205, 97, 6], [12, "stroll", 135, 119, 4], [16, "stroll", 200, 165, 6], [20, "seat", 132, 122], [22, *abed(0, "n97")[1:]])
+who("folk8", 205, 97); day("folk8", [6, "stroll", 205, 97, 6], looking(12, 4), [16, "stroll", 200, 165, 6], [20, "seat", 132, 122], [22, *abed(0, "n97")[1:]])
+for n, h, b, ev in (("aagje", 6.5, "marijn", (132, 97)), ("joop", 6, "pier", (150, 190)), ("neeltje", 8, "school", (70, 97)), ("kees", 9, "n91", (170, 165)), ("hanne", 7, "n99", (210, 165))):      # the other five stalls: a day behind the counter, an evening walk, a mattress on somebody's floor
+    who(n, *STALLS[n]["sell"][:2], face=2); day(n, selling(h, n), [18 if n != "hanne" else 13, "stroll", *ev, 4], [21.5 if n != "hanne" else 18, "lie", *P(b, -3, 1), 0 if BOATS[b]["kid"][7] == "s" else 6])
 maplib.daily(MAP, DAYS)
 m.spawn("waag", 151, 102); m.spawn("mast", 155, 121); m.spawn("office", 123, 92)
 # ---------------------------------------------------------------- reeds, lilies, the bank

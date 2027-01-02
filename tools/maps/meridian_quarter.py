@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import maplib, buildings
 from maplib import Map
 for f in ("grass_lush", "meadow", "asphalt_overgrown", "leaf_litter", "moss"):
-    if f not in maplib.FLOORS and len(maplib.FLOORS) < 26: maplib.FLOORS.append(f)
+    if f not in maplib.FLOORS: maplib.FLOORS.append(f)
 
 W, H = 212, 152
 def say(t, kind="info"): return "say('%s', '%s')" % (t.replace("'", "\\'"), kind)
@@ -58,7 +58,7 @@ for x, z, r in ((10, -3, 0), (10, 1, 0), (8, -1, 1), (12, -1, 1)): P("bench", x,
 P("w_camper_bus", 14, 7, 1, name="Prill's camper", desc="No wheels, curtains, a clock in the window. The clock is stopped; he likes the look of it.")
 P("f_desk_metal", 20, 4, name="Prill's desk", desc="An adding machine without paper, a book, nine years of a single sum."); C("safe", 23, 2, lint=False, lock=60, items=[["coin", [60, 110]], ["val_silver", 1]], name="Prill's safe", desc="It came out of the second floor. It took eleven people and two said sorry to the stairs. It stands where their backs gave out.", use=["karma_add(-3)", say("It's the wages of fourteen people who are asleep or at work.", "dim")])
 P("chair", 21, 5, solid=False, name="Prill's chair")
-P("market_stall", 9, -12, name="Dora's store", desc="Everything in the city that fits through a door."); P("stove", 13, -11, lint=False, name="Cooking place", desc="A stove from a show kitchen. The price is still on it."); P("cooking_pot", 14, -9) if "cooking_pot" in maplib.PROPS else None
+DORA = m.stall("tins", *T(6, -11), "blue", name="Dora's store", desc="Everything in the city that fits through a door."); P("stove", 13, -11, lint=False, name="Cooking place", desc="A stove from a show kitchen. The price is still on it."); P("cooking_pot", 14, -9) if "cooking_pot" in maplib.PROPS else None
 P("f_table_trestle", 16, -9, 1, name="Mess table", desc="A door on two trestles. The door says MANAGING DIRECTOR."); P("chair", 16, -8, solid=False); P("chair", 17, -10, solid=False)
 for x, z in ((20, -11), (23, -11), (20, -8), (23, -8)): P("bunk", x - 1, z, name="Bunk", desc="A conference table with a mattress on it. Very solid, and it sleeps six.")
 for x, z in ((-26, -11), (-26, -9), (-26, -7)): P("shack_wall_junk", x, z, name="Doors", desc="Oak, twelve of them, all with their handles on.")
@@ -67,7 +67,7 @@ C("w_crate_wood", -23, -6, items=[["wire", 3], ["scrap_metal", 3], ["circuit_boa
 P("workbench", -1, -11, name="Ewald's bench", desc="Everything on it has been moved to the right-hand side."); P("generator", 2, -11, name="Generator", desc="It runs for an hour in the evening. The hour is voted on.")
 P("f_table_trestle", -8, 9, 1, name="Card index", desc="Four hundred cards in shoe boxes, and a lamp with a green shade."); P("chair", -8, 8, solid=False); P("shelf", -11, 8, lint=False, name="Shoe boxes", desc="LIMPS. HUMS. HOLDS DOORS. SMILES."); P("w_desk_lamp", -5, 9, name="Lamp") if "w_desk_lamp" in maplib.PROPS else None
 for x, z in ((-20, 8), (-12, -9), (-4, 1), (7, 9), (12, -7), (22, -5), (3, -8), (-24, 4), (-2, 12), (19, 11), (-17, 0), (5, 7)): P("lamp_floor", x, z, name="Deck lamp", light=dict(color="#ffcf94", r=8, e=1.05, flicker=.03, z=2.0))
-P("fire_barrel", -3, 10, name="Fire barrel"); P("barrel", 5, -12); P("barrel", 6, -12, name="Rain water"); P("w_crate_bottles", 7, -9); P("sack_pile", 24, 5); P("notice_board", -4, 8, 0, name="Deck rules", use="window('jobs')", desc="FELT SOLES. NO RUNNING. OFF THE STREET AT FIVE. IF IT HOLDS THE DOOR, GO THROUGH IT.")
+P("fire_barrel", -3, 10, name="Fire barrel"); P("barrel", 5, -12); P("barrel", 6, -12, name="Rain water"); P("w_crate_bottles", 9, -10); P("sack_pile", 24, 5); P("notice_board", -4, 8, 0, name="Deck rules", use="window('jobs')", desc="FELT SOLES. NO RUNNING. OFF THE STREET AT FIVE. IF IT HOLDS THE DOOR, GO THROUGH IT.")
 for a, it in (("auto3", [["scrap_metal", 2], ["battery", 1]]), ("auto7", [["cloth", 2], ["junk_cigarettes", 1]]), ("auto12", [["wire", 2], ["duct_tape", 1]]), ("auto5", [["scrap_metal", 2], ["junk_toy", 1]])):
     if a in O: O[a].update(name="Wreck", container={"items": it}, desc="Parked on the fifth of November at 8:41, for two hours. There is a ticket for it under the wiper.")
 m.prop("sandbags", 33, 64); m.prop("sandbags", 46, 64); m.prop("crate", 48, 65, name="Tick's crate", desc="There are strokes on the lid, in sixties."); m.prop("fire_barrel", 32, 66, name="Fire barrel")
@@ -185,7 +185,7 @@ m.scatter(["rubble_large"], 5, (176, 138, 34, 12)); m.scatter(["bush_dry", "g_we
 
 # ---------------------------------------------------------------- people
 def A(tpl, x, y, face=2, id=None, **kw): return m.actor(tpl, x, y, id=id or tpl, face=face, **kw)
-A("mn_prill", *T(21, 6), 6); A("mn_dora", *T(11, -9), 2); A("mn_ewald", *T(-1, -9), 6); A("mn_asch", *T(-7, 7), 2); A("mn_tick", 49, 64, 1); A("mn_agathe", ax + 7, ay + 4, 1); A("mn_mila", 192, 64, 2); A("mn_commissionaire", 187, 66, 2)
+A("mn_prill", *T(21, 6), 6); A("mn_dora", *DORA["sell"][:3]); A("mn_ewald", *T(-1, -9), 6); A("mn_asch", *T(-7, 7), 2); A("mn_tick", 49, 64, 1); A("mn_agathe", ax + 7, ay + 4, 1); A("mn_mila", 192, 64, 2); A("mn_commissionaire", 187, 66, 2)
 for i, (x, z, f) in enumerate(((-7, 20, 2), (6, 20, 2), (0, 8, 2)), 1): A("mn_guard", *T(x, z), f, "mn_guard%d" % i)
 for i, (tp, x, z) in enumerate((("mn_digger", 11, 3), ("mn_digwoman", -22, -8), ("mn_digger", -19, -7), ("mn_digwoman", 15, -5), ("mn_digger", 5, 6), ("mn_digwoman", 18, -7)), 1): A(tp, *T(x, z), 2, "mn_folk%d" % i, wander=2)
 for i, (tp, x, y) in enumerate((("raider_boss", 175, 126), ("raider_gunner", 172, 123), ("raider_scav", 171, 128), ("raider_sniper", 168, 122)), 1): A(tp, x, y, 4, "mn_kestrel%d" % i)
@@ -211,7 +211,7 @@ DAYS["mn_agathe"] = [[6.5, "post"], [17.9, "seat", *CH[0]], [20, "post"], [22.3,
 DAYS["mn_mila"] = {"flag('mn_mila_free')": [[6, "stand", 50, 65, 3], [12, "fire", *T(10, -1)], [13, "stand", 50, 65, 3], [19, "fire", *T(10, -1)], [22, "sleep", *T(19, -11)]], "": [[0, "seat", 191, 62]]}
 DAYS["mn_tick"] = {"flag('mn_mila_free')": [[6, "post"], [12, "fire", *T(10, -1)], [13, "post"], [19, "fire", *T(10, -1)], [21, "sleep", *T(22, -11)]], "": [[5, "post"], [23, "sleep", *T(22, -11)]]}
 DAYS["mn_commissionaire"] = {"flag('mn_taxi')": [[0, "stand", 186, 68, 2]], "": [[0, "post"]]}
-DAYS["mn_prill"] = [[6, "post"], [19.6, "fire", *T(10, -1)], [22, "sleep", *T(19, -8)]]; DAYS["mn_dora"] = [[5.5, "post"], [21, "fire", *T(10, -1)], [22.5, "sleep", *T(22, -8)]]
+DAYS["mn_prill"] = [[6, "post"], [19.6, "fire", *T(10, -1)], [22, "sleep", *T(19, -8)]]; DAYS["mn_dora"] = [[5.5, "sell", *DORA["sell"]], [21, "fire", *T(10, -1)], [22.5, "sleep", *T(22, -8)]]
 DAYS["mn_asch"] = [[7, "post"], [7.55, "stand", 92, 82, 0], [8.2, "post"], [16.9, "stand", 90, 78, 7], [19.7, "post"], [23.5, "sleep", *T(10, -1)]]
 DAYS["mn_ewald"] = [[7, "post"], [18, "fire", *T(10, -1)], [22, "sleep", *T(10, -1)]]
 for i in range(1, 7): DAYS["mn_folk%d" % i] = [[round(6.5 + i * .05, 2), "post"], [12, "seat", *T(10 + i % 2, -3)] if i < 3 else [12, "stroll", *T(14, 1), 3], [13, "post"], [round(18.5 + i * .1, 2), "fire", *T(10, -1)], [round(22 + i * .1, 2), "sleep", *T(10, -1)]]

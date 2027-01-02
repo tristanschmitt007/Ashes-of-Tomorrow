@@ -155,7 +155,7 @@ func test_data() -> void:
 			var b: Dictionary = t["barter"]
 			if ok(DB.loot.has(b.get("stock", "")), "stock table exists: " + str(b.get("stock", ""))):
 				for e in DB.loot[b["stock"]].get("items", []) + DB.loot[b["stock"]].get("always", []):
-					ok(DB.items.has(e[0]), "stock item exists: %s in %s" % [e[0], b["stock"]])
+					ok(DB.items.has(e[0]) or DB.loot.has(String(e[0]).trim_prefix("@")), "stock item exists: %s in %s" % [e[0], b["stock"]])
 				ok(G.roll_loot(b["stock"]).size() >= 4, "stock table rolls goods: " + b["stock"])
 	var n_named := 0
 	for k in named:

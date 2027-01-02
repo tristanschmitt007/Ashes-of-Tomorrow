@@ -1259,6 +1259,28 @@ static func _bar(b: B, inner: Rect2i, inw: Vector2i, prop: String) -> Vector2i:
 	b.keep[Vector2i(col_x, inner.end.y - 1)] = true
 	return Vector2i(backx, ky)
 
+static func _behind(info: Dictionary) -> int:
+	## The way a keeper looks who stands at info["keeper"] behind the bar: over the counter, towards the door.
+	var inw: Vector2i = info["inward"]
+	return (2 if inw.y < 0 else 6) if inw.y != 0 else (0 if inw.x < 0 else 4)
+
+static func _stall(b: B, goods: String, back: String, x: int, y: int, across := false) -> Dictionary:
+	## A market stall (tools/art_market.py), 3 tiles wide and 3 deep: shelf and canvas, a tile for whoever sells, the counter.
+	## It faces +y from (x, y), with `across` +x. Returns {at, face} for the seller, {} when there is no room for it.
+	var suf := "_y" if across else "_x"
+	for j in 4:
+		for i in 3:
+			var t := Vector2i(x + j, y + i) if across else Vector2i(x + i, y + j)
+			if not b.inb(t.x, t.y) or b.used.has(t) or b.hard.has(t): return {}
+	var c := Vector2i(x + 2, y) if across else Vector2i(x, y + 2)
+	if b.put("mk_back_%s%s" % [back, suf], x, y, 0, {"name": "Market stall", "lint": false}, true).is_empty(): return {}
+	b.put("mk_%s%s" % [goods, suf], c.x, c.y, 0, {"name": "Market stall", "lint": false, "see_through": true, "lit": {}}, true)
+	for i in 3:
+		for j in [1, 3]: b.keep[Vector2i(x + j, y + i) if across else Vector2i(x + i, y + j)] = true
+	for k in range(3, 9):                                # no tree between the stall and whoever looks at the picture
+		for o in range(-2, 4): b.keep[Vector2i(x + k + o - 1, y + k)] = true
+	return {"at": Vector2i(x + 1, y + 1), "face": 0 if across else 2}
+
 static func _name(b: B, st: Dictionary, female: bool) -> String:
 	var nm: Dictionary = DB.sites["names"].get(String(st.get("names", "de")), DB.sites["names"]["de"])
 	var firsts: Array = nm["f"] if female else nm["m"]
@@ -1572,12 +1594,10 @@ static func _gen_settlement(loc_id: String, c: Dictionary, town: bool, attempt: 
 	b.put("notice_board", cx + 3, base + 9, 0, {"name": "Job board", "use": "window('jobs')"}, true)
 	_banner(b, c, st, cx + 6, base + 9)
 	var stalls: Array = []
-	for sx in [cx - 6, cx + 4]:
-		if not b.put(["t_stall", "market_stall"], sx, base + 4, 1, {"name": "Market stall"}, true).is_empty(): stalls.append(Vector2i(sx + 3 if sx < cx else sx - 1, base + 5))
-	if town:
-		b.put("market_stall", cx - 6, base + 7, 0, {"name": "Market stall"}, true)
-		b.put("market_stall_b", cx + 5, base + 7, 0, {"name": "Market stall"}, true)
-	b.put("bench", cx - 4, base + 8, 0, {}, true)
+	for s3 in [[["veg", "bread", "fish"], cx - 6, base + 3, true], [["tinker", "junk", "lamps"], cx + 3, base + 3, false]] + ([[["cloth", "tins", "herbs"], cx - 6, base + 6, true]] if town else []):
+		var s4 := _stall(b, String(s3[0][absi(hash(loc_id)) % 3]), ["red", "green", "blue", "rust"][(absi(hash(loc_id)) / 3 + stalls.size()) % 4], int(s3[1]), int(s3[2]), bool(s3[3]))
+		if not s4.is_empty(): stalls.append(s4)
+	b.put("bench", cx - 2, base + 9, 0, {}, true)
 	b.put("bench", cx + 1, base + 7, 0, {}, true)
 	for lp in [Vector2i(cx - 7, base + 3), Vector2i(cx + 7, base + 3), Vector2i(cx - 7, base + 8), Vector2i(cx + 7, base + 8)]:
 		b.put(st.get("lamp", ["w_pole_lamp", "lamp_post"]), lp.x, lp.y, 0, {}, true)
@@ -1657,7 +1677,7 @@ static func _gen_settlement(loc_id: String, c: Dictionary, town: bool, attempt: 
 		if tag.find(":") > 0: kp = tag.get_slice(":", 1)
 		if kp != "":
 			var k: Vector2i = info["keeper"]
-			var ad := _person(b, kp, k, st, team, {"face": 2 if info["inward"].y != 0 else 0})
+			var ad := _person(b, kp, k, st, team, {"face": _behind(info)})
 			if not ad.is_empty(): keepers[kp] = ad
 	if not keepers.has("elder"):
 		_person(b, "elder", Vector2i(cx + 2, base + 5), st, team, {"wander": 2, "night": _night(homes, 0)})
@@ -1669,7 +1689,7 @@ static func _gen_settlement(loc_id: String, c: Dictionary, town: bool, attempt: 
 		_person(b, "watch", Vector2i(cx + 3, base + 3), st, team, {"wander": 4})
 	var k2 := 0
 	for sp in stalls:
-		if town or k2 == 0: _person(b, "tinker" if k2 == 1 else ("merchant" if town else "farmer"), sp, st, team, {"face": 2, "night": _night(homes, k2 + 1)})
+		_person(b, ["stallkeeper", "tinker", "merchant"][k2], sp["at"], st, team, {"face": sp["face"], "night": _night(homes, k2 + 1)})
 		k2 += 1
 	var n_folk := (7 if town else 3) + b.rng.randi() % 3
 	for i in n_folk:
@@ -1867,7 +1887,7 @@ static func _gen_farm(loc_id: String, c: Dictionary, attempt: int) -> Dictionary
 			if b.soil.has(b.f(tx, ty)): b.put(b.pick(bio["trees"]), tx, ty)
 	# furniture and people
 	for info in lots: _furnish(b, info, danger, 0.0 if bare else 1.0)
-	if not shop.is_empty(): _person(b, "merchant", shop["keeper"], st, team, {"face": 0})
+	if not shop.is_empty(): _person(b, "merchant", shop["keeper"], st, team, {"face": _behind(shop)})
 	if not barn.is_empty(): _person(b, "tinker", Vector2i(int(barn["out"].x) + 1, int(barn["out"].y) + 1), st, team, {"face": 0, "night": _night(homes, 1)})
 	_person(b, "elder", Vector2i(21, cy - 2), st, team, {"wander": 2, "night": _night(homes, 0)})
 	_person(b, "guard", Vector2i(X1 - 2, cy - 1), st, team, {"face": 0})

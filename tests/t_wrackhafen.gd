@@ -359,6 +359,7 @@ func their_day() -> void:
 		if a.def.has("ebb"): ok(a.c.get("inside", false), "%s has gone in (%s)" % [a.id, str(a.hex)])
 	await clock(1.9)
 	var late: Array = m.ext["lit"]._all.filter(func(L): return float(L["now"]) > 0.05).map(func(L): return L["id"])
+	late = late.filter(func(n): return String(n).begins_with("wh_"))             # (the lanterns on the market burn till morning)
 	late.sort()
 	ok(late == ["wh_loft", "wh_marlin0_hull", "wh_oriole_hull"], "two in the morning: the ferry, the net loft, and somebody aboard the Marlin (%s)" % str(late))
 	await clock(23.95, 3, ORIOLE)

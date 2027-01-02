@@ -98,7 +98,7 @@ func _pose_bytes(unused_only := false) -> int:
 	var n := 0
 	for path in DB._tex_info:
 		var ps := String(path)
-		if not (ps.contains("chars/") and (ps.ends_with("_x.png") or ps.ends_with("_y.png") or ps.ends_with("_z.png") or ps.ends_with("_w.png") or ps.ends_with("_d.png"))): continue
+		if not (ps.contains("chars/") and (ps.ends_with("_x.png") or ps.ends_with("_y.png") or ps.ends_with("_z.png") or ps.ends_with("_w.png") or ps.ends_with("_s.png") or ps.ends_with("_d.png"))): continue
 		if unused_only and (DB._tex_used(path) or int(DB._tex_info[path][1]) >= DB._tex_clock): continue      # what this map has shown stays until the next one
 		n += int(DB._tex_info[path][0])
 	return n

@@ -10,24 +10,54 @@ def ball(x, z, h, r, col, q=1.0, n=9): pipe('a', 'plain', [(x, z, h - r * q * .9
 def lamp_(x, z, h, drop=.35):
     """an enamel shade with its bulb, hanging"""
     pipe('a', 'plain', [(x, z, h), (x, z, h - drop)], .008, TAR, 4); pipe('a', 'paint', [(x, z, h - drop), (x, z, h - drop - .05), (x, z, h - drop - .17)], [.03, .07, .20], (.11, .15, .13), 16, cap=False); pipe('a', 'glow', [(x, z, h - drop - .09), (x, z, h - drop - .13), (x, z, h - drop - .19)], [.03, .055, .03], (1, .75, .4), 10)
-def stall_(no, title, goods, shut=False):
+# A stall is two pieces with a tile to stand on between them: behind, the shelf and the canvas; in front, the counter with the goods, the front posts and
+# the sign. So whoever sells stands BEHIND the counter and under the canvas, whose front edge is high enough not to cover the face (see "Sellers" in docs/ARCHITECTURE.md).
+# goods() draws both halves; only(front, drop) lets through what belongs to one of them: what lay on the counter (z > -.15) or on the shelf behind.
+RAW = {n: globals()[n] for n in ('pipe', 'box', 'beam', 'face', 'torus', 'text')}
+def only(front, dz, dh):
+    def pts(P): return [(q[0], q[1] + dz, q[2] + dh) for q in P]
+    SEE = {'pipe': lambda P: [q[1] for q in P], 'face': lambda P: [q[1] for q in P], 'box': lambda x0, z0, h0, x1, z1, h1: [z0, z1], 'beam': lambda p, q: [p[1], q[1]], 'torus': lambda c: [c[1]]}
+    MOVE = {'pipe': lambda P: [pts(P)], 'face': lambda P: [pts(P)], 'box': lambda x0, z0, h0, x1, z1, h1: [x0, z0 + dz, h0 + dh, x1, z1 + dz, h1 + dh], 'beam': lambda p, q: pts([p, q]), 'torus': lambda c: pts([c])}
+    N = {'pipe': 1, 'face': 1, 'box': 6, 'beam': 2, 'torus': 1}; mine = {}
+    def make(n):
+        def f(layer, mat, *k, **w):
+            g, k = k[:N[n]], k[N[n]:]; zs = SEE[n](*g)
+            if (sum(zs) / len(zs) > -.15) != front: return
+            whole(); RAW[n](layer, mat, *MOVE[n](*g), *k, **w); globals().update(mine)      # (a box is made of faces, which must not be moved twice)
+        return f
+    for n in N: mine[n] = make(n)
+    def words(layer, t, x, z, h, *k, **w):
+        if (z > -.15) == front: whole(); RAW['text'](layer, t, x, z + dz, h + dh, *k, **w); globals().update(mine)
+    mine['text'] = words; globals().update(mine)
+def whole(): globals().update(RAW)
+def stall_(no, goods, drop, shut):
+    """the half behind: two tubes, the canvas over everything, two boards with the stock. Its front is the tile of the seller."""
     def b():
-        for x in (-1.36, 1.36):
-            pipe('a', 'steel', [(x, -.72, 0), (x, -.72, 2.62)], .032, IRON, 8); pipe('a', 'steel', [(x, .76, 0), (x, .76, 2.28)], .032, IRON, 8); pipe('a', 'steel', [(x, -.72, 2.60), (x, .96, 2.22)], .022, IRON, 6); beam('a', 'steel', (x, -.72, 0), (x, .76, 0), .10, .02, IRON)
-        for z, h in ((-.72, 2.60), (.76, 2.27)): pipe('a', 'steel', [(-1.36, z, h), (1.36, z, h)], .022, IRON, 6)
+        H = lambda z: 2.64 - .085 * (z + .46)
+        for x in (-1.36, 1.36): pipe('a', 'steel', [(x, -.34, 0), (x, -.34, H(-.34))], .032, IRON, 8); pipe('a', 'steel', [(x, -.40, H(-.40)), (x, 1.57, H(1.57) - .03)], .022, IRON, 6)
+        for z in (-.34, .60, 1.57): pipe('a', 'steel', [(-1.36, z, H(z) - .02), (1.36, z, H(z) - .02)], .022, IRON, 6)
         n = 12; cv = tone(R.choice((CANVAS, (.19, .20, .165), (.23, .22, .18))), .12)               # the canvas: grey, a dark band at both ends, sagging a little between the tubes
         for i in range(n):
-            x0, x1 = -1.47 + 2.94 * i / n, -1.47 + 2.94 * (i + 1) / n; c = tone(BAND if i in (0, n - 1) else cv, .05); P = [(x, z, 2.655 - .228 * (z + .84) - .05 * math.sin((z + .84) / 1.84 * math.pi) - .018 * math.sin((x + 1.47) / 2.94 * math.pi * 4) ** 2) for z in (-.84, -.38, .08, .54, 1.0) for x in (x0, x1)]
-            for k in (0, 2, 4, 6): face('a', 'plain', [P[k], P[k + 1], P[k + 3], P[k + 2]], c)
-            e = (.15, .15, .17, .16)[i % 4]; face('a', 'plain', [P[8], P[9], (P[9][0], 1.015, P[9][2] - e), (P[8][0], 1.015, P[8][2] - e)], tone(BAND, .06))
-        box('a', 'paint', -.66, 1.02, 2.00, .66, 1.05, 2.38, IRON); label(str(no), -.45, 1.055, 2.19, .34); label(title, .16, 1.055, 2.19, .19 if len(title) < 7 else .155); [pipe('a', 'steel', [(x, 1.035, 2.36), (x, .95, 2.44)], .010, IRON, 4) for x in (-.55, .55)]
-        box('a', 'paint', -1.34, .70, .05, 1.34, .76, .92, FIELD); box('a', 'paint', -1.34, .755, .05, 1.34, .775, .20, IRON); [box('a', 'paint', x - .02, .76, .20, x + .02, .778, .90, tuple(v * .8 for v in FIELD)) for x in (-.67, 0, .67)]; [box('a', 'paint', x, -.35, .05, x + .03, .74, .90, FIELD) for x in (-1.34, 1.31)]
-        [beam('a', 'wood', (-1.38, -.28 + .20 * k, .94), (1.38, -.28 + .20 * k, .94), .195, .04, (.62, .55, .46)) for k in range(6)]; label('ONE PER BOOK', 0, .78, .55, .11, (.36, .36, .31))
+            x0, x1 = -1.47 + 2.94 * i / n, -1.47 + 2.94 * (i + 1) / n; c = tone(BAND if i in (0, n - 1) else cv, .05); Z = [-.46 + 2.06 * k / 6 for k in range(7)]
+            P = [(x, z, H(z) + .03 - .05 * abs(math.sin((z + .34) / .95 * math.pi)) - .018 * math.sin((x + 1.47) / 2.94 * math.pi * 4) ** 2) for z in Z for x in (x0, x1)]
+            for k in range(0, 12, 2): face('a', 'plain', [P[k], P[k + 1], P[k + 3], P[k + 2]], c)
+            e = (.12, .13, .14, .12)[i % 4]; face('a', 'plain', [P[12], P[13], (P[13][0], 1.612, P[13][2] - e), (P[12][0], 1.612, P[12][2] - e)], tone(BAND, .06))
+        if shut: return
+        for h in ((.45, .85) if drop > .8 else (.22,)): beam('a', 'wood', (-1.34, -.18, h), (1.34, -.18, h), .30, .03, (.5, .44, .37))
+        for x in (-1.33, 0, 1.33): beam('a', 'wood', (x, -.30, 0), (x, -.30, .86), .05, .04, (.45, .38, .3))
+        only(False, .42, -drop); goods(); whole()
+    return b
+def table_(no, title, goods, shut):
+    """the half in front: the counter (its board reaches back over the seller's tile, to where the hands lie), posts, sign and lamp"""
+    def b():
+        for x in (-1.36, 1.36): pipe('a', 'steel', [(x, -.44, 0), (x, -.44, 2.46)], .032, IRON, 8)
+        box('a', 'paint', -.66, -.40, 2.50, .66, -.37, 2.86, IRON); label(str(no), -.45, -.365, 2.68, .34); label(title, .16, -.365, 2.68, .19 if len(title) < 7 else .155); [pipe('a', 'steel', [(x, -.42, 2.42), (x, -.42, 2.56)], .012, IRON, 4) for x in (-.55, .55)]
+        box('a', 'paint', -1.34, .34, .05, 1.34, .40, .92, FIELD); box('a', 'paint', -1.34, .395, .05, 1.34, .415, .20, IRON); [box('a', 'paint', x - .02, .40, .20, x + .02, .418, .90, tuple(v * .8 for v in FIELD)) for x in (-.67, 0, .67)]; [box('a', 'paint', x, -.50, .05, x + .03, .338, .90, FIELD) for x in (-1.34, 1.31)]
+        [beam('a', 'wood', (-1.38, -.48 + .20 * k, .94), (1.38, -.48 + .20 * k, .94), .195, .04, (.62, .55, .46)) for k in range(5)]; label('ONE PER BOOK', 0, .42, .55, .11, (.36, .36, .31))
         if shut:
-            for k in range(13): beam('a', 'steel', (-1.33, .70, .99 + .096 * k), (1.33, .70, .99 + .096 * k), .088, .03, (.12, .135, .12), up=(0, 1, 0))
-            box('a', 'plain', -.26, .725, 1.42, .26, .735, 1.74, LINEN); label('OPENS 6:40', 0, .74, 1.62, .075, (.10, .03, .02)); label('NOT BEFORE', 0, .74, 1.52, .055, (.06, .06, .06)); return
-        for h in (1.28, 1.66): beam('a', 'wood', (-1.34, -.60, h), (1.34, -.60, h), .24, .03, (.5, .44, .37))
-        lamp_(.95, .55, 2.30, .18); goods()
+            for k in range(15): beam('a', 'steel', (-1.33, -.40, .99 + .096 * k), (1.33, -.40, .99 + .096 * k), .088, .03, (.12, .135, .12), up=(0, 1, 0))
+            box('a', 'plain', -.26, -.375, 1.42, .26, -.365, 1.74, LINEN); label('OPENS 6:40', 0, -.36, 1.62, .075, (.10, .03, .02)); label('NOT BEFORE', 0, -.36, 1.52, .055, (.06, .06, .06)); return
+        lamp_(.95, -.38, 2.44, .26); only(True, -.12, 0); goods(); whole()
     return b
 def crate(x, z, h, w, d, t=.20, col=(.55, .47, .36)):
     [beam('a', 'wood', (x - w, z + s * d, h + .05 + k * .09), (x + w, z + s * d, h + .05 + k * .09), .075, .016, col, up=(0, 1, 0)) for s in (-1, 1) for k in range(int(t / .09))]; [beam('a', 'wood', (x + s * w, z - d, h + .05 + k * .09), (x + s * w, z + d, h + .05 + k * .09), .075, .016, col, up=(1, 0, 0)) for s in (-1, 1) for k in range(int(t / .09))]; box('a', 'wood', x - w, z - d, h, x + w, z + d, h + .02, col)
@@ -74,13 +104,14 @@ def uniforms():
         for j in range(2 - (i == 2)): x, z = .30 + .30 * i, .18 + .26 * j; pipe('a', 'paint', [(x, z, .97), (x, z, 1.00), (x, z, 1.09), (x, z, 1.135)], [.150, .135, .10, .02], tone((.07, .085, .065), .08), 14)
     for h in (1.30, 1.68):
         for i in range(7): x = -1.15 + .385 * i; [box('a', 'plain', x - .16, -.70, h + .065 * k, x + .16, -.5, h + .06 + .065 * k, tone(FIELD if h < 1.5 else (.16, .15, .12), .08)) for k in range(4)]
-    box('a', 'plain', 1.10, .74, 1.05, 1.32, .76, 1.34, LINEN)
+    box('a', 'plain', 1.08, .50, .965, 1.30, .52, 1.24, LINEN)
 def arms():
     for k in range(4): z = .08 + .13 * k; pipe('a', 'plain', [(-1.2, z, 1.00), (-.95, z, 1.01), (.05, z, 1.00), (.16, z, 1.0)], [.045, .060, .038, .02], tone((.24, .20, .14), .08), 8); [torus('a', 'plain', (x, z, 1.0), .054, .007, (.10, .07, .04), 0, 12, 4) for x in (-1.0, -.6, -.2)]
     for i in range(2): box('a', 'paint', .35 + .44 * i, .12, .96, .72 + .44 * i, .42, 1.14, tone((.060, .075, .045), .08)); beam('a', 'steel', (.42 + .44 * i, .43, 1.06), (.65 + .44 * i, .43, 1.06), .03, .015, IRON, up=(0, 1, 0))
     for i in range(9): x = -1.16 + .29 * i; beam('a', 'wood', (x, -.52, 1.00), (x, -.50, 1.30), .055, .035, (.45, .28, .16)); pipe('a', 'steel', [(x, -.50, 1.28), (x, -.48, 1.95)], .016, IRON, 6); beam('a', 'steel', (x, -.50, 1.24), (x, -.49, 1.50), .045, .03, IRON)
     beam('a', 'wood', (-1.3, -.44, 1.62), (1.3, -.44, 1.62), .05, .04, None); pipe('a', 'steel', [(-1.3, -.41, 1.42), (1.3, -.41, 1.42)], .008, GREY, 5)
-for no, title, goods in ((1, 'SOAP. OIL', soap), (2, 'STORES', uniforms), (3, 'TINS', tins), (4, 'CLOTH', coats), (5, 'BOOTS', boots), (6, 'BREAD', None), (7, 'TURNIPS', turnips), (8, 'ARMS', arms)): piece('hd_stall_%d' % no, stall_(no, title, goods, goods is None), glow=LAMPS, clips=DRY)
+for no, title, goods, drop in ((1, 'SOAP. OIL', soap, .83), (2, 'STORES', uniforms, .83), (3, 'TINS', tins, .83), (4, 'CLOTH', coats, .48), (5, 'BOOTS', boots, .83), (6, 'BREAD', None, 0), (7, 'TURNIPS', turnips, .83), (8, 'ARMS', arms, .74)):
+    piece('hd_stall_%d' % no, stall_(no, goods, drop, goods is None), clips=DRY); piece('hd_table_%d' % no, table_(no, title, goods, goods is None), glow=None if goods is None else LAMPS, clips=DRY)
 def counter_():
     """where the books are stamped: a counter with three windows behind bars. 4 by 1"""
     box('a', 'paint', -1.92, -.30, 0, 1.92, .30, 1.04, FIELD); box('a', 'paint', -1.94, -.32, 0, 1.94, .32, .14, IRON); box('a', 'wood', -1.98, -.40, 1.04, 1.98, .42, 1.10, (.55, .46, .36)); [box('a', 'paint', x - .02, .30, .16, x + .02, .325, 1.02, tuple(v * .75 for v in FIELD)) for x in (-1.28, -.64, 0, .64, 1.28)]

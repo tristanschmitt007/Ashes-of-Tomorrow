@@ -14,7 +14,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import maplib
 from maplib import Map, KIT
 for f in ("alpine_rock", "snow", "moss", "forest_floor", "swamp_mud", "leaf_litter"):
-    if f not in maplib.FLOORS and len(maplib.FLOORS) < 26: maplib.FLOORS.append(f)
+    if f not in maplib.FLOORS: maplib.FLOORS.append(f)
 W, H, EDGE, RIGHT = 216, 116, 102, 204
 LOW = "flag('kw_truth') or flag('kw_drowned')"; FULL = "not (%s)" % LOW; LAMPS = "not (flag('kw_truth') or flag('kw_drowned'))"; WARDENS = "not flag('kw_ruhl') and not flag('kw_drowned')"
 def say(t, kind="info"): return "say('%s', '%s')" % (t.replace("'", "\\'"), kind)

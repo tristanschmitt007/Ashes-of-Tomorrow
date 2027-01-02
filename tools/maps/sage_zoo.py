@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import maplib
 from maplib import Map
 for f in ("grass_lush", "meadow", "asphalt_overgrown", "leaf_litter", "moss", "farmland"):
-    if f not in maplib.FLOORS and len(maplib.FLOORS) < 26: maplib.FLOORS.append(f)
+    if f not in maplib.FLOORS: maplib.FLOORS.append(f)
 Z = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '../data/zoo_plan.json')))
 
 W, H, CX, CZ = 290, 290, 145, 110
@@ -119,10 +119,10 @@ for k, v in Z["exhibits"].items():
 # ---------------------------------------------------------------- the middle of the park: the elephant, the market, the clock
 KIT["mara"]["elephant"].update(name="Mara", dialogue="zoo_elephant", desc="An elephant in bronze, larger than life. One of her knees is as bright as gold.")
 def mid(pid_, x, z, r=0, **kw): return m.prop(pid_, CX + x, CZ + z, r, **kw)
-mid("t_stall", -18, -9, name="Samira's stall", desc="Saucepans, boots, lamp oil. Everything hangs so that it can be taken down in four minutes."); mid("crate", -20, -9); mid("sack_pile", -15, -9, name="Sacks"); mid("handcart", -22, -8, name="Samira's cart", desc="Packed by ten to eight, every evening since the evening when it wasn't.")
-mid("market_stall", 14, -9, name="Lise's stall", desc="A tin roof, an oven on wheels, and a queue that knows each other by name."); mid("w_barrel_stove", 17, -9, name="Oven"); mid("cooking_pot", 18, -8, name="Bean soup"); mid("table_round", 21, -6, name="Standing table"); mid("table_round", 24, -7, name="Standing table")
-mid("market_stall_b", -10, 15, name="Fish stall", desc="Carp, by the head. Two heads count as one."); mid("barrel", -10, 18, name="Live carp", desc="It looks at you with all of its eyes.")
-mid("market_stall_b", -10, -18, name="Exchange", desc="Children's clothes, in sizes. You bring the last size and take the next one."); mid("crate", -10, -15)
+MK = {"zoo_samira": m.stall("tinker", CX - 18, CZ - 10, "blue", name="Samira's stall", desc="Saucepans, boots, lamp oil. Everything hangs so that it can be taken down in four minutes.")}; mid("crate", -20, -9); mid("sack_pile", -15, -9, name="Sacks"); mid("handcart", -22, -8, name="Samira's cart", desc="Packed by ten to eight, every evening since the evening when it wasn't.")
+MK["zoo_lise"] = m.stall("bread", CX + 14, CZ - 10, "red", name="Lise's stall", desc="A striped roof, an oven on wheels, and a queue that knows each other by name."); mid("w_barrel_stove", 17, -9, name="Oven"); mid("cooking_pot", 18, -8, name="Bean soup"); mid("table_round", 21, -6, name="Standing table"); mid("table_round", 24, -7, name="Standing table")
+MK["zoo_petra"] = m.stall("fish", CX - 11, CZ + 14, "green", "y", name="Fish stall", desc="Carp, by the head. Two heads count as one."); mid("barrel", -10, 18, name="Live carp", desc="It looks at you with all of its eyes.")
+MK[""] = m.stall("cloth", CX - 11, CZ - 20, "rust", "y", name="Exchange", desc="Children's clothes, in sizes. You bring the last size and take the next one."); mid("crate", -10, -15)
 mid("wall_clock_post", 4, 12, name="Zoo clock", desc="Underneath it hangs the feeding bell, as big as a bucket. The rope has been darkened by hands. OTTILIE ONLY.")
 mid("notice_board", -4, 12, name="Notice board", use="window('jobs')", desc="LOST, FOUND, WANTED. And a list: who was late last month, and by how many minutes.")
 for x, z in ((-5, 18), (3, 18)): mid("z_bank_x", x, z, solid=False, name="Bench", desc="Made for looking at an elephant.")
@@ -232,7 +232,7 @@ for i in range(90):
 # ---------------------------------------------------------------- people
 def A(tpl, k, x, z, face=2, id=None, **kw): a, b = at(k)(x, z) if k else (x, z); return m.actor(tpl, a, b, id=id or tpl, face=face, **kw)
 A("zoo_bolko", None, 150, 213, 2); A("zoo_stetten", None, 174, 236, 6); A("zoo_trav1", None, 191, 250, 2); A("zoo_trav2", None, 188, 253, 0)
-A("zoo_samira", "mara", -15, -7, 2); A("zoo_lise", "mara", 15, -6, 2); A("zoo_petra", "mara", -7, 16, 0)
+for k in ("zoo_samira", "zoo_lise", "zoo_petra"): A(k, None, *MK[k]["sell"][:3])
 A("zoo_director", "lions", 1, -5, 1, **{"if": "not flag('zoo_bear_dead') and not (flag('zoo_roar') and day() > num('zoo_roar_day') + 3)"})
 A("zoo_jakob", "palm_hall", -8, 2, 4, wander=3); A("zoo_erna", "palm_hall", 7, -13, 4); A("zoo_nele", "palm_hall", 5, 4, 6)
 A("zoo_magda", "reptiles", -9, -9, 2); A("zoo_falk", "reptiles", -9, 3, 4)
@@ -268,6 +268,12 @@ DAYS["zoo_bolko"] = [[5, "post"], [19.9, "inside", 150, 213, 155, 208]]; DAYS["z
 DAYS["zoo_trav1"] = [[6, "post"], [18, "fire", 190, 252], [22, "sleep", 190, 252]]; DAYS["zoo_trav2"] = [[6, "post"], [18.5, "fire", 190, 252], [22.5, "sleep", 190, 252]]
 ROUND = [[x, y] for x, y in ((44, 108), (78, 110), (132, 124), (158, 124), (212, 110), (278, 110), (278, 192), (212, 192), (145, 194), (78, 192), (12, 192), (12, 112))]
 DAYS["zoo_director"] = {"flag('zoo_bear_well')": [[4.2, "post"], [20.9, "guard", ROUND]], "": [[0, "post"]]}
+# the market under the feet of the founder: three sell, and half a dozen look
+for k in ("zoo_samira", "zoo_lise", "zoo_petra"): DAYS[k] = [[r[0], "sell", *MK[k]["sell"]] if r[1] == "post" else r for r in DAYS[k]]
+LOOK = [q for v in MK.values() for q in v["front"]]
+for i, k in enumerate(("zoo_folk1", "zoo_folk2", "zoo_folk4", "zoo_folk6", "zoo_folk8")): DAYS[k] = [[r[0], "browse", LOOK[i * 2 % len(LOOK):] + LOOK[:i * 2 % len(LOOK)]] if r[1] == "post" else r for r in DAYS[k]]
+DAYS["zoo_falk"] = [DAYS["zoo_falk"][0], [8, "work", *at("reptiles")(-10, 3), 6, "use"], [10, "post"], [15, "work", *at("reptiles")(-10, 3), 6, "use"], [17, "post"], *DAYS["zoo_falk"][1:]]
+b_ = at("bison"); DAYS["zoo_wilma"] = [[r[0], "sell", *b_(-12, -17), 2, [list(b_(-11, -17))]] if r[1] == "post" else r for r in DAYS["zoo_wilma"]]
 maplib.daily("sage_zoo", DAYS)
 
 # ---------------------------------------------------------------- ways in and out

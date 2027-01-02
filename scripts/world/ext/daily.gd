@@ -8,6 +8,8 @@ extends Node
 ##    lie    in a bedroll on that spot, the feet towards `more`
 ##    inside goes to x, y (a door) and is out of sight in a house nobody else can enter: `more` = x, y of a tile within its walls
 ##    A day may depend on what happened: {condition: [...], "": [...]}, the first one that holds is lived.
+##    sell   stands there behind a counter, facing `more[0]`; `more[1]` = [[x, y], ...]: other places behind it (ext/trade.gd)
+##    browse goes from stall to stall: x = [[x, y, face], ...]
 ##    work   stands there facing `more[0]` and works   guard  walks from point to point: x = [[x, y], ...]     bedroll beside that fire
 ##  * Everybody else who lives beside a campfire (raiders, travellers, traders on the road) sits round it in the evening and
 ##    sleeps there from ten to six. Where two or more sleep, one keeps watch; the second takes over at two.
@@ -407,6 +409,14 @@ func target(a) -> Dictionary:
 		"stand", "work":
 			out["hex"] = Vector2i(x, y); out["face"] = int(e[4]) if e.size() > 4 else s["face"]
 			if e.size() > 5: out["how"] = String(e[5])
+		"sell":
+			out["hex"] = Vector2i(x, y); out["face"] = int(e[4]) if e.size() > 4 else s["face"]
+			out["spots"] = [Vector2i(x, y)] + ((e[5] as Array).map(func(q): return Vector2i(int(q[0]), int(q[1]))) if e.size() > 5 else [])
+			if s["state"] == "sell" and (out["spots"] as Array).has((s["spot"] as Dictionary).get("hex")): out["hex"] = s["spot"]["hex"]      # (wherever behind the counter it is just now)
+		"browse":
+			var stops: Array = e[2]
+			var n := (int(s.get("leg", posmod(hash(a.id), stops.size())))) % stops.size()
+			out["hex"] = Vector2i(int(stops[n][0]), int(stops[n][1])); out["face"] = int(stops[n][2])
 		"lie":
 			out["do"] = "sleep"
 			var c := Vector2(x + 0.5, y + 0.5)
@@ -575,6 +585,9 @@ func _arrive(a, t: Dictionary, quick := false) -> void:
 					if at == Vector2.INF: k = "fire"; at = t["at"]
 				a.settle(k, int(t["face"]), at, 0.0, quick)
 				if t.get("low", false): _part_grass(a, at, int(t["face"]))
+		"browse":
+			a.turn_to(int(t["face"]))
+			s["t"] = randf_range(14.0, 32.0)
 		_:
 			if t.has("look"): a.face_to(t["look"])
 			elif int(t.get("face", -1)) >= 0 and int(t.get("r", 0)) == 0: a.turn_to(int(t["face"]))
@@ -747,6 +760,10 @@ func _carry_on(a, s: Dictionary, t: Dictionary) -> void:
 			s["leg"] = int(s.get("leg", 0)) + 1
 			s["state"] = ""
 			s["t"] = 0.0
+		"browse":
+			s["leg"] = int(s.get("leg", posmod(hash(a.id), 97))) + 1 + randi() % 2
+			s["state"] = ""
+			s["t"] = 0.0
 
 func _hears(a, s: Dictionary, dt: float) -> bool:
 	## Steps near somebody asleep. True: awake now.
@@ -912,6 +929,7 @@ func _chat(dt: float) -> void:
 		who.bark_t = 0.0
 		who.bark(String(lines[i]))
 		if who.rest in CHAIRS: who.settle("talk", -1, Vector2.INF)
+		elif map.ext.has("trade"): map.ext["trade"].speaks(who, 2.0 + String(lines[i]).length() * 0.03)
 		_talk["i"] = i + 1
 		_talk["t"] = 2.2 + String(lines[i]).length() * 0.035
 		map._bark_cd = 9.0

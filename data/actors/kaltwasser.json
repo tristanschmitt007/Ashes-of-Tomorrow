@@ -1,7 +1,7 @@
 {
  "kw_ottla": {
   "name": "Warden Ottla Senn",
-  "sprite": "tp_villager_f_y",
+  "sprite": "tp_villager_f",
   "tint": "#8c9aa4",
   "portrait": "f_old",
   "level": 6,
@@ -138,7 +138,7 @@
  },
  "kw_luzi": {
   "name": "Luzi Caflisch",
-  "sprite": "tp_villager_m_z",
+  "sprite": "tp_villager_m",
   "tint": "#9c9484",
   "portrait": "m_old",
   "level": 3,
@@ -175,7 +175,7 @@
  },
  "kw_nell": {
   "name": "Nell Ruoff",
-  "sprite": "tp_villager_f_z",
+  "sprite": "tp_villager_f",
   "tint": "#a89478",
   "portrait": "f_villager",
   "level": 3,
@@ -216,7 +216,7 @@
  },
  "kw_urs": {
   "name": "Urs Gamper",
-  "sprite": "tp_villager_m_y",
+  "sprite": "tp_villager_m",
   "tint": "#8a9490",
   "portrait": "m_old",
   "level": 4,
@@ -271,7 +271,7 @@
  },
  "kw_balz": {
   "name": "Balz Ruoff",
-  "sprite": "tp_villager_m_z",
+  "sprite": "tp_villager_m",
   "tint": "#9c8c70",
   "portrait": "m_old",
   "level": 5,
@@ -359,7 +359,7 @@
  },
  "kw_dorli": {
   "name": "Dorli Kast",
-  "sprite": "tp_villager_f_z",
+  "sprite": "tp_villager_f",
   "tint": "#b0a090",
   "portrait": "f_old",
   "level": 3,
@@ -646,7 +646,7 @@
  },
  "kw_guest1": {
   "name": "Man from the Mühltal",
-  "sprite": "tp_villager_m_z",
+  "sprite": "tp_villager_m",
   "tint": "#a8a48c",
   "portrait": "m_villager",
   "level": 2,
@@ -682,7 +682,7 @@
  },
  "kw_guest2": {
   "name": "Man from the Lärchental",
-  "sprite": "tp_villager_m_y",
+  "sprite": "tp_villager_m",
   "tint": "#98a088",
   "portrait": "m_old",
   "level": 2,

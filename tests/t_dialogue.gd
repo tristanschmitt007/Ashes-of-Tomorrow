@@ -302,7 +302,7 @@ func _test_rumours() -> void:
 		var reg: Dictionary = td["regions"].get(r, {})
 		_check((reg.get("rumours", []) as Array).size() >= 3 and (reg.get("about", []) as Array).size() >= 1 and (reg.get("hazard", []) as Array).size() >= 1, "region %s has rumours, {about} and {hazard}" % r)
 		for ru in reg.get("rumours", []):
-			if ru.has("loc"): _check(DB.locations.has(String(ru["loc"])) and not DB.locations[String(ru["loc"])].get("hidden", false), "rumour %s points at a real, open location (%s)" % [ru.get("id"), ru.get("loc")])
+			if ru.has("loc"): _check(DB.locations.has(String(ru["loc"])) and str(DB.locations[String(ru["loc"])].get("hidden", false)) != "true", "rumour %s points at a real, open location (%s)" % [ru.get("id"), ru.get("loc")])
 			if ru.has("if"): _check(G.eval(ru["if"]) is bool, "rumour %s: condition evaluates" % ru.get("id"))
 	var here: String = G.here_region()
 	for k in G.state["flags"].keys():

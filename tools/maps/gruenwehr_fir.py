@@ -9,7 +9,7 @@ import maplib
 from maplib import Map
 from maps.e2 import room, enclose
 for f in ("forest_floor", "moss"):
-    if f not in maplib.FLOORS and len(maplib.FLOORS) < 26: maplib.FLOORS.append(f)
+    if f not in maplib.FLOORS: maplib.FLOORS.append(f)
 GLOW = dict(color="#8df0a6", r=5.5, e=1.15, flicker=.06, z=2.2, always=True)
 COLD = dict(color="#bcd6c8", r=5.5, e=.85, flicker=.45, z=2.2, always=True)
 SCREEN = dict(color="#5aff8a", r=3.5, e=.8, flicker=.12, z=1.0, always=True)

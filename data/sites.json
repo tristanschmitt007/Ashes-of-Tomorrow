@@ -84,6 +84,7 @@
  },
  "people": {
   "innkeeper": {"m": ["traveller_m"], "f": ["traveller_f"], "dialogue": "generic_innkeeper", "barter": {"stock": "stock_food", "money": [50, 120], "markup": 1.3, "buys": ["food", "drink"], "restock_days": 1}},
+  "stallkeeper": {"m": ["traveller_m"], "f": ["traveller_f"], "dialogue": "generic_merchant", "barter": {"stock": "stock_food", "money": [40, 90], "markup": 1.1, "buys": ["food", "drink"], "restock_days": 1}},
   "merchant": {"m": ["caravan_trader"], "f": ["caravan_apothecary"], "dialogue": "generic_merchant", "barter": {"stock": "stock_general", "money": [110, 240], "markup": 1.4, "buys": "all", "restock_days": 3}},
   "arms": {"m": ["caravan_trader"], "f": ["scavenger_armed"], "dialogue": "generic_merchant", "barter": {"stock": "stock_weapons", "money": [120, 260], "markup": 1.45, "buys": ["weapon", "ammo", "armor", "material"], "restock_days": 4}},
   "tinker": {"m": ["caravan_trader"], "f": ["scavenger_armed"], "dialogue": "generic_merchant", "barter": {"stock": "stock_tech", "money": [90, 200], "markup": 1.45, "buys": ["tech", "material", "misc"], "restock_days": 4}},

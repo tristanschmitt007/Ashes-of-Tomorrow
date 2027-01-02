@@ -276,5 +276,195 @@
    ]
   ],
   "always": []
+ },
+ "dm_aagje_stock": {
+  "rolls": [
+   3,
+   5
+  ],
+  "items": [
+   [
+    "kraut",
+    3
+   ],
+   [
+    "herb_woundwort",
+    2
+   ],
+   [
+    "herb_bitterroot",
+    1
+   ],
+   [
+    "berries_wild",
+    2
+   ],
+   [
+    "tea_nettle",
+    2
+   ]
+  ],
+  "always": [
+   [
+    "kraut",
+    2
+   ],
+   [
+    "ns_onions",
+    3
+   ]
+  ]
+ },
+ "dm_joop_stock": {
+  "rolls": [
+   2,
+   4
+  ],
+  "items": [
+   [
+    "canned_fish",
+    3
+   ],
+   [
+    "meat_raw",
+    2
+   ],
+   [
+    "rope",
+    1
+   ]
+  ],
+  "always": [
+   [
+    "dm_catfish",
+    2
+   ],
+   [
+    "canned_fish",
+    2
+   ]
+  ]
+ },
+ "dm_neeltje_stock": {
+  "rolls": [
+   3,
+   5
+  ],
+  "items": [
+   [
+    "cloth",
+    4
+   ],
+   [
+    "leather",
+    1
+   ],
+   [
+    "gw_mittens",
+    2
+   ],
+   [
+    "sewing_kit",
+    1
+   ],
+   [
+    "bedroll",
+    1
+   ],
+   [
+    "armor_patch",
+    1
+   ]
+  ],
+  "always": [
+   [
+    "cloth",
+    5
+   ],
+   [
+    "sewing_kit",
+    1
+   ]
+  ]
+ },
+ "dm_kees_stock": {
+  "rolls": [
+   6,
+   9
+  ],
+  "items": [
+   [
+    "@pool_junk",
+    5
+   ],
+   [
+    "@pool_components",
+    3
+   ],
+   [
+    "scrap_metal",
+    3
+   ],
+   [
+    "gears",
+    2
+   ],
+   [
+    "spring",
+    2
+   ],
+   [
+    "val_silver",
+    0.3
+   ],
+   [
+    "junk_cutlery",
+    2
+   ]
+  ],
+  "always": [
+   [
+    "scrap_metal",
+    6
+   ],
+   [
+    "wire",
+    3
+   ]
+  ]
+ },
+ "dm_hanne_stock": {
+  "rolls": [
+   2,
+   4
+  ],
+  "items": [
+   [
+    "hardtack",
+    3
+   ],
+   [
+    "bread",
+    3
+   ],
+   [
+    "trail_cake",
+    2
+   ],
+   [
+    "tea_nettle",
+    1
+   ]
+  ],
+  "always": [
+   [
+    "bread",
+    5
+   ],
+   [
+    "hardtack",
+    3
+   ]
+  ]
  }
 }

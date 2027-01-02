@@ -19,7 +19,7 @@ def atlas():
     m.mat = "scrap"; m.mats = [(46, 2, 70, 34, "bunker")]
     F = "metal_plate"
     room(m, 4, 6, 44, 30, F); room(m, 22, 31, 25, 33, "metal_grate")                                          # the hold, and the way in
-    m.patches("metal_grate", 9, 1.2, 2.6, rect=(6, 12, 36, 16), only=[F]); m.patches("wood_planks", 7, 2, 3.5, rect=(6, 14, 34, 14), only=[F])
+    room(m, 6, 10, 42, 15, "wood_planks"); room(m, 6, 16, 14, 28, "wood_planks"); room(m, 24, 17, 32, 23, "wood_planks"); room(m, 21, 24, 26, 30, "metal_grate")      # boards in front of the stalls and under the council's table, a grating where one comes in
     room(m, 45, 16, 64, 17, "metal_grate"); room(m, 49, 5, 61, 13, "carpet_red"); room(m, 63, 5, 67, 13, "wood_planks")          # the gangway; the harbour office; where she sleeps
     room(m, 49, 20, 66, 30, "wood_planks")                                                                   # the chart room
     room(m, 55, 14, 55, 15, "carpet_red"); room(m, 55, 18, 55, 19, "wood_planks"); room(m, 62, 9, 62, 9, "wood_planks")
@@ -32,8 +32,11 @@ def atlas():
     for i, y in enumerate((9, 16, 23)): m.prop("cargo_container", 4, y, 1, name=("Box 880", "Box 4031", "Box 66")[i], desc=("A barber, Tuesdays.", "Ping-pong balls. They had to shut it again at once.", "Nobody draws number sixty-six. They put it back into the hat and say nothing about it.")[i])
     # the market
     def P(n, x, y, r=0, **kw): return m.prop(n, x, y, r, **kw)
-    P("wh_stall_junk", 12, 12, name="Ilse's stall", desc="Box 398, as far as it goes."); P("crate", 15, 12, name="Toasters"); P("w_crate_wood", 11, 12, name="Toasters"); P("market_stall", 20, 11, name="Sausages", desc="What they're made of is written up on a board, and rubbed out again, and written up."); P("w_barrel_stove", 23, 11, name="Smoker", desc="Under the NO SMOKING."); P("market_stall_b", 29, 11, name="Tins without a label", desc="Three tokens, or five with a hint."); P("crate", 32, 11); P("crate", 32, 12)
-    P("wh_stall_fish", 36, 14, name="Dried fish", desc="It was alive at low water."); P("market_stall", 10, 18, name="Coats", desc="Out of the wardrobes of the Saint Elmo. In some of the pockets there are still theatre tickets."); P("market_stall_b", 10, 25, name="Lamps and wicks"); P("handcart_sacks", 14, 27, name="Sea salt"); P("barrel", 36, 18, name="Brine"); P("barrel", 37, 19, name="Brine"); P("sack_pile", 42, 22, name="Salt"); P("sack_pile", 42, 23, name="Salt")
+    st = {"wh_trader": m.stall("guns", 12, 10, "rust", name="Ilse's stall", desc="Box 398, as far as it goes."), "wh_hauke": m.stall("sausage", 19, 10, "red", name="Sausages", desc="What they're made of is written up on a board, and rubbed out again, and written up."),
+          "wh_lene": m.stall("tins", 27, 10, "green", name="Tins without a label", desc="Three tokens, or five with a hint."), "wh_folkert": m.stall("fish", 34, 10, "blue", name="Dried fish", desc="It was alive at low water."),
+          "wh_gesche": m.stall("cloth", 8, 17, "red", "y", name="Coats", desc="Out of the wardrobes of the Saint Elmo. In some of the pockets there are still theatre tickets."), "wh_momke": m.stall("lamps", 8, 23, "green", "y", name="Lamps and wicks")}
+    fronts = [q for v in st.values() for q in v["front"][::2]]
+    P("crate", 15, 10, name="Toasters"); P("w_crate_wood", 11, 10, name="Toasters"); P("w_barrel_stove", 22, 10, name="Smoker", desc="Under the NO SMOKING."); P("crate", 30, 10); P("crate", 31, 10); P("handcart_sacks", 14, 27, name="Sea salt"); P("barrel", 36, 18, name="Brine"); P("barrel", 37, 19, name="Brine"); P("sack_pile", 42, 22, name="Salt"); P("sack_pile", 42, 23, name="Salt")
     for x, y in ((16, 15), (28, 15), (38, 23), (15, 23)): P("lamp_floor", x, y, name="Market lamp", light=OIL, desc="A cargo lamp on a boat's stanchion.")
     for x, y in ((14, 14), (26, 14), (38, 13), (20, 22), (32, 22), (10, 22), (24, 29), (40, 27)): m.light(x, y, **{k: v for k, v in HANG.items() if k != "z"}, z=4.5)
     m.container("crate", 41, 11, loot="wh_crate", name="Drawn and not fetched", desc="A name on a slip. He drowned on the Thursday before.", use=THEFT); m.container("w_trunk_duffel", 42, 12, loot="wh_crate", name="Box 12, the rest", use=THEFT); m.container("crate", 8, 29, loot="wh_crate", name="A box", use=THEFT)
@@ -55,9 +58,11 @@ def atlas():
     for x, y in ((55, 9), (65, 9), (55, 26), (63, 26), (51, 22), (50, 16), (60, 16)): m.light(x, y, color="#ffd8a0", r=8, e=.95, flicker=.03, z=3.0, always=True)
     # who is here
     A = lambda t, x, y, f=2, id=None, **kw: m.actor(t, x, y, id=id or t, face=f, **kw)
-    A("wh_swantje", 54, 7, 2); A("wh_tjark", 57, 25, 6); A("wh_trader", 13, 11, 2); A("wh_watch1", 27, 29, 4, id="wh_watch4"); A("wh_folk1", 24, 14, 6, id="wh_folk9", wander=3); A("wh_folk2", 18, 20, 2, id="wh_folk10", wander=4); A("wh_folk6", 34, 18, 1, id="wh_folk11", wander=4); A("wh_folk5", 30, 14, 6, id="wh_folk12", wander=2)
+    A("wh_swantje", 54, 7, 2); A("wh_tjark", 57, 25, 6); [A(k, *v["sell"][:2], v["sell"][2]) for k, v in st.items()]; A("wh_watch1", 27, 29, 4, id="wh_watch4"); A("wh_folk1", 24, 14, 6, id="wh_folk9", wander=3); A("wh_folk2", 18, 20, 2, id="wh_folk10", wander=4); A("wh_folk6", 34, 18, 1, id="wh_folk11", wander=4); A("wh_folk5", 30, 14, 6, id="wh_folk12", wander=2)
     maplib.daily(m.id, {"wh_swantje": {"quest('wh_high_water') == 110": [[6, "post"], [18, "stand", 52, 11, 2], [22.5, "sleep", 64, 5]], "": [[6, "post"], [20, "stroll", 56, 11, 4], [23.8, "sleep", 64, 5]]}, "wh_tjark": [[5, "post"], [14, "stand", 62, 25, 6], [16, "post"], [21.5, "sleep", 50, 28]],
-                        "wh_trader": [[7, "post"], [20, "seat", 27, 19], [22, "stand", 15, 10, 2]], "wh_folk9": [[7, "post"], [19, "seat", 26, 21], [23, "post"]], "wh_folk10": [[8, "post"], [19.2, "seat", 28, 21], [22.8, "post"]], "wh_folk11": [[6.5, "post"], [18.5, "seat", 18, 27]], "wh_folk12": [[6.8, "post"], [18.8, "seat", 30, 27]]})
+                        "wh_trader": [[7, "sell", *st["wh_trader"]["sell"]], [20, "seat", 27, 19], [22, "stand", 15, 14, 2]], "wh_folk9": [[7, "browse", fronts], [14, "post"], [19, "seat", 26, 21], [23, "post"]], "wh_folk10": [[8, "browse", fronts[5:] + fronts[:5]], [19.2, "seat", 28, 21], [22.8, "post"]], "wh_folk11": [[6.5, "post"], [10, "browse", fronts[8:] + fronts[:8]], [18.5, "seat", 18, 27]], "wh_folk12": [[6.8, "post"], [12, "browse", fronts[3:] + fronts[:3]], [18.8, "seat", 30, 27]],
+                        # the stallholders live in the boxes behind their stalls
+                        **{k: [[h, "sell", *st[k]["sell"]], [e, "stroll", 20 + 5 * i, 24, 4], [e + 1.6, "inside", 7 + 6 * i, 9, 7 + 6 * i, 7]] for i, (k, h, e) in enumerate((("wh_hauke", 8, 21), ("wh_lene", 8.5, 19), ("wh_folkert", 7, 18.5), ("wh_gesche", 9, 20), ("wh_momke", 7.5, 21.5)))}})
     m.validate(); m.save()
 
 

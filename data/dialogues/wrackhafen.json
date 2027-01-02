@@ -4066,5 +4066,793 @@
     ]
    }
   }
+ },
+ "wh_fokke": {
+  "name": "Fokke Poll",
+  "portrait": "m_old",
+  "start": [
+   {
+    "if": "flag('wh_fokke_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Tide's out at four,\" says Fokke Poll, \"and so am I. What's there is there. By nine it's on the board.\"\n\nHe turns a shoe round so that the better side faces you. It is a left one. All of them are. \"Somewhere down the coast,\" he says, \"there's a man standing with the *right* ones, and he's cursing.\"",
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('wh_fokke')"
+      ]
+     },
+     {
+      "text": "Why nothing with a name?",
+      "to": "name",
+      "any": true
+     },
+     {
+      "text": "What was the strangest thing you've found?",
+      "to": "odd",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_fokke_met')"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "text": "\"Nothing with a name in it,\" says Fokke Poll. \"Apart from that, help yourself. I mean, pay.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('wh_fokke')"
+      ]
+     },
+     {
+      "text": "Why nothing with a name?",
+      "to": "name",
+      "any": true
+     },
+     {
+      "text": "What was the strangest thing you've found?",
+      "to": "odd",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "name": {
+    "text": "\"Because then it isn't *found*. Then it's only on its way.\" He takes a tobacco tin out from under the board and opens it. There are rings in it, and a pair of spectacles, and a brass tag. \"These go up to the pastor. He's got a shelf for them. Four times somebody has come and asked. Four times in twenty years, and I'd stand here for every one of them again.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "odd": {
+    "text": "\"Footprints,\" says Fokke. \"Coming *out*. Low water, flat sand, and a row of them from the edge of the sea up to the harbour wall. Long feet. No heel.\" He puts the shoe down very carefully beside the others. \"And none going back. I went home and counted my children. They're all over thirty, but I counted them.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "wh_trine": {
+  "name": "Trine Bruhn",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "flag('wh_trine_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "Trine Bruhn takes the end of a rope in her left hand, throws out her right, and a bystander ducks. \"*One*,\" she says.\n\nShe looks down at you from quite some way up. \"A fathom's as far as a person can reach. My mother said that. She didn't say *which* person. Since then people buy their rope from me and not from Tine.\"",
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('wh_trine')"
+      ]
+     },
+     {
+      "text": "Your sister doesn't sell rope any more?",
+      "to": "tine",
+      "any": true
+     },
+     {
+      "text": "What's the longest rope you've ever sold?",
+      "to": "long",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_trine_met')"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "text": "\"How many arms do you need?\" asks Trine Bruhn."
+     }
+    ],
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('wh_trine')"
+      ]
+     },
+     {
+      "text": "Your sister doesn't sell rope any more?",
+      "to": "tine",
+      "any": true
+     },
+     {
+      "text": "What's the longest rope you've ever sold?",
+      "to": "long",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "tine": {
+    "text": "\"She did for a week. People measured it at home.\" Trine doesn't laugh. You can see what it costs her. \"Then the sea brought nine hundred umbrellas, and I said: Tine, look, they're exactly your size.\" She winds up the rope, elbow and thumb. \"She didn't speak to me until the first rain. Then she sold forty before lunch, and *then* she spoke to me.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "long": {
+    "text": "\"Two hundred and ten.\" She didn't have to think about it. \"For the man with the boat who goes out to the rig. I asked him what's two hundred and ten fathoms deep out there. He said: nothing. And I said: then what do you want with the rope. And he said: *that it stays that way*.\" She wipes her hands. \"He paid in advance. They don't, usually.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "wh_tine": {
+  "name": "Tine Bruhn",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "flag('wh_tine_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"It'll rain at three,\" says Tine Bruhn. There isn't a cloud in the sky. She looks at you until you look up as well.\n\n\"Nine hundred umbrellas,\" she says. \"One container. Everybody laughed. In this town it rains on two days out of three, and sideways on the third.\" She opens one, and it's red and white, and for a moment there is a small, round piece of fair weather behind the counter.",
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('wh_tine')"
+      ]
+     },
+     {
+      "text": "How many have you got left?",
+      "to": "left",
+      "any": true
+     },
+     {
+      "text": "Can one of these be used for anything else?",
+      "to": "else",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_tine_met')"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "state.get('weather','') in ['rain','storm']",
+      "text": "\"*Well?*\" says Tine Bruhn from under an umbrella. She is radiant. \"What did I say? *What did I say?*\""
+     },
+     {
+      "text": "\"Still dry,\" says Tine Bruhn. She makes it sound like a threat."
+     }
+    ],
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('wh_tine')"
+      ]
+     },
+     {
+      "text": "How many have you got left?",
+      "to": "left",
+      "any": true
+     },
+     {
+      "text": "Can one of these be used for anything else?",
+      "to": "else",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "left": {
+    "text": "\"Three hundred and six. I've sold some of them twice. They come back in on the tide.\" She lowers her voice. \"People let go of them on the jetty, you know. When there's a wind. They say it slipped. I've stood there and watched them: they hold it up, and wait, and then they open their hand. Grown people.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "else": {
+    "text": "\"Hinnerk sleeps under two. The doctor splints with the ribs. And the children jump off the harbour wall with them.\" She thinks. \"It doesn't work. I've *told* them that it doesn't work. I've also told them which size works best.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "wh_hauke": {
+  "name": "Hauke Brandt",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "if": "flag('wh_hauke_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "A board hangs over the grill. It says FISH & on it, and after that something has been rubbed out, and written up, and rubbed out.\n\n\"It depends on the week,\" says Hauke Brandt, and turns six at once with his bare fingers. \"I'm honest. I write it up. Then people read it, and then they don't buy any. So I rub it out again. Then they ask.\" He shrugs. \"Nobody wants to *know*. They only want to have been told.\"",
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('wh_hauke')"
+      ]
+     },
+     {
+      "text": "What's in them this week?",
+      "to": "what",
+      "any": true
+     },
+     {
+      "text": "An open fire in a ship full of cargo?",
+      "to": "fire",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_hauke_met')"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "text": "\"Good week this week,\" says Hauke Brandt. \"You can have two.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('wh_hauke')"
+      ]
+     },
+     {
+      "text": "What's in them this week?",
+      "to": "what",
+      "any": true
+     },
+     {
+      "text": "An open fire in a ship full of cargo?",
+      "to": "fire",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "what": {
+    "text": "He looks left, and then right. Then he tells you.\n\nIt's seal. It's perfectly ordinary seal. \"But they've got such *eyes*,\" says Hauke Brandt unhappily. \"So I say that I'd rather not say, and then they think it's rat, and they're quite happy.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "fire": {
+    "text": "\"Swantje comes by every evening and puts her hand on the deck plates. If it's warm, I pay. It's been warm twice.\" He spits on the grill, and it hisses. \"Box forty-three thirty-one's behind that wall. Ping-pong balls. You've never seen anything burn like a ping-pong ball. So I'm careful. More careful than I look.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "wh_lene": {
+  "name": "Lene Ott",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "flag('wh_lene_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "Lene Ott holds a tin up to her ear and shakes it. Then she holds it up to yours.\n\n\"Peaches or eyeballs,\" she says. \"I've been doing this for nine years, and I can tell soup from stew. Stew thinks about it a bit longer. But peaches...\" She puts it back on the pyramid, very lightly. \"Three tokens. Five with a hint.\"",
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('wh_lene')"
+      ]
+     },
+     {
+      "text": "Have you ever opened one yourself?",
+      "to": "open",
+      "any": true
+     },
+     {
+      "text": "Who took the labels off?",
+      "to": "labels",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_lene_met')"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "text": "\"Three tokens,\" says Lene Ott, \"or five with a hint. The hint's free today. The hint is: soup.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('wh_lene')"
+      ]
+     },
+     {
+      "text": "Have you ever opened one yourself?",
+      "to": "open",
+      "any": true
+     },
+     {
+      "text": "Who took the labels off?",
+      "to": "labels",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "open": {
+    "text": "\"On Sundays. One.\" She shows you with her finger how big. \"Me and my husband, and the candle, and the opener. He holds the opener. He's blind, he says it's the only thing in the week where we both know the same.\" She smiles. \"Last Sunday it was *shoe polish*. We laughed until Box 731 knocked on the wall.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "labels": {
+    "text": "\"The sea. They were in the hold at the front, where it stood for a winter. When we got in, the labels were all lying on the floor, one on top of another, quite flat, eleven hundred of them. As if somebody had *sorted* them.\" She taps on a lid. \"Pretty labels. I've papered the bedroom with them.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "wh_folkert": {
+  "name": "Folkert Siems",
+  "portrait": "m_old",
+  "start": [
+   {
+    "if": "flag('wh_folkert_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "*Clack*, goes the fish on the board. \"Flounder,\" says Folkert Siems.\n\n*Clack.* \"Cod.\" *Clack.* \"That's the board. Sorry.\" He straightens the row. \"You can nail with it. You can row with it, if you've got to. And if you put it in water for two days, you can eat it. In that order.\"",
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('wh_folkert')"
+      ]
+     },
+     {
+      "text": "Who buys this?",
+      "to": "who",
+      "any": true
+     },
+     {
+      "text": "Did you go to sea yourself?",
+      "to": "sea",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_folkert_met')"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "text": "*Clack.* \"Morning,\" says Folkert Siems."
+     }
+    ],
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('wh_folkert')"
+      ]
+     },
+     {
+      "text": "Who buys this?",
+      "to": "who",
+      "any": true
+     },
+     {
+      "text": "Did you go to sea yourself?",
+      "to": "sea",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "who": {
+    "text": "\"Whoever goes further than they've told their people.\" He doesn't look up. \"For a day on the flats one takes bread. When somebody asks me for twelve of these, then I know something that his wife doesn't know yet.\" *Clack.* \"I give them thirteen. Then they've got one to come home with.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "sea": {
+    "text": "\"Forty years. Then one evening I put my foot on the jetty, and it stood *still*. And I thought: so that's what it's like.\" He puts the cod next to the flounder. \"I haven't been back on board since. Well. Except for this.\" He looks up at the ribs of the ship over his head. \"This one doesn't go anywhere. I asked first.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "wh_gesche": {
+  "name": "Gesche Mahn",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "flag('wh_gesche_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Row F, seat eleven,\" says Gesche Mahn, and holds out a black coat to you by the shoulders, as if you had been standing in it just now. \"Second night out. He went on his own. In the left pocket, *two* tickets.\"\n\nShe gives you time to think about it. \"Eighteen tokens,\" she says then. \"The tickets stay with me.\"",
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('wh_gesche')"
+      ]
+     },
+     {
+      "text": "You keep the tickets?",
+      "to": "tickets",
+      "any": true
+     },
+     {
+      "text": "What became of the passengers?",
+      "to": "gone",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_gesche_met')"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "text": "\"You're a forty-eight,\" says Gesche Mahn, \"with one shoulder that's been through something. Third row, on the left.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('wh_gesche')"
+      ]
+     },
+     {
+      "text": "You keep the tickets?",
+      "to": "tickets",
+      "any": true
+     },
+     {
+      "text": "What became of the passengers?",
+      "to": "gone",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "tickets": {
+    "text": "\"Four hundred and six. There's a piece on them, and a seat. I've drawn up a plan: who sat next to whom.\" She smooths a collar. \"F eleven was empty on the third night. And E seven, in front of it. And both of them have got *cocktail napkins* in their pockets, from the bar on the same deck.\" She is quite pink. \"I know it's a hundred and twenty years ago. I *know*. But I was so glad.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "gone": {
+    "text": "\"They'd got off. That's the good part. In Bergen, for the day, a trip to the fjord, be back on board at six.\" She hangs the coat back onto its hook. \"So nobody in these coats was on the ship. They all stood there without a coat on, that's all. Somewhere warm, I always say. I always say it's somewhere warm.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "wh_momke": {
+  "name": "Momke Dahl",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "if": "flag('wh_momke_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "Momke Dahl cleans a lamp glass with newspaper, breathes on it, and looks at you through it. He has one very big eye.\n\n\"Down here it's night all day,\" he says. \"Nobody thinks about that when they move into a ship. First week, they sit there and are glad that the roof's tight. Second week, they come to me.\"",
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('wh_momke')"
+      ]
+     },
+     {
+      "text": "When does a flame go blue?",
+      "to": "blue",
+      "any": true
+     },
+     {
+      "text": "Box 3119 is said to hum.",
+      "to": "hum",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('wh_momke_met')"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "text": "\"One turn to the left,\" says Momke Dahl, to you or to the lamp. \"There. Now it's a *person's* light.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('wh_momke')"
+      ]
+     },
+     {
+      "text": "When does a flame go blue?",
+      "to": "blue",
+      "any": true
+     },
+     {
+      "text": "Box 3119 is said to hum.",
+      "to": "hum",
+      "any": true
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "blue": {
+    "text": "\"When something else is burning with it.\" He puts the glass down. \"There's pockets, right at the bottom, where the bilge was. I go down with the lamp held low. Yellow's good. Small's bad. Blue, you don't run. You *never* run. You turn round slowly and you think of your mother.\" He holds up his hands. He has all of his fingers, and he knows that it's remarkable.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "hum": {
+    "text": "The newspaper stops.\n\n\"B flat,\" says Momke Dahl. \"I went up to it with the lamp once. And the flame leaned *over*. Towards it. There's no draught up there.\" He goes on polishing, faster than before. \"I told Swantje. That's why it's at the end of the list. And whenever we get near the end, somebody puts another one on.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
  }
 }

@@ -1,7 +1,7 @@
 {
  "ns_ruta": {
   "name": "Ruta Behm",
-  "sprite": "tp_villager_f_z",
+  "sprite": "tp_villager_f",
   "tint": "#9aa0a4",
   "portrait": "f_old",
   "level": 7,
@@ -61,7 +61,7 @@
  },
  "ns_ruta_valve": {
   "name": "Ruta Behm",
-  "sprite": "tp_villager_f_z",
+  "sprite": "tp_villager_f",
   "tint": "#9aa0a4",
   "portrait": "f_old",
   "level": 7,
@@ -121,7 +121,7 @@
  },
  "ns_ruta_quay": {
   "name": "Ruta Behm",
-  "sprite": "tp_villager_f_z",
+  "sprite": "tp_villager_f",
   "tint": "#9aa0a4",
   "portrait": "f_old",
   "level": 7,
@@ -168,7 +168,7 @@
  },
  "ns_krol": {
   "name": "Hedda Krol",
-  "sprite": "tp_villager_f_y",
+  "sprite": "tp_villager_f",
   "tint": "#a08c78",
   "portrait": "f_soldier",
   "level": 7,
@@ -273,7 +273,7 @@
  },
  "ns_pim": {
   "name": "Pim",
-  "sprite": "tp_villager_m_y",
+  "sprite": "tp_villager_m",
   "tint": "#98a0a0",
   "portrait": "m_villager",
   "level": 3,
@@ -312,7 +312,7 @@
  },
  "ns_wim": {
   "name": "Wim Tjaden",
-  "sprite": "tp_villager_m_z",
+  "sprite": "tp_villager_m",
   "tint": "#a09888",
   "portrait": "m_villager",
   "level": 5,
@@ -352,7 +352,7 @@
  },
  "ns_focko": {
   "name": "Focko Tammen",
-  "sprite": "tp_villager_m_y",
+  "sprite": "tp_villager_m",
   "tint": "#7c8890",
   "portrait": "m_old",
   "level": 5,

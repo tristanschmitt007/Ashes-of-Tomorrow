@@ -185,7 +185,7 @@ func _build() -> void:
 		var an2: Dictionary = _trk.get("anims", {})
 		_idle2 = an2.get("idle2", []) if _xname != "" else []
 		_walk2 = an2.get("walk2", []) if _xname != "" else []
-		for suf in ["_y", "_z", "_w"]:
+		for suf in ["_y", "_z", "_w", "_s"]:
 			var xe = DB.manifests["chars"].get(sprite_id + suf)
 			if xe is Dictionary: _more.append([int(xe.get("first", 0)), int(xe.get("n", 0)), sprite_id + suf, null])
 		var gear := Hands.worn(c, sprite_id)
@@ -496,6 +496,7 @@ func carried() -> String:
 	## Everybody else, raiders and other enemies too, takes it out only when they attack or are attacked, that is
 	## when they join a fight, and puts it away when the fight is over.
 	if dead or _trk.is_empty() or c.get("unconscious", false): return ""
+	if _ges_hand != "" and not _ges.is_empty(): return _ges_hand
 	var hid := Hands.of(c)
 	if hid == "": return ""
 	if c.get("team", "") == "player" or (String(c.get("ai", "")) == "guard" and not hostile_now): return hid
@@ -731,6 +732,97 @@ func use_item(item_id: String) -> void:
 	if dead or moving or _body == null: return
 	play("use", Callable(), [[0, Hands.use_model(item_id)]] if _hand != null else [])
 
+# ---------------------------------------------------------------- with the hands while standing (sheet <id>_s, tools/art_tripo_chars.py --stall)
+# name: [frames in their order, frames per second, over and over]. What is laid on a counter lies .96 m high (TOP in the tool).
+const GESTURES := {
+	"lean": [[2, 2, 2, 2, 2, 2, 2, 1, 0, 0, 0, 0, 0, 0, 0, 1, 2, 2, 2, 2, 2, 3, 4, 4, 4, 4, 4, 4, 3], 4.0, true],
+	"sort": [[0, 0, 0, 1, 2, 3, 4, 4, 4, 4, 3, 2, 1], 5.0, true],
+	"wipe": [[0, 1, 2, 3, 4, 5], 6.0, true],
+	"wave": [[0, 2, 3, 2, 1, 2, 3, 2, 1, 2, 0], 7.0, false],
+	"give": [[0, 0, 1, 2, 2, 2, 2, 2, 2, 2, 1, 0], 6.0, false],
+	"talk": [[0, 1, 1, 1, 1, 0, 2, 3, 3, 3, 2, 4, 5, 5, 5, 4, 2, 2, 1, 1, 0, 0], 4.0, true],
+	"cross": [[0, 0, 0, 0, 1, 1, 1], 2.0, true],
+	"look": [[1, 1, 1, 1, 0, 0, 0, 0, 0, 1, 1, 2, 2, 2, 2, 2], 4.0, true],
+	"take": [[1, 3, 4, 4, 5, 5, 5, 5, 5, 5, 5, 5, 4, 4, 3, 1], 4.0, false],
+}
+const ON_TOP := ["lean", "sort", "wipe", "give", "take"]      # the hands are over the board of the counter
+const OVER := preload("res://shaders/over.gdshader")
+var gesture_id := ""
+var _ges: Array = []
+var _ges_hand := ""
+var _ges_edge := 0.0
+var _ges_front := 0.0
+var _over: Node2D                       # what of the figure reaches over the counter in front of it: drawn a second time, over the counter
+var _over_s: Sprite2D
+
+func can_gesture() -> bool: return not cols_of("lean").is_empty()
+
+func gesture(id: String, edge := 0.0, front := 0.0, held := "") -> bool:
+	## Something a figure does with its hands while it stands, until the next one ("" ends it). edge, front: how far ahead of it, in
+	## metres, the board of a counter begins and ends (0: no counter). held: the hand model of what it holds meanwhile.
+	var had := gesture_id
+	gesture_id = ""
+	_ges = []
+	_ges_edge = 0.0
+	if _over != null: _over.visible = false
+	if id == "" or dead or rest != "" or not GESTURES.has(id):
+		_ges_hand = ""
+		if had != "" and _anim == "idle": _t = 0.0
+		return false
+	var g: Array = GESTURES[id]
+	var at := cols_of("look" if id == "take" else id)
+	if at.is_empty(): return false
+	var cs: Array = []
+	for i in g[0]: cs.append(int(at[0]) + int(i))
+	_ges = [cs, cs.size(), float(g[1]), bool(g[2])]
+	gesture_id = id
+	_ges_hand = held
+	_ges_edge = edge
+	_ges_front = front
+	if _anim == "idle": _t = randf() * 2.0 if bool(g[2]) else 0.0
+	if _hand != null and not _lock and _hand_id != carried(): show_hand(carried())
+	return true
+
+func _over_show() -> void:
+	## Arms on a counter: the figure stands behind it and is drawn before it, so its hands would vanish under the board. They are
+	## drawn once more on top, and the shader keeps only what lies beyond the edge of the board.
+	var on: bool = _ges_edge > 0.0 and _cur_frame >= XCOL and _body != null and _sheet.ends_with("_s") and visible
+	if not on:
+		if _over != null: _over.visible = false
+		return
+	if _over == null or not is_instance_valid(_over):
+		if get_parent() == null: return
+		_over = Node2D.new()
+		_over_s = Sprite2D.new()
+		_over_s.centered = false
+		_over_s.region_enabled = true
+		var m := ShaderMaterial.new()
+		m.shader = OVER
+		_over_s.material = m
+		_over.add_child(_over_s)
+		get_parent().add_child.call_deferred(_over)
+	var k: float = _body.get_meta("k", 1.0)
+	var down := 24.0 * (2.0 * _ges_front - 0.2) + 2.0
+	_over.visible = true
+	_over.position = position + Vector2(0, down)
+	_over.scale = scale
+	_over_s.texture = _body.texture
+	_over_s.region_rect = _body.region_rect
+	_over_s.scale = _body.scale
+	_over_s.offset = _body.offset - Vector2(0, down / maxf(0.1, scale.y)) * k
+	_over_s.modulate = _body.modulate
+	_over_s.self_modulate = _body.self_modulate
+	var sm: ShaderMaterial = _over_s.material
+	sm.set_shader_parameter("body_d", DB.tex("chars/%s_d.png" % _sheet))
+	sm.set_shader_parameter("cell", Vector4(_cur_frame - _sfirst, facing, _sn, 8))
+	sm.set_shader_parameter("fr", Vector3(_anchor.x, _anchor.y, _frame))
+	sm.set_shader_parameter("dir", Vector2.from_angle(facing * PI / 4.0))
+	sm.set_shader_parameter("edge", _ges_edge)
+
+func _exit_tree() -> void:
+	if _over != null and is_instance_valid(_over): _over.queue_free()
+	_over = null
+
 func muzzle() -> Vector2:
 	## Where a shot leaves, in the actor's own coordinates: the tip of the weapon in the hand, else chest height.
 	if _hand != null and _hand_id != "": return _hand.position + Hands.tip(_hand_id, _hand_tile).rotated(_hand.rotation)
@@ -786,6 +878,7 @@ func _set_frame(col: int) -> void:
 			var k: float = _body.get_meta("k", 1.0)
 			_body.region_rect = Rect2((col - first) * _frame * k, facing * _frame * k, _frame * k, _frame * k)
 	if _helm != null or _vest != null: _place_gear(col)
+	if _over != null or _ges_edge > 0.0: _over_show()
 	if _hand != null and _hand_id != "": _place_hand(col)
 	if _lamp != null: _place_lamp(col)
 
@@ -831,7 +924,8 @@ func _process(dt: float) -> void:
 		return
 	var a: Array = ANIMS[_anim]
 	var aw: Array = aim_cols() if (aim_pose and _hand_id != "" and (_anim == "idle" or _anim == "walk")) else []
-	if not _ov.is_empty() and _lock: a = _ov
+	if not _ges.is_empty() and _anim == "idle" and not moving and not aim_pose: a = _ges
+	elif not _ov.is_empty() and _lock: a = _ov
 	elif aw.size() == 2: a = [aw[0], aw[1], a[2], true]
 	elif _two and _anim == "idle": a = [_hidle[0], _hidle[1], a[2], true]
 	elif _two and _anim == "walk": a = [_hwalk[0], _hwalk[1], a[2], true]
@@ -864,6 +958,9 @@ func _process(dt: float) -> void:
 			_walk_fi = fi
 	elif fi >= int(a[1]):
 		fi = int(a[1]) - 1
+		if not _ges.is_empty() and not _lock:
+			gesture("")
+			return
 		if _lock:
 			_lock = false
 			_ov = []

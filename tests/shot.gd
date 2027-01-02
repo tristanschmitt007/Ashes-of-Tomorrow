@@ -210,6 +210,17 @@ func _ready() -> void:
 		if _arg("face") != "": m.player.facing = int(_arg("face"))
 		m.player._set_frame(int(_arg("col", "0")))
 		if _arg("col") != "": m.player.set_process(false)
+	if _arg("ges") != "":                            # --ges=<actor id>:<what>[:<which of its pictures>[:<hand model>]];..  somebody does something with the hands (Actor.GESTURES)
+		m.ext["trade"].set_process(false)
+		for gw in _arg("ges").split(";"):
+			var gg := gw.split(":")
+			var ga = m.actor_by_id(gg[0])
+			if ga == null: print("SHOT nobody called ", gg[0]); continue
+			var gc: Dictionary = m.ext["trade"].counter_of(ga)
+			ga.gesture(gg[1], float(gc.get("edge", 0.0)) if Actor.ON_TOP.has(gg[1]) else 0.0, float(gc.get("front", 0.0)), gg[3] if gg.size() > 3 else "")
+			ga._t = (float(gg[2]) if gg.size() > 2 else 0.0) / float(ga._ges[2]) + 0.01
+			ga._process(0.0)
+			ga.set_process(false)
 	if _arg("lamp", "0") == "1":                     # --lamp=1: the player carries a burning flashlight (--face=0..7 turns the figure)
 		if G.count_item(G.player, "flashlight") == 0: G.add_item(G.player, G.make_item("flashlight", 1))
 		G.state["lamp_on"] = true

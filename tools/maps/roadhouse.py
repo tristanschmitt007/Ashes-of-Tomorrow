@@ -17,7 +17,7 @@ from maplib import Map, PROPS, ROOFS, ROOT
 
 EXTRA_FLOORS = ["asphalt_overgrown", "grass_lush", "meadow", "moss", "leaf_litter", "forest_floor"]
 for f in EXTRA_FLOORS:                       # maplib knows only the first floor set; map files carry their own floor_key
-    if f not in maplib.FLOORS and len(maplib.FLOORS) < 26: maplib.FLOORS.append(f)
+    if f not in maplib.FLOORS: maplib.FLOORS.append(f)
 
 def F(name, fallback):
     return name if os.path.exists(os.path.join(ROOT, "assets", "floors", name + ".webp")) else fallback
@@ -301,7 +301,8 @@ def surface():
     m.actor("rh_wilma", 5, 14, id="rh_wilma", face=0)
     m.actor("rh_henk", 39, 24, id="rh_henk", face=0, on_death=["set_flag('rh_henk_dead')"])
     m.actor("rh_tessen", 12, 36, id="rh_tessen", face=0)
-    m.actor("rh_lotte", 28, 21, id="rh_lotte", face=2)                        # in front of the porch counter: nobody under a closed roof can be seen
+    m.actor("rh_lotte", 26, 21, id="rh_lotte", face=0)                        # behind the porch counter; the roof opens as soon as somebody steps up to it (zone "peek")
+    next(z for z in m.zones if z["id"] == "rh_shop_shell")["peek"] = [29, 19, 3, 8]
     m.actor("rh_roth", 20, 12, id="rh_roth", face=4)
     m.actor("rh_thal", 30, 12, id="rh_thal", face=4, on_death=["set_flag('sq_thal_dead')"], **{"if": "not flag('sq_thal_gone')"})
     m.actor("rh_collector", 20, 36, id="rh_collector", face=6, on_death=["set_flag('rh_collector_dead')"], **{"if": "not flag('rh_tax_gone')"})

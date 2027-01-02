@@ -1644,5 +1644,47 @@
   "s": 3,
   "first": 64,
   "n": 14
+ },
+ "tp_villager_f_s": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 78,
+  "n": 37
+ },
+ "tp_merchant_s": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 78,
+  "n": 37
+ },
+ "tp_villager_m_s": {
+  "frame": 144,
+  "anchor": [
+   72,
+   112
+  ],
+  "layer": "body",
+  "bare_head": false,
+  "flash": false,
+  "tripo": true,
+  "s": 3,
+  "first": 78,
+  "n": 37
  }
 }

@@ -9,7 +9,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import maplib
 from maplib import Map
 for f in ("sand_wet", "swamp_mud", "grass_lush", "moss"):
-    if f not in maplib.FLOORS and len(maplib.FLOORS) < 26: maplib.FLOORS.append(f)
+    if f not in maplib.FLOORS: maplib.FLOORS.append(f)
 W, H = 216, 156; CX, CY = 146, 78; LEG = {1: (119, 97), 2: (119, 59), 3: (173, 59), 4: (173, 97)}
 def say(t, kind="info"): return "say('%s', '%s')" % (t.replace("'", "\\'"), kind)
 m = Map("platform_nordstern", "Platform Nordstern", W, H, floor="sand", music="wasteland", amb="wind", region="drowned_coast", biome="coast", weather=["overcast", "fog", "rain", "overcast", "clear", "storm"], spawn_face=0,

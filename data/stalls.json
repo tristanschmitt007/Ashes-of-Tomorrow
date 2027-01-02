@@ -1,0 +1,12 @@
+{
+ "_doc": "Counters somebody can stand behind (scripts/world/ext/trade.gd). prop (also without its _x / _y): where its board begins and ends, in metres from the edge of its footprint towards the seller, and what a seller takes in the hand. calls: what is called out to passers-by.",
+ "counters": {
+  "counter": [0.11, 0.89], "f_table_trestle": [0.17, 0.83],
+  "hd_table": [-0.08, 0.93],
+  "mk_veg": [-0.08, 0.93], "mk_fish": [-0.08, 0.93], "mk_eel": [-0.08, 0.93], "mk_cloth": [-0.08, 0.93], "mk_junk": [-0.08, 0.93], "mk_rope": [-0.08, 0.93], "mk_brolly": [-0.08, 0.93], "mk_sausage": [-0.08, 0.93], "mk_tins": [-0.08, 0.93], "mk_lamps": [-0.08, 0.93], "mk_herbs": [-0.08, 0.93], "mk_tinker": [-0.08, 0.93], "mk_bread": [-0.08, 0.93], "mk_guns": [-0.08, 0.93], "mk_empty": [-0.08, 0.93]
+ },
+ "hold": ["can", "bottle", "bandage"],
+ "calls": {
+  "": ["Have a look. Looking is free.", "Fresh in this morning.", "You there. You look like somebody who needs something.", "Two for the price of two."]
+ }
+}

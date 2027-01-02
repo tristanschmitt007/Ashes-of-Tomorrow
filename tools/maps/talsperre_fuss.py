@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import maplib
 from maplib import Map, KIT
 for f in ("alpine_rock", "snow", "moss", "forest_floor", "sand_wet", "farmland"):
-    if f not in maplib.FLOORS and len(maplib.FLOORS) < 26: maplib.FLOORS.append(f)
+    if f not in maplib.FLOORS: maplib.FLOORS.append(f)
 W, H = 150, 104
 def say(t, kind="info"): return "say('%s', '%s')" % (t.replace("'", "\\'"), kind)
 m = Map("kaltwasser_foot", "Kaltwasser, under the wall", W, H, floor="grass_dry", music="settlement", amb="weir", region="alpine_vaults", biome="mountains",

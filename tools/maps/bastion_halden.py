@@ -15,7 +15,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'
 import maplib, buildings
 from maplib import Map
 for f in ("grass_lush", "farmland", "meadow", "asphalt_overgrown", "leaf_litter"):
-    if f not in maplib.FLOORS and len(maplib.FLOORS) < 26: maplib.FLOORS.append(f)
+    if f not in maplib.FLOORS: maplib.FLOORS.append(f)
 
 W, H = 206, 146
 def say(t, kind="info"): return "say('%s', '%s')" % (t.replace("'", "\\'"), kind)
@@ -63,14 +63,14 @@ for x, y in ((8, 134), (172, 134), (172, 78)): m.prop("w_floodlight", x, y, name
 U = m.kit("k_union", 36, 34, id="hd_union", name="Issue Hall", enter=[say("The Issue Hall. Five decks of concrete overhead, lamps on wires, and some hundred people who keep their voices down. Every stall has a number. So has every customer.")]); T = U["T"]
 def P(o, pid_, x, z, r=0, **kw): a, b = o["T"](x, z); return m.prop(pid_, a, b, r, **kw)
 def C(o, pid_, x, z, r=0, **kw): a, b = o["T"](x, z); return m.container(pid_, a, b, r=r, **kw)
-# The hall is laid out, not filled: eight numbered stalls stand in one row and look at one aisle (x 19-54, y 42-44); the wrecks keep their bays, and what a stall sells lies in the empty bay behind it.
+# The hall is laid out, not filled: eight numbered stalls stand in one row and look at one aisle (x 19-54, y 42-44), shelf and canvas behind (y 39), counter in front (y 41), the seller between (y 40); the wrecks keep their bays, and what a stall sells lies in the empty bay behind it.
 # South of the aisle, from west to east: issue counter and scale, issue list with its waiting benches, the Director's desk, the fire, the carts in their bays, the stock cage.
 # The bays along the north wall and in the middle are where those sleep who have no house: a bunk, a locker, a blanket on a line towards the next one.
 for i, (x, nm, tx) in enumerate(((19, "soap and lamp oil", "Soap in bars, lamp oil in bottles, matches by the piece. A card in a frame: ONE PER BOOK. THE SCALE IS FINAL."), (23, "general stores", "Field grey, stencilled, stacked by size. The price of everything is painted on the board behind it, and has not changed since 2079."),
                              (27, "tins", "Tins in pyramids, labels to the front. The labels are honest, and that is why nobody likes to read them."), (35, "cloth and coats", "Coats without buttons on the left, buttons without coats on the right. Mending while you wait, and you will wait."),
                              (39, "boots", "Soling, sharpening, tools. Each pair of boots has a ticket, and the ticket has a witness."), (43, "bread", "Closed. The shutter card says at what minute it will open."),
                              (47, "turnips", "Turnips. Firm ones on the right. A card in a frame: ONE PER BOOK. THE SCALE IS FINAL."), (51, "Arms Directorate", "Weapons are sold unloaded and wrapped, like fish.")), 1):
-    m.prop("hd_stall_%d" % i, x, 40, name="Issue stall %d" % i, desc=nm[0].upper() + nm[1:] + ". " + tx, lint=False)
+    d_ = nm[0].upper() + nm[1:] + ". " + tx; m.prop("hd_stall_%d" % i, x, 39, name="Issue stall %d" % i, desc=d_, lint=False); m.prop("hd_table_%d" % i, x, 41, name="Issue stall %d" % i, desc=d_, lint=False, see_through=True)      # the seller stands between the two
 def pile(*at, name="Stock", desc="Nailed shut and initialled over the nails."):
     for pid_, x, y in at: m.prop(pid_, x, y, name=name, desc=desc)
 pile(("w_crate_bottles", 19, 38), ("barrel", 20, 38), ("barrel", 21, 38), name="Lamp oil", desc="Full ones left, empties right.")
@@ -254,14 +254,14 @@ m.scatter(["rubble_pile", "rock_small", "scrap_pile"], 26, (8, 8, 160, 20)); m.s
 def A(tpl, x, y, face=2, id=None, **kw): return m.actor(tpl, x, y, id=id or tpl, face=face, **kw)
 A("a38_brenner", 169, 63, 1)
 for n, (x, y, f) in enumerate(((173, 63, 0), (173, 73, 0), (181, 65, 0), (181, 71, 0), (82, 47, 1), (91, 47, 1), (103, 85, 0), (T(-3, 24)[0], T(-3, 24)[1], 1), (111, 63, 1)), 1): A("hd_guard", x, y, f, "hd_guard%d" % n)
-A("hd_reuss", 86, 47, 1); A("hd_wieland", 37, 48, 6); A("hd_grote", 17, 48, 0); A("hd_matthes", 26, 41, 1); A("hd_bohm", 54, 41, 1); A("hd_kunze", 50, 41, 1)
+A("hd_reuss", 86, 47, 1); A("hd_wieland", 37, 48, 6); A("hd_grote", 17, 48, 0); A("hd_matthes", 24, 40, 2); A("hd_bohm", 52, 40, 2); A("hd_kunze", 48, 40, 2)
 A("hd_quandt", *M["T"](-10, 4), 1); A("hd_orderly", *M["T"](9, 0), 1, "hd_orderly1"); A("hd_orderly", *M["T"](-14, -4), 1, "hd_orderly2"); A("hd_dreher", 162, 57, 1)
 A("hd_uhl", *t(4, 5), 1); A("hd_vaultguard", *t(5, 10), 7, "hd_stairguard"); a, b = d["keeper"]; A("hd_pietsch", a, b, 0); a, b = gb["t"](6, 6); A("hd_lauterbach", a, b, 0)
 A("hd_krall", 128, 109, 1)
 for i in range(4): A("hd_conscript", 124 + i * 2, 113, 5, "hd_conscript%d" % (i + 1))
-FOLK = [("hd_townsman", (22, 41), 0), ("hd_townswoman", (30, 41), 0), ("hd_townsman", (38, 41), 0), ("hd_townswoman", (42, 41), 0), ("hd_townswoman", (105, 85), 1), ("hd_townsman", (106, 85), 1), ("hd_townsman", (60, 70), 4), ("hd_townswoman", (96, 60), 3), ("hd_townsman", (42, 86), 3), ("hd_townswoman", (31, 105), 4), ("hd_townsman", (120, 74), 3), ("hd_townswoman", (87, 58), 3), ("hd_townsman", (28, 67), 6), ("hd_townswoman", (52, 69), 6), ("hd_townsman", (110, 68), 6), ("hd_townswoman", (135, 67), 6), ("hd_townsman", (99, 71), 1), ("hd_townswoman", (37, 72), 1), ("hd_townswoman", (47, 48), 0), ("hd_townsman", (27, 48), 0), ("hd_townsman", (30, 48), 0), ("hd_townswoman", (58, 18), 0),
+FOLK = [("hd_townsman", (20, 40), 0), ("hd_townswoman", (28, 40), 0), ("hd_townsman", (36, 40), 0), ("hd_townswoman", (40, 40), 0), ("hd_townswoman", (105, 85), 1), ("hd_townsman", (106, 85), 1), ("hd_townsman", (60, 70), 4), ("hd_townswoman", (96, 60), 3), ("hd_townsman", (42, 86), 3), ("hd_townswoman", (31, 105), 4), ("hd_townsman", (120, 74), 3), ("hd_townswoman", (87, 58), 3), ("hd_townsman", (28, 67), 6), ("hd_townswoman", (52, 69), 6), ("hd_townsman", (110, 68), 6), ("hd_townswoman", (135, 67), 6), ("hd_townsman", (99, 71), 1), ("hd_townswoman", (37, 72), 1), ("hd_townswoman", (47, 48), 0), ("hd_townsman", (27, 48), 0), ("hd_townsman", (30, 48), 0), ("hd_townswoman", (58, 18), 0),
         ("hd_townsman", (19, 45), 0), ("hd_townswoman", (20, 45), 0), ("hd_townsman", (22, 45), 0), ("hd_townswoman", (23, 43), 0)]; assert len(FOLK) == 26      # 1-4 sell, 19 sits by the fire, 20 and 21 wait, 22 sorts coats, 23-26 queue
-for i, (tp, (x, y), wd) in enumerate(FOLK, 1): A(tp, x, y, 4 if i > 22 else 1 if i < 5 else 2, "hd_folk%d" % i, **({"wander": wd} if wd else {}))
+for i, (tp, (x, y), wd) in enumerate(FOLK, 1): A(tp, x, y, 4 if i > 22 else 2, "hd_folk%d" % i, **({"wander": wd} if wd else {}))
 A("hd_townswoman", 16, 44, 0, "hd_issue_clerk", name="Issue clerk")
 A("hd_walburga", 190, 87, 1, **{"if": "not flag('hd_walburga_in')"}); A("hd_pim", 186, 100, 0)
 for i, (tp, x, y) in enumerate((("hd_outman", 193, 86), ("hd_outwoman", 189, 90), ("hd_outman", 197, 90), ("hd_outwoman", 184, 83), ("hd_outman", 194, 94), ("hd_outwoman", 200, 88)), 1): A(tp, x, y, 2, "hd_out%d" % i, wander=2)
@@ -285,6 +285,11 @@ for k, n in enumerate(HOMELESS):
 DAYS["hd_issue_clerk"] = [[6.5, "post"], [19, "stroll", 78, 70, 4], [21.3, "sleep", *BUNK[2]]]
 for j, i in enumerate((5, 6, 7, 8, 9, 11, 12, 13, 14, 15, 16, 20)):                                     # noon: the First Director speaks, attendance is voluntary and recorded
     e = DAYS["hd_folk%d" % i]; e[1:1] = [[11.5, "stand", 81 + (j % 6) * 2, 51 + (j // 6), 6], [12.5, *e[0][1:]]]
+SELL = {"hd_folk1": 19, "hd_matthes": 23, "hd_folk2": 27, "hd_folk3": 35, "hd_folk4": 39, "hd_kunze": 47, "hd_bohm": 51}                   # who sells stands behind the counter and has something to do there (ext/trade.gd)
+for n, x in SELL.items(): DAYS[n] = [[e[0], "sell", x + 1, 40, 2, [[x, 40], [x + 2, 40]]] if e[1] == "post" else e for e in DAYS[n]]
+STOPS = [[x + k, 42, 6] for x in (19, 23, 27, 35, 39, 47, 51) for k in (0, 2)]                            # who buys goes from stall to stall
+for n, a, b in (("hd_folk8", 7.5, 11.5), ("hd_folk9", 14, 18), ("hd_folk11", 8, 11.5), ("hd_folk13", 13, 17), ("hd_folk15", 9, 11.5), ("hd_folk16", 15, 19), ("hd_folk12", 12.5, 15), ("hd_folk17", 9.5, 13.5), ("hd_folk18", 15.5, 19.5)):
+    e = DAYS[n]; back = [q for q in e if q[0] <= b][-1][1:]; DAYS[n] = sorted([q for q in e if not a <= q[0] <= b] + [[a, "browse", STOPS[sum(map(ord, n)) % 5:] + STOPS[:sum(map(ord, n)) % 5]], [b, *back]], key=lambda q: q[0])
 for i in range(1, 7): DAYS["hd_out%d" % i] = [[6.5, "post"], [round(18.5 + i * .1, 2), "fire", 191, 88], [21.8, "sleep", 191, 88]]
 DAYS["hd_walburga"] = [[6, "post"], [22.5, "sleep", 191, 88]]
 maplib.daily("bastion_halden", DAYS)
@@ -298,4 +303,6 @@ if "--ascii" in sys.argv:
     b = m.blocked(); at = {(a["x"], a["y"]): "@" for a in m.actors}
     for j in range(0, H, 1): print("%3d %s" % (j, "".join(at.get((i, j), "#" if b[j][i] else {"asphalt": "=", "concrete_cracked": "-", "gravel": ":", "farmland": "f"}.get(m.fl[j][i], " ")) for i in range(W))))
 m.seats((92, 84), (95, 84), prop="rg_chair"); m.seats((143, 85), (169, 60), name="Chair")       # the census clerks, the guard room, the gate
+for p in m.props:                                                  # every lamp shade of the hall burns when it gets dark
+    if p.get("prop", "").startswith("hd_") and "glow" in maplib.PROPS.get(p["prop"], {}): p.setdefault("lit", {})
 m.save()

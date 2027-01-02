@@ -268,7 +268,7 @@ func their_day() -> void:
 	var folk := func(): return m.actors.filter(func(a): return String(a.id).begins_with("dm_") and not a.dead)
 	var abed := func(): return folk.call().filter(func(a): return a.rest in ["lie", "sleep", "bed"])
 	await clock(10.8, 2, FLOAT)
-	ok(folk.call().size() == 31, "the people of the town (%d)" % folk.call().size())
+	ok(folk.call().size() == 36, "the people of the town (%d)" % folk.call().size())
 	ok(abed.call().size() <= 3, "ten to eleven: up, but for the night watch and Bartel (%s)" % str(abed.call().map(func(a): return a.id)))
 	for a in folk.call(): ok(not m.is_blocked(a.hex) or m.occ.has(a.hex), "  %s stands on boards (%s)" % [a.id, str(a.hex)])
 	await clock(20.9, 2, FLOAT)

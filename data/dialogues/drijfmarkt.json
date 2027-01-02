@@ -4423,5 +4423,625 @@
     ]
    }
   }
+ },
+ "dm_aagje": {
+  "name": "Aagje Vlot",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "flag('dm_aagje_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "Aagje Vlot is holding a carrot up to the light, the way a jeweller would.\n\n\"Nine centimetres,\" she says. \"That's how deep the raft is. Then they hit the boards and give up. I tell people it's a breed.\" She puts it back with the others, and all of them point the same way. \"What'll it be?\"",
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('dm_aagje')"
+      ]
+     },
+     {
+      "text": "How do you grow anything out here?",
+      "to": "grow",
+      "any": true
+     },
+     {
+      "text": "Does anything live under the raft?",
+      "to": "under",
+      "any": true
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('dm_aagje_met')"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "flag('dm_lady_dead')",
+      "text": "\"Nobody's bitten a hole in my garden for days,\" says Aagje Vlot. \"I ought to be glad. I've started to talk to the cabbages instead.\""
+     },
+     {
+      "text": "\"Short carrots,\" says Aagje Vlot. \"Round cabbages. Honest dirt, as far as it goes.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('dm_aagje')"
+      ]
+     },
+     {
+      "text": "How do you grow anything out here?",
+      "to": "grow",
+      "any": true
+     },
+     {
+      "text": "Does anything live under the raft?",
+      "to": "under",
+      "any": true
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "grow": {
+    "text": "\"Reed first, a layer as thick as my arm. Then mud from the bottom, the black sort. Then whatever the town doesn't want to talk about.\" She nods at the row of boats and their buckets. \"The first year everything died. The second year half of it. Now I've got too much, and people say I'm *lucky*.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "under": {
+    "text": "\"Something breathes there,\" says Aagje. \"At night, when it's still. I used to think it was the mud. Mud doesn't hold its breath when you put a foot on the boards.\" She looks at the reeds on the far side for a moment too long. \"If you see two lights in the water that don't blink at the same time, don't wave.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "mine": {
+    "text": "She begins to sort carrots by length. There are only nine centimetres to choose from, but it takes her a long time.\n\n\"I put mine on the left,\" she says at last.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "dm_joop": {
+  "name": "Joop Baars",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "if": "flag('dm_joop_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Before you ask,\" says the man behind the fish, \"*no*. No eel. Two stalls down, if you must.\"\n\nHe lowers his voice, though not by much. \"Eel isn't a fish. It's a *rope* with opinions. This here, this is fish. Look at it. It's got a face.\"",
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('dm_joop')"
+      ]
+     },
+     {
+      "text": "What have you got against Geertje?",
+      "to": "geertje",
+      "any": true
+     },
+     {
+      "text": "The one you've never seen before?",
+      "to": "odd",
+      "any": true
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('dm_joop_met')"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "flag('dm_lady_dead')",
+      "text": "\"Three hundred kilos of catfish on the market in one day,\" says Joop Baars. \"Do you have any idea what you've done to the price of bream?\""
+     },
+     {
+      "text": "\"Perch, bream, roach,\" says Joop Baars. \"In that order. In every respect.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('dm_joop')"
+      ]
+     },
+     {
+      "text": "What have you got against Geertje?",
+      "to": "geertje",
+      "any": true
+     },
+     {
+      "text": "The one you've never seen before?",
+      "to": "odd",
+      "any": true
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "geertje": {
+    "text": "\"Nothing! Not a thing! She's a wonderful woman!\" It comes out rather quickly. He turns a bream over, and then back again. \"I've stood two stalls down from her for eleven years. I know what she had for breakfast by the way she puts the knife down. I can't say that to her, can I? She'd sell it back to me by the kilo.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "odd": {
+    "text": "He lifts the cloth, and lets it down again. \"Six fins,\" says Joop. \"And a sort of *lip*. Came up with the net at the edge of the old motorway, where the water's warm. It was alive until this morning, and the whole time it was looking at the door.\" He thinks about it. \"Half price.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "mine": {
+    "text": "\"Fish,\" says Joop Baars loudly, to nobody. \"Fresh fish.\"\n\nHe's looking straight past you, and his ears have gone red.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "dm_neeltje": {
+  "name": "Neeltje Kabel",
+  "portrait": "f_old",
+  "start": [
+   {
+    "if": "flag('dm_neeltje_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "The needles don't stop. Neeltje Kabel looks you over from the collar down, and you have the feeling of having been measured.\n\n\"You're not from a boat,\" she says. \"You've got nothing on that says so. If you fell in tonight, and came up again in three weeks, nobody would know whose you were.\" She isn't unfriendly about it. It's simply what her trade is for.",
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('dm_neeltje')"
+      ]
+     },
+     {
+      "text": "A pattern for every boat?",
+      "to": "pattern",
+      "any": true
+     },
+     {
+      "text": "And the eleventh?",
+      "to": "eleventh",
+      "any": true,
+      "if": "flag('dm_neeltje_met')"
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('dm_neeltje_met')"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "(quest('dm_lantern') == 100 or quest('dm_lantern') == 105)",
+      "text": "\"I've had to start a pattern again that I'd put away,\" says Neeltje Kabel. \"Five of them, two very small. My hands still knew it.\""
+     },
+     {
+      "text": "\"Plain is cheap,\" says Neeltje Kabel. \"A pattern you've got to be born to. Or marry.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('dm_neeltje')"
+      ]
+     },
+     {
+      "text": "A pattern for every boat?",
+      "to": "pattern",
+      "any": true
+     },
+     {
+      "text": "And the eleventh?",
+      "to": "eleventh",
+      "any": true,
+      "if": "flag('dm_neeltje_met')"
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "pattern": {
+    "text": "\"Cables for the Ring. Ladders for Long Street. The Smoke has a herringbone, and it smells. The water takes the face first, you see, and then the hands. Wool it leaves alone.\" *Click, click.* \"I've been sent for eleven times. Ten times I knew it at once.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "eleventh": {
+    "text": "\"The eleventh had a cable I've never knitted,\" says Neeltje. \"Nor my mother. Three strands, crossed the wrong way round. A good hand, too. So somewhere out there is another town that floats, and another old woman who sits there and waits to be sent for.\" The needles go on. \"I'd like to have met her.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "mine": {
+    "text": "For the first time the needles stop.\n\n\"Ask me that again,\" says Neeltje Kabel, \"when there are fewer people about.\" Then she counts her stitches from the beginning, and her lips move, and she doesn't get as far as she wanted.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "dm_kees": {
+  "name": "Kees Drab",
+  "portrait": "m_villager",
+  "start": [
+   {
+    "if": "flag('dm_kees_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "\"Magnet,\" says Kees Drab, and holds up a lump of iron on a line, as big as a fist. \"That's the whole trade. You let it down, and you pull it up, and there's a *toaster*.\"\n\nHis board is full of things that have been under water for a hundred years and have been wiped with a sleeve. \"Everything dry. Everything works. Most of it I don't know *as what*.\"",
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('dm_kees')"
+      ]
+     },
+     {
+      "text": "Where does all this come from?",
+      "to": "where",
+      "any": true
+     },
+     {
+      "text": "Ever found anything valuable?",
+      "to": "best",
+      "any": true
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('dm_kees_met')"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "text": "\"Had a bite this morning,\" says Kees Drab. \"Bicycle.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('dm_kees')"
+      ]
+     },
+     {
+      "text": "Where does all this come from?",
+      "to": "where",
+      "any": true
+     },
+     {
+      "text": "Ever found anything valuable?",
+      "to": "best",
+      "any": true
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "where": {
+    "text": "\"Down.\" He points between his boots. \"There's streets under us. On a still day you can see the roofs. I've had the church door, I've had the number plates of the whole main road. Once I had something that pulled *back*.\" He rolls up his sleeve, and there's a mark round the wrist. \"Now I let go when it's heavier than a washing machine.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "best": {
+    "text": "\"Glass,\" says Kees at once. \"A litre, with a line on it. I let Truus have that for a tooth. And spoons! You wouldn't believe how many spoons. I've got a theory: they threw in the spoons *last*.\" He can't explain it any better, and it visibly bothers him.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "mine": {
+    "text": "\"I don't fish there,\" says Kees Drab. \"Everywhere else. Not there.\"\n\nHe winds the line round the magnet, and then winds it off again.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
+ },
+ "dm_hanne": {
+  "name": "Hanne Kruim",
+  "portrait": "f_villager",
+  "start": [
+   {
+    "if": "flag('dm_hanne_met')",
+    "to": "hub"
+   },
+   {
+    "to": "first"
+   }
+  ],
+  "nodes": {
+   "first": {
+    "text": "Hanne Kruim is asleep on her feet, both hands on the board. She opens one eye.\n\n\"Bread,\" she says. \"Half flour and half reed root. You don't taste the reed root.\" She waits. \"You do taste the reed root. But you stop noticing in about a week.\"",
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('dm_hanne')"
+      ]
+     },
+     {
+      "text": "Are your loaves getting smaller?",
+      "to": "small",
+      "any": true,
+      "if": "quest('dm_weight') != 100"
+     },
+     {
+      "text": "Who buys bread at three in the morning?",
+      "to": "three",
+      "any": true
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ],
+    "do": [
+     "set_flag('dm_hanne_met')"
+    ]
+   },
+   "hub": {
+    "text": [
+     {
+      "if": "quest('dm_weight') == 100",
+      "text": "\"Flour's back to what it should be,\" says Hanne Kruim. \"And the loaves are, too. A child told me yesterday that they'd *grown*.\""
+     },
+     {
+      "text": "\"Mm?\" says Hanne Kruim. \"Yes. Bread. Good morning. Or good night.\""
+     }
+    ],
+    "options": [
+     {
+      "text": "Show me what you've got.",
+      "to": "end",
+      "any": true,
+      "do": [
+       "barter('dm_hanne')"
+      ]
+     },
+     {
+      "text": "Are your loaves getting smaller?",
+      "to": "small",
+      "any": true,
+      "if": "quest('dm_weight') != 100"
+     },
+     {
+      "text": "Who buys bread at three in the morning?",
+      "to": "three",
+      "any": true
+     },
+     {
+      "text": "What was moored at 117?",
+      "to": "mine",
+      "any": true,
+      "if": "quest('dm_lantern') == 20"
+     },
+     {
+      "text": "[Go.]",
+      "to": "end",
+      "any": true
+     }
+    ]
+   },
+   "small": {
+    "text": "\"So you can see it as well.\" Now both eyes are open. \"I take a kilo of flour. I've done it for nineteen years. The dough comes up to the third rivet of the trough. Since the spring it's been up to the second and a half.\" She shows you with her thumb. \"I haven't told anybody. They'd say it's the baker. It's always the baker.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "three": {
+    "text": "\"Nobody *buys* it,\" says Hanne. \"I put one out on the stern, for the watch. In the morning it's gone, and the watch says thank you.\" She yawns until her jaw clicks. \"Except that last month the watch was ill for four days.\"",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   },
+   "mine": {
+    "text": "She shuts both eyes again. You can see that she isn't asleep.",
+    "options": [
+     {
+      "text": "[Go on.]",
+      "to": "hub",
+      "any": true
+     }
+    ]
+   }
+  }
  }
 }

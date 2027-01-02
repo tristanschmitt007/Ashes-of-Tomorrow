@@ -304,5 +304,305 @@
    ]
   ],
   "always": []
+ },
+ "wh_fokke_stock": {
+  "rolls": [
+   6,
+   9
+  ],
+  "items": [
+   [
+    "@pool_junk",
+    6
+   ],
+   [
+    "@pool_components",
+    2
+   ],
+   [
+    "rope",
+    2
+   ],
+   [
+    "lens",
+    1
+   ],
+   [
+    "glass_shards",
+    1
+   ],
+   [
+    "junk_boots",
+    3
+   ],
+   [
+    "val_silver",
+    0.3
+   ],
+   [
+    "bottle_empty",
+    2
+   ]
+  ],
+  "always": [
+   [
+    "junk_boots",
+    2
+   ],
+   [
+    "rope",
+    2
+   ]
+  ]
+ },
+ "wh_trine_stock": {
+  "rolls": [
+   2,
+   4
+  ],
+  "items": [
+   [
+    "rope",
+    4
+   ],
+   [
+    "adhesive",
+    2
+   ],
+   [
+    "duct_tape",
+    2
+   ],
+   [
+    "repair_kit_armor",
+    0.5
+   ],
+   [
+    "cloth",
+    2
+   ]
+  ],
+  "always": [
+   [
+    "rope",
+    6
+   ],
+   [
+    "machine_oil",
+    1
+   ]
+  ]
+ },
+ "wh_tine_stock": {
+  "rolls": [
+   2,
+   4
+  ],
+  "items": [
+   [
+    "cloth",
+    3
+   ],
+   [
+    "spring",
+    2
+   ],
+   [
+    "wire",
+    2
+   ],
+   [
+    "leather",
+    1
+   ],
+   [
+    "@pool_armor",
+    0.5
+   ]
+  ],
+  "always": [
+   [
+    "cloth",
+    3
+   ],
+   [
+    "spring",
+    2
+   ]
+  ]
+ },
+ "wh_hauke_stock": {
+  "rolls": [
+   1,
+   3
+  ],
+  "items": [
+   [
+    "meat_dried",
+    2
+   ],
+   [
+    "bread",
+    2
+   ],
+   [
+    "beer_dark",
+    1
+   ]
+  ],
+  "always": [
+   [
+    "sausage_smoked",
+    5
+   ],
+   [
+    "bread",
+    2
+   ]
+  ]
+ },
+ "wh_lene_stock": {
+  "rolls": [
+   2,
+   4
+  ],
+  "items": [
+   [
+    "canned_peaches",
+    0.7
+   ],
+   [
+    "canned_fish",
+    2
+   ],
+   [
+    "ration_d4",
+    0.5
+   ],
+   [
+    "soup",
+    1
+   ]
+  ],
+  "always": [
+   [
+    "canned_food",
+    6
+   ],
+   [
+    "canned_fish",
+    1
+   ]
+  ]
+ },
+ "wh_folkert_stock": {
+  "rolls": [
+   2,
+   3
+  ],
+  "items": [
+   [
+    "canned_fish",
+    2
+   ],
+   [
+    "hardtack",
+    2
+   ],
+   [
+    "rope",
+    1
+   ]
+  ],
+  "always": [
+   [
+    "meat_dried",
+    5
+   ],
+   [
+    "hardtack",
+    2
+   ]
+  ]
+ },
+ "wh_gesche_stock": {
+  "rolls": [
+   3,
+   5
+  ],
+  "items": [
+   [
+    "leather",
+    2
+   ],
+   [
+    "cloth",
+    4
+   ],
+   [
+    "@pool_armor",
+    2
+   ],
+   [
+    "sewing_kit",
+    1
+   ],
+   [
+    "junk_cards",
+    1
+   ],
+   [
+    "junk_spectacles",
+    1
+   ]
+  ],
+  "always": [
+   [
+    "cloth",
+    4
+   ],
+   [
+    "leather",
+    1
+   ]
+  ]
+ },
+ "wh_momke_stock": {
+  "rolls": [
+   2,
+   4
+  ],
+  "items": [
+   [
+    "flashlight",
+    1.5
+   ],
+   [
+    "fuel_can",
+    0.6
+   ],
+   [
+    "bottle_empty",
+    2
+   ],
+   [
+    "lens",
+    1
+   ]
+  ],
+  "always": [
+   [
+    "battery",
+    2
+   ],
+   [
+    "cloth",
+    2
+   ],
+   [
+    "machine_oil",
+    2
+   ]
+  ]
  }
 }
